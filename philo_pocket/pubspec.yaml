@@ -1,4 +1,4 @@
-name: philo_pocket
+﻿name: philo_pocket
 description: "La philosophie en poche - Programme officiel du Gabon."
 publish_to: 'none'
 
@@ -23,22 +23,21 @@ dependencies:
   
   # Backend & DB
   supabase_flutter: ^2.3.4
-  flutter_dotenv: ^6.0.1
   shared_preferences: ^2.2.2
   
   # Utils
   intl: ^0.18.1
-  syncfusion_flutter_pdfviewer: ^33.2.13
-  flutter_markdown: ^0.7.7+1
+  flutter_markdown_plus: ^1.0.5
   url_launcher: ^6.3.0
   model_viewer_plus: ^1.10.0
+  flutter_native_splash: ^2.4.4
+  pdfrx: ^2.2.24
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.1
   flutter_launcher_icons: ^0.13.1
-  flutter_native_splash: ^2.4.4
 
 flutter_launcher_icons:
   android: "launcher_icon"
@@ -56,16 +55,43 @@ flutter_native_splash:
 flutter:
   uses-material-design: true
   assets:
-    - .env
+    - assets/books/
+    - assets/cours_rediges/francais/6eme/trimestre_1/
     - assets/ipn/
     - assets/ipn/maths/
     - assets/ipn/physique_chimie/
+    - assets/ipn/svt/
     - assets/ipn/ses/
-    - assets/ipn/francais/
     - assets/ipn/stmg/
     - assets/ipn/bac_pro/
-    - assets/images/
+    - assets/ipn/francais/
+    - assets/images/aleckse.png
+    - assets/images/logo.jpg
     - assets/courses/
     - assets/methodologie/
     - assets/legal/
+    - assets/cours_rediges/physique_chimie/6eme/trimestre_1/
+    - assets/cours_rediges/physique_chimie/6eme/trimestre_2/
+    - assets/cours_rediges/physique_chimie/6eme/trimestre_3/
+    - assets/cours_rediges/physique_chimie/5eme/trimestre_1/
+    - assets/cours_rediges/physique_chimie/5eme/trimestre_2/
+    - assets/cours_rediges/physique_chimie/5eme/trimestre_3/
+    - assets/cours_rediges/physique_chimie/4eme/trimestre_1/
+    - assets/cours_rediges/physique_chimie/4eme/trimestre_2/
+    - assets/cours_rediges/physique_chimie/4eme/trimestre_3/
+    - assets/cours_rediges/physique_chimie/3eme/trimestre_1/
+    - assets/cours_rediges/physique_chimie/3eme/trimestre_2/
+    - assets/cours_rediges/physique_chimie/3eme/trimestre_3/
+    - assets/cours_rediges/maths/6eme/trimestre_1/
+    - assets/cours_rediges/maths/6eme/trimestre_2/
+    - assets/cours_rediges/maths/6eme/trimestre_3/
+    - assets/cours_rediges/maths/5eme/trimestre_1/
+    - assets/cours_rediges/maths/5eme/trimestre_2/
+    - assets/cours_rediges/maths/5eme/trimestre_3/
+    - assets/cours_rediges/maths/4eme/trimestre_1/
+    - assets/cours_rediges/maths/4eme/trimestre_2/
+    - assets/cours_rediges/maths/4eme/trimestre_3/
+    - assets/cours_rediges/maths/3eme/trimestre_1/
+    - assets/cours_rediges/maths/3eme/trimestre_2/
+    - assets/cours_rediges/maths/3eme/trimestre_3/
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,19 +19,24 @@ class ProfileScreen extends ConsumerStatefulWidget {
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final service = SupabaseService();
   String? invitationCode;
+  String? userRole;
   bool isLoadingCode = true;
 
   @override
   void initState() {
     super.initState();
-    _loadCode();
+    _loadProfileMetadata();
   }
 
-  Future<void> _loadCode() async {
-    final code = await service.getOrCreateStudentInvitationCode();
+  Future<void> _loadProfileMetadata() async {
+    final results = await Future.wait([
+      service.getOrCreateStudentInvitationCode(),
+      service.getCurrentUserRole(),
+    ]);
     if (mounted) {
       setState(() {
-        invitationCode = code;
+        invitationCode = results[0];
+        userRole = results[1]?.trim().toLowerCase();
         isLoadingCode = false;
       });
     }
@@ -50,9 +56,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           CircleAvatar(
             radius: 42,
             backgroundColor: AppColors.primary,
-            child: Text(
-              name.isNotEmpty ? name[0].toUpperCase() : 'E',
-              style: const TextStyle(color: Colors.white, fontSize: 32),
+            child: Semantics(
+              label: 'Avatar de $name',
+              child: Text(
+                name.isNotEmpty ? name[0].toUpperCase() : 'E',
+                style: const TextStyle(color: Colors.white, fontSize: 32),
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -64,14 +73,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.grey)),
           const SizedBox(height: 28),
-          
+
           // Section Code Invitation Parent
           Card(
-            color: AppColors.primary.withOpacity(0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: AppColors.primary.withOpacity(0.3)),
+              side: BorderSide(color: AppColors.primary.withValues(alpha: 0.3)),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16.0),
@@ -79,7 +88,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 children: [
                   const Text(
                     'Code de liaison Parent',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
                   const SizedBox(height: 8),
                   const Text(
@@ -103,9 +113,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.copy, size: 20, color: AppColors.primary),
+                          tooltip: 'Copier le code de liaison parent',
+                          icon: const Icon(Icons.copy,
+                              size: 20, color: AppColors.primary),
                           onPressed: () {
-                            Clipboard.setData(ClipboardData(text: invitationCode!));
+                            Clipboard.setData(
+                                ClipboardData(text: invitationCode!));
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(content: Text('Code copié !')),
                             );
@@ -114,18 +127,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ],
                     )
                   else
-                    const Text('Erreur lors du chargement du code', style: TextStyle(color: Colors.red)),
+                    const Text('Erreur lors du chargement du code',
+                        style: TextStyle(color: Colors.red)),
                 ],
               ),
             ),
           ),
-          
+
           const SizedBox(height: 16),
 
-          // Carte Académie EVA (Excelle Virtual Academy)
+          // Carte Académie EVA (Excell Virtual Academy)
           Card(
             elevation: 2,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -166,7 +181,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 ),
                               ),
                               Text(
-                                'Excelle Virtual Academy',
+                                'Excell Virtual Academy',
                                 style: TextStyle(
                                   color: Colors.white70,
                                   fontSize: 11,
@@ -177,7 +192,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ],
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
                           color: Colors.amber,
                           borderRadius: BorderRadius.circular(10),
@@ -235,25 +251,70 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       _buildEvaBadgeChip('📖 Assiduité IPN', Colors.blue),
                       _buildEvaBadgeChip('🎯 Résolution QCM', Colors.purple),
                       if (studentState.creditsEva >= 200)
-                        _buildEvaBadgeChip('⭐ Disciple d\'Honneur', Colors.amber),
+                        _buildEvaBadgeChip(
+                            '⭐ Disciple d\'Honneur', Colors.amber),
                     ],
                   ),
                 ],
               ),
             ),
           ),
-          
+
           const SizedBox(height: 16),
           Card(
+            elevation: 1,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: Colors.blue.shade200),
+            ),
             child: ListTile(
-              leading: const Icon(Icons.family_restroom_rounded,
-                  color: AppColors.primary),
-              title: const Text('Espace parent'),
-              subtitle: const Text('Suivre la progression d’un enfant lié'),
-              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 18),
-              onTap: () => context.push('/parent'),
+              leading: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.explore_rounded, color: Colors.blue),
+              ),
+              title: const Text(
+                'Orientation & Conseils d\'Aleckse',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle:
+                  const Text('Découvrir les séries et filières recommandées'),
+              trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+              onTap: () => context.push('/orientation'),
             ),
           ),
+          if (service.isCreatorOrAdmin || userRole == 'parent') ...[
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.family_restroom_rounded,
+                    color: AppColors.primary),
+                title: const Text('Espace parent'),
+                subtitle: const Text('Suivre la progression d’un enfant lié'),
+                trailing:
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 18),
+                onTap: () => context.push('/parent'),
+              ),
+            ),
+          ],
+          if (kDebugMode || service.isCreatorOrAdmin) ...[
+            const SizedBox(height: 12),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.swap_horiz_rounded,
+                    color: AppColors.primary),
+                title: const Text('Changer de profil / Mode Testeur'),
+                subtitle:
+                    const Text('Basculer entre Élève, Enseignant et Parent'),
+                trailing:
+                    const Icon(Icons.arrow_forward_ios_rounded, size: 18),
+                onTap: () => context.push('/role-selection'),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
 
           // Section Informations Légales & Conformité APDPVP
@@ -270,14 +331,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
           Card(
             elevation: 1,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.auto_awesome_rounded, color: Colors.amber),
+                  leading: const Icon(Icons.auto_awesome_rounded,
+                      color: Colors.amber),
                   title: const Text('Manifeste & Vision EduPocket'),
-                  subtitle: const Text('Démocratiser le savoir & valoriser l\'enseignant'),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                  subtitle: const Text(
+                      'Démocratiser le savoir & valoriser l\'enseignant'),
+                  trailing:
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                   onTap: () => LegalDocumentViewerScreen.show(
                     context,
                     title: 'Manifeste & Vision Fondatrice',
@@ -286,10 +351,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.gavel_rounded, color: AppColors.primary),
+                  leading:
+                      const Icon(Icons.gavel_rounded, color: AppColors.primary),
                   title: const Text('Mentions Légales & Charte Éthique'),
-                  subtitle: const Text('Éditeur, hébergement et charte IA ALECKSE'),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                  subtitle:
+                      const Text('Éditeur, hébergement et charte IA ALECKSE'),
+                  trailing:
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                   onTap: () => LegalDocumentViewerScreen.show(
                     context,
                     title: 'Mentions Légales & Charte Éthique',
@@ -298,10 +366,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.privacy_tip_outlined, color: AppColors.primary),
+                  leading: const Icon(Icons.privacy_tip_outlined,
+                      color: AppColors.primary),
                   title: const Text('Politique de Confidentialité'),
-                  subtitle: const Text('Protection des mineurs & conformité APDPVP'),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                  subtitle:
+                      const Text('Protection des mineurs & conformité APDPVP'),
+                  trailing:
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                   onTap: () => LegalDocumentViewerScreen.show(
                     context,
                     title: 'Politique de Confidentialité',
@@ -310,10 +381,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.description_outlined, color: AppColors.primary),
+                  leading: const Icon(Icons.description_outlined,
+                      color: AppColors.primary),
                   title: const Text('Conditions Générales (CGU / CGV)'),
-                  subtitle: const Text('Modalités d\'accès et règles de la plateforme'),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                  subtitle: const Text(
+                      'Modalités d\'accès et règles de la plateforme'),
+                  trailing:
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                   onTap: () => LegalDocumentViewerScreen.show(
                     context,
                     title: 'Conditions Générales (CGU / CGV)',
@@ -343,7 +417,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 builder: (dialogCtx) => AlertDialog(
                   title: const Text(
                     'Supprimer mon compte ?',
-                    style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: Colors.red, fontWeight: FontWeight.bold),
                   ),
                   content: const Text(
                     'Cette opération est irréversible. Vos données personnelles, vos progressions et vos liaisons seront définitivement effacées conformément à la réglementation APDPVP et aux règles de Google Play.',
@@ -364,13 +439,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         if (context.mounted) {
                           if (success) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Compte et données supprimés.')),
+                              const SnackBar(
+                                  content:
+                                      Text('Compte et données supprimés.')),
                             );
                             context.go('/welcome');
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('Erreur lors de la suppression du compte.'),
+                                content: Text(
+                                    'Erreur lors de la suppression du compte.'),
                                 backgroundColor: Colors.red,
                               ),
                             );
@@ -383,7 +461,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               );
             },
-            icon: const Icon(Icons.delete_forever_rounded, color: Colors.red, size: 20),
+            icon: const Icon(Icons.delete_forever_rounded,
+                color: Colors.red, size: 20),
             label: const Text(
               'Supprimer mon compte et mes données',
               style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600),
@@ -414,4 +493,3 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 }
-

@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'core/theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await dotenv.load(fileName: ".env");
+  const definedUrl = String.fromEnvironment('SUPABASE_URL');
+  const definedAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
-  // Initialisation de Supabase avec les clés du .env
+  final supabaseUrl = definedUrl.isNotEmpty
+      ? definedUrl
+      : 'https://kxrhospwjcplqvopmsxf.supabase.co';
+  final supabaseAnonKey = definedAnonKey.isNotEmpty
+      ? definedAnonKey
+      : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4cmhvc3B3amNwbHF2b3Btc3hmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxNTA3NDAsImV4cCI6MjEwMzcyNjc0MH0.VLhfAZGKYVrx1cMgZuZ9Awrg71hW75RjrjM_drmcD0M';
+
   await Supabase.initialize(
-    url: dotenv.env['SUPABASE_URL'] ?? 'https://votre-projet.supabase.co',
-    anonKey: dotenv.env['SUPABASE_ANON_KEY'] ?? 'votre-anon-key',
+    url: supabaseUrl,
+    publishableKey: supabaseAnonKey,
   );
 
   runApp(
@@ -25,12 +31,12 @@ Future<void> main() async {
 }
 
 class PhiloPocketApp extends StatelessWidget {
-  const PhiloPocketApp({Key? key}) : super(key: key);
+  const PhiloPocketApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Philo Pocket',
+      title: 'EduPocket',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+import '../services/supabase_service.dart';
 import '../../screens/onboarding/welcome_screen.dart';
 import '../../screens/onboarding/aleckse_screen.dart';
 import '../../screens/auth/auth_screen.dart';
@@ -22,12 +24,133 @@ import '../../screens/tp/tp_screen.dart';
 import '../../screens/citations/citations_screen.dart';
 import '../../screens/parent/rapport_detaille_screen.dart';
 import '../../screens/resources/ipn_resources_screen.dart';
+import '../../screens/resources/library_screen.dart';
 import '../../screens/onboarding/general_intro_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
+import '../../screens/dashboard/orientation_screen.dart';
+import '../../screens/revision/rituel_du_soir_screen.dart';
+
+const Set<String> _publicRoutes = {
+  '/',
+  '/welcome',
+  '/aleckse',
+  '/general-intro',
+  '/auth',
+  '/teacher-partner',
+};
+
+const Set<String> _teacherOnlyRoutes = {
+  '/grading',
+};
+
+const Set<String> _parentOnlyRoutes = {
+  '/parent',
+  '/rapport',
+};
+
+const String _roleSelectionRoute = '/role-selection';
+
+const Set<String> _roleRestrictedRoutes = {
+  ..._teacherOnlyRoutes,
+  ..._parentOnlyRoutes,
+  _roleSelectionRoute,
+};
+
+const Set<String> _teacherAuthorizedRoles = {
+  'enseignant',
+  'professeur',
+  'admin',
+  'superadmin',
+  'concepteur',
+};
+
+const Set<String> _parentAuthorizedRoles = {
+  'parent',
+  'admin',
+  'superadmin',
+  'concepteur',
+};
+
+/// Évalue si l'accès à [location] est autorisé selon l'état d'authentification
+/// et le rôle utilisateur. Renvoie `null` si l'accès est autorisé, ou la route
+/// de redirection sinon.
+String? resolveAuthorizedRoute({
+  required String location,
+  required bool isAuthenticated,
+  required String? userRole,
+  required bool isCreatorOrAdmin,
+  required bool isDebugMode,
+}) {
+  if (_publicRoutes.contains(location)) {
+    return null;
+  }
+  if (!isAuthenticated) {
+    return '/auth';
+  }
+
+  final normalizedRole = userRole?.trim().toLowerCase() ?? '';
+
+  if (_teacherOnlyRoutes.contains(location)) {
+    if (isCreatorOrAdmin || _teacherAuthorizedRoles.contains(normalizedRole)) {
+      return null;
+    }
+    return '/main';
+  }
+
+  if (_parentOnlyRoutes.contains(location)) {
+    if (isCreatorOrAdmin || _parentAuthorizedRoles.contains(normalizedRole)) {
+      return null;
+    }
+    return '/main';
+  }
+
+  if (location == _roleSelectionRoute) {
+    // Autorisé uniquement lors de l'onboarding initial (rôle non encore défini),
+    // en mode debug, ou pour un compte créateur/admin.
+    if (normalizedRole.isEmpty || isCreatorOrAdmin || isDebugMode) {
+      return null;
+    }
+    return normalizedRole == 'parent' ? '/parent' : '/main';
+  }
+
+  return null;
+}
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/welcome',
+  redirect: (context, state) async {
+    final location = state.matchedLocation;
+    if (_publicRoutes.contains(location)) {
+      return null;
+    }
+
+    final supabase = SupabaseService();
+    if (!supabase.isAuthenticated) {
+      return '/auth';
+    }
+
+    if (!_roleRestrictedRoutes.contains(location)) {
+      return null;
+    }
+
+    final role = await supabase.getCurrentUserRole();
+    return resolveAuthorizedRoute(
+      location: location,
+      isAuthenticated: true,
+      userRole: role,
+      isCreatorOrAdmin: supabase.isCreatorOrAdmin,
+      isDebugMode: kDebugMode,
+    );
+  },
   routes: [
+    GoRoute(
+      path: '/rituel-du-soir',
+      builder: (context, state) => const RituelDuSoirScreen(),
+    ),
+    GoRoute(
+      path: '/orientation',
+      builder: (context, state) => const OrientationScreen(),
+    ),
     GoRoute(
       path: '/grading',
       builder: (context, state) => const TeacherGradingScreen(),
@@ -99,7 +222,16 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/cours',
-      builder: (context, state) => const CoursScreen(),
+      builder: (context, state) {
+        final discipline = state.uri.queryParameters['discipline'];
+        final niveau = state.uri.queryParameters['niveau'];
+        final pole = state.uri.queryParameters['pole'];
+        return CoursScreen(
+          initialDiscipline: discipline,
+          initialNiveau: niveau,
+          initialPole: pole,
+        );
+      },
     ),
     GoRoute(
       path: '/course-detail',
@@ -112,7 +244,10 @@ final GoRouter appRouter = GoRouter(
       path: '/course-viewer',
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'] ?? 'Notion';
-        return CourseViewerScreen(notion: notion);
+        final discipline = state.uri.queryParameters['discipline'];
+        final niveau = state.uri.queryParameters['niveau'];
+        return CourseViewerScreen(
+            notion: notion, discipline: discipline, niveau: niveau);
       },
     ),
     GoRoute(
@@ -126,7 +261,8 @@ final GoRouter appRouter = GoRouter(
       path: '/quiz',
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'];
-        return QuizScreen(notion: notion);
+        final discipline = state.uri.queryParameters['discipline'];
+        return QuizScreen(notion: notion, discipline: discipline);
       },
     ),
     GoRoute(
@@ -150,12 +286,37 @@ final GoRouter appRouter = GoRouter(
         final childData = state.extra as Map<String, dynamic>?;
         return RapportDetailleScreen(childData: childData);
       },
+    ),    GoRoute(
+      path: '/bibliotheque',
+      builder: (context, state) {
+        final cycle = state.uri.queryParameters['cycle'];
+        final discipline = state.uri.queryParameters['discipline'];
+        return LibraryScreen(
+          initialCycle: cycle,
+          initialDiscipline: discipline,
+        );
+      },
     ),
+    GoRoute(
+      path: '/library',
+      builder: (context, state) {
+        final cycle = state.uri.queryParameters['cycle'];
+        final discipline = state.uri.queryParameters['discipline'];
+        return LibraryScreen(
+          initialCycle: cycle,
+          initialDiscipline: discipline,
+        );
+      },
+    ),
+
     GoRoute(
       path: '/ipn',
       builder: (context, state) {
-        final category = state.extra as String? ?? state.uri.queryParameters['category'];
-        return IpnResourcesScreen(initialCategory: category);
+        final category =
+            state.extra as String? ?? state.uri.queryParameters['category'];
+        final order = state.uri.queryParameters['order'];
+        return IpnResourcesScreen(
+            initialCategory: category, initialOrder: order);
       },
     ),
     GoRoute(

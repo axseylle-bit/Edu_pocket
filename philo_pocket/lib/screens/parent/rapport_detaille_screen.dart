@@ -4,7 +4,7 @@ import '../../core/constants/app_colors.dart';
 class RapportDetailleScreen extends StatelessWidget {
   final Map<String, dynamic>? childData;
 
-  const RapportDetailleScreen({Key? key, this.childData}) : super(key: key);
+  const RapportDetailleScreen({super.key, this.childData});
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +97,7 @@ class RapportDetailleScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withOpacity(0.2),
+            color: AppColors.primary.withValues(alpha: 0.2),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -134,7 +134,7 @@ class RapportDetailleScreen extends StatelessWidget {
                 Text(
                   '$niveau $serie • Lycée National Léon Mba',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.85),
+                    color: Colors.white.withValues(alpha: 0.85),
                     fontSize: 13,
                   ),
                 ),
@@ -249,20 +249,20 @@ class RapportDetailleScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFDF6E2), // Fond ivoire doux
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.accent.withOpacity(0.4)),
+        border: Border.all(color: AppColors.accent.withValues(alpha: 0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          const Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 16,
                 backgroundColor: AppColors.accent,
                 child: Icon(Icons.psychology_rounded, color: Colors.white, size: 20),
               ),
-              const SizedBox(width: 10),
-              const Text(
+              SizedBox(width: 10),
+              Text(
                 'L\'analyse d\'ALECKSE (Professeure IA)',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
@@ -390,7 +390,7 @@ class RapportDetailleScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 16,
-                      backgroundColor: (eval['color'] as Color).withOpacity(0.12),
+                      backgroundColor: (eval['color'] as Color).withValues(alpha: 0.12),
                       child: Icon(Icons.check_rounded, color: eval['color'] as Color, size: 18),
                     ),
                     const SizedBox(width: 12),

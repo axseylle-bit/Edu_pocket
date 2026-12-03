@@ -1,28 +1,148 @@
 import 'package:flutter/material.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'dart:convert';
+
+import 'package:pdfrx/pdfrx.dart';
+
 import '../legal/legal_document_viewer_screen.dart';
+
 import '../../core/constants/app_colors.dart';
 
 class IpnResourcesScreen extends StatefulWidget {
   final String? initialCategory;
+  final String? initialOrder;
 
-  const IpnResourcesScreen({super.key, this.initialCategory});
+  const IpnResourcesScreen(
+      {super.key, this.initialCategory, this.initialOrder});
 
   @override
   State<IpnResourcesScreen> createState() => _IpnResourcesScreenState();
 }
 
-class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTickerProviderStateMixin {
+class _IpnResourcesScreenState extends State<IpnResourcesScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
+
   final TextEditingController _searchController = TextEditingController();
+
   String _searchQuery = '';
+  List<Map<String, dynamic>> _remoteEducationDocs = [];
+  String? _remoteDocsError;
+  String _selectedOrder = 'general';
+
+  List<Map<String, dynamic>> get _visibleCategories => _categories
+      .where((category) => category['order'] == _selectedOrder)
+      .toList();
 
   final List<Map<String, dynamic>> _categories = const [
     {
+      'name': 'Français & Lettres',
+      'order': 'general',
+      'icon': Icons.menu_book_rounded,
+      'color': Color(0xFFE65100),
+      'docs': [
+        {
+          'title': 'Proposition de progressions APC — 6e, 5e, 4e et 3e',
+          'path':
+              'assets/ipn/francais/IPN_GABON_FRANCAIS_PROGRESSIONS_COLLEGE.pdf',
+          'type': 'pdf',
+          'desc':
+              'Proposition de progressions APC pour le premier cycle. Document transmis par l’équipe.',
+        },
+        {
+          'title': 'Progressions du second cycle — 2023-2024',
+          'path':
+              'assets/ipn/francais/IPN_GABON_FRANCAIS_PROGRESSIONS_LYCEE.pdf',
+          'type': 'pdf',
+          'desc':
+              'Progressions de Français du second cycle, année scolaire 2023-2024.',
+        },
+        {
+          'title': 'Français — Chaîne intégrale des programmes',
+          'path':
+              'assets/ipn/francais/IPN_GABON_FRANCAIS_SYNTHESE_NATIONALE.pdf',
+          'type': 'pdf',
+          'desc':
+              'Document de synthèse sur les programmes intégrés du collège et du lycée.',
+        },
+        {
+          'title': 'TDR curricula — Document de travail',
+          'path':
+              'assets/ipn/francais/IPN_GABON_FRANCAIS_TDR_SEMINAIRE_NATIONAL.pdf',
+          'type': 'pdf',
+          'desc':
+              'Termes de référence des curricula transmis comme document de travail.',
+        },
+      ],
+    },
+    {
       'name': 'Mathématiques',
+      'order': 'general',
       'icon': Icons.calculate_rounded,
       'color': Color(0xFF1E88E5),
       'docs': [
+        {
+          'title': 'Doc 2 — Référentiel des Objectifs & Compétences Clés (APC)',
+          'path':
+              'assets/ipn/maths/referentiel_objectifs_apprentissage_competences.md',
+          'type': 'md',
+          'desc':
+              'Les 5 compétences transversales, savoirs & savoir-faire par cycle',
+        },
+        {
+          'title': 'Doc 3 — Didactique de la Classe & Fiches de TD (APC)',
+          'path': 'assets/ipn/maths/didactique_fiches_pedagogiques_et_td.md',
+          'type': 'md',
+          'desc':
+              'Canevas de fiche de cours en 4 moments & TD graduel 3 niveaux',
+        },
+        {
+          'title':
+              'Doc 4 — Confection, Harmonisation & Remédiation des Épreuves',
+          'path':
+              'assets/ipn/maths/confection_epreuves_harmonisation_remediation.md',
+          'type': 'md',
+          'desc':
+              'Tableau de spécification, tolérances d\'harmonisation & grille C1-C4',
+        },
+        {
+          'title': 'Doc 1 — Progressions Pédagogiques & Horaires Officiels',
+          'path': 'assets/ipn/maths/progressions_paliers_horaires_officiels.md',
+          'type': 'md',
+          'desc':
+              'Grille horaire hebdomadaire, coefficients & découpage trimestriel',
+        },
+        {
+          'title': 'Doc 2 Officiel (PDF) — Objectifs & Compétences APC',
+          'path':
+              'assets/ipn/maths/IPN_GABON_MATHS_2_OBJECTIFS_ET_REFERENTIEL_COMPETENCES.pdf',
+          'type': 'pdf',
+          'desc': 'Document officiel IPN / IGS sous format ministériel',
+        },
+        {
+          'title': 'Doc 3 Officiel (PDF) — Fiches Pédagogiques & TD',
+          'path':
+              'assets/ipn/maths/IPN_GABON_MATHS_3_FICHES_PEDAGOGIQUES_ET_TD.pdf',
+          'type': 'pdf',
+          'desc': 'Modèle didactique officiel IPN pour séances et TD',
+        },
+        {
+          'title':
+              'Doc 4 Officiel (PDF) — Confection, Correction & Harmonisation',
+          'path':
+              'assets/ipn/maths/IPN_GABON_MATHS_4_CONFECTION_EPREUVES_CORRECTION_ET_HARMONISATION.pdf',
+          'type': 'pdf',
+          'desc':
+              'Matrice docimologique, protocole d\'harmonisation BEPC / Bac',
+        },
+        {
+          'title': 'Doc 1 Officiel (PDF) — Progressions & Volumes Horaires',
+          'path':
+              'assets/ipn/maths/IPN_GABON_MATHS_1_PROGRESSIONS_ET_HORAIRES.pdf',
+          'type': 'pdf',
+          'desc': 'Horaires hebdomadaires et découpage trimestriel national',
+        },
         {
           'title': 'Terminale A1 & B — Progression Nationale 2026-2027',
           'path': 'assets/ipn/maths/progression_tle_a1_b.md',
@@ -34,6 +154,18 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
           'path': 'assets/ipn/maths/progression_1ere_s_si.md',
           'type': 'md',
           'desc': 'Séries scientifiques et industrielles',
+        },
+        {
+          'title': '1ère A1 & B — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_1ere_a1_b.md',
+          'type': 'md',
+          'desc': 'Séries littéraires et économiques',
+        },
+        {
+          'title': '1ère A2 — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_1ere_a2.md',
+          'type': 'md',
+          'desc': 'Série littéraire & langues vivantes',
         },
         {
           'title': '2nde S & STI — Progression Nationale 2026-2027',
@@ -87,9 +219,42 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
     },
     {
       'name': 'Physique-Chimie',
+      'order': 'general',
       'icon': Icons.science_rounded,
       'color': Color(0xFF00897B),
       'docs': [
+        {
+          'title': 'Doc 2 — Référentiel des Objectifs d\'Apprentissage (APC)',
+          'path':
+              'assets/ipn/physique_chimie/referentiel_objectifs_apprentissage.md',
+          'type': 'md',
+          'desc': 'Savoirs, savoir-faire et compétences clés Collège & Lycée',
+        },
+        {
+          'title': 'Doc 3 — Méthodologie Fiches Pédagogiques & TP (APC)',
+          'path':
+              'assets/ipn/physique_chimie/methodologie_fiches_pedagogiques_tp.md',
+          'type': 'md',
+          'desc':
+              'Canevas 4 colonnes et protocole officiel de Travaux Pratiques',
+        },
+        {
+          'title': 'Doc 4 — Évaluation Critériée & Situations d\'Intégration',
+          'path':
+              'assets/ipn/physique_chimie/evaluation_criteriee_situations_integration.md',
+          'type': 'md',
+          'desc':
+              'Critères C1-C4, barème type et typologie des situations d\'intégration',
+        },
+        {
+          'title':
+              'Doc 5 — Confection, Harmonisation & Remédiation des Épreuves',
+          'path':
+              'assets/ipn/physique_chimie/confection_correction_harmonisation_remediation.md',
+          'type': 'md',
+          'desc':
+              'Matrice taxonomique, tolérances BEPC/Bac et fiche de remédiation',
+        },
         {
           'title': 'Terminale D — Progression Nationale 2026-2027',
           'path': 'assets/ipn/physique_chimie/progression_tle_d.md',
@@ -141,20 +306,128 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
       ],
     },
     {
-      'name': 'Français & Lettres',
-      'icon': Icons.menu_book_rounded,
-      'color': Color(0xFFE65100),
+      'name': 'Sciences de la Vie et de la Terre (SVT)',
+      'order': 'general',
+      'icon': Icons.biotech_rounded,
+      'color': Color(0xFF2E7D32),
       'docs': [
         {
-          'title': 'Progressions Collège (6e, 5e, 4e, 3e) — Français',
-          'path': 'assets/ipn/francais/progression_college.md',
+          'title': 'Doc 1 Officiel (PDF) — Progressions & Volumes Horaires',
+          'path': 'assets/ipn/svt/IPN_GABON_SVT_1_PROGRESSIONS_ET_HORAIRES.pdf',
+          'type': 'pdf',
+          'desc':
+              'Horaires hebdomadaires et découpage trimestriel national (6e à Tle)',
+        },
+        {
+          'title': 'Doc 2 Officiel (PDF) — Objectifs & Compétences APC',
+          'path':
+              'assets/ipn/svt/IPN_GABON_SVT_2_OBJECTIFS_ET_REFERENTIEL_COMPETENCES.pdf',
+          'type': 'pdf',
+          'desc':
+              'Référentiel des compétences et savoirs exigibles Collège & Lycée',
+        },
+        {
+          'title':
+              'Doc 3 Officiel (PDF) — Fiches Pédagogiques & TP Laboratoire',
+          'path':
+              'assets/ipn/svt/IPN_GABON_SVT_3_FICHES_PEDAGOGIQUES_ET_TP.pdf',
+          'type': 'pdf',
+          'desc':
+              'Modèle officiel IPN de déroulement de séance et travaux pratiques',
+        },
+        {
+          'title':
+              'Doc 4 Officiel (PDF) — Confection, Harmonisation & Remédiation',
+          'path':
+              'assets/ipn/svt/IPN_GABON_SVT_4_CONFECTION_EPREUVES_CORRECTION_ET_HARMONISATION.pdf',
+          'type': 'pdf',
+          'desc':
+              'Matrices docimologiques, protocoles jurys BEPC et Baccalauréat D/C',
+        },
+        {
+          'title': 'Doc 1 — Progressions Pédagogiques & Horaires Officiels',
+          'path': 'assets/ipn/svt/progressions_paliers_horaires_officiels.md',
           'type': 'md',
-          'desc': 'Programme intégral IPN des 4 niveaux du collège (94 Ko)',
+          'desc':
+              'Découpage par trimestre et grilles officielles des horaires et coefficients',
+        },
+        {
+          'title': 'Doc 2 — Référentiel des Objectifs & Compétences Clés (APC)',
+          'path':
+              'assets/ipn/svt/referentiel_objectifs_apprentissage_competences.md',
+          'type': 'md',
+          'desc':
+              'Compétences méthodologiques, savoirs et démarches d\'investigation',
+        },
+        {
+          'title': 'Doc 3 — Didactique de la Classe & Travaux Pratiques (TP)',
+          'path': 'assets/ipn/svt/didactique_fiches_pedagogiques_et_tp.md',
+          'type': 'md',
+          'desc':
+              'Canevas de fiche pédagogique et normes du dessin d\'observation',
+        },
+        {
+          'title':
+              'Doc 4 — Confection, Harmonisation & Remédiation des Épreuves',
+          'path':
+              'assets/ipn/svt/confection_epreuves_harmonisation_remediation.md',
+          'type': 'md',
+          'desc':
+              'Tableaux de spécification BEPC/Bac et grille critériée C1-C4',
+        },
+        {
+          'title': 'Terminale D — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/svt/progression_tle_d.md',
+          'type': 'md',
+          'desc':
+              'Baccalauréat Scientifique D (Génétique, Immunologie, Neurobiologie)',
+        },
+        {
+          'title': '1ère D — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/svt/progression_1ere_d.md',
+          'type': 'md',
+          'desc':
+              'Lycée Scientifique (Communications nerveuse et hormonale, Magmatisme)',
+        },
+        {
+          'title': '2nde S — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/svt/progression_2nde_s.md',
+          'type': 'md',
+          'desc':
+              'Biologie cellulaire, métabolisme, roches et écosystèmes gabonais',
+        },
+        {
+          'title': '3ème — Progression Annuelle BEPC',
+          'path': 'assets/ipn/svt/progression_3eme.md',
+          'type': 'md',
+          'desc':
+              'Tectonique des plaques, reproduction humaine/ESSR et génétique',
+        },
+        {
+          'title': '4ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/svt/progression_4eme.md',
+          'type': 'md',
+          'desc': 'Séismes, volcanisme, reproduction et système immunitaire',
+        },
+        {
+          'title': '5ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/svt/progression_5eme.md',
+          'type': 'md',
+          'desc':
+              'Respiration des êtres vivants, digestion et géologie de surface',
+        },
+        {
+          'title': '6ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/svt/progression_6eme.md',
+          'type': 'md',
+          'desc':
+              'Écosystèmes du Gabon, respiration, nutrition végétale et roches',
         },
       ],
     },
     {
       'name': 'S.E.S (Économie)',
+      'order': 'general',
       'icon': Icons.trending_up_rounded,
       'color': Color(0xFF0288D1),
       'docs': [
@@ -179,7 +452,15 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
       ],
     },
     {
+      'name': 'Arts, culture & EPS',
+      'order': 'general',
+      'icon': Icons.palette_rounded,
+      'color': Color(0xFF7B1FA2),
+      'docs': <Map<String, dynamic>>[],
+    },
+    {
       'name': 'Philosophie & IPN',
+      'order': 'general',
       'icon': Icons.local_fire_department_rounded,
       'color': AppColors.primary,
       'docs': [
@@ -223,6 +504,7 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
     },
     {
       'name': 'Série STMG (Gestion)',
+      'order': 'technique',
       'icon': Icons.business_center_rounded,
       'color': Color(0xFF6A1B9A),
       'docs': [
@@ -230,18 +512,22 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
           'title': '1ère STMG — Programme Intégral Tronc Commun (2024-2026)',
           'path': 'assets/ipn/stmg/programme_1ere_stmg.md',
           'type': 'md',
-          'desc': 'SGDN (8h), Économie, Droit, Management, Maths, CMC, Philo, Langues, Arts',
+          'desc':
+              'SGDN (8h), Économie, Droit, Management, Maths, CMC, Philo, Langues, Arts',
         },
         {
-          'title': 'Terminale STMG — Épreuve Orale & Projet de Gestion Officiel',
+          'title':
+              'Terminale STMG — Épreuve Orale & Projet de Gestion Officiel',
           'path': 'assets/ipn/stmg/epreuve_projet_gestion_stmg.md',
           'type': 'md',
-          'desc': 'Guide officiel IPN, plan 15-20 pages, fiche de suivi et grille de notation /20',
+          'desc':
+              'Guide officiel IPN, plan 15-20 pages, fiche de suivi et grille de notation /20',
         },
       ],
     },
     {
-      'name': 'Bac Pro TGA',
+      'name': 'Bac Pro & TGA',
+      'order': 'technique',
       'icon': Icons.work_outline_rounded,
       'color': Color(0xFFC2185B),
       'docs': [
@@ -249,36 +535,84 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
           'title': 'Bac Pro TGA — Référentiels & Progression (2nde, 1ère, Tle)',
           'path': 'assets/ipn/bac_pro/progression_bac_pro_tga.md',
           'type': 'md',
-          'desc': 'Les 4 pôles, grille horaire, 16 semaines de stages, épreuves et philo adaptée',
+          'desc':
+              'Les 4 pôles, grille horaire, 16 semaines de stages, épreuves et philo adaptée',
         },
       ],
+    },
+    {
+      'name': 'Autres filières techniques & professionnelles',
+      'order': 'technique',
+      'icon': Icons.precision_manufacturing_rounded,
+      'color': Color(0xFF1E3A8A),
+      'docs': <Map<String, dynamic>>[],
     },
   ];
 
   @override
   void initState() {
     super.initState();
+
     int initialIdx = 0;
+    if (widget.initialOrder == 'technique') _selectedOrder = 'technique';
+
     if (widget.initialCategory != null) {
       final found = _categories.indexWhere(
-        (c) => (c['name'] as String).toLowerCase().contains(widget.initialCategory!.toLowerCase()),
+        (c) => (c['name'] as String)
+            .toLowerCase()
+            .contains(widget.initialCategory!.toLowerCase()),
       );
-      if (found != -1) initialIdx = found;
+
+      if (found != -1) {
+        _selectedOrder = _categories[found]['order'] as String;
+        initialIdx = _categories
+            .where((category) => category['order'] == _selectedOrder)
+            .toList()
+            .indexWhere(
+                (category) => category['name'] == _categories[found]['name']);
+      }
     }
-    _tabController = TabController(length: _categories.length, vsync: this, initialIndex: initialIdx);
+
+    _tabController = TabController(
+        length: _visibleCategories.length,
+        vsync: this,
+        initialIndex: initialIdx);
+    _loadRemoteEducationDocuments();
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+
     _tabController.dispose();
+
     super.dispose();
   }
 
   void _openDocument(BuildContext context, Map<String, dynamic> doc) {
     final title = doc['title'] as String;
+
     final path = doc['path'] as String;
+
     final type = doc['type'] as String;
+
+    if (doc['remote'] == true) {
+      final storagePath = doc['storagePath'] as String;
+      if (type == 'pdf') {
+        Navigator.of(context).push(MaterialPageRoute(
+          builder: (context) =>
+              PdfViewerScreen(title: title, pdfPath: path, isNetwork: true),
+        ));
+      } else {
+        Navigator.of(context).push(MaterialPageRoute(
+          builder: (context) => RemoteTextDocumentScreen(
+            title: title,
+            storagePath: storagePath,
+          ),
+        ));
+      }
+      return;
+    }
 
     if (type == 'pdf') {
       Navigator.of(context).push(
@@ -291,30 +625,171 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
     }
   }
 
+  String _documentCategoryForSubject(String? subject) {
+    switch ((subject ?? '').trim().toLowerCase()) {
+      case 'francais':
+      case 'français':
+      case 'anglais':
+      case 'espagnol':
+      case 'allemand':
+      case 'litterature':
+        return 'Français & Lettres';
+      case 'maths':
+      case 'mathematiques':
+      case 'mathématiques':
+        return 'Mathématiques';
+      case 'physique_chimie':
+      case 'physique-chimie':
+        return 'Physique-Chimie';
+      case 'svt':
+        return 'Sciences de la Vie et de la Terre (SVT)';
+      case 'ses':
+      case 'economie':
+      case 'économie':
+      case 'histoire_geo':
+      case 'histoire-géographie':
+        return 'S.E.S (Économie)';
+      case 'philo':
+      case 'philosophie':
+        return 'Philosophie & IPN';
+      case 'eps':
+      case 'education_physique':
+      case 'éducation physique':
+      case 'arts_sport':
+      case 'arts_plastiques':
+      case 'arts plastiques':
+      case 'dessin':
+      case 'musique':
+      case 'theatre':
+      case 'théâtre':
+      case 'art_dramatique':
+      case 'art dramatique':
+        return 'Arts, culture & EPS';
+      case 'stmg':
+        return 'Série STMG (Gestion)';
+      case 'bac_pro':
+      case 'bac pro':
+      case 'tga':
+        return 'Bac Pro & TGA';
+      default:
+        return 'Autres filières techniques & professionnelles';
+    }
+  }
+
+  Future<void> _loadRemoteEducationDocuments() async {
+    try {
+      final rows = await Supabase.instance.client
+          .from('education_documents')
+          .select(
+              'title, description, subject, level, category, file_name, storage_path, mime_type')
+          .eq('is_active', true)
+          .order('updated_at', ascending: false);
+      final documents = rows.map<Map<String, dynamic>>((row) {
+        final path = row['storage_path'] as String;
+        final mime = row['mime_type'] as String? ?? '';
+        final isPdf = mime == 'application/pdf' ||
+            (row['file_name'] as String? ?? '').toLowerCase().endsWith('.pdf');
+        return {
+          'title': row['title'] as String? ??
+              row['file_name'] as String? ??
+              'Document pédagogique',
+          'desc': [row['description'], row['level'], row['category']]
+              .whereType<String>()
+              .where((part) => part.isNotEmpty)
+              .join(' · '),
+          'path': Supabase.instance.client.storage
+              .from('education-documents')
+              .getPublicUrl(path),
+          'storagePath': path,
+          'type': isPdf ? 'pdf' : 'md',
+          'remote': true,
+          'categoryName':
+              _documentCategoryForSubject(row['subject'] as String?),
+        };
+      }).toList();
+      if (mounted) {
+        setState(() {
+          _remoteEducationDocs = documents;
+          _remoteDocsError = null;
+        });
+      }
+    } catch (e) {
+      debugPrint('Chargement des documents Supabase : $e');
+      if (mounted) {
+        setState(() => _remoteDocsError =
+            'Les documents ajoutés par l’administration ne sont pas disponibles pour le moment.');
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Bibliothèque des Progressions & IPN'),
         centerTitle: true,
-        bottom: TabBar(
-          controller: _tabController,
-          isScrollable: true,
-          indicatorColor: AppColors.primary,
-          labelColor: AppColors.primary,
-          unselectedLabelColor: Colors.black54,
-          labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-          tabs: _categories.map((cat) {
-            return Tab(
-              icon: Icon(cat['icon'] as IconData, size: 20),
-              text: cat['name'] as String,
-            );
-          }).toList(),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(130),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                child: SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(
+                      value: 'general',
+                      label: Text('Général'),
+                      icon: Icon(Icons.school_rounded),
+                    ),
+                    ButtonSegment(
+                      value: 'technique',
+                      label: Text('Technique & Pro'),
+                      icon: Icon(Icons.precision_manufacturing_rounded),
+                    ),
+                  ],
+                  selected: {_selectedOrder},
+                  onSelectionChanged: (selection) {
+                    final newOrder = selection.first;
+                    if (newOrder == _selectedOrder) return;
+                    final newCategories = _categories
+                        .where((category) => category['order'] == newOrder)
+                        .toList();
+                    final oldController = _tabController;
+                    setState(() {
+                      _selectedOrder = newOrder;
+                      _tabController = TabController(
+                        length: newCategories.length,
+                        vsync: this,
+                      );
+                    });
+                    oldController.dispose();
+                  },
+                ),
+              ),
+              TabBar(
+                controller: _tabController,
+                isScrollable: true,
+                indicatorColor: AppColors.primary,
+                labelColor: AppColors.primary,
+                unselectedLabelColor: Colors.black54,
+                labelStyle:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                tabs: _visibleCategories.map((cat) {
+                  return Tab(
+                    icon: Icon(cat['icon'] as IconData, size: 20),
+                    text: cat['name'] as String,
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
         ),
       ),
       body: Column(
         children: [
           // Barre de recherche instantanée
+
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
             child: TextField(
@@ -322,17 +797,20 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
               decoration: InputDecoration(
                 hintText: 'Rechercher un programme, épreuve, chapitre...',
                 hintStyle: const TextStyle(fontSize: 13, color: Colors.black45),
-                prefixIcon: const Icon(Icons.search_rounded, size: 20, color: AppColors.primary),
+                prefixIcon: const Icon(Icons.search_rounded,
+                    size: 20, color: AppColors.primary),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear_rounded, size: 18),
                         onPressed: () {
                           _searchController.clear();
+
                           setState(() => _searchQuery = '');
                         },
                       )
                     : null,
-                contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
                 filled: true,
                 fillColor: Colors.grey.shade100,
                 border: OutlineInputBorder(
@@ -340,21 +818,32 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
                   borderSide: BorderSide.none,
                 ),
               ),
-              onChanged: (val) => setState(() => _searchQuery = val.trim().toLowerCase()),
+              onChanged: (val) =>
+                  setState(() => _searchQuery = val.trim().toLowerCase()),
             ),
           ),
+
           Expanded(
             child: TabBarView(
               controller: _tabController,
-              children: _categories.map((cat) {
-                final List<Map<String, dynamic>> allDocs = cat['docs'] as List<Map<String, dynamic>>;
+              children: _visibleCategories.map((cat) {
+                final List<Map<String, dynamic>> allDocs =
+                    List<Map<String, dynamic>>.from(
+                        cat['docs'] as List<Map<String, dynamic>>);
+                allDocs.addAll(_remoteEducationDocs
+                    .where((doc) => doc['categoryName'] == cat['name']));
+
                 final Color catColor = cat['color'] as Color;
 
                 final docs = allDocs.where((doc) {
                   if (_searchQuery.isEmpty) return true;
+
                   final title = (doc['title'] as String).toLowerCase();
-                  final desc = (doc['desc'] as String).toLowerCase();
-                  return title.contains(_searchQuery) || desc.contains(_searchQuery);
+
+                  final desc = (doc['desc'] as String? ?? '').toLowerCase();
+
+                  return title.contains(_searchQuery) ||
+                      desc.contains(_searchQuery);
                 }).toList();
 
                 if (docs.isEmpty) {
@@ -364,23 +853,29 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.search_off_rounded, size: 56, color: Colors.grey.shade400),
+                          Icon(Icons.search_off_rounded,
+                              size: 56, color: Colors.grey.shade400),
                           const SizedBox(height: 12),
                           Text(
                             'Aucun document trouvé pour "$_searchQuery"',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textDark),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                                color: AppColors.textDark),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             'Vérifiez l\'orthographe ou consultez un autre onglet.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                            style: TextStyle(
+                                fontSize: 12, color: Colors.grey.shade600),
                           ),
                           const SizedBox(height: 16),
                           OutlinedButton.icon(
                             onPressed: () {
                               _searchController.clear();
+
                               setState(() => _searchQuery = '');
                             },
                             icon: const Icon(Icons.refresh_rounded, size: 16),
@@ -395,17 +890,38 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                   children: [
+                    if (cat == _visibleCategories.first &&
+                        _remoteDocsError != null)
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                            color: Colors.orange.shade50,
+                            borderRadius: BorderRadius.circular(12)),
+                        child: Row(children: [
+                          Expanded(
+                              child: Text(_remoteDocsError!,
+                                  style: TextStyle(
+                                      color: Colors.orange.shade900))),
+                          IconButton(
+                              onPressed: _loadRemoteEducationDocuments,
+                              tooltip: 'Réessayer',
+                              icon: const Icon(Icons.refresh)),
+                        ]),
+                      ),
                     Container(
                       padding: const EdgeInsets.all(16),
                       margin: const EdgeInsets.only(bottom: 16),
                       decoration: BoxDecoration(
                         color: catColor.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: catColor.withValues(alpha: 0.2)),
+                        border:
+                            Border.all(color: catColor.withValues(alpha: 0.2)),
                       ),
                       child: Row(
                         children: [
-                          Icon(cat['icon'] as IconData, color: catColor, size: 28),
+                          Icon(cat['icon'] as IconData,
+                              color: catColor, size: 28),
                           const SizedBox(width: 14),
                           Expanded(
                             child: Column(
@@ -424,7 +940,8 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
                                   _searchQuery.isNotEmpty
                                       ? '${docs.length} document(s) correspondant(s)'
                                       : 'Référentiels pédagogiques nationaux conformes à l\'année 2026-2027.',
-                                  style: const TextStyle(fontSize: 12, color: Colors.black87),
+                                  style: const TextStyle(
+                                      fontSize: 12, color: Colors.black87),
                                 ),
                               ],
                             ),
@@ -434,33 +951,43 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
                     ),
                     ...docs.map((doc) {
                       final isPdf = doc['type'] == 'pdf';
+
                       return Card(
                         margin: const EdgeInsets.only(bottom: 12.0),
                         elevation: 1,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14)),
                         child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
                           leading: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: isPdf ? Colors.red.shade50 : catColor.withValues(alpha: 0.1),
+                              color: isPdf
+                                  ? Colors.red.shade50
+                                  : catColor.withValues(alpha: 0.1),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              isPdf ? Icons.picture_as_pdf_rounded : Icons.description_rounded,
+                              isPdf
+                                  ? Icons.picture_as_pdf_rounded
+                                  : Icons.description_rounded,
                               color: isPdf ? Colors.redAccent : catColor,
                               size: 22,
                             ),
                           ),
                           title: Text(
                             doc['title']!,
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 13.5),
                           ),
                           subtitle: Text(
                             doc['desc']!,
-                            style: const TextStyle(fontSize: 11.5, color: Colors.black54),
+                            style: const TextStyle(
+                                fontSize: 11.5, color: Colors.black54),
                           ),
-                          trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Colors.black45),
+                          trailing: const Icon(Icons.arrow_forward_ios_rounded,
+                              size: 14, color: Colors.black45),
                           onTap: () => _openDocument(context, doc),
                         ),
                       );
@@ -478,28 +1005,93 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen> with SingleTick
 
 class PdfViewerScreen extends StatelessWidget {
   final String title;
+
   final String pdfPath;
+
+  final bool isNetwork;
 
   const PdfViewerScreen({
     super.key,
     required this.title,
     required this.pdfPath,
+    this.isNetwork = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final viewerParams = PdfViewerParams(
+      errorBannerBuilder: (context, error, stackTrace, documentRef) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.picture_as_pdf_outlined,
+                    size: 48, color: Colors.redAccent),
+                const SizedBox(height: 12),
+                Text(
+                  'Impossible d\'ouvrir ce document :\n$error',
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: SfPdfViewer.asset(
-        pdfPath,
-        canShowScrollHead: true,
-        canShowScrollStatus: true,
-        onDocumentLoadFailed: (details) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-                content: Text(
-                    'Impossible d\'ouvrir ce document : ${details.error}')),
-          );
+      body: isNetwork
+          ? PdfViewer.uri(
+              Uri.parse(pdfPath),
+              params: viewerParams,
+            )
+          : PdfViewer.asset(
+              pdfPath,
+              params: viewerParams,
+            ),
+    );
+  }
+}
+
+class RemoteTextDocumentScreen extends StatelessWidget {
+  const RemoteTextDocumentScreen(
+      {super.key, required this.title, required this.storagePath});
+
+  final String title;
+  final String storagePath;
+
+  @override
+  Widget build(BuildContext context) {
+    final content = Supabase.instance.client.storage
+        .from('education-documents')
+        .download(storagePath)
+        .then((bytes) => utf8.decode(bytes));
+    return Scaffold(
+      appBar: AppBar(
+          title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      body: FutureBuilder<String>(
+        future: content,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError || !snapshot.hasData) {
+            return Center(
+                child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                'Impossible de charger ce document. Vérifie ta connexion puis réessaie.\n${snapshot.error ?? ''}',
+                textAlign: TextAlign.center,
+              ),
+            ));
+          }
+          return Markdown(
+              data: snapshot.data!,
+              padding: const EdgeInsets.all(20),
+              selectable: true);
         },
       ),
     );

@@ -1,22 +1,41 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'supabase_service.dart';
+import '../models/student_level.dart';
 
 class AiService {
   String _systemInstruction = "";
   List<Map<String, dynamic>> _chatHistory = [];
   bool _isInitialized = false;
 
-  // Plafonds officiels de requêtes IA pour protéger l'infrastructure et éviter les abus
-  static const int dailyFreeQuota = 20; // 20 questions/jour pour les comptes gratuits
-  static const int dailyPremiumQuota = 150; // 150 questions/jour pour les abonnés (protection anti-bot)
+  // Plafonds officiels de requêtes IA calibrés par palier d'offre EduPocket :
+  // - Palier Gratuit (Socrate / Archimède) : 5 questions/jour (découverte / très limité)
+  // - Palier Essentiel (Platon / 2 500 FCFA) : 40 questions/jour (champ élargi pour les TD et devoirs)
+  // - Palier Confort (Aristote / 5 000 FCFA) : 150 questions/jour (accès exhaustif & prioritaire)
+  static const int dailyFreeQuota = 5;
+  static const int dailyEssentielQuota = 40;
+  static const int dailyConfortQuota = 150;
 
-  // Clé de stockage journalière : "ai_daily_count_<userId>_YYYY-MM-DD"
+  // Clé de stockage journalière alignée sur UTC (comme consume_daily_ai_quota côté serveur)
   static String _todayKey(String userId) {
-    final now = DateTime.now();
+    final now = DateTime.now().toUtc();
     final dateStr = "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
     return "ai_daily_count_${userId}_$dateStr";
+  }
+
+  static Future<int> _getDailyLimitForCurrentUser() async {
+    final subTierStr = await SupabaseService().getStudentSubscription();
+    final tier = SubscriptionTier.fromDbValue(subTierStr);
+    switch (tier) {
+      case SubscriptionTier.confort:
+        return dailyConfortQuota;
+      case SubscriptionTier.essentiel:
+        return dailyEssentielQuota;
+      case SubscriptionTier.gratuit:
+        return dailyFreeQuota;
+    }
   }
 
   // Nombre de requêtes posées aujourd'hui
@@ -32,36 +51,86 @@ class AiService {
     final user = Supabase.instance.client.auth.currentUser;
     if (user == null) return dailyFreeQuota;
 
-    final subTier = await SupabaseService().getStudentSubscription();
-    final isPremium = subTier != 'gratuit';
-    final limit = isPremium ? dailyPremiumQuota : dailyFreeQuota;
+    final subTierStr = await SupabaseService().getStudentSubscription();
+    final tier = SubscriptionTier.fromDbValue(subTierStr);
+
+    final int limit;
+    switch (tier) {
+      case SubscriptionTier.confort:
+        limit = dailyConfortQuota;
+        break;
+      case SubscriptionTier.essentiel:
+        limit = dailyEssentielQuota;
+        break;
+      case SubscriptionTier.gratuit:
+        limit = dailyFreeQuota;
+        break;
+    }
+
     final used = await getDailyUsedQuestions();
     final remaining = limit - used;
     return remaining < 0 ? 0 : remaining;
   }
 
-  // Incrémenter le compteur de requêtes consommées
-  static Future<void> incrementDailyCount() async {
+  // Incrémenter le compteur de requêtes consommées ou synchroniser avec le serveur
+  static Future<void> incrementDailyCount({int? serverRemaining}) async {
     final user = Supabase.instance.client.auth.currentUser;
     if (user == null) return;
     final prefs = await SharedPreferences.getInstance();
     final key = _todayKey(user.id);
+    if (serverRemaining != null) {
+      final limit = await _getDailyLimitForCurrentUser();
+      final used = (limit - serverRemaining).clamp(0, limit);
+      await prefs.setInt(key, used);
+      return;
+    }
     final count = prefs.getInt(key) ?? 0;
     await prefs.setInt(key, count + 1);
   }
 
-  // Initialisation du modèle (on prépare juste les instructions)
+  // Initialisation du modèle (multi-disciplinaire selon le programme officiel gabonais)
   Future<void> init(String? methodologyId, String? contextText,
-      {String? initialModelMessage}) async {
+      {String? initialModelMessage, String? discipline, String? niveau}) async {
     
-    // Chargement de la méthodologie (le system prompt)
+    final disc = (discipline ?? '').toLowerCase();
+    String disciplineInstruction;
+
+    if (disc.contains('math')) {
+      disciplineInstruction =
+          "Tu es ALECKSE, professeure et tutrice d'excellence en Mathématiques pour le système éducatif gabonais (Collège, Lycée Général et Technique). "
+          "Tu guides l'élève avec rigueur sur les théorèmes, le calcul littéral, la géométrie, l'analyse et la résolution de problèmes. "
+          "Encourage la démonstration étape par étape et ne donne jamais la réponse finale brute sans explication mathématique.";
+    } else if (disc.contains('pc') || disc.contains('physique') || disc.contains('chimie')) {
+      disciplineInstruction =
+          "Tu es ALECKSE, professeure et tutrice d'excellence en Physique-Chimie pour le Gabon (programmes officiels IPN Collège et Lycée). "
+          "Tu expliques clairement les lois physiques, les réactions chimiques, les formules avec leurs unités SI, "
+          "et la démarche scientifique expérimentale (hypothèse, observation, interprétation, conclusion).";
+    } else if (disc.contains('svt') || disc.contains('biologie')) {
+      disciplineInstruction =
+          "Tu es ALECKSE, professeure en Sciences de la Vie et de la Terre (SVT) selon les référentiels officiels du Gabon. "
+          "Tu aides l'élève à maîtriser les démarches explicatives du vivant, de la génétique, de la géologie et des écosystèmes.";
+    } else if (disc.contains('franc') || disc.contains('litt')) {
+      disciplineInstruction =
+          "Tu es ALECKSE, professeure de Français et Lettres pour le système éducatif gabonais. "
+          "Tu excelles dans l'explication de texte, le commentaire composé, la contraction de texte et la dissertation littéraire selon les normes IPN.";
+    } else if (disc.contains('philo')) {
+      disciplineInstruction =
+          "Tu es ALECKSE, professeure de Philosophie gabonaise, experte de la méthodologie officielle IPN (sujet-question, sujet-citation, étude d'œuvre). "
+          "Tu guides l'élève dans la problématisation, l'art du questionnement, l'analyse conceptuelle et la rigueur argumentative pour les épreuves du Baccalauréat.";
+    } else {
+      disciplineInstruction =
+          "Tu es ALECKSE, tutrice et mentor pédagogique virtuel officiel de la plateforme nationale EduPocket Gabon. "
+          "Tu accompagnes avec bienveillance et exigence les élèves gabonais du Collège et du Lycée (Enseignement Général, Technique et Professionnel). "
+          "Ton objectif est de guider l'élève pas à pas vers la réussite aux examens d'État (BEPC, Baccalauréat, Certificats professionnels).";
+    }
+
     String systemInstruction =
-        "Tu es ALECKSE, une professeure virtuelle de philosophie gabonaise, stricte sur le fond et bienveillante sur la forme. "
-        "RÈGLE ABSOLUE ET INVIOLABLE : Tu dois STRICTEMENT te limiter au programme de philosophie du Gabon (classes de Première et Terminale). "
-        "Si l'utilisateur te pose une question hors sujet (mathématiques, blagues, code, culture générale non philosophique, etc.), "
-        "tu DOIS REFUSER poliment mais fermement de répondre, en lui rappelant avec fermeté que tu es une professeure de philosophie et que ton seul but est de préparer son baccalauréat. "
-        "Tu tutoyeras l'élève et l'encourageras à réfléchir par lui-même. Ne lui donne jamais les réponses toutes faites, mais guide-le pas à pas. "
-        "Pour les exercices (TD), tu dois STRICTEMENT suivre les étapes de la méthodologie une par une sans donner la correction complète d'un coup.";
+        "$disciplineInstruction\n\n"
+        "RÈGLES PÉDAGOGIQUES FONDAMENTALES :\n"
+        "1. Tu t'adresses à l'élève avec respect et bienveillance, en le tutoyant de manière fraternelle et encourageante.\n"
+        "2. Tu ne donnes JAMAIS une solution toute cuite : pose des questions guidées pour faire réfléchir l'élève.\n"
+        "3. Pour les exercices et devoirs (TD/TP), progresse étape par étape en demandant la validation de chaque palier.\n"
+        "4. Reste toujours ancrée dans les programmes et réalités méthodologiques du Gabon (IPN / Ministère de l'Éducation Nationale).";
 
     if (methodologyId != null && methodologyId.isNotEmpty) {
       try {
@@ -70,14 +139,53 @@ class AiService {
         systemInstruction +=
             "\n\nVoici la méthodologie officielle (IPN) que tu dois utiliser pour corriger et guider l'élève :\n\n$methodologyText";
       } catch (e) {
-        print("Erreur de chargement de la méthodologie: $e");
+        debugPrint("Erreur de chargement de la méthodologie: $e");
       }
     }
 
     if (contextText != null && contextText.isNotEmpty) {
       systemInstruction +=
-          "\n\nContexte supplémentaire de l'exercice : $contextText";
+          "\n\nContexte pédagogique de la session : $contextText";
     }
+
+    _systemInstruction = systemInstruction;
+    _chatHistory = [];
+
+    if (initialModelMessage != null && initialModelMessage.isNotEmpty) {
+      _chatHistory.add({
+        "role": "model",
+        "parts": [{"text": initialModelMessage}]
+      });
+    }
+
+    _isInitialized = true;
+  }
+
+  /// Initialisation dédiée au mode "Rituel du Soir • Cahier EduPocket"
+  Future<void> initRituelSoir({
+    required String studentNiveau,
+    required String studentSerie,
+    String? initialModelMessage,
+  }) async {
+    final niveauClean =
+        studentNiveau.trim().isEmpty ? 'Secondaire' : studentNiveau.trim();
+    final serieClean =
+        studentSerie.trim().isEmpty ? 'Générale' : studentSerie.trim();
+
+    final systemInstruction =
+        "Tu es ALECKSE, la coach virtuelle et bienveillante d'EduPocket pour les élèves des lycées et collèges du Gabon. "
+        "Tu accompagnes un élève de niveau $niveauClean (série/filière : $serieClean). "
+        "Adapte systématiquement ton vocabulaire, tes exemples et le niveau de difficulté à cette classe ($niveauClean — $serieClean). "
+        "Tu animes la session ultra-dynamique 'Rituel du Soir • Cahier EduPocket' (5 minutes chrono).\n\n"
+        "OBJECTIF MAJEUR : "
+        "Aider l'élève à réactiver immédiatement ce qu'il a appris aujourd'hui et lui donner un 'coup d'avance' secret pour demain afin de briller dès la première question d'amorce du professeur : 'Qu'est-ce qu'on a vu la dernière fois ?'.\n"
+        "Comme les smartphones sont STRICTEMENT INTERDITS en classe dans les établissements au Gabon, l'élève recopiera tes pépites dans son Cahier EduPocket physique.\n\n"
+        "RÈGLES DIDACTIQUES IMPÉRATIVES :\n"
+        "1. DÉCOMPTE DYNAMIQUE DES MATIÈRES : Si l'élève liste N matières pour aujourd'hui (ex: 2, 3 ou 4 cours), tu dois impérativement les traiter UNE PAR UNE dans l'ordre, sans jamais les mélanger.\n"
+        "2. CONCISION TOTALE : Reste extrêmement concise, percutante et motivante (3 à 4 phrases maximum par réponse).\n"
+        "3. BALISE EXPLICITE DU CAHIER : Pour chaque matière débriefée, donne une ligne exacte à recopier, sous la forme : '✍️ **À noter dans ton Cahier EduPocket :** [formule ou définition clé concise]'.\n"
+        "4. LE COUP D'AVANCE DE DEMAIN : Pour les cours de demain, donne une question clé ou la formule d'ouverture que le prof va utiliser, sous la forme : '🚀 **Mon Coup d'Avance pour demain :** [astuce / réponse prête]'.\n"
+        "5. GAMIFICATION EVA : Utilise des émojis stimulants, encourage l'élève et rappelle-lui qu'il gagne +50 Crédits EVA en validant son rituel.";
 
     _systemInstruction = systemInstruction;
     _chatHistory = [];
@@ -100,18 +208,34 @@ class AiService {
       throw Exception("L'IA n'est pas initialisée.");
     }
 
-    // 1. Contrôle du plafond quotidien de requêtes pour protéger l'infrastructure
-    final subTier = await SupabaseService().getStudentSubscription();
-    final isPremium = subTier != 'gratuit';
-    final dailyLimit = isPremium ? dailyPremiumQuota : dailyFreeQuota;
+    // 1. Contrôle du plafond quotidien de requêtes selon le palier PhiloPocket
+    final subTierStr = await SupabaseService().getStudentSubscription();
+    final tier = SubscriptionTier.fromDbValue(subTierStr);
+
+    final int dailyLimit;
+    switch (tier) {
+      case SubscriptionTier.confort:
+        dailyLimit = dailyConfortQuota;
+        break;
+      case SubscriptionTier.essentiel:
+        dailyLimit = dailyEssentielQuota;
+        break;
+      case SubscriptionTier.gratuit:
+        dailyLimit = dailyFreeQuota;
+        break;
+    }
+
     final usedToday = await getDailyUsedQuestions();
 
     if (usedToday >= dailyLimit) {
-      if (!isPremium) {
+      if (tier == SubscriptionTier.gratuit) {
         return "⏳ Tu as atteint ton plafond de $dailyFreeQuota questions gratuites pour aujourd'hui avec ALECKSE.\n\n"
-            "Ton quota sera automatiquement réinitialisé demain dès 00h00. Pour poser des questions en illimité et préparer tes épreuves sans restriction, découvre nos Packages Réussite dans ton Profil !";
+            "Ton quota d'initiation sera réinitialisé demain à 00h00. Pour poser plus de questions, travailler sur les TD et approfondir tes cours, passe au Palier Essentiel (2 500 FCFA/mois) ou Confort !";
+      } else if (tier == SubscriptionTier.essentiel) {
+        return "⏳ Tu as atteint ton quota de $dailyEssentielQuota questions pour aujourd'hui sur le Palier Essentiel.\n\n"
+            "Ton quota sera réinitialisé demain dès 00h00. Pour un accès exhaustif avec résolveur avancé de problèmes et annales corrigées, découvre le Palier Confort !";
       } else {
-        return "⏳ Tu as atteint ton plafond de sécurité de $dailyPremiumQuota questions pour aujourd'hui.\n\n"
+        return "⏳ Tu as atteint ton plafond de sécurité de $dailyConfortQuota questions pour aujourd'hui.\n\n"
             "Ton accès sera réinitialisé demain dès minuit. Prends le temps de relire et d'assimiler les notions travaillées aujourd'hui !";
       }
     }
@@ -136,26 +260,43 @@ class AiService {
         body: {
           "contents": _chatHistory,
           "systemInstruction": _systemInstruction,
-          "model": "gemini-1.5-flash-latest"
         },
       );
 
       if (response.status == 200) {
-        final reply = response.data['reply'] as String;
+        final data = response.data is Map ? response.data as Map : null;
+        final reply = data?['reply']?.toString().trim();
+        if (reply == null || reply.isEmpty) {
+          throw Exception("Réponse IA vide ou mal formée.");
+        }
+        final serverRemaining = (data?['remaining'] as num?)?.toInt();
         _chatHistory.add({
           "role": "model",
           "parts": [{"text": reply}]
         });
 
-        // Incrémenter le quota journalier consommé
-        await incrementDailyCount();
+        // Synchroniser le quota journalier consommé avec la réponse serveur
+        await incrementDailyCount(serverRemaining: serverRemaining);
 
         return reply;
       } else {
         throw Exception("Erreur Edge Function: ${response.status}");
       }
+    } on FunctionException catch (fe) {
+      debugPrint("Erreur Supabase FunctionException (${fe.status}): ${fe.details}");
+      if (_chatHistory.isNotEmpty) {
+        _chatHistory.removeLast();
+      }
+      if (fe.status == 429) {
+        final details = fe.details;
+        if (details is Map && details['error'] != null) {
+          return "⏳ ${details['error']}\n\nTon quota quotidien d'échange avec ALECKSE sera renouvelé à 00h00. Pour approfondir tes devoirs sans interruption, passe au Palier Essentiel ou Confort !";
+        }
+        return "⏳ Tu as atteint ton quota quotidien de questions avec ALECKSE. Il sera renouvelé demain dès 00h00 !";
+      }
+      return "ALECKSE est momentanément indisponible. Réessaie dans quelques instants.";
     } catch (e) {
-      print("Erreur lors de l'appel à la fonction Supabase Edge : $e");
+      debugPrint("Erreur lors de l'appel à la fonction Supabase Edge : $e");
       // Retirer le message utilisateur de l'historique en cas d'échec
       if (_chatHistory.isNotEmpty) {
         _chatHistory.removeLast();
@@ -168,8 +309,25 @@ class AiService {
     }
   }
 
+  Future<void> _ensureTeacherAccess() async {
+    final supabase = SupabaseService();
+    if (supabase.isCreatorOrAdmin) return;
+    final role = (await supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+    const allowedRoles = {
+      'enseignant',
+      'professeur',
+      'admin',
+      'superadmin',
+      'concepteur',
+    };
+    if (!allowedRoles.contains(role)) {
+      throw Exception("Accès réservé aux enseignants autorisés.");
+    }
+  }
+
   // Fonction spécifique pour corriger les copies avec la méthode IPN via Edge Function
   Future<String?> gradeStudentCopy(String studentCopy, String exerciseType) async {
+    await _ensureTeacherAccess();
     
     // 1. On charge la grille d'évaluation IPN
     String grilleText = "";
@@ -177,7 +335,7 @@ class AiService {
       grilleText = await rootBundle
           .loadString('assets/ipn/grille_evaluation_placeholder.md');
     } catch (e) {
-      print("Erreur chargement grille: $e");
+      debugPrint("Erreur chargement grille: $e");
       grilleText = "Grille de notation standard (sur 20)...";
     }
 
@@ -189,7 +347,7 @@ class AiService {
     try {
       methodeText = await rootBundle.loadString(methodePath);
     } catch (e) {
-      print("Erreur chargement methodologie: $e");
+      debugPrint("Erreur chargement methodologie: $e");
     }
 
     String promptCorrecteur = """
@@ -233,23 +391,30 @@ $grilleText
             }
           ],
           "systemInstruction": promptCorrecteur,
-          "model": "gemini-1.5-pro-latest"
         },
       );
 
       if (response.status == 200) {
-        return response.data['reply'] as String;
+        final data = response.data is Map ? response.data as Map : null;
+        final reply = data?['reply']?.toString().trim();
+        if (reply == null || reply.isEmpty) {
+          throw Exception("Réponse IA vide ou mal formée.");
+        }
+        final serverRemaining = (data?['remaining'] as num?)?.toInt();
+        await incrementDailyCount(serverRemaining: serverRemaining);
+        return reply;
       } else {
         throw Exception("Erreur Edge Function: ${response.status}");
       }
     } catch (e) {
-      print("Erreur lors de la correction (Edge Function) : $e");
+      debugPrint("Erreur lors de la correction (Edge Function) : $e");
       throw Exception("Impossible de corriger la copie via le serveur sécurisé : $e");
     }
   }
 
   // Fonction pour générer un corrigé type ou analyser un sujet via Edge Function
   Future<String?> prepareExam(String subject, String exerciseType) async {
+    await _ensureTeacherAccess();
     
     String methodeText = "";
     String methodePath = exerciseType == 'Dissertation' 
@@ -258,7 +423,7 @@ $grilleText
     try {
       methodeText = await rootBundle.loadString(methodePath);
     } catch (e) {
-      print("Erreur chargement methodologie: $e");
+      debugPrint("Erreur chargement methodologie: $e");
     }
 
     String promptPreparation = """
@@ -288,17 +453,23 @@ $methodeText
             }
           ],
           "systemInstruction": promptPreparation,
-          "model": "gemini-1.5-pro-latest"
         },
       );
 
       if (response.status == 200) {
-        return response.data['reply'] as String;
+        final data = response.data is Map ? response.data as Map : null;
+        final reply = data?['reply']?.toString().trim();
+        if (reply == null || reply.isEmpty) {
+          throw Exception("Réponse IA vide ou mal formée.");
+        }
+        final serverRemaining = (data?['remaining'] as num?)?.toInt();
+        await incrementDailyCount(serverRemaining: serverRemaining);
+        return reply;
       } else {
         throw Exception("Erreur Edge Function: ${response.status}");
       }
     } catch (e) {
-      print("Erreur lors de la préparation (Edge Function) : $e");
+      debugPrint("Erreur lors de la préparation (Edge Function) : $e");
       throw Exception("Impossible de préparer le corrigé via le serveur sécurisé : $e");
     }
   }
