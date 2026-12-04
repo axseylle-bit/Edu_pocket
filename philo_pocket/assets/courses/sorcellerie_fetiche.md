@@ -1,101 +1,106 @@
-# MODULE 3 : Croyance et savoir (La sorcellerie et le fétiche)
-
-Nous vivons tous, chaque jour, avec des certitudes que nous n'avons jamais vérifiées. Nous croyons plus que nous ne savons — et c'est précisément ce que ce segment vous invite à interroger.
-
-La **sorcellerie** et le **fétiche** attribuent le malheur ou la réussite à des forces invisibles : on y adhère, on ne les démontre pas. Le **rêve**, lui, brouille chaque nuit la frontière entre l'imaginaire et le réel, au point que l'on peut se demander si ce que l'on tient pour certain au réveil n'est pas, lui aussi, une forme de croyance. Quant à la **foi**, elle affirme des vérités que la raison ne peut ni prouver ni détruire — ce qui pose une question redoutable : croire est-il un manque de raison, ou une autre manière, tout aussi légitime, d'habiter le monde ?
-
-Ce que ces trois cas ont en commun, c'est qu'ils résistent tous à la preuve — alors que le savoir, lui, s'y soumet toujours. Apprendre à distinguer croire et savoir, ce n'est donc pas rejeter la croyance : c'est apprendre à savoir *ce que l'on fait* quand on croit, et à ne jamais confondre la conviction avec la vérité.
-
----
+# MODULE : Croyance et Savoir (La sorcellerie et le fétiche)
 
 ## 1. Fiche Pédagogique
 | Élément | Description |
 | :--- | :--- |
-| **Niveau / Classe** | Première A |
+| **Niveau / Classe** | Première (toutes séries) |
 | **Notion** | La sorcellerie et le fétiche |
-| **Objectif Général** | Interroger le statut et la fonction sociales des croyances traditionnelles face à l'exigence de la rationalité scientifique. |
-| **Objectifs Spécifiques** | 1. Analyser le fétiche comme incarnation matérielle du pouvoir occulte.<br>2. Démontrer l'irrationalité de la sorcellerie comme obstacle scientifique.<br>3. Saisir la fonction socio-thérapeutique de ces pratiques. |
-| **Méthodologie intégrée** | Introduction de dissertation / Structuration stricte de l'argumentation (Dialectique en 3 parties). |
-| **Question directrice** | Le fétiche est-il la preuve matérielle de l’existence de la sorcellerie?
+| **Objectif Général** | Interroger le statut épistémologique et la fonction sociale des croyances occultes face à l'exigence de la rationalité scientifique. |
+| **Objectifs Spécifiques** | 1. Analyser la perception du fétiche comme incarnation matérielle d'un pouvoir occulte dans la conscience traditionnelle.<br>2. Démontrer par la critique rationaliste pourquoi l'objet fétiche échoue à constituer une preuve scientifique.<br>3. Saisir l'efficacité symbolique du fétiche tout en distinguant patrimoine culturel et explication rationnelle. |
+| **Méthodologie intégrée** | Sujet-question (Type 1) : Amorce conceptuelle, Problème philosophique, Problématique, Développement dialectique. |
+| **Question directrice** | Le fétiche est-il la preuve matérielle de l'existence de la sorcellerie ? |
 
 ---
 
 ## 2. Trame du Cours
 
 ### Introduction
-**[Amorce]** 
-Face à l'imprévisibilité de la nature et la brutalité du malheur à l’instar de l’échec, la maladie ou la mort, l'homme a souvent eu recours à des croyances mystiques pour se rassurer et se protéger. En cela, il recourt à deux notions majeures : la sorcellerie et le fétiche. Selon le *Vocabulaire technique et critique de la philosophie* d'André Lalande, la **sorcellerie** désigne un ensemble de pratiques visant à produire des effets extraordinaires par des moyens occultes. Pour matérialiser cette pratique, on utilise un **fétiche**, que le *Dictionnaire de la philosophie* de Christian Godin définit comme un objet matériel auquel on attribue un pouvoir magique, protecteur ou maléfique. 
+**[Amorce]**
+Face à l'imprévisibilité de la maladie, de l'échec ou de la mort, les sociétés humaines ont souvent cherché à conjurer l'angoisse par le recours à des forces invisibles. Selon le *Vocabulaire technique et critique de la philosophie* d'André Lalande, la **sorcellerie** désigne un ensemble de pratiques visant à produire des effets extraordinaires par des moyens occultes, tandis que le **fétiche**, selon Christian Godin, renvoie à un objet matériel auquel on attribue un pouvoir magique protecteur ou maléfique. Quant à la **preuve matérielle**, elle suppose un fait physique observable et vérifiable établissant objectivement une relation de cause à effet.
 
-**[Problème]** 
-Dans la conscience populaire et traditionnelle, la présence visible, palpable et manipulable du fétiche est perçue comme l'attestation irréfutable de la réalité des pratiques sorcières : la matière prouverait l'invisible. Cependant, d'un point de vue rationnel et scientifique, un objet physique ne possède aucune propriété magique objective ; il n'est que le support d'une croyance. Dès lors, sa simple existence matérielle ne saurait constituer une preuve factuelle. *Il est donc question d'interroger la matérialité de la sorcellerie au moyen du fétiche.*
+**[Problème]**
+D'une part, dans la conscience populaire et traditionnelle, la présence visible et palpable d'un objet rituel chargé d'intentions est vécue comme l'attestation tangible de l'action sorcière. Cependant, pour la rationalité scientifique, une matière inerte ne possède aucune propriété magique objective et ne saurait prouver l'existence d'une causalité occulte. *Il est donc question de déterminer si la matérialité du fétiche démontre la réalité de la sorcellerie ou si son pouvoir relève exclusivement de la croyance collective et de l'efficacité symbolique.*
 
-**[Problématique]** 
-En quoi la présence physique du fétiche est-elle perçue comme la preuve matérielle indéniable de la sorcellerie ? Pourquoi cet objet échoue-t-il à constituer une preuve scientifique ? Enfin, comment comprendre que le fétiche et la croyance en la sorcellerie conservent une puissante fonction de régulation socio-thérapeutique au sein des communautés actuelles?
+**[Problématique]**
+En quoi la présence physique du fétiche est-elle perçue comme l'attestation matérielle de la sorcellerie dans les représentations traditionnelles ? Pourquoi cet objet échoue-t-il toutefois à valoir comme preuve aux yeux de la raison scientifique ? Comment, dès lors, reconnaître l'efficacité symbolique et thérapeutique de ces croyances sans renoncer à l'esprit critique ?
+
+---
 
 ### Développement
 
-#### I. Le fétiche comme attestation matérielle de la sorcellerie
-**[Thèse]** La réalité de la sorcellerie est objectivement prouvée par l'existence matérielle et l'action physique du fétiche.
+#### I. Thèse : Dans la conscience traditionnelle, le fétiche incarne matériellement l'efficacité de la sorcellerie
 
-**[Argument]** La pérennité et l'universalité de la sorcellerie à travers les âges prouvent que le recours au fétiche a une efficacité empirique incontestable.
-**[Explication]** En effet, la pratique de la sorcellerie et le recours aux objets occultes traversent l’histoire de l’humanité et exercent, une influence sur le monde réel. Des sociétés dites archaïques aux sociétés contemporaines qui se considèrent comme les plus évoluées, l’homme n’a cessé de recourir à des forces invisibles pour expliquer, provoquer ou conjurer certains événements de son existence
-**[Approfondissement]** Une pratique qui survit aux millénaires et résiste à la modernité démontre nécessairement une utilité pragmatique. Aux yeux de la conscience traditionnelle, la conservation jalouse du fétiche s'explique par les "fruits" évidents qu'il porte : il punit, il protège, il guérit. L'ancienneté et la permanence de la pratique deviennent alors la validation absolue de la force occulte qui l'anime.
-**[Exemple]** La survie du métier de *nganga* (tradipraticien) dans l'Afrique hyper-moderne, consulté même par les élites intellectuelles et politiques, démontre que l'usage des fétiches continue de produire des résultats concrets pour résoudre des crises là où la rationalité classique échoue.
-**[Citation]** Dans *Sorcellerie, chimère dangereuse...?*, le philosophe et théologien Meinrad Hebga soutient que la sorcellerie n'est pas une simple chimère exotique, mais une réalité vécue dont l'efficacité se fait sentir quotidiennement dans les sociétés qu'il a étudiées, notamment au Cameroun.
+**[Argument 1]** En premier lieu, la pérennité historique et la persistance sociale de ces pratiques conduisent de nombreux esprits à y voir une efficacité empirique attestée.
+**[Explication]** Traversant les âges et résistant à l'urbanisation comme à la modernité technique, le recours aux praticiens de l'invisible paraît répondre concrètement à des crises familiales, sanitaires ou sociales.
+**[Approfondissement]** Comme le souligne le philosophe et théologien camerounais Meinrad Hebga dans *Sorcellerie, chimère dangereuse... ?* (1979), ces phénomènes sont vécus par les populations non comme des fables lointaines, mais comme une réalité sociale immédiate dont les effets semblent confirmés par l'expérience quotidienne.
+**[Exemple]** La consultation persistante des *nganga* (tradipraticiens) jusque dans les grandes villes contemporaines témoigne de la conviction largement partagée que le fétiche agit effectivement pour protéger ou guérir.
+**[Citation]** Marcel Mauss le rappelle dans l'*Esquisse d'une théorie générale de la magie* (1902–1903) : *« La magie est un phénomène social [...] elle repose sur des croyances collectives qui lui confèrent son autorité. »* Mauss montre ainsi que la force attribuée à l'acte magique s'enracine dans l'adhésion unanime d'un groupe qui en reconnaît la réalité.
 
-**[Argument]** Le fétiche possède une fonction d'incarnation active : il matérialise et concentre cette force occulte, la rendant tangible dans le monde physique. 
-**[Explication]** Dans la cosmologie traditionnelle, l'univers est traversé par des énergies invisibles. Le fétiche, c’est-à-dire, un amas d'écorces, cauris, statuette... est le réceptacle matériel fabriqué pour capter, emprisonner et diriger cette énergie vers une cible précise. 
-**[Approfondissement]** L'objet physique n'est donc pas inerte ; il devient une entité dynamique et chargée. La matière sert de pont direct entre la volonté du sorcier et la victime, ce qui fait de l'objet découvert la preuve indiscutable qu'un acte occulte a été posé et que la magie agit concrètement.
-**[Exemple]** La présence d'un talisman spécifique découvert dans une concession ne relève jamais du hasard ; sa composition complexe témoigne d'une intentionnalité magique délibérée visant à modifier physiquement le cours des choses. 
-**[Citation]** L'anthropologue Placide Tempels développe, dans *La Philosophie bantoue*, une conception où les objets rituels comme les fétiches ne sont pas de simples matières inertes, mais des supports censés capter et concentrer la force vitale. 
+**[Argument 2]** De plus, la pensée traditionnelle conçoit le fétiche comme un réceptacle actif qui matérialise et dirige la force vitale invisible.
+**[Explication]** Dans une cosmologie où l'univers est traversé d'énergies spirituelles, la statuette, le mélange d'écorces ou les cauris ne sont pas de simples débris inertes, mais le support concret captant une intention occulte.
+**[Approfondissement]** Selon l'analyse de Placide Tempels dans *La Philosophie bantoue* (1949), certains objets rituels sont interprétés comme des vecteurs de force vitale : découvrir un fétiche dissimulé vaut alors aux yeux de la communauté comme l'indice matériel irréfutable d'un sort jeté.
+**[Exemple]** La découverte d'un paquet rituel enfoui devant une habitation est immédiatement interprétée comme la preuve physique d'une agression occulte délibérée contre la maison.
+**[Citation]** Auguste Comte décrit cette mentalité originelle dans le *Cours de philosophie positive* (1830) : *« L'esprit humain dirigeant essentiellement ses recherches vers la nature intime des êtres [...] attribue les phénomènes à l'action directe et continue d'agents surnaturels. »* Comte éclaire ainsi comment l'esprit pré-scientifique prête spontanément aux objets matériels une volonté animée.
 
-#### II. La critique rationaliste : le fétiche comme illusion et obstacle à l'esprit scientifique
-**[Thèse]** D'un point de vue rationaliste et scientifique, le fétiche ne constitue en rien une preuve matérielle valable de la sorcellerie.
+**[Transition]** Pour la conscience traditionnelle, le fétiche matérialise donc l'invisible et atteste le pouvoir du sorcier. Toutefois, l'ancienneté d'une croyance et l'aspect singulier d'un objet suffisent-ils à établir scientifiquement une causalité magique ?
 
-**[Argument]** La pérennité historique de ces pratiques ne prouve nullement l'efficacité magique du fétiche, mais témoigne uniquement de la persistance de l'ignorance et de la vulnérabilité psychologique de l'homme face au malheur.
-**[Explication]** Qu'une erreur soit partagée et maintenue pendant des millénaires ne la transforme pas en vérité scientifique. Les prétendus "fruits" ou réussites attribués au fétiche relèvent bien souvent d'une simple coïncidence ou d'un puissant biais psychologique (auto-persuasion).
-**[Approfondissement]** Une croyance peut survivre très longtemps non pas parce qu'elle est "vraie" matériellement, mais parce qu'elle flatte le besoin humain de trouver rapidement un coupable à ses échecs. S'abriter derrière la longévité de la sorcellerie pour justifier le pouvoir d'un fétiche, c'est utiliser l'antiquité d'une illusion pour fuir la recherche des véritables causes physiques.
-**[Exemple]** L'humanité a cru pendant des millénaires que la Terre était plate ou que la foudre était jetée par les dieux. Ces croyances ont été universelles, extrêmement pérennes et semblaient "prouvées" par l'observation quotidienne, elles étaient pourtant scientifiquement fausses.
-**[Citation]** Le philosophe René Descartes dénonce parfaitement cette illusion du consensus temporel et universel dans le *Discours de la méthode* : « la pluralité des voix n'est pas une preuve qui vaille rien, pour les vérités un peu malaisées à découvrir, à cause qu'il est bien plus vraisemblable qu'un homme seul les ait rencontrées que tout un peuple »
+#### II. Antithèse : La critique rationaliste établit que le fétiche ne prouve aucune causalité surnaturelle
 
-**[Argument]** L'objet physique en lui-même ne possède aucune propriété causale surnaturelle ; lui prêter une force occulte relève d'une pensée pré-logique qui constitue un dangereux obstacle à la science.
-**[Explication]** En termes scientifiques, la matière inerte (bois, os, écorce) est incapable d'une action magique. Il est physiquement impossible qu'un fétiche transmette une maladie à distance ou dirige un sort.
-**[Approfondissement]** Conférer un pouvoir occulte à la matière maintient l'homme dans l'aliénation et la fatalité. Cela l'empêche de rechercher les véritables causes biologiques, sociales, voire physiques de ses problèmes pour y apporter des solutions concrètes, ce qui l'expose à l'exploitation par des charlatans.
-**[Exemple]** Au lieu de chercher la cause bactériologique d'une épidémie pour la soigner de manière médicale, l'esprit superstitieux perdra un temps précieux à traquer et détruire le fétiche supposé en être à l'origine, aggravant ainsi son propre malheur.
-**[Citation]** Le philosophe Marcien Towa rappelle l'urgence de se libérer de cette aliénation, c’est ainsi qu’il affirme dans son *Essai* : « La philosophie est essentiellement sacrilège en ceci qu'elle se veut l'instance normative suprême ayant seule droit de fixer ce qui doit ou non être tenu pour sacré, et de ce fait abolit le sacré pour autant qu'il veut s'imposer à l'homme du dehors. » ce qui ne veut pas dire que la philosophie méprise le sacré ou la tradition, mais qu'elle refuse qu'une croyance échappe à l'examen simplement parce qu'elle se présente comme sacrée ou intouchable, le cas de la sorcellerie.
+**[Argument 1]** En premier lieu, la durée historique et le consensus collectif d'une croyance ne prouvent nullement sa vérité objective.
+**[Explication]** Une interprétation erronée peut traverser les siècles si elle flatte le besoin humain de trouver rapidement un coupable visible à des malheurs complexes, et si les réussites apparentes s'expliquent par la coïncidence ou la suggestion.
+**[Approfondissement]** Confondre l'ancienneté d'une tradition avec une démonstration rationnelle reviendrait à valider toutes les illusions passées de l'humanité avant l'avènement de la méthode expérimentale.
+**[Exemple]** Pendant des millénaires, des peuples entiers ont tenu pour évident que les éclipses ou la foudre résultaient de colères divines ou maléfiques, avant que l'astronomie et la physique n'en révèlent les lois naturelles.
+**[Citation]** René Descartes dénonce cet argument du nombre dans le *Discours de la méthode* (Deuxième partie, 1637) : *« La pluralité des voix n'est pas une preuve qui vaille rien, pour les vérités un peu malaisées à découvrir, à cause qu'il est bien plus vraisemblable qu'un homme seul les ait rencontrées que tout un peuple. »* Descartes établit ainsi que la vérité scientifique se prouve par la raison et non par l'unanimité d'une croyance.
 
-#### III. L'efficacité symbolique : la fonction socio-thérapeutique du fétiche
-**[Thèse]** Si le fétiche n'est pas une preuve scientifique, il demeure néanmoins une réalité culturelle dotée d'une puissante efficacité psychologique et sociale.
+**[Argument 2]** En outre, la matière physique du fétiche est incapable d'action occulte, et la soustraire à l'examen critique fait obstacle à la connaissance scientifique.
+**[Explication]** Chimiquement et physiquement, un assemblage de bois, d'os ou d'argile ne dispose d'aucun mécanisme capable de déclencher à distance une maladie infectieuse ou un accident matériel.
+**[Approfondissement]** Imputer le malheur à un fétiche détourne l'individu de l'enquête sur les causes réelles — biologiques, économiques ou sociales — de ses difficultés, tout en favorisant parfois l'exploitation par des charlatans et les accusations injustes contre des innocents.
+**[Exemple]** Devant une épidémie ou un trouble organique, chercher un sortilège au lieu de recourir au diagnostic médical retarde les soins et aggrave la détresse du malade.
+**[Citation]** Marcien Towa affirme cette exigence critique dans son *Essai sur la problématique philosophique dans l'Afrique actuelle* (1971) : *« La philosophie est essentiellement sacrilège en ceci qu'elle se veut l'instance normative suprême ayant seule droit de fixer ce qui doit ou non être tenu pour sacré, et de ce fait abolit le sacré pour autant qu'il veut s'imposer à l'homme du dehors. »* Towa montre par là qu'aucune croyance traditionnelle ne doit échapper à l'examen libre de la raison.
 
-**[Argument]** Le fétiche agit comme un régulateur symbolique : sa force ne réside pas dans sa matière physique, mais dans la certitude psychologique partagée par toute la communauté. 
-**[Explication]** La croyance en la sorcellerie fonctionne comme un système de défense face à l'angoisse. Le fétiche permet de donner un visage, une explication (même fausse physiquement) au malheur aveugle. Il ne modifie pas la matière, mais il modifie profondément le psychisme de celui qui y croit. 
-**[Approfondissement]** Cette logique interne restaure l'équilibre d'une société perturbée. Le fétiche agit exactement comme un effet *placebo* pour la guérison, ou *nocebo* pour la malédiction : c'est la conviction absolue de la victime ou du patient qui provoque la dégradation ou la guérison de son propre corps.
-**[Exemple]** Lorsqu'un guérisseur traditionnel utilise un fétiche protecteur, la grande sérénité psychologique ressentie par le patient angoissé peut déclencher une véritable guérison psychosomatique, démontrant la puissance thérapeutique du symbole. 
-**[Citation]** L'anthropologue Claude Lévi-Strauss a parfaitement théorisé ce phénomène dans *Anthropologie structurale* en affirmant : *« L’efficacité de la magie implique la croyance en la magie. »*
+**[Transition]** Le fétiche échoue donc radicalement à constituer une preuve matérielle de la sorcellerie devant la science. Néanmoins, faut-il le réduire à une pure absurdité sans effet, ou possède-t-il une efficacité réelle d'ordre psychologique et symbolique ?
+
+#### III. Synthèse : Le fétiche exerce une efficacité symbolique qu'il faut distinguer de la causalité scientifique
+
+**[Argument 1]** D'une part, le fétiche agit comme un opérateur symbolique dont la force réelle réside dans la conviction psychologique partagée par la communauté.
+**[Explication]** S'il ne modifie pas directement les lois de la matière, le symbole rituel calme ou bouleverse profondément le psychisme humain en donnant un nom, une figure et une réponse sociale à l'angoisse.
+**[Approfondissement]** À l'image des effets *placebo* ou *nocebo* étudiés en médecine, la certitude intime du sujet, soutenue par la croyance du groupe et du guérisseur, peut déclencher un apaisement psychosomatique ou, à l'inverse, une sidération anxieuse grave.
+**[Exemple]** Lorsqu'un patient angoissé reçoit un rituel protecteur dans un cadre communautaire rassurant, la baisse de son stress peut favoriser concrètement son rétablissement psychologique.
+**[Citation]** Claude Lévi-Strauss théorise ce mécanisme dans *Anthropologie structurale* (chap. IX, 1958) : *« L'efficacité de la magie implique la croyance en la magie. »* Lévi-Strauss démontre ainsi que la réalité du phénomène tient à la structure symbolique des consciences et non à un pouvoir surnaturel logé dans l'objet.
+
+**[Argument 2]** D'autre part, l'éducation scientifique et philosophique permet d'honorer les savoirs culturels authentiques tout en libérant l'homme de l'aliénation superstitieuse.
+**[Explication]** Critiquer la croyance aux causes occultes n'oblige pas à mépriser la richesse des traditions ni les vertus thérapeutiques avérées des plantes médicinales locales, dès lors qu'on les soumet à l'analyse rigoureuse.
+**[Approfondissement]** En remplaçant le refuge dans les causes cachées par l'investigation rationnelle des lois de la nature, l'esprit humain protège à la fois sa liberté intellectuelle et la dignité de ses membres les plus vulnérables.
+**[Exemple]** Les programmes de recherche en pharmacopée traditionnelle analysent scientifiquement les principes actifs des plantes utilisées par les guérisseurs afin d'en vérifier l'efficacité et d'en écarter les risques.
+**[Citation]** Baruch Spinoza met en garde contre le recours aux explications occultes dans l'*Éthique* (Première partie, Appendice, 1677) : *« Et c'est ainsi qu'ils ne cesseront de vous interroger sur les causes des causes, jusqu'à ce que vous vous soyez réfugié dans la volonté de Dieu, cet asile de l'ignorance. »* Spinoza invite ainsi à substituer l'étude rationnelle des causes réelles à la crainte des puissances cachées.
+
+---
 
 ### Conclusion
-En somme, si l’homme s'appuie sur la pérennité de la pratique pour ériger le fétiche en preuve irréfutable de la sorcellerie, la rationalité scientifique démontre que cette matérialité ne possède aucune causalité objective. Le prétendu pouvoir du fétiche ne réside pas dans sa matière physique, mais dans l'esprit de celui qui s'y soumet, constituant ainsi un obstacle à la pensée critique. Toutefois, la philosophie nous invite à ne pas ignorer la portée de cette pratique : dépourvu de pouvoir surnaturel, le fétiche possède néanmoins une redoutable efficacité symbolique qui garantit la thérapie sociale de certaines communautés. On est alors en droit de se demander si nos comportements modernes, aveuglément dictés par l'influence des croyances populaires sur les réseaux sociaux, ne témoignent pas de la survie de cette même aliénation au cœur des sociétés contemporaines.
+Le problème posé était de savoir si la matérialité du fétiche prouve l'existence de la sorcellerie ou si son apparente efficacité relève plutôt de l'ordre symbolique. Nous avons d'abord vu que la conscience traditionnelle perçoit l'objet rituel comme l'incarnation d'une force invisible attestée par la durée des pratiques, mais ensuite que la critique rationaliste refuse au consensus populaire et à la matière inerte toute valeur de preuve scientifique. En définitive, le fétiche n'est pas la preuve matérielle d'une causalité occulte : dépourvu de pouvoir magique intrinsèque, il tire toute son emprise d'une efficacité symbolique et psychologique qu'une culture éclairée par la raison sait comprendre sans s'y asservir.
 
 ---
 
-## 3. Textes Antithétiques (10 à 15 lignes)
+## 3. Textes Antithétiques (Extraits canoniques intégraux)
 
-**Texte 1 : L'illusion de la causalité magique (Baruch Spinoza)**
-« Ils ont admis comme certain que les jugements des dieux passent de bien loin la compréhension humaine : cette seule cause, certes, eût pu faire que le genre humain fût à jamais ignorant de la vérité, si les mathématiques, s'occupant non des fins mais seulement des essences et des propriétés des figures, n'avaient fait luire pour les hommes une autre norme de vérité. [...] Car tel est leur procédé : si une pierre est tombée d'un toit sur la tête de quelqu'un et l'a tué, ils démontreront de la manière suivante que la pierre est tombée pour tuer cet homme. Si en effet elle n'est pas tombée à cette fin par une volonté surnaturelle, comment tant de circonstances ont-elles pu concourir par hasard ? [...] Et c'est ainsi qu'ils ne cesseront de vous interroger sur les causes des causes, jusqu'à ce que vous vous soyez réfugié dans la volonté des dieux, cet asile de l'ignorance. »
-*Source : Baruch Spinoza, Éthique, Appendice de la Première partie (1677).*
+**Texte 1 : La critique rationaliste de la superstition et des causes occultes — L'asile de l'ignorance (Baruch Spinoza)**
+« Ils ont admis comme certain que les jugements des dieux passent de bien loin la compréhension humaine : cette seule cause, certes, eût pu faire que le genre humain fût à jamais ignorant de la vérité, si les mathématiques, s'occupant non des fins mais seulement des essences et des propriétés des figures, n'avaient fait luire pour les hommes une autre norme de vérité. [...] Car tel est leur procédé : si une pierre est tombée d'un toit sur la tête de quelqu'un et l'a tué, ils démontreront de la manière suivante que la pierre est tombée pour tuer cet homme. Si en effet elle n'est pas tombée à cette fin par la volonté de Dieu, comment tant de circonstances (et souvent en effet il en faut un grand concours) ont-elles pu concourir par hasard ? [...] Et c'est ainsi qu'ils ne cesseront de vous interroger sur les causes des causes, jusqu'à ce que vous vous soyez réfugié dans la volonté de Dieu, cet asile de l'ignorance. »
+*Source : Baruch Spinoza, Éthique démontrée suivant l'ordre géométrique (Ethica ordine geometrico demonstrata, 1677), Première partie (« De Dieu »), Appendice, trad. fr. Charles Appuhn, Paris, GF Flammarion, 1965, p. 62 et p. 64–65.*
 
-**Texte 2 : L'efficacité de la croyance (Claude Lévi-Strauss)**
-« Il n’y a donc pas de raison de douter de l’efficacité de certaines pratiques magiques. Mais en même temps on voit que l’efficacité de la magie implique la croyance en la magie, et que celle-ci se présente sous trois aspects complémentaires : il y a d’abord la croyance du sorcier en l’efficacité de ses techniques ; ensuite, celle du malade qu’il soigne, ou de la victime qu’il persécute, dans le pouvoir du sorcier lui-même ; enfin, la confiance et les exigences de l’opinion collective, qui forment à chaque instant une sorte de champ de gravitation au sein duquel se définissent et se situent les relations entre le sorcier et ceux qu’il ensorcelle. [...] C'est la société qui, par son adhésion, confère au rite son efficacité symbolique. »
-*Source : Claude Lévi-Strauss, Anthropologie structurale, "Le Sorcier et sa magie", Plon (1958).*
+**Texte 2 : Le complexe chamanistique et l'efficacité symbolique de la croyance collective (Claude Lévi-Strauss)**
+« Il n'y a donc pas de raison de douter de l'efficacité de certaines pratiques magiques. Mais en même temps on voit que l'efficacité de la magie implique la croyance en la magie, et que celle-ci se présente sous trois aspects complémentaires : il y a d'abord la croyance du sorcier dans l'efficacité de ses techniques ; ensuite, celle du malade qu'il soigne, ou de la victime qu'il persécute, dans le pouvoir du sorcier lui-même ; enfin, la confiance et les exigences de l'opinion collective, qui forment à chaque instant une sorte de champ de gravitation au sein duquel se définissent et se situent les relations entre le sorcier et ceux qu'il ensorcelle. »
+*Source : Claude Lévi-Strauss, Anthropologie structurale, Chapitre IX (« Le sorcier et sa magie », initialement publié dans Les Temps Modernes, n° 41, 1949), Paris, Librairie Plon, 1958 (rééd. Pocket, coll. « Agora », 1974), p. 192.*
 
 ---
 
-## 4. Bibliographie 
-
-*   **Godin, Christian**, *Dictionnaire de la philosophie*, Fayard, 2004.
-*   **Lalande, André**, *Vocabulaire technique et critique de la philosophie*, PUF, 1926.
-*   **Descartes, René**, *Discours de la méthode*, 1637.
-*   **Hebga, Meinrad**, *Sorcellerie, chimère dangereuse...?*, INADES, 1979.
-*   **Tempels, Placide**, *La Philosophie bantoue*, Présence Africaine, 1949.
-*   **Towa, Marcien**, *Essai sur la problématique philosophique dans l'Afrique actuelle*, Clé, 1971.
-*   **Lévi-Strauss, Claude**, *Anthropologie structurale*, éditions Plon, 1958.
+## 4. Bibliographie
+* **Comte, Auguste**, *Cours de philosophie positive*, Première leçon (1830), Paris, Hermann, 1975.
+* **Descartes, René**, *Discours de la méthode*, Deuxième partie, 1637.
+* **Godin, Christian**, *Dictionnaire de philosophie*, Paris, Fayard, 2004.
+* **Hebga, Meinrad**, *Sorcellerie, chimère dangereuse... ?*, Abidjan, INADES, 1979.
+* **Lalande, André**, *Vocabulaire technique et critique de la philosophie*, Paris, PUF, 1926.
+* **Lévi-Strauss, Claude**, *Anthropologie structurale*, Paris, Librairie Plon, 1958.
+* **Mauss, Marcel**, *Esquisse d'une théorie générale de la magie* (1902–1903), dans *Sociologie et anthropologie*, Paris, PUF, 1950.
+* **Spinoza, Baruch**, *Éthique* (1677), Première partie, Appendice, trad. fr. Charles Appuhn, Paris, GF Flammarion, 1965.
+* **Tempels, Placide**, *La Philosophie bantoue*, Paris, Présence Africaine, 1949.
+* **Towa, Marcien**, *Essai sur la problématique philosophique dans l'Afrique actuelle*, Yaoundé, Éditions Clé, 1971.
