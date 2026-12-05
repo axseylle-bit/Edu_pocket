@@ -34,7 +34,7 @@ Dans quelle mesure la ressemblance humaine et l'expressivité du corps rendent-e
 **[Explication]** Face à la souffrance ou à la joie d'un semblable, nous reconnaissons spontanément des manifestations affectives que nous connaissons par notre propre expérience humaine.
 **[Approfondissement]** La communauté de nature entre les êtres humains crée ainsi une résonance immédiate qui permet aux émotions de circuler d'une conscience à l'autre.
 **[Exemple]** Nous comprenons aussitôt la détresse d'une personne qui gémit après un accident, car ses cris et sa posture renvoient à une douleur humaine universellement intelligible.
-**[Citation]** David Hume décrit ce mécanisme dans le *Traité de la nature humaine* (Livre II, Partie I, section V, 1739) : *« Les esprits des hommes sont des miroirs les uns pour les autres, non seulement parce que chacun d'eux réfléchit les émotions des autres, mais aussi parce que ces rayons de passions, de sentiments et d'opinions peuvent être renvoyés plusieurs fois. »* Par cette image optique, Hume montre que la structure affective partagée permet aux sentiments de se réfléchir et d'être compris d'un être à l'autre.
+**[Citation]** David Hume décrit ce mécanisme dans le *Traité de la nature humaine* (Livre II, Partie II, section V, 1739) : *« Les esprits des hommes sont des miroirs les uns pour les autres, non seulement parce que chacun d'eux réfléchit les émotions des autres, mais aussi parce que ces rayons de passions, de sentiments et d'opinions peuvent être renvoyés plusieurs fois. »* Par cette image optique, Hume montre que la structure affective partagée permet aux sentiments de se réfléchir et d'être compris d'un être à l'autre.
 
 **[Argument 2]** De plus, le corps vivant, le visage et les gestes d'autrui manifestent directement ses intentions sans qu'elles soient cachées derrière un écran.
 **[Explication]** Nous n'observons pas d'abord un corps mécanique inerte pour deviner ensuite un esprit invisible : le regard, la posture et le ton expriment immédiatement un sens vécu.
@@ -50,7 +50,7 @@ Dans quelle mesure la ressemblance humaine et l'expressivité du corps rendent-e
 **[Explication]** Nous ne percevons jamais que des indices extérieurs d'un vécu ; de plus, chaque sujet conserve le pouvoir de masquer ses sentiments et de déjouer le regard d'autrui.
 **[Approfondissement]** Prétendre posséder une transparence absolue sur l'autre est une illusion, car la conscience d'autrui reste une subjectivité qui échappe à toute prise définitive.
 **[Exemple]** Une personne peut dissimuler une profonde tristesse sous un sourire poli, montrant que son intériorité résiste à une lecture immédiate.
-**[Citation]** Jean-Paul Sartre insiste sur cette dérobade dans *L'Être et le Néant* (Troisième partie, 1943) : *« Autrui est par principe l'insaisissable : il me fuit quand je le cherche et me possède quand je le fuis. »* Sartre montre ainsi qu'en voulant saisir l'autre comme un objet transparent, sa conscience libre nous échappe nécessairement.
+**[Citation]** Jean-Paul Sartre insiste sur cette dérobade dans *L'Être et le Néant* (Troisième partie, chap. III, 1943) : *« Autrui est par principe l'insaisissable : il me fuit quand je le cherche et me possède quand je le fuis. »* Sartre montre ainsi qu'en voulant saisir l'autre comme un objet transparent, sa conscience libre nous échappe nécessairement.
 
 **[Argument 2]** En outre, prétendre comprendre totalement autrui à partir de mes propres repères revient à le réduire au Même et à nier son altérité.
 **[Explication]** En déclarant « je sais exactement ce que tu ressens », nous projetons notre propre histoire sur celle d'autrui et effaçons ce qui le rend unique.
@@ -66,7 +66,7 @@ Dans quelle mesure la ressemblance humaine et l'expressivité du corps rendent-e
 **[Explication]** À la différence des sciences de la nature qui mesurent des causes matérielles, la compréhension humaine cherche à déchiffrer les intentions, les valeurs et l'histoire exprimées par un sujet.
 **[Approfondissement]** Cette démarche herméneutique transforme l'opacité d'autrui en un horizon de dialogue : nos hypothèses restent révisables à l'écoute de sa parole.
 **[Exemple]** Un éducateur qui écoute un élève en difficulté cherche à discerner les motifs et les blessures derrière son comportement au lieu de le juger sommairement.
-**[Citation]** Wilhelm Dilthey fonde cette distinction dans le recueil *Le Monde de l'esprit* (tome I, 1894/1924) : *« La nature, nous l'expliquons ; la vie psychique, nous la comprenons. »* Dilthey montre ainsi que comprendre autrui exige une interprétation patiente du sens déposé dans ses manifestations de vie.
+**[Citation]** Wilhelm Dilthey fonde cette distinction dans ses *Idées concernant une psychologie descriptive et analytique* (1894, reprises dans *Le Monde de l'esprit*, tome I, 1924) : *« La nature, nous l'expliquons ; la vie psychique, nous la comprenons. »* Dilthey montre ainsi que comprendre autrui exige une interprétation patiente du sens déposé dans ses manifestations de vie.
 
 **[Argument 2]** D'autre part, comprendre autrui suppose de renoncer à le posséder comme un objet (« Cela ») pour l'accueillir dans une rencontre dialogique véritable (« Tu »).
 **[Explication]** Tant que nous observons quelqu'un de haut pour le classer ou le prévoir, nous restons face à une chose ; nous ne le comprenons vraiment qu'en entrant en relation réciproque avec lui.
@@ -88,16 +88,15 @@ Le problème posé était de savoir si l'on peut comprendre autrui sans abolir s
 *Source : Maurice Merleau-Ponty, Phénoménologie de la perception, Première partie, Chapitre VI (« Le corps comme expression et la parole »), Paris, Éditions Gallimard, 1945.*
 
 **Texte 2 : L'inaccessibilité d'autrui et l'épreuve du regard (Jean-Paul Sartre)**
-« Autrui est par principe l'insaisissable : il me fuit quand je le cherche et me possède quand je le fuis. [...] Par le regard d'autrui, j'éprouve concrètement que j'ai un dehors, une nature ; ma chute originelle, c'est l'existence de l'autre. [...] Saisir un regard n'est pas appréhender un objet-regard dans le monde, c'est prendre conscience d'être regardé. Le regard que manifestent les yeux, de quelque nature qu'ils soient, est pur renvoi à moi-même. Ce que j'appréhende immédiatement lorsque j'entends craquer des branches derrière moi, ce n'est pas qu'il y a quelqu'un, c'est que je suis vulnérable, que j'ai un corps qui peut être blessé, que j'occupe une place et que je ne puis, en aucun cas, m'évader de l'espace où je suis sans défense, bref, que je suis vu. »
+« Saisir un regard n'est pas appréhender un objet-regard dans le monde, c'est prendre conscience d'être regardé. Le regard que manifestent les yeux, de quelque nature qu'ils soient, est pur renvoi à moi-même. Ce que je saisis immédiatement lorsque j'entends craquer des branches derrière moi, ce n'est pas qu'il y a quelqu'un, c'est que je suis vulnérable, que j'ai un corps qui peut être blessé, que j'occupe une place et que je ne puis, en aucun cas, m'évader de l'espace où je suis sans défense, bref, que je suis vu. [...] Par le regard d'autrui, j'éprouve concrètement que j'ai un dehors, une nature ; ma chute originelle, c'est l'existence de l'autre. »
 *Source : Jean-Paul Sartre, L'Être et le Néant. Essai d'ontologie phénoménologique, Troisième partie (« Le Pour-autrui »), Chapitre premier (« L'existence d'autrui »), Section IV (« Le Regard »), Paris, Éditions Gallimard, 1943.*
 
 ---
 
 ## 4. Bibliographie
-* **Buber, Martin**, *Je et Tu* (*Ich und Du*, 1923), trad. fr. Geneviève Bianquis, Paris, Éditions Aubier-Montaigne, 1969.
-* **Dilthey, Wilhelm**, *Le Monde de l'esprit* (*Die geistige Welt*, 1924), trad. fr. M. Rémy, Paris, Éditions Aubier-Montaigne, 1947, tome I.
-* **Hume, David**, *Traité de la nature humaine* (*A Treatise of Human Nature*, 1739), Livre II (*Des passions*), trad. fr. Philippe Saltel, Paris, GF Flammarion, 1991.
+* **Buber, Martin**, *Je et Tu* (*Ich und Du*, 1923), trad. fr. Geneviève Bianquis, Paris, Éditions Aubier-Montaigne, 1938 (rééd. 1969).
+* **Dilthey, Wilhelm**, *Idées concernant une psychologie descriptive et analytique* (1894), dans *Le Monde de l'esprit* (*Die geistige Welt*, 1924), trad. fr. M. Remy, Paris, Éditions Aubier-Montaigne, 1947, tome I.
+* **Hume, David**, *Traité de la nature humaine* (*A Treatise of Human Nature*, 1739), Livre II (*Les Passions*), trad. fr. Jean-Pierre Cléro, Paris, GF Flammarion, 1991.
 * **Levinas, Emmanuel**, *Totalité et Infini. Essai sur l'extériorité* (1961), Paris, Le Livre de Poche, coll. « Biblio Essais », 1990.
 * **Merleau-Ponty, Maurice**, *Phénoménologie de la perception*, Paris, Éditions Gallimard, 1945.
-* **Merleau-Ponty, Maurice**, *Sens et non-sens* (1948), Paris, Éditions Gallimard, 1996.
 * **Sartre, Jean-Paul**, *L'Être et le Néant. Essai d'ontologie phénoménologique*, Paris, Éditions Gallimard, 1943.

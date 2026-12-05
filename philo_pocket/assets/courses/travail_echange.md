@@ -40,7 +40,7 @@ Dans quelle mesure l'organisation économique tend-elle à assimiler le travail 
 **[Explication]** Dans le contrat de travail moderne, l'employeur achète un temps d'effort et de compétence contre un salaire calculé selon la loi de l'offre et de la demande.
 **[Approfondissement]** L'activité humaine est alors quantifiée, chronométrée et optimisée en fonction de sa valeur d'échange, ce qui donne à croire que travailler ne consiste qu'à vendre sa peine contre de l'argent.
 **[Exemple]** Sur une chaîne de montage industrielle ou dans le travail à la tâche des plateformes numériques, l'activité est minutieusement découpée et tarifée à l'heure ou à la course.
-**[Citation]** Karl Marx analyse ce passage dans *Le Capital* (Livre I, 1867) : *« La difficulté contre laquelle échouaient les meilleurs économistes tant qu'ils partaient de la valeur du "travail" disparaît dès que nous partons de la valeur de la "force de travail" et non de celle du "travail". »* Marx met ainsi au jour la logique économique qui transforme la capacité même de travailler en objet d'achat et de vente.
+**[Citation]** Friedrich Engels analyse ce passage dans son *Introduction* (1891) à *Travail salarié et capital* de Karl Marx : *« La difficulté contre laquelle échouaient les meilleurs économistes tant qu'ils partaient de la valeur du "travail" disparaît dès que nous partons de la valeur de la "force de travail" et non de celle du "travail". »* Engels éclaire ainsi l'analyse marxienne qui met au jour la logique économique transformant la capacité même de travailler en objet d'achat et de vente.
 
 **[Transition]** Le travail fonctionne donc concrètement dans l'économie comme un échange guidé par l'intérêt et mesuré par le salaire. Toutefois, ramener l'homme au rang de marchandise échangeable n'occulte-t-il pas l'aliénation du producteur ainsi que la dimension proprement humanisante du travail ?
 
@@ -96,6 +96,7 @@ Le problème posé était de savoir si le travail peut être réduit à un simpl
 ## 4. Bibliographie
 * **Arendt, Hannah**, *Condition de l'homme moderne*, Paris, Calmann-Lévy, 1958.
 * **Durkheim, Émile**, *De la division du travail social*, Paris, Félix Alcan, 1893.
+* **Engels, Friedrich**, *Introduction* (1891) à Karl Marx, *Travail salarié et capital*, Paris, Éditions Sociales.
 * **Godin, Christian**, *Dictionnaire de philosophie*, Paris, Fayard, 2004.
 * **Hegel, Georg Wilhelm Friedrich**, *Phénoménologie de l'esprit* (1807), trad. fr. Jean Hyppolite, Paris, Aubier, 1941.
 * **Marx, Karl**, *Manuscrits de 1844*, Paris, Éditions Sociales, 1962.

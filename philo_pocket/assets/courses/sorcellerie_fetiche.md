@@ -34,13 +34,13 @@ En quoi la présence physique du fétiche est-elle perçue comme l'attestation m
 **[Explication]** Traversant les âges et résistant à l'urbanisation comme à la modernité technique, le recours aux praticiens de l'invisible paraît répondre concrètement à des crises familiales, sanitaires ou sociales.
 **[Approfondissement]** Comme le souligne le philosophe et théologien camerounais Meinrad Hebga dans *Sorcellerie, chimère dangereuse... ?* (1979), ces phénomènes sont vécus par les populations non comme des fables lointaines, mais comme une réalité sociale immédiate dont les effets semblent confirmés par l'expérience quotidienne.
 **[Exemple]** La consultation persistante des *nganga* (tradipraticiens) jusque dans les grandes villes contemporaines témoigne de la conviction largement partagée que le fétiche agit effectivement pour protéger ou guérir.
-**[Citation]** Marcel Mauss le rappelle dans l'*Esquisse d'une théorie générale de la magie* (1902–1903) : *« La magie est un phénomène social [...] elle repose sur des croyances collectives qui lui confèrent son autorité. »* Mauss montre ainsi que la force attribuée à l'acte magique s'enracine dans l'adhésion unanime d'un groupe qui en reconnaît la réalité.
+**[Citation]** Henri Hubert et Marcel Mauss le rappellent dans l'*Esquisse d'une théorie générale de la magie* (*L'Année sociologique*, 1902–1903, publ. 1904) : *« Nous pourrions nous arrêter ici et dire que la magie est un phénomène social, puisque nous avons retrouvé, derrière toutes ses manifestations, une notion collective. »* Hubert et Mauss montrent ainsi que la force attribuée à l'acte magique s'enracine dans l'adhésion unanime d'un groupe qui en reconnaît la réalité.
 
 **[Argument 2]** De plus, la pensée traditionnelle conçoit le fétiche comme un réceptacle actif qui matérialise et dirige la force vitale invisible.
 **[Explication]** Dans une cosmologie où l'univers est traversé d'énergies spirituelles, la statuette, le mélange d'écorces ou les cauris ne sont pas de simples débris inertes, mais le support concret captant une intention occulte.
 **[Approfondissement]** Selon l'analyse de Placide Tempels dans *La Philosophie bantoue* (1949), certains objets rituels sont interprétés comme des vecteurs de force vitale : découvrir un fétiche dissimulé vaut alors aux yeux de la communauté comme l'indice matériel irréfutable d'un sort jeté.
 **[Exemple]** La découverte d'un paquet rituel enfoui devant une habitation est immédiatement interprétée comme la preuve physique d'une agression occulte délibérée contre la maison.
-**[Citation]** Auguste Comte décrit cette mentalité originelle dans le *Cours de philosophie positive* (1830) : *« L'esprit humain dirigeant essentiellement ses recherches vers la nature intime des êtres [...] attribue les phénomènes à l'action directe et continue d'agents surnaturels. »* Comte éclaire ainsi comment l'esprit pré-scientifique prête spontanément aux objets matériels une volonté animée.
+**[Citation]** Auguste Comte décrit cette mentalité originelle dans le *Cours de philosophie positive* (Première leçon, 1830) : *« Dans l'état théologique, l'esprit humain, dirigeant essentiellement ses recherches vers la nature intime des êtres [...] se représente les phénomènes comme produits par l'action directe et continue d'agents surnaturels. »* Comte éclaire ainsi comment l'esprit pré-scientifique prête spontanément aux objets matériels une volonté animée.
 
 **[Transition]** Pour la conscience traditionnelle, le fétiche matérialise donc l'invisible et atteste le pouvoir du sorcier. Toutefois, l'ancienneté d'une croyance et l'aspect singulier d'un objet suffisent-ils à établir scientifiquement une causalité magique ?
 
@@ -98,9 +98,9 @@ Le problème posé était de savoir si la matérialité du fétiche prouve l'exi
 * **Descartes, René**, *Discours de la méthode*, Deuxième partie, 1637.
 * **Godin, Christian**, *Dictionnaire de philosophie*, Paris, Fayard, 2004.
 * **Hebga, Meinrad**, *Sorcellerie, chimère dangereuse... ?*, Abidjan, INADES, 1979.
+* **Hubert, Henri et Mauss, Marcel**, *Esquisse d'une théorie générale de la magie* (*L'Année sociologique*, 1902–1903, publ. 1904), repris dans Marcel Mauss, *Sociologie et anthropologie*, Paris, PUF, 1950.
 * **Lalande, André**, *Vocabulaire technique et critique de la philosophie*, Paris, PUF, 1926.
 * **Lévi-Strauss, Claude**, *Anthropologie structurale*, Paris, Librairie Plon, 1958.
-* **Mauss, Marcel**, *Esquisse d'une théorie générale de la magie* (1902–1903), dans *Sociologie et anthropologie*, Paris, PUF, 1950.
 * **Spinoza, Baruch**, *Éthique* (1677), Première partie, Appendice, trad. fr. Charles Appuhn, Paris, GF Flammarion, 1965.
 * **Tempels, Placide**, *La Philosophie bantoue*, Paris, Présence Africaine, 1949.
 * **Towa, Marcien**, *Essai sur la problématique philosophique dans l'Afrique actuelle*, Yaoundé, Éditions Clé, 1971.

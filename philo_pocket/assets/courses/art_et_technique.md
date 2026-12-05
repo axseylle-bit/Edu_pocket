@@ -33,7 +33,7 @@ En quoi la matérialisation de l'œuvre et l'esthétique des objets utiles uniss
 **[Explication]** Une intention esthétique qui demeure purement intérieure reste virtuelle : le sculpteur, le peintre ou le musicien doit vaincre la résistance du bois, du pigment ou de l'instrument par des gestes méthodiques.
 **[Approfondissement]** L'histoire des arts confirme d'ailleurs que les innovations techniques, telles que la peinture à l'huile, l'architecture métallique ou le cinéma, renouvellent directement les possibilités d'expression de l'artiste.
 **[Exemple]** Le masque punu *mukudj* du Gabon doit sa puissance expressive à la précision technique du sculpteur : sélection du bois, équilibre des volumes et polissage minutieux enduit de kaolin blanc.
-**[Citation]** Alain le souligne dans le *Système des beaux-arts* (Livre premier, chap. IV, 1920) : *« Il est clair que l'artiste est d'abord un artisan, et qu'il doit vaincre d'abord le matériau comme fait l'artisan. »* Alain montre ainsi que la création artistique prend appui sur le travail concret de la matière et la sûreté du métier.
+**[Citation]** Aristote le souligne dans l'*Éthique à Nicomaque* (Livre VI, chap. 4, 1140a) : *« L'art est une disposition, accompagnée de règle vraie, capable de produire. »* Aristote montre ainsi que toute production artistique suppose une maîtrise méthodique du matériau et du savoir-faire.
 
 **[Argument 2]** De plus, la forme esthétique participe pleinement de l'efficacité fonctionnelle et de l'intelligibilité de l'objet technique.
 **[Explication]** Un outil ou un édifice n'est pas seulement jugé à sa performance mécanique brute : ses proportions, sa prise en main et la clarté de ses lignes orientent son usage quotidien.
@@ -71,7 +71,7 @@ En quoi la matérialisation de l'œuvre et l'esthétique des objets utiles uniss
 **[Explication]** L'idée créatrice ne se forme pas d'abord dans l'abstraction pour se plaquer ensuite sur la matière : elle mûrit dans le dialogue vivant entre la main qui façonne et l'esprit qui observe.
 **[Approfondissement]** C'est pourquoi l'artisan qui recherche la perfection de son ouvrage rejoint déjà l'artiste, tandis que l'objet technique contemporain gagne sa légitimité culturelle lorsqu'il respecte l'esthétique et l'harmonie du monde humain.
 **[Exemple]** L'architecture durable et l'artisanat d'art associent étroitement l'efficacité énergétique ou la robustesse des matériaux à l'élégance des formes intégrées à leur milieu.
-**[Citation]** Alain résume cette fécondation réciproque dans le *Système des beaux-arts* (1920) : *« Penser son œuvre, pour l'artiste, c'est déjà la faire ; c'est le métier qui porte le génie. »* Alain montre ainsi que la création authentique réconcilie l'intelligence de la main technicienne et la liberté de l'invention artistique.
+**[Citation]** Alain décrit cette genèse concrète dans le *Système des beaux-arts* (Livre premier, chap. IV, 1920) : *« L'idée lui vient à mesure qu'il fait ; il serait même plus rigoureux de dire que l'idée lui vient ensuite, comme au spectateur, et qu'il est spectateur aussi de son œuvre en train de naître. »* Alain montre ainsi que la création authentique unit l'intelligence de la main au travail et le surgissement libre de la forme artistique.
 
 ---
 
@@ -86,9 +86,9 @@ Le problème posé était de savoir si l'art et la technique sont deux dimension
 « Le goût est la faculté de juger d'un objet ou d'un mode de représentation par une satisfaction ou une insatisfaction, indépendamment de tout intérêt. On appelle beau l'objet d'une telle satisfaction. [...] Chacun doit reconnaître que le jugement sur la beauté dans lequel se mêle le moindre intérêt est très partial et n'est pas un pur jugement de goût. Il ne faut pas être le moins du monde prévenu en faveur de l'existence de la chose, mais être à cet égard tout à fait indifférent pour jouer le rôle de juge en matière de goût. [...] Néanmoins, dans tout art libre, il est besoin de quelque chose de contraignant ou, comme on dit, d'un mécanisme, sans lequel l'esprit, qui doit être libre dans l'art et qui seul anime l'œuvre, n'aurait aucun corps et s'évaporerait entièrement. »
 *Source : Emmanuel Kant, Critique de la faculté de juger (Kritik der Urteilskraft, 1790, Ak. V, 205–211 et 304), Première partie (« Critique de la faculté de juger esthétique »), Première section, Livre I, § 2 et § 5, et Livre II, § 43, trad. fr. Alexis Philonenko, Paris, Librairie Philosophique J. Vrin, 1993, p. 62, p. 68 et p. 176.*
 
-**Texte 2 : L'enracinement de l'œuvre d'art dans le métier de l'artisan (Alain)**
-« La distinction entre les beaux-arts et les métiers n'est pas saine. Il est clair que l'artiste est d'abord un artisan, et qu'il doit vaincre d'abord le matériau comme fait l'artisan ; mais il est bien vrai aussi que l'artisan est déjà un artiste, dès qu'il cherche la perfection de son ouvrage indépendamment de l'usage. [...] L'idée ne vient pas à celui qui attend et regarde en l'air ; elle naît de l'action même sur la matière, par le ciseau, le pinceau ou le crayon. Penser son œuvre, pour l'artiste, c'est déjà la faire ; c'est le métier qui porte le génie. »
-*Source : Alain (Émile Chartier), Système des beaux-arts (1920), Livre premier (« De l'imagination créatrice »), Chapitre IV et Livre X, Paris, Éditions Gallimard, coll. « Tel », 1983, p. 25–32 et Vingt leçons sur les beaux-arts (1931), Cinquième leçon, Paris, Gallimard.*
+**Texte 2 : L'enracinement de la création artistique dans le travail de la matière (Alain)**
+« Pensons maintenant au travail du peintre de portrait ; il est clair qu'il ne peut avoir le projet de toutes les couleurs qu'il emploiera à l'œuvre qu'il commence ; l'idée lui vient à mesure qu'il fait ; il serait même plus rigoureux de dire que l'idée lui vient ensuite, comme au spectateur, et qu'il est spectateur aussi de son œuvre en train de naître. Et c'est là le propre de l'artiste. »
+*Source : Alain (Émile Chartier), Système des beaux-arts (1920), Livre premier (« De l'imagination créatrice »), Chapitre IV, Paris, Éditions Gallimard, coll. « Tel », 1983.*
 
 ---
 

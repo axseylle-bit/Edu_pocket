@@ -34,7 +34,7 @@ En quoi le rêve et la réalité obéissent-ils à des régimes psychiques, mat�
 **[Explication]** Durant le sommeil, l'esprit recompose librement en images les émotions et les événements vécus en journée, offrant un espace sans censure matérielle où l'impossible paraît réalisable.
 **[Approfondissement]** Au-delà de cette régulation psychique, de nombreuses traditions spirituelles africaines et bibliques voient également dans certains songes une voie symbolique de médiation avec les ancêtres ou le sacré (*Nombres*, XII, 6).
 **[Exemple]** Une inquiétude refoulée durant la journée resurgit souvent la nuit sous forme de cauchemar symbolique, tandis qu'au Gabon rêver d'un parent défunt est fréquemment interprété comme un message spirituel d'avertissement ou de paix.
-**[Citation]** Sigmund Freud le formule dans *Sur le rêve* (1901) : *« Le rêve est le gardien du sommeil en même temps que la réalisation imaginaire de désirs infantiles ou actuels, mais refoulés. »* Freud montre ainsi que l'expérience onirique appartient à une logique psychique intérieure et non à l'ordre matériel du monde.
+**[Citation]** Sigmund Freud le formule dans l'*Introduction à la psychanalyse* (Leçon XI, 1916–1917) : *« Loin d'être, ainsi qu'on le lui reproche, un trouble-sommeil, le rêve est un gardien du sommeil qu'il défend contre ce qui est susceptible de le troubler. »* Freud montre ainsi que l'expérience onirique appartient à une logique psychique intérieure qui protège le sommeil en accomplissant de manière hallucinatoire nos désirs, et non à l'ordre matériel du monde.
 
 **[Argument 2]** De plus, la réalité se démarque objectivement du rêve par sa matérialité résistante, son autonomie face à nos volontés et son inscription dans l'espace-temps.
 **[Explication]** Le réel existe hors de notre conscience individuelle, résiste à nos efforts physiques et demeure accessible à l'observation scientifique partagée par tous.
@@ -95,7 +95,7 @@ Le problème posé était de savoir si l'on peut distinguer avec certitude le r�
 
 ## 4. Bibliographie
 * **Descartes, René**, *Discours de la méthode* (1637) et *Méditations métaphysiques* (1641), Méditations première et sixième, trad. fr. duc de Luynes (1647), Paris, Vrin.
-* **Freud, Sigmund**, *L'Interprétation des rêves* (1900), *Sur le rêve* (1901) et *Malaise dans la civilisation* (1930), Paris, PUF.
+* **Freud, Sigmund**, *L'Interprétation des rêves* (1900), *Sur le rêve* (1901), *Introduction à la psychanalyse* (1916–1917) et *Malaise dans la civilisation* (1930), Paris, PUF.
 * **Hansen-Løve, Laurence**, *La philosophie de A à Z*, Paris, Hatier, 2011, entrées « Réalité » (p. 384) et « Rêve » (p. 392).
 * **La Bible**, *Livre des Nombres*, chapitre XII, verset 6.
 * **Lalande, André**, *Vocabulaire technique et critique de la philosophie*, Paris, PUF, 1926.
