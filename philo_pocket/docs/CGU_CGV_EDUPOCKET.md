@@ -152,10 +152,10 @@ ALECKSE constitue un soutien parascolaire d'appoint. Il ne remplace en aucun cas
 
 ---
 
-### ARTICLE 7 : SYSTÈME DE GAMIFICATION PÉDAGOGIQUE — ACADÉMIE EVA (EXCELLE VIRTUAL ACADEMY)
+### ARTICLE 7 : SYSTÈME DE GAMIFICATION PÉDAGOGIQUE — ACADÉMIE EVA (EXCELL VIRTUAL ACADEMY)
 
 7.1. **Vocation et Fonctionnement**  
-L'**Académie EVA (Excelle Virtual Academy)** est le système intégré de gamification et de motivation pédagogique d'EduPocket. Elle récompense l'assiduité, la régularité du travail personnel et l'amélioration des résultats scolaires à travers des **Crédits EVA** (`credits_eva`), des **Badges d'Honneur** et des **Statuts de Progression Académique** (*Initié, Apprenti, Disciple, Savant, Maître / Élite*).
+L'**Académie EVA (Excell Virtual Academy)** est le système intégré de gamification et de motivation pédagogique d'EduPocket. Elle récompense l'assiduité, la régularité du travail personnel et l'amélioration des résultats scolaires à travers des **Crédits EVA** (`credits_eva`), des **Badges d'Honneur** et des **Statuts de Progression Académique** (*Initié, Apprenti, Disciple, Savant, Maître / Élite*).
 
 7.2. **Attribution au Mérite et Gratifications d'Abonnement**  
 * Les Crédits EVA sont obtenus par l'effort scolaire continu (lecture de résumés de cours, complétion de quiz d'évaluation, résolution d'annales d'examen).

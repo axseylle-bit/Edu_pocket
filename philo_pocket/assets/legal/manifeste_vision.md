@@ -72,13 +72,13 @@ Pour garantir la crédibilité et la pérennité d'EduPocket face aux défis du 
 | **Respect des Programmes IPN** | Organisation rigoureuse selon les progressions officielles, sans imposer un cours dogmatique unique. |
 | **Contrôle de la Qualité Didactique** | Processus de vérification collégiale et validation par les enseignants référents de discipline. |
 | **Protection des Enseignants** | Règles claires de droits d'auteur, royalties équitables (70 %) et transparence totale des flux. |
-| **Gamification Pédagogique (Académie EVA)** | L'Académie EVA (Excelle Virtual Academy) récompense la régularité, les quiz réussis et la compréhension par des Crédits EVA et des Badges d'excellence, sans dépendance mercantile. |
+| **Gamification Pédagogique (Académie EVA)** | L'Académie EVA (Excell Virtual Academy) récompense la régularité, les quiz réussis et la compréhension par des Crédits EVA et des Badges d'excellence, sans dépendance mercantile. |
 
 ---
 
-## 4. L'ACADÉMIE EVA (EXCELLE VIRTUAL ACADEMY) : LA GAMIFICATION AU SERVICE DE L'EFFORT
+## 4. L'ACADÉMIE EVA (EXCELL VIRTUAL ACADEMY) : LA GAMIFICATION AU SERVICE DE L'EFFORT
 
-**EVA (Excelle Virtual Academy)** est le cœur battant de la motivation et de l'émulation saine au sein d'EduPocket Gabon. Loin des mécaniques de jeux addictives, EVA est une **académie d'émulation pédagogique et de gratification vertueuse** :
+**EVA (Excell Virtual Academy)** est le cœur battant de la motivation et de l'émulation saine au sein d'EduPocket Gabon. Loin des mécaniques de jeux addictives, EVA est une **académie d'émulation pédagogique et de gratification vertueuse** :
 
 1. **Les Crédits EVA (`credits_eva`)** : Chaque notion travaillée, chaque devoir surveillé simulé et chaque quiz réussi permet d'engranger des Crédits EVA. Ils mesurent la régularité et la persévérance de l'apprenant, pas le simple temps d'écran.
 2. **Les Badges d'Honneur Académique** : Des distinctions numériques officielles qui attestent des compétences franchies :

@@ -1,7 +1,7 @@
 # MENTIONS LÉGALES ET CHARTE ÉTHIQUE DU SERVICE
 
 **APPLICATION MOBILE & SERVICES NUMÉRIQUES : EDUPOCKET GABON**  
-*Dernière mise à jour : 12 Octobre 2026*
+*Dernière mise à jour : 27 Novembre 2026*
 
 ---
 
@@ -16,12 +16,15 @@
 * **Courriel Délégué Protection des Données (DPO)** : axseylle@gmail.com
 * **Contact Téléphonique & WhatsApp** : +241 77 14 19 12
 * **Direction de la Publication & Coordination Pédagogique** : Équipe Pédagogique EduPocket Gabon
+* **Clause de Non-Affiliation Gouvernementale** : EduPocket Gabon est une initiative éducative privée et indépendante. Elle n'est ni affiliée, ni mandatée, ni représentante officielle du Ministère de l'Éducation Nationale, de l'IPN, de la DGEC ou de la CGBT. Les programmes officiels de référence demeurent la propriété de la République Gabonaise.
 
 ### 1.2. Hébergement Technique et Infrastructure Cloud
 * **Hébergeur Cloud & Base de Données** :
   * **Fournisseur** : Supabase Inc. (Infrastructure Cloud Sécurisée certifiée ISO 27001 / SOC 2 Type II)
   * **Sécurisation des Accès** : Chiffrement SSL/TLS de bout en bout, isolation des données par *Row-Level Security* (RLS) et sauvegardes chiffrées automatiques.
-* **Passerelles de Monnaie Électronique & Téléphonie** :
+* **Infrastructure d'Intelligence Artificielle (ALECKSE IA)** :
+  * **Fournisseur** : Google LLC (API Google Gemini) — traitement de requêtes scolaires strictement anonymisées (aucune donnée nominative transmise).
+* **Passerelles de Monnaie Électronique & Téléphonie (à l'activation commerciale)** :
   * **Airtel Money Gabon** (Airtel Gabon S.A., Libreville)
   * **Moov Money Gabon** (Moov Africa Gabon Telecom S.A., Libreville)
   * Respect de la réglementation monétaire et bancaire de la Banque des États de l'Afrique Centrale (**BEAC**) et de la Commission Bancaire de l'Afrique Centrale (**COBAC**).
@@ -57,9 +60,9 @@ L'intégration du tuteur intelligent ALECKSE au sein d'EduPocket respecte strict
   * **Paliers Payants (Abonnements & Packages)** : Garantie d'une expérience **100 % exempte de toute publicité (*Ad-Free*)**, assurant un environnement d'apprentissage calme et une concentration maximale.
 * **Absence de Messagerie Privée Non Modérée entre Inconnus** : Pour garantir la sécurité intégrale des collégiens et lycéens, EduPocket ne comporte pas de chat public non surveillé entre élèves.
 
-### 2.4. Charte de Gamification Pédagogique : L'Académie EVA (Excelle Virtual Academy)
+### 2.4. Charte de Gamification Pédagogique : L'Académie EVA (Excell Virtual Academy)
 
-L'**Académie EVA (Excelle Virtual Academy)** constitue le dispositif officiel de gamification éthique et bienveillante d'EduPocket. Elle a pour mission exclusive d'encourager la persévérance, la régularité et le goût de l'effort :
+L'**Académie EVA (Excell Virtual Academy)** constitue le dispositif officiel de gamification éthique et bienveillante d'EduPocket. Elle a pour mission exclusive d'encourager la persévérance, la régularité et le goût de l'effort :
 
 * **Gratification Fondée sur le Mérite Réel** : Les **Crédits EVA** (`credits_eva`) et **Badges d'Excellence** sont décernés uniquement en récompense d'actes d'apprentissage authentiques (lecture approfondie des fiches de synthèse, résolution autonome d'exercices d'application, taux de réussite aux quiz méthodologiques, assiduité hebdomadaire).
 * **Éthique et Absence de Spéculation Marchande** : Les Crédits EVA récompensent l'effort intellectuel et ne constituent en aucun cas une crypto-monnaie, un actif spéculatif ou une monnaie convertible en espèces. Aucun élève ne peut acheter directement des notes ou substituer l'argent au travail personnel.

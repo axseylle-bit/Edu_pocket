@@ -1,7 +1,7 @@
 # POLITIQUE DE CONFIDENTIALITÉ ET DE PROTECTION DE LA VIE PRIVÉE (APDPVP & GOOGLE PLAY)
 
 **PLATEFORME ÉDUCATIVE : EDUPOCKET GABON**  
-*Dernière mise à jour : 11 Octobre 2026*  
+*Dernière mise à jour : 27 Novembre 2026*  
 *Conforme à la Loi n° 001/2011 modifiée par la Loi n° 025/2023 du 9 juillet 2023 portant protection des données à caractère personnel en République Gabonaise (APDPVP), à la Loi n° 025/2021 sur les transactions électroniques, et aux exigences Google Play / Apple relatives aux applications destinées aux mineurs et aux familles.*
 
 ---
@@ -19,8 +19,8 @@ La présente Politique de Confidentialité a pour objet d'informer en toute tran
 * **Nom de l'application** : EDUPOCKET GABON (anciennement PhiloPocket, élargi à toutes les disciplines du secondaire général et technique)
 * **Éditeur / Responsable du traitement** : Direction EduPocket Gabon
 * **Siège social & Représentation** : Libreville, République Gabonaise
-* **Délégué à la Protection des Données (DPO / Référent APDPVP)** : privacy@edupocket-app.com / dpo@edupocket-app.com
-* **Contact Assistance / Réclamations** : support@edupocket-app.com
+* **Délégué à la Protection des Données (DPO / Référent APDPVP)** : axseylle@gmail.com
+* **Contact Assistance / Réclamations** : axseylle@gmail.com — WhatsApp : +241 77 14 19 12
 * **Autorité nationale de tutelle** : Autorité pour la Protection des Données à Caractère Personnel et de la Vie Privée (APDPVP Gabon), Haut de Gué-Gué, Libreville.
 
 ---
@@ -37,8 +37,7 @@ L'application EduPocket s'adresse aux élèves scolarisés du collège au lycée
 2.2. **Protection contre le Profilage et Encadrement Publicitaire** *(Art. 193 de la Loi 025/2023 et Règles Famille Google Play)*  
 EduPocket garantit que :
 * **Interdiction Absolue du Profilage Comportemental** : Aucune donnée d'élève ou de mineur ne fait l'objet d'un traçage publicitaire intrusif ou de revente à des régies publicitaires externes ou courtiers en données (*data brokers*).
-* **Publicité Éthique Contextuelle (Palier Gratuit Uniquement)** : Afin de maintenir la gratuité d'accès aux cours fondamentaux, des annonces contextuelles non profilées, strictement adaptées au milieu scolaire (livres, fournitures, grandes écoles, concours), peuvent être affichées sur le palier gratuit. Tout contenu inadapté aux mineurs (jeux d'argent, alcool, violence) est rigoureusement banni.
-* **Environnement 100 % Sans Publicité (Paliers Payants)** : L'ensemble des abonnements payants, packages et modules d'entraînement garantissent une expérience totalement exempte de réclame (*Ad-Free*).
+* **Application Actuellement 100 % Sans Publicité (Conformité Google Play Familles)** : À ce jour, l'application EduPocket n'intègre **aucun SDK publicitaire tiers** et n'affiche **aucune publicité**, y compris sur le palier gratuit. Si des partenariats éducatifs contextuels non profilés devaient être introduits ultérieurement sur le palier gratuit, ils respecteraient strictement la réglementation APDPVP et la politique Famille de Google Play (aucun traçage comportemental, aucun contenu inadapté aux mineurs), tandis que les paliers payants resteraient rigoureusement exempts de toute publicité (*Ad-Free*).
 
 ---
 
@@ -79,7 +78,9 @@ Les données collectées par EduPocket sont traitées en toute confidentialité.
    * **Airtel Gabon** (*Airtel Money*) et **Moov Africa Gabon** (*Moov Money*) : pour le traitement sécurisé et direct des ordres de débit initiés par l'utilisateur.
 2. **Infrastructure Cloud et Base de Données Sécurisée** :
    * **Supabase Inc. / Cloud Sécurisé** : hébergement chiffré des profils utilisateurs, des banques de questions et des tables de progression avec règles strictes de sécurité au niveau des lignes (*Row-Level Security - RLS*).
-3. **Autorités Administratives et Judiciaires Gabonaises** :
+3. **Prestataire d'Intelligence Artificielle Pédagogique (ALECKSE IA)** :
+   * **Google LLC (API Google Gemini)** : traitement sécurisé des requêtes pédagogiques anonymisées adressées au tuteur virtuel ALECKSE IA. Conformément au principe *Privacy by Design*, aucune donnée d'identité directe (nom, email, numéro de téléphone, matricule) n'est transmise à l'API Gemini.
+4. **Autorités Administratives et Judiciaires Gabonaises** :
    * Uniquement sur réquisition judiciaire formelle émanant des tribunaux compétents de la République Gabonaise ou de l'APDPVP.
 
 ---
@@ -127,8 +128,8 @@ Conformément à la Loi n° 001/2011 modifiée par la Loi n° 025/2023, toute pe
 
 #### Procédure d'exercice des droits :
 Pour exercer l'un de ces droits, l'Utilisateur ou son représentant légal peut :
-* Utiliser directement la fonction **« Supprimer mon compte »** intégrée dans l'application mobile EduPocket (Menu Paramètres > Sécurité).
-* Adresser une demande par courrier électronique au DPO d'EduPocket : **privacy@edupocket-app.com** en joignant un justificatif d'identité légitime.
+* Utiliser directement la fonction **« Supprimer mon compte »** intégrée dans l'application mobile EduPocket (**Onglet Profil > Supprimer mon compte**).
+* Adresser une demande par courrier électronique au DPO d'EduPocket : **axseylle@gmail.com** en joignant un justificatif d'identité légitime.
 * EduPocket s'engage à répondre à toute demande dans un délai maximum de **trente (30) jours ouvrés**.
 
 ---

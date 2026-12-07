@@ -23,8 +23,8 @@ CREATE TABLE IF NOT EXISTS public.utilisateurs (
 CREATE TABLE IF NOT EXISTS public.profils_eleves (
     utilisateur_id UUID PRIMARY KEY REFERENCES public.utilisateurs(id) ON DELETE CASCADE,
     etablissement VARCHAR(150),
-    niveau VARCHAR(20) CHECK (niveau IN ('1ere', 'Tle')),
-    serie VARCHAR(10) CHECK (serie IN ('A1', 'A2', 'B', 'C', 'D', 'S')),
+    niveau VARCHAR(50), -- ex: '6eme', '5eme', '4eme', '3eme', '2nde', '1ere', 'Tle'
+    serie VARCHAR(50),  -- ex: 'A1', 'A2', 'B', 'C', 'D', 'STMG', 'F1', 'F2', 'F3', 'G1', etc.
     code_invitation_parent VARCHAR(10) UNIQUE,
     date_expiration_code TIMESTAMP WITH TIME ZONE
 );
@@ -65,6 +65,10 @@ CREATE TABLE IF NOT EXISTS public.notions (
     titre VARCHAR(200) NOT NULL,
     contenu_texte TEXT,
     embedding vector(768), -- Vecteur pour la recherche sémantique RAG (Gemini)
+    model_3d_url TEXT,     -- Modèle 3D immersif (.glb)
+    video_url TEXT,        -- Vidéo explicative ou d'animation
+    simulation_type VARCHAR(50), -- Type de simulation ('lab_virtuel', 'circuit', 'mythe_3d', etc.)
+    simulation_config JSONB,
     ordre INT
 );
 
@@ -124,7 +128,7 @@ CREATE TABLE IF NOT EXISTS public.suivi_progression (
 CREATE TABLE IF NOT EXISTS public.abonnements (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     utilisateur_id UUID REFERENCES public.utilisateurs(id) ON DELETE CASCADE,
-    palier VARCHAR(20) CHECK (palier IN ('socrate', 'platon', 'aristote')),
+    palier VARCHAR(50) DEFAULT 'gratuit', -- 'gratuit', 'essentiel', 'confort', ou packages 'trimestre', 'annuel', etc.
     date_debut TIMESTAMP WITH TIME ZONE,
     date_fin TIMESTAMP WITH TIME ZONE,
     statut VARCHAR(20) DEFAULT 'actif'

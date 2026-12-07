@@ -1,7 +1,7 @@
 # CONDITIONS GÉNÉRALES D'UTILISATION ET DE VENTE (CGU / CGV)
 
 **APPLICATION MOBILE & SERVICES ÉDUCATIFS : EDUPOCKET GABON**  
-*Dernière mise à jour : 11 Octobre 2026*  
+*Dernière mise à jour : 27 Novembre 2026*  
 *Régies par les lois en vigueur en République Gabonaise, notamment la Loi n° 025/2021 sur les transactions électroniques, l'Ordonnance n° 0011/PR/2024 sur le droit d'auteur, la Loi n° 001/2011 modifiée par la Loi n° 025/2023 sur la protection des données personnelles, et la réglementation bancaire CEMAC/COBAC.*
 
 ---
@@ -33,6 +33,8 @@ La plateforme structure ses cours et modules selon les cycles et niveaux scolair
    * Préparation officielle au **Baccalauréat Technologique, Brevet de Technicien (BT)** et examens de la Commission Générale du Baccalauréat Technologique (**CGBT**).
 5. **Le Tuteur Intelligent ALECKSE IA** : Assistant virtuel méthodologique fournissant des explications guidées, des démarches pas-à-pas et des indices conformes aux curricula officiels gabonais.
 
+> **Clause de Non-Affiliation Gouvernementale** : EduPocket Gabon est une initiative éducative **privée et indépendante**. L'application n'est ni éditée, ni affiliée, ni mandatée par le Ministère de l'Éducation Nationale de la République Gabonaise, l'IPN, la DGEC ou la CGBT. Les curricula et programmes officiels de référence restent la propriété exclusive de l'État Gabonais.
+
 ---
 
 ### ARTICLE 2 : CATÉGORIES D'UTILISATEURS ET CONDITIONS D'ACCÈS
@@ -60,7 +62,7 @@ Ils sont rigoureusement adaptés **selon le niveau d'études (Enseignement Gén�
 
 #### 3.1. Formule Découverte / Initiation (Gratuite pour tous les niveaux)
 * **0 FCFA (Accès libre)** : Accès sans frais aux chapitres d'introduction, fiches de méthodologie et syllabus officiel de chaque classe.
-* *Financement et Régime Publicitaire* : Afin de pérenniser la gratuité de cette formule pour tous les apprenants, des annonces et messages de partenaires éducatifs agréés (orientation, concours, livres, fournitures) peuvent être diffusés sur ce palier. En revanche, **l'ensemble des formules payantes (mensuelles, forfaits trimestriels/annuels, Bac Training) sont rigoureusement garanties sans aucune publicité (*Ad-Free*)** pour une révision optimale sans distraction.
+* *Régime Publicitaire* : L'application EduPocket est **actuellement 100 % sans publicité** (aucun SDK publicitaire tiers intégré). Si des messages de partenaires éducatifs agréés (orientation, concours, livres) devaient être introduits ultérieurement sur le palier gratuit, ils seraient strictement conformes aux règles de protection des mineurs, et **l'ensemble des formules payantes restent rigoureusement garanties sans aucune publicité (*Ad-Free*)**.
 
 ---
 
@@ -116,8 +118,8 @@ EduPocket se réserve le droit de faire évoluer ses tarifs pour les années sco
 
 ### ARTICLE 4 : MODALITÉS DE PAIEMENT SÉCURISÉ
 
-4.1. **Moyens de Paiement Acceptés**  
-Les paiements s'effectuent par voie de monnaie électronique sécurisée via les opérateurs nationaux gabonais :
+4.1. **Moyens de Paiement Acceptés & Phase de Lancement**  
+Durant la phase d'ouverture et de lancement, l'accès à l'application s'effectue **gratuitement** et aucun débit Mobile Money n'est déclenché. Dès l'activation commerciale officielle des passerelles opérateurs, les paiements s'effectueront par voie de monnaie électronique sécurisée via les opérateurs nationaux gabonais :
 * **Airtel Money Gabon**
 * **Moov Money Gabon**
 
@@ -152,10 +154,10 @@ ALECKSE constitue un soutien parascolaire d'appoint. Il ne remplace en aucun cas
 
 ---
 
-### ARTICLE 7 : SYSTÈME DE GAMIFICATION PÉDAGOGIQUE — ACADÉMIE EVA (EXCELLE VIRTUAL ACADEMY)
+### ARTICLE 7 : SYSTÈME DE GAMIFICATION PÉDAGOGIQUE — ACADÉMIE EVA (EXCELL VIRTUAL ACADEMY)
 
 7.1. **Vocation et Fonctionnement**  
-L'**Académie EVA (Excelle Virtual Academy)** est le système intégré de gamification et de motivation pédagogique d'EduPocket. Elle récompense l'assiduité, la régularité du travail personnel et l'amélioration des résultats scolaires à travers des **Crédits EVA** (`credits_eva`), des **Badges d'Honneur** et des **Statuts de Progression Académique** (*Initié, Apprenti, Disciple, Savant, Maître / Élite*).
+L'**Académie EVA (Excell Virtual Academy)** est le système intégré de gamification et de motivation pédagogique d'EduPocket. Elle récompense l'assiduité, la régularité du travail personnel et l'amélioration des résultats scolaires à travers des **Crédits EVA** (`credits_eva`), des **Badges d'Honneur** et des **Statuts de Progression Académique** (*Initié, Apprenti, Disciple, Savant, Maître / Élite*).
 
 7.2. **Attribution au Mérite et Gratifications d'Abonnement**  
 * Les Crédits EVA sont obtenus par l'effort scolaire continu (lecture de résumés de cours, complétion de quiz d'évaluation, résolution d'annales d'examen).
@@ -191,5 +193,5 @@ Les présentes CGU / CGV sont régies et interprétées conformément au droit d
 
 ### CONTACT ET ASSISTANCE CLIENT
 Pour toute question, réclamation ou assistance technique :  
-* **Support EduPocket Gabon** : support@edupocket-app.com  
-* **WhatsApp Assistance** : Disponible dans l'onglet Profil de l'application.
+* **Support EduPocket Gabon** : axseylle@gmail.com  
+* **WhatsApp Assistance** : +241 77 14 19 12 (également accessible depuis l'onglet Profil).

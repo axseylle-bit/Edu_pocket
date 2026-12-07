@@ -13,9 +13,76 @@ class SupabaseService {
 
   SupabaseService._internal();
 
-  final SupabaseClient client = Supabase.instance.client;
+  SupabaseClient get client => Supabase.instance.client;
 
   // MÃ©thode pour se connecter
+    // Helper pour formater l'identifiant EduPocket en email technique interne
+  static String formatEmailEduPocket(String identifiant) {
+    final clean = identifiant.trim().toUpperCase().replaceAll(' ', '');
+    return '$clean@edupocket.internal'.toLowerCase();
+  }
+
+  // Connexion avec l'identifiant EduPocket (ex: EP-26-4812) + Code PIN
+  Future<AuthResponse> signInWithEduPocketId(String identifiant, String pin) async {
+    final emailTechnique = formatEmailEduPocket(identifiant);
+    return await client.auth.signInWithPassword(
+      email: emailTechnique,
+      password: pin,
+    );
+  }
+
+  // Inscription d'un nouvel élève avec génération automatique d'identifiant EduPocket
+  Future<Map<String, dynamic>> signUpWithEduPocketId({
+    required String nom,
+    required String pin,
+    String? niveau,
+    String? serie,
+  }) async {
+    // 1. Générer le matricule unique via la fonction PostgreSQL créée dans Supabase
+    final resId = await client.rpc('generer_identifiant_edupocket');
+    final String identifiantGenere = resId.toString();
+    final String emailTechnique = formatEmailEduPocket(identifiantGenere);
+
+    // 2. Création du compte dans auth.users
+    final authRes = await client.auth.signUp(
+      email: emailTechnique,
+      password: pin,
+      data: {'nom': nom, 'role': 'eleve'},
+    );
+
+    final user = authRes.user;
+    if (user != null) {
+      try {
+        await client.from('utilisateurs').upsert({
+          'id': user.id,
+          'email': emailTechnique,
+          'nom': nom,
+          'role': 'eleve',
+        });
+      } catch (e) {
+        debugPrint('Notice upsert utilisateurs: $e');
+      }
+
+      try {
+        await client.from('profils_eleves').upsert({
+          'utilisateur_id': user.id,
+          'identifiant_edupocket': identifiantGenere,
+          'niveau': niveau,
+          'serie': serie,
+          'credits_eva': 0,
+          'statut_eva': 'Initié',
+        });
+      } catch (e) {
+        debugPrint('Notice upsert profils_eleves: $e');
+      }
+    }
+
+    return {
+      'identifiant': identifiantGenere,
+      'authResponse': authRes,
+    };
+  }
+
   Future<AuthResponse> signInWithEmail(String email, String password) async {
     return await client.auth.signInWithPassword(
       email: email,
@@ -45,41 +112,111 @@ class SupabaseService {
     );
   }
 
-  // MÃ©thode pour se dÃ©connecter
+  // Méthode pour se déconnecter et nettoyer les états locaux non cloisonnés par utilisateur
   Future<void> signOut() async {
+    try {
+      final userId = currentUser?.id;
+      final prefs = await SharedPreferences.getInstance();
+      const sessionKeys = [
+        'orient_sciences',
+        'orient_technique',
+        'orient_litteraire',
+        'orient_gestion',
+        'orient_pratique',
+        'credits_eva',
+        'statut_eva',
+        'current_streak',
+        'last_login_date',
+      ];
+      for (final key in sessionKeys) {
+        await prefs.remove(key);
+      }
+      if (userId != null) {
+        await prefs.remove('credits_eva_$userId');
+        await prefs.remove('statut_eva_$userId');
+        await prefs.remove('current_streak_$userId');
+        await prefs.remove('last_login_date_$userId');
+        for (final key in prefs.getKeys().toList()) {
+          if (key.startsWith('quiz_score_${userId}_') ||
+              key.startsWith('quiz_score_')) {
+            await prefs.remove(key);
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Nettoyage de session locale lors de signOut: $e');
+    }
     await client.auth.signOut();
   }
 
-  // VÃ©rifie si un utilisateur est connectÃ©
+  // Vérifie si un utilisateur est connecté
   bool get isAuthenticated => client.auth.currentUser != null;
 
-  // RÃ©cupÃ¨re l'utilisateur actuel
+  // Récupère l'utilisateur actuel
   User? get currentUser => client.auth.currentUser;
 
-  /// Renvoie le rÃ´le choisi Ã  l'onboarding, ou `null` si celui-ci n'est pas
-  /// encore terminÃ©.
+  // Comptes Concepteur / Super-Testeur disposant d'un accès intégral permanent
+  static const Set<String> creatorEmails = {
+    'acceylle@gmail.com',
+    'axseylle@gmail.com',
+  };
+
+  bool get isCreatorOrAdmin {
+    final email = currentUser?.email?.trim().toLowerCase() ?? '';
+    final appRole =
+        currentUser?.appMetadata['role']?.toString().toLowerCase() ?? '';
+    return creatorEmails.contains(email) ||
+        appRole == 'admin' ||
+        appRole == 'superadmin' ||
+        appRole == 'concepteur';
+  }
+
+  /// Renvoie le rôle choisi à l'onboarding, ou `null` si celui-ci n'est pas
+  /// encore terminé.
   Future<String?> getCurrentUserRole() async {
     final user = currentUser;
     if (user == null) return null;
 
-    final data = await client
-        .from('utilisateurs')
-        .select('role')
-        .eq('id', user.id)
-        .maybeSingle();
-    return data?['role'] as String?;
+    try {
+      final data = await client
+          .from('utilisateurs')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+      final role = data?['role'] as String?;
+      if (role != null && role.isNotEmpty) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('user_role_${user.id}', role);
+        return role;
+      }
+    } catch (e) {
+      debugPrint('Lecture Supabase utilisateurs.role indisponible, fallback local: $e');
+    }
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString('user_role_${user.id}') ??
+          user.userMetadata?['role'] as String?;
+    } catch (_) {
+      return user.userMetadata?['role'] as String?;
+    }
   }
 
-  // Sauvegarde le rÃ´le et initialise le profil
+  // Sauvegarde le rôle et initialise le profil
   Future<void> saveUserRole(String role) async {
     final user = currentUser;
     if (user == null) {
-      print(
-          "Mode test: Enregistrement du rÃ´le ignorÃ© car aucun utilisateur n'est connectÃ©.");
+      debugPrint(
+          "Mode test: Enregistrement du rôle ignoré car aucun utilisateur n'est connecté.");
       return;
     }
 
-    // La ligne n'est pas crÃ©Ã©e automatiquement sur tous les projets Supabase.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_role_${user.id}', role);
+    } catch (_) {}
+
+    // La ligne n'est pas créée automatiquement sur tous les projets Supabase.
     // L'upsert rend le parcours robuste avec ou sans trigger auth.users.
     try {
       await client.from('utilisateurs').upsert({
@@ -89,29 +226,35 @@ class SupabaseService {
         'role': role,
       });
     } catch (e) {
-      print("Erreur lors de la sauvegarde dans utilisateurs (RLS probable): $e");
+      debugPrint("Erreur lors de la sauvegarde dans utilisateurs (RLS probable): $e");
     }
 
-    // 2. Si c'est un Ã©lÃ¨ve, on initialise son profil
+    // 2. Si c'est un élève, on initialise son profil
     if (role == 'eleve') {
       try {
         await client.from('profils_eleves').upsert({
           'utilisateur_id': user.id,
         });
       } catch (e) {
-        print("Erreur lors de la sauvegarde dans profils_eleves (RLS probable): $e");
+        debugPrint("Erreur lors de la sauvegarde dans profils_eleves (RLS probable): $e");
       }
     }
   }
 
-  // Met Ã  jour le profil de l'Ã©lÃ¨ve (Niveau et SÃ©rie)
+  // Met à jour le profil de l'élève (Niveau et Série)
   Future<void> updateStudentProfile(String niveau, String serie) async {
     final user = currentUser;
     if (user == null) {
-      print(
-          "Mode test: Mise Ã  jour du profil ignorÃ©e car aucun utilisateur n'est connectÃ©.");
+      debugPrint("Mode test: Mise à jour du profil ignorée car aucun utilisateur n'est connecté.");
       return;
     }
+
+    // Mise en cache locale immédiate pour réactivité et mode hors-ligne
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('student_niveau_${user.id}', niveau);
+      await prefs.setString('student_serie_${user.id}', serie);
+    } catch (_) {}
 
     try {
       await client.from('profils_eleves').upsert({
@@ -120,143 +263,93 @@ class SupabaseService {
         'serie': serie,
       });
     } catch (e) {
-      print("Erreur lors de la mise Ã  jour de profils_eleves (RLS probable): $e");
+      debugPrint("Synchronisation Supabase profils_eleves (cache local préservé): $e");
     }
   }
 
-  // RÃ©cupÃ¨re le profil de l'Ã©lÃ¨ve
+  // Récupère le profil de l'élève (avec fallback sur le cache local)
   Future<Map<String, dynamic>?> getStudentProfile() async {
     final user = currentUser;
     if (user == null) return null;
 
+    Map<String, dynamic>? serverProfile;
     try {
-      final data = await client
+      serverProfile = await client
           .from('profils_eleves')
           .select()
           .eq('utilisateur_id', user.id)
           .maybeSingle();
-      return data;
+      if (serverProfile != null) {
+        // Met à jour le cache local
+        final prefs = await SharedPreferences.getInstance();
+        if (serverProfile['niveau'] != null) {
+          await prefs.setString('student_niveau_${user.id}', serverProfile['niveau'] as String);
+        }
+        if (serverProfile['serie'] != null) {
+          await prefs.setString('student_serie_${user.id}', serverProfile['serie'] as String);
+        }
+        return serverProfile;
+      }
     } catch (e) {
-      return null;
+      debugPrint("Lecture Supabase profils_eleves, bascule vers cache local: $e");
     }
+
+    // Fallback sur le cache local
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final localNiveau = prefs.getString('student_niveau_${user.id}');
+      final localSerie = prefs.getString('student_serie_${user.id}');
+      if (localNiveau != null || localSerie != null || isCreatorOrAdmin) {
+        return {
+          'utilisateur_id': user.id,
+          'niveau': localNiveau ?? 'Tle',
+          'serie': localSerie ?? 'A',
+        };
+      }
+    } catch (_) {}
+
+    if (isCreatorOrAdmin && serverProfile == null) {
+      return {
+        'utilisateur_id': user.id,
+        'niveau': 'Tle',
+        'serie': 'A',
+      };
+    }
+
+    return serverProfile;
   }
 
-  // Récupère l'abonnement certifié de l'utilisateur (Source de vérité Supabase + Cache sécurisé hors-ligne)
+  // Le serveur est l'unique source de vérité pour les accès payants.
   Future<String> getStudentSubscription() async {
     final user = currentUser;
     if (user == null) return 'gratuit';
+    if (isCreatorOrAdmin) return 'confort';
 
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final res = await client
+          .from('abonnements')
+          .select('palier, statut, date_fin')
+          .eq('utilisateur_id', user.id)
+          .eq('statut', 'actif')
+          .maybeSingle();
 
-      // 1. Priorité absolue : Vérification serveur en temps réel sur la table Supabase abonnements
-      try {
-        final res = await client
-            .from('abonnements')
-            .select('palier, statut, date_fin')
-            .eq('utilisateur_id', user.id)
-            .eq('statut', 'actif')
-            .maybeSingle();
+      if (res == null || res['palier'] == null) return 'gratuit';
 
-        if (res != null && res['palier'] != null) {
-          final dateFinStr = res['date_fin'] as String?;
-          bool isExpired = false;
-          if (dateFinStr != null) {
-            final dateFin = DateTime.tryParse(dateFinStr);
-            if (dateFin != null && DateTime.now().isAfter(dateFin)) {
-              isExpired = true;
-            }
-          }
-
-          if (!isExpired) {
-            final palier = res['palier'] as String;
-            // Mise en cache validée par le serveur pour le mode hors-ligne
-            await prefs.setString('verified_palier_${user.id}', palier);
-            await prefs.setString('verified_expiry_${user.id}', dateFinStr ?? '');
-            return palier;
-          } else {
-            // L'abonnement a expiré
-            await prefs.remove('verified_palier_${user.id}');
-            await prefs.remove('verified_expiry_${user.id}');
-            return 'gratuit';
-          }
-        } else {
-          // Aucun abonnement actif sur le serveur
-          await prefs.remove('verified_palier_${user.id}');
-          await prefs.remove('verified_expiry_${user.id}');
-        }
-      } catch (_) {
-        // 2. Mode hors-ligne (ex: zones reculées du Gabon sans connexion) :
-        // Le cache n'est accepté que s'il a été certifié par le serveur avec date d'expiration valide
-        final cached = prefs.getString('verified_palier_${user.id}');
-        final cachedExpiry = prefs.getString('verified_expiry_${user.id}');
-        if (cached != null && cached.isNotEmpty && cachedExpiry != null && cachedExpiry.isNotEmpty) {
-          final expiry = DateTime.tryParse(cachedExpiry);
-          if (expiry != null && DateTime.now().isBefore(expiry)) {
-            return cached;
-          }
+      final dateFinStr = res['date_fin'] as String?;
+      if (dateFinStr != null) {
+        final dateFin = DateTime.tryParse(dateFinStr);
+        if (dateFin == null || !DateTime.now().isBefore(dateFin)) {
+          return 'gratuit';
         }
       }
 
-      return 'gratuit';
+      return res['palier'] as String;
     } catch (_) {
       return 'gratuit';
     }
   }
 
-  // Met à jour l'abonnement de l'utilisateur (Cache local + synchro Supabase abonnements)
-  Future<void> updateSubscription(String palier) async {
-    final user = currentUser;
-    if (user == null) return;
-
-    try {
-      final prefs = await SharedPreferences.getInstance();
-
-      String dbPalier = 'essentiel';
-      int durationDays = 30;
-
-      if (palier.contains('annuel')) {
-        durationDays = 270; // 9 mois (année scolaire complète)
-        dbPalier = 'confort';
-      } else if (palier.contains('trimestre')) {
-        durationDays = 90; // 3 mois (trimestre scolaire)
-        dbPalier = 'confort';
-      } else if (palier.contains('expert') ||
-          palier.contains('confort') ||
-          palier.contains('eiffel') ||
-          palier.contains('filiere')) {
-        dbPalier = 'confort';
-      } else if (palier == 'gratuit' ||
-          palier == 'socrate' ||
-          palier == 'archimede') {
-        dbPalier = 'gratuit';
-      } else if (palier.contains('vinci') ||
-          palier.contains('solo') ||
-          palier.contains('platon')) {
-        dbPalier = 'essentiel';
-      }
-
-      final dateFin = DateTime.now().add(Duration(days: durationDays)).toIso8601String();
-      await prefs.setString('verified_palier_${user.id}', palier);
-      await prefs.setString('verified_expiry_${user.id}', dateFin);
-
-      // Synchronisation avec la table Supabase abonnements si disponible
-      try {
-        await client.from('abonnements').upsert({
-          'utilisateur_id': user.id,
-          'palier': dbPalier,
-          'statut': 'actif',
-          'date_fin': dateFin,
-        });
-      } catch (dbErr) {
-        // Note: Seul service_role ou webhook backend a le droit d'écrire en production RLS
-      }
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  // Enregistrer une transaction Mobile Money (Airtel Money ou Moov Money)
+  // Enregistrer une demande Mobile Money en attente. Ce n'est pas une preuve de paiement.
   Future<void> enregistrerPaiementMobileMoney({
     required String referenceTransaction,
     required String operateur,
@@ -276,50 +369,135 @@ class SupabaseService {
         'numero_telephone': numeroTelephone,
         'montant': montant,
         'palier_key': palierKey,
-        'statut': 'valide',
         'idempotence_token': idempotenceToken ?? referenceTransaction,
-        'valide_le': DateTime.now().toIso8601String(),
+        'statut': 'en_attente',
       });
     } catch (e) {
-      print("Note: Enregistrement paiement mobile money (sauvegarde locale prioritaire): $e");
+      debugPrint("Erreur création de la demande Mobile Money: $e");
+      rethrow;
     }
   }
 
-  // Marquer un cours comme lu
-  Future<void> markCourseAsRead(String notion) async {
+  static String _normalizeProgressLevel(String discipline, String niveau) {
+    final n = niveau.trim().toLowerCase();
+    if (discipline.trim().toLowerCase() == 'philo') {
+      if (n.contains('1') || n.contains('prem')) return '1ere';
+      if (n.contains('t') || n.contains('term') || n.isEmpty) return 'tle';
+    }
+    return n;
+  }
+
+  String _courseProgressKey(String userId, String discipline, String niveau, String notion) {
+    final normLevel = _normalizeProgressLevel(discipline, niveau);
+    final scope = [discipline.trim().toLowerCase(), normLevel, notion.trim()]
+        .map(Uri.encodeComponent)
+        .join('|');
+    return 'course_read_v2_${userId}_$scope';
+  }
+
+  // Marquer un cours comme lu localement et synchroniser la progression du compte.
+  Future<bool> markCourseAsRead(
+    String notion, {
+    String discipline = 'philo',
+    String niveau = '',
+  }) async {
     final user = currentUser;
-    if (user == null) return;
+    if (user == null) return false;
+    final normLevel = _normalizeProgressLevel(discipline, niveau);
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      final key = 'course_read_${user.id}_$notion';
-      await prefs.setBool(key, true);
+      await prefs.setBool(_courseProgressKey(user.id, discipline, normLevel, notion), true);
     } catch (e) {
-      print("Erreur markCourseAsRead: $e");
+      debugPrint('Erreur markCourseAsRead: $e');
+      return false;
+    }
+
+    try {
+      await client.from('student_course_progress').upsert({
+        'user_id': user.id,
+        'discipline': discipline.trim().toLowerCase(),
+        'level': normLevel,
+        'course_key': notion.trim(),
+        'completed': true,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      }, onConflict: 'user_id,discipline,level,course_key');
+      return true;
+    } catch (e) {
+      debugPrint('Erreur de synchronisation de la progression: $e');
+      return false;
     }
   }
 
-  // RÃ©cupÃ©rer la liste des cours lus
-  Future<List<String>> getReadCourses() async {
+  // Récupérer la liste des cours lus
+  Future<List<String>> getReadCourses({String? discipline, String? niveau}) async {
     final user = currentUser;
     if (user == null) return [];
 
     try {
       final prefs = await SharedPreferences.getInstance();
       final keys = prefs.getKeys();
-      final prefix = 'course_read_${user.id}_';
-      
-      return keys
-          .where((k) => k.startsWith(prefix) && (prefs.getBool(k) == true))
-          .map((k) => k.substring(prefix.length))
-          .toList();
+      final result = <String>{};
+      final legacyPrefix = 'course_read_${user.id}_';
+      result.addAll(keys
+          .where((k) => k.startsWith(legacyPrefix) && prefs.getBool(k) == true)
+          .map((k) => k.substring(legacyPrefix.length)));
+
+      final discLower = discipline?.trim().toLowerCase();
+      final normLevel = (discLower != null && niveau != null)
+          ? _normalizeProgressLevel(discLower, niveau)
+          : (niveau ?? '').trim().toLowerCase();
+
+      final basePrefix = 'course_read_v2_${user.id}_';
+      for (final k in keys) {
+        if (!k.startsWith(basePrefix) || prefs.getBool(k) != true) continue;
+        final rest = k.substring(basePrefix.length);
+        final parts = rest.split('|');
+        if (parts.length >= 3) {
+          final kDisc = Uri.decodeComponent(parts[0]);
+          final kLvl = Uri.decodeComponent(parts[1]);
+          final kNotion = Uri.decodeComponent(parts.sublist(2).join('|'));
+          if (discLower != null && kDisc != discLower) continue;
+          if (normLevel.isNotEmpty && kLvl.isNotEmpty) {
+            final kNormLvl = _normalizeProgressLevel(kDisc, kLvl);
+            if (kNormLvl != normLevel) continue;
+          }
+          result.add(kNotion);
+        }
+      }
+
+      try {
+        var query = client
+            .from('student_course_progress')
+            .select('course_key, level')
+            .eq('user_id', user.id)
+            .eq('completed', true);
+        if (discLower != null) {
+          query = query.eq('discipline', discLower);
+        }
+        final rows = await query;
+        for (final row in rows) {
+          final rowLevel = (row['level'] as String? ?? '').trim().toLowerCase();
+          if (normLevel.isNotEmpty && rowLevel.isNotEmpty) {
+            final rowNormLvl = _normalizeProgressLevel(discLower ?? 'philo', rowLevel);
+            if (rowNormLvl != normLevel) continue;
+          }
+          final key = row['course_key'] as String?;
+          if (key != null && key.isNotEmpty) {
+            result.add(key);
+          }
+        }
+      } catch (e) {
+        debugPrint('Lecture de progression Supabase indisponible: $e');
+      }
+      return result.toList();
     } catch (e) {
-      print("Erreur getReadCourses: $e");
+      debugPrint("Erreur getReadCourses: $e");
       return [];
     }
   }
 
-  // RÃ©cupÃ¨re la progression globale de l'Ã©lÃ¨ve (basÃ©e sur les cours lus)
+  // Récupère la progression globale de l'élève (basée sur les cours lus)
   Future<double> getStudentGlobalProgress(String niveau, String serie) async {
     final user = currentUser;
     if (user == null) return 0.0;
@@ -328,7 +506,7 @@ class SupabaseService {
       // Sera calculé dans le StudentProvider pour éviter les imports circulaires
       return 0.0;
     } catch (e) {
-      print("Erreur récupération progression: $e");
+      debugPrint("Erreur récupération progression: $e");
       return 0.0;
     }
   }
@@ -351,20 +529,33 @@ class SupabaseService {
 
       final elevesIds = liaisons.map((e) => e['eleve_id'] as String).toList();
 
-      final elevesData = await client
-          .from('utilisateurs')
-          .select('id, nom')
-          .filter('id', 'in', elevesIds);
+      final results = await Future.wait([
+        client
+            .from('utilisateurs')
+            .select('id, nom')
+            .filter('id', 'in', elevesIds),
+        client
+            .from('profils_eleves')
+            .select('utilisateur_id, niveau, serie')
+            .filter('utilisateur_id', 'in', elevesIds),
+        client
+            .from('suivi_progression')
+            .select('eleve_id, score_quiz_max, temps_etude_secondes')
+            .filter('eleve_id', 'in', elevesIds),
+      ]);
 
-      final profilsData = await client
-          .from('profils_eleves')
-          .select('utilisateur_id, niveau, serie')
-          .filter('utilisateur_id', 'in', elevesIds);
+      final elevesData = results[0];
+      final profilsData = results[1];
+      final progresData = results[2];
 
-      final progresData = await client
-          .from('suivi_progression')
-          .select('eleve_id, score_quiz_max, temps_etude_secondes')
-          .filter('eleve_id', 'in', elevesIds);
+      List<dynamic> courseProgressData = const [];
+      try {
+        courseProgressData = await client
+            .from('student_course_progress')
+            .select('user_id, course_key')
+            .filter('user_id', 'in', elevesIds)
+            .eq('completed', true);
+      } catch (_) {}
 
       List<Map<String, dynamic>> children = [];
 
@@ -375,6 +566,9 @@ class SupabaseService {
 
         final eleveProgressions =
             progresData.where((p) => p['eleve_id'] == id).toList();
+        final completedCoursesCount = courseProgressData
+            .where((c) => c['user_id'] == id)
+            .length;
 
         double totalScore = 0;
         int totalTemps = 0;
@@ -389,7 +583,7 @@ class SupabaseService {
             : 0.0;
         double couverture = eleveProgressions.isNotEmpty
             ? (totalScore / (eleveProgressions.length * 20)) * 100
-            : 0.0;
+            : (completedCoursesCount > 0 ? (completedCoursesCount * 10.0).clamp(0.0, 100.0) : 0.0);
 
         int heures = totalTemps ~/ 3600;
         int minutes = (totalTemps % 3600) ~/ 60;
@@ -408,7 +602,7 @@ class SupabaseService {
 
       return children;
     } catch (e) {
-      print("Erreur rÃ©cupÃ©ration enfants: $e");
+      debugPrint("Erreur récupération enfants: $e");
       return [];
     }
   }
@@ -452,12 +646,12 @@ class SupabaseService {
 
       return newCode;
     } catch (e) {
-      print("Erreur création code invitation: $e");
+      debugPrint("Erreur création code invitation: $e");
       return null;
     }
   }
 
-  // Lier un parent à un élève via le code sécurisé (Appel RPC ou fallback)
+  // Lier un parent à un élève via le code sécurisé (Appel RPC prioritaire)
   Future<bool> linkParentToStudent(String code) async {
     final user = currentUser;
     if (user == null) return false;
@@ -475,8 +669,15 @@ class SupabaseService {
         return response['success'] == true;
       }
       return true;
-    } catch (e) {
-      print("Note: RPC lier_parent_eleve non disponible, tentative directe: $e");
+    } on PostgrestException catch (e) {
+      // N'utiliser le fallback direct que si la fonction RPC est absente du schéma.
+      final isMissingRpc = e.code == 'PGRST202' || e.code == '42883';
+      if (!isMissingRpc) {
+        debugPrint("Refus ou échec RPC lier_parent_eleve (${e.code}): ${e.message}");
+        return false;
+      }
+
+      debugPrint("Note: RPC lier_parent_eleve absente, tentative directe: ${e.message}");
       try {
         final eleveData = await client
             .from('profils_eleves')
@@ -495,9 +696,12 @@ class SupabaseService {
 
         return true;
       } catch (directErr) {
-        print("Erreur liaison parent-enfant: $directErr");
+        debugPrint("Erreur liaison parent-enfant: $directErr");
         return false;
       }
+    } catch (e) {
+      debugPrint("Erreur liaison parent-enfant: $e");
+      return false;
     }
   }
 
@@ -507,29 +711,29 @@ class SupabaseService {
     if (user == null) return false;
 
     try {
-      // 1. Tenter la suppression serveur complète via RPC
-      try {
-        await client.rpc('supprimer_mon_compte');
-      } catch (rpcErr) {
-        print("Note: RPC supprimer_mon_compte : $rpcErr");
-        // Fallback manuel côté client
-        try {
-          await client.from('suivi_progression').delete().eq('eleve_id', user.id);
-          await client.from('liaisons_parents').delete().or('parent_id.eq.${user.id},eleve_id.eq.${user.id}');
-          await client.from('profils_eleves').delete().eq('utilisateur_id', user.id);
-          await client.from('utilisateurs').delete().eq('id', user.id);
-        } catch (_) {}
+      final response = await client.functions.invoke('delete-account');
+      final responseData = response.data;
+      if (response.status != 200 ||
+          responseData is! Map ||
+          responseData['success'] != true) {
+        return false;
       }
 
-      // 2. Nettoyage du stockage local de l'appareil
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.clear();
-
-      // 3. Déconnexion
-      await client.auth.signOut();
+      // Nettoyer la session locale seulement après la confirmation serveur.
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.clear();
+      } catch (e) {
+        debugPrint('Nettoyage des préférences après suppression: $e');
+      }
+      try {
+        await client.auth.signOut(scope: SignOutScope.local);
+      } catch (e) {
+        debugPrint('Déconnexion locale après suppression: $e');
+      }
       return true;
     } catch (e) {
-      print("Erreur suppression compte: $e");
+      debugPrint("Erreur suppression compte: $e");
       return false;
     }
   }
@@ -543,9 +747,9 @@ class SupabaseService {
     try {
       if (total == 0) return;
       
-      // 1. Sauvegarde locale
+      // 1. Sauvegarde locale cloisonnée par utilisateur
       final prefs = await SharedPreferences.getInstance();
-      final key = 'quiz_score_$notionSlug';
+      final key = 'quiz_score_${user.id}_$notionSlug';
       final newScore = score / total;
       final previousScore = prefs.getDouble(key) ?? 0.0;
       
@@ -582,7 +786,7 @@ class SupabaseService {
         }
       }
     } catch (e) {
-      print("Erreur sauvegarde quiz Supabase: $e");
+      debugPrint("Erreur sauvegarde quiz Supabase: $e");
     }
   
 }
