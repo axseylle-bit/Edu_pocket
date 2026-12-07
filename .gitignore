@@ -8,3 +8,7 @@
 Thumbs.db
 build/
 .dart_tool/
+tmp_videos/
+**/tmp_videos/
+philo_pocket/docs/*.pdf
+philo_pocket/docs/**/*.pdf
