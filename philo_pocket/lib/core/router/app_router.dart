@@ -18,9 +18,12 @@ import '../../screens/cours/cours_screen.dart';
 import '../../screens/cours/course_detail_screen.dart';
 import '../../screens/cours/course_viewer_screen.dart';
 import '../../screens/cours/myth_3d_viewer_screen.dart';
+import '../../screens/cours/myths_3d_hub_screen.dart';
 import '../../screens/quiz/quiz_screen.dart';
 import '../../screens/td/td_screen.dart';
 import '../../screens/tp/tp_screen.dart';
+import '../../screens/tp/philo_projects_screen.dart';
+import '../../screens/tp/philo_project_detail_screen.dart';
 import '../../screens/citations/citations_screen.dart';
 import '../../screens/parent/rapport_detaille_screen.dart';
 import '../../screens/resources/ipn_resources_screen.dart';
@@ -254,7 +257,23 @@ final GoRouter appRouter = GoRouter(
       path: '/myth-3d',
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'] ?? 'Notion';
-        return Myth3DViewerScreen(notion: notion);
+        final mythId = state.uri.queryParameters['id'];
+        return Myth3DViewerScreen(notion: notion, mythId: mythId);
+      },
+    ),
+    GoRoute(
+      path: '/myths-3d',
+      builder: (context, state) => const Myths3DHubScreen(),
+    ),
+    GoRoute(
+      path: '/projets-philo',
+      builder: (context, state) => const PhiloProjectsScreen(),
+    ),
+    GoRoute(
+      path: '/projet-philo',
+      builder: (context, state) {
+        final projectId = state.uri.queryParameters['id'] ?? '';
+        return PhiloProjectDetailScreen(projectId: projectId);
       },
     ),
     GoRoute(

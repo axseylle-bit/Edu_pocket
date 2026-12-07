@@ -19,12 +19,29 @@ class ParentDashboardScreen extends ConsumerWidget {
         centerTitle: true,
         actions: [
           IconButton(
+            tooltip: 'Basculer vers l\'Espace Élève & Cours',
+            icon: const Icon(Icons.school_rounded),
+            onPressed: () async {
+              await SupabaseService().saveUserRole('eleve');
+              if (context.mounted) context.go('/hub');
+            },
+          ),
+          IconButton(
+            tooltip: 'Changer de profil',
+            icon: const Icon(Icons.swap_horiz_rounded),
+            onPressed: () {
+              context.go('/role-selection');
+            },
+          ),
+          IconButton(
+            tooltip: 'Lier un enfant',
             icon: const Icon(Icons.person_add_rounded),
             onPressed: () {
               _showAddChildDialog(context, ref);
             },
           ),
           IconButton(
+            tooltip: 'Se déconnecter',
             icon: const Icon(Icons.logout_rounded),
             onPressed: () async {
               await SupabaseService().signOut();
@@ -38,24 +55,42 @@ class ParentDashboardScreen extends ConsumerWidget {
           ? const Center(child: CircularProgressIndicator())
           : parentState.children.isEmpty 
             ? Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "Aucun enfant lié à ce compte.",
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton.icon(
-                      onPressed: () => context.push('/grading'),
-                      icon: const Icon(Icons.grading_rounded),
-                      label: const Text("Aller au Correcteur IA (Espace Prof)"),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange.shade700,
-                        foregroundColor: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Aucun enfant lié à ce compte.",
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 24),
+                      ElevatedButton.icon(
+                        onPressed: () => _showAddChildDialog(context, ref),
+                        icon: const Icon(Icons.person_add_rounded),
+                        label: const Text("Lier le compte de mon enfant"),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          await SupabaseService().saveUserRole('eleve');
+                          if (context.mounted) context.go('/hub');
+                        },
+                        icon: const Icon(Icons.school_rounded),
+                        label: const Text("Basculer vers l'Espace Élève & Cours"),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton.icon(
+                        onPressed: () => context.go('/role-selection'),
+                        icon: const Icon(Icons.swap_horiz_rounded),
+                        label: const Text("Changer de profil (Élève / Enseignant / Parent)"),
+                      ),
+                    ],
+                  ),
                 ),
               )
             : ListView(
@@ -115,7 +150,7 @@ class ParentDashboardScreen extends ConsumerWidget {
                             fontWeight: FontWeight.bold, fontSize: 18),
                       ),
                       Text(
-                        'Lycée National Léon Mba',
+                        (child['etablissement'] as String?) ?? 'Programme officiel IPN • Gabon',
                         style: TextStyle(
                             color: Colors.grey.shade600, fontSize: 13),
                       ),

@@ -6,13 +6,10 @@ import '../../core/constants/app_colors.dart';
 class TdScreen extends StatelessWidget {
   final String? notion;
 
-  const TdScreen({Key? key, this.notion}) : super(key: key);
+  const TdScreen({super.key, this.notion});
 
   List<TdSubject> _getSubjects() {
-    if (notion != null && tdsByNotion.containsKey(notion)) {
-      return tdsByNotion[notion]!;
-    }
-    return [];
+    return getTdSubjectsForNotion(notion);
   }
 
   @override
@@ -25,6 +22,23 @@ class TdScreen extends StatelessWidget {
             maxLines: 1, overflow: TextOverflow.ellipsis),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
+        actions: [
+          TextButton.icon(
+            onPressed: () {
+              context.push(Uri(
+                path: '/chat',
+                queryParameters: {
+                  if (notion != null && notion!.isNotEmpty) 'notion': notion,
+                },
+              ).toString());
+            },
+            icon: const Icon(Icons.smart_toy, color: Colors.white, size: 18),
+            label: const Text(
+              'Chat libre ALECKSE',
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
       ),
       body: subjects.isEmpty
           ? Center(

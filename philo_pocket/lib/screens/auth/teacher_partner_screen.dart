@@ -770,12 +770,18 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               
               OutlinedButton.icon(
                 onPressed: () {
-                  context.go('/main');
+                  if (SupabaseService().isAuthenticated) {
+                    context.go('/main');
+                  } else {
+                    context.go('/auth');
+                  }
                 },
                 icon: const Icon(Icons.phone_android_rounded),
-                label: const Text(
-                  'Tester l\'application (Mode Éditeur)',
-                  style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.bold),
+                label: Text(
+                  SupabaseService().isAuthenticated
+                      ? 'Accéder à l\'application'
+                      : 'Se connecter à mon compte EduPocket',
+                  style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.bold),
                 ),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 15),

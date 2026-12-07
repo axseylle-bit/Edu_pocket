@@ -9,7 +9,6 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         brightness: Brightness.light,
-        background: AppColors.backgroundLight,
         surface: AppColors.surfaceLight,
         primary: AppColors.primary,
         secondary: AppColors.secondary,
@@ -72,7 +71,6 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         brightness: Brightness.dark,
-        background: AppColors.backgroundDark,
         surface: AppColors.surfaceDark,
         primary: AppColors.primary,
         secondary: AppColors.secondary,

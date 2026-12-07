@@ -250,37 +250,49 @@ class RoleSelectionScreen extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 8),
 
-            // 2. ÉLÈVE (Verrouillé)
+            // 2. ÉLÈVE (Déverrouillé pour le Concepteur / Testeur)
             _buildRoleCard(
               context,
               title: 'Élève / Étudiant',
               description: 'Apprendre, progresser et préparer les examens officiels du Gabon.',
               icon: Icons.school_rounded,
-              isLocked: true,
-              badgeText: 'OUVERTURE PROCHAINE',
-              onTap: () {},
+              isLocked: !supabase.isCreatorOrAdmin,
+              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'OUVERTURE PROCHAINE',
+              badgeColor: supabase.isCreatorOrAdmin ? Colors.green.shade100 : null,
+              onTap: () async {
+                await supabase.saveUserRole('eleve');
+                if (context.mounted) context.go('/hub');
+              },
             ),
 
-            // 3. PARENT (Verrouillé)
+            // 3. PARENT (Déverrouillé pour le Concepteur / Testeur)
             _buildRoleCard(
               context,
               title: 'Parent / Tuteur',
               description: 'Suivre la progression et les notes de votre enfant.',
               icon: Icons.family_restroom_rounded,
-              isLocked: true,
-              badgeText: 'OUVERTURE PROCHAINE',
-              onTap: () {},
+              isLocked: !supabase.isCreatorOrAdmin,
+              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'OUVERTURE PROCHAINE',
+              badgeColor: supabase.isCreatorOrAdmin ? Colors.green.shade100 : null,
+              onTap: () async {
+                await supabase.saveUserRole('parent');
+                if (context.mounted) context.go('/parent');
+              },
             ),
 
-            // 4. CURIEUX (Verrouillé)
+            // 4. CURIEUX (Déverrouillé pour le Concepteur / Testeur)
             _buildRoleCard(
               context,
               title: 'Curieux / Visiteur',
               description: 'Explorer la plateforme librement.',
               icon: Icons.explore_rounded,
-              isLocked: true,
-              badgeText: 'BIENTÔT',
-              onTap: () {},
+              isLocked: !supabase.isCreatorOrAdmin,
+              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'BIENTÔT',
+              badgeColor: supabase.isCreatorOrAdmin ? Colors.green.shade100 : null,
+              onTap: () async {
+                await supabase.saveUserRole('eleve');
+                if (context.mounted) context.go('/hub');
+              },
             ),
           ],
         ),

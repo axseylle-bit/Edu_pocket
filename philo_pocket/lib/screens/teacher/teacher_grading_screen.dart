@@ -3,7 +3,7 @@ import '../../core/services/ai_service.dart';
 import '../../core/constants/app_colors.dart';
 
 class TeacherGradingScreen extends StatefulWidget {
-  const TeacherGradingScreen({Key? key}) : super(key: key);
+  const TeacherGradingScreen({super.key});
 
   @override
   State<TeacherGradingScreen> createState() => _TeacherGradingScreenState();
@@ -67,154 +67,183 @@ class _TeacherGradingScreenState extends State<TeacherGradingScreen> {
         backgroundColor: AppColors.backgroundLight,
         elevation: 1,
       ),
-      body: Row(
-        children: [
-          // Panneau de gauche : Saisie de la copie
-          Expanded(
-            flex: 1,
-            child: Container(
-              padding: const EdgeInsets.all(16.0),
-              color: Colors.white,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment<String>(
-                        value: 'correction',
-                        label: Text('Corriger une copie'),
-                        icon: Icon(Icons.grading_rounded),
-                      ),
-                      ButtonSegment<String>(
-                        value: 'preparation',
-                        label: Text('Préparer une épreuve'),
-                        icon: Icon(Icons.edit_document),
-                      ),
-                    ],
-                    selected: {_mode},
-                    onSelectionChanged: (Set<String> newSelection) {
-                      setState(() {
-                        _mode = newSelection.first;
-                        _gradingResult = null;
-                        _copyController.clear();
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 24),
-                  const Text(
-                    'Type d\'exercice',
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade50,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.grey.shade400),
-                    ),
-                    child: DropdownButtonHideUnderline(
-                      child: DropdownButton<String>(
-                        value: _exerciseType,
-                        isExpanded: true,
-                        items: ['Dissertation', 'Commentaire de texte']
-                            .map((type) => DropdownMenuItem(
-                                  value: type,
-                                  child: Text(type),
-                                ))
-                            .toList(),
-                        onChanged: (value) {
-                          setState(() {
-                            _exerciseType = value!;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _mode == 'correction' ? 'Copie de l\'élève' : 'Sujet de l\'épreuve',
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: TextField(
-                      controller: _copyController,
-                      maxLines: null,
-                      expands: true,
-                      textAlignVertical: TextAlignVertical.top,
-                      decoration: InputDecoration(
-                        hintText: _mode == 'correction' 
-                            ? 'Collez le texte de la copie ici...' 
-                            : 'Saisissez le sujet de l\'épreuve ici (ex: "La liberté est-elle une illusion ?")...',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        filled: true,
-                        fillColor: Colors.grey.shade50,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton.icon(
-                    onPressed: _isGrading ? null : _startGrading,
-                    icon: _isGrading
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
-                          )
-                        : Icon(_mode == 'correction' ? Icons.check_circle_outline : Icons.auto_awesome),
-                    label: Text(_isGrading
-                        ? 'Génération en cours...'
-                        : (_mode == 'correction' ? 'Corriger avec l\'IA' : 'Préparer le corrigé (IA)')),
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          
-          // Ligne séparatrice
-          Container(width: 1, color: Colors.grey.shade300),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth >= 720;
+          if (isWide) {
+            return Row(
+              children: [
+                Expanded(flex: 1, child: _buildInputPane(isCompact: false)),
+                Container(width: 1, color: Colors.grey.shade300),
+                Expanded(flex: 1, child: _buildOutputPane(isCompact: false)),
+              ],
+            );
+          }
 
-          // Panneau de droite : Résultat de l'IA
-          Expanded(
-            flex: 1,
-            child: Container(
-              padding: const EdgeInsets.all(16.0),
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildInputPane(isCompact: true),
+                Divider(height: 1, color: Colors.grey.shade300),
+                _buildOutputPane(isCompact: true),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildInputPane({required bool isCompact}) {
+    final textField = TextField(
+      controller: _copyController,
+      maxLines: isCompact ? 10 : null,
+      minLines: isCompact ? 6 : null,
+      expands: !isCompact,
+      textAlignVertical: TextAlignVertical.top,
+      decoration: InputDecoration(
+        hintText: _mode == 'correction'
+            ? 'Collez le texte de la copie ici...'
+            : 'Saisissez le sujet de l\'épreuve ici (ex: "La liberté est-elle une illusion ?")...',
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        filled: true,
+        fillColor: Colors.grey.shade50,
+      ),
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(16.0),
+      color: Colors.white,
+      child: Column(
+        mainAxisSize: isCompact ? MainAxisSize.min : MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SegmentedButton<String>(
+            segments: const [
+              ButtonSegment<String>(
+                value: 'correction',
+                label: Text('Corriger une copie'),
+                icon: Icon(Icons.grading_rounded),
+              ),
+              ButtonSegment<String>(
+                value: 'preparation',
+                label: Text('Préparer une épreuve'),
+                icon: Icon(Icons.edit_document),
+              ),
+            ],
+            selected: {_mode},
+            onSelectionChanged: (Set<String> newSelection) {
+              setState(() {
+                _mode = newSelection.first;
+                _gradingResult = null;
+                _copyController.clear();
+              });
+            },
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Type d\'exercice',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
               color: Colors.grey.shade50,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text(
-                    'Évaluation et Feedback',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.grey.shade300),
-                      ),
-                      child: _buildResultContent(),
-                    ),
-                  ),
-                ],
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.grey.shade400),
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: _exerciseType,
+                isExpanded: true,
+                items: ['Dissertation', 'Commentaire de texte']
+                    .map((type) => DropdownMenuItem(
+                          value: type,
+                          child: Text(type),
+                        ))
+                    .toList(),
+                onChanged: (value) {
+                  setState(() {
+                    _exerciseType = value!;
+                  });
+                },
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          Text(
+            _mode == 'correction' ? 'Copie de l\'élève' : 'Sujet de l\'épreuve',
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          if (isCompact)
+            textField
+          else
+            Expanded(child: textField),
+          const SizedBox(height: 16),
+          ElevatedButton.icon(
+            onPressed: _isGrading ? null : _startGrading,
+            icon: _isGrading
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: Colors.white),
+                  )
+                : Icon(_mode == 'correction'
+                    ? Icons.check_circle_outline
+                    : Icons.auto_awesome),
+            label: Text(_isGrading
+                ? 'Génération en cours...'
+                : (_mode == 'correction'
+                    ? 'Corriger avec l\'IA'
+                    : 'Préparer le corrigé (IA)')),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOutputPane({required bool isCompact}) {
+    final contentBox = Container(
+      constraints: isCompact ? const BoxConstraints(minHeight: 240) : null,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: _buildResultContent(),
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(16.0),
+      color: Colors.grey.shade50,
+      child: Column(
+        mainAxisSize: isCompact ? MainAxisSize.min : MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Évaluation et Feedback',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          if (isCompact)
+            contentBox
+          else
+            Expanded(child: contentBox),
         ],
       ),
     );

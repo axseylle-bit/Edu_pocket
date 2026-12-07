@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/ai_service.dart';
 import '../../core/constants/notion_prompts.dart';
+import '../../core/models/quiz_model.dart';
+import '../legal/legal_document_viewer_screen.dart';
 
 class AleckseChatScreen extends StatefulWidget {
   final String? mode;
@@ -11,13 +13,13 @@ class AleckseChatScreen extends StatefulWidget {
   final String? methodologyId;
 
   const AleckseChatScreen({
-    Key? key,
+    super.key,
     this.mode,
     this.notion,
     this.subject,
     this.type,
     this.methodologyId,
-  }) : super(key: key);
+  });
 
   @override
   State<AleckseChatScreen> createState() => _AleckseChatScreenState();
@@ -46,16 +48,36 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           : "$extraContext\n\nNOTION ABORDÉE : ${widget.notion}\nCONSIGNES SPÉCIFIQUES : $notionContext";
     }
 
+    if (widget.mode == 'library') {
+      extraContext =
+          "RESSOURCE DOCUMENTAIRE CONSULTÉE : ${widget.notion}\nDISCIPLINE : ${widget.subject}\nRÔLE PÉDAGOGIQUE : Tu es Aleckse, le professeur virtuel connecté à la Bibliothèque du Savoir d'EduPocket. Aide l'élève ou le collègue enseignant en t'appuyant avec exactitude sur les définitions et terminologies normalisées de ce dictionnaire/ouvrage.\n\n$extraContext";
+    }
+
     if (widget.mode == 'td') {
       extraContext =
           "Exercice de type ${widget.type}. Le sujet est : ${widget.subject}\n\n$extraContext";
+    } else if (widget.mode == 'mythe') {
+      extraContext =
+          "MODE MYTHE 3D IMMERSIF : L'élève explore le mythe « ${widget.subject ?? ''} » lié à la notion « ${widget.notion ?? ''} ». Aide-le à décrypter les symboles du récit et à les relier aux concepts philosophiques du Baccalauréat.\n\n${extraContext ?? ''}";
+    } else if (widget.mode == 'projet') {
+      extraContext =
+          "MODE LABO PHILO-SCIENCES : L'élève travaille sur le projet scientifique « ${widget.subject ?? ''} » matérialisant la notion « ${widget.notion ?? ''} ». Aide-le à relier l'observation expérimentale à la problématique philosophique et aux auteurs du programme.\n\n${extraContext ?? ''}";
     }
 
     try {
+      final effectiveDiscipline = (widget.mode == 'td' ||
+              widget.mode == 'mythe' ||
+              widget.mode == 'projet')
+          ? 'philo'
+          : QuizModelService.inferDiscipline(
+              widget.notion ?? widget.subject,
+              explicitDiscipline: widget.subject,
+            );
       await _aiService.init(
         widget.methodologyId,
         extraContext,
         initialModelMessage: initialMessage,
+        discipline: effectiveDiscipline,
       );
     } catch (e) {
       if (mounted) {
@@ -71,12 +93,24 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
   String _initChat() {
     String firstMessage;
-    if (widget.mode == 'td' && widget.subject != null) {
+    if (widget.mode == 'library' && widget.notion != null) {
       firstMessage =
-          'Excellent choix ! Nous allons traiter ce ${widget.type ?? 'sujet'} :\n\n"${widget.subject}"\n\nJe vais t\'aider pas à pas. Pour commencer, propose-moi une idée d\'amorce pour l\'introduction.';
+          "Bonjour ! Je suis Aleckse, ta tutrice virtuelle EduPocket. Tu consultes actuellement la ressource :\n\n📚 \"${widget.notion}\" (${widget.subject ?? 'Discipline'})\n\nQuelle définition ou quel concept souhaites-tu que je t'explique ?";
+    } else if (widget.mode == 'td' && widget.subject != null) {
+      firstMessage =
+          'Excellent choix ! Nous allons traiter ce ${widget.type ?? 'sujet'} :\n\n"${widget.subject}"\n\nJe vais t\'aider pas à pas. Pour commencer, propose-moi une idée pour aborder cet exercice.';
+    } else if (widget.mode == 'mythe' && widget.subject != null) {
+      firstMessage =
+          'Bienvenue dans le Théâtre des Mythes 3D ! Nous explorons « ${widget.subject} »${widget.notion != null ? ' pour la notion « ${widget.notion} »' : ''}.\n\nQuel symbole ou quel acte du récit souhaites-tu approfondir ensemble ?';
+    } else if (widget.mode == 'projet' && widget.subject != null) {
+      firstMessage =
+          'Bienvenue au Labo Philo-Sciences ! Nous travaillons sur le projet « ${widget.subject} »${widget.notion != null ? ' (notion : ${widget.notion})' : ''}.\n\nPartage-moi tes observations expérimentales ou demande-moi comment les mobiliser dans une dissertation !';
+    } else if (widget.notion != null && widget.notion!.isNotEmpty) {
+      firstMessage =
+          'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
     } else {
       firstMessage =
-          'Bonjour ! Je suis Aleckse, ta professeure virtuelle. Pose-moi une question sur ton cours de philosophie !';
+          'Bonjour ! Je suis Aleckse, ta tutrice virtuelle officielle EduPocket Gabon. Sur quelle notion ou matière souhaites-tu travailler aujourd\'hui ?';
     }
 
     _messages.add({
@@ -148,21 +182,12 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           if (widget.mode == 'td' && widget.methodologyId != null)
             IconButton(
               icon: const Icon(Icons.menu_book_rounded),
-              tooltip: 'Voir la méthodologie',
+              tooltip: 'Voir la méthodologie officielle IPN',
               onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: const Text('Méthodologie Officielle'),
-                    content: Text(
-                        'Le document "${widget.methodologyId}" sera chargé ici pour t\'aider à rédiger selon les critères de l\'IPN.\n\nALECKSE utilisera également ce document pour évaluer et corriger tes réponses de manière stricte et bienveillante.'),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('Compris'),
-                      ),
-                    ],
-                  ),
+                LegalDocumentViewerScreen.show(
+                  context,
+                  title: 'Méthodologie Officielle IPN',
+                  assetPath: 'assets/methodologie/${widget.methodologyId}',
                 );
               },
             ),

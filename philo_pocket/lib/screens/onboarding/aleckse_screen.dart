@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 
 class AleckseScreen extends StatelessWidget {
-  const AleckseScreen({Key? key}) : super(key: key);
+  const AleckseScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

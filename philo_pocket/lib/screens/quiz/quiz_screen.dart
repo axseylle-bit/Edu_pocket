@@ -3,11 +3,13 @@ import '../../core/models/quiz_model.dart';
 import '../../core/constants/app_colors.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/services/orientation_service.dart';
 
 class QuizScreen extends StatefulWidget {
   final String? notion;
+  final String? discipline;
 
-  const QuizScreen({Key? key, this.notion}) : super(key: key);
+  const QuizScreen({super.key, this.notion, this.discipline});
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -20,14 +22,10 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selectedOptionIndex;
 
   List<QuizQuestion> _getQuestions() {
-    if (widget.notion != null && quizzesByNotion.containsKey(widget.notion)) {
-      return quizzesByNotion[widget.notion]!;
-    }
-    // Fallback si la notion n'a pas de quiz ou n'est pas fournie
-    if (quizzesByNotion.isNotEmpty) {
-      return quizzesByNotion.values.first;
-    }
-    return [];
+    return QuizModelService.getQuestionsForNotion(
+      widget.notion,
+      discipline: widget.discipline,
+    );
   }
 
   void _submitAnswer(int index, List<QuizQuestion> questions) {
@@ -59,6 +57,17 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _showResults(List<QuizQuestion> questions) {
+    final total = questions.isNotEmpty ? questions.length : 1;
+    final pct = ((_score / total) * 100).round();
+    final bonus = (pct / 20).round().clamp(1, 5);
+
+    // Enregistrement automatique de l'impact sur l'Orientation
+    OrientationService().enregistrerProgressionOrientation(
+      notion: widget.notion ?? 'Quiz Général',
+      scorePourcentage: pct,
+      typeActivite: 'qcm',
+    );
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -73,9 +82,53 @@ class _QuizScreenState extends State<QuizScreen> {
               'Votre score : $_score / ${questions.length}',
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.blue.shade200),
+              ),
+              child: Column(
+                children: [
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.explore_rounded, color: Colors.blue, size: 18),
+                      SizedBox(width: 6),
+                      Text(
+                        'Impact Orientation EVA',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Colors.blue,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '+$bonus pts enregistrés sur ton profil d\'aptitudes !',
+                    style: const TextStyle(fontSize: 12, color: Colors.black87),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
         actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              context.push('/orientation');
+            },
+            child: const Text(
+              'Voir mon Bilan',
+              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+            ),
+          ),
           TextButton(
             onPressed: () {
               Navigator.pop(context); // Ferme la dialog
@@ -95,16 +148,18 @@ class _QuizScreenState extends State<QuizScreen> {
   Color _getOptionColor(int index, int correctIndex) {
     if (!_isAnswered) return Colors.white;
     if (index == correctIndex) return Colors.green.shade100;
-    if (index == _selectedOptionIndex && index != correctIndex)
+    if (index == _selectedOptionIndex && index != correctIndex) {
       return Colors.red.shade100;
+    }
     return Colors.white;
   }
 
   Color _getOptionBorderColor(int index, int correctIndex) {
     if (!_isAnswered) return Colors.grey.shade300;
     if (index == correctIndex) return Colors.green;
-    if (index == _selectedOptionIndex && index != correctIndex)
+    if (index == _selectedOptionIndex && index != correctIndex) {
       return Colors.red;
+    }
     return Colors.grey.shade300;
   }
 
@@ -124,8 +179,25 @@ class _QuizScreenState extends State<QuizScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title:
-            Text('Question ${_currentQuestionIndex + 1}/${questions.length}'),
+        title: Column(
+          children: [
+            Text(
+              widget.notion ??
+                  (widget.discipline == 'maths'
+                      ? 'Quiz de Mathématiques'
+                      : (widget.discipline == 'pc'
+                          ? 'Quiz de Physique-Chimie'
+                          : 'Quiz de Philosophie')),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              'Question ${_currentQuestionIndex + 1}/${questions.length}',
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.normal),
+            ),
+          ],
+        ),
         centerTitle: true,
       ),
       body: SafeArea(

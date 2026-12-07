@@ -5,7 +5,7 @@ import '../../core/constants/app_colors.dart';
 class CourseDetailScreen extends StatelessWidget {
   final String title;
 
-  const CourseDetailScreen({Key? key, required this.title}) : super(key: key);
+  const CourseDetailScreen({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -42,11 +42,11 @@ class CourseDetailScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.secondary),
                     ),
-                    child: Row(
+                    child: const Row(
                       children: [
-                        const Icon(Icons.lightbulb_outline,
+                        Icon(Icons.lightbulb_outline,
                             color: AppColors.primary),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             'Conseil ALECKSE : N\'hésitez pas à relire ce cours à tête reposée.',

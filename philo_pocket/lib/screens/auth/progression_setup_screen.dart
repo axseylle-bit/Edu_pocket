@@ -9,10 +9,10 @@ class ProgressionSetupScreen extends StatefulWidget {
   final String? initialSerie;
 
   const ProgressionSetupScreen({
-    Key? key,
+    super.key,
     this.initialNiveau,
     this.initialSerie,
-  }) : super(key: key);
+  });
 
   @override
   State<ProgressionSetupScreen> createState() => _ProgressionSetupScreenState();
@@ -128,7 +128,7 @@ class _ProgressionSetupScreenState extends State<ProgressionSetupScreen> {
               ],
             ),
           );
-        }).toList(),
+        }),
         const Divider(height: 32),
       ],
     );

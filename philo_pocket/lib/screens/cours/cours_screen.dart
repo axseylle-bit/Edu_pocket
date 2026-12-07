@@ -1,3 +1,4 @@
+import '../auth/mobile_money_payment_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/models/programmes_officiels.dart';
@@ -5,21 +6,158 @@ import '../../core/services/supabase_service.dart';
 import '../../core/constants/app_colors.dart';
 
 class CoursScreen extends StatefulWidget {
-  const CoursScreen({Key? key}) : super(key: key);
+  final String? initialNiveau;
+  final String? initialDiscipline;
+  final String? initialPole;
+
+  const CoursScreen({
+    super.key,
+    this.initialNiveau,
+    this.initialDiscipline,
+    this.initialPole,
+  });
 
   @override
   State<CoursScreen> createState() => _CoursScreenState();
 }
 
 class _CoursScreenState extends State<CoursScreen> {
-  String _niveau = '1ere';
-  String _serie = 'A1';
+  // Pôle actif : 'science', 'litterature', ou 'philo'
+  late String _pole;
+  // Discipline active : 'maths', 'pc', 'svt', 'francais', 'anglais', 'espagnol', 'allemand', 'philo'
+  late String _discipline;
+  // Classe active pour les sciences / maths : '3ème', '4ème', '5ème', '6ème'
+  late String _niveau;
+  // Classe active pour la philosophie : '1ère' ou 'Tle'
+  String _niveauPhilo = 'Tle';
+  // Série active pour la philosophie : 'A', 'B', 'CD', 'STMG'
+  String _seriePhilo = 'A';
+
+  final List<Map<String, String>> _seriesPhilo = [
+    {'id': 'A', 'label': 'Série A (Lettres · Coef 5/4)'},
+    {'id': 'B', 'label': 'Série B (SES · Coef 3)'},
+    {'id': 'CD', 'label': 'Séries C & D (Sciences · Coef 2)'},
+    {'id': 'STMG', 'label': 'STMG & Séries Tech (Coef 2)'},
+  ];
   bool _isLoading = true;
   List<String> _readCourses = [];
+
+  final List<Map<String, String>> _classesSciences = [
+    {'id': 'Tle D', 'label': 'Tle D (Bac)'},
+    {'id': '1ère D', 'label': '1ère D'},
+    {'id': '2nde S', 'label': '2nde S'},
+    {'id': '3ème', 'label': '3ème (BEPC)'},
+    {'id': '4ème', 'label': '4ème'},
+    {'id': '5ème', 'label': '5ème'},
+    {'id': '6ème', 'label': '6ème'},
+  ];
+
+  final List<Map<String, String>> _classesLitterature = [
+    {'id': 'Tle', 'label': 'Terminale (Bac)'},
+    {'id': '1ère', 'label': '1ère'},
+    {'id': '2nde', 'label': '2nde'},
+    {'id': '3ème', 'label': '3ème (BEPC)'},
+    {'id': '4ème', 'label': '4ème'},
+    {'id': '5ème', 'label': '5ème'},
+    {'id': '6ème', 'label': '6ème'},
+  ];
 
   @override
   void initState() {
     super.initState();
+    // Par défaut, si initialDiscipline est spécifié, on l'utilise
+    final initDisc = widget.initialDiscipline?.toLowerCase() ?? '';
+    final initPole = widget.initialPole?.toLowerCase() ?? '';
+
+    if (initPole.contains('arts_sport') ||
+        initDisc == 'eps' ||
+        initDisc.contains('arts_plastiques') ||
+        initDisc == 'dessin' ||
+        initDisc == 'musique' ||
+        initDisc == 'theatre' ||
+        initDisc.contains('dramatique')) {
+      _pole = 'arts_sport';
+      if (initDisc.contains('plastique') || initDisc == 'dessin') {
+        _discipline = 'arts_plastiques';
+      } else if (initDisc == 'musique') {
+        _discipline = 'musique';
+      } else if (initDisc == 'theatre' || initDisc.contains('dramatique')) {
+        _discipline = 'theatre';
+      } else {
+        _discipline = 'eps';
+      }
+    } else if (initPole.contains('economie') ||
+        initPole.contains('économie') ||
+        initDisc.contains('histoire') ||
+        initDisc.contains('geo') ||
+        initDisc == 'ses' ||
+        initDisc.contains('familiale')) {
+      _pole = 'economie';
+      if (initDisc.contains('histoire') || initDisc.contains('geo')) {
+        _discipline = 'histoire_geo';
+      } else if (initDisc.contains('familiale')) {
+        _discipline = 'eco_familiale';
+      } else if (initDisc == 'ses' ||
+          initDisc.contains('economie') ||
+          initDisc.contains('économie')) {
+        _discipline = 'ses';
+      } else {
+        _discipline = 'histoire_geo';
+      }
+    } else if (initPole.contains('litt') ||
+        initDisc.contains('franc') ||
+        initDisc.contains('litt') ||
+        initDisc.contains('anglais') ||
+        initDisc.contains('espagnol') ||
+        initDisc.contains('allemand') ||
+        initDisc.contains('all')) {
+      _pole = 'litterature';
+      if (initDisc.contains('anglais') || initDisc.contains('english')) {
+        _discipline = 'anglais';
+      } else if (initDisc.contains('espagnol')) {
+        _discipline = 'espagnol';
+      } else if (initDisc.contains('allemand') ||
+          initDisc.contains('german') ||
+          initDisc.contains('deutsch')) {
+        _discipline = 'allemand';
+      } else {
+        _discipline = 'francais';
+      }
+    } else if (initPole.contains('philo') || initDisc.contains('philo')) {
+      _pole = 'philo';
+      _discipline = 'philo';
+    } else if (initPole.contains('science') ||
+        initDisc.contains('pc') ||
+        initDisc.contains('physique') ||
+        initDisc.contains('svt') ||
+        initDisc.contains('bio') ||
+        initDisc.contains('terre') ||
+        initDisc.contains('math')) {
+      _pole = 'science';
+      if (initDisc.contains('pc') || initDisc.contains('physique')) {
+        _discipline = 'pc';
+      } else if (initDisc.contains('svt') ||
+          initDisc.contains('bio') ||
+          initDisc.contains('terre')) {
+        _discipline = 'svt';
+      } else {
+        _discipline = 'maths';
+      }
+    } else {
+      // DÉFAUT PHILO POCKET : Dans l'application Philo Pocket, si aucun pôle
+      // ni discipline n'est spécifié, le défaut absolu est la Philosophie (Philo Pocket).
+      _pole = 'philo';
+      _discipline = 'philo';
+    }
+
+    _niveau = widget.initialNiveau ?? (_discipline == 'philo' ? 'Tle' : '3ème');
+    if (widget.initialNiveau != null &&
+        (widget.initialNiveau!.contains('1') ||
+            widget.initialNiveau!.toLowerCase().contains('prem'))) {
+      _niveauPhilo = '1ère';
+    } else {
+      _niveauPhilo = 'Tle';
+    }
     _loadData();
   }
 
@@ -28,14 +166,37 @@ class _CoursScreenState extends State<CoursScreen> {
       final data = await SupabaseService().getStudentProfile();
       if (data != null) {
         if (mounted) {
-          setState(() {
-            _niveau = data['niveau'] ?? '1ere';
-            _serie = data['serie'] ?? 'A1';
-          });
+          final niv = data['niveau'] as String?;
+          if (niv != null && niv.isNotEmpty && widget.initialNiveau == null) {
+            _niveau = niv;
+            if (niv.contains('1') || niv.toLowerCase().contains('prem')) {
+              _niveauPhilo = '1ère';
+            } else if (niv.contains('T') ||
+                niv.toLowerCase().contains('term')) {
+              _niveauPhilo = 'Tle';
+            }
+          }
+          final s = (data['serie'] as String?)?.toUpperCase() ?? '';
+          if (s.startsWith('A')) {
+            _seriePhilo = 'A';
+          } else if (s.startsWith('B')) {
+            _seriePhilo = 'B';
+          } else if (s.startsWith('C') || s.startsWith('D')) {
+            _seriePhilo = 'CD';
+          } else if (s.contains('STMG') ||
+              s.contains('TECH') ||
+              s.startsWith('F') ||
+              s.startsWith('G')) {
+            _seriePhilo = 'STMG';
+          }
+          setState(() {});
         }
       }
-      
-      final readCourses = await SupabaseService().getReadCourses();
+
+      final readCourses = await SupabaseService().getReadCourses(
+        discipline: _discipline,
+        niveau: _niveau,
+      );
       if (mounted) {
         setState(() {
           _readCourses = readCourses;
@@ -48,6 +209,14 @@ class _CoursScreenState extends State<CoursScreen> {
     }
   }
 
+  String _getSubscriptionDiscipline() {
+    if (_discipline == 'philo') return 'philo';
+    if (_pole == 'arts_sport') return 'arts_sport';
+    if (_pole == 'litterature') return 'litterature';
+    if (_pole == 'economie') return 'economie';
+    return 'science';
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
@@ -57,18 +226,225 @@ class _CoursScreenState extends State<CoursScreen> {
       );
     }
 
-    final t1 = ProgrammeOfficiel.getNotions(_niveau, _serie, 1);
-    final t2 = ProgrammeOfficiel.getNotions(_niveau, _serie, 2);
-    final t3 = ProgrammeOfficiel.getNotions(_niveau, _serie, 3);
+    // Récupération hermétique des cours selon la discipline choisie
+    final Map<String, List<String>> t1;
+    final Map<String, List<String>> t2;
+    final Map<String, List<String>> t3;
+
+    if (_pole == 'arts_sport') {
+      // Aucun programme standardisé de ces disciplines n'est encore embarqué.
+      // Les supports sont accessibles dans la bibliothèque IPN.
+      t1 = const {};
+      t2 = const {};
+      t3 = const {};
+    } else if (_discipline == 'philo') {
+      final isPremiere = _niveauPhilo.contains('1') ||
+          _niveauPhilo.toLowerCase().contains('prem');
+      if (isPremiere) {
+        t1 = ProgrammeOfficiel.getPhilosophiePremiereNotions(1,
+            serie: _seriePhilo);
+        t2 = ProgrammeOfficiel.getPhilosophiePremiereNotions(2,
+            serie: _seriePhilo);
+        t3 = ProgrammeOfficiel.getPhilosophiePremiereNotions(3,
+            serie: _seriePhilo);
+      } else {
+        t1 = ProgrammeOfficiel.getPhilosophieTerminaleNotions(1,
+            serie: _seriePhilo);
+        t2 = ProgrammeOfficiel.getPhilosophieTerminaleNotions(2,
+            serie: _seriePhilo);
+        t3 = ProgrammeOfficiel.getPhilosophieTerminaleNotions(3,
+            serie: _seriePhilo);
+      }
+    } else if (_discipline == 'histoire_geo') {
+      t1 = ProgrammeOfficiel.getHistoireGeoNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getHistoireGeoNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getHistoireGeoNotions(_niveau, 3);
+    } else if (_discipline == 'ses') {
+      t1 = ProgrammeOfficiel.getSesNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getSesNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getSesNotions(_niveau, 3);
+    } else if (_discipline == 'eco_familiale') {
+      t1 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 3);
+    } else if (_discipline == 'pc') {
+      t1 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 3);
+    } else if (_discipline == 'svt') {
+      t1 = ProgrammeOfficiel.getSvtNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getSvtNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getSvtNotions(_niveau, 3);
+    } else if (_discipline == 'francais' || _discipline == 'litterature') {
+      t1 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 3);
+    } else if (_discipline == 'anglais') {
+      t1 = ProgrammeOfficiel.getAnglaisNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getAnglaisNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getAnglaisNotions(_niveau, 3);
+    } else if (_discipline == 'espagnol') {
+      t1 = ProgrammeOfficiel.getEspagnolNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getEspagnolNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getEspagnolNotions(_niveau, 3);
+    } else if (_discipline == 'allemand') {
+      t1 = ProgrammeOfficiel.getAllemandNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getAllemandNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getAllemandNotions(_niveau, 3);
+    } else {
+      // Mathématiques strictes
+      t1 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 1);
+      t2 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 2);
+      t3 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 3);
+    }
+
+    final totalCourses =
+        t1.values.fold<int>(0, (prev, list) => prev + list.length) +
+            t2.values.fold<int>(0, (prev, list) => prev + list.length) +
+            t3.values.fold<int>(0, (prev, list) => prev + list.length);
+
+    final titleHeader = _discipline == 'philo'
+        ? 'Philo Pocket · Vaisseau Amiral Solo'
+        : _pole == 'arts_sport'
+            ? '${_disciplineLabel(_discipline)} · $_niveau'
+            : _pole == 'litterature'
+                ? (_discipline == 'francais'
+                    ? 'Pôle Littéraire · Français · $_niveau'
+                    : _discipline == 'anglais'
+                        ? 'Pôle Littéraire · Anglais · $_niveau'
+                        : _discipline == 'allemand'
+                            ? 'Pôle Littéraire · Allemand · $_niveau'
+                            : 'Pôle Littéraire · Espagnol · $_niveau')
+                : _pole == 'economie'
+                    ? '${_disciplineLabel(_discipline)} · $_niveau'
+                    : (_discipline == 'pc'
+                        ? 'Physique-Chimie · $_niveau'
+                        : _discipline == 'svt'
+                            ? 'S.V.T. · $_niveau'
+                            : 'Mathématiques · $_niveau');
 
     return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
-        title: Text('Mes Cours ($_niveau $_serie)'),
+        title: Text(titleHeader),
         centerTitle: true,
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back_ios_rounded),
+                onPressed: () => Navigator.pop(context),
+              )
+            : null,
+        actions: [
+          IconButton(
+            tooltip: 'Offres & Paliers de formation',
+            icon: const Icon(Icons.workspace_premium_rounded,
+                color: Colors.amber),
+            onPressed: () => _pole == 'economie'
+                ? context.push(Uri(
+                    path: '/subscription',
+                    queryParameters: {'discipline': 'economie'}).toString())
+                : _showTiersComparisonModal(context),
+          ),
+        ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         children: [
+          // 1. EN-TÊTE OU SÉLECTEUR DU PÔLE
+          if (_discipline == 'philo') ...[
+            _buildPhiloSoloHeaderCard(),
+          ] else if (_pole == 'arts_sport') ...[
+            _buildArtsSportDisciplineTabs(),
+          ] else if (_pole == 'litterature') ...[
+            _buildLitteratureDisciplineTabs(),
+          ] else if (_pole == 'economie') ...[
+            _buildEconomyDisciplineTabs(),
+          ] else ...[
+            _buildScienceDisciplineTabs(),
+          ],
+
+          const SizedBox(height: 14),
+
+          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION DÉDIÉE À LA MATIÈRE
+          _buildSubscriptionBanner(context),
+
+          const SizedBox(height: 14),
+
+          // 3. SÉLECTEUR DE CLASSE (Première / Terminale en Philo ; Collège en Sciences)
+          if (_discipline == 'philo') ...[
+            _buildPhiloClassSelector(),
+            const SizedBox(height: 14),
+          ] else ...[
+            _buildCollegeClassSelector(),
+            const SizedBox(height: 14),
+          ],
+
+          // Résumé du compteur de cours
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '$totalCourses chapitres au programme',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: _discipline == 'philo'
+                        ? AppColors.primary.withValues(alpha: 0.1)
+                        : const Color(0xFF00897B).withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    _discipline == 'philo'
+                        ? 'Socle Philo Gabon'
+                        : 'Paliers Socle IPN ($_niveau)',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: _discipline == 'philo'
+                          ? AppColors.primary
+                          : const Color(0xFF00897B),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          if (totalCourses > 0) ...[
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Progression dans ${_disciplineLabel(_discipline)} : ${_readCourses.length.clamp(0, totalCourses)} / $totalCourses',
+                    style: const TextStyle(
+                        fontSize: 12, color: AppColors.textMuted),
+                  ),
+                  const SizedBox(height: 5),
+                  LinearProgressIndicator(
+                    value: (_readCourses.length / totalCourses).clamp(0.0, 1.0),
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ],
+              ),
+            ),
+          ],
+
+          const SizedBox(height: 10),
+
+          // 4. LISTE DES COURS PAR TRIMESTRE
           _buildTrimestreSection(context, '1er Trimestre', t1),
           _buildTrimestreSection(context, '2e Trimestre', t2),
           _buildTrimestreSection(context, '3e Trimestre', t3),
@@ -77,21 +453,973 @@ class _CoursScreenState extends State<CoursScreen> {
     );
   }
 
+  Widget _buildPhiloSoloHeaderCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.15),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.25),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.account_balance_rounded,
+                    color: Colors.amber, size: 24),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Philo Pocket · Vaisseau Amiral Solo',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15.5,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      'Matière autonome phare · Notions constitutives de la progression',
+                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'science';
+                    _discipline = 'maths';
+                    _niveau = '3ème';
+                  });
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.science_rounded,
+                          color: Colors.cyanAccent, size: 14),
+                      SizedBox(width: 5),
+                      Text(
+                        'Pôle Sciences ➔',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'litterature';
+                    _discipline = 'francais';
+                    _niveau = '3ème';
+                  });
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.menu_book_rounded,
+                          color: Color(0xFFFFB74D), size: 14),
+                      SizedBox(width: 5),
+                      Text(
+                        'Pôle Littérature ➔',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'economie';
+                    _discipline = 'histoire_geo';
+                    _niveau = '3ème';
+                  });
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.trending_up_rounded,
+                          color: Color(0xFF81C784), size: 14),
+                      SizedBox(width: 5),
+                      Text(
+                        'Pôle Économie ➔',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildScienceDisciplineTabs() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF00897B).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(Icons.science_rounded,
+                    size: 18, color: Color(0xFF00897B)),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'PÔLE SCIENTIFIQUE (Séries C & D)',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF00897B),
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              // Tab 1 : Mathématiques
+              Expanded(
+                child: _disciplineButton(
+                  id: 'maths',
+                  label: '📏 Maths',
+                  isSelected: _discipline == 'maths',
+                  activeColor: const Color(0xFF00897B),
+                ),
+              ),
+              const SizedBox(width: 6),
+              // Tab 2 : Physique-Chimie
+              Expanded(
+                child: _disciplineButton(
+                  id: 'pc',
+                  label: '⚡ Physique',
+                  isSelected: _discipline == 'pc',
+                  activeColor: Colors.blue.shade700,
+                ),
+              ),
+              const SizedBox(width: 6),
+              // Tab 3 : S.V.T.
+              Expanded(
+                child: _disciplineButton(
+                  id: 'svt',
+                  label: '🧬 S.V.T.',
+                  isSelected: _discipline == 'svt',
+                  activeColor: Colors.green.shade700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Divider(height: 1),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'litterature';
+                    _discipline = 'francais';
+                    _niveau = '3ème';
+                  });
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: const Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.menu_book_rounded,
+                          size: 14, color: Color(0xFFE65100)),
+                      SizedBox(width: 4),
+                      Text(
+                        'Pôle Littérature (Français & Langues) ➔',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFFE65100),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'philo';
+                    _discipline = 'philo';
+                  });
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: const Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.auto_stories,
+                          size: 14, color: AppColors.primary),
+                      SizedBox(width: 4),
+                      Text(
+                        'Philo Pocket ➔',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLitteratureDisciplineTabs() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE65100).withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(Icons.menu_book_rounded,
+                    size: 18, color: Color(0xFFE65100)),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'PÔLE LITTÉRAIRE & LANGUES VIVANTES (Séries A)',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFFE65100),
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              // Tab 1 : Français & Lettres
+              Expanded(
+                child: _disciplineButton(
+                  id: 'francais',
+                  label: '📖 Français',
+                  isSelected: _discipline == 'francais',
+                  activeColor: const Color(0xFFE65100),
+                ),
+              ),
+              const SizedBox(width: 6),
+              // Tab 2 : Anglais LV1
+              Expanded(
+                child: _disciplineButton(
+                  id: 'anglais',
+                  label: '🇬🇧 Anglais',
+                  isSelected: _discipline == 'anglais',
+                  activeColor: Colors.indigo.shade700,
+                ),
+              ),
+              const SizedBox(width: 6),
+              // Tab 3 : Espagnol LV2
+              Expanded(
+                child: _disciplineButton(
+                  id: 'espagnol',
+                  label: '🇪🇸 Espagnol',
+                  isSelected: _discipline == 'espagnol',
+                  activeColor: Colors.deepPurple.shade700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(children: [
+            Expanded(
+              child: _disciplineButton(
+                id: 'allemand',
+                label: '🇩🇪 Allemand',
+                isSelected: _discipline == 'allemand',
+                activeColor: Colors.brown.shade700,
+              ),
+            ),
+            const Expanded(child: SizedBox()),
+          ]),
+          const SizedBox(height: 8),
+          const Divider(height: 1),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'science';
+                    _discipline = 'maths';
+                    _niveau = '3ème';
+                  });
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: const Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.science_rounded,
+                          size: 14, color: Color(0xFF00897B)),
+                      SizedBox(width: 4),
+                      Text(
+                        'Pôle Sciences (Maths, PC, SVT) ➔',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF00897B),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'philo';
+                    _discipline = 'philo';
+                  });
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: const Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.auto_stories,
+                          size: 14, color: AppColors.primary),
+                      SizedBox(width: 4),
+                      Text(
+                        'Philo Pocket ➔',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEconomyDisciplineTabs() {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'PÔLE ÉCONOMIQUE & SCIENCES HUMAINES',
+            style: TextStyle(
+                fontWeight: FontWeight.bold, color: Color(0xFF0288D1)),
+          ),
+          const SizedBox(height: 8),
+          Row(children: [
+            Expanded(
+                child: _disciplineButton(
+                    id: 'histoire_geo',
+                    label: 'Hist-Géo',
+                    isSelected: _discipline == 'histoire_geo',
+                    activeColor: const Color(0xFF0288D1))),
+            const SizedBox(width: 6),
+            Expanded(
+                child: _disciplineButton(
+                    id: 'ses',
+                    label: 'Économie (SES)',
+                    isSelected: _discipline == 'ses',
+                    activeColor: const Color(0xFF00897B))),
+            const SizedBox(width: 6),
+            Expanded(
+                child: _disciplineButton(
+                    id: 'eco_familiale',
+                    label: 'Éco Fam.',
+                    isSelected: _discipline == 'eco_familiale',
+                    activeColor: const Color(0xFF8D6E63))),
+          ]),
+        ],
+      ),
+    );
+  }
+
+  Widget _disciplineButton({
+    required String id,
+    required String label,
+    required bool isSelected,
+    required Color activeColor,
+  }) {
+    return InkWell(
+      onTap: () {
+        setState(() {
+          _discipline = id;
+        });
+        SupabaseService()
+            .getReadCourses(discipline: id, niveau: _niveau)
+            .then((courses) {
+          if (mounted) setState(() => _readCourses = courses);
+        });
+      },
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: isSelected ? activeColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.white : AppColors.textDark,
+            fontWeight: FontWeight.bold,
+            fontSize: 13,
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _disciplineLabel(String discipline) {
+    switch (discipline) {
+      case 'eps':
+        return 'Éducation physique et sportive';
+      case 'arts_plastiques':
+        return 'Arts plastiques / dessin';
+      case 'musique':
+        return 'Musique';
+      case 'theatre':
+        return 'Théâtre / art dramatique';
+      case 'histoire_geo':
+        return 'Histoire-Géographie';
+      case 'ses':
+        return 'Économie (S.E.S)';
+      case 'eco_familiale':
+        return 'Économie Familiale';
+      case 'francais':
+        return 'Français';
+      case 'anglais':
+        return 'Anglais';
+      case 'espagnol':
+        return 'Espagnol';
+      case 'allemand':
+        return 'Allemand';
+      case 'maths':
+        return 'Mathématiques';
+      case 'pc':
+        return 'Physique-Chimie';
+      case 'svt':
+        return 'SVT';
+      default:
+        return 'Philosophie';
+    }
+  }
+
+  Widget _buildArtsSportDisciplineTabs() {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 3))
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('PÔLE ARTS, CULTURE & EPS',
+              style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF7B1FA2),
+                  letterSpacing: 0.5)),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _disciplineButton(
+                  id: 'eps',
+                  label: 'EPS',
+                  isSelected: _discipline == 'eps',
+                  activeColor: const Color(0xFF7B1FA2)),
+              _disciplineButton(
+                  id: 'arts_plastiques',
+                  label: 'Arts plastiques',
+                  isSelected: _discipline == 'arts_plastiques',
+                  activeColor: const Color(0xFF7B1FA2)),
+              _disciplineButton(
+                  id: 'musique',
+                  label: 'Musique',
+                  isSelected: _discipline == 'musique',
+                  activeColor: const Color(0xFF7B1FA2)),
+              _disciplineButton(
+                  id: 'theatre',
+                  label: 'Théâtre',
+                  isSelected: _discipline == 'theatre',
+                  activeColor: const Color(0xFF7B1FA2)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSubscriptionBanner(BuildContext context) {
+    final isPhilo = _discipline == 'philo';
+    final isLitt = _pole == 'litterature';
+
+    final isEconomy = _pole == 'economie';
+    final isArtsSport = _pole == 'arts_sport';
+    final title = isPhilo
+        ? 'Philo Pocket (Vaisseau Amiral Solo)'
+        : isLitt
+            ? 'Offres Pôle Littérature & Langues (Français + Anglais + Espagnol + Allemand)'
+            : isEconomy
+                ? 'Offres Pôle Économique & Sciences Humaines'
+                : isArtsSport
+                    ? 'Pôle Arts, Culture & EPS'
+                    : 'Offres Pôle Sciences (Maths + Physique-Chimie + SVT)';
+    final subtitle = isPhilo
+        ? 'Socrate (Gratuit) · Platon (2 500 F) · Aristote (5 000 F)'
+        : isLitt
+            ? 'Palier Unique (2 500 F/mois) · Programmes officiels 100% gratuits'
+            : isEconomy
+                ? 'Histoire-Géo · S.E.S · Économie familiale · Palier unique 2 500 F/mois'
+                : isArtsSport
+                    ? 'EPS · Arts plastiques · Musique · Théâtre'
+                    : 'Pack 3 Matières réunies : 2 500 F (Essentiel) · 5 000 F (Confort)';
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.15),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.2),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.workspace_premium_rounded,
+                color: Colors.amber, size: 24),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.5,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                ),
+              ],
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => isEconomy
+                ? context.push(Uri(
+                    path: '/subscription',
+                    queryParameters: {'discipline': 'economie'}).toString())
+                : _showTiersComparisonModal(context),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.amber,
+              foregroundColor: Colors.black,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: const Text(
+              'Voir les offres',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPhiloClassSelector() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // 1. Sélecteur de Classe (Première / Terminale)
+        const Padding(
+          padding: EdgeInsets.only(left: 4.0, bottom: 6.0),
+          child: Text(
+            'Classe au programme :',
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+            ),
+          ),
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: ChoiceChip(
+                label: const Center(child: Text('Classe de Première')),
+                selected: _niveauPhilo == '1ère',
+                selectedColor: AppColors.primary,
+                backgroundColor: Colors.white,
+                labelStyle: TextStyle(
+                  color: _niveauPhilo == '1ère'
+                      ? Colors.white
+                      : AppColors.textDark,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12.5,
+                ),
+                onSelected: (selected) {
+                  if (selected) {
+                    setState(() {
+                      _niveauPhilo = '1ère';
+                    });
+                  }
+                },
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: ChoiceChip(
+                label: const Center(child: Text('Classe de Terminale (Bac)')),
+                selected: _niveauPhilo == 'Tle',
+                selectedColor: AppColors.primary,
+                backgroundColor: Colors.white,
+                labelStyle: TextStyle(
+                  color:
+                      _niveauPhilo == 'Tle' ? Colors.white : AppColors.textDark,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12.5,
+                ),
+                onSelected: (selected) {
+                  if (selected) {
+                    setState(() {
+                      _niveauPhilo = 'Tle';
+                    });
+                  }
+                },
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 12),
+
+        // 2. Sélecteur officiel de Série / Filière (IPN Gabon)
+        const Padding(
+          padding: EdgeInsets.only(left: 4.0, bottom: 6.0),
+          child: Text(
+            'Série du Baccalauréat (programme adapté selon la filière) :',
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textDark,
+            ),
+          ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: _seriesPhilo.map((item) {
+              final isSelected = _seriePhilo == item['id'];
+              return Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: ChoiceChip(
+                  label: Text(item['label']!),
+                  selected: isSelected,
+                  selectedColor: const Color(0xFF6A4C93),
+                  backgroundColor: Colors.white,
+                  labelStyle: TextStyle(
+                    color: isSelected ? Colors.white : AppColors.textDark,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                    fontSize: 12,
+                  ),
+                  onSelected: (selected) {
+                    if (selected) {
+                      setState(() {
+                        _seriePhilo = item['id']!;
+                      });
+                    }
+                  },
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCollegeClassSelector() {
+    final classes = _pole == 'science' ? _classesSciences : _classesLitterature;
+    final selectedColor = _pole == 'litterature'
+        ? const Color(0xFFE65100)
+        : _pole == 'economie'
+            ? const Color(0xFF0288D1)
+            : const Color(0xFF00897B);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(left: 4.0, bottom: 6.0),
+          child: Text(
+            'Classe au programme :',
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textDark,
+            ),
+          ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: classes.map((c) {
+              final isSelected = _niveau == c['id'] ||
+                  (_niveau.startsWith('3') && c['id'] == '3ème') ||
+                  (_niveau.startsWith('4') && c['id'] == '4ème') ||
+                  (_niveau.startsWith('5') && c['id'] == '5ème') ||
+                  (_niveau.startsWith('6') && c['id'] == '6ème') ||
+                  ((_niveau.toLowerCase().contains('tle') ||
+                          _niveau.toLowerCase().contains('term')) &&
+                      (c['id'] == 'Tle D' || c['id'] == 'Tle')) ||
+                  (_niveau.contains('1') &&
+                      (c['id'] == '1ère D' || c['id'] == '1ère')) ||
+                  (_niveau.contains('2') &&
+                      (c['id'] == '2nde S' || c['id'] == '2nde'));
+
+              return Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: ChoiceChip(
+                  label: Text(c['label']!),
+                  selected: isSelected,
+                  selectedColor: selectedColor,
+                  backgroundColor: Colors.white,
+                  labelStyle: TextStyle(
+                    color: isSelected ? Colors.white : AppColors.textDark,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                    fontSize: 12,
+                  ),
+                  onSelected: (selected) {
+                    if (selected) {
+                      setState(() {
+                        _niveau = c['id']!;
+                      });
+                      SupabaseService()
+                          .getReadCourses(
+                              discipline: _discipline, niveau: c['id'])
+                          .then((courses) {
+                        if (mounted) setState(() => _readCourses = courses);
+                      });
+                    }
+                  },
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildTrimestreSection(BuildContext context, String title,
       Map<String, List<String>> segmentsMap) {
     if (segmentsMap.isEmpty) return const SizedBox.shrink();
+
+    final Color badgeColor = _discipline == 'philo'
+        ? AppColors.primary
+        : _discipline == 'pc'
+            ? Colors.blue.shade700
+            : _discipline == 'svt'
+                ? Colors.green.shade700
+                : _pole == 'economie'
+                    ? const Color(0xFF0288D1)
+                    : (_discipline == 'francais' ||
+                            _discipline == 'litterature')
+                        ? const Color(0xFFE65100)
+                        : const Color(0xFF00897B);
+
+    final IconData sectionIcon = _discipline == 'philo'
+        ? Icons.auto_stories_rounded
+        : _discipline == 'pc'
+            ? Icons.science_rounded
+            : _discipline == 'svt'
+                ? Icons.biotech_rounded
+                : _pole == 'economie'
+                    ? Icons.account_balance_rounded
+                    : (_discipline == 'francais' ||
+                            _discipline == 'litterature')
+                        ? Icons.menu_book_rounded
+                        : Icons.calculate_rounded;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 4.0),
+          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 4.0),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+              color: badgeColor,
+            ),
           ),
         ),
         ...segmentsMap.entries.map((entry) {
@@ -108,18 +1436,46 @@ class _CoursScreenState extends State<CoursScreen> {
             child: ExpansionTile(
               initiallyExpanded: true,
               shape: const Border(),
+              leading: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: badgeColor.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  sectionIcon,
+                  color: badgeColor,
+                  size: 20,
+                ),
+              ),
               title: Text(
                 segment,
+                style: const TextStyle(
+                  fontWeight:
+                      FontWeight.bold, // SEGMENTS DE CONNAISSANCE EN GRAS
+                  fontSize: 14.5,
+                ),
+              ),
+              subtitle: Text(
+                _discipline == 'philo'
+                    ? 'Segment de connaissance officiel IPN'
+                    : '${notions.length} séquence${notions.length > 1 ? 's' : ''}',
                 style:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                    const TextStyle(fontSize: 11.5, color: AppColors.textMuted),
               ),
               children: notions.map((notion) {
+                final isRead = _readCourses.contains(notion);
+                final isSegmentIntro =
+                    notion.toLowerCase().startsWith('introduction au segment');
                 return InkWell(
                   onTap: () async {
-                    await context.push(Uri(
-                        path: '/course-viewer',
-                        queryParameters: {'notion': notion}).toString());
-                    // Recharger après retour pour mettre à jour la coche
+                    await context
+                        .push(Uri(path: '/course-viewer', queryParameters: {
+                      'notion': notion,
+                      'discipline': _discipline,
+                      'niveau': _discipline == 'philo' ? _niveauPhilo : _niveau,
+                      'serie': _discipline == 'philo' ? _seriePhilo : '',
+                    }).toString());
                     _loadData();
                   },
                   child: Padding(
@@ -128,18 +1484,35 @@ class _CoursScreenState extends State<CoursScreen> {
                     child: Row(
                       children: [
                         Icon(
-                          _readCourses.contains(notion) ? Icons.check_circle : Icons.menu_book_rounded,
-                          size: 20, 
-                          color: _readCourses.contains(notion) ? Colors.green : AppColors.accent
+                          isRead
+                              ? Icons.check_circle_rounded
+                              : (isSegmentIntro
+                                  ? Icons.bookmark_added_rounded
+                                  : Icons.menu_book_rounded),
+                          size: 20,
+                          color: isRead
+                              ? Colors.green
+                              : (isSegmentIntro
+                                  ? AppColors.accent
+                                  : badgeColor),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             notion,
-                            style: const TextStyle(fontSize: 14),
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight
+                                  .normal, // NOTIONS PAS EN GRAS, AU NORMAL
+                              fontStyle: isSegmentIntro
+                                  ? FontStyle.italic
+                                  : FontStyle.normal,
+                              color:
+                                  isRead ? Colors.black87 : AppColors.textDark,
+                            ),
                           ),
                         ),
-                        Icon(Icons.chevron_right,
+                        Icon(Icons.chevron_right_rounded,
                             size: 20, color: Colors.grey.shade400),
                       ],
                     ),
@@ -150,6 +1523,230 @@ class _CoursScreenState extends State<CoursScreen> {
           );
         }),
       ],
+    );
+  }
+
+  void _showTiersComparisonModal(BuildContext context) {
+    final isPhilo = _discipline == 'philo';
+    final isMaths = _discipline == 'maths';
+    final isSvt = _discipline == 'svt';
+    final disciplineTitle = isPhilo
+        ? 'Philo Pocket (Vaisseau Amiral Solo)'
+        : (isMaths
+            ? 'Pôle Sciences : Mathématiques ($_niveau)'
+            : (isSvt
+                ? 'Pôle Sciences : S.V.T. ($_niveau)'
+                : 'Pôle Sciences : Physique-Chimie ($_niveau)'));
+    final tierDiscipline = _getSubscriptionDiscipline();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetCtx) => Container(
+        height: MediaQuery.of(context).size.height * 0.88,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          children: [
+            Center(
+              child: Container(
+                width: 44,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.2),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.workspace_premium_rounded,
+                      color: Colors.amber, size: 26),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Paliers & Offres de Formation',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      Text(
+                        'Programme officiel IPN : $disciplineTitle',
+                        style: const TextStyle(
+                            fontSize: 12, color: Colors.black54),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.pop(sheetCtx),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Expanded(
+              child: ListView(
+                children: [
+                  // --- PALIER 1 : DÉCOUVERTE / SOCRATE (0 FCFA) ---
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade50,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: Colors.grey.shade300),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              isPhilo
+                                  ? 'Palier 1 : Socrate (Actuel)'
+                                  : 'Palier 1 : Découverte (Actuel)',
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: AppColors.textDark),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade200,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: const Text('Gratuit (0 F)',
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        if (isPhilo) ...[
+                          const Text(
+                              '• 🏛️ Tout le contenu Platon (cours 100% gratuit, TD résolus, quiz illimités)',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 🌌 Mythes philosophiques immersifs en 3D (Allégorie de la caverne...)',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 🎭 TP & Ateliers pratiques de philosophie et pensée critique',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 💬 Dialogue direct avec les grands philosophes (Agents IA auteurs)',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 🏆 Sujets et Annales de Bac blanc entièrement corrigés et commentés',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• ⚡ Mode 100% Hors-ligne (téléchargement pour réviser sans connexion)',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 🤖 Correction personnalisée des dissertations par ALECKSE (150 requêtes / jour)',
+                              style: TextStyle(fontSize: 12)),
+                        ] else ...[
+                          const Text(
+                              '• 🏆 Section III Complète : Situations sommatives notées sur 20 points',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 📐 Grille critériée officielle IPN (C1, C2, C3, C4) & barèmes d\'harmonisation',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 📚 Annales d\'examen d\'État résolues et commentées',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• ⚡ Mode 100% Hors-ligne (téléchargement PDF intégral et révision sans internet)',
+                              style: TextStyle(fontSize: 12)),
+                          const Text(
+                              '• 🤖 Mentor IA ALECKSE Grand Confort (150 requêtes / jour) 24h/24',
+                              style: TextStyle(fontSize: 12)),
+                        ],
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              Navigator.pop(sheetCtx);
+                              MobileMoneyPaymentModal.show(
+                                context,
+                                tierTitle: 'Palier Confort ($disciplineTitle)',
+                                tierKey: isPhilo ? 'aristote' : 'confort',
+                                amountFcfa: 5000,
+                                onSuccess: () {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                            'Palier Confort activé avec succès !'),
+                                        backgroundColor: Colors.green,
+                                      ),
+                                    );
+                                  }
+                                },
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF6A4C93),
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 11),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10)),
+                            ),
+                            icon: const Icon(Icons.rocket_launch, size: 18),
+                            label: const Text(
+                              'Débloquer le Confort (5 000 FCFA)',
+                              style: TextStyle(
+                                  fontSize: 13, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: () {
+                        Navigator.pop(sheetCtx);
+                        context.push(Uri(
+                          path: '/subscription',
+                          queryParameters: {'discipline': tierDiscipline},
+                        ).toString());
+                      },
+                      icon: const Icon(Icons.open_in_new, size: 16),
+                      label: const Text(
+                        'Voir les formules trimestrielles & annuelles complètes',
+                        style: TextStyle(fontSize: 12.5),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

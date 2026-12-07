@@ -18,13 +18,17 @@ class _DisciplineSelectionScreenState
     extends ConsumerState<DisciplineSelectionScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  String _selectedTechSector = 'all'; // 'all', 'industriel', 'tertiaire', 'leconi'
+  String _selectedTechSector =
+      'all'; // 'all', 'industriel', 'tertiaire', 'leconi'
 
   @override
   void initState() {
     super.initState();
-    final safeIndex = (widget.initialTab >= 0 && widget.initialTab <= 1) ? widget.initialTab : 0;
-    _tabController = TabController(length: 2, vsync: this, initialIndex: safeIndex);
+    final safeIndex = (widget.initialTab >= 0 && widget.initialTab <= 1)
+        ? widget.initialTab
+        : 0;
+    _tabController =
+        TabController(length: 2, vsync: this, initialIndex: safeIndex);
     _tabController.addListener(() {
       if (mounted) setState(() {});
     });
@@ -39,7 +43,8 @@ class _DisciplineSelectionScreenState
   @override
   Widget build(BuildContext context) {
     final studentState = ref.watch(studentProvider);
-    final isTerminal = studentState.niveau == 'Terminale';
+    final nivLower = studentState.niveau.toLowerCase();
+    final isTerminal = nivLower.contains('tle') || nivLower.contains('term');
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -77,7 +82,8 @@ class _DisciplineSelectionScreenState
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 3),
                                     decoration: BoxDecoration(
-                                      color: AppColors.accent.withValues(alpha: 0.15),
+                                      color: AppColors.accent
+                                          .withValues(alpha: 0.15),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: const Text(
@@ -204,7 +210,8 @@ class _DisciplineSelectionScreenState
           ),
           child: Row(
             children: [
-              const Icon(Icons.school_rounded, color: AppColors.primary, size: 20),
+              const Icon(Icons.school_rounded,
+                  color: AppColors.primary, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -254,13 +261,14 @@ class _DisciplineSelectionScreenState
         _buildDisciplineCard(
           context,
           title: 'Philo Pocket',
-          subtitle: 'Philosophie Solo · 15 Notions IPN · 3 Paliers d\'Excellence',
+          subtitle:
+              'Philosophie Solo · Progression officielle IPN · 3 Paliers d\'Excellence',
           icon: Icons.local_fire_department_rounded,
           gradient: AppColors.premiumGradient,
           isPrimary: true,
           badgeText: 'Vaisseau Amiral Solo',
           isObligatoire: isTerminal,
-          onTap: () => context.push('/main'),
+          onTap: () => context.push('/philo-pocket'),
         ).animate().fade(delay: 150.ms).scale(begin: const Offset(0.95, 0.95)),
 
         const SizedBox(height: 24),
@@ -303,14 +311,16 @@ class _DisciplineSelectionScreenState
               icon: Icons.science_rounded,
               color: const Color(0xFF00897B),
               badgeText: 'Séries C & D · 2 Paliers (2 500 & 5 000 F)',
-              isObligatoire: isTerminal && (studentState.serie == 'C' || studentState.serie == 'D'),
+              isObligatoire: isTerminal &&
+                  (studentState.serie == 'C' || studentState.serie == 'D'),
               onTap: () => _showDisciplineDetailsModal(
                 context,
                 title: 'Pôle Sciences (Séries C & D)',
                 filiere: 'Mathématiques + Physique-Chimie + S.V.T.',
                 description:
                     'Les 3 matières scientifiques indispensables réunies dans un package mutualisé : cours conformes IPN, TD dirigés, formules et annales officielles du Bac C & D.',
-                etablissements: 'Lycées d\'État de Libreville, Port-Gentil, Franceville, Oyem',
+                etablissements:
+                    'Lycées d\'État de Libreville, Port-Gentil, Franceville, Oyem',
                 targetDiscipline: 'science',
                 isPole: true,
               ),
@@ -320,18 +330,20 @@ class _DisciplineSelectionScreenState
             _buildDisciplineCard(
               context,
               title: 'Pôle Littérature',
-              subtitle: 'Français + Anglais + Espagnol/All.',
+              subtitle: 'Français + Anglais + Espagnol + Allemand',
               icon: Icons.menu_book_rounded,
               color: const Color(0xFFE65100),
               badgeText: 'Séries A · Palier Unique 2 500 F',
-              isObligatoire: isTerminal && (studentState.serie == 'A1' || studentState.serie == 'A2'),
+              isObligatoire: isTerminal &&
+                  (studentState.serie == 'A1' || studentState.serie == 'A2'),
               onTap: () => _showDisciplineDetailsModal(
                 context,
                 title: 'Pôle Littérature & Langues (Séries A)',
                 filiere: 'Français + Anglais + Espagnol + Allemand',
                 description:
                     'Maîtrise de la langue française, commentaire composé, dissertation littéraire et cours complets de langues vivantes pour réussir les épreuves des séries A.',
-                etablissements: 'Lycée Léon Mba, Lycée Paul Indjendjet Gondjout, tous lycées du Gabon',
+                etablissements:
+                    'Lycée Léon Mba, Lycée Paul Indjendjet Gondjout, tous lycées du Gabon',
                 targetDiscipline: 'litterature',
                 isPole: true,
               ),
@@ -352,143 +364,37 @@ class _DisciplineSelectionScreenState
                 filiere: 'Histoire-Géographie + Économie (S.E.S)',
                 description:
                     'Analyse macroéconomique, sociologie, mutations contemporaines, cartographie et repères historiques indispensables pour le grand écrit du Bac B.',
-                etablissements: 'Lycée Léon Mba, Lycée d\'État de l\'Estuaire, lycées du Gabon',
+                etablissements:
+                    'Lycée Léon Mba, Lycée d\'État de l\'Estuaire, lycées du Gabon',
                 targetDiscipline: 'economie',
                 isPole: true,
               ),
             ).animate().fade(delay: 350.ms).slideY(begin: 0.1),
 
-            // 4. Hub Filières Techniques
+            // 4. Pôle Arts, Culture & EPS
             _buildDisciplineCard(
               context,
-              title: 'Filières Tech & Pro',
-              subtitle: 'STI, STMG, CET (Dès la 4e)',
-              icon: Icons.precision_manufacturing_rounded,
-              color: const Color(0xFF1E3A8A),
-              badgeText: 'LTNOB, Léconi... · Dès 3 000 F',
-              onTap: () {
-                _tabController.animateTo(1);
-              },
+              title: 'Pôle Arts & Sport',
+              subtitle: 'EPS + Arts plastiques + Musique + Théâtre',
+              icon: Icons.palette_rounded,
+              color: const Color(0xFF7B1FA2),
+              badgeText: 'Palier unique · 2 500 FCFA/mois',
+              isObligatoire: false,
+              onTap: () => _showDisciplineDetailsModal(
+                context,
+                title: 'Pôle Arts, Culture & EPS',
+                filiere:
+                    'Éducation physique + Arts plastiques + Musique + Théâtre',
+                description:
+                    'Un espace pour les apprentissages sportifs, l’expression plastique, la musique et les arts de la scène. Les documents IPN peuvent être classés par discipline.',
+                etablissements:
+                    'Enseignement général · Collèges et lycées du Gabon',
+                targetDiscipline: 'arts_sport',
+                isPole: true,
+              ),
             ).animate().fade(delay: 400.ms).slideY(begin: 0.1),
           ],
         ),
-
-        const SizedBox(height: 20),
-
-        // Bannière d'accès direct aux Filières Techniques & Professionnelles
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF1E3A8A), Color(0xFF2563EB)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF1E3A8A).withValues(alpha: 0.25),
-                blurRadius: 14,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.handyman_rounded,
-                        color: Colors.white, size: 24),
-                  ),
-                  const SizedBox(width: 12),
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Filières Techniques & Professionnelles',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 16,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Lycées Techniques (LTNOB, Léconi, Bikélé, Nkok...) & CET (Dès la 4e)',
-                          style: TextStyle(
-                            color: Colors.white70,
-                            fontSize: 11.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Formules de formation dédiées : Archimède (100% Gratuit), Léonard de Vinci (3 000 F/mois), Gustave Eiffel (6 000 F/mois). Séries STI, STMG, CET dès la 4e de métier.',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12.5,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        _tabController.animateTo(1);
-                      },
-                      icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                      label: const Text(
-                        'Consulter les Ateliers & Filières',
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: const Color(0xFF1E3A8A),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      context.push('/subscription?discipline=technique');
-                    },
-                    icon: const Icon(Icons.stars_rounded, size: 18),
-                    label: const Text(
-                      'Paliers Pro',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF59E0B),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ).animate().fade(delay: 450.ms).slideY(begin: 0.1),
         const SizedBox(height: 32),
       ],
     );
@@ -582,11 +488,16 @@ class _DisciplineSelectionScreenState
           _buildSectorHeader(
             context,
             title: '1er Cycle Technique : CET & CAP (Dès la 4e)',
-            subtitle: 'CET de Libreville, CET de Mouila, Fougamou, Port-Gentil, Centres CAP',
+            subtitle:
+                'CET de Libreville, CET de Mouila, Fougamou, Port-Gentil, Centres CAP',
             icon: Icons.handyman_rounded,
             color: const Color(0xFFD97706),
           ),
           const SizedBox(height: 12),
+          _buildTechSubcategoryLabel(
+            'Industrie et maintenance',
+            Icons.precision_manufacturing_rounded,
+          ),
           _buildTechCard(
             context,
             code: 'CET Elec',
@@ -602,6 +513,10 @@ class _DisciplineSelectionScreenState
             lycees: 'CET Libreville, Port-Gentil (CAP Mécanique Auto)',
             icon: Icons.car_repair_rounded,
             color: const Color(0xFFEA580C),
+          ),
+          _buildTechSubcategoryLabel(
+            'Construction, bois et travail des métaux',
+            Icons.foundation_rounded,
           ),
           _buildTechCard(
             context,
@@ -627,6 +542,10 @@ class _DisciplineSelectionScreenState
             icon: Icons.construction_rounded,
             color: const Color(0xFF0369A1),
           ),
+          _buildTechSubcategoryLabel(
+            'Services et métiers créatifs',
+            Icons.storefront_rounded,
+          ),
           _buildTechCard(
             context,
             code: 'CET Tertiaire',
@@ -647,11 +566,14 @@ class _DisciplineSelectionScreenState
         ],
 
         // 1. SOUS-SECTION : SECTEUR INDUSTRIEL – BAC TECHNOLOGIQUE (STI)
-        if (_selectedTechSector == 'all' || _selectedTechSector == 'industriel') ...[
+        if (_selectedTechSector == 'all' ||
+            _selectedTechSector == 'industriel') ...[
           _buildSectorHeader(
             context,
-            title: 'Secteur Industriel – Bac STI (Sciences & Technologies Industrielles)',
-            subtitle: 'LTNOB, Nyonda Makita, LTK, Fougamou, Fulbert Bongotha (Moanda)',
+            title:
+                'Secteur Industriel – Bac STI (Sciences & Technologies Industrielles)',
+            subtitle:
+                'LTNOB, Nyonda Makita, LTK, Fougamou, Fulbert Bongotha (Moanda)',
             icon: Icons.engineering_rounded,
             color: const Color(0xFF0284C7),
           ),
@@ -779,7 +701,8 @@ class _DisciplineSelectionScreenState
           _buildSectorHeader(
             context,
             title: 'Sciences & Technologies de Laboratoire (STL) & Léconi',
-            subtitle: 'Léconi, Laboratoires Médicaux, Agroalimentaires, Pétrole & Mines',
+            subtitle:
+                'Léconi, Laboratoires Médicaux, Agroalimentaires, Pétrole & Mines',
             icon: Icons.biotech_rounded,
             color: const Color(0xFF059669),
           ),
@@ -845,11 +768,13 @@ class _DisciplineSelectionScreenState
         ],
 
         // 3. SOUS-SECTION : CYCLE TECHNOLOGIQUE TERTIAIRE (STMG) & CYCLE PRO
-        if (_selectedTechSector == 'all' || _selectedTechSector == 'tertiaire') ...[
+        if (_selectedTechSector == 'all' ||
+            _selectedTechSector == 'tertiaire') ...[
           _buildSectorHeader(
             context,
             title: 'Cycle Technologique & Tertiaire : STMG',
-            subtitle: 'LTNOB, Nyonda Makita, LTAO, LTK, Ntoum, Agathe Obendze, Paul Kouya',
+            subtitle:
+                'LTNOB, Nyonda Makita, LTAO, LTK, Ntoum, Agathe Obendze, Paul Kouya',
             icon: Icons.storefront_rounded,
             color: const Color(0xFF9333EA),
           ),
@@ -890,7 +815,8 @@ class _DisciplineSelectionScreenState
             context,
             code: 'CMFE',
             title: 'Comptabilité, Marketing & Finances d\'Entreprises',
-            lycees: 'Lycée Scientifique & Technologique Paul Kouya (Koula-Moutou)',
+            lycees:
+                'Lycée Scientifique & Technologique Paul Kouya (Koula-Moutou)',
             icon: Icons.analytics_rounded,
             color: const Color(0xFF581C87),
             isHighlight: true,
@@ -915,7 +841,8 @@ class _DisciplineSelectionScreenState
         ],
 
         // 4. SOUS-SECTION : PÔLE MÉTIERS D'AVENIR & FORMATION PROFESSIONNELLE (NKOK & BIKÉLÉ)
-        if (_selectedTechSector == 'all' || _selectedTechSector == 'metiers') ...[
+        if (_selectedTechSector == 'all' ||
+            _selectedTechSector == 'metiers') ...[
           _buildSectorHeader(
             context,
             title: 'Métiers d\'Avenir, Industrie & NTIC (Nkok / Bikélé)',
@@ -1050,6 +977,26 @@ class _DisciplineSelectionScreenState
     );
   }
 
+  Widget _buildTechSubcategoryLabel(String title, IconData icon) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 10),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: const Color(0xFF64748B)),
+          const SizedBox(width: 7),
+          Text(
+            title,
+            style: const TextStyle(
+              color: Color(0xFF475569),
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildTechCard(
     BuildContext context, {
     required String code,
@@ -1065,9 +1012,7 @@ class _DisciplineSelectionScreenState
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isHighlight
-              ? color
-              : AppColors.border.withValues(alpha: 0.5),
+          color: isHighlight ? color : AppColors.border.withValues(alpha: 0.5),
           width: isHighlight ? 1.5 : 1,
         ),
         boxShadow: [
@@ -1192,6 +1137,7 @@ class _DisciplineSelectionScreenState
     String targetDiscipline = 'general',
     bool isPole = false,
   }) {
+    final isArtsSport = targetDiscipline == 'arts_sport';
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -1346,9 +1292,11 @@ class _DisciplineSelectionScreenState
                         Text(
                           isTechnique
                               ? 'Cours officiels 100% gratuits · Modules pionniers optionnels : Archimède (Gratuit), Léonard de Vinci (3 000 FCFA/mois), Gustave Eiffel (6 000 FCFA/mois)'
-                              : isPole
-                                  ? 'Cours officiels IPN 100% gratuits · Offres de formation du Pôle : Palier Unique (2 500 FCFA/mois) ou Formule Sciences (2 500 & 5 000 FCFA/mois)'
-                                  : 'Cours officiels IPN 100% gratuits · Modules pionniers Philo Pocket : Socrate (Gratuit), Platon (2 500 FCFA/mois), Aristote (5 000 FCFA/mois)',
+                              : isArtsSport
+                                  ? 'Cours officiels IPN gratuits · Palier unique Arts, Culture & EPS : 2 500 FCFA/mois'
+                                  : isPole
+                                      ? 'Cours officiels IPN 100% gratuits · Offres de formation du Pôle : Palier Unique (2 500 FCFA/mois) ou Formule Sciences (2 500 & 5 000 FCFA/mois)'
+                                      : 'Cours officiels IPN 100% gratuits · Modules pionniers Philo Pocket : Socrate (Gratuit), Platon (2 500 FCFA/mois), Aristote (5 000 FCFA/mois)',
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
@@ -1373,7 +1321,25 @@ class _DisciplineSelectionScreenState
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  context.push('/cours');
+                  if (targetDiscipline == 'science') {
+                    context.push(
+                        '/cours?discipline=maths&pole=science&niveau=3eme');
+                  } else if (targetDiscipline == 'litterature') {
+                    context.push(
+                        '/cours?discipline=francais&pole=litterature&niveau=3eme');
+                  } else if (targetDiscipline == 'economie') {
+                    context.push(
+                        '/cours?discipline=histoire_geo&pole=economie&niveau=3eme');
+                  } else if (targetDiscipline == 'arts_sport') {
+                    context.push(
+                        '/cours?discipline=eps&pole=arts_sport&niveau=3eme');
+                  } else if (targetDiscipline == 'philo') {
+                    context.push(
+                        '/cours?discipline=philo&pole=philo&niveau=Tle');
+                  } else {
+                    context.push(
+                        '/cours?discipline=philo&pole=philo&niveau=Tle');
+                  }
                 },
                 icon: const Icon(Icons.menu_book_rounded, size: 20),
                 label: const Text(
@@ -1398,7 +1364,9 @@ class _DisciplineSelectionScreenState
               child: OutlinedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  context.push('/ipn');
+                  context.push(isTechnique
+                      ? '/ipn?order=technique'
+                      : '/ipn?order=general');
                 },
                 icon: const Icon(Icons.description_outlined, size: 18),
                 label: const Text(
@@ -1406,9 +1374,12 @@ class _DisciplineSelectionScreenState
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: isTechnique ? const Color(0xFF1E3A8A) : AppColors.primary,
+                  foregroundColor:
+                      isTechnique ? const Color(0xFF1E3A8A) : AppColors.primary,
                   side: BorderSide(
-                    color: isTechnique ? const Color(0xFF1E3A8A) : AppColors.primary,
+                    color: isTechnique
+                        ? const Color(0xFF1E3A8A)
+                        : AppColors.primary,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -1427,7 +1398,10 @@ class _DisciplineSelectionScreenState
                   context.push(
                     Uri(
                       path: '/subscription',
-                      queryParameters: {'discipline': isTechnique ? 'technique' : targetDiscipline},
+                      queryParameters: {
+                        'discipline':
+                            isTechnique ? 'technique' : targetDiscipline
+                      },
                     ).toString(),
                   );
                 },
@@ -1435,28 +1409,14 @@ class _DisciplineSelectionScreenState
                 label: Text(
                   isTechnique
                       ? 'Découvrir les modules pionniers de perfectionnement (dès 3 000 FCFA)'
-                      : isPole
-                          ? 'Découvrir les offres de formation du Pôle (dès 3 000 FCFA)'
-                          : 'Découvrir les modules pionniers de perfectionnement (dès 2 500 FCFA)',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                      : isArtsSport
+                          ? 'Découvrir le palier unique Arts & Sport (2 500 FCFA/mois)'
+                          : isPole
+                              ? 'Découvrir les offres de formation du Pôle (dès 2 500 FCFA)'
+                              : 'Découvrir les modules pionniers de perfectionnement (dès 2 500 FCFA)',
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w600),
                 ),
-              ),
-            ),
-            const SizedBox(height: 8),
-
-            Center(
-              child: TextButton.icon(
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Notification activée ! Vous serez alerté dès la sortie des prochains modules.'),
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.notifications_active_outlined, size: 16),
-                label: const Text('Être notifié des nouveaux cours'),
               ),
             ),
             const SizedBox(height: 8),

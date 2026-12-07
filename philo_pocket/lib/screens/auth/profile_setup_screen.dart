@@ -4,7 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
 
 class ProfileSetupScreen extends StatefulWidget {
-  const ProfileSetupScreen({Key? key}) : super(key: key);
+  const ProfileSetupScreen({super.key});
 
   @override
   State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
@@ -211,11 +211,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: Colors.amber.shade400, width: 1.5),
                           ),
-                          child: Row(
+                          child: const Row(
                             children: [
-                              const Icon(Icons.workspace_premium_rounded, color: Colors.orange, size: 28),
-                              const SizedBox(width: 12),
-                              const Expanded(
+                              Icon(Icons.workspace_premium_rounded, color: Colors.orange, size: 28),
+                              SizedBox(width: 12),
+                              Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -230,7 +230,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                   ],
                                 ),
                               ),
-                              const Icon(Icons.arrow_forward_rounded, size: 18, color: Colors.orange),
+                              Icon(Icons.arrow_forward_rounded, size: 18, color: Colors.orange),
                             ],
                           ),
                         ),
