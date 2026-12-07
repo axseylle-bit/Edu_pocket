@@ -1,0 +1,265 @@
+# SÉQUENCE 9 : SYMÉTRIES, TRANSLATIONS ET ENSEMBLE DES NOMBRES RÉELS
+
+**Discipline :** Mathématiques  
+**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
+**Trimestre :** 2ème Trimestre  
+**Palier 3 :** Symétries/Translations, Nombres réels, Réciproque de Thalès, Radicaux conjugués, Valeurs absolues et Sections de pyramides (Semaines 11 à 15)  
+**Semaine de l'année :** Semaine 11 (Semaine 1 du 2ème Trimestre)  
+**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
+
+---
+
+---
+
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
+
+### 🎯 Compétences visées de la séquence
+À l'issue de cette séquence, l'élève de 3ème sera capable de :
+1. **Distinguer et composer les transformations du plan** : symétrie orthogonale (par rapport à une droite), symétrie centrale (par rapport à un point) et translation (glissement selon un vecteur).
+2. **Identifier les éléments caractéristiques de chaque transformation** : axe pour la réflexion, centre pour le demi-tour, vecteur (direction, sens, longueur) pour la translation.
+3. **Comprendre l'emboîtement des ensembles de nombres** : N (entiers naturels) ⊂ Z (entiers relatifs) ⊂ D (décimaux) ⊂ Q (rationnels) ⊂ R (nombres réels).
+4. **Identifier la nature d'un nombre** (entier, décimal, rationnel ou irrationnel comme √2, √3, π).
+5. **Placer avec précision des nombres réels sur une droite graduée** en utilisant le théorème de Pythagore pour les racines carrées d'entiers.
+6. **Résoudre des problèmes concrets de dessin d'art et de topographie** au Gabon (motifs de vannerie punu à Mouila, repérage kilométrique sur la Transgabonaise).
+
+---
+
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
+
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Découverte / Situation-problème** | 45 min | Présente une frise décorative d'un masque blanc punu combinant symétrie axiale et translation, et pose la question de l'existence de √2 dans les fractions. | Observe les symétries de la frise. Tente d'écrire la diagonale d'un carré de côté 1 sous forme de fraction a/b. | Masque et frises punu, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 135 min | Schématise l'emboîtement des ensembles N, Z, D, Q, R et formalise la construction géométrique de √2 et √5 au compas. Démontre la composée de deux symétries axiales d'axes parallèles. | Note le schéma des ensembles de nombres. Construit l'escargot de Pythagore sur le cahier pour placer les irrationnels sur l'axe gradué. | Cahier de cours : diagramme d'ensembles de Venn, figures géométriques. |
+| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices de classification de nombres (ex: -15/3, √49, 1/3, √7, π) et des constructions d'images par symétries composées. | Justifie l'appartenance d'un nombre à l'aide des symboles ∈ et ∉. Trace les images de figures au compas. | Fiche de TD niveaux 1 et 2, compas, équerre. |
+| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un vitrail d'église à Mouila et le mini-quiz PhiloPocket. | Mobilise classification des réels et transformations pour valider le cahier des charges. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+
+---
+
+
+---
+
+## II. Cours structuré et Savoirs fondamentaux
+
+### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE : COMPARAISON DES TRANSFORMATIONS DU PLAN (SYMÉTRIES ET TRANSLATIONS)
+
+### 1. Situation-problème introductive (Contexte gabonais)
+À **Mouila**, les artisans confectionnent des nattes cérémonielles décorées de motifs géométriques traditionnels :
+- Le motif de base est un triangle T1 de sommets A, B et C.
+- Par pliage selon une ligne droite (D), on obtient le triangle T2.
+- Par demi-tour autour d'un point O, on obtient le triangle T3.
+- Par glissement rectiligne le long d'un rail horizontal de 10 cm, on obtient le triangle T4.
+1. Quelles transformations géométriques correspondent respectivement à T2, T3 et T4 ?
+2. Quelle transformation inverse l'orientation du plan (effet miroir) ? Quelles transformations conservent l'orientation du plan ?
+3. Que peut-on affirmer sur les aires des quatre triangles T1, T2, T3 et T4 ?
+
+---
+
+### 2. Cours magistral : Synthèse des transformations fondamentales
+
+#### A. Tableau comparatif des trois transformations isométriques
+
+| Transformation | Définition & Élément caractéristique | Effet sur l'orientation | Propriétés conservées |
+| :--- | :--- | :--- | :--- |
+| **Symétrie orthogonale (Réflexion)** | Droite (D) appelée axe de symétrie. Le segment [MM'] a pour médiatrice (D). | **Inverse l'orientation** (effet miroir, indirecte). | Longueurs, angles, alignement, aires. |
+| **Symétrie centrale (Demi-tour)** | Point O appelé centre de symétrie. O est le milieu du segment [MM']. | **Conserve l'orientation** (directe). Équivaut à une rotation de 180°. | Longueurs, angles, alignement, aires, parallélisme. |
+| **Translation (Glissement)** | Vecteur u défini par une direction, un sens et une longueur. MM' = u (ABM'M est un parallélogramme). | **Conserve l'orientation** (directe). Déplacement rectiligne. | Longueurs, angles, alignement, aires, parallélisme. |
+
+#### B. Propriétés fondamentales
+Toutes ces transformations sont des **isométries** : elles conservent les distances, ce qui signifie que l'image de toute figure géométrique (triangle, cercle, polygone) est une figure qui lui est parfaitement **superposable**.
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ARITHMÉTIQUE ET ALGÈBRE : L'ENSEMBLE DES NOMBRES RÉELS (R)
+
+### 1. Situation-problème introductive (Contexte gabonais)
+Sur le chantier de la route Transgabonaise entre Ndjolé et Alembé, un géomètre mesure différentes grandeurs :
+- Nombre d'ouvriers sur le chantier : 48
+- Température nocturne minimale mesurée en saison des pluies : -3 °C
+- Épaisseur d'une feuille de goudron imperméable : 0,75 mm
+- Proportion de gravillons dans le mélange : 1/3
+- Diagonale exacte d'un carré d'assise de 1 mètre de côté : √2 mètres
+- Périmètre d'une buse d'évacuation circulaire de diamètre 1 m : π mètres
+1. À quelles familles de nombres appartiennent ces différentes valeurs ?
+2. Peut-on écrire 1/3 sous forme d'un nombre décimal fini ?
+3. Peut-on écrire √2 sous la forme d'une fraction d'entiers a/b ?
+
+---
+
+### 2. Cours magistral : La hiérarchie des ensembles de nombres
+
+#### A. Les cinq grands ensembles de nombres
+1. **L'ensemble des entiers naturels (N) :**
+   N = {0 ; 1 ; 2 ; 3 ; 4 ; ...} (nombres entiers positifs permettant de dénombrer).
+2. **L'ensemble des entiers relatifs (Z) :**
+   Z = {... ; -3 ; -2 ; -1 ; 0 ; 1 ; 2 ; 3 ; ...} (entiers positifs, négatifs ou nuls).
+3. **L'ensemble des nombres décimaux (D) :**
+   Un nombre décimal peut s'écrire sous la forme a / 10^n où a ∈ Z et n ∈ N. Son écriture décimale comporte un nombre **fini** de chiffres après la virgule.
+   *Exemples :* 0,75 = 75/100 ; -3,4 = -34/10 ; 5 = 5/1.
+4. **L'ensemble des nombres rationnels (Q) :**
+   Un nombre rationnel est un nombre qui peut s'écrire sous forme d'une **fraction a/b** où a ∈ Z et b ∈ Z* (b non nul). Son écriture décimale est soit finie, soit infinie périodique.
+   *Exemples :* 1/3 = 0,3333... (période 3) ; -7/11.
+5. **L'ensemble des nombres réels (R) :**
+   L'ensemble de tous les nombres rationnels et de tous les nombres **irrationnels** (nombres qui ne peuvent pas s'écrire sous forme de fraction).
+   *Exemples d'irrationnels :* √2 ≈ 1,4142... ; √3 ; √5 ; π ≈ 3,14159...
+
+#### B. Chaîne d'inclusion universelle
+**N ⊂ Z ⊂ D ⊂ Q ⊂ R**  
+(Tout entier naturel est un entier relatif, qui est un décimal, qui est un rationnel, qui est un réel).
+
+#### C. Représentation géométrique sur la droite réelle
+À chaque point d'une droite graduée correspond un unique nombre réel appelé son **abscisse**, et réciproquement.
+- Pour placer √2 : on construit un triangle rectangle isocèle dont les côtés de l'angle droit mesurent 1 unité. D'après Pythagore, son hypoténuse mesure √(1² + 1²) = √2. On reporte ensuite cette longueur au compas sur l'axe à partir de l'origine 0.
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### 📝 Fiche de travaux dirigés (TD)
+
+### Niveau 1 : Classification et définitions
+1. Compléter par les symboles d'appartenance ∈ ou ∉ :
+   - -7 ... N ; -7 ... Z ; -7 ... R
+   - 3/4 ... D ; 3/4 ... Q ; 3/4 ... Z
+   - √9 ... N ; √9 ... Z
+   - √5 ... Q ; √5 ... R ; π ... Q
+2. Donner le plus petit ensemble de nombres auquel appartient chacun des nombres suivants :
+   A = 12/4 ; B = -18/6 ; C = 7/8 ; D = 2/3 ; E = √11.
+3. Soit un segment [AB] de longueur 6 cm.
+   a. Construire son symétrique [A1B1] par rapport à un point O.
+   b. Construire son image [A2B2] par la translation de vecteur u de longueur 4 cm.
+   c. Quelles sont les longueurs de [A1B1] et [A2B2] ? Justifier.
+
+### Niveau 2 : Démonstrations et calculs de distances
+1. Démontrer que le nombre X = (√3 + 1)(√3 - 1) est un entier naturel.
+2. Démontrer que le nombre Y = 7/25 est un nombre décimal en l'écrivant sous la forme a / 10^n.
+3. Le nombre Z = 1/7 est-il décimal ? Justifier en observant la division posée.
+4. Dans un repère orthonormé, placer les points A(0 ; 0) et B(2 ; 1).
+   a. Calculer la distance exacte AB.
+   b. À quel ensemble de nombres appartient la distance AB ?
+
+### Niveau 3 : Problème d'architecture et de pavage
+Pour restaurer la façade d'un bâtiment officiel à **Mouila**, un mosaïste conçoit un pavage régulier :
+- Le module de base est un carré de côté c = 1 m.
+- À l'intérieur, il trace le triangle rectangle formé par les sommets (0,0), (1,0) et (1,1).
+1. Déterminer la longueur exacte de la diagonale de ce carré.
+2. L'artisan affirme : « La diagonale peut être mesurée exactement avec une règle graduée en millimètres ». Que lui répondez-vous sur le plan mathématique ?
+3. Le pavage complet de la façade est obtenu en appliquant successivement deux translations : la première de vecteur u horizontal de 2 m, la seconde de vecteur v vertical de 3 m.
+   Si la surface initiale du motif est de 0,5 m², quelle est la surface totale couverte par le motif translaté ?
+
+---
+
+
+## Solutions détaillées des Travaux Dirigés
+
+### Niveau 1
+1. 
+   - -7 ∉ N ; -7 ∈ Z ; -7 ∈ R
+   - 3/4 = 0,75 ∈ D ; 3/4 ∈ Q ; 3/4 ∉ Z
+   - √9 = 3 ∈ N ; √9 ∈ Z
+   - √5 ∉ Q ; √5 ∈ R ; π ∉ Q
+2. 
+   - A = 12/4 = 3 ∈ N (le plus petit ensemble est N).
+   - B = -18/6 = -3 ∈ Z.
+   - C = 7/8 = 0,875 ∈ D.
+   - D = 2/3 = 0,666... ∈ Q.
+   - E = √11 ∈ R (irrationnel).
+3. 
+   a et b. Tracé des figures géométriques.  
+   c. La symétrie centrale et la translation sont des isométries, elles conservent les longueurs. Donc A1B1 = AB = 6 cm et A2B2 = AB = 6 cm.
+
+### Niveau 2
+1. X = (√3)² - 1² = 3 - 1 = 2. Comme 2 est un entier positif, X ∈ N.
+2. Y = 7 / 25 = (7 × 4) / (25 × 4) = 28 / 100 = 28 / 10². Y s'écrit bien sous la forme a/10^n avec a = 28 et n = 2, donc Y ∈ D (Y = 0,28).
+3. 1/7 = 0,142857142857... La division ne « s'arrête » jamais (reste jamais nul), le développement décimal est infini périodique (période 142857). Donc 1/7 n'est pas un décimal, c'est un rationnel non décimal (1/7 ∈ Q et 1/7 ∉ D).
+4. 
+   a. D'après la formule de distance : AB = √[(2 - 0)² + (1 - 0)²] = √(4 + 1) = √5.  
+   b. √5 n'est pas un carré parfait, c'est un nombre irrationnel, donc AB ∈ R (et AB ∉ Q).
+
+### Niveau 3
+1. Diagonale = √(1² + 1²) = √2 m.
+2. Sur le plan mathématique, √2 est un nombre irrationnel, son écriture décimale est infinie et non périodique (1,41421356...). Une règle graduée en millimètres ne peut donner qu'une valeur approchée (1,414 m ou 1414 mm), mais jamais la valeur exacte physique de √2.
+3. La translation conserve les aires. La surface du motif après translation reste rigoureusement égale à 0,5 m².
+
+---
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### 💡 Mini-Quiz interactif (8 questions QCM)
+
+**Question 1 :** Quelle est la chaîne d'inclusion correcte des ensembles de nombres ?  
+A. R ⊂ Q ⊂ D ⊂ Z ⊂ N  
+B. N ⊂ Z ⊂ D ⊂ Q ⊂ R  
+C. N ⊂ D ⊂ Z ⊂ Q ⊂ R  
+D. Z ⊂ N ⊂ Q ⊂ D ⊂ R  
+*Réponse correcte :* B  
+*Explication :* L'ordre des ensembles est : Naturels (N) ⊂ Relatifs (Z) ⊂ Décimaux (D) ⊂ Rationnels (Q) ⊂ Réels (R).
+
+**Question 2 :** À quel ensemble minimal appartient le nombre -15/3 ?  
+A. N  
+B. Z  
+C. Q  
+D. D  
+*Réponse correcte :* B  
+*Explication :* -15/3 = -5, qui est un entier négatif, donc son ensemble minimal est Z.
+
+**Question 3 :** Quelle transformation inverse l'orientation des figures (effet miroir) ?  
+A. La translation  
+B. La symétrie centrale  
+C. La symétrie orthogonale (par rapport à une droite)  
+D. La rotation de 90°  
+*Réponse correcte :* C  
+*Explication :* La symétrie orthogonale (réflexion axiale) est une isométrie indirecte qui inverse l'orientation du plan.
+
+**Question 4 :** Le nombre π appartient à quel ensemble ?  
+A. Q  
+B. D  
+C. R mais pas Q (irrationnel)  
+D. Z  
+*Réponse correcte :* C  
+*Explication :* π est un nombre réel irrationnel qui ne peut pas s'écrire sous forme de fraction d'entiers.
+
+**Question 5 :** Pourquoi la fraction 1/8 est-elle un nombre décimal ?  
+A. Parce que 8 est pair  
+B. Parce que 1/8 = 0,125 (nombre fini de chiffres après la virgule)  
+C. Parce que 1 est plus petit que 8  
+D. Elle n'est pas décimale  
+*Réponse correcte :* B  
+*Explication :* 1/8 = 125 / 1000 = 125 / 10³ = 0,125. Son écriture décimale est finie, donc 1/8 ∈ D.
+
+**Question 6 :** Que conserve une translation ?  
+A. Seulement les longueurs  
+B. Seulement les angles  
+C. Les longueurs, les angles, le parallélisme et les aires  
+D. Rien du tout  
+*Réponse correcte :* C  
+*Explication :* La translation est une isométrie qui conserve toutes les grandeurs et propriétés géométriques.
+
+**Question 7 :** Quelle est la valeur de (√7 + 3)(√7 - 3) ?  
+A. 16  
+B. -2  
+C. 4  
+D. √7  
+*Réponse correcte :* B  
+*Explication :* Identité a² - b² : (√7)² - 3² = 7 - 9 = -2. C'est un entier relatif (Z).
+
+**Question 8 :** Comment s'appelle le nombre dont le carré vaut 2 ?  
+A. 1  
+B. √2  
+C. 2/3  
+D. 1,4  
+*Réponse correcte :* B  
+*Explication :* Par définition de la racine carrée, (√2)² = 2. C'est un nombre réel irrationnel.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
