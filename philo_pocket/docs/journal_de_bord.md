@@ -178,3 +178,35 @@ Ce document sert de mémoire centrale pour suivre la progression du développeme
   - Décluttering total du Bureau (0 fichier PDF en vrac).
   - 301 documents classés dans C:\Users\NVT\Desktop\DOSSIERS_IPN_CLASSES répartis sur 16 disciplines avec sous-dossiers par filière métier.
   - 266 doublons supprimés en toute sécurité et raccourci créé dans Téléchargements.
+
+### 13. 📚 Assainissement Éthique & Intégration du Domaine Public dans la Bibliothèque du Savoir (25 Octobre 2026)
+- ✅ **Purge Intégrale des Hallucinations IA dans `assets/books/`** :
+  - Suppression définitive de 16 fichiers simulés ou factices (pseudo-manuels prétendant émaner d'un collectif UNESCO/CONFEMEN ou de l'IPN).
+  - Préservation stricte des 3 Dictionnaires & Mémentos techniques normalisés d'EduPocket (Électrotechnique F3 / CEI & NF C 15-100, Gestion-Comptabilité G2 / SYSCOHADA révisé, Informatique & Réseaux TI / ISO-OSI).
+- ✅ **Intégration d'Œuvres Canoniques Authentiques du Domaine Public Universel (Wikisource / BNF)** :
+  - René Descartes : *Discours de la méthode* (1637, texte intégral des 6 parties).
+  - Épicure : *Lettre à Ménécée* (traduction Octave Hamelin, 1910 - texte intégral sur le bonheur et l'ataraxie).
+  - Platon : *Apologie de Socrate* (traduction Victor Cousin / Émile Chambry - défense, oracle de Delphes et vie examinée).
+  - Jean-Jacques Rousseau : *Du contrat social* (Livre I, 1762 - pacte social, volonté générale et liberté civile).
+  - Henri Poincaré : *La Science et l'Hypothèse* (1902 - épistémologie, conventionnalisme et rôle de l'hypothèse).
+- ✅ **Raccordement au Catalogue & Liseuse Hors-ligne** :
+  - Mise à jour de `library_catalog.dart` avec les chemins physiques `offlineAssetPath`.
+  - Validation du chargement direct dans `EbookReaderScreen` (100% hors-ligne avec recherche textuelle interne).
+  - Analyse statique validée : `flutter analyze` : 0 erreur, 0 avertissement.
+
+
+---
+
+## 📅 Session de Novembre – 7 Décembre 2026 : Durcissement, Contenus IPN, Modules Élèves & Expériences 3D
+
+- ✅ **Sécurité, CI & Infrastructure** :
+  - Déploiement des migrations Supabase `20261109_audit_remediation_hardening.sql` et `20261124_cybersecurity_deep_hardening.sql`.
+  - Ajout de `SecurityService`, du filigrane anti-capture `WatermarkOverlay` et du workflow CI GitHub Actions (`.github/workflows/ci.yml`).
+- ✅ **Ressources IPN, Cours Collège & Philosophie** :
+  - Enrichissement massif des référentiels IPN (Français, Mathématiques, Physique-Chimie, SVT) et ajout des cours rédigés collège dans `assets/cours_rediges/`.
+  - Ajout et refonte des cours de philosophie Terminale/Première (notions d'épistémologie, d'histoire, de morale et de politique), indexés dans `course_asset_registry.dart` et vérifiés par `philo_courses_test.dart`.
+- ✅ **Nouveaux Modules Applicatifs & Admin** :
+  - Bibliothèque du savoir hors-ligne (`library_screen.dart`), Orientation (`orientation_service.dart`), Rituel du soir (`rituel_du_soir_screen.dart`), filtres de contenu et gestion des documents dans `e_edu_admin`.
+- ✅ **Théâtre des Mythes 3D & Labo Philo-Sciences** :
+  - **Théâtre des Mythes 3D** (7 mythes hors-ligne : *L'Allégorie de la Caverne*, *Prométhée*, *L'Androgyne*, *L'Anneau de Gygès*, *Le Malin Génie*, *La Pesée du Cœur devant Maât* avec curseur interactif, et *Sisyphe*).
+  - **Labo Philo-Sciences** (4 projets interactifs avec protocoles de maquettes), strictement séparés des simulations PC/SVT, documentés dans `GEMINI.md` et `.agents/skills/philopocket-experiences/SKILL.md`, et couverts par `myths_and_philo_projects_test.dart`.
