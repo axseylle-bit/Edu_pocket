@@ -21,6 +21,7 @@ class MythAct {
   final double cameraPitch;
   final double cameraZoom;
   final double sceneProgress;
+  final String? sceneAssetPath;
 
   const MythAct({
     required this.title,
@@ -32,6 +33,7 @@ class MythAct {
     required this.cameraPitch,
     required this.cameraZoom,
     required this.sceneProgress,
+    this.sceneAssetPath,
   });
 }
 
@@ -66,4 +68,14 @@ class PhiloMyth {
 
   bool get hasExternal3dModel =>
       model3dUrl != null && model3dUrl!.trim().isNotEmpty;
+
+  String? get previewAssetPath {
+    for (final act in acts) {
+      if (act.sceneAssetPath != null &&
+          act.sceneAssetPath!.trim().isNotEmpty) {
+        return act.sceneAssetPath;
+      }
+    }
+    return null;
+  }
 }

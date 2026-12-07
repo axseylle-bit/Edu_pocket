@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
@@ -5,6 +6,8 @@ import 'package:philo_pocket/core/services/philo_myth_service.dart';
 import 'package:philo_pocket/core/services/philo_science_project_service.dart';
 import 'package:philo_pocket/screens/cours/myth_3d_viewer_screen.dart';
 import 'package:philo_pocket/screens/cours/myths_3d_hub_screen.dart';
+import 'package:philo_pocket/screens/cours/widgets/interactive_myth_3d_canvas.dart';
+import 'package:philo_pocket/screens/cours/widgets/interactive_myth_anime_stage.dart';
 import 'package:philo_pocket/screens/tp/philo_project_detail_screen.dart';
 import 'package:philo_pocket/screens/tp/philo_projects_screen.dart';
 
@@ -78,6 +81,23 @@ void main() {
         PhiloMythService.getMythForNotion('La vérité')?.id,
         'myth_caverne',
       );
+    });
+
+    test('Chaque sceneAssetPath Anime pointe vers un fichier existant', () {
+      int illustratedActs = 0;
+      for (final myth in PhiloMythService.catalog) {
+        for (final act in myth.acts) {
+          if (act.sceneAssetPath != null) {
+            illustratedActs++;
+            expect(
+              File(act.sceneAssetPath!).existsSync(),
+              isTrue,
+              reason: 'Asset manquant : ${act.sceneAssetPath}',
+            );
+          }
+        }
+      }
+      expect(illustratedActs, greaterThanOrEqualTo(3));
     });
 
     test('PhiloScienceProjectService contient 6 projets complets et résout les notions', () {
@@ -246,6 +266,37 @@ void main() {
         find.text("Acte III · La Maîtrise de l'Esprit et l'Unité"),
         findsOneWidget,
       );
+    });
+
+    testWidgets('Myth3DViewerScreen affiche Anime 2.5D à 360px, bascule en Schéma 3D et replie sans image', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Myth3DViewerScreen(
+            notion: "L'ethnie et la nation",
+            mythId: 'myth_mvett_engong',
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+
+      expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
+      expect(find.byType(InteractiveMyth3DCanvas), findsNothing);
+
+      await tester.tap(find.byTooltip('Vue Schéma 3D'));
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byType(InteractiveMyth3DCanvas), findsOneWidget);
+      expect(find.byTooltip('Mode Anime 2.5D'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Mode Anime 2.5D'));
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
+
+      await tester.tap(find.text('Acte 2'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byType(InteractiveMyth3DCanvas), findsOneWidget);
     });
 
     testWidgets('PhiloProjectsScreen affiche les 6 projets philo-scientifiques', (tester) async {

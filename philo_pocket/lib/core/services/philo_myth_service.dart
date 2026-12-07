@@ -37,6 +37,7 @@ class PhiloMythService {
           cameraPitch: 0.22,
           cameraZoom: 1.0,
           sceneProgress: 0.15,
+          sceneAssetPath: 'assets/myths/myth_caverne_acte1.jpg',
         ),
         MythAct(
           title: 'Acte II · Le Feu et le Mur des Marionnettes',
@@ -395,6 +396,7 @@ class PhiloMythService {
           cameraPitch: 0.2,
           cameraZoom: 1.08,
           sceneProgress: 0.6,
+          sceneAssetPath: 'assets/myths/myth_pesee_coeur_acte2.jpg',
         ),
         MythAct(
           title: "Acte III · L'Éthique de la Maât : Vérité et Harmonie",
@@ -511,6 +513,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_mvett_engong_acte1.jpg',
         ),
         MythAct(
           title: "Acte II · La Citadelle de Fer d'Engong face à Oku",

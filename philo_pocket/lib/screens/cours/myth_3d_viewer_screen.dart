@@ -6,6 +6,7 @@ import '../../core/models/philo_myth_model.dart';
 import '../../core/services/philo_myth_service.dart';
 import '../../core/services/simulation_service.dart';
 import 'widgets/interactive_myth_3d_canvas.dart';
+import 'widgets/interactive_myth_anime_stage.dart';
 
 class Myth3DViewerScreen extends StatefulWidget {
   final String notion;
@@ -27,6 +28,7 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
   double _maatHeartWeight = 0.15;
   double _erChoiceClarity = 0.75;
   bool _showExternalGlb = false;
+  bool _showGeometric3D = false;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +78,21 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
           ],
         ),
         actions: [
+          if (activeAct.sceneAssetPath != null && !_showExternalGlb)
+            IconButton(
+              icon: Icon(
+                _showGeometric3D
+                    ? Icons.movie_filter_rounded
+                    : Icons.grid_4x4_rounded,
+                color: AppColors.secondary,
+              ),
+              tooltip: _showGeometric3D ? 'Mode Anime 2.5D' : 'Vue Schéma 3D',
+              onPressed: () {
+                setState(() {
+                  _showGeometric3D = !_showGeometric3D;
+                });
+              },
+            ),
           if (myth.hasExternal3dModel)
             IconButton(
               icon: Icon(
@@ -114,17 +131,35 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                             autoRotate: false,
                             cameraControls: true,
                           )
-                        : InteractiveMyth3DCanvas(
-                            sceneType: myth.sceneType,
-                            activeAct: activeAct,
-                            customParam: myth.sceneType == MythSceneType.gygesRing
-                                ? _gygesInvisibility
-                                : (myth.sceneType == MythSceneType.maatWeighing
-                                    ? _maatHeartWeight
-                                    : (myth.sceneType == MythSceneType.erSpindle
-                                        ? _erChoiceClarity
-                                        : null)),
-                          ),
+                        : (activeAct.sceneAssetPath != null && !_showGeometric3D
+                            ? InteractiveMythAnimeStage(
+                                sceneType: myth.sceneType,
+                                activeAct: activeAct,
+                                customParam:
+                                    myth.sceneType == MythSceneType.gygesRing
+                                        ? _gygesInvisibility
+                                        : (myth.sceneType ==
+                                                MythSceneType.maatWeighing
+                                            ? _maatHeartWeight
+                                            : (myth.sceneType ==
+                                                    MythSceneType.erSpindle
+                                                ? _erChoiceClarity
+                                                : null)),
+                              )
+                            : InteractiveMyth3DCanvas(
+                                sceneType: myth.sceneType,
+                                activeAct: activeAct,
+                                customParam:
+                                    myth.sceneType == MythSceneType.gygesRing
+                                        ? _gygesInvisibility
+                                        : (myth.sceneType ==
+                                                MythSceneType.maatWeighing
+                                            ? _maatHeartWeight
+                                            : (myth.sceneType ==
+                                                    MythSceneType.erSpindle
+                                                ? _erChoiceClarity
+                                                : null)),
+                              )),
                   ),
 
                   if (myth.sceneType == MythSceneType.gygesRing &&
@@ -378,12 +413,14 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                                   Icon(Icons.psychology_rounded,
                                       size: 16, color: AppColors.secondary),
                                   SizedBox(width: 6),
-                                  Text(
-                                    'Décryptage philosophique',
-                                    style: TextStyle(
-                                      color: AppColors.secondary,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold,
+                                  Expanded(
+                                    child: Text(
+                                      'Décryptage philosophique',
+                                      style: TextStyle(
+                                        color: AppColors.secondary,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
                                 ],

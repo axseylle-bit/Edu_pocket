@@ -1,4 +1,4 @@
-﻿name: philo_pocket
+name: philo_pocket
 description: "La philosophie en poche - Programme officiel du Gabon."
 publish_to: 'none'
 
@@ -67,6 +67,7 @@ flutter:
     - assets/ipn/francais/
     - assets/images/aleckse.png
     - assets/images/logo.jpg
+    - assets/myths/
     - assets/courses/
     - assets/methodologie/
     - assets/legal/
