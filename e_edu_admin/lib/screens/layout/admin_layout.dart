@@ -18,6 +18,7 @@ class _AdminLayoutState extends State<AdminLayout> {
   final List<Map<String, dynamic>> _menuItems = [
     {'icon': Icons.dashboard_rounded, 'label': 'Tableau de Bord', 'route': '/dashboard'},
     {'icon': Icons.menu_book_rounded, 'label': 'Cours & Quiz', 'route': '/cours'},
+    {'icon': Icons.folder_copy_rounded, 'label': 'Documents pédagogiques', 'route': '/documents'},
     {'icon': Icons.people_alt_rounded, 'label': 'Élèves & Parents', 'route': '/users'},
     {'icon': Icons.category_rounded, 'label': 'Disciplines', 'route': '/disciplines'},
     {'icon': Icons.extension_rounded, 'label': 'Modules Futurs', 'route': '/modules'},
@@ -183,7 +184,8 @@ class _AdminLayoutState extends State<AdminLayout> {
             children: [
               IconButton(
                 icon: const Icon(Icons.notifications_none_rounded, color: AppColors.textMuted),
-                onPressed: () {},
+                tooltip: 'Notifications bientôt disponibles',
+                onPressed: null,
               ),
               const SizedBox(width: 16),
               const CircleAvatar(

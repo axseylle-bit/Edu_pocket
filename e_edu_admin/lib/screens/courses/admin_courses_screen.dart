@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 
@@ -34,17 +35,27 @@ class _AdminCoursesScreenState extends State<AdminCoursesScreen> {
     });
 
     try {
-      final data = await Supabase.instance.client
-          .from('courses')
-          .select()
-          .order('created_at', ascending: false);
-          
+      List<dynamic> data;
+      try {
+        data = await Supabase.instance.client
+            .from('cours_soumis_enseignants')
+            .select()
+            .order('cree_le', ascending: false);
+      } catch (_) {
+        data = await Supabase.instance.client
+            .from('cours')
+            .select()
+            .order('created_at', ascending: false);
+      }
+
+      if (!mounted) return;
       setState(() {
         _courses = data;
         _isLoading = false;
       });
     } catch (e) {
       debugPrint('Erreur lors de la récupération des cours: $e');
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
@@ -86,11 +97,9 @@ class _AdminCoursesScreenState extends State<AdminCoursesScreen> {
                 ],
               ),
               ElevatedButton.icon(
-                onPressed: () {
-                  // TODO: Naviguer vers la création de cours
-                },
-                icon: const Icon(Icons.add),
-                label: const Text('Nouveau Cours'),
+                onPressed: () => context.go('/documents'),
+                icon: const Icon(Icons.folder_copy_rounded),
+                label: const Text('Gérer les documents'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
@@ -185,12 +194,22 @@ class _AdminCoursesScreenState extends State<AdminCoursesScreen> {
             DataColumn(label: Text('Actions')),
           ],
           rows: coursesList.map((course) {
-            final isTech = (course['type_enseignement'] == 'technique_pro');
-            final isPublished = (course['is_published'] == true || course['statut_publication'] == true);
+            final isTech = (course['type_enseignement'] == 'technique_pro' ||
+                (course['discipline_code'] as String? ?? '').startsWith('sti') ||
+                (course['discipline_code'] as String? ?? '').startsWith('stmg') ||
+                (course['discipline_code'] as String? ?? '').startsWith('pro'));
+            final isPublished = (course['is_published'] == true ||
+                course['statut_publication'] == true ||
+                course['statut_editorial'] == 'publie');
 
             return DataRow(
               cells: [
-                DataCell(Text(course['title'] ?? course['titre'] ?? 'Sans titre', style: const TextStyle(fontWeight: FontWeight.bold))),
+                DataCell(Text(
+                    course['titre_cours'] ??
+                        course['title'] ??
+                        course['titre'] ??
+                        'Sans titre',
+                    style: const TextStyle(fontWeight: FontWeight.bold))),
                 DataCell(
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -228,21 +247,23 @@ class _AdminCoursesScreenState extends State<AdminCoursesScreen> {
                     ),
                   ),
                 ),
-                DataCell(Text(_formatDate(course['created_at'] ?? course['date_creation']))),
+                DataCell(Text(_formatDate(course['cree_le'] ?? course['created_at'] ?? course['date_creation']))),
                 DataCell(
                   Row(
                     children: [
                       IconButton(
+                        tooltip: 'Modification des cours bientôt disponible',
                         icon: const Icon(Icons.edit_outlined, color: AppColors.primary),
-                        onPressed: () {
-                          // TODO: Editer
-                        },
+                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('La modification des cours n’est pas encore disponible.')),
+                        ),
                       ),
                       IconButton(
+                        tooltip: 'Suppression des cours bientôt disponible',
                         icon: const Icon(Icons.delete_outline, color: AppColors.error),
-                        onPressed: () {
-                          // TODO: Supprimer
-                        },
+                        onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('La suppression des cours n’est pas encore disponible.')),
+                        ),
                       ),
                     ],
                   ),

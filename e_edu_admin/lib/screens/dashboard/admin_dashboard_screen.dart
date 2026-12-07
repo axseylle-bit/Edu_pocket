@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
@@ -68,11 +69,11 @@ class AdminDashboardScreen extends StatelessWidget {
                         const SizedBox(height: 24),
                         Row(
                           children: [
-                            Expanded(child: _buildActionButton('Nouveau Cours', Icons.add_circle_outline, AppColors.primary)),
+                            Expanded(child: _buildActionButton('Gérer les documents', Icons.folder_copy_rounded, AppColors.primary, () => context.go('/documents'))),
                             const SizedBox(width: 16),
-                            Expanded(child: _buildActionButton('Créer un Quiz', Icons.quiz_rounded, AppColors.accent)),
+                            Expanded(child: _buildActionButton('Quiz bientôt disponible', Icons.quiz_rounded, AppColors.accent, null)),
                             const SizedBox(width: 16),
-                            Expanded(child: _buildActionButton('Publier une Annonce', Icons.campaign_rounded, AppColors.secondary)),
+                            Expanded(child: _buildActionButton('Annonces bientôt disponibles', Icons.campaign_rounded, AppColors.secondary, null)),
                           ],
                         ),
                         const SizedBox(height: 32),
@@ -178,9 +179,9 @@ class AdminDashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButton(String label, IconData icon, Color color) {
+  Widget _buildActionButton(String label, IconData icon, Color color, VoidCallback? onPressed) {
     return ElevatedButton.icon(
-      onPressed: () {},
+      onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: color.withOpacity(0.1),
         foregroundColor: color,
