@@ -1,12 +1,13 @@
 # MODULE : L'Individu et la Société (Les passions)
 
 ## 1. Fiche Pédagogique
-| Élément | Description |
+
+| Élément | Contenu |
 | :--- | :--- |
 | **Niveau / Classe** | Terminale |
 | **Notion** | Les passions |
-| **Objectif Général** | Évaluer si l'énergie passionnelle est la condition du sens de l'existence ou un facteur d'aliénation. |
-| **Objectifs Spécifiques** | 1. Démontrer que la passion est le moteur vital qui arrache la vie au non-sens.<br>2. Analyser la menace d'asservissement inhérente à l'obsession passionnelle.<br>3. Établir que la compréhension lucide et la sublimation orientent l'énergie passionnelle en force signifiante. |
+| **Objectif Général** | Évaluer si l'énergie passionnelle fonde le sens de l'existence ou constitue un facteur d'asservissement. |
+| **Objectifs Spécifiques** | 1. Montrer que la passion unifie l'action humaine et arrache l'existence à l'indifférence.<br>2. Analyser comment la passion exclusive aveugle le jugement et menace d'asservir le sujet.<br>3. Établir que la compréhension rationnelle et la sublimation convertissent l'élan passionnel en force constructive. |
 | **Méthodologie intégrée** | Sujet-question (Type 1) : Amorce conceptuelle, Problème philosophique, Problématique, Développement dialectique. |
 | **Question directrice** | Les passions donnent-elles un sens à la vie ? |
 
@@ -16,13 +17,13 @@
 
 ### Introduction
 **[Amorce]**
-Du latin *passio* qui signifie « souffrir » ou « subir », la **passion** désigne un état affectif d'une force exceptionnelle, exclusif et durable, qui s'empare de l'esprit pour le polariser sur un objet unique. À la différence d'une simple survie biologique, la **vie humaine** se définit comme une existence qui cherche une orientation, un engagement et une valeur capable de la sortir de l'indifférence. Ainsi, l'intensité propre à la passion semble aussitôt répondre au besoin humain de donner du relief à l'existence.
+Du latin *passio*, qui signifie souffrir ou subir, la **passion** désigne une affection durable, intense et exclusive qui polarise toute la vie de l'esprit vers un objet privilégié. Une vie sensée suppose un élan et des valeurs capables d'arracher le quotidien à l'ennui. La ferveur passionnelle paraît ainsi conférer de la force à l'existence.
 
 **[Problème]**
-D'une part, cet élan passionnel arrache l'être humain à l'ennui en mobilisant toutes ses forces vives vers un accomplissement concret. Cependant, par sa nature même de mouvement subi, la passion risque d'aliéner le jugement en soumettant l'esprit à un objet extérieur. *Il est donc question de déterminer si l'énergie passionnelle suffit à fonder un sens authentique pour l'existence ou si elle exige d'être éclairée et orientée par la raison.*
+D'un côté, aucun grand projet ne semble s'accomplir sans l'ardeur affective qui soutient l'effort dans la durée. Cependant, par sa passivité originelle et son caractère exclusif, la passion menace d'égarer le jugement et d'asservir l'individu. *La difficulté est donc de savoir si les passions donnent véritablement un sens à la vie ou si elles égarent l'existence faute d'être éclairées par la raison.*
 
 **[Problématique]**
-En quoi l'élan passionnel constitue-t-il un moteur vital qui arrache l'existence au non-sens ? Dans quelle mesure l'attachement exclusif propre aux passions menace-t-il toutefois de déposséder le sujet de lui-même ? Comment, dès lors, la raison et la sublimation peuvent-elles transformer cette ferveur brute en force signifiante ?
+En quoi l'énergie passionnelle arrache-t-elle l'homme à l'indifférence pour orienter son action ? Dans quelle mesure risque-t-elle pourtant d'aveugler le jugement et de mener à la servitude ? Comment la sublimation et la lucidité convertissent-elles cet élan en force signifiante ?
 
 ---
 
@@ -30,76 +31,73 @@ En quoi l'élan passionnel constitue-t-il un moteur vital qui arrache l'existenc
 
 #### I. Thèse : La passion insuffle la volonté et arrache la vie à l'insignifiance
 
-**[Argument 1]** En premier lieu, la passion unifie la volonté vers un but précis et rend possibles les grands accomplissements humains.
-**[Explication]** Sans un attachement ardent qui concentre toute l'énergie d'un individu sur un objectif, la seule raison froide demeure souvent théorique et sans prise sur l'action.
-**[Approfondissement]** C'est pourquoi, selon la « ruse de la raison », l'Histoire humaine avance à travers l'énergie concrète des passions individuelles, qui poussent les hommes à agir et à bâtir des œuvres durables.
-**[Exemple]** L'engagement tenace d'un chercheur scientifique qui consacre des années de travail et de sacrifices à la découverte d'un traitement montre comment la passion donne une direction claire à toute une existence.
-**[Citation]** Georg Wilhelm Friedrich Hegel l'affirme dans *La Raison dans l'histoire* (1822–1830) : *« Rien de grand ne s'est accompli dans le monde sans passion. »* Hegel souligne par là que la passion est le ressort indispensable sans lequel aucun projet majeur ne passe à l'acte.
+**[Argument 1]** La passion unifie les forces de l'individu sur un but unique et rend possibles les grands accomplissements.
+**[Explication]** Sans un attachement vibrant qui mobilise durablement le désir et la persévérance, la seule réflexion froide demeure souvent hésitante et sans prise sur l'action.
+**[Approfondissement]** L'ardeur affective sert ainsi de moteur concret aux entreprises exigeantes : elle transforme une simple idée en engagement réel et donne une direction ferme à l'existence.
+**[Citation]** « [...] rien de grand ne s'est accompli dans le monde sans passion. » — Georg Wilhelm Friedrich Hegel, *La Raison dans l'histoire*, 1837. Hegel montre par là que l'élan passionnel fournit l'énergie vitale indispensable sans laquelle aucune œuvre majeure ne voit le jour.
 
-**[Argument 2]** De plus, la passion exalte le sentiment d'exister en arrachant le quotidien à l'ennui et à la tiédeur.
-**[Explication]** Là où une routine dictée par la seule prudence risque de sombrer dans la monotonie, le mouvement passionnel confère aux événements vécus une intensité immédiate.
-**[Approfondissement]** Loin d'être mauvaise par essence, la passion atteste la vitalité de l'âme et dispose naturellement le sujet à s'attacher à ce qui lui paraît bon et digne d'effort.
-**[Exemple]** L'attachement profond d'un parent, d'un ami ou d'un artiste à ce qu'il chérit transfigure des tâches ordinaires et leur donne une valeur irremplaçable.
-**[Citation]** René Descartes le rappelle dans *Les Passions de l'âme* (article 211, 1649) : *« Car nous voyons qu'elles sont toutes bonnes de leur nature, et que nous n'avons rien à éviter que leurs mauvais usages ou leurs excès. »* Descartes montre ainsi que les passions nourrissent la vie dès lors qu'on en évite les dérèglements.
+**[Argument 2]** De plus, l'attachement passionnel arrache le quotidien à la tiédeur et exalte le sentiment d'exister.
+**[Explication]** Là où une prudence purement calculatrice enferme la journée dans une routine monotone, l'émotion profonde donne aux actes une valeur irremplaçable et mémorable.
+**[Approfondissement]** Loin d'être mauvaises par nature, les passions attestent la vitalité de l'âme et l'intérêt sincère que l'être humain porte à la connaissance, à la création ou à autrui.
+**[Exemple]** Le chercheur qui consacre des années patientes à élucider une maladie ou l'artiste absorbé par son œuvre trouvent dans leur passion la force de surmonter l'échec et l'ennui.
 
-**[Transition]** La passion apparaît donc comme un puissant moteur d'action et d'intensité vitale. Toutefois, lorsqu'elle devient exclusive et échappe au contrôle de la raison, ne risque-t-elle pas de plonger le sujet dans la dépendance et l'aveuglement ?
+**[Transition]** Moteur de l'action et source de vitalité, la passion semble enrichir l'existence. Toutefois, lorsqu'elle échappe à la raison, ne se retourne-t-elle pas contre le sujet ?
+
+---
 
 #### II. Antithèse : La passion aveugle le jugement et menace d'asservir le sujet
 
-**[Argument 1]** En premier lieu, l'exclusivité passionnelle suspend la maîtrise de soi et place le sujet sous la dépendance d'un objet extérieur.
-**[Explication]** En se livrant sans retenue à ce qu'il désire, l'individu subit passivement ses impulsions au lieu de rester l'auteur souverain de ses choix.
-**[Approfondissement]** Lorsque l'objet poursuivi se dérobe ou déçoit, le sens factice qu'il procurait s'effondre, révélant que le passionné ne s'appartenait plus mais dépendait entièrement de la fortune.
-**[Exemple]** Le joueur compulsif qui sacrifie son travail, ses proches et son équilibre matériel à sa fixation illustre comment une passion non maîtrisée mène à la ruine et à la perte d'autonomie.
-**[Citation]** Baruch Spinoza le définit dans l'*Éthique* (Quatrième partie, Préface, 1677) : *« J'appelle Servitude l'impuissance de l'homme à gouverner et réduire ses affections. »* Pour Spinoza, subir ses passions revient à perdre son autonomie et à devenir l'esclave de ce qui nous affecte du dehors.
+**[Argument 1]** L'exclusivité passionnelle soumet le sujet à un objet extérieur et ruine son autonomie intérieure.
+**[Explication]** Au lieu de délibérer librement selon la valeur réelle des choses, l'individu emporté par une passion subit ses impulsions même lorsqu'il sait qu'elles lui nuisent.
+**[Approfondissement]** Suspendre son jugement à un objet fragile livre l'existence à l'inquiétude et au hasard : si cet objet se dérobe, tout le sens apparent de la vie s'effondre.
+**[Citation]** « L'impuissance de l'homme à régler et à réprimer ses sentiments, je l'appelle Servitude. » — Baruch Spinoza, *Éthique*, Quatrième partie, Préface, 1677. Spinoza établit ainsi que subir passivement ses affections prive l'homme de sa maîtrise et l'asservit à ce qui lui est extérieur.
 
-**[Argument 2]** En outre, la démesure passionnelle déforme le jugement, isole le sujet et peut se retourner contre la vie.
-**[Explication]** En fixant toute l'attention sur un pôle unique, la passion fausse l'appréciation du réel et pousse l'individu à négliger ses autres devoirs envers lui-même et envers autrui.
-**[Approfondissement]** À la différence d'une émotion passagère, la passion s'enracine durablement dans l'esprit et paralyse la capacité de la raison à corriger l'erreur.
-**[Exemple]** Dans *Othello* de Shakespeare, la jalousie obsessionnelle déforme chaque indice aux yeux du héros, le coupe de toute écoute raisonnable et le conduit au meurtre de celle qu'il aime.
-**[Citation]** Emmanuel Kant met en garde dans l'*Anthropologie du point de vue pragmatique* (Livre III, § 73, 1798) : *« C'est toujours une maladie de l'âme que d'être sujet aux émotions et aux passions, parce que dans les deux cas la raison est sans empire. »* Kant montre ainsi que la passion détruit le sens de la vie dès qu'elle destitue la raison de son rôle directeur.
+**[Argument 2]** En outre, la passion déréglée enferme l'âme dans une soif insatiable qui déforme le réel et détruit la concorde.
+**[Explication]** Lorsque le désir cède à la démesure, chaque satisfaction attise un manque plus vif, poussant l'individu à sacrifier ses devoirs, sa lucidité et la justice à sa fixation.
+**[Approfondissement]** Au lieu d'unifier la vie dans un sens durable, l'intempérance dissout la cohérence de l'action dans une poursuite épuisante qui coupe le sujet d'autrui.
+**[Exemple]** Le joueur compulsif qui ruine sa famille et s'enferme dans le mensonge illustre comment un désir sans frein détruit l'équilibre d'une existence.
 
-**[Transition]** Livrée à elle-même, la passion menace donc d'aveugler le sujet et de l'asservir à ses propres excès. Néanmoins, faut-il condamner toute ardeur affective, ou la raison et la sublimation permettent-elles d'en faire une force lucide et signifiante ?
+**[Transition]** Abandonnée à son aveuglement, la passion menace donc d'asservir l'homme. Faut-il pour autant éteindre tout élan affectif, ou peut-on l'orienter lucidement ?
 
-#### III. Synthèse : La sublimation et la lucidité transforment la passion en force signifiante
+---
 
-**[Argument 1]** D'une part, la sublimation permet de canaliser l'énergie passionnelle brute vers des buts élevés et durables plutôt que de chercher vainement à l'éradiquer.
-**[Explication]** L'enjeu n'est pas d'éteindre toute sensibilité pour vivre dans une froide apathie, mais de dériver une impulsion aveugle vers une activité réfléchie et bénéfique.
-**[Approfondissement]** Par ce mécanisme mis en lumière par Sigmund Freud, la fougue affective cesse d'être un maître destructeur pour nourrir un accomplissement personnel qui enrichit aussi la vie collective.
-**[Exemple]** Un médecin ou un enseignant qui oriente son ardeur passionnelle et sa colère contre la souffrance ou l'ignorance vers le soin ou la transmission du savoir donne un sens fécond à son élan affectif.
-**[Citation]** Jean Laplanche et Jean-Bertrand Pontalis en donnent la définition de référence dans le *Vocabulaire de la psychanalyse* (1967) : *« La pulsion est dite sublimée dans la mesure où elle est dérivée vers un nouveau but non sexuel et où elle vise des objets socialement valorisés. »* Ils précisent ainsi comment la sublimation convertit une poussée pulsionnelle brute en projet reconnu et constructif.
+#### III. Synthèse : La sublimation et la lucidité convertissent la passion en force signifiante
 
-**[Argument 2]** D'autre part, la connaissance rationnelle des passions permet au sujet de ne plus les subir passivement mais de les convertir en affections actives qui éclairent son existence.
-**[Explication]** Tant que nous ignorons les causes de nos attachements excessifs, nous sommes entraînés par eux ; dès que la réflexion en saisit le mécanisme, leur emprise aveugle diminue.
-**[Approfondissement]** La passion n'est plus alors une servitude subie du dehors, mais une énergie intégrée à une compréhension claire de soi et de ce qui vaut véritablement d'être poursuivi.
-**[Exemple]** Une personne qui analyse l'origine d'une jalousie ou d'une ambition dévorante parvient à en apaiser la violence et à transformer cet attachement en un engagement lucide et apaisé.
-**[Citation]** Baruch Spinoza l'établit dans l'*Éthique* (Cinquième partie, proposition 3, 1677) : *« Une affection qui est une passion, cesse d'être une passion, sitôt que nous en formons une idée claire et distincte. »* Spinoza montre par là que la lucidité de la raison délivre l'affect de sa part de servitude et permet d'orienter sa vie avec clairvoyance.
+**[Argument 1]** Plutôt que de réprimer stérilement l'énergie affective, la **sublimation**, transposition d'une pulsion brute vers des buts élevés et socialement féconds, lui confère une portée durable.
+**[Explication]** Au lieu de fixer le désir sur une jouissance immédiate ou destructive, l'esprit déplace cette vitalité vers le savoir, le soin d'autrui ou la création culturelle.
+**[Approfondissement]** Cette transformation lève la contradiction entre ardeur et maîtrise : la vie ne s'appauvrit pas dans une froide apathie, elle met sa fougue au service d'œuvres communes.
+**[Exemple]** Le médecin ou l'éducateur qui convertit sa révolte face à la souffrance ou à l'ignorance en engagement patient transforme une émotion vive en vocation utile à tous.
+
+**[Argument 2]** D'autre part, la connaissance rationnelle des passions délivre le sujet de leur emprise aveugle et les transforme en sentiments actifs.
+**[Explication]** Tant que nous ignorons les causes de notre colère ou de notre crainte, nous sommes entraînés par elles ; dès que la réflexion en saisit le mécanisme, l'aveuglement se dissipe.
+**[Approfondissement]** L'intelligence claire ne supprime pas la sensibilité ; elle accorde le désir avec le réel et fonde ainsi un sens existentiel stable, affranchi des illusions de la passion subie.
+**[Citation]** « Un sentiment qui est une passion cesse d'être une passion, sitôt que nous en formons une idée claire et distincte. » — Baruch Spinoza, *Éthique*, Cinquième partie, proposition 3, 1677. Comprendre lucidement ce qui nous affecte suffit ainsi à convertir une servitude subie en puissance d'agir éclairée.
 
 ---
 
 ### Conclusion
-Le problème posé était de savoir si les passions donnent véritablement sens à la vie ou risquent au contraire d'asservir l'homme. Il est d'abord apparu que la passion unifie la volonté et arrache l'existence à l'ennui, mais ensuite que son emprise exclusive aveugle le jugement et menace d'aliéner le sujet. En définitive, la passion brute ne fonde pas à elle seule un sens durable : elle n'est que le carburant vital de l'existence. Ce n'est qu'éclairée par la raison et orientée par la sublimation que la ferveur passionnelle devient une force constructive au service d'une vie pleinement signifiante.
+
+Les passions ne donnent donc pas d'elles-mêmes un sens accompli à la vie. Certes, elles insufflent à la volonté l'ardeur des grandes entreprises et arrachent l'existence à l'ennui, mais abandonnées à leur démesure, elles aveuglent le jugement et réduisent le sujet en servitude. Sublimées vers des fins élevées et éclairées par la raison, elles deviennent en revanche la force féconde d'une vie véritablement sensée.
 
 ---
 
 ## 3. Textes Antithétiques (Extraits canoniques intégraux)
 
-**Texte 1 : La passion comme moteur indispensable de l'Histoire (G.W.F. Hegel)**
-« L'intérêt particulier de la passion est donc inséparable de la réalisation de l'universel ; car c'est du particulier et du déterminé et de sa négation que résulte l'universel. Les intérêts particuliers se combattent les uns les autres et une partie d'entre eux en est ruinée. Mais c'est de ce combat même, de la destruction des éléments particuliers, que s'élève l'universel. Ce n'est pas l'Idée générale qui s'implique dans l'opposition et le combat, qui s'expose au danger ; elle se tient à l'abri des attaques, intacte et sans dommage. On peut appeler ruse de la raison le fait qu'elle laisse agir à sa place les passions [...]. Nous disons donc que rien ne s'est fait sans être soutenu par l'intérêt de ceux qui y ont collaboré. Cet intérêt, nous l'appelons passion lorsque, refoulant tous les autres intérêts ou buts, l'individualité entière se projette sur un objectif avec toutes les fibres intérieures de son vouloir et concentre dans ce but ses forces et tous ses besoins. Dans ce sens, nous pouvons dire d'une façon générale que rien de grand ne s'est accompli dans le monde sans passion. »
-*Source : Georg Wilhelm Friedrich Hegel, La Raison dans l'histoire. Introduction à la Philosophie de l'Histoire (Die Vernunft in der Geschichte, 1822–1830), Chapitre II (« La réalisation de l'Esprit dans l'Histoire »), § 2 (« Les moyens de la réalisation »), trad. fr. Kostas Papaioannou, Paris, Librairie Plon / Union Générale d'Éditions (coll. « 10/18 »), 1965.*
+### Texte 1 (Thèse : La passion comme moteur indispensable des grandes actions humaines)
 
-**Texte 2 : La passion comme dépossession et servitude humaine (Baruch Spinoza)**
-« J’appelle Servitude l’impuissance de l’homme à gouverner et réduire ses affections ; soumis aux affections, en effet, l’homme ne relève pas de lui-même, mais de la fortune, dont le pouvoir est tel sur lui que souvent il est contraint, voyant le meilleur, de faire le pire. [...] J’entends par Affections les affections du Corps par lesquelles la puissance d’agir de ce Corps est accrue ou diminuée, secondée ou réduite, et en même temps les idées de ces affections. Quand nous pouvons être la cause adéquate de quelqu’une de ces affections, j’entends donc par affection une action ; dans les autres cas, une passion. [...] Une Affection, dite Passion de l’Âme, est une idée confuse par laquelle l’Âme affirme une force d’exister de son Corps, ou d’une partie d’icelui, plus grande ou moindre qu’auparavant, et par la présence de laquelle l’Âme elle-même est déterminée à penser à telle chose plutôt qu’à telle autre. »
-*Source : Baruch Spinoza, Éthique démontrée suivant l'ordre géométrique (Ethica ordine geometrico demonstrata, 1677), Troisième partie (« De l'origine et de la nature des affections »), Définition III et Définition générale des affections, et Quatrième partie (« De la servitude humaine, ou des forces des affections »), Préface, trad. fr. Charles Appuhn, Paris, GF Flammarion, 1965.*
+> « [...] nous devons dire que rien de grand ne s'est accompli dans le monde sans passion. La passion, c'est tout d'abord l'aspect subjectif, formel de l'énergie de la volonté et de l'action. [...] L'homme fait son apparition comme être naturel se manifestant comme volonté naturelle : c'est ce que nous avons appelé le côté subjectif, besoin, désir, passion, intérêt particulier, opinion et représentation subjective. Cette masse immense de désirs, d'intérêts et d'activités constitue les instruments et les moyens dont se sert l'Esprit du monde pour parvenir à sa fin, l'élever à la conscience et la réaliser. Car son seul but est de se trouver, de venir à soi, de se contempler dans la réalité. C'est leur bien propre que peuples et individus cherchent et obtiennent dans leur agissante vitalité, mais en même temps ils sont les moyens et les instruments d'une chose plus élevée, plus vaste qu'ils ignorent et accomplissent inconsciemment. »
+> — **Georg Wilhelm Friedrich Hegel**, *La Raison dans l'histoire* (leçons 1822–1830, publ. posth. 1837), chap. II, 2, trad. fr. Kostas Papaioannou (repris dans Corpus Numérique : `Bretin_Les_grands_textes_de_la_philosophie_Texte_Complet.txt`, chap. 46).
+
+### Texte 2 (Antithèse : La générosité comme maîtrise souveraine des passions)
+
+> « Ceux qui sont généreux en cette façon sont naturellement portés à faire de grandes choses, et toutefois à ne rien entreprendre dont ils ne se sentent capables ; et parce qu'ils n'estiment rien de plus grand que de faire du bien aux autres hommes et de mépriser son propre intérêt, pour ce sujet ils sont toujours parfaitement courtois, affables et officieux envers un chacun. Et avec cela ils sont entièrement maîtres de leurs passions, particulièrement des désirs, de la jalousie et de l'envie, à cause qu'il n'y a aucune chose dont l'acquisition ne dépende pas d'eux qu'ils pensent valoir assez pour mériter d'être beaucoup souhaitée ; et de la haine envers les hommes, à cause qu'ils les estiment tous ; et de la peur, à cause que la confiance qu'ils ont en leur vertu les assure ; et enfin de la colère, à cause que n'estimant que fort peu toutes les choses qui dépendent d'autrui, jamais ils ne donnent tant d'avantage à leurs ennemis que de reconnaître qu'ils en sont offensés. »
+> — **René Descartes**, *Les Passions de l'âme* (1649), Troisième partie, article 156 (repris dans Corpus Numérique : `Bretin_Les_grands_textes_de_la_philosophie_Texte_Complet.txt`, chap. 30).
 
 ---
 
 ## 4. Bibliographie
-* **Descartes, René**, *Les Passions de l'âme*, 1649.
-* **Freud, Sigmund**, *Trois essais sur la théorie sexuelle* (*Drei Abhandlungen zur Sexualtheorie*, 1905), Paris, Gallimard, 1987.
-* **Freud, Sigmund**, *Malaise dans la civilisation* (*Das Unbehagen in der Kultur*, 1930), Paris, PUF, 1971.
-* **Hegel, Georg Wilhelm Friedrich**, *La Raison dans l'histoire. Introduction à la Philosophie de l'Histoire* (1822–1830), trad. fr. Kostas Papaioannou, Paris, Plon / 10/18, 1965.
-* **Kant, Emmanuel**, *Anthropologie du point de vue pragmatique* (1798), Livre III.
-* **Laplanche, Jean et Pontalis, Jean-Bertrand**, *Vocabulaire de la psychanalyse*, Paris, PUF, 1967.
-* **Shakespeare, William**, *Othello ou le Maure de Venise* (*Othello, the Moor of Venice*, 1604), Acte III, scène 3.
-* **Spinoza, Baruch**, *Éthique* (*Ethica*, 1677), Parties III, IV et V, trad. fr. Charles Appuhn, Paris, GF Flammarion, 1965.
 
+* **Bretin, Marie-Line**, *Les grands textes de la philosophie*, Paris, Éditions First (Corpus Numérique : `Bretin_Les_grands_textes_de_la_philosophie_Texte_Complet.txt`, chap. 30 et chap. 46).
+* **Descartes, René**, *Les Passions de l'âme* (1649), Troisième partie, article 156 (repris dans Corpus Numérique : `Bretin_Les_grands_textes_de_la_philosophie_Texte_Complet.txt`, chap. 30).
+* **Hegel, Georg Wilhelm Friedrich**, *La Raison dans l'histoire* (publ. posth. 1837), chap. II, 2 (repris dans Corpus Numérique : `Bretin_Les_grands_textes_de_la_philosophie_Texte_Complet.txt`, chap. 46).
+* **Spinoza, Baruch**, *Éthique* (*Ethica*, 1677), Parties IV et V, trad. fr. Charles Appuhn, p. 231 et p. 330 (Corpus Numérique : `Classiques_Philosophie/Spinoza_Ethique_1677.pdf`, p. 207 et p. 294 du PDF).

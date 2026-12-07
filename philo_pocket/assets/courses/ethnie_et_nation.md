@@ -1,12 +1,13 @@
 # MODULE : L'Individu et la Société (L'ethnie et la nation)
 
 ## 1. Fiche Pédagogique
-| Élément | Description |
+
+| Élément | Contenu |
 | :--- | :--- |
 | **Niveau / Classe** | Terminale |
 | **Notion** | L'ethnie et la nation |
-| **Objectif Général** | Analyser l'impact de l'érection d'une ethnie en langue nationale sur la cohésion politique et culturelle d'un État. |
-| **Objectifs Spécifiques** | 1. Montrer que le choix d'une langue autochtone unifie la nation et l'affranchit culturellement.<br>2. Identifier les risques d'ethnocentrisme et de marginalisation liés à ce choix.<br>3. Assumer le choix d'une langue nationale endogène dans le respect des singularités ethniques. |
+| **Objectif Général** | Analyser l'impact de l'érection d'une langue ethnique en langue nationale sur la cohésion politique et culturelle d'un pays. |
+| **Objectifs Spécifiques** | 1. Montrer comment l'adoption d'une langue autochtone commune unifie les citoyens et affranchit culturellement la nation.<br>2. Identifier les risques d'ethnocentrisme et d'exclusion civile liés au privilège accordé à une seule communauté.<br>3. Déterminer comment assumer une langue nationale endogène dans le respect des pluralités ethniques. |
 | **Méthodologie intégrée** | Sujet-question (Type 1) : Amorce conceptuelle, Problème philosophique, Problématique, Développement dialectique. |
 | **Question directrice** | Ériger une ethnie en langue nationale pourrait-il renforcer l'unité nationale ? |
 
@@ -16,87 +17,88 @@
 
 ### Introduction
 **[Amorce]**
-En philosophie politique, l'**ethnie** désigne une communauté humaine unie par une origine commune, des coutumes partagées et le plus souvent une même langue maternelle, tandis que la **nation** renvoie à une construction politique et culturelle rassemblant des populations diverses autour d'une histoire et d'une volonté commune de vivre ensemble. Quant à l'**unité nationale**, elle exprime la cohésion civique qui permet à des citoyens d'origines plurielles de former un même corps politique. Ainsi, face au morcellement linguistique hérité de l'histoire, élever la langue d'une ethnie au rang de langue nationale apparaît d'emblée comme un moyen de cimenter la communauté politique.
+L'**ethnie** désigne une communauté humaine unie par des coutumes, une mémoire ancestrale et souvent une langue maternelle commune. La **nation** rassemble des citoyens d'origines diverses autour d'une histoire et d'une volonté commune de vivre ensemble. Faire de la langue d'une ethnie la langue nationale paraît d'emblée cimenter l'unité civique.
 
 **[Problème]**
-D'une part, doter l'État d'une langue nationale endogène favorise la communication entre les citoyens et libère la culture nationale de la dépendance envers les langues étrangères. Cependant, privilégier une ethnie sur le plan linguistique risque d'engendrer un sentiment de supériorité culturelle et de marginaliser les locuteurs des autres communautés. *Il est donc question de déterminer si l'adoption d'une langue ethnique comme langue nationale cimente l'unité de l'État ou si elle menace au contraire la paix civile en créant des inégalités.*
+D'une part, doter le pays d'un idiome **endogène**, issu du milieu culturel propre au peuple, facilite la communication et restaure la dignité culturelle. Cependant, privilégier une communauté particulière risque d'éveiller les rivalités ethniques et d'exclure d'autres citoyens. *La difficulté est donc de savoir si l'adoption d'une langue ethnique comme langue nationale renforce l'unité de la nation ou si elle menace la paix civile.*
 
 **[Problématique]**
-En quoi l'élévation d'une langue ethnique au statut de langue nationale peut-elle fédérer les citoyens et affranchir culturellement la nation ? Dans quelle mesure ce choix risque-t-il toutefois d'alimenter l'ethnocentrisme et l'exclusion symbolique ? Comment, dès lors, promouvoir une langue nationale autochtone tout en respectant pleinement les singularités ethniques ?
+En quoi une langue autochtone partagée peut-elle fédérer les citoyens et libérer la culture ? Pourquoi ce choix risque-t-il pourtant d'alimenter l'ethnocentrisme et la division interne ? À quelles conditions une langue nationale endogène respecte-t-elle la diversité des ethnies ?
 
 ---
 
 ### Développement
 
-#### I. Thèse : L'adoption de la langue d'une ethnie comme langue nationale fédère la nation et l'affranchit culturellement
+#### I. Thèse : Une langue ethnique promue langue nationale fédère les citoyens et libère la culture
 
-**[Argument 1]** En premier lieu, ériger une ethnie en langue nationale offre au pays un code de communication commun capable de dépasser la fragmentation tribale.
-**[Explication]** Disposer d'un idiome partagé relie des populations jusque-là isolées les unes des autres et facilite les échanges économiques, administratifs et politiques sur tout le territoire.
-**[Approfondissement]** En dotant tous les citoyens d'un même outil d'intercompréhension, la nation cesse d'être une simple juxtaposition de groupes fermés pour devenir une communauté unie par un vouloir-vivre collectif.
-**[Exemple]** En Tanzanie, la promotion du *kiswahili* comme langue nationale a permis de dépasser pacifiquement les clivages entre plus de cent vingt ethnies différentes et de consolider la conscience civique.
-**[Citation]** Ernest Renan définit ce ciment moral dans *Qu'est-ce qu'une nation ?* (1882) : *« Une nation est une âme, un principe spirituel. »* En facilitant le dialogue quotidien et la mémoire partagée entre citoyens, la langue nationale nourrit précisément ce principe spirituel d'unité.
+**[Argument 1]** Disposer d'une langue commune vécue par la population rend possibles le débat civique et le partage des lois dans tout le pays.
+**[Explication]** Lorsque l'administration et l'école n'emploient qu'une langue étrangère, la majorité des habitants reste à l'écart des affaires publiques.
+**[Approfondissement]** Offrir à tous un même instrument de délibération transforme des groupes dispersés en une communauté capable de discuter du juste et du bien commun.
+**[Citation]** « Or, elle accorde la parole à l'homme exclusivement. [...] Mais la parole est faite pour exprimer le bien et le mal, et, par suite aussi, le juste et l'injuste [...]. » — Aristote, *La Politique*, Livre I, IVe siècle avant notre ère. La parole partagée fonde ainsi l'entente civique.
 
-**[Argument 2]** De plus, choisir une langue endogène plutôt qu'un idiome hérité de la colonisation constitue un acte décisif d'affranchissement culturel.
-**[Explication]** Conserver exclusivement une langue imposée de l'extérieur maintient une dépendance intellectuelle, alors que promouvoir une langue locale permet de penser, d'enseigner et d'administrer dans son propre génie culturel.
-**[Approfondissement]** Lorsqu'un peuple s'approprie sa propre langue pour formuler le savoir scientifique et juridique, il restaure sa dignité historique et rapproche l'école comme l'État de la réalité vécue par la majorité.
-**[Exemple]** Le travail de traduction des concepts scientifiques et philosophiques dans les langues africaines vise précisément à briser la barrière entre savoir savant et culture populaire.
-**[Citation]** Cheikh Anta Diop le défend dans *Nations nègres et culture* (1954) : *« Il est plus efficace de développer une langue nationale que de cultiver artificiellement une langue étrangère. »* Diop montre ainsi qu'une langue endogène accélère l'appropriation du savoir et fonde une culture nationale authentique.
+**[Argument 2]** De plus, promouvoir une langue endogène plutôt qu'un idiome hérité du dehors restaure l'estime culturelle du peuple.
+**[Explication]** Une langue ne transmet pas seulement des règles abstraites : elle porte une mémoire, des proverbes et des savoirs enracinés dans une société.
+**[Approfondissement]** Reconnaître officiellement une langue locale dissipe le complexe d'infériorité culturelle hérité de la colonisation et rapproche le savoir moderne du quotidien.
+**[Exemple]** En Tanzanie, la promotion du *kiswahili* comme langue nationale a facilité l'alphabétisation de masse et uni plus de cent ethnies.
 
-**[Transition]** L'adoption d'une langue nationale issue d'une ethnie apparaît donc comme un levier puissant de cohésion et d'émancipation culturelle. Toutefois, privilégier une langue particulière au sein d'un État pluriel ne risque-t-il pas de nourrir l'ethnocentrisme et d'exclure les autres communautés ?
+**[Transition]** L'élévation d'une langue locale semble donc unir et émanciper le pays. Toutefois, privilégier la langue d'une ethnie ne risque-t-il pas de diviser la nation ?
 
-#### II. Antithèse : Privilégier une langue ethnique expose la nation à l'ethnocentrisme et à l'exclusion
+---
 
-**[Argument 1]** En premier lieu, l'élévation exclusive d'une ethnie favorise le développement de l'ethnocentrisme au détriment de la fraternité civique.
-**[Explication]** Le groupe dont la langue devient officielle risque de confondre sa propre identité avec celle de la nation tout entière et de regarder les autres cultures comme inférieures ou périphériques.
-**[Approfondissement]** Ce sentiment de supériorité culturelle blesse la fierté des autres communautés et transforme l'outil censé rassembler le pays en facteur de ressentiment et de repli identitaire.
-**[Exemple]** Au Soudan, la politique d'arabisation forcée menée au mépris des populations du Sud a suscité un rejet profond qui a alimenté les conflits civils jusqu'à la partition du pays en 2011.
-**[Citation]** Claude Lévi-Strauss met en garde contre cette dérive dans *Race et Histoire* (1952) : *« Le barbare, c'est d'abord l'homme qui croit à la barbarie. »* Lévi-Strauss rappelle ainsi que mépriser les autres cultures au nom de la sienne détruit la possibilité même d'une coexistence juste.
+#### II. Antithèse : Privilégier une langue ethnique expose à l'ethnocentrisme et aux rivalités
 
-**[Argument 2]** En outre, la langue nationale peut se muer en un instrument d'exclusion sociale et de domination symbolique dans l'État.
-**[Explication]** Dès lors qu'elle régit l'école, l'administration et la justice, la langue officielle avantage les locuteurs natifs et pénalise les citoyens qui ne la maîtrisent pas dès l'enfance.
-**[Approfondissement]** Loin de rester un simple moyen d'échange neutre, la norme linguistique devient un critère de sélection politique et économique qui relègue les minorités au rang de citoyens de seconde zone.
-**[Exemple]** En Algérie, l'imposition exclusive d'une seule langue officielle dans les années 1970 a marginalisé les populations amazighes (kabyles), déclenchant les mobilisations du Printemps berbère pour la reconnaissance culturelle.
-**[Citation]** Pierre Bourdieu analyse ce mécanisme dans *Ce que parler veut dire* (1982) : *« Les échanges linguistiques sont aussi des rapports de pouvoir symbolique où s'actualisent les rapports de force entre les locuteurs ou leurs groupes respectifs. »* Bourdieu montre par là qu'une langue d'État impose une hiérarchie sociale lorsque les autres parlers sont dévalorisés.
+**[Argument 1]** L'hégémonie d'une ethnie sur le plan linguistique nourrit l'**ethnocentrisme**, tendance à ériger sa propre culture en modèle supérieur et à mépriser les autres.
+**[Explication]** Le groupe favorisé risque de confondre son identité avec la nation entière et de juger les autres traditions inférieures.
+**[Approfondissement]** Cette hiérarchie blesse la fierté des communautés écartées et change l'outil d'union en facteur de ressentiment et de repli.
+**[Exemple]** L'imposition autoritaire d'une seule langue dominante au mépris des minorités a nourri de graves fractures civiles, comme au Soudan avant 2011.
 
-**[Transition]** L'érection d'une ethnie en langue nationale porte donc le risque réel de l'ethnocentrisme et de la relégation des minorités. Néanmoins, faut-il renoncer à toute langue nationale endogène, ou peut-on assumer ce choix dans le respect scrupuleux des singularités ethniques ?
+**[Argument 2]** En outre, réserver la promotion scolaire et administrative à une langue ethnique ravive la compétition entre groupes rivaux.
+**[Explication]** Les locuteurs d'autres langues maternelles subissent un handicap dans l'accès aux emplois publics, tandis que des factions instrumentalisent les origines.
+**[Approfondissement]** Loin de forger une conscience nationale unifiée, ce privilège risque de disloquer le corps civique en clans hostiles luttant pour les postes.
+**[Citation]** « Le front national qui avait fait reculer le colonialisme se disloque et consume sa défaite. Cette lutte implacable que se livrent les ethnies et les tribus [...] » — Frantz Fanon, *Les Damnés de la terre*, 1961. L'égoïsme partisan qui accapare l'État au profit d'un groupe ruine l'unité nationale.
 
-#### III. Synthèse : Assumer une langue nationale endogène dans le respect des singularités ethniques
+**[Transition]** Accorder un monopole à une ethnie compromet donc la paix civile. Faut-il pour autant renoncer à une langue nationale endogène, ou l'instituer dans le respect de la pluralité ?
 
-**[Argument 1]** D'une part, il est possible d'assumer une langue nationale endogène en privilégiant une langue véhiculaire neutre qui n'assure aucune hégémonie démographique.
-**[Explication]** Pour éviter qu'une ethnie majoritaire ne domine les autres, l'État peut ériger en langue commune un idiome local historiquement utilisé pour les échanges interethniques ou issu d'une minorité non hégémonique.
-**[Approfondissement]** Une telle ingénierie politique transforme la langue choisie en bien public partagé, accepté par tous comme un pont civique et comme un rempart contre l'aliénation culturelle.
-**[Exemple]** L'Indonésie a écarté aussi bien le néerlandais colonial que le javanais majoritaire pour adopter le malais (*Bahasa Indonesia*), langue d'échange d'une minorité commerçante devenue ciment national sans domination.
-**[Citation]** Johann Gottlieb Fichte souligne ce lien formateur dans les *Discours à la nation allemande* (Quatrième discours, 1808) : *« Les hommes sont formés par la langue bien plus que la langue n'est formée par les hommes. »* Fichte montre ainsi qu'une langue commune librement partagée façonne l'esprit civique d'un peuple lorsqu'elle ne sert pas de joug étranger.
+---
 
-**[Argument 2]** D'autre part, l'institution d'une langue nationale ne doit jamais supprimer les langues et les identités singulières de chaque ethnie.
-**[Explication]** L'unité politique ne se confond pas avec l'uniformité culturelle : la langue nationale assure la communication dans la sphère publique tandis que les langues maternelles demeurent protégées dans les foyers, les arts et l'enseignement local.
-**[Approfondissement]** La nation s'enrichit lorsque le particulier et l'universel coexistent sans s'écraser mutuellement, évitant à la fois l'enfermement tribal et la dissolution des identités locales.
-**[Exemple]** Au Sénégal, le wolof joue largement le rôle de langue véhiculaire dans les échanges quotidiens sans effacer le sérère, le diola ou le pulaar, qui continuent d'irriguer la vie familiale et culturelle.
-**[Citation]** Aimé Césaire formule cet équilibre dans sa *Lettre à Maurice Thorez* (1956) : *« Il y a deux manières de se perdre : par ségrégation murée dans le particulier ou par dilution dans l'universel. »* Césaire indique ainsi que l'unité nationale véritable unit les citoyens dans une langue commune sans effacer la richesse de leurs racines ethniques.
+#### III. Synthèse : Assumer une langue véhiculaire endogène tout en protégeant la diversité
+
+**[Argument 1]** L'unité politique exige d'abord un pacte civique librement consenti par tous les citoyens au-dessus des particularismes claniques.
+**[Explication]** Une nation ne repose ni sur le sang ni sur une ethnie dominante, mais sur la volonté partagée de vivre sous des lois communes et égales pour chacun.
+**[Approfondissement]** C'est à condition d'être adoptée comme bien public neutre, notamment sous forme de langue **véhiculaire**, idiome déjà utilisé dans les échanges entre régions, qu'une langue commune unit sans dominer.
+**[Citation]** « Avant donc que d'examiner l'acte par lequel un peuple élit un roi, il serait bon d'examiner l'acte par lequel un peuple est un peuple ; car cet acte, étant nécessairement antérieur à l'autre, est le vrai fondement de la société. » — Jean-Jacques Rousseau, *Du contrat social*, I, 5, 1762. L'unité d'une nation procède ainsi d'un pacte civique antérieur à toute hégémonie particulière.
+
+**[Argument 2]** D'autre part, une culture nationale vivante dépasse la mentalité tribale fermée tout en préservant les langues maternelles et l'ouverture au monde.
+**[Explication]** Unifier l'espace public par un idiome commun n'implique ni d'effacer les langues régionales ni de rejeter les apports extérieurs.
+**[Approfondissement]** Articuler langue commune, protection des langues maternelles et échange avec les autres peuples réconcilie fidélité culturelle et unité civique.
+**[Exemple]** En Indonésie, le choix du malais, langue commerciale minoritaire, a évité la domination du javanais tout en respectant les parlers régionaux.
 
 ---
 
 ### Conclusion
-Le problème posé était de savoir si ériger une ethnie en langue nationale renforce l'unité nationale ou compromet au contraire la cohésion de l'État. Nous avons d'abord vu qu'une langue endogène partagée facilite l'intercompréhension civique et libère la nation de la dépendance culturelle, mais ensuite qu'un choix exclusif risque de nourrir l'ethnocentrisme et la domination symbolique des minorités. En définitive, l'érection d'une langue autochtone renforce durablement l'unité nationale à condition d'être pensée comme un bien public neutre et de garantir juridiquement la vitalité des autres langues ethniques dans un plurilinguisme respectueux.
+
+Ériger la langue d'une ethnie en langue nationale ne renforce l'unité nationale qu'à de strictes conditions civiques. Si une langue endogène partagée facilite la délibération publique et affranchit la culture, un privilège exclusif nourrit l'ethnocentrisme et les rivalités tribales. C'est en choisissant une langue véhiculaire neutre sur la base d'un pacte égalitaire et d'un plurilinguisme respecté que l'unité nationale devient durable.
 
 ---
 
 ## 3. Textes Antithétiques (Extraits canoniques intégraux)
 
-**Texte 1 : La nécessité vitale de développer les langues nationales africaines (Cheikh Anta Diop)**
-« La nécessité de développer les langues nationales est une évidence qui s'impose dès qu'on envisage l'intérêt général, l'élévation rapide du niveau intellectuel de la masse, la création d'une culture nationale authentique. [...] Il est plus efficace de développer une langue nationale que de cultiver artificiellement une langue étrangère : un enseignement qui serait donné dans une langue maternelle permettrait d'éviter des années de retard dans l'acquisition de la connaissance. En effet, dès l'instant où l'élève africain entre à l'école, il commence par apprendre à associer des mots étrangers à des réalités qui lui sont parfois inconnues ; sa mémoire est ainsi surchargée au détriment de sa faculté de réflexion. »
-*Source : Cheikh Anta Diop, Nations nègres et culture. De l'antiquité nègre égyptienne aux problèmes culturels de l'Afrique Noire d'aujourd'hui, Deuxième partie, Chapitre IV (« Développement des langues »), Paris, Éditions Présence Africaine, 1954 (rééd. 1979, tome II, p. 405–406).*
+### Texte 1 (Thèse : Assumer une langue c'est assumer tout un monde culturel)
 
-**Texte 2 : La langue officielle d'État et la domination symbolique du marché linguistique (Pierre Bourdieu)**
-« La langue officielle a partie liée avec l'État. Et cela tant dans sa genèse que dans ses usages sociaux. C'est dans le processus de constitution de l'État que se créent les conditions de la création d'un marché linguistique unifié et dominé par la langue officielle : obligatoire dans les occasions officielles et dans les espaces officiels (école, administrations publiques, institutions politiques, etc.), cette langue d'État devient la norme théorique à laquelle toutes les pratiques linguistiques sont objectivement mesurées. Nul n'est censé ignorer la loi linguistique qui a son corps de juristes, les grammairiens, et ses agents d'imposition et de contrôle, les maîtres de l'enseignement, investis du pouvoir de soumettre universellement à l'examen et à la sanction juridique du titre scolaire la performance linguistique des sujets parlants. »
-*Source : Pierre Bourdieu, Ce que parler veut dire. L'économie des échanges linguistiques, Première partie (« L'économie des échanges linguistiques »), Chapitre I (« La production et la reproduction de la langue légitime »), Paris, Librairie Arthème Fayard, 1982, p. 27–28.*
+> « Nous attachons une importance fondamentale au phénomène du langage. C'est pourquoi nous estimons nécessaire cette étude qui doit pouvoir nous livrer un des éléments de compréhension de la dimension pour-autrui de l'homme de couleur. Étant entendu que parler, c'est exister absolument pour l'autre. [...] Parler, c'est être à même d'employer une certaine syntaxe, posséder la morphologie de telle ou telle langue, mais c'est surtout assumer une culture, supporter le poids d'une civilisation. [...] Un homme qui possède le langage possède par contrecoup le monde exprimé et impliqué par ce langage. On voit où nous voulons en venir : il y a dans la possession du langage une extraordinaire puissance. »
+> — **Frantz Fanon**, *Peau noire, masques blancs* (1952), Chapitre I (« Le Noir et le langage »), Paris, Éditions du Seuil, p. 33–34 (Corpus Numérique : `Philosophie_Africaine/Fanon_Frantz_Peau_noire_masques_blancs_1952.pdf`, p. 36–37 du PDF).
+
+### Texte 2 (Antithèse : S'enraciner dans sa culture tout en liquidant la mentalité tribale et en restant ouvert aux autres)
+
+> « Un peuple qui se libère de la domination étrangère ne sera libre culturellement que si, sans complexes et sans sous-estimer l'importance des apports positifs de l'oppresseur et des autres cultures, il revient aux chemins ascendants de sa propre culture, nourrie par la réalité vivante de son milieu, et qui rejette aussi bien les influences néfastes que toute soumission aux cultures étrangères. [...] Comme nous le savons, la lutte armée de libération exige la mobilisation et l'organisation d'une majorité significative de la population, l'unité politique et morale des différentes classes sociales, l'usage efficace des armes modernes et des autres moyens de lutte, la liquidation progressive des survivances de la mentalité tribale, et le rejet des règles sociales et religieuses contraires au progrès. »
+> — **Amílcar Cabral**, « Libération nationale et culture » (1970, trad. fr. de *National Liberation and Culture*, dans *Return to the Source*, 1973, notre trad., Corpus Numérique : `Philosophie_Africaine/Cabral_Amilcar_Return_to_the_Source_1973.pdf`, p. 73 et p. 84 du PDF).
 
 ---
 
 ## 4. Bibliographie
-* **Bourdieu, Pierre**, *Ce que parler veut dire. L'économie des échanges linguistiques*, Paris, Librairie Arthème Fayard, 1982, p. 23–58.
-* **Césaire, Aimé**, *Lettre à Maurice Thorez* (24 octobre 1956), Paris, Éditions Présence Africaine, 1956.
-* **Diop, Cheikh Anta**, *Nations nègres et culture. De l'antiquité nègre égyptienne aux problèmes culturels de l'Afrique Noire d'aujourd'hui*, Paris, Éditions Présence Africaine, 1954 (rééd. en 2 vol., 1979).
-* **Fichte, Johann Gottlieb**, *Discours à la nation allemande* (*Reden an die deutsche Nation*, 1807–1808), Quatrième discours, trad. fr. Alain Renaut, Paris, Imprimerie Nationale, 1992.
-* **Lévi-Strauss, Claude**, *Race et Histoire*, Chapitre III (« L'ethnocentrisme »), Paris, UNESCO, 1952 (rééd. Gallimard, coll. « Folio essais », 1987, p. 19–22).
-* **Renan, Ernest**, *Qu'est-ce qu'une nation ?* (conférence prononcée en Sorbonne le 11 mars 1882), Paris, Calmann-Lévy, 1882.
+
+* **Aristote**, *La Politique*, Livre I, trad. fr. Jules Barthélemy-Saint-Hilaire (Corpus Numérique : `Aristote_La_Politique_Livre_I.txt`).
+* **Cabral, Amílcar**, *Return to the Source: Selected Speeches* (1973), « National Liberation and Culture » (Corpus Numérique : `Philosophie_Africaine/Cabral_Amilcar_Return_to_the_Source_1973.pdf`, p. 73 et p. 84 du PDF).
+* **Fanon, Frantz**, *Peau noire, masques blancs*, Paris, Éditions du Seuil, 1952, p. 33–34 (Corpus Numérique : `Philosophie_Africaine/Fanon_Frantz_Peau_noire_masques_blancs_1952.pdf`, p. 36–37 du PDF).
+* **Fanon, Frantz**, *Les Damnés de la terre* (1961), Paris, La Découverte, 2002 (Corpus Numérique : `Philosophie_Africaine/Fanon_Frantz_Les_damnes_de_la_terre_1961.pdf`, p. 154 du PDF).
+* **Rousseau, Jean-Jacques**, *Du contrat social* (1762), Livre I, chap. 5 (Corpus Numérique : `Rousseau_Du_contrat_social_1762.txt`).
