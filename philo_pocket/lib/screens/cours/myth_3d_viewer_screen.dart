@@ -1,18 +1,467 @@
 import 'package:flutter/material.dart';
-import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:go_router/go_router.dart';
+import 'package:model_viewer_plus/model_viewer_plus.dart';
+import '../../core/constants/app_colors.dart';
+import '../../core/models/philo_myth_model.dart';
+import '../../core/services/philo_myth_service.dart';
 import '../../core/services/simulation_service.dart';
+import 'widgets/interactive_myth_3d_canvas.dart';
 
-class Myth3DViewerScreen extends StatelessWidget {
+class Myth3DViewerScreen extends StatefulWidget {
   final String notion;
+  final String? mythId;
 
-  const Myth3DViewerScreen({super.key, required this.notion});
+  const Myth3DViewerScreen({
+    super.key,
+    required this.notion,
+    this.mythId,
+  });
+
+  @override
+  State<Myth3DViewerScreen> createState() => _Myth3DViewerScreenState();
+}
+
+class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
+  int _actIndex = 0;
+  double _gygesInvisibility = 0.25;
+  double _maatHeartWeight = 0.15;
+  bool _showExternalGlb = false;
 
   @override
   Widget build(BuildContext context) {
-    final simulation = SimulationService.getSimulationForNotion(notion);
+    final myth = PhiloMythService.getById(widget.mythId) ??
+        PhiloMythService.getMythForNotion(widget.notion);
 
-    final title = simulation?.title ?? (notion.isNotEmpty ? notion : 'Modélisation 3D');
+    if (myth != null) {
+      return _buildPhiloMythExperience(context, myth);
+    }
+    return _buildScienceSimulationFallback(context);
+  }
+
+  Widget _buildPhiloMythExperience(BuildContext context, PhiloMyth myth) {
+    final safeIndex = _actIndex.clamp(0, myth.acts.length - 1);
+    final activeAct = myth.acts[safeIndex];
+    final primaryNotion =
+        myth.notions.isNotEmpty ? myth.notions.first : widget.notion;
+
+    return Scaffold(
+      backgroundColor: AppColors.backgroundDark,
+      appBar: AppBar(
+        backgroundColor: AppColors.backgroundDark,
+        foregroundColor: Colors.white,
+        iconTheme: const IconThemeData(color: Colors.white),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.pop(),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              myth.title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              '${myth.philosopher} · ${myth.workTitle}',
+              style: const TextStyle(
+                color: AppColors.secondary,
+                fontSize: 11.5,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          if (myth.hasExternal3dModel)
+            IconButton(
+              icon: Icon(
+                _showExternalGlb ? Icons.auto_awesome : Icons.view_in_ar,
+                color: AppColors.secondary,
+              ),
+              tooltip: _showExternalGlb ? 'Scène narrative' : 'Modèle .glb',
+              onPressed: () {
+                setState(() {
+                  _showExternalGlb = !_showExternalGlb;
+                });
+              },
+            ),
+        ],
+      ),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final sceneHeight =
+                (constraints.maxHeight * 0.43).clamp(210.0, 340.0);
+
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: sceneHeight,
+                    width: double.infinity,
+                    child: _showExternalGlb && myth.hasExternal3dModel
+                        ? ModelViewer(
+                            backgroundColor: AppColors.backgroundDark,
+                            src: myth.model3dUrl!,
+                            alt: myth.title,
+                            ar: false,
+                            autoRotate: false,
+                            cameraControls: true,
+                          )
+                        : InteractiveMyth3DCanvas(
+                            sceneType: myth.sceneType,
+                            activeAct: activeAct,
+                            customParam: myth.sceneType == MythSceneType.gygesRing
+                                ? _gygesInvisibility
+                                : (myth.sceneType == MythSceneType.maatWeighing
+                                    ? _maatHeartWeight
+                                    : null),
+                          ),
+                  ),
+
+                  if (myth.sceneType == MythSceneType.gygesRing &&
+                      !_showExternalGlb) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceDark,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppColors.secondary.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.visibility_off_rounded,
+                              color: AppColors.secondary, size: 18),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Tourner le chaton (Invisibilité : ${(_gygesInvisibility * 100).round()} %)',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Slider(
+                                  value: _gygesInvisibility,
+                                  min: 0.0,
+                                  max: 1.0,
+                                  activeColor: AppColors.secondary,
+                                  onChanged: (v) {
+                                    setState(() {
+                                      _gygesInvisibility = v;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  if (myth.sceneType == MythSceneType.maatWeighing &&
+                      !_showExternalGlb) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceDark,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppColors.secondary.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.balance_rounded,
+                              color: AppColors.secondary, size: 18),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _maatHeartWeight <= 0.25
+                                      ? 'Poids moral du cœur (Ib) : Équilibre Maât'
+                                      : 'Poids moral du cœur (Ib) : Alourdi par l’injustice (${(_maatHeartWeight * 100).round()} %)',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Slider(
+                                  value: _maatHeartWeight,
+                                  min: 0.0,
+                                  max: 1.0,
+                                  activeColor: AppColors.secondary,
+                                  onChanged: (v) {
+                                    setState(() {
+                                      _maatHeartWeight = v;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  const SizedBox(height: 14),
+
+                  // Sélecteur des Actes
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: List.generate(myth.acts.length, (index) {
+                        final selected = index == safeIndex;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text('Acte ${index + 1}'),
+                            selected: selected,
+                            selectedColor: AppColors.secondary,
+                            backgroundColor: AppColors.surfaceDark,
+                            labelStyle: TextStyle(
+                              color: selected
+                                  ? AppColors.textDark
+                                  : Colors.white70,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12.5,
+                            ),
+                            side: BorderSide(
+                              color: selected
+                                  ? AppColors.secondary
+                                  : Colors.white24,
+                            ),
+                            onSelected: (_) {
+                              setState(() {
+                                _actIndex = index;
+                              });
+                            },
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // Fiche pédagogique de l'acte courant
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceDark,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          activeAct.title,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          activeAct.subtitle,
+                          style: const TextStyle(
+                            color: AppColors.secondary,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          activeAct.narration,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            height: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: AppColors.aristoteViolet
+                                .withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppColors.aristoteViolet
+                                  .withValues(alpha: 0.55),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Row(
+                                children: [
+                                  Icon(Icons.psychology_rounded,
+                                      size: 16, color: AppColors.secondary),
+                                  SizedBox(width: 6),
+                                  Text(
+                                    'Décryptage philosophique',
+                                    style: TextStyle(
+                                      color: AppColors.secondary,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                activeAct.philosophicalDecoding,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 13.5,
+                                  height: 1.45,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (activeAct.concepts.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: activeAct.concepts.map((c) {
+                              return Chip(
+                                label: Text(
+                                  c,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11.5,
+                                  ),
+                                ),
+                                backgroundColor:
+                                    Colors.white.withValues(alpha: 0.08),
+                                side: BorderSide(
+                                  color: AppColors.secondary
+                                      .withValues(alpha: 0.35),
+                                ),
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                              );
+                            }).toList(),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 14),
+
+                  // Boutons Précédent / Suivant
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: safeIndex > 0
+                              ? () => setState(() => _actIndex = safeIndex - 1)
+                              : null,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white24),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          icon: const Icon(Icons.chevron_left_rounded),
+                          label: const Text('Acte précédent'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: safeIndex < myth.acts.length - 1
+                              ? () => setState(() => _actIndex = safeIndex + 1)
+                              : null,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.secondary,
+                            foregroundColor: AppColors.textDark,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          icon: const Icon(Icons.chevron_right_rounded),
+                          label: const Text('Acte suivant'),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        context.push(
+                          Uri(
+                            path: '/chat',
+                            queryParameters: {
+                              'mode': 'mythe',
+                              'notion': primaryNotion,
+                              'subject': myth.title,
+                            },
+                          ).toString(),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.aristoteViolet,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      icon: const Icon(Icons.smart_toy_rounded),
+                      label: const Text('Débattre de ce mythe avec ALECKSE'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildScienceSimulationFallback(BuildContext context) {
+    final simulation = SimulationService.getSimulationForNotion(widget.notion);
+
+    final title = simulation?.title ??
+        (widget.notion.isNotEmpty ? widget.notion : 'Modélisation 3D');
     final description = simulation?.description ??
         'Fais glisser ton doigt pour faire pivoter le modèle dans l\'espace. Pince pour zoomer et explorer les détails.';
     final modelUrl = simulation?.model3dUrl?.trim();
@@ -25,11 +474,9 @@ class Myth3DViewerScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
         ),
-        title: Text(
-          simulation?.discipline == 'pc' || simulation?.discipline == 'svt'
-              ? '🔬 Laboratoire Virtuel & 3D'
-              : '🌟 Expérience 3D Interactive',
-          style: const TextStyle(fontSize: 16),
+        title: const Text(
+          '🔬 Laboratoire Virtuel & 3D',
+          style: TextStyle(fontSize: 16),
         ),
         backgroundColor: Colors.black87,
         foregroundColor: Colors.white,
@@ -82,7 +529,8 @@ class Myth3DViewerScreen extends StatelessWidget {
                       return Chip(
                         label: Text(
                           obj,
-                          style: const TextStyle(fontSize: 11, color: Colors.white),
+                          style: const TextStyle(
+                              fontSize: 11, color: Colors.white),
                         ),
                         backgroundColor: Colors.blueGrey.shade800,
                         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -135,7 +583,7 @@ class Myth3DViewerScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'Le modèle 3D dédié à cette notion est en cours de validation pédagogique. En attendant, explore les objectifs ci-dessus ou pose tes questions à ALECKSE.',
+                            'Le modèle 3D dédié à cette notion scientifique est en cours de validation. En attendant, explore les objectifs ci-dessus ou pose tes questions à ALECKSE.',
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.78),
                               fontSize: 13.5,
@@ -146,7 +594,7 @@ class Myth3DViewerScreen extends StatelessWidget {
                           const SizedBox(height: 20),
                           ElevatedButton.icon(
                             onPressed: () => context.push(
-                              '/chat?notion=${Uri.encodeComponent(notion)}',
+                              '/chat?notion=${Uri.encodeComponent(widget.notion)}',
                             ),
                             icon: const Icon(Icons.auto_awesome_rounded),
                             label: const Text('Explorer avec ALECKSE'),

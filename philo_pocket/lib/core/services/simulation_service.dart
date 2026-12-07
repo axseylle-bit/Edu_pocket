@@ -1,5 +1,8 @@
 import '../models/simulation_model.dart';
 
+/// Catalogue dédié aux simulations scientifiques (PC & SVT).
+/// Les mythes philosophiques 3D sont gérés par `PhiloMythService`
+/// et les projets philo-scientifiques par `PhiloScienceProjectService`.
 class SimulationService {
   static final SimulationService _instance = SimulationService._internal();
   factory SimulationService() => _instance;
@@ -69,46 +72,14 @@ class SimulationService {
         'Visualiser la mitose et la méiose'
       ],
     ),
-
-    // --- PHILOSOPHIE IMMERSIVE (PHILO POCKET) ---
-    ScienceSimulation(
-      id: 'sim_philo_01',
-      title: 'L\'Allégorie de la Caverne de Platon',
-      notion: 'Genèse de la philosophie : du mythe à la rationalité',
-      discipline: 'philo',
-      niveau: 'Tle',
-      description: 'Parcours immersif 3D dans la caverne : des ombres projetées sur le mur jusqu\'à la lumière éblouissante du Soleil intelligible.',
-      type: SimulationType.philosophical3D,
-      model3dUrl: null, // Modèle 3D pédagogique dédié en cours d'intégration
-      learningObjectives: [
-        'Distinguer monde sensible et monde intelligible',
-        'Comprendre le passage de l\'opinion (doxa) à la connaissance (épistémè)',
-        'Analyser le rôle politique et éducatif du philosophe'
-      ],
-    ),
-    ScienceSimulation(
-      id: 'sim_philo_02',
-      title: 'Le Mythe de Sisyphe et l\'Absurde',
-      notion: 'L\'existence et la mort',
-      discipline: 'philo',
-      niveau: 'Tle',
-      description: 'Modélisation philosophique du rocher de Sisyphe et de la révolte créatrice chez Albert Camus.',
-      type: SimulationType.philosophical3D,
-      model3dUrl: null, // Modèle 3D pédagogique dédié en cours d'intégration
-      learningObjectives: [
-        'Définir le sentiment de l\'absurde',
-        'Articuler révolte, liberté et passion',
-        'Illustrer la formule : "Il faut imaginer Sisyphe heureux"'
-      ],
-    ),
   ];
 
-  /// Vérifie si une notion bénéficie d'une simulation ou d'une animation 3D
+  /// Vérifie si une notion bénéficie d'une simulation scientifique
   static bool hasSimulation(String notion) {
     return getSimulationForNotion(notion) != null;
   }
 
-  /// Récupère la simulation associée à une notion
+  /// Récupère la simulation scientifique associée à une notion
   static ScienceSimulation? getSimulationForNotion(String notion) {
     final norm = notion.trim().toLowerCase();
     for (final sim in availableSimulations) {
@@ -118,9 +89,6 @@ class SimulationService {
       }
     }
     // Détection par mot-clé fort
-    if (norm.contains('caverne') || norm.contains('mythe') || norm.contains('rationalité')) {
-      return availableSimulations.firstWhere((s) => s.id == 'sim_philo_01');
-    }
     if (norm.contains('matière') || norm.contains('solide') || norm.contains('gaz')) {
       return availableSimulations.firstWhere((s) => s.id == 'sim_pc_01');
     }

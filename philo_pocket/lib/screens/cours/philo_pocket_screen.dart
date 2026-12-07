@@ -7,7 +7,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/models/student_level.dart';
 
 class PhiloPocketScreen extends ConsumerWidget {
-  const PhiloPocketScreen({Key? key}) : super(key: key);
+  const PhiloPocketScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -37,7 +37,7 @@ class PhiloPocketScreen extends ConsumerWidget {
               const SizedBox(height: 20),
 
               // Bento Box Layout
-              _buildBentoBox(context, tier)
+              _buildBentoBox(context, tier, studentState)
                   .animate()
                   .fade(delay: 300.ms)
                   .scale(begin: const Offset(0.95, 0.95)),
@@ -102,22 +102,17 @@ class PhiloPocketScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  ref.read(studentProvider.notifier).levelUp();
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.5), width: 2),
-                  ),
-                  child: const CircleAvatar(
-                    radius: 32,
-                    backgroundColor: Colors.white,
-                    backgroundImage: AssetImage('assets/images/logo.jpg'),
-                  ),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.5), width: 2),
+                ),
+                child: const CircleAvatar(
+                  radius: 32,
+                  backgroundColor: Colors.white,
+                  backgroundImage: AssetImage('assets/images/logo.jpg'),
                 ),
               ),
             ],
@@ -164,7 +159,11 @@ class PhiloPocketScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildBentoBox(BuildContext context, SubscriptionTier tier) {
+  Widget _buildBentoBox(
+      BuildContext context, SubscriptionTier tier, StudentState studentState) {
+    final nivLower = studentState.niveau.toLowerCase();
+    final philoNiveau =
+        (nivLower.contains('1') || nivLower.contains('prem')) ? '1ère' : 'Tle';
     return LayoutBuilder(
       builder: (context, constraints) {
         return Column(
@@ -176,12 +175,13 @@ class PhiloPocketScreen extends ConsumerWidget {
                   child: _buildBentoCard(
                     context,
                     title: 'Mes cours',
-                    subtitle: 'Programme de classe',
+                    subtitle: 'Programme de classe ($philoNiveau)',
                     icon: Icons.menu_book_rounded,
                     color: AppColors.primary,
                     gradient: AppColors.primaryGradient,
                     height: 180,
-                    onTap: () => context.push('/cours'),
+                    onTap: () => context.push(
+                        '/cours?discipline=philo&pole=philo&niveau=$philoNiveau'),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -264,7 +264,7 @@ class PhiloPocketScreen extends ConsumerWidget {
                   child: _buildBentoCard(
                     context,
                     title: 'TP & Ateliers',
-                    subtitle: 'Pratique intensive',
+                    subtitle: 'Mythes 3D & Projets Philo',
                     icon: Icons.construction_rounded,
                     color: Colors.blueGrey,
                     height: 140,

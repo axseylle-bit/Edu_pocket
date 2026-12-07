@@ -1,4 +1,6 @@
 import '../../core/services/simulation_service.dart';
+import '../../core/services/philo_myth_service.dart';
+import '../../core/services/philo_science_project_service.dart';
 import '../../core/services/course_asset_registry.dart';
 import '../auth/mobile_money_payment_modal.dart';
 import '../../core/models/quiz_model.dart';
@@ -188,9 +190,6 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Normaliser la chaîne pour éviter les problèmes d'espaces ou de majuscules
-    final normalizedNotion = widget.notion.trim().toLowerCase();
-
     // Disambiguation prioritaire selon le niveau de l'élève (ex: 5ème vs 6ème)
     final student = ref.watch(studentProvider);
     final niveau = (widget.niveau ?? student.niveau).toLowerCase();
@@ -476,51 +475,173 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         ),
                       ),
                       
-                      // Bouton d'animation 3D (visible sur les notions Ã©ligibles)
-                      if (SimulationService.hasSimulation(widget.notion) || ['mythe', 'état', 'bien', 'conscience', 'art', 'temps', 'langage']
-                          .any((k) => normalizedNotion.contains(k))) ...[
-                        const SizedBox(height: 16),
-                        Builder(
-                          builder: (context) {
-                            final tier = ref.watch(studentProvider).tier;
-                            final isConfort = tier == SubscriptionTier.confort;
-                            
-                            return SizedBox(
-                              width: double.infinity,
-                              child: ElevatedButton.icon(
-                                onPressed: isConfort ? () {
-                                  context.push(Uri(
-                                    path: '/myth-3d',
-                                    queryParameters: {'notion': widget.notion},
-                                  ).toString());
-                                } : () {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('🔒 Les animations 3D sont réservées au palier Confort.'),
-                                      backgroundColor: Colors.orange,
-                                    )
-                                  );
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: isConfort ? Colors.purple.shade700 : Colors.grey.shade400,
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(vertical: 16),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
+                      // Expériences dédiées à la notion : Mythe 3D / Projet Philo-Sciences / TP Sciences
+                      Builder(
+                        builder: (context) {
+                          final philoMyth =
+                              PhiloMythService.getMythForNotion(widget.notion);
+                          final philoProject =
+                              PhiloScienceProjectService.getProjectForNotion(
+                                  widget.notion);
+                          final scienceSim =
+                              (philoMyth == null && philoProject == null)
+                                  ? SimulationService.getSimulationForNotion(
+                                      widget.notion)
+                                  : null;
+
+                          if (philoMyth == null &&
+                              philoProject == null &&
+                              scienceSim == null) {
+                            return const SizedBox.shrink();
+                          }
+
+                          final tier = ref.watch(studentProvider).tier;
+                          final canAccessTP = tier.canAccessTP;
+
+                          void showLockedSnackBar() {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: const Text(
+                                  '🔒 Les Mythes 3D et Projets Philo-Sciences sont inclus dans le palier Aristote (Confort).',
                                 ),
-                                icon: Icon(isConfort ? Icons.view_in_ar : Icons.lock),
-                                label: Text(
-                                  isConfort ? (SimulationService.getSimulationForNotion(widget.notion)?.discipline == 'pc' ? '🧪 Lancer le TP Virtuel & 3D' : '🌟 Voir l\'animation 3D') : 'Expérience 3D & Simulation (Palier Confort)',
-                                  style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold),
+                                backgroundColor: Colors.orange.shade800,
+                                action: SnackBarAction(
+                                  label: 'Offres',
+                                  textColor: Colors.white,
+                                  onPressed: () =>
+                                      context.push('/subscription'),
                                 ),
                               ),
                             );
                           }
-                        ),
-                      ],
+
+                          return Column(
+                            children: [
+                              if (philoMyth != null) ...[
+                                const SizedBox(height: 16),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton.icon(
+                                    onPressed: canAccessTP
+                                        ? () {
+                                            context.push(Uri(
+                                              path: '/myth-3d',
+                                              queryParameters: {
+                                                'id': philoMyth.id,
+                                                'notion': widget.notion,
+                                              },
+                                            ).toString());
+                                          }
+                                        : showLockedSnackBar,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: canAccessTP
+                                          ? AppColors.aristoteViolet
+                                          : Colors.grey.shade400,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    icon: Icon(canAccessTP
+                                        ? Icons.view_in_ar_rounded
+                                        : Icons.lock),
+                                    label: Text(
+                                      canAccessTP
+                                          ? '🌌 Mythe 3D : ${philoMyth.shortTitle}'
+                                          : '🌌 Mythe 3D (Palier Aristote)',
+                                      style: const TextStyle(
+                                          fontSize: 15.5,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                              if (philoProject != null) ...[
+                                const SizedBox(height: 12),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton.icon(
+                                    onPressed: canAccessTP
+                                        ? () {
+                                            context.push(Uri(
+                                              path: '/projet-philo',
+                                              queryParameters: {
+                                                'id': philoProject.id,
+                                              },
+                                            ).toString());
+                                          }
+                                        : showLockedSnackBar,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: canAccessTP
+                                          ? AppColors.primary
+                                          : Colors.grey.shade400,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    icon: Icon(canAccessTP
+                                        ? Icons.biotech_rounded
+                                        : Icons.lock),
+                                    label: Text(
+                                      canAccessTP
+                                          ? '🧪 Projet Philo-Sciences : ${philoProject.shortTitle}'
+                                          : '🧪 Projet Philo-Sciences (Palier Aristote)',
+                                      style: const TextStyle(
+                                          fontSize: 15.5,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                              if (scienceSim != null) ...[
+                                const SizedBox(height: 16),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton.icon(
+                                    onPressed: canAccessTP
+                                        ? () {
+                                            context.push(Uri(
+                                              path: '/myth-3d',
+                                              queryParameters: {
+                                                'notion': widget.notion,
+                                              },
+                                            ).toString());
+                                          }
+                                        : showLockedSnackBar,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: canAccessTP
+                                          ? Colors.purple.shade700
+                                          : Colors.grey.shade400,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    icon: Icon(canAccessTP
+                                        ? Icons.science_rounded
+                                        : Icons.lock),
+                                    label: Text(
+                                      canAccessTP
+                                          ? '🔬 Lancer le TP Virtuel & 3D'
+                                          : 'Expérience 3D & Simulation (Palier Aristote)',
+                                      style: const TextStyle(
+                                          fontSize: 15.5,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          );
+                        },
+                      ),
                       
                       const SizedBox(height: 24),
                       

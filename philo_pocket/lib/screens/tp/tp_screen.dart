@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/student_level.dart';
 import '../../core/services/supabase_service.dart';
 
 class TpScreen extends StatefulWidget {
-  const TpScreen({Key? key}) : super(key: key);
+  const TpScreen({super.key});
 
   @override
   State<TpScreen> createState() => _TpScreenState();
@@ -12,7 +13,7 @@ class TpScreen extends StatefulWidget {
 
 class _TpScreenState extends State<TpScreen> {
   bool _isLoading = true;
-  String _tier = 'gratuit';
+  SubscriptionTier _tier = SubscriptionTier.gratuit;
 
   @override
   void initState() {
@@ -21,10 +22,10 @@ class _TpScreenState extends State<TpScreen> {
   }
 
   Future<void> _fetchTier() async {
-    final tier = await SupabaseService().getStudentSubscription();
+    final rawTier = await SupabaseService().getStudentSubscription();
     if (mounted) {
       setState(() {
-        _tier = tier;
+        _tier = SubscriptionTier.fromDbValue(rawTier);
         _isLoading = false;
       });
     }
@@ -37,7 +38,7 @@ class _TpScreenState extends State<TpScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.lock_rounded, size: 80, color: AppColors.border),
+            const Icon(Icons.lock_rounded, size: 80, color: AppColors.border),
             const SizedBox(height: 24),
             Text(
               'Contenu Premium',
@@ -48,7 +49,7 @@ class _TpScreenState extends State<TpScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Les Ateliers Pratiques et Simulateurs de Bac sont réservés aux abonnés Platon ou Aristote.',
+              'Le Théâtre des Mythes 3D, le Labo Philo-Sciences et les Ateliers Pratiques sont réservés au palier Aristote (Confort).',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
@@ -74,7 +75,7 @@ class _TpScreenState extends State<TpScreen> {
       padding: const EdgeInsets.all(24.0),
       children: [
         Text(
-          'Ateliers & Simulateurs',
+          'Ateliers & Expériences',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
@@ -82,17 +83,35 @@ class _TpScreenState extends State<TpScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Mettez en pratique vos connaissances avec ces outils interactifs.',
+          'Deux espaces dédiés : plonge dans les mythes philosophiques en 3D ou matérialise les notions par la science.',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 24),
+        _buildTpCard(
+          title: 'Théâtre des Mythes 3D',
+          description:
+              'Platon, Camus… Explore les grands mythes en 3D interactive étape par étape.',
+          icon: Icons.view_in_ar_rounded,
+          color: AppColors.aristoteViolet,
+          onTap: () => context.push('/myths-3d'),
+        ),
+        _buildTpCard(
+          title: 'Labo Philo-Sciences (Projets)',
+          description:
+              'Matérialise des notions philosophiques par des expériences scientifiques interactives et des maquettes.',
+          icon: Icons.biotech_rounded,
+          color: AppColors.primary,
+          onTap: () => context.push('/projets-philo'),
+        ),
         _buildTpCard(
           title: 'Atelier de Rédaction',
           description: 'Rédigez pas à pas avec ALECKSE qui corrige votre structure.',
           icon: Icons.edit_note_rounded,
           color: Colors.blueAccent,
           onTap: () {
-            context.push('/chat?mode=td&type=Dissertation&subject=La conscience exclut-elle l\'inconscient ?');
+            context.push(
+              '/chat?mode=td&type=Dissertation&subject=La conscience exclut-elle l\'inconscient ?',
+            );
           },
         ),
         _buildTpCard(
@@ -101,20 +120,7 @@ class _TpScreenState extends State<TpScreen> {
           icon: Icons.timer_rounded,
           color: Colors.redAccent,
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Simulateur en cours de construction...')),
-            );
-          },
-        ),
-        _buildTpCard(
-          title: 'Mythes Interactifs',
-          description: 'Plongez dans l\'Allégorie de la Caverne et autres mythes.',
-          icon: Icons.auto_awesome_rounded,
-          color: Colors.purpleAccent,
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Mythes 3D en cours de construction...')),
-            );
+            context.push('/td');
           },
         ),
       ],
@@ -185,9 +191,9 @@ class _TpScreenState extends State<TpScreen> {
         centerTitle: true,
       ),
       body: SafeArea(
-        child: _isLoading 
+        child: _isLoading
             ? const Center(child: CircularProgressIndicator())
-            : (_tier == 'gratuit' ? _buildLockedState() : _buildPremiumState()),
+            : (!_tier.canAccessTP ? _buildLockedState() : _buildPremiumState()),
       ),
     );
   }
