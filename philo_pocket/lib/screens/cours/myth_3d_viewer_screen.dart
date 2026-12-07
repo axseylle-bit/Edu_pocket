@@ -25,6 +25,7 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
   int _actIndex = 0;
   double _gygesInvisibility = 0.25;
   double _maatHeartWeight = 0.15;
+  double _erChoiceClarity = 0.75;
   bool _showExternalGlb = false;
 
   @override
@@ -120,7 +121,9 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                                 ? _gygesInvisibility
                                 : (myth.sceneType == MythSceneType.maatWeighing
                                     ? _maatHeartWeight
-                                    : null),
+                                    : (myth.sceneType == MythSceneType.erSpindle
+                                        ? _erChoiceClarity
+                                        : null)),
                           ),
                   ),
 
@@ -213,6 +216,57 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                                   onChanged: (v) {
                                     setState(() {
                                       _maatHeartWeight = v;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  if (myth.sceneType == MythSceneType.erSpindle &&
+                      !_showExternalGlb) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceDark,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: AppColors.secondary.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.cyclone_rounded,
+                              color: AppColors.secondary, size: 18),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _erChoiceClarity >= 0.5
+                                      ? 'Discernement du choix : Lucidité rationnelle (${(_erChoiceClarity * 100).round()} %)'
+                                      : 'Discernement du choix : Impulsion des passions (${(_erChoiceClarity * 100).round()} %)',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Slider(
+                                  value: _erChoiceClarity,
+                                  min: 0.0,
+                                  max: 1.0,
+                                  activeColor: AppColors.secondary,
+                                  onChanged: (v) {
+                                    setState(() {
+                                      _erChoiceClarity = v;
                                     });
                                   },
                                 ),

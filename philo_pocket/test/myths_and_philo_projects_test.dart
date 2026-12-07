@@ -12,8 +12,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Mythes 3D & Labo Philo-Sciences — Services & Paliers', () {
-    test('PhiloMythService contient les 7 mythes et résout les notions officielles', () {
-      expect(PhiloMythService.catalog.length, 7);
+    test('PhiloMythService contient les 10 mythes et résout les notions officielles', () {
+      expect(PhiloMythService.catalog.length, 10);
       for (final myth in PhiloMythService.catalog) {
         expect(myth.acts, isNotEmpty, reason: 'Actes manquants pour ${myth.id}');
         expect(myth.notions, isNotEmpty);
@@ -49,10 +49,39 @@ void main() {
         PhiloMythService.getMythForNotion("L'existence et la mort")?.id,
         'myth_sisyphe',
       );
+      expect(
+        PhiloMythService.getMythForNotion("L'ethnie et la nation")?.id,
+        'myth_mvett_engong',
+      );
+      expect(
+        PhiloMythService.getMythForNotion('La violence')?.id,
+        'myth_mvett_engong',
+      );
+      expect(
+        PhiloMythService.getMythForNotion('La liberté')?.id,
+        'myth_er',
+      );
+      expect(
+        PhiloMythService.getMythForNotion('La citoyenneté')?.id,
+        'myth_er',
+      );
+      expect(
+        PhiloMythService.getMythForNotion('Le langage')?.id,
+        'myth_anansi',
+      );
+      expect(
+        PhiloMythService.getMythForNotion('Les médias')?.id,
+        'myth_anansi',
+      );
+      // Non-régression : 'La vérité' doit rester sur la Caverne (jamais collision avec 'er')
+      expect(
+        PhiloMythService.getMythForNotion('La vérité')?.id,
+        'myth_caverne',
+      );
     });
 
-    test('PhiloScienceProjectService contient 4 projets complets et résout les notions', () {
-      expect(PhiloScienceProjectService.catalog.length, 4);
+    test('PhiloScienceProjectService contient 6 projets complets et résout les notions', () {
+      expect(PhiloScienceProjectService.catalog.length, 6);
       for (final project in PhiloScienceProjectService.catalog) {
         expect(project.materials, isNotEmpty);
         expect(project.protocolSteps, isNotEmpty);
@@ -78,6 +107,24 @@ void main() {
             ?.id,
         'proj_entropie_temps',
       );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('La démonstration')?.id,
+        'proj_boole_logique',
+      );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('La logique')?.id,
+        'proj_boole_logique',
+      );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('Les sciences du vivant')
+            ?.id,
+        'proj_vivant_bioethique',
+      );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion("La nature et l'écologie")
+            ?.id,
+        'proj_vivant_bioethique',
+      );
     });
 
     test('SubscriptionTier.canAccessTP réserve les TP au palier Aristote (Confort)', () {
@@ -88,7 +135,7 @@ void main() {
   });
 
   group('Mythes 3D & Labo Philo-Sciences — Widgets', () {
-    testWidgets('Myths3DHubScreen affiche les 7 mythes', (tester) async {
+    testWidgets('Myths3DHubScreen affiche les 10 mythes', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Myths3DHubScreen(),
@@ -106,6 +153,9 @@ void main() {
         'Le Malin Génie de Descartes',
         'La Pesée du Cœur devant Maât',
         'Le Mythe de Sisyphe',
+        "L'Épopée du Mvett : les Immortels d'Engong",
+        "Le Mythe d'Er le Pamphylien",
+        "Anansi et le Coffre d'Or des Histoires",
       ]) {
         await tester.scrollUntilVisible(
           find.text(title),
@@ -116,12 +166,15 @@ void main() {
       }
     });
 
-    testWidgets('Myth3DViewerScreen rend Prométhée, Androgyne, Malin Génie et Pesée du Cœur', (tester) async {
+    testWidgets('Myth3DViewerScreen rend Prométhée, Androgyne, Malin Génie, Pesée du Cœur, Mvett, Er et Anansi', (tester) async {
       for (final entry in const [
         ('myth_promethee', "L'art et la technique", "Acte I · L'Oubli d'Épiméthée"),
         ('myth_androgyne', 'Autrui', "Acte I · L'Être Sphérique Originel"),
         ('myth_malin_genie', 'Le rêve et la réalité', "Acte I · L'Illusion des Sens et du Rêve"),
         ('myth_pesee_coeur', 'La conscience et la dignité', 'Acte I · La Salle des Deux Maât'),
+        ('myth_mvett_engong', "L'ethnie et la nation", 'Acte I · La Harpe-Luth et le Brasier Sacré'),
+        ('myth_er', 'La liberté', "Acte I · Le Réveil d'Er et la Prairie Céleste"),
+        ('myth_anansi', 'Le langage', "Acte I · Le Monde Silencieux et le Coffre d'Onyame"),
       ]) {
         await tester.pumpWidget(
           MaterialApp(
@@ -135,6 +188,9 @@ void main() {
         expect(find.text(entry.$3), findsOneWidget);
         if (entry.$1 == 'myth_pesee_coeur') {
           expect(find.text('Poids moral du cœur (Ib) : Équilibre Maât'), findsOneWidget);
+        }
+        if (entry.$1 == 'myth_er') {
+          expect(find.text('Discernement du choix : Lucidité rationnelle (75 %)'), findsOneWidget);
         }
       }
     });
@@ -161,7 +217,38 @@ void main() {
       );
     });
 
-    testWidgets('PhiloProjectsScreen affiche les 4 projets philo-scientifiques', (tester) async {
+    testWidgets('Myth3DViewerScreen change les actes du Mvett d’Engong', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Myth3DViewerScreen(
+            notion: "L'ethnie et la nation",
+            mythId: 'myth_mvett_engong',
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(
+        find.text('Acte I · La Harpe-Luth et le Brasier Sacré'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Acte 2'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find.text("Acte II · La Citadelle de Fer d'Engong face à Oku"),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Acte 3'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find.text("Acte III · La Maîtrise de l'Esprit et l'Unité"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('PhiloProjectsScreen affiche les 6 projets philo-scientifiques', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectsScreen(),
@@ -172,26 +259,20 @@ void main() {
       expect(find.text('Labo Philo-Sciences'), findsOneWidget);
       expect(find.text("Mesurer l'Illusion : Perception vs Raison"), findsOneWidget);
 
-      await tester.scrollUntilVisible(
-        find.text('Le Double Pendule : Déterminisme et Liberté'),
-        300.0,
-        scrollable: find.byType(Scrollable),
-      );
-      expect(find.text('Le Double Pendule : Déterminisme et Liberté'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('La Chute des Corps : Preuve et Falsifiabilité'),
-        300.0,
-        scrollable: find.byType(Scrollable),
-      );
-      expect(find.text('La Chute des Corps : Preuve et Falsifiabilité'), findsOneWidget);
-
-      await tester.scrollUntilVisible(
-        find.text('Flèche Thermodynamique vs Durée Vécue'),
-        300.0,
-        scrollable: find.byType(Scrollable),
-      );
-      expect(find.text('Flèche Thermodynamique vs Durée Vécue'), findsOneWidget);
+      for (final title in [
+        'Le Double Pendule : Déterminisme et Liberté',
+        'La Chute des Corps : Preuve et Falsifiabilité',
+        'Flèche Thermodynamique vs Durée Vécue',
+        'Les Lois de la Pensée : Calcul Logique de Boole',
+        'Homéostasie & Génome : Comprendre le Vivant',
+      ]) {
+        await tester.scrollUntilVisible(
+          find.text(title),
+          300.0,
+          scrollable: find.byType(Scrollable),
+        );
+        expect(find.text(title), findsOneWidget);
+      }
     });
 
     testWidgets('PhiloProjectDetailScreen affiche le labo Müller-Lyer et le protocole', (tester) async {
@@ -235,6 +316,98 @@ void main() {
         scrollable: find.byType(Scrollable),
       );
       expect(find.text('Lâcher les corps'), findsOneWidget);
+    });
+
+    testWidgets('PhiloProjectDetailScreen affiche le labo Boole et le protocole', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: PhiloProjectDetailScreen(
+            projectId: 'proj_boole_logique',
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      await tester.scrollUntilVisible(
+        find.text('NON-CONTRADICTION (P ∧ ¬P)'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('ET (P ∧ Q)'), findsOneWidget);
+      expect(find.text('NON-CONTRADICTION (P ∧ ¬P)'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('NON-CONTRADICTION (P ∧ ¬P)'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('NON-CONTRADICTION (P ∧ ¬P)'));
+      await tester.pump(const Duration(milliseconds: 150));
+
+      await tester.scrollUntilVisible(
+        find.text('Boole : x(1 - x) = 1 × 0 = 0'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Boole : x(1 - x) = 1 × 0 = 0'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Matérialiser en Classe ou à la Maison'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Matérialiser en Classe ou à la Maison'), findsOneWidget);
+    });
+
+    testWidgets('PhiloProjectDetailScreen affiche le labo Vivant & Bioéthique et le protocole', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: PhiloProjectDetailScreen(
+            projectId: 'proj_vivant_bioethique',
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      await tester.scrollUntilVisible(
+        find.text('Édition non encadrée'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Thérapie ciblée (soin)'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Édition non encadrée'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Édition non encadrée'));
+      await tester.pump(const Duration(milliseconds: 150));
+
+      await tester.scrollUntilVisible(
+        find.textContaining('Alerte pléiotropie'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.textContaining('Alerte pléiotropie'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Thérapie ciblée (soin)'),
+        -250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      await tester.ensureVisible(find.text('Thérapie ciblée (soin)'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Thérapie ciblée (soin)'));
+      await tester.pump(const Duration(milliseconds: 150));
+
+      await tester.scrollUntilVisible(
+        find.textContaining('fin en soi (Kant)'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.textContaining('fin en soi (Kant)'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Matérialiser en Classe ou à la Maison'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Matérialiser en Classe ou à la Maison'), findsOneWidget);
     });
   });
 }

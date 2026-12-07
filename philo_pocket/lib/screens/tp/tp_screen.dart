@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/student_level.dart';
+import '../../core/services/philo_myth_service.dart';
+import '../../core/services/philo_science_project_service.dart';
 import '../../core/services/supabase_service.dart';
 
 class TpScreen extends StatefulWidget {
@@ -90,7 +92,7 @@ class _TpScreenState extends State<TpScreen> {
         _buildTpCard(
           title: 'Théâtre des Mythes 3D',
           description:
-              'Platon, Camus… Explore les grands mythes en 3D interactive étape par étape.',
+              'Platon, Mvett, Maât, Anansi, Camus… Explore ${PhiloMythService.catalog.length} grands mythes en 3D interactive étape par étape.',
           icon: Icons.view_in_ar_rounded,
           color: AppColors.aristoteViolet,
           onTap: () => context.push('/myths-3d'),
@@ -98,7 +100,7 @@ class _TpScreenState extends State<TpScreen> {
         _buildTpCard(
           title: 'Labo Philo-Sciences (Projets)',
           description:
-              'Matérialise des notions philosophiques par des expériences scientifiques interactives et des maquettes.',
+              'Matérialise ${PhiloScienceProjectService.catalog.length} notions clés par des expériences scientifiques interactives et des maquettes.',
           icon: Icons.biotech_rounded,
           color: AppColors.primary,
           onTap: () => context.push('/projets-philo'),

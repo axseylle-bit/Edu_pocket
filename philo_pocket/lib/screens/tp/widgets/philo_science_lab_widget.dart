@@ -22,6 +22,10 @@ class PhiloScienceLabWidget extends StatelessWidget {
         return const _GalileoFalsificationLab();
       case PhiloLabExperimentType.entropyAndTime:
         return const _EntropyAndDurationLab();
+      case PhiloLabExperimentType.booleanLogic:
+        return const _BooleanLogicLab();
+      case PhiloLabExperimentType.livingHomeostasis:
+        return const _LivingHomeostasisLab();
     }
   }
 }
@@ -1138,4 +1142,618 @@ class _EntropyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _EntropyPainter oldDelegate) => true;
+}
+
+// ============================================================================
+// 5. LABO LOGIQUE DE BOOLE (0, 1 ET NON-CONTRADICTION)
+// ============================================================================
+enum _BooleanGateType { andGate, orGate, impliesGate, nonContradiction }
+
+class _BooleanLogicLab extends StatefulWidget {
+  const _BooleanLogicLab();
+
+  @override
+  State<_BooleanLogicLab> createState() => _BooleanLogicLabState();
+}
+
+class _BooleanLogicLabState extends State<_BooleanLogicLab> {
+  _BooleanGateType _gate = _BooleanGateType.andGate;
+  bool _p = true;
+  bool _q = false;
+
+  bool get _effectiveQ =>
+      _gate == _BooleanGateType.nonContradiction ? !_p : _q;
+
+  bool _eval(bool p, bool q) {
+    switch (_gate) {
+      case _BooleanGateType.andGate:
+        return p && q;
+      case _BooleanGateType.orGate:
+        return p || q;
+      case _BooleanGateType.impliesGate:
+        return !p || q;
+      case _BooleanGateType.nonContradiction:
+        return p && !p;
+    }
+  }
+
+  String _gateLabel(_BooleanGateType g) {
+    switch (g) {
+      case _BooleanGateType.andGate:
+        return 'ET (P ∧ Q)';
+      case _BooleanGateType.orGate:
+        return 'OU (P ∨ Q)';
+      case _BooleanGateType.impliesGate:
+        return 'IMPLIQUE (P ⇒ Q)';
+      case _BooleanGateType.nonContradiction:
+        return 'NON-CONTRADICTION (P ∧ ¬P)';
+    }
+  }
+
+  String get _algebraFormula {
+    switch (_gate) {
+      case _BooleanGateType.andGate:
+        return 'Boole : x · y = ${_p ? 1 : 0} × ${_q ? 1 : 0} = ${_eval(_p, _q) ? 1 : 0}';
+      case _BooleanGateType.orGate:
+        return 'Boole : x + y - xy = ${_eval(_p, _q) ? 1 : 0}';
+      case _BooleanGateType.impliesGate:
+        return 'Boole : 1 - x(1 - y) = ${_eval(_p, _q) ? 1 : 0}';
+      case _BooleanGateType.nonContradiction:
+        return 'Boole : x(1 - x) = ${_p ? 1 : 0} × ${_effectiveQ ? 1 : 0} = 0';
+    }
+  }
+
+  String get _diagnostic {
+    switch (_gate) {
+      case _BooleanGateType.andGate:
+        return _eval(_p, _q)
+            ? 'Les deux prémisses sont vraies (1) : la conjonction est vraie (1).'
+            : 'Il suffit d’une prémisse fausse (0) pour que la conjonction échoue (0).';
+      case _BooleanGateType.orGate:
+        return _eval(_p, _q)
+            ? 'Au moins une prémisse est vraie (1) : la disjonction vaut 1.'
+            : 'Les deux prémisses sont fausses (0) : la sortie reste à 0.';
+      case _BooleanGateType.impliesGate:
+        return (_p && !_q)
+            ? 'Une prémisse vraie (1) ne peut pas mener légitimement à une conclusion fausse (0) : l’implication est rompue (0).'
+            : 'Règle de déduction valide (1) : l’implication respecte la cohérence logique.';
+      case _BooleanGateType.nonContradiction:
+        return 'Quel que soit P, x(1 - x) = 0 : selon Aristote et Boole, une proposition ne peut être vraie et fausse en même temps.';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isNonContra = _gate == _BooleanGateType.nonContradiction;
+    final output = _eval(_p, _effectiveQ);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Choisis un opérateur logique, bascule les propositions P et Q entre Faux (0) et Vrai (1), puis observe le circuit algébrique de Boole.',
+          style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.4),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            for (final g in _BooleanGateType.values)
+              ChoiceChip(
+                label: Text(_gateLabel(g),
+                    style: const TextStyle(fontSize: 11.5)),
+                selected: _gate == g,
+                selectedColor: AppColors.primary,
+                labelStyle: TextStyle(
+                  color: _gate == g ? Colors.white : AppColors.textDark,
+                  fontWeight: FontWeight.w600,
+                ),
+                onSelected: (_) => setState(() => _gate = g),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          height: 155,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: const Color(0xFF0F172A),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: CustomPaint(
+            painter: _BooleanGatePainter(
+              p: _p,
+              q: _effectiveQ,
+              output: output,
+              secondLabel: isNonContra ? '¬P' : 'Q',
+              gateSymbol: _gate == _BooleanGateType.andGate
+                  ? 'AND'
+                  : (_gate == _BooleanGateType.orGate
+                      ? 'OR'
+                      : (_gate == _BooleanGateType.impliesGate ? 'P⇒Q' : 'x(1-x)')),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: SwitchListTile.adaptive(
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                title: Text('P = ${_p ? "1 (Vrai)" : "0 (Faux)"}',
+                    style: const TextStyle(
+                        fontSize: 12.5, fontWeight: FontWeight.bold)),
+                value: _p,
+                activeTrackColor: AppColors.primary,
+                onChanged: (v) => setState(() => _p = v),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: SwitchListTile.adaptive(
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                title: Text(
+                  isNonContra
+                      ? '¬P = ${_effectiveQ ? "1" : "0"}'
+                      : 'Q = ${_q ? "1 (Vrai)" : "0 (Faux)"}',
+                  style: const TextStyle(
+                      fontSize: 12.5, fontWeight: FontWeight.bold),
+                ),
+                value: _effectiveQ,
+                activeTrackColor: AppColors.primary,
+                onChanged:
+                    isNonContra ? null : (v) => setState(() => _q = v),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: (output ? AppColors.success : AppColors.secondary)
+                .withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+                color: output ? AppColors.success : AppColors.secondary),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _algebraFormula,
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, fontSize: 13.5),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _diagnostic,
+                style: const TextStyle(fontSize: 12.5, height: 1.4),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BooleanGatePainter extends CustomPainter {
+  final bool p;
+  final bool q;
+  final bool output;
+  final String secondLabel;
+  final String gateSymbol;
+
+  _BooleanGatePainter({
+    required this.p,
+    required this.q,
+    required this.output,
+    required this.secondLabel,
+    required this.gateSymbol,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cy = size.height * 0.5;
+    final yP = size.height * 0.3;
+    final yQ = size.height * 0.7;
+    final gateRect = Rect.fromCenter(
+      center: Offset(size.width * 0.52, cy),
+      width: 96,
+      height: 66,
+    );
+
+    void drawWire(Offset a, Offset b, bool active) {
+      canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..color = active ? const Color(0xFF10B981) : const Color(0xFF475569)
+          ..strokeWidth = active ? 3.5 : 2.2
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+
+    drawWire(Offset(42, yP), Offset(gateRect.left, yP), p);
+    drawWire(Offset(42, yQ), Offset(gateRect.left, yQ), q);
+    drawWire(Offset(gateRect.right, cy), Offset(size.width - 52, cy), output);
+
+    void drawNode(Offset pos, String label, bool active) {
+      canvas.drawCircle(
+        pos,
+        14,
+        Paint()
+          ..color =
+              active ? const Color(0xFF10B981) : const Color(0xFF1E293B),
+      );
+      canvas.drawCircle(
+        pos,
+        14,
+        Paint()
+          ..color = active ? const Color(0xFFA7F3D0) : Colors.white24
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
+      final tp = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: const TextStyle(
+              color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, pos - Offset(tp.width / 2, tp.height / 2));
+    }
+
+    drawNode(Offset(32, yP), 'P:${p ? 1 : 0}', p);
+    drawNode(Offset(32, yQ), '$secondLabel:${q ? 1 : 0}', q);
+
+    // Boîtier de la porte
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(gateRect, const Radius.circular(14)),
+      Paint()..color = const Color(0xFF1E293B),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(gateRect, const Radius.circular(14)),
+      Paint()
+        ..color = AppColors.secondary.withValues(alpha: 0.7)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6,
+    );
+    final gateTp = TextPainter(
+      text: TextSpan(
+        text: gateSymbol,
+        style: const TextStyle(
+          color: AppColors.secondary,
+          fontSize: 13,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    gateTp.paint(
+      canvas,
+      gateRect.center - Offset(gateTp.width / 2, gateTp.height / 2),
+    );
+
+    // Lampe de sortie
+    final lampPos = Offset(size.width - 36, cy);
+    if (output) {
+      canvas.drawCircle(
+        lampPos,
+        24,
+        Paint()
+          ..color = const Color(0xFFFBBF24).withValues(alpha: 0.25),
+      );
+    }
+    canvas.drawCircle(
+      lampPos,
+      15,
+      Paint()
+        ..color =
+            output ? const Color(0xFFF59E0B) : const Color(0xFF334155),
+    );
+    final outTp = TextPainter(
+      text: TextSpan(
+        text: output ? '1' : '0',
+        style: const TextStyle(
+            color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    outTp.paint(canvas, lampPos - Offset(outTp.width / 2, outTp.height / 2));
+  }
+
+  @override
+  bool shouldRepaint(covariant _BooleanGatePainter oldDelegate) =>
+      oldDelegate.p != p ||
+      oldDelegate.q != q ||
+      oldDelegate.output != output ||
+      oldDelegate.secondLabel != secondLabel ||
+      oldDelegate.gateSymbol != gateSymbol;
+}
+
+// ============================================================================
+// 6. LABO VIVANT & BIOÉTHIQUE (HOMÉOSTASIE & PLÉIOTROPIE)
+// ============================================================================
+enum _BioInterventionMode { naturalRegulation, targetedTherapy, uncheckedEditing }
+
+class _LivingHomeostasisLab extends StatefulWidget {
+  const _LivingHomeostasisLab();
+
+  @override
+  State<_LivingHomeostasisLab> createState() => _LivingHomeostasisLabState();
+}
+
+class _LivingHomeostasisLabState extends State<_LivingHomeostasisLab> {
+  _BioInterventionMode _mode = _BioInterventionMode.naturalRegulation;
+  double _stressPct = 0.25;
+
+  String _modeLabel(_BioInterventionMode mode) {
+    switch (mode) {
+      case _BioInterventionMode.naturalRegulation:
+        return 'Régulation naturelle';
+      case _BioInterventionMode.targetedTherapy:
+        return 'Thérapie ciblée (soin)';
+      case _BioInterventionMode.uncheckedEditing:
+        return 'Édition non encadrée';
+    }
+  }
+
+  double get _stabilityIndex {
+    switch (_mode) {
+      case _BioInterventionMode.naturalRegulation:
+        return (1.0 - _stressPct * 0.55).clamp(0.1, 1.0);
+      case _BioInterventionMode.targetedTherapy:
+        return (0.94 - _stressPct * 0.25).clamp(0.3, 1.0);
+      case _BioInterventionMode.uncheckedEditing:
+        return (0.48 - _stressPct * 0.38).clamp(0.05, 1.0);
+    }
+  }
+
+  String get _diagnostic {
+    switch (_mode) {
+      case _BioInterventionMode.naturalRegulation:
+        return _stressPct <= 0.45
+            ? 'L’organisme compense la perturbation grâce à ses boucles d’homéostasie (équilibre dynamique du vivant).'
+            : 'Sous stress élevé, la seule régulation spontanée atteint ses limites : une aide médicale ciblée devient légitime.';
+      case _BioInterventionMode.targetedTherapy:
+        return 'Le soin thérapeutique corrige une anomalie précise sans altérer la lignée ni violer la dignité : la personne reste une fin en soi (Kant).';
+      case _BioInterventionMode.uncheckedEditing:
+        return 'Alerte pléiotropie : modifier un gène sans garde-fou perturbe plusieurs caractères liés et expose à la dérive eugéniste.';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final stability = _stabilityIndex;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Compare la résilience d’un système vivant face au stress selon trois postures : régulation naturelle, thérapie ciblée (soin) ou édition génétique non encadrée.',
+          style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.4),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            for (final mode in _BioInterventionMode.values)
+              ChoiceChip(
+                label: Text(_modeLabel(mode),
+                    style: const TextStyle(fontSize: 11.5)),
+                selected: _mode == mode,
+                selectedColor: AppColors.primary,
+                labelStyle: TextStyle(
+                  color: _mode == mode ? Colors.white : AppColors.textDark,
+                  fontWeight: FontWeight.w600,
+                ),
+                onSelected: (_) => setState(() => _mode = mode),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          height: 165,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: const Color(0xFF0F172A),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: CustomPaint(
+            painter: _LivingHomeostasisPainter(
+              mode: _mode,
+              stressPct: _stressPct,
+              stability: stability,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            const Text(
+              'Perturbation externe :',
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+            ),
+            Expanded(
+              child: Slider(
+                value: _stressPct,
+                min: 0.0,
+                max: 1.0,
+                activeColor: AppColors.primary,
+                onChanged: (v) => setState(() => _stressPct = v),
+              ),
+            ),
+            Text(
+              '${(_stressPct * 100).round()} %',
+              style:
+                  const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: (_mode == _BioInterventionMode.uncheckedEditing
+                    ? Colors.redAccent
+                    : AppColors.success)
+                .withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: _mode == _BioInterventionMode.uncheckedEditing
+                  ? Colors.redAccent
+                  : AppColors.success,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Équilibre vital estimé : ${(stability * 100).round()} %',
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, fontSize: 13.5),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _diagnostic,
+                style: const TextStyle(fontSize: 12.5, height: 1.4),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LivingHomeostasisPainter extends CustomPainter {
+  final _BioInterventionMode mode;
+  final double stressPct;
+  final double stability;
+
+  _LivingHomeostasisPainter({
+    required this.mode,
+    required this.stressPct,
+    required this.stability,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Zone gauche : courbe d'homéostasie (bande verte de viabilité)
+    final leftWidth = size.width * 0.56;
+    final bandTop = size.height * 0.28;
+    final bandBottom = size.height * 0.72;
+    canvas.drawRect(
+      Rect.fromLTRB(12, bandTop, leftWidth - 8, bandBottom),
+      Paint()..color = const Color(0xFF10B981).withValues(alpha: 0.14),
+    );
+
+    final curvePath = Path();
+    const steps = 32;
+    final amp = (1.0 - stability) * 44.0 + 4.0;
+    for (int i = 0; i <= steps; i++) {
+      final t = i / steps;
+      final x = 14 + t * (leftWidth - 24);
+      final damping = mode == _BioInterventionMode.targetedTherapy
+          ? (1.0 - t * 0.65)
+          : (mode == _BioInterventionMode.uncheckedEditing
+              ? (0.6 + t * 0.8)
+              : (1.0 - t * 0.2));
+      final y = size.height * 0.5 + math.sin(t * math.pi * 4) * amp * damping;
+      if (i == 0) {
+        curvePath.moveTo(x, y);
+      } else {
+        curvePath.lineTo(x, y);
+      }
+    }
+    final curveColor = mode == _BioInterventionMode.uncheckedEditing
+        ? const Color(0xFFF87171)
+        : const Color(0xFF34D399);
+    canvas.drawPath(
+      curvePath,
+      Paint()
+        ..color = curveColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.6,
+    );
+
+    // Zone droite : réseau pléiotropique à 4 nœuds
+    final cx = size.width * 0.78;
+    final cy = size.height * 0.5;
+    final nodes = [
+      Offset(cx, cy - 36),
+      Offset(cx - 34, cy + 10),
+      Offset(cx + 34, cy + 10),
+      Offset(cx, cy + 44),
+    ];
+    final linkColor = mode == _BioInterventionMode.uncheckedEditing
+        ? const Color(0xFFF87171).withValues(alpha: 0.85)
+        : (mode == _BioInterventionMode.targetedTherapy
+            ? AppColors.secondary.withValues(alpha: 0.65)
+            : const Color(0xFF38BDF8).withValues(alpha: 0.55));
+    for (int i = 0; i < nodes.length; i++) {
+      for (int j = i + 1; j < nodes.length; j++) {
+        canvas.drawLine(
+          nodes[i],
+          nodes[j],
+          Paint()
+            ..color = linkColor
+            ..strokeWidth =
+                mode == _BioInterventionMode.uncheckedEditing ? 2.4 : 1.4,
+        );
+      }
+    }
+    for (int i = 0; i < nodes.length; i++) {
+      final isAffected =
+          mode == _BioInterventionMode.uncheckedEditing || i == 0;
+      canvas.drawCircle(
+        nodes[i],
+        i == 0 ? 11 : 8.5,
+        Paint()
+          ..color = isAffected && mode == _BioInterventionMode.uncheckedEditing
+              ? const Color(0xFFEF4444)
+              : (i == 0 && mode == _BioInterventionMode.targetedTherapy
+                  ? AppColors.secondary
+                  : const Color(0xFF10B981)),
+      );
+    }
+
+    void drawTag(String text, Offset pos) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: const TextStyle(color: Colors.white70, fontSize: 10.5),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, pos);
+    }
+
+    drawTag('Homéostasie', const Offset(14, 10));
+    drawTag('Pléiotropie (4 caractères)', Offset(cx - 56, 10));
+  }
+
+  @override
+  bool shouldRepaint(covariant _LivingHomeostasisPainter oldDelegate) =>
+      oldDelegate.mode != mode ||
+      oldDelegate.stressPct != stressPct ||
+      oldDelegate.stability != stability;
 }

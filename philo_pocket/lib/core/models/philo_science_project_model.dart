@@ -3,6 +3,8 @@ enum PhiloLabExperimentType {
   chaoticPendulum,
   galileoFalsification,
   entropyAndTime,
+  booleanLogic,
+  livingHomeostasis,
 }
 
 class ProjectProtocolStep {

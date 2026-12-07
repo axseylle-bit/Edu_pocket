@@ -104,6 +104,12 @@ class _MythCatalogCard extends StatelessWidget {
         return Icons.balance_rounded;
       case MythSceneType.sisyphus:
         return Icons.terrain_rounded;
+      case MythSceneType.mvettEngong:
+        return Icons.music_note_rounded;
+      case MythSceneType.erSpindle:
+        return Icons.cyclone_rounded;
+      case MythSceneType.anansiChest:
+        return Icons.auto_stories_rounded;
     }
   }
 

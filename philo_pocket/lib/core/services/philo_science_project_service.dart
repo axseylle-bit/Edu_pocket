@@ -240,6 +240,129 @@ class PhiloScienceProjectService {
       alecksePrompt:
           "Comment articuler l'irréversibilité thermodynamique de Boltzmann et la durée intérieure chez Henri Bergson et Saint Augustin pour le cours sur Le temps et la mémoire ?",
     ),
+    PhiloScienceProject(
+      id: 'proj_boole_logique',
+      title: 'Les Lois de la Pensée : Calcul Logique de Boole',
+      shortTitle: 'Logique & Boole',
+      scientificField: 'Logique mathématique & Algèbre de Boole',
+      niveau: '1ère & Tle',
+      notions: [
+        'La logique',
+        'La démonstration',
+      ],
+      keywords: [
+        'logique',
+        'démonstration',
+        'demonstration',
+        'boole',
+        'syllogisme',
+        'axiome',
+        'contradiction',
+      ],
+      philosophicalQuestion:
+          'Peut-on ramener les règles du raisonnement juste à un calcul rigoureux fondé sur le vrai (1), le faux (0) et le principe de non-contradiction ?',
+      philosophers: ['Aristote', 'Gottfried Wilhelm Leibniz', 'George Boole'],
+      scientificPrinciple:
+          "Dans Les Lois de la pensée (1854), George Boole formalise la logique d'Aristote sous forme algébrique avec deux valeurs : 0 (le Rien / Faux) et 1 (l'Univers / Vrai). La négation d'une classe x s'écrit 1 - x, et le principe de non-contradiction devient l'équation fondamentale x(1 - x) = 0.",
+      experimentType: PhiloLabExperimentType.booleanLogic,
+      materials: [
+        'Une pile plate de 4,5 V et une petite ampoule sur douille',
+        'Trois fils électriques avec pinces crocodiles',
+        'Deux interrupteurs simples montés sur une planchette de carton',
+      ],
+      protocolSteps: [
+        ProjectProtocolStep(
+          stepNumber: 1,
+          title: 'Monter les interrupteurs en série (Porte ET)',
+          instruction:
+              'Branche la pile, l’ampoule et les deux interrupteurs P et Q à la suite sur une seule boucle.',
+          observationToRecord:
+              'Vérifie que l’ampoule ne s’allume (1) que lorsque P et Q sont fermés en même temps.',
+        ),
+        ProjectProtocolStep(
+          stepNumber: 2,
+          title: 'Monter les interrupteurs en parallèle (Porte OU)',
+          instruction:
+              'Place P et Q sur deux branches parallèles menant à la même ampoule.',
+          observationToRecord:
+              'Note qu’il suffit qu’au moins un interrupteur soit fermé pour obtenir 1 en sortie.',
+        ),
+        ProjectProtocolStep(
+          stepNumber: 3,
+          title: 'Vérifier la table de vérité et la non-contradiction',
+          instruction:
+              'Teste les quatre combinaisons (0/0, 0/1, 1/0, 1/1) et compare avec un fil branché sur P et son inverse ¬P en série.',
+          observationToRecord:
+              'Constate qu’une proposition ne peut jamais être vraie et fausse en même temps : x(1 - x) = 0.',
+        ),
+      ],
+      philosophicalTakeaway:
+          "Boole réalise le rêve de Leibniz : transformer la déduction logique en un calcul universel à l'abri de l'ambiguïté des mots. Tout raisonnement valide et toute démonstration mathématique ou informatique reposent sur la cohérence formelle et le refus de la contradiction.",
+      alecksePrompt:
+          "Explique-moi comment relier l'algèbre logique de George Boole (0, 1 et x(1 - x) = 0) aux cours sur La logique et La démonstration en Terminale.",
+    ),
+    PhiloScienceProject(
+      id: 'proj_vivant_bioethique',
+      title: 'Homéostasie & Génome : Comprendre le Vivant',
+      shortTitle: 'Vivant & Bioéthique',
+      scientificField: 'Biologie cellulaire, Génétique & Bioéthique',
+      niveau: '1ère & Tle',
+      notions: [
+        'Les sciences du vivant',
+        "La nature et l'écologie",
+      ],
+      keywords: [
+        'vivant',
+        'biologie',
+        'génome',
+        'genome',
+        'écologie',
+        'ecologie',
+        'homéostasie',
+        'bioéthique',
+      ],
+      philosophicalQuestion:
+          'Jusqu’où les sciences du vivant peuvent-elles réparer ou modifier un organisme sans compromettre l’équilibre du vivant ni la dignité humaine ?',
+      philosophers: ['Emmanuel Kant', 'Jean-Jacques Rousseau', 'Claude Bernard', 'Paulin Hountondji'],
+      scientificPrinciple:
+          "Tout organisme vivant maintient son équilibre interne (homéostasie) grâce à des boucles de régulation complexes. En génétique, le phénomène de pléiotropie montre qu'un même gène commande souvent plusieurs caractères : toute intervention non ciblée peut donc déstabiliser l'ensemble du système vivant.",
+      experimentType: PhiloLabExperimentType.livingHomeostasis,
+      materials: [
+        'Six graines de haricot ou d’arachide et deux gobelets transparents',
+        'Du coton hydrophile et un peu d’eau claire',
+        'Un carnet de suivi sur 5 jours (lumière, humidité, croissance)',
+      ],
+      protocolSteps: [
+        ProjectProtocolStep(
+          stepNumber: 1,
+          title: 'Préparer deux milieux de germination',
+          instruction:
+              'Place trois graines sur du coton humide dans le gobelet témoin (lumière douce, humidité stable) et trois autres dans le second gobelet soumis à un excès d’eau ou à l’obscurité.',
+          observationToRecord:
+              'Note l’état initial des graines et la température ambiante.',
+        ),
+        ProjectProtocolStep(
+          stepNumber: 2,
+          title: 'Mesurer la réponse adaptative sur 5 jours',
+          instruction:
+              'Relève chaque jour la longueur des tiges et l’état des feuilles sans bouger le lot témoin.',
+          observationToRecord:
+              'Compare la résilience du vivant face au stress externe et l’effet d’une correction douce (retour à l’humidité normale).',
+        ),
+        ProjectProtocolStep(
+          stepNumber: 3,
+          title: 'Distinguer soin thérapeutique et altération globale',
+          instruction:
+              'Organise un débat rapide : en quoi corriger un déficit précis (soin) diffère-t-il de modifier arbitrairement l’ensemble du code génétique (eugénisme) ?',
+          observationToRecord:
+              'Rédige trois critères bioéthiques inspirés de Kant (personne comme fin en soi) et de Paulin Hountondji (savoir comme bien commun).',
+        ),
+      ],
+      philosophicalTakeaway:
+          "Les sciences du vivant révèlent un organisme autorégulé mais interdépendant. Comme le rappellent Kant et Paulin Hountondji, réparer une maladie respecte la dignité et la perfectibilité humaines, tandis que programmer l'être humain sans garde-fous bioéthiques brise l'égalité de l'espèce.",
+      alecksePrompt:
+          "Aide-moi à relier l'homéostasie, la pléiotropie génétique et la distinction entre soin thérapeutique et eugénisme pour une dissertation sur Les sciences du vivant.",
+    ),
   ];
 
   static PhiloScienceProject? getById(String? id) {

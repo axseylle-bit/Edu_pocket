@@ -17,6 +17,10 @@ class PhiloProjectsScreen extends StatelessWidget {
         return Icons.science_rounded;
       case PhiloLabExperimentType.entropyAndTime:
         return Icons.hourglass_bottom_rounded;
+      case PhiloLabExperimentType.booleanLogic:
+        return Icons.memory_rounded;
+      case PhiloLabExperimentType.livingHomeostasis:
+        return Icons.eco_rounded;
     }
   }
 

@@ -6,6 +6,9 @@ enum MythSceneType {
   evilDemon,
   maatWeighing,
   sisyphus,
+  mvettEngong,
+  erSpindle,
+  anansiChest,
 }
 
 class MythAct {

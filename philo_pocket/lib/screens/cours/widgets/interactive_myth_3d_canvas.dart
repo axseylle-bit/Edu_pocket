@@ -511,6 +511,12 @@ class _MythScene3DPainter extends CustomPainter {
         _paintMaatWeighing(canvas, size);
       case MythSceneType.sisyphus:
         _paintSisyphus(canvas, size);
+      case MythSceneType.mvettEngong:
+        _paintMvettEngong(canvas, size);
+      case MythSceneType.erSpindle:
+        _paintErSpindle(canvas, size);
+      case MythSceneType.anansiChest:
+        _paintAnansiChest(canvas, size);
     }
   }
 
@@ -1739,6 +1745,542 @@ class _MythScene3DPainter extends CustomPainter {
       const _Vec3(0, 1.42, 0),
       isBalanced ? 'Équilibre (Maât)' : 'Déséquilibre',
       highlighted: isBalanced,
+    );
+  }
+
+  // =========================================================================
+  // SCÈNE 8 : L'ÉPOPÉE DU MVETT (LES IMMORTELS D'ENGONG)
+  // =========================================================================
+  void _paintMvettEngong(Canvas canvas, Size size) {
+    final firePulse = 0.85 + 0.15 * math.sin(time * math.pi * 6);
+    final chordWave = math.sin(time * math.pi * 4) * 0.04;
+
+    // 1. Sol circulaire du corps de garde équatorial
+    final floorPts = <_Vec3>[];
+    for (int i = 0; i < 14; i++) {
+      final a = 2 * math.pi * i / 14;
+      floorPts.add(_Vec3(math.cos(a) * 2.5, -1.0, math.sin(a) * 2.0));
+    }
+    _drawPoly3D(
+      canvas,
+      size,
+      floorPts,
+      const Color(0xFF1B1928),
+      stroke: AppColors.secondary.withValues(alpha: 0.22),
+    );
+
+    // 2. Citadelle de Fer d'Engong à l'arrière-plan (3 tours rayonnantes)
+    final ironGlow = Color.lerp(
+      const Color(0xFF334155),
+      const Color(0xFFF59E0B),
+      progress >= 0.35 ? 0.35 : 0.12,
+    )!;
+    final citadelFaces = <_Face3D>[];
+    for (final towerSpec in const [
+      (x: -1.35, h: 1.45, w: 0.28),
+      (x: 0.0, h: 1.95, w: 0.36),
+      (x: 1.35, h: 1.45, w: 0.28),
+    ]) {
+      final x = towerSpec.x;
+      final h = towerSpec.h;
+      final w = towerSpec.w;
+      const z = -1.35;
+      citadelFaces.addAll([
+        _Face3D(
+          [
+            _Vec3(x - w, -1.0, z + w),
+            _Vec3(x + w, -1.0, z + w),
+            _Vec3(x + w, -1.0 + h, z + w),
+            _Vec3(x - w, -1.0 + h, z + w),
+          ],
+          ironGlow,
+          stroke: AppColors.secondary.withValues(alpha: 0.45),
+        ),
+        _Face3D(
+          [
+            _Vec3(x + w, -1.0, z + w),
+            _Vec3(x + w, -1.0, z - w),
+            _Vec3(x + w, -1.0 + h, z - w),
+            _Vec3(x + w, -1.0 + h, z + w),
+          ],
+          const Color(0xFF1E293B),
+          stroke: AppColors.secondary.withValues(alpha: 0.3),
+        ),
+        _Face3D(
+          [
+            _Vec3(x - w, -1.0 + h, z + w),
+            _Vec3(x + w, -1.0 + h, z + w),
+            _Vec3(x, -1.0 + h + 0.38, z),
+          ],
+          AppColors.secondary.withValues(alpha: 0.78),
+        ),
+      ]);
+    }
+    _drawSortedFaces(
+      canvas,
+      size,
+      citadelFaces,
+      const _Vec3(0.4, 0.7, 0.6).normalized(),
+    );
+
+    // 3. Brasier sacré central
+    const fireCenter = _Vec3(-0.7, -0.82, 0.45);
+    final fireProj = _project(fireCenter, size);
+    if (fireProj != null) {
+      canvas.drawCircle(
+        fireProj.offset,
+        36 * zoom * firePulse,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              const Color(0xFFF59E0B).withValues(alpha: 0.55 * firePulse),
+              const Color(0xFFEF4444).withValues(alpha: 0.2),
+              Colors.transparent,
+            ],
+          ).createShader(
+            Rect.fromCircle(center: fireProj.offset, radius: 38 * zoom),
+          ),
+      );
+    }
+    _drawPoly3D(
+      canvas,
+      size,
+      [
+        fireCenter + const _Vec3(-0.22, -0.18, 0),
+        fireCenter + _Vec3(0.0, 0.45 * firePulse, 0),
+        fireCenter + const _Vec3(0.22, -0.18, 0),
+      ],
+      const Color(0xFFF97316),
+      stroke: const Color(0xFFFDE047),
+    );
+
+    // 4. Harpe-luth Mvett inclinée avec 3 calebasses dorées et 4 cordes vibrantes
+    const neckStart = _Vec3(0.35, -0.75, 0.55);
+    const neckEnd = _Vec3(1.45, 0.95, 0.25);
+    _drawLine3D(canvas, size, neckStart, neckEnd, const Color(0xFFD97706),
+        width: 5.5);
+
+    // 3 calebasses résonatrices
+    for (int i = 0; i < 3; i++) {
+      final t = 0.25 + i * 0.24;
+      final gourdPos = _Vec3(
+        neckStart.x + (neckEnd.x - neckStart.x) * t,
+        neckStart.y + (neckEnd.y - neckStart.y) * t - 0.16,
+        neckStart.z + (neckEnd.z - neckStart.z) * t + 0.08,
+      );
+      final gp = _project(gourdPos, size);
+      if (gp != null) {
+        canvas.drawCircle(
+          gp.offset,
+          (12.0 - i * 1.5) * zoom,
+          Paint()..color = const Color(0xFFB45309),
+        );
+        canvas.drawCircle(
+          gp.offset,
+          (12.0 - i * 1.5) * zoom,
+          Paint()
+            ..color = AppColors.secondary.withValues(alpha: 0.7)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.4,
+        );
+      }
+    }
+
+    // 4 cordes vibrantes + chevalet
+    const bridgePos = _Vec3(0.75, -0.25, 0.72);
+    _drawLine3D(
+      canvas,
+      size,
+      const _Vec3(0.72, -0.35, 0.45),
+      bridgePos + const _Vec3(0, 0.28, 0),
+      Colors.white70,
+      width: 2.2,
+    );
+    for (int i = 0; i < 4; i++) {
+      final offset = (i - 1.5) * 0.07;
+      final mid = _Vec3(
+        (neckStart.x + neckEnd.x) * 0.5 + chordWave * (i.isEven ? 1 : -1),
+        (neckStart.y + neckEnd.y) * 0.5 + offset,
+        (neckStart.z + neckEnd.z) * 0.5 + 0.18,
+      );
+      _drawLine3D(canvas, size, neckStart + _Vec3(0, offset, 0.04), mid,
+          const Color(0xFFFDE047),
+          width: 1.3);
+      _drawLine3D(canvas, size, mid, neckEnd + _Vec3(0, offset, 0.04),
+          const Color(0xFFFDE047),
+          width: 1.3);
+    }
+
+    // Ondes sonores d'harmonie à l'Acte III
+    if (progress >= 0.75) {
+      final ringProj = _project(bridgePos + const _Vec3(0.2, 0.3, 0), size);
+      if (ringProj != null) {
+        for (int r = 1; r <= 2; r++) {
+          final radius = ((time * 36 + r * 18) % 44 + 14) * zoom;
+          canvas.drawCircle(
+            ringProj.offset,
+            radius,
+            Paint()
+              ..color = AppColors.secondary.withValues(alpha: 0.28)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.6,
+          );
+        }
+      }
+    }
+
+    _drawLabel3D(
+      canvas,
+      size,
+      fireCenter + const _Vec3(0, -0.35, 0.2),
+      'Brasier Sacré',
+      highlighted: progress < 0.35,
+    );
+    _drawLabel3D(
+      canvas,
+      size,
+      const _Vec3(0.0, 1.5, -1.35),
+      "Citadelle d'Engong",
+      highlighted: progress >= 0.35 && progress < 0.75,
+    );
+    _drawLabel3D(
+      canvas,
+      size,
+      neckEnd + const _Vec3(0, 0.28, 0),
+      'Harpe-luth Mvett',
+      highlighted: progress >= 0.75,
+    );
+  }
+
+  // =========================================================================
+  // SCÈNE 9 : LE MYTHE D'ER LE PAMPHYLIEN (FUSEAU DE LA NÉCESSITÉ)
+  // =========================================================================
+  void _paintErSpindle(Canvas canvas, Size size) {
+    final clarity = customParam.clamp(0.0, 1.0);
+    final spinAngle = time * math.pi * 2;
+
+    // 1. Prairie astrale de l'au-delà
+    _drawPoly3D(
+      canvas,
+      size,
+      const [
+        _Vec3(-2.4, -1.1, -1.6),
+        _Vec3(2.4, -1.1, -1.6),
+        _Vec3(2.4, -1.1, 1.6),
+        _Vec3(-2.4, -1.1, 1.6),
+      ],
+      const Color(0xFF10192D),
+      stroke: const Color(0xFF38BDF8).withValues(alpha: 0.24),
+    );
+
+    // 2. Axe vertical du Fuseau de la Nécessité
+    _drawLine3D(
+      canvas,
+      size,
+      const _Vec3(0, -1.05, 0),
+      const _Vec3(0, 1.55, 0),
+      const Color(0xFFFDE047),
+      width: 4.5,
+    );
+
+    // 3. Trois sphères/anneaux concentriques cosmiques en rotation
+    final ringSpecs = [
+      (radius: 1.45, y: 0.15, tilt: 0.22, color: const Color(0xFF38BDF8)),
+      (radius: 1.02, y: 0.2, tilt: -0.26, color: AppColors.secondary),
+      (radius: 0.62, y: 0.25, tilt: 0.18, color: const Color(0xFFA78BFA)),
+    ];
+    for (int r = 0; r < ringSpecs.length; r++) {
+      final spec = ringSpecs[r];
+      final speedFactor = (r + 1) * 0.6;
+      const steps = 20;
+      _Vec3? prev;
+      for (int i = 0; i <= steps; i++) {
+        final a = 2 * math.pi * (i / steps) + spinAngle * speedFactor;
+        final pt = _Vec3(
+          math.cos(a) * spec.radius,
+          spec.y + math.sin(a) * spec.tilt,
+          math.sin(a) * spec.radius,
+        );
+        if (prev != null) {
+          _drawLine3D(
+            canvas,
+            size,
+            prev,
+            pt,
+            spec.color.withValues(alpha: progress >= 0.35 ? 0.85 : 0.45),
+            width: 2.4,
+          );
+        }
+        prev = pt;
+      }
+    }
+
+    // 4. Les Trois Moires (Lachésis, Clotho, Atropos) autour du fuseau
+    const moiraAngles = [-2.2, 0.0, 2.2];
+    const moiraLabels = ['Lachésis', 'Clotho', 'Atropos'];
+    for (int i = 0; i < 3; i++) {
+      final a = moiraAngles[i];
+      final base = _Vec3(math.cos(a) * 1.65, -1.05, math.sin(a) * 1.25);
+      final head = base + const _Vec3(0, 0.82, 0);
+      _drawLine3D(canvas, size, base, head, const Color(0xFFE2E8F0), width: 5.5);
+      final hp = _project(head + const _Vec3(0, 0.16, 0), size);
+      if (hp != null) {
+        canvas.drawCircle(
+          hp.offset,
+          6.5 * zoom,
+          Paint()..color = const Color(0xFFF8FAFC),
+        );
+      }
+      // Fil du destin reliant chaque Moire au fuseau
+      _drawLine3D(
+        canvas,
+        size,
+        head + const _Vec3(0, -0.25, 0),
+        _Vec3(0, 0.15 + i * 0.18, 0),
+        AppColors.secondary.withValues(alpha: 0.6),
+        width: 1.4,
+      );
+      if (progress >= 0.35 && progress < 0.75) {
+        _drawLabel3D(
+          canvas,
+          size,
+          base + const _Vec3(0, -0.22, 0),
+          moiraLabels[i],
+          highlighted: true,
+        );
+      }
+    }
+
+    // 5. Orbe du choix de l'Âme (trajectoire stable ou agitée selon clarity)
+    final wobble = (1.0 - clarity) * 0.25 * math.sin(time * math.pi * 8);
+    final soulPos = _Vec3(
+      math.cos(spinAngle * 0.5) * 0.88 + wobble,
+      0.92 + clarity * 0.25,
+      math.sin(spinAngle * 0.5) * 0.88 - wobble,
+    );
+    final soulProj = _project(soulPos, size);
+    if (soulProj != null) {
+      final soulColor = Color.lerp(
+        const Color(0xFFEF4444),
+        const Color(0xFF10B981),
+        clarity,
+      )!;
+      canvas.drawCircle(
+        soulProj.offset,
+        18 * zoom,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              soulColor.withValues(alpha: 0.55),
+              Colors.transparent,
+            ],
+          ).createShader(
+            Rect.fromCircle(center: soulProj.offset, radius: 20 * zoom),
+          ),
+      );
+      canvas.drawCircle(
+        soulProj.offset,
+        7.5 * zoom,
+        Paint()..color = soulColor,
+      );
+    }
+
+    _drawLabel3D(
+      canvas,
+      size,
+      const _Vec3(0, 1.72, 0),
+      'Fuseau de la Nécessité',
+      highlighted: progress >= 0.35 && progress < 0.75,
+    );
+    _drawLabel3D(
+      canvas,
+      size,
+      const _Vec3(-1.35, -1.25, 0.9),
+      'Les Trois Moires',
+      highlighted: progress < 0.35,
+    );
+    _drawLabel3D(
+      canvas,
+      size,
+      soulPos + const _Vec3(0, 0.3, 0),
+      clarity >= 0.5 ? 'Choix Lucide' : 'Choix Impulsif',
+      highlighted: progress >= 0.75,
+    );
+  }
+
+  // =========================================================================
+  // SCÈNE 10 : ANANSI ET LE COFFRE D'OR D'ONYAME
+  // =========================================================================
+  void _paintAnansiChest(Canvas canvas, Size size) {
+    final openRatio = ((progress - 0.6) / 0.4).clamp(0.0, 1.0);
+    final climbRatio = ((progress - 0.15) / 0.55).clamp(0.0, 1.0);
+
+    // 1. Sol forestier terrestre
+    _drawPoly3D(
+      canvas,
+      size,
+      const [
+        _Vec3(-2.3, -1.15, -1.3),
+        _Vec3(2.3, -1.15, -1.3),
+        _Vec3(2.3, -1.15, 1.3),
+        _Vec3(-2.3, -1.15, 1.3),
+      ],
+      const Color(0xFF132A22),
+      stroke: const Color(0xFF10B981).withValues(alpha: 0.25),
+    );
+
+    // 2. Cour céleste dorée d'Onyame en hauteur
+    _drawPoly3D(
+      canvas,
+      size,
+      const [
+        _Vec3(-1.4, 0.85, -0.9),
+        _Vec3(1.4, 0.85, -0.9),
+        _Vec3(1.4, 0.85, 0.9),
+        _Vec3(-1.4, 0.85, 0.9),
+      ],
+      const Color(0xFF2D2310),
+      stroke: AppColors.secondary.withValues(alpha: 0.45),
+    );
+
+    // 3. Fil d'argent reliant la Terre au ciel d'Onyame
+    const threadBottom = _Vec3(-1.0, -1.12, 0.35);
+    const threadTop = _Vec3(-0.35, 0.88, 0.1);
+    _drawLine3D(
+      canvas,
+      size,
+      threadBottom,
+      threadTop,
+      const Color(0xFFE2E8F0),
+      width: 2.2,
+    );
+
+    // Silhouette étoilée d'Anansi gravissant le fil d'argent
+    final anansiPos = _Vec3(
+      threadBottom.x + (threadTop.x - threadBottom.x) * climbRatio,
+      threadBottom.y + (threadTop.y - threadBottom.y) * climbRatio,
+      threadBottom.z + (threadTop.z - threadBottom.z) * climbRatio,
+    );
+    for (int leg = 0; leg < 4; leg++) {
+      final angle = (leg - 1.5) * 0.55;
+      _drawLine3D(
+        canvas,
+        size,
+        anansiPos + _Vec3(-0.18, math.sin(angle) * 0.14, -0.08),
+        anansiPos + _Vec3(0.18, -math.sin(angle) * 0.14, 0.08),
+        AppColors.secondary,
+        width: 2.0,
+      );
+    }
+    final ap = _project(anansiPos, size);
+    if (ap != null) {
+      canvas.drawCircle(
+        ap.offset,
+        8.5 * zoom,
+        Paint()..color = const Color(0xFFF59E0B),
+      );
+    }
+
+    // 4. Coffre d'Or d'Onyame en facettes 3D sur la cour céleste
+    const cCenter = _Vec3(0.35, 0.88, 0.0);
+    const hw = 0.48;
+    const hh = 0.38;
+    const hd = 0.34;
+    final chestFaces = <_Face3D>[
+      // Face avant
+      _Face3D(
+        [
+          cCenter + const _Vec3(-hw, 0, hd),
+          cCenter + const _Vec3(hw, 0, hd),
+          cCenter + const _Vec3(hw, hh, hd),
+          cCenter + const _Vec3(-hw, hh, hd),
+        ],
+        const Color(0xFFD97706),
+        stroke: AppColors.secondary,
+      ),
+      // Face droite
+      _Face3D(
+        [
+          cCenter + const _Vec3(hw, 0, hd),
+          cCenter + const _Vec3(hw, 0, -hd),
+          cCenter + const _Vec3(hw, hh, -hd),
+          cCenter + const _Vec3(hw, hh, hd),
+        ],
+        const Color(0xFFB45309),
+        stroke: AppColors.secondary,
+      ),
+      // Face gauche
+      _Face3D(
+        [
+          cCenter + const _Vec3(-hw, 0, -hd),
+          cCenter + const _Vec3(-hw, 0, hd),
+          cCenter + const _Vec3(-hw, hh, hd),
+          cCenter + const _Vec3(-hw, hh, -hd),
+        ],
+        const Color(0xFFB45309),
+        stroke: AppColors.secondary,
+      ),
+      // Couvercle (pivotant vers l'arrière selon openRatio)
+      _Face3D(
+        [
+          cCenter + const _Vec3(-hw, hh, -hd),
+          cCenter + const _Vec3(hw, hh, -hd),
+          cCenter + _Vec3(hw, hh + openRatio * 0.48, -hd + (1 - openRatio) * 2 * hd),
+          cCenter + _Vec3(-hw, hh + openRatio * 0.48, -hd + (1 - openRatio) * 2 * hd),
+        ],
+        const Color(0xFFFBBF24),
+        stroke: const Color(0xFFFEF08A),
+      ),
+    ];
+    _drawSortedFaces(
+      canvas,
+      size,
+      chestFaces,
+      const _Vec3(0.4, 0.8, 0.5).normalized(),
+    );
+
+    // 5. Orbes lumineux de récits jaillissant vers la Terre à l'Acte III
+    if (openRatio > 0.05) {
+      for (int i = 0; i < 6; i++) {
+        final t = (time + i / 6) % 1.0;
+        final orbPos = _Vec3(
+          cCenter.x + math.sin(t * math.pi * 2 + i) * 0.95 * t,
+          cCenter.y + 0.35 - t * 1.95,
+          math.cos(t * math.pi * 2 + i) * 0.65 * t,
+        );
+        final op = _project(orbPos, size);
+        if (op != null) {
+          canvas.drawCircle(
+            op.offset,
+            5.0 * zoom,
+            Paint()
+              ..color = const Color(0xFFFEF08A)
+                  .withValues(alpha: (0.9 * openRatio).clamp(0.0, 1.0)),
+          );
+        }
+      }
+    }
+
+    _drawLabel3D(
+      canvas,
+      size,
+      anansiPos + const _Vec3(-0.35, 0.25, 0),
+      "Fil d'Argent",
+      highlighted: progress >= 0.35 && progress < 0.75,
+    );
+    _drawLabel3D(
+      canvas,
+      size,
+      cCenter + const _Vec3(0, 0.75, 0),
+      "Coffre d'Or d'Onyame",
+      highlighted: progress < 0.35,
+    );
+    _drawLabel3D(
+      canvas,
+      size,
+      const _Vec3(0.95, -0.85, 0.5),
+      'Parole Partagée',
+      highlighted: progress >= 0.75,
     );
   }
 

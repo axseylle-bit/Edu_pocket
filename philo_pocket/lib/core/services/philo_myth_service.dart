@@ -474,6 +474,206 @@ class PhiloMythService {
         ),
       ],
     ),
+    PhiloMyth(
+      id: 'myth_mvett_engong',
+      title: "L'Épopée du Mvett : les Immortels d'Engong",
+      shortTitle: "Le Mvett d'Engong",
+      philosopher: 'Tradition Fang-Beti-Bulu (Mvett)',
+      workTitle: "Cycle d'Engong Zok Mebeghe · Philosophie africaine",
+      niveau: '1ère & Tle',
+      notions: [
+        "L'ethnie et la nation",
+        'La violence',
+        "L'histoire",
+      ],
+      keywords: [
+        'mvett',
+        'engong',
+        'akoma mba',
+        'ethnie',
+        'nation',
+        'violence',
+        'histoire',
+      ],
+      summary:
+          "Au son de la harpe-luth Mvett, le récit épique d'Engong Zok Mebeghe interroge le dépassement de la violence guerrière par la maîtrise de l'esprit, la mémoire historique et l'unité d'une nation.",
+      sceneType: MythSceneType.mvettEngong,
+      acts: [
+        MythAct(
+          title: 'Acte I · La Harpe-Luth et le Brasier Sacré',
+          subtitle: 'La parole chantée comme mémoire collective',
+          narration:
+              'Sous le grand corps de garde éclairé par le brasier nocturne, le Maître du Mvett fait vibrer les cordes de sa harpe-luth à trois calebasses. Sa voix convoque les ancêtres et éveille le récit fondateur d’Engong Zok Mebeghe.',
+          philosophicalDecoding:
+              'L’épopée orale n’est pas un simple divertissement : elle transmet l’histoire d’un peuple et soude la communauté autour d’une mémoire partagée qui dépasse les appartenances étroites.',
+          concepts: ['Mémoire historique', 'Identité collective', 'Oralité'],
+          cameraYaw: -0.45,
+          cameraPitch: 0.24,
+          cameraZoom: 1.0,
+          sceneProgress: 0.2,
+        ),
+        MythAct(
+          title: "Acte II · La Citadelle de Fer d'Engong face à Oku",
+          subtitle: "La tentation de la violence et de l'orgueil",
+          narration:
+              'Les seigneurs d’Oku convoitent le secret du fer céleste et de l’immortalité gardé par Akoma Mba dans la citadelle d’Engong. L’affrontement semble inévitable entre guerriers avides de domination et défenseurs de la cité.',
+          philosophicalDecoding:
+              'Lorsque le désir de puissance s’affranchit de toute règle, la rivalité dégénère en violence destructrice. La force matérielle brute ne garantit ni la légitimité politique ni la paix durable.',
+          concepts: ['Violence', 'Rivalité', 'Pouvoir et légitimité'],
+          cameraYaw: 0.05,
+          cameraPitch: 0.28,
+          cameraZoom: 1.08,
+          sceneProgress: 0.6,
+        ),
+        MythAct(
+          title: "Acte III · La Maîtrise de l'Esprit et l'Unité",
+          subtitle: "De la force guerrière à la sagesse civique",
+          narration:
+              'Dans un fracas de tonnerre apaisé par le chant du Mvett, Akoma Mba rappelle que l’immortalité d’Engong ne tient pas au fer seul, mais à la maîtrise intérieure, à l’ordre juste et à la cohésion des lignages.',
+          philosophicalDecoding:
+              'Une nation véritable se construit en convertissant la force en loi juste et en reconnaissance mutuelle. La sagesse ancestrale rejoint l’exigence politique : vaincre sa propre violence pour fonder l’unité.',
+          concepts: ['Maîtrise de soi', 'Unité nationale', 'Paix civile'],
+          cameraYaw: 0.55,
+          cameraPitch: 0.24,
+          cameraZoom: 1.02,
+          sceneProgress: 1.0,
+        ),
+      ],
+    ),
+    PhiloMyth(
+      id: 'myth_er',
+      title: "Le Mythe d'Er le Pamphylien",
+      shortTitle: "Le Mythe d'Er (Platon)",
+      philosopher: 'Platon',
+      workTitle: 'La République, Livre X (614b–621d)',
+      niveau: '1ère & Tle',
+      notions: [
+        'La liberté',
+        'La citoyenneté',
+        'Le temps et la mémoire',
+      ],
+      keywords: [
+        "mythe d'er",
+        'pamphylien',
+        'moires',
+        'fuseau',
+        'nécessité',
+        'liberté',
+        'citoyenneté',
+        'libre arbitre',
+      ],
+      summary:
+          "Revenu d'entre les morts au douzième jour, le guerrier Er révèle le fuseau de la Nécessité et le choix des âmes : la responsabilité appartient à celui qui choisit, et non au destin.",
+      sceneType: MythSceneType.erSpindle,
+      acts: [
+        MythAct(
+          title: "Acte I · Le Réveil d'Er et la Prairie Céleste",
+          subtitle: "Le témoignage de l'au-delà",
+          narration:
+              'Laissé pour mort sur le champ de bataille, Er le Pamphylien s’éveille sur son bûcher au douzième jour. Son âme a traversé la prairie astrale afin de rapporter aux vivants la vérité sur le jugement et la valeur de chaque existence.',
+          philosophicalDecoding:
+              'Le récit eschatologique sert de miroir à notre vie présente : nos choix quotidiens de citoyens engagent la qualité de notre âme bien au-delà de l’instant présent.',
+          concepts: ['Mémoire et temps', 'Responsabilité', 'Examen de vie'],
+          cameraYaw: -0.45,
+          cameraPitch: 0.24,
+          cameraZoom: 1.0,
+          sceneProgress: 0.2,
+        ),
+        MythAct(
+          title: 'Acte II · Le Fuseau de la Nécessité et les Trois Moires',
+          subtitle: 'La trame du passé, du présent et de l’avenir',
+          narration:
+              'Au cœur des sphères cosmiques tourne le grand fuseau lumineux de la Nécessité. Autour de lui siègent les trois Moires : Lachésis qui chante le passé, Clotho le présent, et Atropos l’avenir irrévocable.',
+          philosophicalDecoding:
+              'Le monde obéit à des lois cosmiques et temporelles rigoureuses que nul ne peut effacer. Pourtant, l’ordre nécessaire du réel n’abolit pas la marge d’initiative de la conscience humaine.',
+          concepts: ['Nécessité', 'Temporalité', 'Ordre cosmique'],
+          cameraYaw: 0.05,
+          cameraPitch: 0.28,
+          cameraZoom: 1.08,
+          sceneProgress: 0.6,
+        ),
+        MythAct(
+          title: 'Acte III · Le Libre Choix de sa Vie',
+          subtitle: '« La responsabilité appartient à celui qui choisit »',
+          narration:
+              'Devant les âmes appelées à choisir leur prochaine condition mortelle, le héraut proclame : « La responsabilité appartient à celui qui choisit ; le dieu, lui, est innocent. » Seul celui qui a cultivé la philosophie évite les pièges du pouvoir tyrannique.',
+          philosophicalDecoding:
+              'Platon fonde ici la liberté morale et civique : nous ne pouvons rejeter nos fautes sur la fatalité ou les dieux. Éduquer sa raison est la condition même d’un choix libre et d’une citoyenneté lucide.',
+          concepts: ['Libre arbitre', 'Discernement', 'Responsabilité civique'],
+          cameraYaw: 0.55,
+          cameraPitch: 0.24,
+          cameraZoom: 1.02,
+          sceneProgress: 1.0,
+        ),
+      ],
+    ),
+    PhiloMyth(
+      id: 'myth_anansi',
+      title: "Anansi et le Coffre d'Or des Histoires",
+      shortTitle: 'Anansi et la Parole',
+      philosopher: 'Tradition Akan / Ashanti',
+      workTitle: 'Mythe sapientiel ouest-africain · Philosophie africaine',
+      niveau: '1ère & Tle',
+      notions: [
+        'Le langage',
+        'Les médias',
+        'Le développement et le progrès',
+      ],
+      keywords: [
+        'anansi',
+        'onyame',
+        'langage',
+        'médias',
+        'medias',
+        'coffre',
+        'développement',
+        'progrès',
+      ],
+      summary:
+          "Grimpant jusqu'au ciel sur un fil d'argent, l'ingénieux Anansi relève les défis du dieu Onyame par l'intelligence plutôt que par la force pour offrir les récits et la mémoire partagée à l'humanité.",
+      sceneType: MythSceneType.anansiChest,
+      acts: [
+        MythAct(
+          title: "Acte I · Le Monde Silencieux et le Coffre d'Onyame",
+          subtitle: 'Une humanité privée de récits partagés',
+          narration:
+              'Autrefois, la Terre était silencieuse et les hommes manquaient de récits pour transmettre leur expérience, car le grand dieu du ciel Onyame conservait toutes les histoires verrouillées dans un coffre d’or.',
+          philosophicalDecoding:
+              'Sans langage structuré ni vecteurs de transmission, aucune culture ni progrès cumulatif ne peut se développer : chaque génération resterait enfermée dans l’isolement du présent.',
+          concepts: ['Langage', 'Transmission culturelle', 'Silence originel'],
+          cameraYaw: -0.45,
+          cameraPitch: 0.24,
+          cameraZoom: 1.0,
+          sceneProgress: 0.2,
+        ),
+        MythAct(
+          title: "Acte II · Le Fil d'Argent et la Ruse de l'Esprit",
+          subtitle: "Le triomphe de l'intelligence sur la force brute",
+          narration:
+              'Drapé de tissu Kente, Anansi tisse un fil d’argent jusqu’aux nuages. Pour payer le prix du coffre, il capture le léopard Osebo aux dents d’ivoire et les frelons de feu non par la violence, mais par le dialogue, la ruse et l’ingéniosité.',
+          philosophicalDecoding:
+              'La parole et la technique intellectuelle permettent à l’être physiquement faible de maîtriser les forces de la nature. L’esprit inventif est le véritable moteur du progrès humain.',
+          concepts: ['Intelligence pratique', 'Technique', 'Ingéniosité'],
+          cameraYaw: 0.05,
+          cameraPitch: 0.28,
+          cameraZoom: 1.08,
+          sceneProgress: 0.6,
+        ),
+        MythAct(
+          title: "Acte III · L'Ouverture du Coffre et le Partage Universel",
+          subtitle: 'La parole et les médias comme bien commun',
+          narration:
+              'Émerveillé, Onyame ouvre le coffre d’or et confie les histoires à Anansi. Depuis ce soir-là, les récits descendent sur Terre et illuminent les veillées de toute l’humanité.',
+          philosophicalDecoding:
+              'Le savoir, le langage et les médias n’accomplissent leur vocation humaine que lorsqu’ils circulent librement comme bien commun, éveillant la pensée critique et le progrès partagé.',
+          concepts: ['Bien commun', 'Médias et partage', 'Progrès humain'],
+          cameraYaw: 0.55,
+          cameraPitch: 0.24,
+          cameraZoom: 1.02,
+          sceneProgress: 1.0,
+        ),
+      ],
+    ),
   ];
 
   static PhiloMyth? getById(String? id) {
