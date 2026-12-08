@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -5,7 +7,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'supabase_service.dart';
 import '../models/student_level.dart';
 
+/// Erreur d'échange avec ALECKSE, porteuse d'un message lisible par l'élève.
+class AleckseException implements Exception {
+  final String userMessage;
+  final String? reason;
+  final int? status;
+
+  const AleckseException(this.userMessage, {this.reason, this.status});
+
+  @override
+  String toString() => userMessage;
+}
+
 class AiService {
+  // Budget d'historique envoyé à chaque requête (le serveur élague aussi par sécurité).
+  static const int maxHistoryChars = 18000;
+  static const int maxHistoryMessages = 30;
+  static const int _maxStoredMessages = 60;
+  static const Duration requestTimeout = Duration(seconds: 50);
+
   String _systemInstruction = "";
   List<Map<String, dynamic>> _chatHistory = [];
   bool _isInitialized = false;
@@ -73,13 +93,14 @@ class AiService {
   }
 
   // Incrémenter le compteur de requêtes consommées ou synchroniser avec le serveur
-  static Future<void> incrementDailyCount({int? serverRemaining}) async {
+  static Future<void> incrementDailyCount(
+      {int? serverRemaining, int? serverLimit}) async {
     final user = Supabase.instance.client.auth.currentUser;
     if (user == null) return;
     final prefs = await SharedPreferences.getInstance();
     final key = _todayKey(user.id);
     if (serverRemaining != null) {
-      final limit = await _getDailyLimitForCurrentUser();
+      final limit = serverLimit ?? await _getDailyLimitForCurrentUser();
       final used = (limit - serverRemaining).clamp(0, limit);
       await prefs.setInt(key, used);
       return;
@@ -91,6 +112,19 @@ class AiService {
   // Initialisation du modèle (multi-disciplinaire selon le programme officiel gabonais)
   Future<void> init(String? methodologyId, String? contextText,
       {String? initialModelMessage, String? discipline, String? niveau}) async {
+    _isInitialized = false;
+    final completer = Completer<void>();
+    _initCompleter = completer;
+    try {
+      await _initInternal(methodologyId, contextText,
+          initialModelMessage: initialModelMessage, discipline: discipline);
+    } finally {
+      if (!completer.isCompleted) completer.complete();
+    }
+  }
+
+  Future<void> _initInternal(String? methodologyId, String? contextText,
+      {String? initialModelMessage, String? discipline}) async {
     
     final disc = (discipline ?? '').toLowerCase();
     String disciplineInstruction;
@@ -201,51 +235,75 @@ class AiService {
   }
 
   DateTime? _lastMessageTime;
+  Completer<void>? _initCompleter;
 
-  // Envoi d'un message à l'IA via la Supabase Edge Function
-  Future<String?> sendMessage(String message) async {
+  /// Permet aux écrans d'attendre la fin de l'initialisation avant d'envoyer.
+  bool get isInitialized => _isInitialized;
+
+  /// Historique réellement transmis : messages les plus récents dans le budget,
+  /// commençant toujours par un message de l'élève (exigé par Gemini).
+  List<Map<String, dynamic>> _historyForRequest() {
+    final selected = <Map<String, dynamic>>[];
+    var chars = 0;
+    for (var i = _chatHistory.length - 1; i >= 0; i--) {
+      final msg = _chatHistory[i];
+      final parts = (msg['parts'] as List?) ?? const [];
+      final msgChars = parts.fold<int>(
+          0, (n, p) => n + ((p is Map ? p['text'] : null)?.toString().length ?? 0));
+      if (selected.isNotEmpty &&
+          (chars + msgChars > maxHistoryChars ||
+              selected.length >= maxHistoryMessages)) {
+        break;
+      }
+      chars += msgChars;
+      selected.insert(0, msg);
+    }
+    while (selected.length > 1 && selected.first['role'] != 'user') {
+      selected.removeAt(0);
+    }
+    return selected;
+  }
+
+  void _pruneStoredHistory() {
+    if (_chatHistory.length > _maxStoredMessages) {
+      _chatHistory = _chatHistory.sublist(_chatHistory.length - _maxStoredMessages);
+    }
+  }
+
+  // Envoi d'un message à l'IA via la Supabase Edge Function.
+  // Renvoie la réponse d'ALECKSE ou lève une [AleckseException] au message lisible.
+  Future<String> sendMessage(String message) async {
     if (!_isInitialized) {
-      throw Exception("L'IA n'est pas initialisée.");
+      // Laisse une chance à une initialisation en cours (chargement de méthodologie)
+      await _initCompleter?.future.timeout(const Duration(seconds: 5),
+          onTimeout: () {});
+      if (!_isInitialized) {
+        throw const AleckseException(
+            "Je me prépare encore… Réessaie dans une seconde !",
+            reason: 'not_initialized');
+      }
     }
 
-    // 1. Contrôle du plafond quotidien de requêtes selon le palier PhiloPocket
+    // 1. Contrôle local du plafond quotidien (le serveur reste l'autorité)
     final subTierStr = await SupabaseService().getStudentSubscription();
     final tier = SubscriptionTier.fromDbValue(subTierStr);
-
-    final int dailyLimit;
-    switch (tier) {
-      case SubscriptionTier.confort:
-        dailyLimit = dailyConfortQuota;
-        break;
-      case SubscriptionTier.essentiel:
-        dailyLimit = dailyEssentielQuota;
-        break;
-      case SubscriptionTier.gratuit:
-        dailyLimit = dailyFreeQuota;
-        break;
-    }
+    final dailyLimit = switch (tier) {
+      SubscriptionTier.confort => dailyConfortQuota,
+      SubscriptionTier.essentiel => dailyEssentielQuota,
+      SubscriptionTier.gratuit => dailyFreeQuota,
+    };
 
     final usedToday = await getDailyUsedQuestions();
-
     if (usedToday >= dailyLimit) {
-      if (tier == SubscriptionTier.gratuit) {
-        return "⏳ Tu as atteint ton plafond de $dailyFreeQuota questions gratuites pour aujourd'hui avec ALECKSE.\n\n"
-            "Ton quota d'initiation sera réinitialisé demain à 00h00. Pour poser plus de questions, travailler sur les TD et approfondir tes cours, passe au Palier Essentiel (2 500 FCFA/mois) ou Confort !";
-      } else if (tier == SubscriptionTier.essentiel) {
-        return "⏳ Tu as atteint ton quota de $dailyEssentielQuota questions pour aujourd'hui sur le Palier Essentiel.\n\n"
-            "Ton quota sera réinitialisé demain dès 00h00. Pour un accès exhaustif avec résolveur avancé de problèmes et annales corrigées, découvre le Palier Confort !";
-      } else {
-        return "⏳ Tu as atteint ton plafond de sécurité de $dailyConfortQuota questions pour aujourd'hui.\n\n"
-            "Ton accès sera réinitialisé demain dès minuit. Prends le temps de relire et d'assimiler les notions travaillées aujourd'hui !";
-      }
+      throw AleckseException(_quotaMessage(tier), reason: 'daily_quota', status: 429);
     }
 
-    // 2. Protection anti-flood / rate-limiting (au moins 1.5s entre chaque question)
-    if (_lastMessageTime != null) {
-      final diff = DateTime.now().difference(_lastMessageTime!);
-      if (diff.inMilliseconds < 1500) {
-        return "Un instant, je termine d'analyser ta réflexion précédente avant de te répondre ! Prends le temps de bien relire tes arguments.";
-      }
+    // 2. Protection anti-flood (au moins 1,5 s entre chaque question)
+    if (_lastMessageTime != null &&
+        DateTime.now().difference(_lastMessageTime!).inMilliseconds < 1500) {
+      throw const AleckseException(
+          "Un instant, je termine d'analyser ta réflexion précédente avant de te répondre !",
+          reason: 'rate_limit');
     }
     _lastMessageTime = DateTime.now();
 
@@ -255,57 +313,132 @@ class AiService {
     });
 
     try {
-      final response = await Supabase.instance.client.functions.invoke(
-        'chat-gemini',
-        body: {
-          "contents": _chatHistory,
-          "systemInstruction": _systemInstruction,
-        },
-      );
-
-      if (response.status == 200) {
-        final data = response.data is Map ? response.data as Map : null;
-        final reply = data?['reply']?.toString().trim();
-        if (reply == null || reply.isEmpty) {
-          throw Exception("Réponse IA vide ou mal formée.");
-        }
-        final serverRemaining = (data?['remaining'] as num?)?.toInt();
-        _chatHistory.add({
-          "role": "model",
-          "parts": [{"text": reply}]
-        });
-
-        // Synchroniser le quota journalier consommé avec la réponse serveur
-        await incrementDailyCount(serverRemaining: serverRemaining);
-
-        return reply;
-      } else {
-        throw Exception("Erreur Edge Function: ${response.status}");
+      final result = await _invokeChat(_historyForRequest(), _systemInstruction);
+      _chatHistory.add({
+        "role": "model",
+        "parts": [{"text": result.reply}]
+      });
+      _pruneStoredHistory();
+      return result.reply;
+    } on AleckseException catch (e) {
+      _chatHistory.removeLast();
+      if (e.reason == 'daily_quota') {
+        throw AleckseException(_quotaMessage(tier), reason: e.reason, status: e.status);
       }
+      rethrow;
+    }
+  }
+
+  static String _quotaMessage(SubscriptionTier tier) {
+    switch (tier) {
+      case SubscriptionTier.gratuit:
+        return "⏳ Tu as atteint ton plafond de $dailyFreeQuota questions gratuites pour aujourd'hui avec ALECKSE.\n\n"
+            "Ton quota d'initiation sera réinitialisé demain. Pour poser plus de questions, travailler sur les TD et approfondir tes cours, passe au Palier Essentiel (2 500 FCFA/mois) ou Confort !";
+      case SubscriptionTier.essentiel:
+        return "⏳ Tu as atteint ton quota de $dailyEssentielQuota questions pour aujourd'hui sur le Palier Essentiel.\n\n"
+            "Ton quota sera réinitialisé demain. Pour un accès exhaustif, découvre le Palier Confort !";
+      case SubscriptionTier.confort:
+        return "⏳ Tu as atteint ton plafond de sécurité de $dailyConfortQuota questions pour aujourd'hui.\n\n"
+            "Ton accès sera réinitialisé demain. Prends le temps de relire et d'assimiler les notions travaillées aujourd'hui !";
+    }
+  }
+
+  /// Appel unique et robuste de la fonction `chat-gemini` :
+  /// délai maximal, nouvel essai après rafraîchissement de session (401),
+  /// et traduction de chaque code d'erreur en message clair.
+  Future<({String reply, int? remaining})> _invokeChat(
+      List<Map<String, dynamic>> contents, String systemInstruction,
+      {bool retriedAfterRefresh = false}) async {
+    try {
+      final response = await Supabase.instance.client.functions
+          .invoke(
+            'chat-gemini',
+            body: {
+              "contents": contents,
+              "systemInstruction": systemInstruction,
+            },
+          )
+          .timeout(requestTimeout);
+
+      final data = response.data is Map ? response.data as Map : null;
+      final reply = data?['reply']?.toString().trim();
+      if (response.status != 200 || reply == null || reply.isEmpty) {
+        throw AleckseException(
+            "ALECKSE n'a pas pu formuler de réponse. Reformule ta question et réessaie.",
+            reason: 'empty_reply',
+            status: response.status);
+      }
+      final remaining = (data?['remaining'] as num?)?.toInt();
+      final limit = (data?['limit'] as num?)?.toInt();
+      await incrementDailyCount(serverRemaining: remaining, serverLimit: limit);
+      return (reply: reply, remaining: remaining);
     } on FunctionException catch (fe) {
-      debugPrint("Erreur Supabase FunctionException (${fe.status}): ${fe.details}");
-      if (_chatHistory.isNotEmpty) {
-        _chatHistory.removeLast();
-      }
-      if (fe.status == 429) {
-        final details = fe.details;
-        if (details is Map && details['error'] != null) {
-          return "⏳ ${details['error']}\n\nTon quota quotidien d'échange avec ALECKSE sera renouvelé à 00h00. Pour approfondir tes devoirs sans interruption, passe au Palier Essentiel ou Confort !";
+      final details = fe.details is Map ? fe.details as Map : const {};
+      final reason = details['reason']?.toString();
+      final serverMessage = details['error']?.toString();
+      debugPrint("ALECKSE FunctionException (${fe.status}, $reason): ${fe.details}");
+
+      if (fe.status == 401 && !retriedAfterRefresh) {
+        try {
+          await Supabase.instance.client.auth.refreshSession();
+          return _invokeChat(contents, systemInstruction, retriedAfterRefresh: true);
+        } catch (_) {
+          // La session ne peut pas être renouvelée : message dédié ci-dessous.
         }
-        return "⏳ Tu as atteint ton quota quotidien de questions avec ALECKSE. Il sera renouvelé demain dès 00h00 !";
       }
-      return "ALECKSE est momentanément indisponible. Réessaie dans quelques instants.";
+
+      final String userMessage;
+      switch (fe.status) {
+        case 401:
+          userMessage =
+              "Ta session a expiré. Déconnecte-toi puis reconnecte-toi pour continuer avec ALECKSE.";
+          break;
+        case 429:
+          userMessage = reason == 'rate_limit'
+              ? "Un instant ! Laisse-moi une seconde avant ta prochaine question."
+              : "⏳ Tu as atteint ton quota quotidien de questions avec ALECKSE. Il sera renouvelé demain !";
+          break;
+        case 413:
+        case 422:
+          userMessage = serverMessage ??
+              "Ta demande ne peut pas être traitée telle quelle. Reformule-la plus brièvement.";
+          break;
+        case 504:
+          userMessage =
+              "ALECKSE met trop de temps à répondre. Réessaie dans un instant.";
+          break;
+        default:
+          userMessage = kDebugMode
+              ? "ALECKSE indisponible [HTTP ${fe.status}${reason != null ? ' · $reason' : ''}${details['upstreamStatus'] != null ? ' · Gemini ${details['upstreamStatus']}' : ''}]"
+              : "ALECKSE est momentanément indisponible. Réessaie dans quelques instants.";
+      }
+      throw AleckseException(userMessage,
+          reason: reason ?? (fe.status == 429 ? 'daily_quota' : null),
+          status: fe.status);
+    } on TimeoutException {
+      throw const AleckseException(
+          "La connexion est trop lente. Vérifie tes données mobiles (Airtel ou Moov) ou ton Wi-Fi et réessaie.",
+          reason: 'client_timeout');
+    } on AleckseException {
+      rethrow;
     } catch (e) {
       debugPrint("Erreur lors de l'appel à la fonction Supabase Edge : $e");
-      // Retirer le message utilisateur de l'historique en cas d'échec
-      if (_chatHistory.isNotEmpty) {
-        _chatHistory.removeLast();
-      }
       final errStr = e.toString().toLowerCase();
-      if (errStr.contains('socket') || errStr.contains('connection') || errStr.contains('network') || errStr.contains('host')) {
-        return "Connexion temporairement instable. Vérifie tes données mobiles (Airtel ou Moov) ou ton Wi-Fi et réessaie dans un instant.";
+      if (errStr.contains('socket') ||
+          errStr.contains('connection') ||
+          errStr.contains('network') ||
+          errStr.contains('host') ||
+          errStr.contains('failed to fetch') ||
+          errStr.contains('clientexception')) {
+        throw const AleckseException(
+            "Connexion temporairement instable. Vérifie tes données mobiles (Airtel ou Moov) ou ton Wi-Fi et réessaie dans un instant.",
+            reason: 'network');
       }
-      return "ALECKSE est momentanément indisponible pour des raisons de maintenance. Réessaie dans quelques instants.";
+      throw AleckseException(
+          kDebugMode
+              ? "ALECKSE indisponible (erreur client) : $e"
+              : "ALECKSE est momentanément indisponible. Réessaie dans quelques instants.",
+          reason: 'client_error');
     }
   }
 
@@ -380,36 +513,10 @@ $methodeText
 $grilleText
 """;
 
-    try {
-      final response = await Supabase.instance.client.functions.invoke(
-        'chat-gemini',
-        body: {
-          "contents": [
-            {
-              "role": "user",
-              "parts": [{"text": "Voici la copie de l'élève à corriger :\n\n$studentCopy"}]
-            }
-          ],
-          "systemInstruction": promptCorrecteur,
-        },
-      );
-
-      if (response.status == 200) {
-        final data = response.data is Map ? response.data as Map : null;
-        final reply = data?['reply']?.toString().trim();
-        if (reply == null || reply.isEmpty) {
-          throw Exception("Réponse IA vide ou mal formée.");
-        }
-        final serverRemaining = (data?['remaining'] as num?)?.toInt();
-        await incrementDailyCount(serverRemaining: serverRemaining);
-        return reply;
-      } else {
-        throw Exception("Erreur Edge Function: ${response.status}");
-      }
-    } catch (e) {
-      debugPrint("Erreur lors de la correction (Edge Function) : $e");
-      throw Exception("Impossible de corriger la copie via le serveur sécurisé : $e");
-    }
+    return _runTeacherRequest(
+      "Voici la copie de l'élève à corriger :\n\n$studentCopy",
+      promptCorrecteur,
+    );
   }
 
   // Fonction pour générer un corrigé type ou analyser un sujet via Edge Function
@@ -442,35 +549,19 @@ Rappel méthodologique : respecte la démarche imposée par le document ci-desso
 $methodeText
 """;
 
-    try {
-      final response = await Supabase.instance.client.functions.invoke(
-        'chat-gemini',
-        body: {
-          "contents": [
-            {
-              "role": "user",
-              "parts": [{"text": "Voici le sujet de l'épreuve à préparer :\n\n$subject"}]
-            }
-          ],
-          "systemInstruction": promptPreparation,
-        },
-      );
+    return _runTeacherRequest(
+      "Voici le sujet de l'épreuve à préparer :\n\n$subject",
+      promptPreparation,
+    );
+  }
 
-      if (response.status == 200) {
-        final data = response.data is Map ? response.data as Map : null;
-        final reply = data?['reply']?.toString().trim();
-        if (reply == null || reply.isEmpty) {
-          throw Exception("Réponse IA vide ou mal formée.");
-        }
-        final serverRemaining = (data?['remaining'] as num?)?.toInt();
-        await incrementDailyCount(serverRemaining: serverRemaining);
-        return reply;
-      } else {
-        throw Exception("Erreur Edge Function: ${response.status}");
+  Future<String> _runTeacherRequest(String userText, String instruction) async {
+    final result = await _invokeChat([
+      {
+        "role": "user",
+        "parts": [{"text": userText}]
       }
-    } catch (e) {
-      debugPrint("Erreur lors de la préparation (Edge Function) : $e");
-      throw Exception("Impossible de préparer le corrigé via le serveur sécurisé : $e");
-    }
+    ], instruction);
+    return result.reply;
   }
 }

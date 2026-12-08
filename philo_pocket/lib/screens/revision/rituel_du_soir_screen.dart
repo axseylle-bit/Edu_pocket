@@ -270,9 +270,9 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   Future<void> _sendFreeAiMessage(String text) async {
     try {
       final reply = await _aiService.sendMessage(text);
-      if (reply != null) {
-        _messages.add({'isMe': false, 'text': reply});
-      }
+      _messages.add({'isMe': false, 'text': reply});
+    } on AleckseException catch (e) {
+      _messages.add({'isMe': false, 'text': e.userMessage});
     } catch (e) {
       _messages.add({
         'isMe': false,

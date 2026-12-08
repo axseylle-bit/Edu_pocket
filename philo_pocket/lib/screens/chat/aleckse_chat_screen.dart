@@ -122,7 +122,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   }
 
   Future<void> _sendMessage() async {
-    if (_messageController.text.trim().isEmpty) return;
+    if (_isLoading || _messageController.text.trim().isEmpty) return;
 
     final question = _messageController.text;
 
@@ -136,18 +136,25 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
     _messageController.clear();
 
-    final response = await _aiService.sendMessage(question);
+    String reply;
+    try {
+      reply = await _aiService.sendMessage(question);
+    } on AleckseException catch (e) {
+      reply = e.userMessage;
+    } catch (e) {
+      debugPrint('ALECKSE chat error: $e');
+      reply =
+          "ALECKSE est momentanément indisponible. Réessaie dans quelques instants.";
+    }
 
     if (!mounted) return;
 
     setState(() {
       _isLoading = false;
-      if (response != null) {
-        _messages.add({
-          'isMe': false,
-          'text': response,
-        });
-      }
+      _messages.add({
+        'isMe': false,
+        'text': reply,
+      });
     });
   }
 
