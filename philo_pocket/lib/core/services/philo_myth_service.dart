@@ -51,6 +51,7 @@ class PhiloMythService {
           cameraPitch: 0.28,
           cameraZoom: 1.08,
           sceneProgress: 0.45,
+          sceneAssetPath: 'assets/myths/myth_caverne_acte2.jpg',
         ),
         MythAct(
           title: "Acte III · L'Ascension Escarpée",
@@ -64,6 +65,7 @@ class PhiloMythService {
           cameraPitch: 0.3,
           cameraZoom: 1.05,
           sceneProgress: 0.75,
+          sceneAssetPath: 'assets/myths/myth_caverne_acte3.jpg',
         ),
         MythAct(
           title: 'Acte IV · Le Soleil Intelligible et le Retour',
@@ -77,6 +79,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.0,
           sceneProgress: 1.0,
+          sceneAssetPath: 'assets/myths/myth_caverne_acte4.jpg',
         ),
       ],
     ),
@@ -118,6 +121,7 @@ class PhiloMythService {
           cameraPitch: 0.22,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_promethee_acte1.jpg',
         ),
         MythAct(
           title: 'Acte II · Le Vol du Feu Technique',
@@ -131,6 +135,7 @@ class PhiloMythService {
           cameraPitch: 0.28,
           cameraZoom: 1.06,
           sceneProgress: 0.6,
+          sceneAssetPath: 'assets/myths/myth_promethee_acte2.jpg',
         ),
         MythAct(
           title: 'Acte III · Le Don Politique : Pudeur et Justice',
@@ -183,6 +188,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.0,
           sceneProgress: 0.18,
+          sceneAssetPath: 'assets/myths/myth_androgyne_acte1.jpg',
         ),
         MythAct(
           title: 'Acte II · La Foudre de Zeus et la Scission',
@@ -248,6 +254,7 @@ class PhiloMythService {
           cameraPitch: 0.26,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_gyges_acte1.jpg',
         ),
         MythAct(
           title: "Acte II · L'Épreuve de l'Impunité",
@@ -313,6 +320,7 @@ class PhiloMythService {
           cameraPitch: 0.25,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_malin_genie_acte1.jpg',
         ),
         MythAct(
           title: "Acte II · L'Hypothèse du Malin Génie",
@@ -383,6 +391,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_pesee_coeur_acte1.jpg',
         ),
         MythAct(
           title: 'Acte II · Le Cœur face à la Plume de Maât',
@@ -410,6 +419,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.02,
           sceneProgress: 1.0,
+          sceneAssetPath: 'assets/myths/myth_pesee_coeur_acte3.jpg',
         ),
       ],
     ),
@@ -447,6 +457,7 @@ class PhiloMythService {
           cameraPitch: 0.26,
           cameraZoom: 1.0,
           sceneProgress: 0.25,
+          sceneAssetPath: 'assets/myths/myth_sisyphe_acte1.jpg',
         ),
         MythAct(
           title: 'Acte II · La Descente Lucide',
@@ -527,6 +538,7 @@ class PhiloMythService {
           cameraPitch: 0.28,
           cameraZoom: 1.08,
           sceneProgress: 0.6,
+          sceneAssetPath: 'assets/myths/myth_mvett_engong_acte2.jpg',
         ),
         MythAct(
           title: "Acte III · La Maîtrise de l'Esprit et l'Unité",
@@ -581,6 +593,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_er_acte1.jpg',
         ),
         MythAct(
           title: 'Acte II · Le Fuseau de la Nécessité et les Trois Moires',
@@ -648,6 +661,7 @@ class PhiloMythService {
           cameraPitch: 0.24,
           cameraZoom: 1.0,
           sceneProgress: 0.2,
+          sceneAssetPath: 'assets/myths/myth_anansi_acte1.jpg',
         ),
         MythAct(
           title: "Acte II · Le Fil d'Argent et la Ruse de l'Esprit",

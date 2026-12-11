@@ -86,6 +86,16 @@ void main() {
     test('Chaque sceneAssetPath Anime pointe vers un fichier existant', () {
       int illustratedActs = 0;
       for (final myth in PhiloMythService.catalog) {
+        expect(
+          myth.previewAssetPath,
+          isNotNull,
+          reason: 'Aperçu Anime manquant pour ${myth.id}',
+        );
+        expect(
+          File(myth.previewAssetPath!).existsSync(),
+          isTrue,
+          reason: 'Fichier aperçu manquant : ${myth.previewAssetPath}',
+        );
         for (final act in myth.acts) {
           if (act.sceneAssetPath != null) {
             illustratedActs++;
@@ -97,7 +107,13 @@ void main() {
           }
         }
       }
-      expect(illustratedActs, greaterThanOrEqualTo(3));
+      expect(illustratedActs, 17);
+
+      final caverne = PhiloMythService.getById('myth_caverne')!;
+      expect(caverne.acts.every((a) => a.sceneAssetPath != null), isTrue);
+
+      final maat = PhiloMythService.getById('myth_pesee_coeur')!;
+      expect(maat.acts.every((a) => a.sceneAssetPath != null), isTrue);
     });
 
     test('PhiloScienceProjectService contient 6 projets complets et résout les notions', () {
@@ -268,7 +284,7 @@ void main() {
       );
     });
 
-    testWidgets('Myth3DViewerScreen affiche Anime 2.5D à 360px, bascule en Schéma 3D et replie sans image', (tester) async {
+    testWidgets('Myth3DViewerScreen affiche Anime 2.5D à 360px sur tous les actes et bascule en Schéma 3D', (tester) async {
       await tester.binding.setSurfaceSize(const Size(360, 780));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -296,7 +312,11 @@ void main() {
 
       await tester.tap(find.text('Acte 2'));
       await tester.pump(const Duration(milliseconds: 200));
-      expect(find.byType(InteractiveMyth3DCanvas), findsOneWidget);
+      expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
+
+      await tester.tap(find.text('Acte 3'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
     });
 
     testWidgets('PhiloProjectsScreen affiche les 6 projets philo-scientifiques', (tester) async {

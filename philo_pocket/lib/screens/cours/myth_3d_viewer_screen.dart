@@ -44,6 +44,8 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
   Widget _buildPhiloMythExperience(BuildContext context, PhiloMyth myth) {
     final safeIndex = _actIndex.clamp(0, myth.acts.length - 1);
     final activeAct = myth.acts[safeIndex];
+    final effectiveAssetPath =
+        activeAct.sceneAssetPath ?? myth.previewAssetPath;
     final primaryNotion =
         myth.notions.isNotEmpty ? myth.notions.first : widget.notion;
 
@@ -78,7 +80,7 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
           ],
         ),
         actions: [
-          if (activeAct.sceneAssetPath != null && !_showExternalGlb)
+          if (effectiveAssetPath != null && !_showExternalGlb)
             IconButton(
               icon: Icon(
                 _showGeometric3D
@@ -131,10 +133,11 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                             autoRotate: false,
                             cameraControls: true,
                           )
-                        : (activeAct.sceneAssetPath != null && !_showGeometric3D
+                        : (effectiveAssetPath != null && !_showGeometric3D
                             ? InteractiveMythAnimeStage(
                                 sceneType: myth.sceneType,
                                 activeAct: activeAct,
+                                fallbackAssetPath: myth.previewAssetPath,
                                 customParam:
                                     myth.sceneType == MythSceneType.gygesRing
                                         ? _gygesInvisibility

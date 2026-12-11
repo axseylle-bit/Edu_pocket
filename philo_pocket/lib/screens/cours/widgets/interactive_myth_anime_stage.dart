@@ -7,12 +7,14 @@ class InteractiveMythAnimeStage extends StatefulWidget {
   final MythSceneType sceneType;
   final MythAct activeAct;
   final double? customParam;
+  final String? fallbackAssetPath;
 
   const InteractiveMythAnimeStage({
     super.key,
     required this.sceneType,
     required this.activeAct,
     this.customParam,
+    this.fallbackAssetPath,
   });
 
   @override
@@ -63,7 +65,10 @@ class _InteractiveMythAnimeStageState extends State<InteractiveMythAnimeStage>
 
   @override
   Widget build(BuildContext context) {
-    final assetPath = widget.activeAct.sceneAssetPath ?? '';
+    final assetPath =
+        widget.activeAct.sceneAssetPath ?? widget.fallbackAssetPath ?? '';
+    final isUsingFallback = widget.activeAct.sceneAssetPath == null &&
+        widget.fallbackAssetPath != null;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
@@ -81,10 +86,19 @@ class _InteractiveMythAnimeStageState extends State<InteractiveMythAnimeStage>
               animation: _loopController,
               builder: (context, child) {
                 final t = _loopController.value;
+                final actZoomBoost = isUsingFallback
+                    ? widget.activeAct.sceneProgress * 0.06
+                    : 0.0;
                 final kenBurnsScale =
-                    1.07 + 0.03 * math.sin(t * math.pi * 2);
-                final panDriftX = math.cos(t * math.pi * 2) * 8.0;
-                final panDriftY = math.sin(t * math.pi * 2) * 4.0;
+                    1.07 + actZoomBoost + 0.03 * math.sin(t * math.pi * 2);
+                final actFocusX = isUsingFallback
+                    ? widget.activeAct.cameraYaw * 18.0
+                    : 0.0;
+                final actFocusY = isUsingFallback
+                    ? (widget.activeAct.sceneProgress - 0.5) * 10.0
+                    : 0.0;
+                final panDriftX = math.cos(t * math.pi * 2) * 8.0 + actFocusX;
+                final panDriftY = math.sin(t * math.pi * 2) * 4.0 + actFocusY;
 
                 final matrix = Matrix4.identity()
                   ..setEntry(3, 2, 0.0012)
