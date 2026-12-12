@@ -292,13 +292,13 @@ class _AnimeAtmospherePainter extends CustomPainter {
       case MythSceneType.platoCave:
       case MythSceneType.prometheusFire:
       case MythSceneType.mvettEngong:
+      case MythSceneType.romulusRemus:
         return const Color(0xFFF59E0B);
       case MythSceneType.maatWeighing:
       case MythSceneType.gygesRing:
       case MythSceneType.anansiChest:
         return const Color(0xFFFDE047);
       case MythSceneType.erSpindle:
-      case MythSceneType.evilDemon:
       case MythSceneType.androgyne:
       case MythSceneType.sisyphus:
         return const Color(0xFF93C5FD);
@@ -310,12 +310,12 @@ class _AnimeAtmospherePainter extends CustomPainter {
       case MythSceneType.platoCave:
       case MythSceneType.prometheusFire:
       case MythSceneType.mvettEngong:
+      case MythSceneType.romulusRemus:
         return true;
       case MythSceneType.maatWeighing:
       case MythSceneType.gygesRing:
       case MythSceneType.anansiChest:
       case MythSceneType.erSpindle:
-      case MythSceneType.evilDemon:
       case MythSceneType.androgyne:
       case MythSceneType.sisyphus:
         return false;

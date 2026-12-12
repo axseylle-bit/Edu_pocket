@@ -98,8 +98,8 @@ class _MythCatalogCard extends StatelessWidget {
         return Icons.join_inner_rounded;
       case MythSceneType.gygesRing:
         return Icons.visibility_off_rounded;
-      case MythSceneType.evilDemon:
-        return Icons.psychology_alt_rounded;
+      case MythSceneType.romulusRemus:
+        return Icons.account_balance_rounded;
       case MythSceneType.maatWeighing:
         return Icons.balance_rounded;
       case MythSceneType.sisyphus:

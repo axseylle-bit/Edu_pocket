@@ -41,8 +41,12 @@ void main() {
         'myth_gyges',
       );
       expect(
-        PhiloMythService.getMythForNotion('Le rêve et la réalité')?.id,
-        'myth_malin_genie',
+        PhiloMythService.getMythForNotion("L'État et le droit")?.id,
+        'myth_romulus_remus',
+      );
+      expect(
+        PhiloMythService.getMythForNotion("L'État")?.id,
+        'myth_romulus_remus',
       );
       expect(
         PhiloMythService.getMythForNotion('La conscience et la dignité')?.id,
@@ -107,13 +111,24 @@ void main() {
           }
         }
       }
-      expect(illustratedActs, 17);
+      expect(illustratedActs, 27);
 
-      final caverne = PhiloMythService.getById('myth_caverne')!;
-      expect(caverne.acts.every((a) => a.sceneAssetPath != null), isTrue);
-
-      final maat = PhiloMythService.getById('myth_pesee_coeur')!;
-      expect(maat.acts.every((a) => a.sceneAssetPath != null), isTrue);
+      for (final id in const [
+        'myth_caverne',
+        'myth_promethee',
+        'myth_androgyne',
+        'myth_pesee_coeur',
+        'myth_sisyphe',
+        'myth_er',
+        'myth_anansi',
+      ]) {
+        final myth = PhiloMythService.getById(id)!;
+        expect(
+          myth.acts.every((a) => a.sceneAssetPath != null),
+          isTrue,
+          reason: 'Tous les actes doivent avoir une planche pour $id',
+        );
+      }
     });
 
     test('PhiloScienceProjectService contient 6 projets complets et résout les notions', () {
@@ -186,7 +201,7 @@ void main() {
         'Le Mythe de Prométhée',
         "Le Mythe de l'Androgyne",
         "L'Anneau de Gygès",
-        'Le Malin Génie de Descartes',
+        'Romulus, Rémus et la Louve du Palatin',
         'La Pesée du Cœur devant Maât',
         'Le Mythe de Sisyphe',
         "L'Épopée du Mvett : les Immortels d'Engong",
@@ -202,11 +217,11 @@ void main() {
       }
     });
 
-    testWidgets('Myth3DViewerScreen rend Prométhée, Androgyne, Malin Génie, Pesée du Cœur, Mvett, Er et Anansi', (tester) async {
+    testWidgets('Myth3DViewerScreen rend Prométhée, Androgyne, Romulus, Pesée du Cœur, Mvett, Er et Anansi', (tester) async {
       for (final entry in const [
         ('myth_promethee', "L'art et la technique", "Acte I · L'Oubli d'Épiméthée"),
         ('myth_androgyne', 'Autrui', "Acte I · L'Être Sphérique Originel"),
-        ('myth_malin_genie', 'Le rêve et la réalité', "Acte I · L'Illusion des Sens et du Rêve"),
+        ('myth_romulus_remus', "L'État et le droit", 'Acte I · Les Jumeaux et la Louve du Tibre'),
         ('myth_pesee_coeur', 'La conscience et la dignité', 'Acte I · La Salle des Deux Maât'),
         ('myth_mvett_engong', "L'ethnie et la nation", 'Acte I · La Harpe-Luth et le Brasier Sacré'),
         ('myth_er', 'La liberté', "Acte I · Le Réveil d'Er et la Prairie Céleste"),

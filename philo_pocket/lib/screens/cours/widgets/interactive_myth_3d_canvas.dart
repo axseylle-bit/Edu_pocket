@@ -505,8 +505,8 @@ class _MythScene3DPainter extends CustomPainter {
         _paintAndrogyne(canvas, size);
       case MythSceneType.gygesRing:
         _paintGygesRing(canvas, size);
-      case MythSceneType.evilDemon:
-        _paintEvilDemon(canvas, size);
+      case MythSceneType.romulusRemus:
+        _paintRomulusRemus(canvas, size);
       case MythSceneType.maatWeighing:
         _paintMaatWeighing(canvas, size);
       case MythSceneType.sisyphus:
@@ -1390,155 +1390,111 @@ class _MythScene3DPainter extends CustomPainter {
   }
 
   // =========================================================================
-  // SCÈNE 6 : LE MALIN GÉNIE DE DESCARTES
+  // SCÈNE 6 : ROMULUS, RÉMUS ET LA LOUVE DU PALATIN (FONDATION DE ROME)
   // =========================================================================
-  void _paintEvilDemon(Canvas canvas, Size size) {
-    final spin = time * math.pi * 2;
-    // Intensité de la distorsion maximale à l'Acte II (0.35..0.8)
-    final warpAmp = progress < 0.35
-        ? 0.08
-        : (progress < 0.8 ? 0.28 : 0.14);
+  void _paintRomulusRemus(Canvas canvas, Size size) {
+    final wavePhase = time * math.pi * 2;
+    final pulse = 0.7 + 0.3 * math.sin(wavePhase * 1.5);
 
-    // 1. Grille cartésienne 3D déformée par le doute
-    const gridN = 6;
-    _Vec3 gridPt(int ix, int iz) {
-      final x = -2.1 + (ix / gridN) * 4.2;
-      final z = -2.1 + (iz / gridN) * 4.2;
-      final y = -0.95 +
-          math.sin(x * 1.8 + spin) * warpAmp +
-          math.cos(z * 1.8 - spin) * warpAmp;
-      return _Vec3(x, y, z);
-    }
-
-    for (int i = 0; i <= gridN; i++) {
-      for (int j = 0; j < gridN; j++) {
-        _drawLine3D(
-          canvas,
-          size,
-          gridPt(i, j),
-          gridPt(i, j + 1),
-          const Color(0xFF6366F1).withValues(alpha: 0.35),
-          width: 1.2,
-        );
-        _drawLine3D(
-          canvas,
-          size,
-          gridPt(j, i),
-          gridPt(j + 1, i),
-          const Color(0xFF6366F1).withValues(alpha: 0.35),
-          width: 1.2,
-        );
-      }
-    }
-
-    // 2. Cristal stable du Cogito au centre
-    final cogitoBrightness = progress >= 0.75 ? 1.0 : 0.45;
-    final cogitoPos = _project(const _Vec3(0, 0.05, 0), size);
-    if (cogitoPos != null) {
-      canvas.drawCircle(
-        cogitoPos.offset,
-        42 * zoom * cogitoBrightness,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              const Color(0xFFFEF08A).withValues(alpha: 0.85 * cogitoBrightness),
-              const Color(0xFF38BDF8).withValues(alpha: 0.35 * cogitoBrightness),
-              Colors.transparent,
-            ],
-          ).createShader(
-            Rect.fromCircle(
-                center: cogitoPos.offset, radius: 46 * zoom * cogitoBrightness),
-          ),
+    // 1. Cours doré du Tibre à la base de la scène
+    for (int i = -2; i <= 2; i++) {
+      final z = -1.5 + i * 0.65;
+      _drawLine3D(
+        canvas,
+        size,
+        _Vec3(-2.1, -0.95 + math.sin(wavePhase + i) * 0.04, z),
+        _Vec3(2.1, -0.95 + math.cos(wavePhase + i) * 0.04, z),
+        const Color(0xFF38BDF8).withValues(alpha: 0.42),
+        width: 1.8,
       );
     }
 
-    const cSize = 0.48;
-    const cCenter = _Vec3(0, 0.05, 0);
-    final cTop = cCenter + const _Vec3(0, cSize * 1.2, 0);
-    final cBot = cCenter + const _Vec3(0, -cSize * 1.2, 0);
-    final cPts = List.generate(4, (i) {
-      final a = i * math.pi * 0.5 + 0.4;
-      return cCenter + _Vec3(math.cos(a) * cSize, 0, math.sin(a) * cSize);
-    });
-    final cogitoColor = Color.lerp(
-      const Color(0xFF38BDF8),
-      const Color(0xFFFDE68A),
-      cogitoBrightness,
-    )!;
-    final cogitoFaces = <_Face3D>[];
-    for (int i = 0; i < 4; i++) {
-      final next = (i + 1) % 4;
-      cogitoFaces.add(_Face3D([cTop, cPts[i], cPts[next]], cogitoColor,
-          stroke: Colors.white54));
-      cogitoFaces.add(_Face3D([cBot, cPts[next], cPts[i]], cogitoColor,
-          stroke: Colors.white54));
+    // 2. Collines jumelles (Aventin à gauche, Palatin à droite)
+    final hills = <_Face3D>[];
+    for (final spec in [
+      (center: const _Vec3(-1.0, -0.9, -0.2), h: 0.85, r: 0.65, color: const Color(0xFF64748B)),
+      (center: const _Vec3(0.95, -0.9, 0.1), h: 1.15, r: 0.78, color: const Color(0xFFB45309)),
+    ]) {
+      final apex = spec.center + _Vec3(0, spec.h, 0);
+      final basePts = List.generate(5, (k) {
+        final a = k * math.pi * 2 / 5;
+        return spec.center + _Vec3(math.cos(a) * spec.r, 0, math.sin(a) * spec.r);
+      });
+      for (int k = 0; k < 5; k++) {
+        hills.add(_Face3D(
+          [apex, basePts[k], basePts[(k + 1) % 5]],
+          spec.color,
+          stroke: AppColors.secondary.withValues(alpha: 0.45),
+        ));
+      }
     }
     _drawSortedFaces(
       canvas,
       size,
-      cogitoFaces,
-      const _Vec3(0.4, 0.8, 0.6).normalized(),
+      hills,
+      const _Vec3(0.4, 0.8, 0.5).normalized(),
     );
 
-    // 3. Prisme sombre du Malin Génie en orbite au-dessus
-    final demonCenter = _Vec3(
-      math.cos(spin * 0.6) * 0.9,
-      1.15 + math.sin(spin * 2) * 0.08,
-      math.sin(spin * 0.6) * 0.7,
-    );
-    _Vec3 rotDemon(_Vec3 v) => _Vec3(
-          v.x * math.cos(spin) - v.z * math.sin(spin),
-          v.y,
-          v.x * math.sin(spin) + v.z * math.cos(spin),
-        );
-    const dR = 0.36;
-    final dTop = demonCenter + rotDemon(const _Vec3(0, dR * 1.3, 0));
-    final dBot = demonCenter + rotDemon(const _Vec3(0, -dR * 0.9, 0));
-    final dRing = List.generate(4, (i) {
-      final a = i * math.pi * 0.5;
-      return demonCenter +
-          rotDemon(_Vec3(math.cos(a) * dR, 0, math.sin(a) * dR));
-    });
-    final demonFaces = <_Face3D>[];
-    for (int i = 0; i < 4; i++) {
-      final next = (i + 1) % 4;
-      demonFaces.add(_Face3D(
-        [dTop, dRing[i], dRing[next]],
-        const Color(0xFF4C1D95),
-        stroke: const Color(0xFFC084FC),
-      ));
-      demonFaces.add(_Face3D(
-        [dBot, dRing[next], dRing[i]],
-        const Color(0xFF31105E),
-        stroke: const Color(0xFFA855F7),
-      ));
+    // 3. Sillon sacré du pomerium (anneau doré autour du Palatin, actif à l'Acte III)
+    final pomeriumAlpha = progress >= 0.7 ? 0.95 : 0.45;
+    const ringSteps = 24;
+    for (int i = 0; i < ringSteps; i++) {
+      final a1 = i * math.pi * 2 / ringSteps;
+      final a2 = (i + 1) * math.pi * 2 / ringSteps;
+      _drawLine3D(
+        canvas,
+        size,
+        _Vec3(0.95 + math.cos(a1) * 0.95, -0.82, 0.1 + math.sin(a1) * 0.95),
+        _Vec3(0.95 + math.cos(a2) * 0.95, -0.82, 0.1 + math.sin(a2) * 0.95),
+        const Color(0xFFFBBF24).withValues(alpha: pomeriumAlpha * pulse),
+        width: progress >= 0.7 ? 2.6 : 1.5,
+      );
     }
-    _drawSortedFaces(
-      canvas,
-      size,
-      demonFaces,
-      const _Vec3(-0.3, 0.7, 0.6).normalized(),
-    );
+
+    // 4. Vautours auguraux en vol au-dessus des collines (Acte II)
+    final birdCount = progress >= 0.35 ? 6 : 2;
+    for (int b = 0; b < birdCount; b++) {
+      final angle = wavePhase * 0.5 + b * (math.pi * 2 / birdCount);
+      final bx = 0.85 + math.cos(angle) * 0.65;
+      final by = 0.85 + math.sin(angle * 2) * 0.12;
+      final bz = 0.1 + math.sin(angle) * 0.55;
+      _drawLine3D(
+        canvas,
+        size,
+        _Vec3(bx - 0.14, by + 0.06, bz),
+        _Vec3(bx, by, bz),
+        const Color(0xFFFDE68A),
+        width: 1.8,
+      );
+      _drawLine3D(
+        canvas,
+        size,
+        _Vec3(bx, by, bz),
+        _Vec3(bx + 0.14, by + 0.06, bz),
+        const Color(0xFFFDE68A),
+        width: 1.8,
+      );
+    }
 
     _drawLabel3D(
       canvas,
       size,
-      const _Vec3(-1.45, -0.55, 0.6),
-      'Illusion des sens',
+      const _Vec3(-1.35, -0.55, 0.9),
+      'Tibre & Louve Lupa',
       highlighted: progress < 0.35,
     );
     _drawLabel3D(
       canvas,
       size,
-      demonCenter + const _Vec3(0, 0.65, 0),
-      'Malin Génie',
+      const _Vec3(-0.95, 0.15, -0.2),
+      'Augures (Aventin / Palatin)',
       highlighted: progress >= 0.35 && progress < 0.75,
     );
     _drawLabel3D(
       canvas,
       size,
-      const _Vec3(0, -0.78, 0),
-      'Cogito (Certitude)',
+      const _Vec3(0.95, 0.55, 0.1),
+      'Sillon du Pomerium (Loi)',
       highlighted: progress >= 0.75,
     );
   }

@@ -3,7 +3,7 @@ enum MythSceneType {
   prometheusFire,
   androgyne,
   gygesRing,
-  evilDemon,
+  romulusRemus,
   maatWeighing,
   sisyphus,
   mvettEngong,
