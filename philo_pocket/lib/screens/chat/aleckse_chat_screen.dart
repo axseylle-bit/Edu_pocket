@@ -27,6 +27,7 @@ class AleckseChatScreen extends StatefulWidget {
 
 class _AleckseChatScreenState extends State<AleckseChatScreen> {
   final TextEditingController _messageController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   final List<Map<String, dynamic>> _messages = [];
   final AiService _aiService = AiService();
   bool _isLoading = false;
@@ -36,6 +37,25 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     super.initState();
     final initialMsg = _initChat();
     _initAi(initialMsg);
+  }
+
+  @override
+  void dispose() {
+    _messageController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+    });
   }
 
   Future<void> _initAi(String initialMessage) async {
@@ -122,9 +142,8 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   }
 
   Future<void> _sendMessage() async {
-    if (_isLoading || _messageController.text.trim().isEmpty) return;
-
-    final question = _messageController.text;
+    final question = _messageController.text.trim();
+    if (_isLoading || question.isEmpty) return;
 
     setState(() {
       _messages.add({
@@ -133,6 +152,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
       });
       _isLoading = true;
     });
+    _scrollToBottom();
 
     _messageController.clear();
 
@@ -156,6 +176,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
         'text': reply,
       });
     });
+    _scrollToBottom();
   }
 
   @override
@@ -204,6 +225,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
         children: [
           Expanded(
             child: ListView.builder(
+              controller: _scrollController,
               padding: const EdgeInsets.all(16),
               itemCount: _messages.length + (_isLoading ? 1 : 0),
               itemBuilder: (context, index) {
@@ -273,6 +295,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                 Expanded(
                   child: TextField(
                     controller: _messageController,
+                    textInputAction: TextInputAction.send,
                     decoration: InputDecoration(
                       hintText: 'Écris ton message...',
                       border: OutlineInputBorder(
@@ -289,13 +312,15 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                 ),
                 const SizedBox(width: 12),
                 Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.accent,
+                  decoration: BoxDecoration(
+                    color: _isLoading
+                        ? AppColors.accent.withValues(alpha: 0.5)
+                        : AppColors.accent,
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
                     icon: const Icon(Icons.send_rounded, color: Colors.white),
-                    onPressed: _sendMessage,
+                    onPressed: _isLoading ? null : _sendMessage,
                   ),
                 ),
               ],

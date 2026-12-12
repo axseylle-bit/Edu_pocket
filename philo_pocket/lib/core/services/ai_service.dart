@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -236,23 +237,33 @@ class AiService {
 
   DateTime? _lastMessageTime;
   Completer<void>? _initCompleter;
+  bool _isSending = false;
 
   /// Permet aux écrans d'attendre la fin de l'initialisation avant d'envoyer.
   bool get isInitialized => _isInitialized;
 
-  /// Historique réellement transmis : messages les plus récents dans le budget,
-  /// commençant toujours par un message de l'élève (exigé par Gemini).
-  List<Map<String, dynamic>> _historyForRequest() {
+  /// Construit un historique borné et normalisé (commençant par 'user' et
+  /// alternant strictement user/model) sans muter l'historique stocké.
+  @visibleForTesting
+  static List<Map<String, dynamic>> buildHistoryForRequest(
+    List<Map<String, dynamic>> history, {
+    Map<String, dynamic>? pendingUserMessage,
+    int maxChars = maxHistoryChars,
+    int maxMessages = maxHistoryMessages,
+  }) {
+    final source = <Map<String, dynamic>>[
+      ...history,
+      if (pendingUserMessage != null) pendingUserMessage,
+    ];
     final selected = <Map<String, dynamic>>[];
     var chars = 0;
-    for (var i = _chatHistory.length - 1; i >= 0; i--) {
-      final msg = _chatHistory[i];
+    for (var i = source.length - 1; i >= 0; i--) {
+      final msg = source[i];
       final parts = (msg['parts'] as List?) ?? const [];
       final msgChars = parts.fold<int>(
           0, (n, p) => n + ((p is Map ? p['text'] : null)?.toString().length ?? 0));
       if (selected.isNotEmpty &&
-          (chars + msgChars > maxHistoryChars ||
-              selected.length >= maxHistoryMessages)) {
+          (chars + msgChars > maxChars || selected.length >= maxMessages)) {
         break;
       }
       chars += msgChars;
@@ -261,7 +272,35 @@ class AiService {
     while (selected.length > 1 && selected.first['role'] != 'user') {
       selected.removeAt(0);
     }
-    return selected;
+
+    // Fusionne les tours consécutifs de même rôle exigés par l'API Gemini.
+    final normalized = <Map<String, dynamic>>[];
+    for (final msg in selected) {
+      final role = msg['role']?.toString();
+      final parts = List<dynamic>.from((msg['parts'] as List?) ?? const []);
+      if (role == null || parts.isEmpty) continue;
+      if (normalized.isNotEmpty && normalized.last['role'] == role) {
+        final prevParts = normalized.last['parts'] as List<dynamic>;
+        prevParts.addAll(parts);
+      } else {
+        normalized.add(<String, dynamic>{
+          'role': role,
+          'parts': parts,
+        });
+      }
+    }
+    return normalized;
+  }
+
+  static Map<dynamic, dynamic>? _decodeJsonMap(dynamic raw) {
+    if (raw is Map) return raw;
+    if (raw is String && raw.trim().isNotEmpty) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) return decoded;
+      } catch (_) {}
+    }
+    return null;
   }
 
   void _pruneStoredHistory() {
@@ -273,6 +312,13 @@ class AiService {
   // Envoi d'un message à l'IA via la Supabase Edge Function.
   // Renvoie la réponse d'ALECKSE ou lève une [AleckseException] au message lisible.
   Future<String> sendMessage(String message) async {
+    final trimmed = message.trim();
+    if (trimmed.isEmpty) {
+      throw const AleckseException(
+          "Écris d'abord ta question pour qu'ALECKSE puisse te répondre.",
+          reason: 'empty_message');
+    }
+
     if (!_isInitialized) {
       // Laisse une chance à une initialisation en cours (chargement de méthodologie)
       await _initCompleter?.future.timeout(const Duration(seconds: 5),
@@ -284,8 +330,32 @@ class AiService {
       }
     }
 
+    if (_isSending) {
+      throw const AleckseException(
+          "Un instant, je termine d'analyser ta réflexion précédente avant de te répondre !",
+          reason: 'rate_limit');
+    }
+
+    // Vérification proactive de la session avant d'appeler la fonction protégée
+    final auth = Supabase.instance.client.auth;
+    if (auth.currentSession == null) {
+      try {
+        await auth.refreshSession().timeout(const Duration(seconds: 10));
+      } catch (_) {}
+      if (auth.currentSession == null) {
+        throw const AleckseException(
+            "Ta session n'est plus active. Connecte-toi à ton compte EduPocket pour discuter avec ALECKSE.",
+            reason: 'session_expired',
+            status: 401);
+      }
+    }
+
     // 1. Contrôle local du plafond quotidien (le serveur reste l'autorité)
-    final subTierStr = await SupabaseService().getStudentSubscription();
+    final subTierStr = await SupabaseService()
+        .getStudentSubscription()
+        .timeout(const Duration(seconds: 10),
+            onTimeout: () =>
+                SupabaseService().isCreatorOrAdmin ? 'confort' : 'gratuit');
     final tier = SubscriptionTier.fromDbValue(subTierStr);
     final dailyLimit = switch (tier) {
       SubscriptionTier.confort => dailyConfortQuota,
@@ -307,13 +377,17 @@ class AiService {
     }
     _lastMessageTime = DateTime.now();
 
-    _chatHistory.add({
+    final userMessage = <String, dynamic>{
       "role": "user",
-      "parts": [{"text": message}]
-    });
+      "parts": [{"text": trimmed}]
+    };
+    final requestContents =
+        buildHistoryForRequest(_chatHistory, pendingUserMessage: userMessage);
 
+    _isSending = true;
     try {
-      final result = await _invokeChat(_historyForRequest(), _systemInstruction);
+      final result = await _invokeChat(requestContents, _systemInstruction);
+      _chatHistory.add(userMessage);
       _chatHistory.add({
         "role": "model",
         "parts": [{"text": result.reply}]
@@ -321,11 +395,12 @@ class AiService {
       _pruneStoredHistory();
       return result.reply;
     } on AleckseException catch (e) {
-      _chatHistory.removeLast();
       if (e.reason == 'daily_quota') {
         throw AleckseException(_quotaMessage(tier), reason: e.reason, status: e.status);
       }
       rethrow;
+    } finally {
+      _isSending = false;
     }
   }
 
@@ -360,7 +435,7 @@ class AiService {
           )
           .timeout(requestTimeout);
 
-      final data = response.data is Map ? response.data as Map : null;
+      final data = _decodeJsonMap(response.data);
       final reply = data?['reply']?.toString().trim();
       if (response.status != 200 || reply == null || reply.isEmpty) {
         throw AleckseException(
@@ -373,14 +448,16 @@ class AiService {
       await incrementDailyCount(serverRemaining: remaining, serverLimit: limit);
       return (reply: reply, remaining: remaining);
     } on FunctionException catch (fe) {
-      final details = fe.details is Map ? fe.details as Map : const {};
+      final details = _decodeJsonMap(fe.details) ?? const {};
       final reason = details['reason']?.toString();
       final serverMessage = details['error']?.toString();
       debugPrint("ALECKSE FunctionException (${fe.status}, $reason): ${fe.details}");
 
       if (fe.status == 401 && !retriedAfterRefresh) {
         try {
-          await Supabase.instance.client.auth.refreshSession();
+          await Supabase.instance.client.auth
+              .refreshSession()
+              .timeout(const Duration(seconds: 10));
           return _invokeChat(contents, systemInstruction, retriedAfterRefresh: true);
         } catch (_) {
           // La session ne peut pas être renouvelée : message dédié ci-dessous.
@@ -393,11 +470,17 @@ class AiService {
           userMessage =
               "Ta session a expiré. Déconnecte-toi puis reconnecte-toi pour continuer avec ALECKSE.";
           break;
+        case 403:
+          userMessage = kDebugMode
+              ? "Accès refusé par le serveur IA (HTTP 403 · origine ou autorisation)."
+              : "ALECKSE est momentanément indisponible depuis cet accès. Réessaie depuis l'application.";
+          break;
         case 429:
           userMessage = reason == 'rate_limit'
               ? "Un instant ! Laisse-moi une seconde avant ta prochaine question."
               : "⏳ Tu as atteint ton quota quotidien de questions avec ALECKSE. Il sera renouvelé demain !";
           break;
+        case 400:
         case 413:
         case 422:
           userMessage = serverMessage ??

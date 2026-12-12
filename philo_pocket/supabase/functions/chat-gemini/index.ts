@@ -12,7 +12,10 @@ const MAX_HISTORY_CHARS = 24_000
 const MAX_SINGLE_MESSAGE_CHARS = 12_000
 const MAX_SYSTEM_INSTRUCTION_CHARS = 16_000
 const MAX_OUTPUT_TOKENS = 8192
-const UPSTREAM_TIMEOUT_MS = 40_000
+const UPSTREAM_ATTEMPT_TIMEOUT_MS = 22_000
+const RETRY_BACKOFF_MS = 700
+const MAX_UPSTREAM_ATTEMPTS = 2
+const RETRYABLE_UPSTREAM_STATUSES = new Set([429, 500, 502, 503, 504])
 const SERVER_MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-2.5-flash'
 
 const PROMPT_OVERRIDE_PATTERNS = [
@@ -146,18 +149,28 @@ serve(async (req) => {
     }
 
     // Élagage de l'historique : on garde les messages les plus récents dans le budget,
-    // puis on s'assure que la conversation commence par le rôle 'user' (exigé par Gemini).
-    const geminiContents: typeof sanitizedContents = []
+    // puis on s'assure que la conversation commence par le rôle 'user' et alterne strictement user/model (exigé par Gemini).
+    const trimmedContents: typeof sanitizedContents = []
     let historyChars = 0
     for (let i = sanitizedContents.length - 1; i >= 0; i--) {
       const msg = sanitizedContents[i]
       const msgChars = msg.parts.reduce((n, p) => n + p.text.length, 0)
-      if (geminiContents.length > 0 && historyChars + msgChars > MAX_HISTORY_CHARS) break
+      if (trimmedContents.length > 0 && historyChars + msgChars > MAX_HISTORY_CHARS) break
       historyChars += msgChars
-      geminiContents.unshift(msg)
+      trimmedContents.unshift(msg)
     }
-    while (geminiContents.length > 1 && geminiContents[0].role !== 'user') {
-      geminiContents.shift()
+    while (trimmedContents.length > 1 && trimmedContents[0].role !== 'user') {
+      trimmedContents.shift()
+    }
+
+    const geminiContents: typeof sanitizedContents = []
+    for (const msg of trimmedContents) {
+      const prev = geminiContents[geminiContents.length - 1]
+      if (prev && prev.role === msg.role) {
+        prev.parts.push(...msg.parts)
+      } else {
+        geminiContents.push({ role: msg.role, parts: [...msg.parts] })
+      }
     }
 
     if (systemInstruction !== undefined && typeof systemInstruction !== 'string') {
@@ -222,69 +235,114 @@ serve(async (req) => {
       generationConfig.thinkingConfig = { thinkingBudget: 1024 }
     }
 
-    let upstream: Response
-    try {
-      upstream = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${SERVER_MODEL}:generateContent`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
-          body: JSON.stringify({
-            contents: geminiContents,
-            system_instruction: { parts: [{ text: `${baseInstruction}${extraInstruction}` }] },
-            generationConfig,
-          }),
-          signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-        },
-      )
-    } catch (fetchErr) {
-      console.error('Gemini fetch failed (timeout/réseau):', fetchErr)
-      await refundQuotaSafely()
-      return jsonResponse(req, { error: 'Le service IA met trop de temps à répondre.', reason: 'upstream_timeout' }, 504)
+    const requestPayload = JSON.stringify({
+      contents: geminiContents,
+      system_instruction: { parts: [{ text: `${baseInstruction}${extraInstruction}` }] },
+      generationConfig,
+    })
+
+    let lastFailureStatus = 502
+    let lastFailureBody: Record<string, unknown> = {
+      error: 'Le service IA est momentanément indisponible.',
+      reason: 'upstream_error',
     }
 
-    if (!upstream.ok) {
-      const errBody = await upstream.text().catch(() => '')
-      console.error('Gemini upstream error:', SERVER_MODEL, upstream.status, errBody.slice(0, 2000))
-      await refundQuotaSafely()
-      return jsonResponse(req, {
-        error: 'Le service IA est momentanément indisponible.',
-        reason: 'upstream_error',
-        upstreamStatus: upstream.status,
-      }, 502)
+    for (let attempt = 1; attempt <= MAX_UPSTREAM_ATTEMPTS; attempt++) {
+      let upstream: Response
+      try {
+        upstream = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${SERVER_MODEL}:generateContent`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_API_KEY },
+            body: requestPayload,
+            signal: AbortSignal.timeout(UPSTREAM_ATTEMPT_TIMEOUT_MS),
+          },
+        )
+      } catch (fetchErr) {
+        console.error(`Gemini fetch failed (attempt ${attempt}/${MAX_UPSTREAM_ATTEMPTS}):`, fetchErr)
+        lastFailureStatus = 504
+        lastFailureBody = {
+          error: 'Le service IA met trop de temps à répondre.',
+          reason: 'upstream_timeout',
+        }
+        if (attempt < MAX_UPSTREAM_ATTEMPTS) {
+          await new Promise((r) => setTimeout(r, RETRY_BACKOFF_MS * attempt))
+          continue
+        }
+        await refundQuotaSafely()
+        return jsonResponse(req, lastFailureBody, lastFailureStatus)
+      }
+
+      if (!upstream.ok) {
+        const errBody = await upstream.text().catch(() => '')
+        console.error(
+          `Gemini upstream error (attempt ${attempt}/${MAX_UPSTREAM_ATTEMPTS}):`,
+          SERVER_MODEL,
+          upstream.status,
+          errBody.slice(0, 2000),
+        )
+        lastFailureStatus = 502
+        lastFailureBody = {
+          error: 'Le service IA est momentanément indisponible.',
+          reason: 'upstream_error',
+          upstreamStatus: upstream.status,
+        }
+        if (attempt < MAX_UPSTREAM_ATTEMPTS && RETRYABLE_UPSTREAM_STATUSES.has(upstream.status)) {
+          await new Promise((r) => setTimeout(r, RETRY_BACKOFF_MS * attempt))
+          continue
+        }
+        await refundQuotaSafely()
+        return jsonResponse(req, lastFailureBody, lastFailureStatus)
+      }
+
+      const data = await upstream.json()
+      const candidate = data.candidates?.[0]
+      const parts: Array<{ text?: unknown; thought?: unknown }> = Array.isArray(candidate?.content?.parts)
+        ? candidate.content.parts
+        : []
+      const reply = parts
+        .filter((p) => typeof p.text === 'string' && p.thought !== true)
+        .map((p) => p.text as string)
+        .join('')
+        .trim()
+
+      if (reply.length === 0) {
+        const blockReason = data.promptFeedback?.blockReason
+        const finishReason = candidate?.finishReason
+        console.error(
+          `Gemini empty reply (attempt ${attempt}/${MAX_UPSTREAM_ATTEMPTS}):`,
+          SERVER_MODEL,
+          'finishReason=',
+          finishReason,
+          'blockReason=',
+          blockReason,
+          'usage=',
+          JSON.stringify(data.usageMetadata ?? {}),
+        )
+        const isSafety = blockReason !== undefined || finishReason === 'SAFETY' || finishReason === 'PROHIBITED_CONTENT'
+        if (!isSafety && attempt < MAX_UPSTREAM_ATTEMPTS) {
+          await new Promise((r) => setTimeout(r, RETRY_BACKOFF_MS * attempt))
+          continue
+        }
+        await refundQuotaSafely()
+        return jsonResponse(req, {
+          error: isSafety
+            ? 'Je ne peux pas répondre à cette demande. Reformule ta question dans le cadre scolaire.'
+            : 'Aucune réponse IA exploitable.',
+          reason: isSafety ? 'safety_block' : 'empty_reply',
+        }, isSafety ? 422 : 502)
+      }
+
+      if (candidate?.finishReason === 'MAX_TOKENS') {
+        console.warn('Gemini reply truncated (MAX_TOKENS)', JSON.stringify(data.usageMetadata ?? {}))
+      }
+
+      return jsonResponse(req, { reply, remaining: quota.remaining, limit: quota.limit ?? null }, 200)
     }
 
-    const data = await upstream.json()
-    const candidate = data.candidates?.[0]
-    const parts: Array<{ text?: unknown; thought?: unknown }> = Array.isArray(candidate?.content?.parts)
-      ? candidate.content.parts
-      : []
-    const reply = parts
-      .filter((p) => typeof p.text === 'string' && p.thought !== true)
-      .map((p) => p.text as string)
-      .join('')
-      .trim()
-
-    if (reply.length === 0) {
-      const blockReason = data.promptFeedback?.blockReason
-      const finishReason = candidate?.finishReason
-      console.error('Gemini empty reply:', SERVER_MODEL, 'finishReason=', finishReason, 'blockReason=', blockReason,
-        'usage=', JSON.stringify(data.usageMetadata ?? {}))
-      await refundQuotaSafely()
-      const isSafety = blockReason !== undefined || finishReason === 'SAFETY' || finishReason === 'PROHIBITED_CONTENT'
-      return jsonResponse(req, {
-        error: isSafety
-          ? 'Je ne peux pas répondre à cette demande. Reformule ta question dans le cadre scolaire.'
-          : 'Aucune réponse IA exploitable.',
-        reason: isSafety ? 'safety_block' : 'empty_reply',
-      }, isSafety ? 422 : 502)
-    }
-
-    if (candidate?.finishReason === 'MAX_TOKENS') {
-      console.warn('Gemini reply truncated (MAX_TOKENS)', JSON.stringify(data.usageMetadata ?? {}))
-    }
-
-    return jsonResponse(req, { reply, remaining: quota.remaining, limit: quota.limit ?? null }, 200)
+    await refundQuotaSafely()
+    return jsonResponse(req, lastFailureBody, lastFailureStatus)
   } catch (err) {
     console.error('chat-gemini unexpected error:', err)
     // Do not return upstream exception details or prompt contents to the caller.
