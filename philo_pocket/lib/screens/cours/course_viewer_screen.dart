@@ -1,6 +1,7 @@
 import '../../core/services/simulation_service.dart';
 import '../../core/services/philo_myth_service.dart';
 import '../../core/services/philo_science_project_service.dart';
+import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/course_asset_registry.dart';
 import '../auth/mobile_money_payment_modal.dart';
 import '../../core/models/quiz_model.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/models/academic_progression.dart';
 import '../../core/models/student_level.dart';
 import 'course_content_filter.dart';
 import '../../core/services/course_cache_service.dart';
@@ -106,11 +108,14 @@ class CourseViewerScreen extends ConsumerStatefulWidget {
 }
 
 class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
+  final ScrollController _scrollController = ScrollController();
   bool _isRead = false;
+  bool _isMarkingRead = false;
 
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onCourseScroll);
     SecurityService.enableSecureScreen(
       onScreenshot: () {
         if (!mounted) return;
@@ -131,8 +136,19 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onCourseScroll);
+    _scrollController.dispose();
     SecurityService.disableSecureScreen();
     super.dispose();
+  }
+
+  void _onCourseScroll() {
+    if (_isRead || _isMarkingRead || !_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.maxScrollExtent > 0 &&
+        position.pixels >= position.maxScrollExtent * 0.85) {
+      _markAsRead(automatic: true);
+    }
   }
 
   String _effectiveNiveau() {
@@ -154,37 +170,53 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     }
   }
 
-  Future<void> _markAsRead() async {
-    final effectiveNiveau = _effectiveNiveau();
-    final savedToCloud = await SupabaseService().markCourseAsRead(
-      widget.notion,
-      discipline: widget.discipline ?? 'philo',
-      niveau: effectiveNiveau,
-    );
-    if (mounted) {
-      setState(() {
-        _isRead = true;
-      });
-      // Mettre à jour la jauge de progression globale
-      ref.read(studentProvider.notifier).reloadProgress(
+  Future<void> _markAsRead({bool automatic = false}) async {
+    if (_isRead || _isMarkingRead) return;
+    _isMarkingRead = true;
+    try {
+      final effectiveNiveau = _effectiveNiveau();
+      final savedToCloud = await SupabaseService().markCourseAsRead(
+        widget.notion,
         discipline: widget.discipline ?? 'philo',
         niveau: effectiveNiveau,
       );
+      if (!mounted) return;
+      setState(() {
+        _isRead = true;
+      });
+      final notifier = ref.read(studentProvider.notifier);
+      // Mettre à jour la jauge de progression trimestrielle et les Crédits EVA automatiquement
+      await notifier.reloadProgress(
+        discipline: widget.discipline ?? 'philo',
+        niveau: effectiveNiveau,
+      );
+      await notifier.recordDailyEffort(DailyEffortTask.course);
+      await notifier.addCreditsEva(15);
       // Impact automatique sur le profil d'orientation
       OrientationService().enregistrerProgressionOrientation(
         notion: widget.notion,
         scorePourcentage: 100,
         typeActivite: 'cours',
       );
-      
+
+      if (!mounted) return;
+      final String message;
+      if (savedToCloud) {
+        message = automatic
+            ? 'Cours lu : progression mise à jour automatiquement (+15 EVA) ! 🎉'
+            : 'Cours terminé et progression synchronisée (+15 EVA) ! 🎉';
+      } else {
+        message =
+            'Cours validé sur cet appareil (+15 EVA). Synchronisation cloud à vérifier.';
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(savedToCloud
-              ? 'Cours terminé et progression synchronisée ! 🎉'
-              : 'Cours terminé sur cet appareil. Connexion ou synchronisation Supabase à vérifier.'),
+          content: Text(message),
           backgroundColor: savedToCloud ? Colors.green : Colors.orange.shade800,
         ),
       );
+    } finally {
+      _isMarkingRead = false;
     }
   }
 
@@ -307,6 +339,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 }
 
                 return SingleChildScrollView(
+                  controller: _scrollController,
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -483,6 +516,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           final philoProject =
                               PhiloScienceProjectService.getProjectForNotion(
                                   widget.notion);
+                          final notionPhilosophers = isPhilo
+                              ? PhilosopherCatalogService
+                                  .getPhilosophersForNotion(widget.notion)
+                              : const [];
                           final scienceSim =
                               (philoMyth == null && philoProject == null)
                                   ? SimulationService.getSimulationForNotion(
@@ -491,25 +528,33 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
                           if (philoMyth == null &&
                               philoProject == null &&
+                              notionPhilosophers.isEmpty &&
                               scienceSim == null) {
                             return const SizedBox.shrink();
                           }
 
                           final tier = ref.watch(studentProvider).tier;
                           final canAccessTP = tier.canAccessTP;
+                          final canAccessPhilosopherChat =
+                              tier.canAccessPhilosopherChat;
 
-                          void showLockedSnackBar() {
+                          void showLockedSnackBar({bool forPhilosophers = false}) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: const Text(
-                                  '🔒 Les Mythes 3D et Projets Philo-Sciences sont inclus dans le palier Aristote (Confort).',
+                                content: Text(
+                                  forPhilosophers
+                                      ? '🔒 Le Chat des Philosophes est inclus dans le palier Aristote (Confort).'
+                                      : '🔒 Les Mythes 3D et Projets Philo-Sciences sont inclus dans le palier Aristote (Confort).',
                                 ),
                                 backgroundColor: Colors.orange.shade800,
                                 action: SnackBarAction(
                                   label: 'Offres',
                                   textColor: Colors.white,
-                                  onPressed: () =>
-                                      context.push('/subscription'),
+                                  onPressed: () => context.push(
+                                    forPhilosophers
+                                        ? '/subscription?discipline=philo'
+                                        : '/subscription',
+                                  ),
                                 ),
                               ),
                             );
@@ -598,6 +643,72 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                                   ),
                                 ),
                               ],
+                              if (notionPhilosophers.isNotEmpty) ...[
+                                const SizedBox(height: 12),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton.icon(
+                                    onPressed: canAccessPhilosopherChat
+                                        ? () {
+                                            if (notionPhilosophers.length == 1) {
+                                              context.push(Uri(
+                                                path: '/philosophe-chat',
+                                                queryParameters: {
+                                                  'id': notionPhilosophers.first.id,
+                                                  'notion': widget.notion,
+                                                },
+                                              ).toString());
+                                            } else {
+                                              final rawNiv =
+                                                  (widget.niveau ?? '')
+                                                      .toLowerCase();
+                                              final levelParam =
+                                                  (rawNiv.contains('1') ||
+                                                          rawNiv.contains(
+                                                              'prem'))
+                                                      ? '1ere'
+                                                      : (rawNiv.contains('t')
+                                                          ? 'tle'
+                                                          : null);
+                                              context.push(Uri(
+                                                path: '/philosophes',
+                                                queryParameters: {
+                                                  'notion': widget.notion,
+                                                  if (levelParam != null)
+                                                    'level': levelParam,
+                                                },
+                                              ).toString());
+                                            }
+                                          }
+                                        : () => showLockedSnackBar(
+                                            forPhilosophers: true),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: canAccessPhilosopherChat
+                                          ? AppColors.aristoteViolet
+                                          : Colors.grey.shade400,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 16),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    icon: Icon(canAccessPhilosopherChat
+                                        ? Icons.forum_rounded
+                                        : Icons.lock),
+                                    label: Text(
+                                      canAccessPhilosopherChat
+                                          ? (notionPhilosophers.length == 1
+                                              ? '💬 Dialoguer avec ${notionPhilosophers.first.name}'
+                                              : '💬 Dialoguer avec les philosophes de cette notion (${notionPhilosophers.length})')
+                                          : '💬 Chat des Philosophes (Palier Aristote)',
+                                      style: const TextStyle(
+                                          fontSize: 15.5,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ),
+                              ],
                               if (scienceSim != null) ...[
                                 const SizedBox(height: 16),
                                 SizedBox(
@@ -645,11 +756,13 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       
                       const SizedBox(height: 24),
                       
-                      // Bouton "Marquer comme terminÃ©"
+                      // Bouton de validation manuelle (en complément de l'auto-validation en fin de lecture)
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
-                          onPressed: _isRead ? null : _markAsRead,
+                          onPressed: (_isRead || _isMarkingRead)
+                              ? null
+                              : () => _markAsRead(),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _isRead ? Colors.green : AppColors.secondary,
                             foregroundColor: Colors.white,
@@ -659,7 +772,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           ),
                           icon: Icon(_isRead ? Icons.check_circle : Icons.radio_button_unchecked),
                           label: Text(
-                            _isRead ? 'Cours terminÃ© !' : 'Marquer comme terminÃ©',
+                            _isRead
+                                ? 'Cours validé automatiquement ✓'
+                                : 'Valider ce cours maintenant',
                             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           ),
                         ),

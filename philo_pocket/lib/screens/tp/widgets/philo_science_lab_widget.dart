@@ -14,8 +14,8 @@ class PhiloScienceLabWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (experimentType) {
-      case PhiloLabExperimentType.perceptualIllusion:
-        return const _MullerLyerIllusionLab();
+      case PhiloLabExperimentType.freudPsychicMaquette:
+        return const _FreudPsychicMaquetteLab();
       case PhiloLabExperimentType.chaoticPendulum:
         return const _ChaoticDoublePendulumLab();
       case PhiloLabExperimentType.galileoFalsification:
@@ -31,230 +31,793 @@ class PhiloScienceLabWidget extends StatelessWidget {
 }
 
 // ============================================================================
-// 1. LABO ILLUSION DE MÜLLER-LYER (PERCEPTION VS RAISON)
+// 1. MAQUETTE 3D INTERACTIVE : APPAREIL PSYCHIQUE (CONSCIENCE / PRÉCONSCIENT / INCONSCIENT)
 // ============================================================================
-class _MullerLyerIllusionLab extends StatefulWidget {
-  const _MullerLyerIllusionLab();
-
-  @override
-  State<_MullerLyerIllusionLab> createState() => _MullerLyerIllusionLabState();
+enum _PsychicZone {
+  conscient,
+  preconscient,
+  inconscient,
+  moiTransversal,
 }
 
-class _MullerLyerIllusionLabState extends State<_MullerLyerIllusionLab> {
-  static const double _referenceLengthPx = 150.0;
-  double _adjustableLengthPx = 178.0;
-  bool _measured = false;
+class _PsychicZoneInfo {
+  final _PsychicZone zone;
+  final String title;
+  final String colorBadge;
+  final Color accentColor;
+  final String colorMeaning;
+  final String instancesPresent;
+  final List<String> contents;
 
-  void _reset() {
+  const _PsychicZoneInfo({
+    required this.zone,
+    required this.title,
+    required this.colorBadge,
+    required this.accentColor,
+    required this.colorMeaning,
+    required this.instancesPresent,
+    required this.contents,
+  });
+}
+
+const Map<_PsychicZone, _PsychicZoneInfo> _psychicZonesData = {
+  _PsychicZone.conscient: _PsychicZoneInfo(
+    zone: _PsychicZone.conscient,
+    title: 'Cercle de gauche · La Conscience',
+    colorBadge: 'Rouge = Censeur',
+    accentColor: Color(0xFFD32F2F),
+    colorMeaning:
+        'Pourquoi le rouge ? Parce que la conscience joue le rôle de censeur : tel un feu rouge lucide, elle filtre, contrôle, autorise ou bloque ce qui cherche à s’exprimer au grand jour.',
+    instancesPresent: 'Part consciente du Moi · Censure réfléchie',
+    contents: [
+      'Le Moi conscient : prise de décision, volonté, réflexion logique et principe de réalité.',
+      'Perception immédiate du monde extérieur (sens, attention volontaire, écoute).',
+      'Parole socialisée, maîtrise des gestes et respect assumé des règles communes.',
+      'Filtre volontaire : capacité à différer une envie et à résister à une impulsion.',
+    ],
+  ),
+  _PsychicZone.preconscient: _PsychicZoneInfo(
+    zone: _PsychicZone.preconscient,
+    title: 'L’entre-deux · Le Préconscient',
+    colorBadge: 'Gris = Rouge + Noir',
+    accentColor: Color(0xFF64748B),
+    colorMeaning:
+        'Pourquoi le gris ? Parce que le préconscient est l’entre-deux qui réunit les deux couleurs : le rouge de la conscience et le noir de l’inconscient. C’est la zone tampon et le sas de passage.',
+    instancesPresent: 'Le Surmoi · Part préconsciente du Moi',
+    contents: [
+      'Le Surmoi : lois morales, interdits parentaux et sociaux intériorisés, idéal du Moi et sentiment de culpabilité.',
+      'Censure morale : barrage qui bloque les pulsions inacceptables venues du Ça avant qu’elles n’atteignent la conscience.',
+      'Part préconsciente du Moi : souvenirs latents rappelables par un effort de mémoire (date apprise, visage, leçon de philosophie).',
+      'Automatismes disponibles à tout instant (lire, écrire, conduire, réagir par habitude).',
+    ],
+  ),
+  _PsychicZone.inconscient: _PsychicZoneInfo(
+    zone: _PsychicZone.inconscient,
+    title: 'Cercle de droite · L’Inconscient',
+    colorBadge: 'Noir = L’Inconnu',
+    accentColor: Color(0xFF1F2937),
+    colorMeaning:
+        'Pourquoi le noir ? Parce que l’inconscient est l’inconnu : une zone obscure qui échappe au regard direct de la conscience mais continue d’agir en profondeur.',
+    instancesPresent:
+        'Le Ça (toutes les pulsions) · Part inconsciente du Moi · Racines du Surmoi',
+    contents: [
+      'Le Ça et les pulsions de vie (Éros) : libido, désir amoureux, faim, soif, instinct de survie et recherche du plaisir immédiat.',
+      'Le Ça et les pulsions de mort (Thanatos) : agressivité enfouie, colère, destructivité, angoisse et pulsions d’autodestruction.',
+      'Contenus refoulés : traumatismes oubliés, peurs inavouées, désirs interdits, germes des rêves, lapsus et actes manqués.',
+      'Part inconsciente du Moi : mécanismes de défense automatiques (refoulement, déni, projection, rationalisation) et racines archaïques du Surmoi.',
+    ],
+  ),
+  _PsychicZone.moiTransversal: _PsychicZoneInfo(
+    zone: _PsychicZone.moiTransversal,
+    title: 'Une même entité dans les 3 instances · Le Moi',
+    colorBadge: 'Transversal (Rouge · Gris · Noir)',
+    accentColor: Color(0xFFF59E0B),
+    colorMeaning:
+        'Chez Freud, le psychisme n’est pas coupé en boîtes étanches : une même entité, le Moi, traverse les trois instances pour arbitrer entre le Ça, le Surmoi et le monde réel.',
+    instancesPresent: 'Le Moi conscient + préconscient + inconscient',
+    contents: [
+      'Dans le Rouge (Conscient) : le Moi décide, réfléchit, observe le réel et exerce une maîtrise lucide.',
+      'Dans le Gris (Préconscient) : le Moi puise dans les souvenirs disponibles et négocie avec les exigences du Surmoi.',
+      'Dans le Noir (Inconscient) : le Moi agit à son propre insu par le refoulement et les mécanismes de défense face aux pulsions du Ça.',
+      'À matérialiser : une bande ou un fil doré reliant les trois zones pour montrer cette continuité vivante.',
+    ],
+  ),
+};
+
+class _FreudPsychicMaquetteLab extends StatefulWidget {
+  const _FreudPsychicMaquetteLab();
+
+  @override
+  State<_FreudPsychicMaquetteLab> createState() =>
+      _FreudPsychicMaquetteLabState();
+}
+
+class _FreudPsychicMaquetteLabState extends State<_FreudPsychicMaquetteLab>
+    with SingleTickerProviderStateMixin {
+  _PsychicZone _selectedZone = _PsychicZone.conscient;
+  double _yaw = -0.18;
+  double _pitch = 0.34;
+  bool _exploded = false;
+  bool _pulseAccepted = false;
+  bool _animatingPulse = false;
+
+  late final AnimationController _pulseController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2200),
+    )..addStatusListener((status) {
+        if (status == AnimationStatus.completed && mounted) {
+          setState(() {
+            _animatingPulse = false;
+          });
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  void _triggerPulseTest() {
     setState(() {
-      _adjustableLengthPx = 178.0;
-      _measured = false;
+      _pulseAccepted = !_pulseAccepted;
+      _animatingPulse = true;
     });
+    _pulseController.forward(from: 0.0);
+  }
+
+  void _reset3DView() {
+    setState(() {
+      _yaw = -0.18;
+      _pitch = 0.34;
+      _exploded = false;
+    });
+  }
+
+  void _handleTapOnCanvas(Offset localPos, Size size) {
+    final relX = (localPos.dx - size.width * 0.5) / (size.width * 0.5);
+    final relY = (localPos.dy - size.height * 0.5) / (size.height * 0.5);
+
+    if (relY.abs() > 0.62) {
+      setState(() => _selectedZone = _PsychicZone.moiTransversal);
+      return;
+    }
+
+    if (relX < -0.16) {
+      setState(() => _selectedZone = _PsychicZone.conscient);
+    } else if (relX > 0.16) {
+      setState(() => _selectedZone = _PsychicZone.inconscient);
+    } else {
+      setState(() => _selectedZone = _PsychicZone.preconscient);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final diffPx = _adjustableLengthPx - _referenceLengthPx;
-    final errorPct = (diffPx.abs() / _referenceLengthPx * 100).toStringAsFixed(1);
+    final info = _psychicZonesData[_selectedZone]!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Ajuste le segment du bas jusqu’à ce qu’il te paraisse exactement égal à celui du haut, puis mesure scientifiquement.',
+          'Fais glisser la maquette pour l’observer en 3D, puis touche un cercle ou un bouton pour explorer chaque instance et ses pulsions.',
           style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.4),
         ),
         const SizedBox(height: 12),
-        Container(
-          height: 170,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: const Color(0xFF0F172A),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: CustomPaint(
-            painter: _MullerLyerPainter(
-              topLength: _referenceLengthPx,
-              bottomLength: _adjustableLengthPx,
-              showGuides: _measured,
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final canvasSize = Size(constraints.maxWidth, 265);
+            return GestureDetector(
+              onPanUpdate: (details) {
+                setState(() {
+                  _yaw = (_yaw + details.delta.dx * 0.009).clamp(-0.75, 0.75);
+                  _pitch =
+                      (_pitch - details.delta.dy * 0.008).clamp(-0.25, 0.78);
+                });
+              },
+              onTapUp: (details) =>
+                  _handleTapOnCanvas(details.localPosition, canvasSize),
+              child: Container(
+                height: 265,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF0B1120), Color(0xFF172036)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: info.accentColor.withValues(alpha: 0.65),
+                    width: 1.5,
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    AnimatedBuilder(
+                      animation: _pulseController,
+                      builder: (context, _) {
+                        return CustomPaint(
+                          size: canvasSize,
+                          painter: _FreudPsychicMaquettePainter(
+                            yaw: _yaw,
+                            pitch: _pitch,
+                            exploded: _exploded,
+                            selectedZone: _selectedZone,
+                            pulseProgress:
+                                _animatingPulse ? _pulseController.value : null,
+                            pulseAccepted: _pulseAccepted,
+                          ),
+                        );
+                      },
+                    ),
+                    Positioned(
+                      top: 10,
+                      left: 12,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.55),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.16),
+                          ),
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.threed_rotation_rounded,
+                                size: 14, color: AppColors.secondary),
+                            SizedBox(width: 6),
+                            Text(
+                              'Maquette 3D · Glisser / Toucher',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (_animatingPulse)
+                      Positioned(
+                        bottom: 10,
+                        left: 12,
+                        right: 12,
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.72),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: _pulseAccepted
+                                    ? Colors.amberAccent
+                                    : Colors.redAccent,
+                              ),
+                            ),
+                            child: Text(
+                              _pulseAccepted
+                                  ? 'Pulsion filtrée par le Surmoi (Gris) → Sublimation acceptée par le Censeur (Rouge)'
+                                  : 'Pulsion brute du Ça (Noir) → Bloquée par le Censeur (Rouge) → Refoulement dans l’Inconscient',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _exploded = !_exploded),
+              icon: Icon(
+                _exploded ? Icons.layers_clear_rounded : Icons.layers_rounded,
+                size: 16,
+              ),
+              label: Text(_exploded ? 'Vue encastrée' : 'Vue éclatée 3D'),
             ),
-          ),
+            ElevatedButton.icon(
+              onPressed: _triggerPulseTest,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+              ),
+              icon: const Icon(Icons.bolt_rounded, size: 16),
+              label: const Text('Tester une pulsion'),
+            ),
+            OutlinedButton.icon(
+              onPressed: _reset3DView,
+              icon: const Icon(Icons.center_focus_strong_rounded, size: 16),
+              label: const Text('Recentrer 3D'),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            const Text(
-              'Longueur perçue :',
-              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
-            ),
-            Expanded(
-              child: Slider(
-                value: _adjustableLengthPx,
-                min: 95.0,
-                max: 215.0,
-                activeColor: AppColors.primary,
-                onChanged: _measured
-                    ? null
-                    : (v) {
-                        setState(() {
-                          _adjustableLengthPx = v;
-                        });
-                      },
-              ),
-            ),
+            _zoneChip(_PsychicZone.conscient, 'Conscience (Rouge)',
+                const Color(0xFFD32F2F)),
+            _zoneChip(_PsychicZone.preconscient, 'Préconscient (Gris)',
+                const Color(0xFF64748B)),
+            _zoneChip(_PsychicZone.inconscient, 'Inconscient (Noir)',
+                const Color(0xFF1F2937)),
+            _zoneChip(_PsychicZone.moiTransversal, 'Le Moi (3 instances)',
+                const Color(0xFFD97706)),
           ],
         ),
-        Row(
-          children: [
-            Expanded(
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  setState(() {
-                    _measured = true;
-                  });
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                ),
-                icon: const Icon(Icons.straighten_rounded, size: 18),
-                label: const Text('Mesurer scientifiquement'),
-              ),
-            ),
-            const SizedBox(width: 10),
-            OutlinedButton.icon(
-              onPressed: _reset,
-              style: OutlinedButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              ),
-              icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Réinitialiser'),
-            ),
-          ],
-        ),
-        if (_measured) ...[
-          const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.35),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Mesure objective : Haut = ${_referenceLengthPx.toStringAsFixed(0)} px | Bas = ${_adjustableLengthPx.toStringAsFixed(0)} px (écart : $errorPct %)',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: AppColors.textDark,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  diffPx.abs() <= 4
-                      ? 'Remarquable précision ! Même si tes yeux subissent l’illusion, tu as corrigé le biais perceptif.'
-                      : 'Ton œil a compensé de ${diffPx > 0 ? '+' : ''}${diffPx.toStringAsFixed(0)} px à cause de l’effet de profondeur des ailettes : la raison mesurante révèle l’erreur des sens.',
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    color: AppColors.textDark,
-                    height: 1.4,
-                  ),
-                ),
-              ],
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: info.accentColor.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: info.accentColor.withValues(alpha: 0.45),
             ),
           ),
-        ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 14,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: info.accentColor,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      info.title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14.5,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: info.accentColor,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '${info.colorBadge} · ${info.instancesPresent}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                info.colorMeaning,
+                style: const TextStyle(
+                  fontSize: 12.8,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textDark,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final item in info.contents)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '• ',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: info.accentColor,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          item,
+                          style: const TextStyle(
+                            fontSize: 12.6,
+                            height: 1.4,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
       ],
+    );
+  }
+
+  Widget _zoneChip(_PsychicZone zone, String label, Color color) {
+    final selected = _selectedZone == zone;
+    return ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      selectedColor: color,
+      backgroundColor: Colors.white,
+      labelStyle: TextStyle(
+        color: selected ? Colors.white : AppColors.textDark,
+        fontWeight: FontWeight.bold,
+        fontSize: 11.8,
+      ),
+      side: BorderSide(
+        color: selected ? color : color.withValues(alpha: 0.45),
+      ),
+      onSelected: (_) => setState(() => _selectedZone = zone),
     );
   }
 }
 
-class _MullerLyerPainter extends CustomPainter {
-  final double topLength;
-  final double bottomLength;
-  final bool showGuides;
+class _FreudPsychicMaquettePainter extends CustomPainter {
+  final double yaw;
+  final double pitch;
+  final bool exploded;
+  final _PsychicZone selectedZone;
+  final double? pulseProgress;
+  final bool pulseAccepted;
 
-  _MullerLyerPainter({
-    required this.topLength,
-    required this.bottomLength,
-    required this.showGuides,
+  _FreudPsychicMaquettePainter({
+    required this.yaw,
+    required this.pitch,
+    required this.exploded,
+    required this.selectedZone,
+    required this.pulseProgress,
+    required this.pulseAccepted,
   });
+
+  Offset _project(double x, double y, double z, Size size) {
+    final cy = math.cos(yaw);
+    final sy = math.sin(yaw);
+    final x1 = x * cy - z * sy;
+    final z1 = x * sy + z * cy;
+
+    final cp = math.cos(pitch);
+    final sp = math.sin(pitch);
+    final y2 = y * cp - z1 * sp;
+    final z2 = y * sp + z1 * cp;
+
+    const perspective = 460.0;
+    final scale = perspective / (perspective + z2 + 120.0);
+    return Offset(
+      size.width * 0.5 + x1 * scale,
+      size.height * 0.52 + y2 * scale,
+    );
+  }
+
+  Path _buildProjectedDiscPath(
+    double cx,
+    double cy,
+    double cz,
+    double radius,
+    Size size, {
+    int segments = 48,
+  }) {
+    final path = Path();
+    for (int i = 0; i <= segments; i++) {
+      final a = (i / segments) * math.pi * 2;
+      final px = cx + math.cos(a) * radius;
+      final py = cy + math.sin(a) * radius;
+      final pt = _project(px, py, cz, size);
+      if (i == 0) {
+        path.moveTo(pt.dx, pt.dy);
+      } else {
+        path.lineTo(pt.dx, pt.dy);
+      }
+    }
+    path.close();
+    return path;
+  }
+
+  void _drawExtrudedDisc(
+    Canvas canvas,
+    Size size, {
+    required double cx,
+    required double cy,
+    required double cz,
+    required double radius,
+    required Color topColor,
+    required Color rimColor,
+    required bool highlighted,
+  }) {
+    const thickness = 16.0;
+    final basePath =
+        _buildProjectedDiscPath(cx, cy, cz + thickness, radius, size);
+    final topPath = _buildProjectedDiscPath(cx, cy, cz, radius, size);
+
+    // Ombre portée sous la maquette
+    canvas.drawPath(
+      _buildProjectedDiscPath(cx, cy + 8, cz + thickness + 10, radius, size),
+      Paint()
+        ..color = Colors.black.withValues(alpha: 0.35)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+
+    // Tranche 3D (épaisseur du carton/bois)
+    for (double d = thickness; d >= 1; d -= 2.5) {
+      canvas.drawPath(
+        _buildProjectedDiscPath(cx, cy, cz + d, radius, size),
+        Paint()..color = rimColor,
+      );
+    }
+
+    canvas.drawPath(basePath, Paint()..color = rimColor);
+    canvas.drawPath(topPath, Paint()..color = topColor);
+
+    canvas.drawPath(
+      topPath,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = highlighted ? 3.2 : 1.4
+        ..color = highlighted
+            ? Colors.amberAccent
+            : Colors.white.withValues(alpha: 0.32),
+    );
+  }
+
+  void _drawLabel(
+    Canvas canvas,
+    Offset center,
+    String title,
+    String subtitle, {
+    Color textColor = Colors.white,
+    Color bgColor = const Color(0xAA000000),
+  }) {
+    final tp = TextPainter(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: '$title\n',
+            style: TextStyle(
+              color: textColor,
+              fontSize: 10.5,
+              fontWeight: FontWeight.bold,
+              height: 1.2,
+            ),
+          ),
+          TextSpan(
+            text: subtitle,
+            style: TextStyle(
+              color: textColor.withValues(alpha: 0.88),
+              fontSize: 8.8,
+              fontWeight: FontWeight.w500,
+              height: 1.2,
+            ),
+          ),
+        ],
+      ),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout();
+
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: center,
+        width: tp.width + 12,
+        height: tp.height + 6,
+      ),
+      const Radius.circular(8),
+    );
+    canvas.drawRRect(rect, Paint()..color = bgColor);
+    tp.paint(
+      canvas,
+      Offset(center.dx - tp.width / 2, center.dy - tp.height / 2),
+    );
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final cx = size.width * 0.5;
-    final yTop = size.height * 0.34;
-    final yBot = size.height * 0.68;
+    final radius = math.min(size.width * 0.24, 78.0);
+    final separation = exploded ? radius * 0.96 : radius * 0.64;
 
-    final linePaint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 3.0
-      ..strokeCap = StrokeCap.round;
+    final leftZ = exploded ? -18.0 : 0.0;
+    final rightZ = exploded ? 18.0 : 0.0;
+    final overlapZ = exploded ? 0.0 : -1.5;
 
-    final finPaint = Paint()
-      ..color = AppColors.secondary
-      ..strokeWidth = 2.6
-      ..strokeCap = StrokeCap.round;
+    // 1. Disque droit : Inconscient (Noir = Inconnu)
+    _drawExtrudedDisc(
+      canvas,
+      size,
+      cx: separation,
+      cy: 0,
+      cz: rightZ,
+      radius: radius,
+      topColor: const Color(0xFF141923),
+      rimColor: const Color(0xFF05070B),
+      highlighted: selectedZone == _PsychicZone.inconscient,
+    );
 
-    // Segment du haut : ailettes sortantes (<--->) -> paraît plus long
-    final tLeft = cx - topLength / 2;
-    final tRight = cx + topLength / 2;
-    canvas.drawLine(Offset(tLeft, yTop), Offset(tRight, yTop), linePaint);
-    _drawFins(canvas, Offset(tLeft, yTop), finPaint, outwardLeft: true);
-    _drawFins(canvas, Offset(tRight, yTop), finPaint, outwardLeft: false);
+    // 2. Disque gauche : Conscience (Rouge = Censeur)
+    _drawExtrudedDisc(
+      canvas,
+      size,
+      cx: -separation,
+      cy: 0,
+      cz: leftZ,
+      radius: radius,
+      topColor: const Color(0xFFC62828),
+      rimColor: const Color(0xFF7F1D1D),
+      highlighted: selectedZone == _PsychicZone.conscient,
+    );
 
-    // Segment du bas : ailettes rentrantes (>---<) -> paraît plus court
-    final bLeft = cx - bottomLength / 2;
-    final bRight = cx + bottomLength / 2;
-    canvas.drawLine(Offset(bLeft, yBot), Offset(bRight, yBot), linePaint);
-    _drawFins(canvas, Offset(bLeft, yBot), finPaint, outwardLeft: false);
-    _drawFins(canvas, Offset(bRight, yBot), finPaint, outwardLeft: true);
-
-    if (showGuides) {
-      final guidePaint = Paint()
-        ..color = Colors.cyanAccent.withValues(alpha: 0.7)
-        ..strokeWidth = 1.4;
-      _drawDashedVertical(canvas, tLeft, 18, size.height - 18, guidePaint);
-      _drawDashedVertical(canvas, tRight, 18, size.height - 18, guidePaint);
-    }
-  }
-
-  void _drawFins(
-    Canvas canvas,
-    Offset vertex,
-    Paint paint, {
-    required bool outwardLeft,
-  }) {
-    final dx = outwardLeft ? -14.0 : 14.0;
-    canvas.drawLine(vertex, vertex + Offset(dx, -13), paint);
-    canvas.drawLine(vertex, vertex + Offset(dx, 13), paint);
-  }
-
-  void _drawDashedVertical(
-      Canvas canvas, double x, double y1, double y2, Paint paint) {
-    for (double y = y1; y < y2; y += 8) {
-      canvas.drawLine(
-        Offset(x, y),
-        Offset(x, math.min(y + 4, y2)),
-        paint,
+    // 3. Entre-deux : Préconscient (Gris = mélange du Rouge et du Noir)
+    final leftPath = _buildProjectedDiscPath(-separation, 0, overlapZ, radius, size);
+    final rightPath = _buildProjectedDiscPath(separation, 0, overlapZ, radius, size);
+    final lensPath = Path.combine(PathOperation.intersect, leftPath, rightPath);
+    if (!lensPath.getBounds().isEmpty) {
+      canvas.drawPath(
+        lensPath,
+        Paint()..color = const Color(0xFF64748B),
       );
+      canvas.drawPath(
+        lensPath,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth =
+              selectedZone == _PsychicZone.preconscient ? 3.2 : 1.5
+          ..color = selectedZone == _PsychicZone.preconscient
+              ? Colors.amberAccent
+              : Colors.white.withValues(alpha: 0.45),
+      );
+    }
+
+    // 4. Ruban transversal du Moi (présent dans les 3 instances)
+    final moiStart = _project(-separation - radius * 0.45, 22, leftZ - 4, size);
+    final moiMid = _project(0, 22, overlapZ - 4, size);
+    final moiEnd = _project(separation + radius * 0.45, 22, rightZ - 4, size);
+
+    final moiPath = Path()
+      ..moveTo(moiStart.dx, moiStart.dy)
+      ..quadraticBezierTo(moiMid.dx, moiMid.dy - 6, moiEnd.dx, moiEnd.dy);
+
+    canvas.drawPath(
+      moiPath,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth =
+            selectedZone == _PsychicZone.moiTransversal ? 5.5 : 3.2
+        ..strokeCap = StrokeCap.round
+        ..color = selectedZone == _PsychicZone.moiTransversal
+            ? Colors.amberAccent
+            : const Color(0xFFFBBF24).withValues(alpha: 0.85),
+    );
+
+    // 5. Points de pulsions dans le Ça (Noir)
+    final pulsionOffsets = [
+      Offset(separation + radius * 0.34, -22),
+      Offset(separation + radius * 0.48, 2),
+      Offset(separation + radius * 0.25, 26),
+    ];
+    for (final po in pulsionOffsets) {
+      final p = _project(po.dx, po.dy, rightZ - 2, size);
+      canvas.drawCircle(
+        p,
+        4.2,
+        Paint()..color = Colors.orangeAccent.withValues(alpha: 0.85),
+      );
+    }
+
+    // 6. Étiquettes 3D sur les instances
+    _drawLabel(
+      canvas,
+      _project(-separation - radius * 0.32, -16, leftZ - 4, size),
+      'CONSCIENCE',
+      'Moi · Censeur (Rouge)',
+      bgColor: const Color(0xBB7F1D1D),
+    );
+    _drawLabel(
+      canvas,
+      _project(0, -24, overlapZ - 5, size),
+      'PRÉCONSCIENT',
+      'Surmoi · Gris',
+      bgColor: const Color(0xCC334155),
+    );
+    _drawLabel(
+      canvas,
+      _project(separation + radius * 0.32, -16, rightZ - 4, size),
+      'INCONSCIENT',
+      'Ça & Pulsions (Noir)',
+      bgColor: const Color(0xCC090D16),
+    );
+    _drawLabel(
+      canvas,
+      _project(0, 38, overlapZ - 6, size),
+      'LE MOI (transversal)',
+      'Présent dans les 3 instances',
+      textColor: Colors.amberAccent,
+      bgColor: const Color(0xCC1E293B),
+    );
+
+    // 7. Animation d'une pulsion testée (Ça -> Préconscient -> Refoulement ou Sublimation)
+    if (pulseProgress != null) {
+      final t = pulseProgress!;
+      double px;
+      double py;
+      double pz;
+      Color pulseColor;
+
+      if (pulseAccepted) {
+        // Traversée filtrée du Noir -> Gris -> Rouge
+        px = (separation + radius * 0.35) * (1 - t) + (-separation * 0.9) * t;
+        py = -8 * math.sin(t * math.pi);
+        pz = rightZ * (1 - t) + leftZ * t - 8;
+        pulseColor = t < 0.45 ? Colors.orangeAccent : Colors.amberAccent;
+      } else {
+        // Avance jusqu'au censeur puis refoulement vers l'Inconscient noir
+        if (t < 0.5) {
+          final u = t / 0.5;
+          px = (separation + radius * 0.35) * (1 - u) + (-separation * 0.15) * u;
+          py = -4 * u;
+          pz = rightZ * (1 - u) + overlapZ * u - 8;
+          pulseColor = Colors.orangeAccent;
+        } else {
+          final u = (t - 0.5) / 0.5;
+          px = (-separation * 0.15) * (1 - u) + (separation + radius * 0.4) * u;
+          py = -4 + 18 * math.sin(u * math.pi);
+          pz = overlapZ * (1 - u) + rightZ * u - 8;
+          pulseColor = Colors.redAccent;
+        }
+      }
+
+      final pt = _project(px, py, pz, size);
+      canvas.drawCircle(
+        pt,
+        12,
+        Paint()
+          ..color = pulseColor.withValues(alpha: 0.35)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+      );
+      canvas.drawCircle(pt, 6.2, Paint()..color = pulseColor);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _MullerLyerPainter oldDelegate) {
-    return oldDelegate.topLength != topLength ||
-        oldDelegate.bottomLength != bottomLength ||
-        oldDelegate.showGuides != showGuides;
+  bool shouldRepaint(covariant _FreudPsychicMaquettePainter oldDelegate) {
+    return oldDelegate.yaw != yaw ||
+        oldDelegate.pitch != pitch ||
+        oldDelegate.exploded != exploded ||
+        oldDelegate.selectedZone != selectedZone ||
+        oldDelegate.pulseProgress != pulseProgress ||
+        oldDelegate.pulseAccepted != pulseAccepted;
   }
 }
 

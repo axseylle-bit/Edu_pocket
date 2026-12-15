@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/models/td_model.dart';
 import '../../core/constants/app_colors.dart';
+import '../chat/widgets/aleckse_avatar_widget.dart';
 
 class TdScreen extends StatelessWidget {
   final String? notion;
@@ -32,7 +33,11 @@ class TdScreen extends StatelessWidget {
                 },
               ).toString());
             },
-            icon: const Icon(Icons.smart_toy, color: Colors.white, size: 18),
+            icon: const AleckseMiniAvatar(
+              size: 22,
+              borderWidth: 1.4,
+              borderColor: AppColors.secondary,
+            ),
             label: const Text(
               'Chat libre ALECKSE',
               style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -134,7 +139,11 @@ class TdScreen extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8)),
                             ),
-                            icon: const Icon(Icons.smart_toy),
+                            icon: const AleckseMiniAvatar(
+                              size: 22,
+                              borderWidth: 1.4,
+                              borderColor: AppColors.secondary,
+                            ),
                             label: const Text('S\'entraîner avec ALECKSE'),
                           ),
                         ),

@@ -174,7 +174,9 @@ class _AuthScreenState extends State<AuthScreen> {
     if (role == 'eleve') {
       final profile = await _supabase.getStudentProfile();
       if (!mounted) return;
-      context.go(profile?['niveau'] == null ? '/profile-setup' : '/hub');
+      context.go(
+        profile?['niveau'] == null ? '/hub?view=doors&onboarding=1' : '/hub',
+      );
       return;
     }
 
@@ -524,7 +526,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               ),
                               SizedBox(height: 2),
                               Text(
-                                'Déposer une candidature d’auteur & consulter les quotas provinciaux',
+                                'Rejoindre le réseau des enseignants partenaires & consulter le manifeste',
                                 style: TextStyle(fontSize: 11, color: Colors.black54),
                               ),
                             ],

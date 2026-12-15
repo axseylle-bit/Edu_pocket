@@ -127,6 +127,10 @@ class SupabaseService {
         'statut_eva',
         'current_streak',
         'last_login_date',
+        'campus_progression_local',
+        'student_province_local',
+        'student_ville_privee_local',
+        'student_etablissement_prive_local',
       ];
       for (final key in sessionKeys) {
         await prefs.remove(key);
@@ -136,6 +140,10 @@ class SupabaseService {
         await prefs.remove('statut_eva_$userId');
         await prefs.remove('current_streak_$userId');
         await prefs.remove('last_login_date_$userId');
+        await prefs.remove('campus_progression_$userId');
+        await prefs.remove('student_province_$userId');
+        await prefs.remove('student_ville_privee_$userId');
+        await prefs.remove('student_etablissement_prive_$userId');
         for (final key in prefs.getKeys().toList()) {
           if (key.startsWith('quiz_score_${userId}_') ||
               key.startsWith('quiz_score_')) {
@@ -241,8 +249,12 @@ class SupabaseService {
     }
   }
 
-  // Met à jour le profil de l'élève (Niveau et Série)
-  Future<void> updateStudentProfile(String niveau, String serie) async {
+  // Met à jour le profil de l'élève (Niveau, Série et Province optionnelle)
+  Future<void> updateStudentProfile(
+    String niveau,
+    String serie, {
+    String? province,
+  }) async {
     final user = currentUser;
     if (user == null) {
       debugPrint("Mode test: Mise à jour du profil ignorée car aucun utilisateur n'est connecté.");
@@ -254,16 +266,69 @@ class SupabaseService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('student_niveau_${user.id}', niveau);
       await prefs.setString('student_serie_${user.id}', serie);
+      if (province != null && province.isNotEmpty) {
+        await prefs.setString('student_province_${user.id}', province);
+      }
     } catch (_) {}
 
     try {
-      await client.from('profils_eleves').upsert({
+      final payload = <String, dynamic>{
         'utilisateur_id': user.id,
         'niveau': niveau,
         'serie': serie,
-      });
+      };
+      if (province != null && province.isNotEmpty) {
+        payload['province'] = province;
+      }
+      await client.from('profils_eleves').upsert(payload);
     } catch (e) {
       debugPrint("Synchronisation Supabase profils_eleves (cache local préservé): $e");
+    }
+  }
+
+  /// Met à jour la province (publique au Foyer) et la ville/établissement (strictement privés).
+  Future<void> updateStudentLocationAndSchool({
+    String? province,
+    String? villePrivee,
+    String? etablissementPrive,
+  }) async {
+    final userId = currentUser?.id ?? 'local';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (province != null && province.isNotEmpty) {
+        await prefs.setString('student_province_$userId', province);
+      }
+      if (villePrivee != null) {
+        await prefs.setString('student_ville_privee_$userId', villePrivee.trim());
+      }
+      if (etablissementPrive != null) {
+        await prefs.setString(
+          'student_etablissement_prive_$userId',
+          etablissementPrive.trim(),
+        );
+      }
+    } catch (_) {}
+
+    if (currentUser == null) return;
+    try {
+      final payload = <String, dynamic>{
+        'utilisateur_id': currentUser!.id,
+      };
+      if (province != null && province.isNotEmpty) {
+        payload['province'] = province;
+      }
+      if (villePrivee != null) {
+        payload['ville_privee'] =
+            villePrivee.trim().isEmpty ? null : villePrivee.trim();
+      }
+      if (etablissementPrive != null) {
+        payload['etablissement_prive'] = etablissementPrive.trim().isEmpty
+            ? null
+            : etablissementPrive.trim();
+      }
+      await client.from('profils_eleves').upsert(payload);
+    } catch (e) {
+      debugPrint("Sync localisation/établissement (cache local préservé): $e");
     }
   }
 
@@ -288,6 +353,15 @@ class SupabaseService {
         if (serverProfile['serie'] != null) {
           await prefs.setString('student_serie_${user.id}', serverProfile['serie'] as String);
         }
+        if (serverProfile['province'] != null) {
+          await prefs.setString('student_province_${user.id}', serverProfile['province'] as String);
+        }
+        if (serverProfile['ville_privee'] != null) {
+          await prefs.setString('student_ville_privee_${user.id}', serverProfile['ville_privee'] as String);
+        }
+        if (serverProfile['etablissement_prive'] != null) {
+          await prefs.setString('student_etablissement_prive_${user.id}', serverProfile['etablissement_prive'] as String);
+        }
         return serverProfile;
       }
     } catch (e) {
@@ -299,11 +373,20 @@ class SupabaseService {
       final prefs = await SharedPreferences.getInstance();
       final localNiveau = prefs.getString('student_niveau_${user.id}');
       final localSerie = prefs.getString('student_serie_${user.id}');
-      if (localNiveau != null || localSerie != null || isCreatorOrAdmin) {
+      final localProvince = prefs.getString('student_province_${user.id}');
+      final localVille = prefs.getString('student_ville_privee_${user.id}');
+      final localEtab = prefs.getString('student_etablissement_prive_${user.id}');
+      if (localNiveau != null ||
+          localSerie != null ||
+          localProvince != null ||
+          isCreatorOrAdmin) {
         return {
           'utilisateur_id': user.id,
           'niveau': localNiveau ?? 'Tle',
           'serie': localSerie ?? 'A',
+          if (localProvince != null) 'province': localProvince,
+          if (localVille != null) 'ville_privee': localVille,
+          if (localEtab != null) 'etablissement_prive': localEtab,
         };
       }
     } catch (_) {}

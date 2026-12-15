@@ -15,15 +15,29 @@ class TeacherPartnerScreen extends StatefulWidget {
 }
 
 class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
+  static const List<String> _provincesGabon = [
+    'Estuaire',
+    'Haut-Ogooué',
+    'Moyen-Ogooué',
+    'Ngounié',
+    'Nyanga',
+    'Ogooué-Ivindo',
+    'Ogooué-Lolo',
+    'Ogooué-Maritime',
+    'Woleu-Ntem',
+  ];
+
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _emailController = TextEditingController();
   final _degreeController = TextEditingController();
   final _subjectController = TextEditingController();
   final _schoolController = TextEditingController();
   final _chapterController = TextEditingController();
 
   String _educationOrder = 'Général';
+  String? _selectedProvince;
   bool _isSubmitting = false;
   bool _isFormExpanded = false;
 
@@ -31,6 +45,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
+    _emailController.dispose();
     _degreeController.dispose();
     _subjectController.dispose();
     _schoolController.dispose();
@@ -86,21 +101,25 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
 
     final name = _nameController.text.trim();
     final phone = _phoneController.text.trim();
+    final email = _emailController.text.trim();
     final degree = _degreeController.text.trim();
     final subject = _subjectController.text.trim();
     final school = _schoolController.text.trim();
     final chapter = _chapterController.text.trim();
+    final province = _selectedProvince;
 
     // 1. Sauvegarde en base de données Supabase (si connectivité active)
     try {
       await SupabaseService().client.from('teacher_applications').insert({
         'full_name': name,
         'phone_whatsapp': phone,
+        'email': email.isNotEmpty ? email : null,
         'highest_degree': degree,
         'teaching_subject': subject,
         'education_order': _educationOrder,
         'school_name': school,
         'city': school,
+        'province': province,
         'preferred_chapters': chapter.isNotEmpty ? chapter : null,
       });
     } catch (e) {
@@ -113,19 +132,23 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
 
     // 2. Structuration du message de candidature officiel
     final buffer = StringBuffer()
-      ..writeln('📋 *CANDIDATURE ENSEIGNANT PIONNIER EDUPOCKET GABON*')
+      ..writeln('📋 *CANDIDATURE ENSEIGNANT PARTENAIRE EDUPOCKET GABON*')
       ..writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
       ..writeln('👤 *Nom & Prénom(s)* : $name')
       ..writeln('📞 *Téléphone / WhatsApp* : $phone')
+      ..writeln('📧 *Email* : $email')
       ..writeln('🎓 *Diplôme / Certification* : $degree')
       ..writeln('📚 *Matière enseignée* : $subject')
-      ..writeln('🎯 *Filière / Ordre* : $_educationOrder')
-      ..writeln('🏫 *Établissement & Ville* : $school');
+      ..writeln('🎯 *Filière / Ordre* : $_educationOrder');
+    if (province != null && province.isNotEmpty) {
+      buffer.writeln('🗺️ *Province* : $province');
+    }
+    buffer.writeln('🏫 *Établissement & Ville* : $school');
     if (chapter.isNotEmpty) {
-      buffer.writeln('✍️ *Lot / Chapitre souhaité* : $chapter');
+      buffer.writeln('✍️ *Chapitre / contribution souhaitée* : $chapter');
     }
     buffer.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    buffer.writeln('Je souhaite rejoindre le collège des enseignants pionniers pour concevoir la progression nationale collectivement.');
+    buffer.writeln('Je souhaite rejoindre le réseau des enseignants partenaires volontaires d\'EduPocket Gabon.');
 
     final applicationText = buffer.toString();
 
@@ -138,7 +161,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
       });
     } else {
       final uri = Uri.parse(
-        'mailto:axseylle@gmail.com?subject=${Uri.encodeComponent('Candidature Enseignant Pionnier - $name')}&body=${Uri.encodeComponent(applicationText)}',
+        'mailto:axseylle@gmail.com?subject=${Uri.encodeComponent('Candidature Enseignant Partenaire - $name')}&body=${Uri.encodeComponent(applicationText)}',
       );
       await launchUrl(uri).catchError((_) => false);
     }
@@ -163,7 +186,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
           ],
         ),
         content: Text(
-          'Merci cher collègue $name !\n\nVotre fiche officielle a été formulée et transmise à la coordination pédagogique (WhatsApp +241 77 14 19 12).\n\nNous reviendrons vers vous sous peu pour valider votre sélection et vous attribuer votre lot de chapitres de la progression officielle IPN.',
+          'Merci cher collègue $name !\n\nVotre fiche de candidature a été transmise à la coordination pédagogique (WhatsApp +241 77 14 19 12).\n\nNous reviendrons vers vous sous peu pour activer votre accès Enseignant Partenaire et votre progression annuelle officielle IPN/DGEC.',
           style: const TextStyle(fontSize: 13.5, height: 1.45),
         ),
         actions: [
@@ -186,7 +209,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
-        title: const Text('Espace Enseignant Pionnier'),
+        title: const Text('Espace Enseignant Partenaire'),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -206,7 +229,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               const SizedBox(height: 18),
               
               Text(
-                'Devenez Créateur Partenaire EduPocket',
+                'Devenez Enseignant Partenaire EduPocket',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppColors.textDark,
@@ -216,7 +239,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               
               const SizedBox(height: 8),
               const Text(
-                'Bâtissons ensemble la progression annuelle officielle du Gabon : travail collaboratif à la chaîne, sans pression, cours signés protégés contre le vol et 50 % à 70 % de royalties d\'auteur.',
+                'Profitez d\'une progression annuelle IPN/DGEC déjà structurée par IA : enrichissez les cours existants ou proposez de nouveaux cours originaux sur la base du volontariat, avec une rémunération garantie de 5 % à 15 %.',
                 style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.4),
                 textAlign: TextAlign.center,
               ),
@@ -224,7 +247,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               const SizedBox(height: 22),
               
               // =======================================================
-              // LES 4 PILIERS DE L'ENGAGEMENT COLLÉGIAL
+              // LES 4 PILIERS DU PARTENARIAT VOLONTAIRE
               // =======================================================
               Container(
                 padding: const EdgeInsets.all(20),
@@ -241,39 +264,39 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                 ),
                 child: Column(
                   children: [
-                    // 1. PATRIMOINE & SIGNATURE NOMINATIVE (ANTI-VOL)
+                    // 1. PROGRESSION FINIE & SOCLE IA MODIFIABLE
+                    _buildFeatureRow(
+                      context,
+                      icon: Icons.auto_stories_rounded,
+                      title: 'Progression Finie & Socle IA Modifiable',
+                      description: 'Profitez dès le départ d\'une progression annuelle officielle déjà prête. Vous pouvez relire, corriger et enrichir les cours générés par IA pour vos classes, ou intégrer librement de nouveaux cours originaux conformes aux programmes IPN/DGEC.',
+                    ),
+                    const Divider(height: 28),
+
+                    // 2. VOLONTARIAT SOUPLE & RECONNAISSANCE NOMINATIVE
                     _buildFeatureRow(
                       context,
                       icon: Icons.verified_user_rounded,
-                      title: 'Patrimoine & Cours Signés (Anti-Vol)',
-                      description: 'Chaque cours est signé nominativement de votre nom, vous assurant une pleine reconnaissance d\'auteur et une protection absolue contre le vol intellectuel. En même temps, chaque collègue est libre d\'utiliser les cours des pairs en classe et réciproquement.',
+                      title: 'Volontariat Souple & Reconnaissance Nominative',
+                      description: 'Aucun quota ni surcharge : vous contribuez librement à votre rythme. Chaque cours validé porte durablement votre nom (« Relu et certifié par… » ou « Cours original de… »), protège votre paternité morale et profite à toute la communauté éducative.',
                     ),
                     const Divider(height: 28),
 
-                    // 2. TRAVAIL À LA CHAÎNE SANS SURCHARGE
-                    _buildFeatureRow(
-                      context,
-                      icon: Icons.hub_rounded,
-                      title: 'Travail Collaboratif à la Chaîne Sans Surcharge',
-                      description: 'Aucun enseignant ne produit tout le programme seul. Après sélection, la progression annuelle officielle IPN est découpée en lots : vous rédigez un chapitre à votre rythme sans pression, selon une méthodologie nationale commune.',
-                    ),
-                    const Divider(height: 28),
-
-                    // 3. 50 % À 70 % DE ROYALTIES
+                    // 3. RÉMUNÉRATION ÉQUITABLE & GARANTIE (5 % À 15 %)
                     _buildFeatureRow(
                       context,
                       icon: Icons.monetization_on_rounded,
-                      title: 'Rémunération Équitable (50 % à 70 % de Royalties)',
-                      description: 'Percevez 50 % de royalties de base sur les abonnements mutualisés, et jusqu\'à 70 % au premier mois grâce à votre code parrain, reversés directement sur votre compte Airtel Money ou Moov Money.',
+                      title: 'Rémunération Équitable & Garantie (5 % à 15 %)',
+                      description: 'Sans parrainage, percevez une part de l\'enveloppe pédagogique dédiée (5 % pour un cours IA relu et certifié, 10 % pour un nouveau cours original complet), répartie au prorata des consultations élèves. Avec votre code parrain, ajoutez +5 % directs sur chaque élève abonné (soit jusqu\'à 10 % ou 15 % au total), reversés via Airtel Money ou Moov Money.',
                     ),
                     const Divider(height: 28),
 
-                    // 4. CODE PROMO ÉTHIQUE SANS PRESSION
+                    // 4. CODE PARRAIN & CHARTE ÉTHIQUE
                     _buildFeatureRow(
                       context,
                       icon: Icons.psychology_alt_rounded,
-                      title: 'Code Promo Personnel & Charte Éthique',
-                      description: 'Votre code parrain récompense légitimement le travail intellectuel abattu. Notre charte déontologique interdit tout démarchage ou pression sur les élèves en classe : leur adhésion reste entièrement libre et volontaire.',
+                      title: 'Code Parrain & Charte Éthique',
+                      description: 'Votre code parrain récompense librement votre recommandation, sans jamais conditionner votre rémunération pédagogique de base. Notre charte interdit strictement toute pression ou démarchage sur les élèves en classe : leur adhésion reste entièrement volontaire.',
                     ),
                   ],
                 ),
@@ -281,47 +304,28 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               
               const SizedBox(height: 16),
               
-              // Liens vers les documents officiels
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => LegalDocumentViewerScreen.show(
-                        context,
-                        title: 'Manifeste & Vision Fondatrice',
-                        assetPath: 'assets/legal/manifeste_vision.md',
-                      ),
-                      icon: const Icon(Icons.auto_awesome_rounded, size: 16),
-                      label: const Text('Manifeste', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => LegalDocumentViewerScreen.show(
-                        context,
-                        title: 'Quotas Officiels par Province',
-                        assetPath: 'assets/legal/quotas_provinciaux.md',
-                      ),
-                      icon: const Icon(Icons.table_chart_rounded, size: 16),
-                      label: const Text('Quotas Provinciaux', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.primary,
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                      ),
-                    ),
-                  ),
-                ],
+              // Lien vers le document officiel
+              OutlinedButton.icon(
+                onPressed: () => LegalDocumentViewerScreen.show(
+                  context,
+                  title: 'Manifeste & Vision Fondatrice',
+                  assetPath: 'assets/legal/manifeste_vision.md',
+                ),
+                icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                label: const Text(
+                  'Consulter le Manifeste & la Vision',
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
               ).animate().fade(delay: 400.ms),
 
               const SizedBox(height: 24),
 
               // =======================================================
-              // FORMULAIRE INTERACTIF DE CANDIDATURE ENSEIGNANT PIONNIER
+              // FORMULAIRE INTERACTIF DE CANDIDATURE ENSEIGNANT PARTENAIRE
               // =======================================================
               Container(
                 decoration: BoxDecoration(
@@ -360,7 +364,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Dépôt de Candidature Enseignant',
+                                  'Dépôt de Candidature Enseignant Partenaire',
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 16.5,
@@ -446,6 +450,27 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                                 ),
                                 const SizedBox(height: 12),
 
+                                // 3. Adresse email
+                                TextFormField(
+                                  controller: _emailController,
+                                  keyboardType: TextInputType.emailAddress,
+                                  decoration: InputDecoration(
+                                    labelText: 'Adresse email *',
+                                    hintText: 'Ex: jean.obiang@exemple.com',
+                                    prefixIcon: const Icon(Icons.email_outlined, size: 20),
+                                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                  ),
+                                  validator: (v) {
+                                    final value = v?.trim() ?? '';
+                                    if (value.isEmpty || !value.contains('@')) {
+                                      return 'Veuillez saisir une adresse email valide';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 12),
+
                                 // 3. Diplôme ou Certification
                                 TextFormField(
                                   controller: _degreeController,
@@ -518,7 +543,29 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                                 ),
                                 const SizedBox(height: 12),
 
-                                // 6. Établissement et Ville
+                                // Province d'exercice
+                                DropdownButtonFormField<String>(
+                                  initialValue: _selectedProvince,
+                                  decoration: InputDecoration(
+                                    labelText: 'Province d\'exercice *',
+                                    prefixIcon: const Icon(Icons.map_rounded, size: 20),
+                                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                  ),
+                                  items: _provincesGabon
+                                      .map(
+                                        (p) => DropdownMenuItem<String>(
+                                          value: p,
+                                          child: Text(p),
+                                        ),
+                                      )
+                                      .toList(),
+                                  onChanged: (v) => setState(() => _selectedProvince = v),
+                                  validator: (v) => (v == null || v.isEmpty) ? 'Veuillez choisir votre province' : null,
+                                ),
+                                const SizedBox(height: 12),
+
+                                // Établissement et Ville
                                 TextFormField(
                                   controller: _schoolController,
                                   decoration: InputDecoration(
@@ -532,12 +579,12 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                                 ),
                                 const SizedBox(height: 12),
 
-                                // 7. Chapitre ou section souhaitée
+                                // Chapitre ou cours souhaité
                                 TextFormField(
                                   controller: _chapterController,
                                   decoration: InputDecoration(
-                                    labelText: 'Chapitre ou section souhaitée (facultatif)',
-                                    hintText: 'Ex: La Conscience (Terminale A/B/C/D), Électronique F3...',
+                                    labelText: 'Chapitre ou cours souhaité (facultatif)',
+                                    hintText: 'Ex: La Conscience (relecture IA ou cours original), Électronique F3...',
                                     prefixIcon: const Icon(Icons.bookmark_added_rounded, size: 20),
                                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

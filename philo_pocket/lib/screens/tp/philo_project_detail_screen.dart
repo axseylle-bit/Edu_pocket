@@ -56,7 +56,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        '${project.scientificField} · ${project.niveau}',
+                        'Terminale · Trimestre ${project.trimestre} · ${project.theme}',
                         style: const TextStyle(
                           color: AppColors.primary,
                           fontSize: 12,
@@ -127,7 +127,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
               ),
             ),
 
-            // 2. EXPÉRIENCE INTERACTIVE (LABO INTÉGRÉ)
+            // 2. MAQUETTE 3D / EXPÉRIENCE INTERACTIVE
             Card(
               margin: const EdgeInsets.only(bottom: 18),
               child: Padding(
@@ -135,20 +135,38 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.science_rounded, color: AppColors.primary),
-                        SizedBox(width: 8),
-                        Text(
-                          'Expérience Interactive',
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textDark,
+                        const Icon(Icons.view_in_ar_rounded,
+                            color: AppColors.primary),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            project.experimentType ==
+                                    PhiloLabExperimentType.freudPsychicMaquette
+                                ? 'Maquette 3D Interactive à Réaliser'
+                                : 'Aperçu Interactif & Dispositif',
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textDark,
+                            ),
                           ),
                         ),
                       ],
                     ),
+                    if (project.maquetteGoal != null &&
+                        project.maquetteGoal!.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        project.maquetteGoal!,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textDark,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     PhiloScienceLabWidget(
                       experimentType: project.experimentType,
@@ -158,7 +176,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
               ),
             ),
 
-            // 3. MATÉRIALISER EN CLASSE OU À LA MAISON
+            // 3. CONSIGNES POUR L'ACTIVITÉ (MATÉRIEL + ÉTAPES)
             Card(
               margin: const EdgeInsets.only(bottom: 18),
               child: Padding(
@@ -173,7 +191,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                         SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Matérialiser en Classe ou à la Maison',
+                            'Consignes pour l’activité',
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
@@ -185,7 +203,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Matériel simple requis :',
+                      'Matériel requis :',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 13.5,
@@ -210,9 +228,38 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                           ],
                         ),
                       ),
+                    if (project.tools.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Outils de dessin et de découpe :',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: AppColors.textDark,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      for (final t in project.tools)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('• ',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.primary)),
+                              Expanded(
+                                child: Text(t,
+                                    style: const TextStyle(fontSize: 13)),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                     const Divider(height: 24),
                     const Text(
-                      'Protocole étape par étape :',
+                      'Étapes de réalisation :',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 13.5,
@@ -236,7 +283,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                           });
                         },
                         title: Text(
-                          'Étape ${step.stepNumber} · ${step.title}',
+                          '${step.stepNumber}. ${step.title}',
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
@@ -252,7 +299,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                                       fontSize: 13, height: 1.4)),
                               const SizedBox(height: 4),
                               Text(
-                                'À relever : ${step.observationToRecord}',
+                                'À retenir / justifier : ${step.observationToRecord}',
                                 style: const TextStyle(
                                   fontSize: 12.5,
                                   fontStyle: FontStyle.italic,
@@ -263,7 +310,150 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                           ),
                         ),
                       ),
-                    const Divider(height: 24),
+                  ],
+                ),
+              ),
+            ),
+
+            // 4. ÉLÉMENTS À ÉVALUER
+            if (project.evaluationCriteria.isNotEmpty)
+              Card(
+                margin: const EdgeInsets.only(bottom: 18),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.extension_rounded,
+                              color: AppColors.primary),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Éléments à évaluer',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textDark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      for (final crit in project.evaluationCriteria)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(Icons.check_circle_outline_rounded,
+                                  size: 18, color: AppColors.primary),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: RichText(
+                                  text: TextSpan(
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      height: 1.4,
+                                      color: AppColors.textDark,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: '${crit.title} : ',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      TextSpan(text: crit.description),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+
+            // 5. SUGGESTIONS COMPLÉMENTAIRES
+            if (project.complementarySuggestions.isNotEmpty)
+              Card(
+                margin: const EdgeInsets.only(bottom: 18),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.lightbulb_rounded,
+                              color: Colors.amber),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Suggestions complémentaires',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textDark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      for (final sug in project.complementarySuggestions)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('• ',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.amber,
+                                    fontSize: 15,
+                                  )),
+                              Expanded(
+                                child: RichText(
+                                  text: TextSpan(
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      height: 1.4,
+                                      color: AppColors.textDark,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: '${sug.title} : ',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      TextSpan(text: sug.description),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+
+            // 6. SYNTHÈSE & PRÉPARATION ORALE AVEC ALECKSE
+            Card(
+              margin: const EdgeInsets.only(bottom: 18),
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(14),
@@ -320,7 +510,7 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
                         ),
                         icon: const Icon(Icons.smart_toy_rounded),
                         label: const Text(
-                            'Préparer mon exposé / débat avec ALECKSE'),
+                            'Préparer ma présentation orale avec ALECKSE'),
                       ),
                     ),
                   ],

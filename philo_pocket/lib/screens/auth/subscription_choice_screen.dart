@@ -5,10 +5,12 @@ import 'mobile_money_payment_modal.dart';
 
 class SubscriptionChoiceScreen extends StatefulWidget {
   final String targetDiscipline;
+  final bool fromOnboarding;
 
   const SubscriptionChoiceScreen({
     super.key,
     this.targetDiscipline = 'philo',
+    this.fromOnboarding = false,
   });
 
   @override
@@ -25,12 +27,18 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     required String tierKey,
     required String tierTitle,
     required int amountFcfa,
+    required bool isTechnique,
   }) {
+    final routeIsTech = isTechnique ||
+        tierKey.contains('technique') ||
+        tierKey == 'archimede' ||
+        tierKey == 'leonard_de_vinci' ||
+        tierKey == 'gustave_eiffel';
     if (amountFcfa == 0 ||
         tierKey == 'gratuit' ||
         tierKey == 'socrate' ||
         tierKey == 'archimede') {
-      _activateFreeSubscription();
+      _activateFreeSubscription(isTechnique: routeIsTech);
     } else {
       MobileMoneyPaymentModal.show(
         context,
@@ -38,16 +46,18 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
         tierKey: tierKey,
         amountFcfa: amountFcfa,
         onSuccess: () {
-          if (mounted) context.go('/hub');
+          if (mounted) {
+            context.go('/hub?view=disciplines&tab=${routeIsTech ? 1 : 0}');
+          }
         },
       );
     }
   }
 
-  void _activateFreeSubscription() {
+  void _activateFreeSubscription({bool isTechnique = false}) {
     // Le palier gratuit est le comportement par défaut côté serveur.
     // Le client ne crée ni ne modifie aucune ligne d'abonnement.
-    context.go('/hub');
+    context.go('/hub?view=disciplines&tab=${isTechnique ? 1 : 0}');
   }
 
   Widget _buildSubscriptionCard(
@@ -63,6 +73,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     int amountFcfa = 0,
     bool isPopular = false,
     String? badgeText,
+    bool isTechnique = false,
   }) {
     final effectiveBadge = badgeText ?? (isPopular ? 'LE PLUS CHOISI' : null);
 
@@ -95,6 +106,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     tierKey: tierKey,
                     tierTitle: title,
                     amountFcfa: amountFcfa,
+                    isTechnique: isTechnique,
                   ),
           child: Padding(
             padding: const EdgeInsets.all(20.0),
@@ -275,14 +287,42 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
   @override
   Widget build(BuildContext context) {
     // Détection si la demande concerne l'enseignement technique & professionnel
-    final isTechnique = widget.targetDiscipline == 'technique' ||
-        widget.targetDiscipline == 'technique_pro' ||
-        widget.targetDiscipline.startsWith('f') ||
-        widget.targetDiscipline.startsWith('sti') ||
-        widget.targetDiscipline.startsWith('stmg') ||
-        widget.targetDiscipline.startsWith('stl') ||
-        widget.targetDiscipline.startsWith('cet') ||
-        widget.targetDiscipline == 'pro';
+    const techDisciplineCodes = {
+      'c-bat',
+      'p-bat',
+      'pl-bat',
+      'mis',
+      'ct-btp',
+      'cb-tp',
+      'sb',
+      'mt',
+      'malu',
+      'croc',
+      'maec',
+      'mef',
+      'pv',
+      'pa',
+      'genie_civil',
+      'agricole',
+      'ac',
+      'si',
+      'mi',
+      'er',
+      'isec',
+      'biomed',
+      'biomédical',
+      'froid',
+    };
+    final normalizedDiscipline = widget.targetDiscipline.toLowerCase().trim();
+    final isTechnique = normalizedDiscipline == 'technique' ||
+        normalizedDiscipline == 'technique_pro' ||
+        normalizedDiscipline.startsWith('f') && normalizedDiscipline != 'francais' ||
+        normalizedDiscipline.startsWith('sti') ||
+        normalizedDiscipline.startsWith('stmg') ||
+        normalizedDiscipline.startsWith('stl') ||
+        normalizedDiscipline.startsWith('cet') ||
+        normalizedDiscipline == 'pro' ||
+        techDisciplineCodes.contains(normalizedDiscipline);
 
     // Noms, sous-noms et prix des paliers historiques (Philo Pocket & Enseignement Général)
     String tier1Name = 'Socrate';
@@ -316,26 +356,27 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     String? tier3Badge;
 
     List<String> tier1Features = [
-      'Accès aux fiches de cours',
-      'Méthodologie IPN de base',
+      'Accès aux fiches de cours simples conformes IPN',
       '1 quiz d\'évaluation par notion',
-      'ALECKSE basique (5 requêtes / jour)',
+      'ALECKSE accès limité (5 requêtes / jour)',
       'Académie EVA : Statut Initié & 50 Crédits EVA offerts',
     ];
 
     List<String> tier2Features = [
       'Tout le contenu Socrate',
+      'Anthologie de citations choisies',
+      'Travaux Dirigés (TD) & exercices guidés',
       'Quiz illimités pour s\'entraîner',
-      'Suivi détaillé de la progression',
-      'Bulletin hebdomadaire pour les parents',
+      'ALECKSE accès élargi (40 requêtes / jour)',
+      'Suivi détaillé & bulletin hebdomadaire pour les parents',
       'Académie EVA : Statut Disciple & Crédits EVA x2',
     ];
 
     List<String> tier3Features = [
       'Tout le contenu Platon',
-      'Mythes philosophiques en 3D',
-      'TP et Ateliers pratiques',
-      'Dialogue direct avec les grands philosophes',
+      'Mythes philosophiques en 3D (1ère)',
+      'TP & Labo Philo-Sciences (Tle)',
+      'Chat des Philosophes · L’Agora des 58 auteurs',
       'Bac blanc corrigé par ALECKSE avancé (150 requêtes / jour)',
       'Mode hors ligne',
       'Académie EVA : Statut Maître & Badges d\'Excellence certifiés',
@@ -536,9 +577,64 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
         centerTitle: true,
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20.0),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 820),
+            child: ListView(
+              padding: const EdgeInsets.all(20.0),
           children: [
+            if (widget.fromOnboarding)
+              Container(
+                margin: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: AppColors.secondary.withValues(alpha: 0.7),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Dernière étape avant d’ouvrir votre bureau',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13.5,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Choisissez une formule d’accompagnement ou démarrez immédiatement sans payer avec l’accès gratuit IPN.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textMuted,
+                        height: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton.icon(
+                      onPressed: () =>
+                          _activateFreeSubscription(isTechnique: isTechnique),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                      label: Text(
+                        'Continuer gratuitement ($tier1Name)',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             Text(
               'Débloquez tout le potentiel pour $subjectName avec la formule qui vous correspond.',
               style: Theme.of(context).textTheme.bodyLarge,
@@ -683,32 +779,40 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                                 ]
                               : null,
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.psychology_rounded,
-                              size: 18,
-                              color: _selectedTab == 0
-                                  ? (isTechnique
-                                      ? const Color(0xFF1E3A8A)
-                                      : AppColors.primary)
-                                  : AppColors.textMuted,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              isTechnique
-                                  ? '🎯 Filières Techniques & Pro'
-                                  : '🎯 Philo Pocket (Solo Vaisseau Amiral)',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 6),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.psychology_rounded,
+                                size: 17,
                                 color: _selectedTab == 0
-                                    ? AppColors.textDark
+                                    ? (isTechnique
+                                        ? const Color(0xFF1E3A8A)
+                                        : AppColors.primary)
                                     : AppColors.textMuted,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  isTechnique
+                                      ? 'Filières Techniques & Pro'
+                                      : 'Philo Pocket (Vaisseau Amiral)',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.bold,
+                                    color: _selectedTab == 0
+                                        ? AppColors.textDark
+                                        : AppColors.textMuted,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -717,7 +821,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     child: GestureDetector(
                       onTap: () => setState(() => _selectedTab = 1),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 6),
                         decoration: BoxDecoration(
                           color: _selectedTab == 1
                               ? Colors.white
@@ -738,20 +843,24 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                           children: [
                             Icon(
                               Icons.all_inclusive_rounded,
-                              size: 18,
+                              size: 17,
                               color: _selectedTab == 1
                                   ? const Color(0xFFD97706)
                                   : AppColors.textMuted,
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              '📦 Packages de Pôle & Filières',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.bold,
-                                color: _selectedTab == 1
-                                    ? AppColors.textDark
-                                    : AppColors.textMuted,
+                            Flexible(
+                              child: Text(
+                                'Packages de Pôle & Filières',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.bold,
+                                  color: _selectedTab == 1
+                                      ? AppColors.textDark
+                                      : AppColors.textMuted,
+                                ),
                               ),
                             ),
                           ],
@@ -1194,6 +1303,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               ),
             ],
           ],
+        ),
+          ),
         ),
       ),
     );

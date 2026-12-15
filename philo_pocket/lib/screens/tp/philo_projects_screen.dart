@@ -9,8 +9,8 @@ class PhiloProjectsScreen extends StatelessWidget {
 
   IconData _iconForExperiment(PhiloLabExperimentType type) {
     switch (type) {
-      case PhiloLabExperimentType.perceptualIllusion:
-        return Icons.visibility_rounded;
+      case PhiloLabExperimentType.freudPsychicMaquette:
+        return Icons.psychology_rounded;
       case PhiloLabExperimentType.chaoticPendulum:
         return Icons.blur_on_rounded;
       case PhiloLabExperimentType.galileoFalsification:
@@ -54,7 +54,7 @@ class PhiloProjectsScreen extends StatelessWidget {
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Matérialiser la philosophie par la science',
+                          'TP Maquettes de Terminale',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16.5,
@@ -66,7 +66,7 @@ class PhiloProjectsScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Chaque projet transforme une notion du programme en expérience scientifique mesurable sur ton écran et en maquette réalisable en classe ou à la maison.',
+                    'Classés selon la progression officielle de Terminale (Trimestres 1 à 3). Chaque fiche propose une maquette 3D interactive, les consignes de fabrication réelle, la grille d’évaluation et la préparation à l’oral.',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 13.5,
@@ -108,7 +108,7 @@ class PhiloProjectsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  project.scientificField,
+                                  'Trimestre ${project.trimestre} · ${project.theme}',
                                   style: const TextStyle(
                                     color: AppColors.primaryLight,
                                     fontSize: 12,

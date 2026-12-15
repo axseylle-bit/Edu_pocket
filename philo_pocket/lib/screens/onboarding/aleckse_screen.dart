@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../chat/widgets/aleckse_avatar_widget.dart';
 
 class AleckseScreen extends StatelessWidget {
   const AleckseScreen({super.key});
@@ -15,41 +16,60 @@ class AleckseScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header
-              const Text(
-                'ALECKSE - VOTRE PROFESSEURE VIRTUELLE',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                  letterSpacing: 1.2,
-                  color: AppColors.primary,
-                ),
+              // Header fidèle à la bannière officielle Aleckse
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Aleckse',
+                    style: TextStyle(
+                      fontFamily: 'Serif',
+                      fontWeight: FontWeight.w900,
+                      fontSize: 28,
+                      color: AppColors.primary,
+                      height: 1.05,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Container(
+                    width: 90,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFC89B3C),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Votre Professeure Virtuelle',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
 
               // Contenu principal (Image + Liste)
               Expanded(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Image Aleckse
+                    // Portrait interactif Aleckse
                     Expanded(
                       flex: 4,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
-                        child: Image.asset(
-                          'assets/images/aleckse.png',
-                          fit: BoxFit.contain,
-                          alignment: Alignment.topCenter,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              color: Colors.grey[200],
-                              child: const Center(
-                                child: Text(
-                                  'Image aleckse.png manquante',
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
+                      child: Center(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final avatarSize = constraints.maxWidth
+                                .clamp(110.0, 260.0)
+                                .toDouble();
+                            return AleckseAvatarWidget(
+                              size: avatarSize,
+                              borderRadius: BorderRadius.circular(24),
                             );
                           },
                         ),
@@ -79,7 +99,7 @@ class AleckseScreen extends StatelessWidget {
                             subtitle: 'Votre progression',
                           ),
                           _buildFeatureItem(
-                            icon: Icons.favorite_outline,
+                            icon: Icons.handshake_outlined,
                             title: 'Motive',
                             subtitle: 'En toute bienveillance',
                           ),
@@ -95,7 +115,20 @@ class AleckseScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
+
+              const Text(
+                'Ensemble, cultivons la pensée !',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontStyle: FontStyle.italic,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+
+              const SizedBox(height: 14),
 
               // Bouton Continuer
               ElevatedButton(
@@ -128,12 +161,24 @@ class AleckseScreen extends StatelessWidget {
       required String title,
       required String subtitle}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 24.0),
+      padding: const EdgeInsets.only(bottom: 18.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: const Color(0xFFE5989B), size: 28),
-          const SizedBox(width: 16),
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFDF8EC),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: const Color(0xFFC89B3C),
+                width: 1.5,
+              ),
+            ),
+            child: Icon(icon, color: const Color(0xFFB58623), size: 20),
+          ),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,16 +187,16 @@ class AleckseScreen extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontSize: 15.5,
                     color: AppColors.primary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
                   subtitle,
                   style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textDark.withValues(alpha: 0.7),
+                    fontSize: 13.5,
+                    color: AppColors.textDark.withValues(alpha: 0.72),
                   ),
                 ),
               ],

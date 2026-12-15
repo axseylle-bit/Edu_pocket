@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'supabase_service.dart';
+import '../models/philosopher_persona.dart';
 import '../models/student_level.dart';
 
 /// Erreur d'échange avec ALECKSE, porteuse d'un message lisible par l'élève.
@@ -30,6 +31,7 @@ class AiService {
   String _systemInstruction = "";
   List<Map<String, dynamic>> _chatHistory = [];
   bool _isInitialized = false;
+  String? _philosopherId;
 
   // Plafonds officiels de requêtes IA calibrés par palier d'offre EduPocket :
   // - Palier Gratuit (Socrate / Archimède) : 5 questions/jour (découverte / très limité)
@@ -183,6 +185,7 @@ class AiService {
           "\n\nContexte pédagogique de la session : $contextText";
     }
 
+    _philosopherId = null;
     _systemInstruction = systemInstruction;
     _chatHistory = [];
 
@@ -211,7 +214,7 @@ class AiService {
         "Tu es ALECKSE, la coach virtuelle et bienveillante d'EduPocket pour les élèves des lycées et collèges du Gabon. "
         "Tu accompagnes un élève de niveau $niveauClean (série/filière : $serieClean). "
         "Adapte systématiquement ton vocabulaire, tes exemples et le niveau de difficulté à cette classe ($niveauClean — $serieClean). "
-        "Tu animes la session ultra-dynamique 'Rituel du Soir • Cahier EduPocket' (5 minutes chrono).\n\n"
+        "Tu animes la session ultra-dynamique 'Rituel du Soir • Cahier EduPocket' (7 minutes maximum, jamais plus).\n\n"
         "OBJECTIF MAJEUR : "
         "Aider l'élève à réactiver immédiatement ce qu'il a appris aujourd'hui et lui donner un 'coup d'avance' secret pour demain afin de briller dès la première question d'amorce du professeur : 'Qu'est-ce qu'on a vu la dernière fois ?'.\n"
         "Comme les smartphones sont STRICTEMENT INTERDITS en classe dans les établissements au Gabon, l'élève recopiera tes pépites dans son Cahier EduPocket physique.\n\n"
@@ -222,6 +225,7 @@ class AiService {
         "4. LE COUP D'AVANCE DE DEMAIN : Pour les cours de demain, donne une question clé ou la formule d'ouverture que le prof va utiliser, sous la forme : '🚀 **Mon Coup d'Avance pour demain :** [astuce / réponse prête]'.\n"
         "5. GAMIFICATION EVA : Utilise des émojis stimulants, encourage l'élève et rappelle-lui qu'il gagne +50 Crédits EVA en validant son rituel.";
 
+    _philosopherId = null;
     _systemInstruction = systemInstruction;
     _chatHistory = [];
 
@@ -233,6 +237,62 @@ class AiService {
     }
 
     _isInitialized = true;
+  }
+
+  /// Initialisation dédiée au mode « Chat des Philosophes (Agents IA auteurs) »
+  /// réservé au palier Aristote (Confort).
+  Future<void> initPhilosopher(
+    PhilosopherPersona philosopher, {
+    String? notionContext,
+    String? initialModelMessage,
+  }) async {
+    _isInitialized = false;
+    final completer = Completer<void>();
+    _initCompleter = completer;
+    try {
+      final notionsList = philosopher.notions.join(', ');
+      final worksList = philosopher.keyWorks.join(' ; ');
+      final buffer = StringBuffer()
+        ..writeln(philosopher.systemInstruction)
+        ..writeln()
+        ..writeln('REPÈRES DE L’AUTEUR :')
+        ..writeln('- Courant : ${philosopher.current.label}')
+        ..writeln('- Idée maîtresse : ${philosopher.keyIdea}')
+        ..writeln('- Œuvres de référence : $worksList')
+        ..writeln('- Notions IPN associées : $notionsList')
+        ..writeln()
+        ..writeln('CONSIGNES PÉDAGOGIQUES :')
+        ..writeln(
+            '1. Tu t\'adresses à un élève de Première ou Terminale au Gabon avec rigueur, bienveillance et clarté.')
+        ..writeln(
+            '2. Reste fidèle à ton système philosophique authentique sans jamais inventer de fausse citation.')
+        ..writeln(
+            '3. Aide l\'élève à comprendre tes concepts et à problématiser sa réflexion sans rédiger sa dissertation à sa place.');
+
+      if (notionContext != null && notionContext.trim().isNotEmpty) {
+        buffer
+          ..writeln()
+          ..writeln(
+              'NOTION DU PROGRAMME TRAVAILLÉE : ${notionContext.trim()}');
+      }
+
+      _philosopherId = philosopher.id;
+      _systemInstruction = buffer.toString().trim();
+      _chatHistory = [];
+
+      if (initialModelMessage != null && initialModelMessage.isNotEmpty) {
+        _chatHistory.add({
+          "role": "model",
+          "parts": [
+            {"text": initialModelMessage}
+          ]
+        });
+      }
+
+      _isInitialized = true;
+    } finally {
+      if (!completer.isCompleted) completer.complete();
+    }
   }
 
   DateTime? _lastMessageTime;
@@ -357,6 +417,12 @@ class AiService {
             onTimeout: () =>
                 SupabaseService().isCreatorOrAdmin ? 'confort' : 'gratuit');
     final tier = SubscriptionTier.fromDbValue(subTierStr);
+    if (_philosopherId != null && !tier.canAccessPhilosopherChat) {
+      throw const AleckseException(
+          '🔒 Le Chat des Philosophes est réservé au palier Aristote (Confort). Passe au palier Aristote pour dialoguer directement avec les grands auteurs !',
+          reason: 'tier_required',
+          status: 403);
+    }
     final dailyLimit = switch (tier) {
       SubscriptionTier.confort => dailyConfortQuota,
       SubscriptionTier.essentiel => dailyEssentielQuota,
@@ -431,6 +497,7 @@ class AiService {
             body: {
               "contents": contents,
               "systemInstruction": systemInstruction,
+              if (_philosopherId != null) "philosopherId": _philosopherId,
             },
           )
           .timeout(requestTimeout);
@@ -471,9 +538,14 @@ class AiService {
               "Ta session a expiré. Déconnecte-toi puis reconnecte-toi pour continuer avec ALECKSE.";
           break;
         case 403:
-          userMessage = kDebugMode
-              ? "Accès refusé par le serveur IA (HTTP 403 · origine ou autorisation)."
-              : "ALECKSE est momentanément indisponible depuis cet accès. Réessaie depuis l'application.";
+          if (reason == 'tier_required') {
+            userMessage = serverMessage ??
+                "🔒 Le Chat des Philosophes est réservé au palier Aristote (Confort).";
+          } else {
+            userMessage = kDebugMode
+                ? "Accès refusé par le serveur IA (HTTP 403 · origine ou autorisation)."
+                : "ALECKSE est momentanément indisponible depuis cet accès. Réessaie depuis l'application.";
+          }
           break;
         case 429:
           userMessage = reason == 'rate_limit'

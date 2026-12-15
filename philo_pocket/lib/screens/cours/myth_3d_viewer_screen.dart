@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/philo_myth_model.dart';
+import '../../core/services/myth_narrator_service.dart';
 import '../../core/services/philo_myth_service.dart';
 import '../../core/services/simulation_service.dart';
 import 'widgets/interactive_myth_3d_canvas.dart';
@@ -11,11 +12,13 @@ import 'widgets/interactive_myth_anime_stage.dart';
 class Myth3DViewerScreen extends StatefulWidget {
   final String notion;
   final String? mythId;
+  final MythNarratorService? narratorService;
 
   const Myth3DViewerScreen({
     super.key,
     required this.notion,
     this.mythId,
+    this.narratorService,
   });
 
   @override
@@ -29,6 +32,73 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
   double _erChoiceClarity = 0.75;
   bool _showExternalGlb = false;
   bool _showGeometric3D = false;
+  bool _includeDecodingInVoice = true;
+  bool _autoAdvanceActs = true;
+
+  late final MythNarratorService _narrator;
+  late final bool _ownsNarrator;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsNarrator = widget.narratorService == null;
+    _narrator = widget.narratorService ?? MythNarratorService();
+  }
+
+  @override
+  void didUpdateWidget(covariant Myth3DViewerScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.mythId != widget.mythId || oldWidget.notion != widget.notion) {
+      _narrator.stop();
+      _actIndex = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_ownsNarrator) {
+      _narrator.dispose();
+    } else {
+      _narrator.stop();
+    }
+    super.dispose();
+  }
+
+  Future<void> _speakCurrentAct(PhiloMyth myth) async {
+    if (myth.acts.isEmpty) return;
+    final safeIndex = _actIndex.clamp(0, myth.acts.length - 1);
+    await _narrator.speakAct(
+      myth.acts[safeIndex],
+      includeDecoding: _includeDecodingInVoice,
+      onActCompleted: () {
+        if (!mounted || !_autoAdvanceActs) return;
+        if (safeIndex < myth.acts.length - 1) {
+          setState(() {
+            _actIndex = safeIndex + 1;
+          });
+          _speakCurrentAct(myth);
+        }
+      },
+    );
+  }
+
+  Future<void> _toggleNarrator(PhiloMyth myth) async {
+    if (_narrator.isSpeaking.value) {
+      await _narrator.stop();
+    } else {
+      await _speakCurrentAct(myth);
+    }
+  }
+
+  void _selectAct(PhiloMyth myth, int newIndex) {
+    final wasSpeaking = _narrator.isSpeaking.value;
+    setState(() {
+      _actIndex = newIndex;
+    });
+    if (wasSpeaking) {
+      _speakCurrentAct(myth);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +150,22 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
           ],
         ),
         actions: [
+          ValueListenableBuilder<bool>(
+            valueListenable: _narrator.isSpeaking,
+            builder: (context, speaking, _) {
+              return IconButton(
+                icon: Icon(
+                  speaking
+                      ? Icons.stop_circle_rounded
+                      : Icons.volume_up_rounded,
+                  color: speaking ? Colors.amberAccent : AppColors.secondary,
+                ),
+                tooltip:
+                    speaking ? 'Arrêter le conteur' : 'Écouter le conteur',
+                onPressed: () => _toggleNarrator(myth),
+              );
+            },
+          ),
           if (effectiveAssetPath != null && !_showExternalGlb)
             IconButton(
               icon: Icon(
@@ -343,15 +429,132 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                                   ? AppColors.secondary
                                   : Colors.white24,
                             ),
-                            onSelected: (_) {
-                              setState(() {
-                                _actIndex = index;
-                              });
-                            },
+                            onSelected: (_) => _selectAct(myth, index),
                           ),
                         );
                       }),
                     ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // Barre du Conteur Vocal (Synthèse vocale des actes)
+                  ValueListenableBuilder<bool>(
+                    valueListenable: _narrator.isSpeaking,
+                    builder: (context, speaking, _) {
+                      return Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceDark,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: speaking
+                                ? AppColors.secondary
+                                : AppColors.secondary.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 10,
+                              runSpacing: 8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                ElevatedButton.icon(
+                                  onPressed: () => _toggleNarrator(myth),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: speaking
+                                        ? Colors.redAccent.shade200
+                                        : AppColors.secondary,
+                                    foregroundColor: speaking
+                                        ? Colors.white
+                                        : AppColors.textDark,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 10),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  icon: Icon(
+                                    speaking
+                                        ? Icons.stop_rounded
+                                        : Icons.record_voice_over_rounded,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    speaking
+                                        ? 'Arrêter la voix'
+                                        : 'Écouter le conteur',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12.5,
+                                    ),
+                                  ),
+                                ),
+                                FilterChip(
+                                  label: const Text('Avec décryptage'),
+                                  selected: _includeDecodingInVoice,
+                                  selectedColor: AppColors.aristoteViolet
+                                      .withValues(alpha: 0.65),
+                                  backgroundColor:
+                                      Colors.white.withValues(alpha: 0.06),
+                                  checkmarkColor: AppColors.secondary,
+                                  labelStyle: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11.5,
+                                  ),
+                                  side: BorderSide(
+                                    color: _includeDecodingInVoice
+                                        ? AppColors.secondary
+                                            .withValues(alpha: 0.6)
+                                        : Colors.white24,
+                                  ),
+                                  materialTapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                  onSelected: (value) {
+                                    setState(() {
+                                      _includeDecodingInVoice = value;
+                                    });
+                                    if (speaking) {
+                                      _speakCurrentAct(myth);
+                                    }
+                                  },
+                                ),
+                                FilterChip(
+                                  label: const Text('Enchaîner'),
+                                  selected: _autoAdvanceActs,
+                                  selectedColor: AppColors.aristoteViolet
+                                      .withValues(alpha: 0.65),
+                                  backgroundColor:
+                                      Colors.white.withValues(alpha: 0.06),
+                                  checkmarkColor: AppColors.secondary,
+                                  labelStyle: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11.5,
+                                  ),
+                                  side: BorderSide(
+                                    color: _autoAdvanceActs
+                                        ? AppColors.secondary
+                                            .withValues(alpha: 0.6)
+                                        : Colors.white24,
+                                  ),
+                                  materialTapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                  onSelected: (value) {
+                                    setState(() {
+                                      _autoAdvanceActs = value;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
 
                   const SizedBox(height: 12),
@@ -478,7 +681,7 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: safeIndex > 0
-                              ? () => setState(() => _actIndex = safeIndex - 1)
+                              ? () => _selectAct(myth, safeIndex - 1)
                               : null,
                           style: OutlinedButton.styleFrom(
                             foregroundColor: Colors.white,
@@ -496,7 +699,7 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
                       Expanded(
                         child: ElevatedButton.icon(
                           onPressed: safeIndex < myth.acts.length - 1
-                              ? () => setState(() => _actIndex = safeIndex + 1)
+                              ? () => _selectAct(myth, safeIndex + 1)
                               : null,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.secondary,

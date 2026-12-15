@@ -1,27 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/foyer_models.dart';
+import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 
-class ProfileSetupScreen extends StatefulWidget {
-  const ProfileSetupScreen({super.key});
+class ProfileSetupScreen extends ConsumerStatefulWidget {
+  final String? initialStream; // 'general' | 'tech' | null
+
+  const ProfileSetupScreen({super.key, this.initialStream});
 
   @override
-  State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
+  ConsumerState<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
 }
 
-class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
+class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   String? _selectedCycle;
   String? _selectedNiveau;
   String? _selectedSerie;
+  String? _selectedProvince;
   bool _isLoading = false;
 
-  final List<String> _cycles = [
+  final List<String> _allCycles = const [
     'Collège Général',
     'Collège Technique (CET / CAP)',
     'Lycée Général',
     'Lycée Technique & Professionnel'
   ];
+
+  bool get _isTechStream => widget.initialStream == 'tech';
+  bool get _isGeneralStream => widget.initialStream == 'general';
+
+  List<String> get _cycles {
+    if (_isGeneralStream) {
+      return const ['Collège Général', 'Lycée Général'];
+    }
+    if (_isTechStream) {
+      return const [
+        'Collège Technique (CET / CAP)',
+        'Lycée Technique & Professionnel',
+      ];
+    }
+    return _allCycles;
+  }
+
+  Color get _streamAccentColor =>
+      _isTechStream ? AppColors.techBlueprintDark : AppColors.primary;
   final List<String> _niveauxCollegeGeneral = ['6ème', '5ème', '4ème', '3ème'];
   final List<String> _niveauxCollegeTechnique = ['4ème Année CET', '3ème Année CET (CAP)'];
   final List<String> _niveauxLycee = ['2nde', '1ère', 'Tle'];
@@ -39,7 +65,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         'Mécanique Automobile',
         'Menuiserie & Bois',
         'Maçonnerie / Construction',
+        'Carrelage Bâtiment (C-Bat)',
+        'Peinture Bâtiment (P-Bat)',
+        'Plâtrerie Bâtiment (PL-Bat)',
+        'Installations Sanitaires / Plomberie (MIS)',
         'Construction Métallique',
+        'Menuiserie Aluminium (Malu)',
+        'Menuiserie Tapisserie (MT)',
         'Secrétariat / Bureautique',
         'Coupe & Couture'
       ];
@@ -52,7 +84,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         return [
           '2nde STMG',
           '2nde Industrielle (STI)',
+          '2nde Génie Civil & Bâtiment (CB-TP / C-Bat / P-Bat / PL-Bat)',
           '2nde STL (Laboratoire)',
+          '2nde Sciences Agricoles (PV / PA)',
           '2nde Pro (TCG / TGA)',
         ];
       }
@@ -60,9 +94,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         return [
           '1ère STMG',
           '1ère F1-F4 (Génie Industriel)',
+          '1ère Génie Civil & Second Œuvre (CB-TP / C-Bat / P-Bat / PL-Bat / MIS)',
+          '1ère Menuiserie Alu & Chaudronnerie (Malu / CROC)',
+          '1ère MAEC / MEF (Engins & Froid)',
           '1ère SI (Sciences Ingénierie)',
           '1ère MVA (Automobile)',
           '1ère STL (Laboratoire)',
+          '1ère Sciences Agricoles (PV / PA)',
           '1ère Pro (TCG / TGA)',
         ];
       }
@@ -76,11 +114,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           'Tle F2 (Électronique)',
           'Tle F3 (Électrotech)',
           'Tle F4 (Génie Civil)',
+          'Tle Carrelage Bâtiment (C-Bat)',
+          'Tle Peinture Bâtiment (P-Bat)',
+          'Tle Plâtrerie Bâtiment (PL-Bat)',
+          'Tle Installations Sanitaires (MIS)',
+          'Tle Conducteur de Travaux (CT-BTP)',
+          'Tle Structure Bois & Tapisserie (SB / MT)',
+          'Tle Menuiserie Aluminium (Malu)',
+          'Tle Ouvrages Chaudronnés (CROC)',
+          'Tle MAEC (Auto & Engins)',
+          'Tle MEF (Équipements Frigorifiques)',
           'Tle SI (Sciences de l\'Ingénierie)',
           'Tle MVA (Automobile)',
           'Tle MI (Maintenance)',
           'Tle Biomédical',
           'Tle STL (BGB / CLPI)',
+          'Tle Production Végétale (PV)',
+          'Tle Production Animale (PA)',
           'Tle Pro (TCG / TGA)',
         ];
       }
@@ -91,6 +141,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   bool get _isFormValid {
     if (_selectedCycle == null) return false;
     if (_selectedNiveau == null) return false;
+    if (_selectedProvince == null) return false;
     if (_selectedCycle == 'Collège Général') return true;
     if (_selectedSerie == null) return false;
     return true;
@@ -105,14 +156,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       final serieToSave = _selectedCycle == 'Collège Général' ? 'Générale' : _selectedSerie!;
 
       
-      await SupabaseService()
-          .updateStudentProfile(_selectedNiveau!, serieToSave);
+      await SupabaseService().updateStudentProfile(
+        _selectedNiveau!,
+        serieToSave,
+        province: _selectedProvince,
+      );
+      await ref.read(studentProvider.notifier).loadStudentData();
+
+      final isTechSelection =
+          _selectedCycle == 'Collège Technique (CET / CAP)' ||
+              _selectedCycle == 'Lycée Technique & Professionnel';
+
       if (mounted) {
         context.go(Uri(
-          path: '/progression-setup',
+          path: '/subscription',
           queryParameters: {
-            'niveau': _selectedNiveau,
-            'serie': serieToSave,
+            'discipline': isTechSelection ? 'technique' : 'philo',
+            'fromOnboarding': '1',
           },
         ).toString());
       }
@@ -134,7 +194,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         title,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
-              color: AppColors.primary,
+              color: _streamAccentColor,
             ),
       ),
     );
@@ -152,7 +212,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           onSelected: (selected) {
             if (selected) onSelected(option);
           },
-          selectedColor: AppColors.primary,
+          selectedColor: _streamAccentColor,
+          backgroundColor: Colors.white,
+          side: BorderSide(
+            color: isSelected ? _streamAccentColor : AppColors.border,
+          ),
           labelStyle: TextStyle(
             color: isSelected ? Colors.white : AppColors.textDark,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -165,8 +229,20 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
-        title: const Text('Configuration du profil'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          tooltip: 'Les Deux Portes',
+          onPressed: () => context.go('/hub?view=doors&onboarding=1'),
+        ),
+        title: Text(
+          'Ta classe & ton parcours',
+          style: GoogleFonts.playfairDisplay(
+            fontWeight: FontWeight.bold,
+            color: AppColors.textDark,
+          ),
+        ),
         centerTitle: true,
         actions: [
           IconButton(
@@ -180,17 +256,59 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 820),
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Afin de personnaliser vos cours et quiz, dites-nous en plus sur vous.',
-                style: Theme.of(context).textTheme.bodyLarge,
-                textAlign: TextAlign.center,
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: _streamAccentColor.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: _streamAccentColor.withValues(alpha: 0.25),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _isTechStream
+                          ? Icons.precision_manufacturing_rounded
+                          : Icons.account_balance_rounded,
+                      color: _streamAccentColor,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _isTechStream
+                            ? 'Voie Technique & Professionnelle sélectionnée'
+                            : (_isGeneralStream
+                                ? 'Voie de l’Enseignement Général sélectionnée'
+                                : 'Précise ta classe pour adapter automatiquement tes disciplines'),
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: _streamAccentColor,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          context.go('/hub?view=doors&onboarding=1'),
+                      child: const Text(
+                        'Changer',
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 18),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -275,6 +393,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         }),
                         const SizedBox(height: 24),
                       ],
+
+                      // PROVINCE (Gabon - pour le Foyer d'entraide)
+                      _buildSectionTitle('Province (Gabon)'),
+                      _buildChips(gabonProvinces, _selectedProvince, (val) {
+                        setState(() {
+                          _selectedProvince = val;
+                        });
+                      }),
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
@@ -282,9 +409,10 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               ElevatedButton(
                 onPressed: (_isFormValid && !_isLoading) ? _submit : null,
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: _streamAccentColor,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
                 child: _isLoading
@@ -294,12 +422,14 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         child: CircularProgressIndicator(
                             color: Colors.white, strokeWidth: 2))
                     : const Text(
-                        'Commencer à apprendre',
+                        'Choisir ma formule →',
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.bold),
                       ),
               ),
             ],
+          ),
+        ),
           ),
         ),
       ),

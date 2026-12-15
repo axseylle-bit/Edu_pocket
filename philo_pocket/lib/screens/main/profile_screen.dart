@@ -5,8 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/models/academic_progression.dart';
+import '../../core/models/foyer_models.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
+import '../chat/widgets/aleckse_avatar_widget.dart';
+import '../dashboard/widgets/campus_status_widgets.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -18,6 +22,11 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final service = SupabaseService();
+  final _villeController = TextEditingController();
+  final _etablissementController = TextEditingController();
+  String? _selectedProvince;
+  bool _locationInitialized = false;
+  bool _isSavingLocation = false;
   String? invitationCode;
   String? userRole;
   bool isLoadingCode = true;
@@ -26,6 +35,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   void initState() {
     super.initState();
     _loadProfileMetadata();
+  }
+
+  @override
+  void dispose() {
+    _villeController.dispose();
+    _etablissementController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadProfileMetadata() async {
@@ -47,6 +63,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final name = service.currentUser?.userMetadata?['nom'] ?? 'Élève';
     final email = service.currentUser?.email ?? 'Compte non connecté';
     final studentState = ref.watch(studentProvider);
+    if (!_locationInitialized && !studentState.isLoading) {
+      _locationInitialized = true;
+      _selectedProvince =
+          studentState.province.isNotEmpty ? studentState.province : null;
+      _villeController.text = studentState.villePrivee;
+      _etablissementController.text = studentState.etablissementPrive;
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Mon profil')),
@@ -136,124 +159,235 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
           const SizedBox(height: 16),
 
-          // Carte Académie EVA (Excell Virtual Academy)
+          // Carte Campus EduPocket (Rang Académique, Pavillon ascendant & Badges d'Effort)
           Card(
             elevation: 2,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0F172A), Color(0xFF1E3A8A)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () => showCampusProgressionSheet(context, studentState),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: studentState.pavilion.headerGradient,
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Colors.amber.withValues(alpha: 0.2),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(Icons.workspace_premium_rounded,
-                                color: Colors.amber, size: 24),
-                          ),
-                          const SizedBox(width: 10),
-                          const Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Row(
                             children: [
-                              Text(
-                                'Académie EVA',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                ),
+                              const AleckseMiniAvatar(
+                                size: 40,
+                                borderWidth: 1.8,
+                                borderColor: AppColors.secondary,
                               ),
-                              Text(
-                                'Excell Virtual Academy',
-                                style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 11,
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${studentState.academicRank.label} · ${studentState.academicRank.niveauLabel}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15,
+                                      ),
+                                    ),
+                                    Text(
+                                      studentState.academicRank.statut,
+                                      style: const TextStyle(
+                                        color: Colors.white70,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
                           ),
-                        ],
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Colors.amber,
-                          borderRadius: BorderRadius.circular(10),
                         ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: studentState.pavilion.accentColor,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            studentState.pavilion.shortLabel,
+                            style: const TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      '${studentState.pavilion.label} · ${studentState.pavilion.campusPerk}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Rythme semaine : ${studentState.campus.validatedDaysInWeek(DateTime.now())}/4 j · Trimestres validés : ${studentState.campus.validatedTrimesters.length}',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Divider(color: Colors.white24, height: 1),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Badges d\'Effort du Campus :',
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: EffortBadgeTier.values.map((tier) {
+                        final earned = studentState.campus.hasBadge(tier);
+                        return _buildCampusBadgeChip(
+                          '${tier.label} · ${tier.title}',
+                          tier.color,
+                          earned: earned,
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+          Card(
+            elevation: 1,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: const BorderSide(color: AppColors.border),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.location_on_outlined,
+                          color: AppColors.primary, size: 20),
+                      SizedBox(width: 8),
+                      Expanded(
                         child: Text(
-                          '${studentState.creditsEva} Crédits',
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 12,
+                          'Localisation & Établissement',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                            color: AppColors.textDark,
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Grade : ${studentState.statutEva}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                      ),
-                      Text(
-                        'Série active : ${studentState.streak} j 🔥',
-                        style: const TextStyle(
-                          color: Colors.orange,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  const Divider(color: Colors.white24, height: 1),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 6),
                   const Text(
-                    'Badges & Distinctions de Mérite :',
+                    'Seule votre province apparaît dans le Foyer d\'entraide. La ville et l\'établissement restent strictement privés.',
                     style: TextStyle(
-                      color: Colors.white70,
                       fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
+                      color: AppColors.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      _buildEvaBadgeChip('🌱 Initié Certifié', Colors.green),
-                      _buildEvaBadgeChip('📖 Assiduité IPN', Colors.blue),
-                      _buildEvaBadgeChip('🎯 Résolution QCM', Colors.purple),
-                      if (studentState.creditsEva >= 200)
-                        _buildEvaBadgeChip(
-                            '⭐ Disciple d\'Honneur', Colors.amber),
-                    ],
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    initialValue: gabonProvinces.contains(_selectedProvince)
+                        ? _selectedProvince
+                        : null,
+                    decoration: const InputDecoration(
+                      labelText: 'Province (visible au Foyer)',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                    items: gabonProvinces
+                        .map(
+                          (p) => DropdownMenuItem(value: p, child: Text(p)),
+                        )
+                        .toList(),
+                    onChanged: (val) {
+                      setState(() => _selectedProvince = val);
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _villeController,
+                    decoration: const InputDecoration(
+                      labelText: 'Ville (privé · optionnel)',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _etablissementController,
+                    decoration: const InputDecoration(
+                      labelText: 'Établissement (privé · optionnel)',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: ElevatedButton.icon(
+                      onPressed: _isSavingLocation
+                          ? null
+                          : () async {
+                              final messenger = ScaffoldMessenger.of(context);
+                              setState(() => _isSavingLocation = true);
+                              await ref
+                                  .read(studentProvider.notifier)
+                                  .updateLocation(
+                                    province: _selectedProvince,
+                                    villePrivee: _villeController.text,
+                                    etablissementPrive:
+                                        _etablissementController.text,
+                                  );
+                              if (!mounted) return;
+                              setState(() => _isSavingLocation = false);
+                              messenger.showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Province et informations privées enregistrées.',
+                                  ),
+                                ),
+                              );
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.save_rounded, size: 18),
+                      label: Text(_isSavingLocation
+                          ? 'Enregistrement...'
+                          : 'Enregistrer'),
+                    ),
                   ),
                 ],
               ),
@@ -474,20 +608,27 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
-  Widget _buildEvaBadgeChip(String label, Color color) {
+  Widget _buildCampusBadgeChip(String label, Color color,
+      {required bool earned}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
+        color: earned
+            ? color.withValues(alpha: 0.22)
+            : Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
+        border: Border.all(
+          color: earned
+              ? color.withValues(alpha: 0.75)
+              : Colors.white.withValues(alpha: 0.2),
+        ),
       ),
       child: Text(
-        label,
+        earned ? '✓ $label' : label,
         style: TextStyle(
-          color: color,
+          color: earned ? Colors.white : Colors.white60,
           fontSize: 11,
-          fontWeight: FontWeight.bold,
+          fontWeight: earned ? FontWeight.bold : FontWeight.w500,
         ),
       ),
     );

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/academic_progression.dart';
+import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/services/myth_narrator_service.dart';
 import '../../core/constants/notion_prompts.dart';
 import '../../core/models/quiz_model.dart';
 import '../legal/legal_document_viewer_screen.dart';
+import 'widgets/aleckse_avatar_widget.dart';
 
 class AleckseChatScreen extends StatefulWidget {
   final String? mode;
@@ -11,6 +16,7 @@ class AleckseChatScreen extends StatefulWidget {
   final String? subject;
   final String? type;
   final String? methodologyId;
+  final MythNarratorService? narratorService;
 
   const AleckseChatScreen({
     super.key,
@@ -19,6 +25,7 @@ class AleckseChatScreen extends StatefulWidget {
     this.subject,
     this.type,
     this.methodologyId,
+    this.narratorService,
   });
 
   @override
@@ -30,20 +37,72 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   final ScrollController _scrollController = ScrollController();
   final List<Map<String, dynamic>> _messages = [];
   final AiService _aiService = AiService();
+  late final MythNarratorService _voice;
+  late final bool _ownsVoice;
   bool _isLoading = false;
+  bool _autoSpeakReplies = false;
+  bool _showAvatarBanner = true;
+  bool _tdEvaAwardedThisSession = false;
+  int? _speakingMessageIndex;
 
   @override
   void initState() {
     super.initState();
+    _ownsVoice = widget.narratorService == null;
+    _voice = widget.narratorService ?? MythNarratorService();
+    _voice.isSpeaking.addListener(_onVoiceStateChanged);
     final initialMsg = _initChat();
     _initAi(initialMsg);
   }
 
+  void _onVoiceStateChanged() {
+    if (!mounted) return;
+    if (!_voice.isSpeaking.value && _speakingMessageIndex != null) {
+      setState(() {
+        _speakingMessageIndex = null;
+      });
+    } else {
+      setState(() {});
+    }
+  }
+
   @override
   void dispose() {
+    _voice.isSpeaking.removeListener(_onVoiceStateChanged);
+    if (_ownsVoice) {
+      _voice.dispose();
+    } else {
+      _voice.stop();
+    }
     _messageController.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  Future<void> _speakMessageAt(int index) async {
+    if (index < 0 || index >= _messages.length) return;
+    if (_voice.isSpeaking.value && _speakingMessageIndex == index) {
+      await _voice.stop();
+      return;
+    }
+    final text = _messages[index]['text'] as String;
+    setState(() {
+      _speakingMessageIndex = index;
+    });
+    await _voice.speakText(text, onCompleted: () {
+      if (mounted) {
+        setState(() {
+          _speakingMessageIndex = null;
+        });
+      }
+    });
+  }
+
+  int? _lastAleckseMessageIndex() {
+    for (int i = _messages.length - 1; i >= 0; i--) {
+      if (_messages[i]['isMe'] == false) return i;
+    }
+    return null;
   }
 
   void _scrollToBottom() {
@@ -70,7 +129,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
     if (widget.mode == 'library') {
       extraContext =
-          "RESSOURCE DOCUMENTAIRE CONSULTÉE : ${widget.notion}\nDISCIPLINE : ${widget.subject}\nRÔLE PÉDAGOGIQUE : Tu es Aleckse, le professeur virtuel connecté à la Bibliothèque du Savoir d'EduPocket. Aide l'élève ou le collègue enseignant en t'appuyant avec exactitude sur les définitions et terminologies normalisées de ce dictionnaire/ouvrage.\n\n$extraContext";
+          "RESSOURCE DOCUMENTAIRE CONSULTÉE : ${widget.notion}\nDISCIPLINE : ${widget.subject}\nRÔLE PÉDAGOGIQUE : Tu es Aleckse, la professeure virtuelle connectée à la Bibliothèque du Savoir d'EduPocket. Aide l'élève ou le collègue enseignant en t'appuyant avec exactitude sur les définitions et terminologies normalisées de ce dictionnaire/ouvrage.\n\n$extraContext";
     }
 
     if (widget.mode == 'td') {
@@ -82,12 +141,16 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     } else if (widget.mode == 'projet') {
       extraContext =
           "MODE LABO PHILO-SCIENCES : L'élève travaille sur le projet scientifique « ${widget.subject ?? ''} » matérialisant la notion « ${widget.notion ?? ''} ». Aide-le à relier l'observation expérimentale à la problématique philosophique et aux auteurs du programme.\n\n${extraContext ?? ''}";
+    } else if (widget.mode == 'bac_blanc') {
+      extraContext =
+          "MODE BAC BLANC CORRIGÉ (PALIER ARISTOTE) : L'élève prépare l'épreuve de philosophie (${widget.subject ?? 'Baccalauréat gabonais'}) selon les critères officiels de l'IPN Gabon. Propose-lui un sujet type Bac conforme (dissertation ou commentaire de texte philosophique) ou corrige sa copie en évaluant problématisation, plan dialectique, mobilisation rigoureuse des auteurs, clarté de la langue, avec une note indicative sur 20 et des axes de progrès précis.\n\n${extraContext ?? ''}";
     }
 
     try {
       final effectiveDiscipline = (widget.mode == 'td' ||
               widget.mode == 'mythe' ||
-              widget.mode == 'projet')
+              widget.mode == 'projet' ||
+              widget.mode == 'bac_blanc')
           ? 'philo'
           : QuizModelService.inferDiscipline(
               widget.notion ?? widget.subject,
@@ -125,6 +188,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     } else if (widget.mode == 'projet' && widget.subject != null) {
       firstMessage =
           'Bienvenue au Labo Philo-Sciences ! Nous travaillons sur le projet « ${widget.subject} »${widget.notion != null ? ' (notion : ${widget.notion})' : ''}.\n\nPartage-moi tes observations expérimentales ou demande-moi comment les mobiliser dans une dissertation !';
+    } else if (widget.mode == 'bac_blanc') {
+      firstMessage =
+          'Bienvenue au Bac blanc corrigé par ALECKSE (Palier Aristote) !\n\nChoisis ton épreuve (${widget.subject ?? 'Philosophie'}) : veux-tu traiter une **Dissertation**, un **Commentaire de texte**, ou me coller ton devoir pour recevoir une correction détaillée notée sur 20 selon la grille IPN ?';
     } else if (widget.notion != null && widget.notion!.isNotEmpty) {
       firstMessage =
           'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
@@ -177,17 +243,35 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
       });
     });
     _scrollToBottom();
+
+    if (widget.mode == 'td') {
+      try {
+        final notifier = ProviderScope.containerOf(context, listen: false)
+            .read(studentProvider.notifier);
+        notifier.recordDailyEffort(DailyEffortTask.tdPrep);
+        if (!_tdEvaAwardedThisSession) {
+          _tdEvaAwardedThisSession = true;
+          notifier.addCreditsEva(20);
+        }
+      } catch (_) {
+        // Hors ProviderScope dans les tests isolés
+      }
+    }
+
+    if (_autoSpeakReplies) {
+      await _speakMessageAt(_messages.length - 1);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isSpeaking = _voice.isSpeaking.value;
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
-            const CircleAvatar(
-              backgroundImage: AssetImage('assets/images/aleckse.png'),
-            ),
+            const AleckseMiniAvatar(size: 38, borderWidth: 1.8),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -195,10 +279,17 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text('Aleckse', style: TextStyle(fontSize: 16)),
-                  if (widget.mode == 'td')
-                    const Text('Entraînement TD',
-                        style: TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.normal)),
+                  Text(
+                    isSpeaking
+                        ? 'Parle à voix haute…'
+                        : (_isLoading
+                            ? 'Réfléchit…'
+                            : (widget.mode == 'td'
+                                ? 'Entraînement TD'
+                                : 'Professeure Virtuelle')),
+                    style: const TextStyle(
+                        fontSize: 11.5, fontWeight: FontWeight.normal),
+                  ),
                 ],
               ),
             ),
@@ -207,6 +298,42 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
         backgroundColor: AppColors.backgroundLight,
         elevation: 1,
         actions: [
+          IconButton(
+            icon: Icon(
+              _autoSpeakReplies
+                  ? Icons.record_voice_over_rounded
+                  : Icons.voice_over_off_rounded,
+              color:
+                  _autoSpeakReplies ? AppColors.primary : AppColors.textMuted,
+            ),
+            tooltip: _autoSpeakReplies
+                ? 'Voix automatique activée'
+                : 'Activer la voix automatique',
+            onPressed: () {
+              setState(() {
+                _autoSpeakReplies = !_autoSpeakReplies;
+              });
+              if (!_autoSpeakReplies && isSpeaking) {
+                _voice.stop();
+              }
+            },
+          ),
+          IconButton(
+            icon: Icon(
+              _showAvatarBanner
+                  ? Icons.expand_less_rounded
+                  : Icons.person_pin_rounded,
+              color: AppColors.primary,
+            ),
+            tooltip: _showAvatarBanner
+                ? 'Réduire le portrait d’Aleckse'
+                : 'Afficher le portrait d’Aleckse',
+            onPressed: () {
+              setState(() {
+                _showAvatarBanner = !_showAvatarBanner;
+              });
+            },
+          ),
           if (widget.mode == 'td' && widget.methodologyId != null)
             IconButton(
               icon: const Icon(Icons.menu_book_rounded),
@@ -223,6 +350,116 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
       ),
       body: Column(
         children: [
+          if (_showAvatarBanner)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primary.withValues(alpha: 0.08),
+                    AppColors.secondary.withValues(alpha: 0.14),
+                  ],
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                ),
+                border: Border(
+                  bottom: BorderSide(
+                    color: AppColors.secondary.withValues(alpha: 0.35),
+                  ),
+                ),
+              ),
+              child: Row(
+                children: [
+                  AleckseAvatarWidget(
+                    size: 68,
+                    isSpeaking: isSpeaking,
+                    isThinking: _isLoading,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isSpeaking
+                              ? 'Aleckse vous répond à voix haute'
+                              : (_isLoading
+                                  ? 'Aleckse prépare sa réponse…'
+                                  : 'Aleckse · Votre Professeure Virtuelle'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        const Text(
+                          'Ensemble, cultivons la pensée !',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontStyle: FontStyle.italic,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                if (isSpeaking) {
+                                  _voice.stop();
+                                } else {
+                                  final lastIdx = _lastAleckseMessageIndex();
+                                  if (lastIdx != null) {
+                                    _speakMessageAt(lastIdx);
+                                  }
+                                }
+                              },
+                              borderRadius: BorderRadius.circular(12),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: isSpeaking
+                                      ? Colors.redAccent
+                                      : AppColors.primary,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      isSpeaking
+                                          ? Icons.stop_rounded
+                                          : Icons.volume_up_rounded,
+                                      size: 14,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      isSpeaking ? 'Arrêter' : 'Écouter Aleckse',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           Expanded(
             child: ListView.builder(
               controller: _scrollController,
@@ -250,6 +487,8 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
                 final message = _messages[index];
                 final isMe = message['isMe'] as bool;
+                final isThisSpeaking =
+                    isSpeaking && _speakingMessageIndex == index;
                 return Align(
                   alignment:
                       isMe ? Alignment.centerRight : Alignment.centerLeft,
@@ -265,13 +504,57 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                       ),
                     ),
                     constraints: BoxConstraints(
-                      maxWidth: MediaQuery.of(context).size.width * 0.75,
+                      maxWidth: MediaQuery.of(context).size.width * 0.78,
                     ),
-                    child: Text(
-                      message['text'] as String,
-                      style: TextStyle(
-                        color: isMe ? Colors.white : AppColors.textDark,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          message['text'] as String,
+                          style: TextStyle(
+                            color: isMe ? Colors.white : AppColors.textDark,
+                          ),
+                        ),
+                        if (!isMe) ...[
+                          const SizedBox(height: 6),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: InkWell(
+                              onTap: () => _speakMessageAt(index),
+                              borderRadius: BorderRadius.circular(10),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      isThisSpeaking
+                                          ? Icons.stop_circle_rounded
+                                          : Icons.volume_up_rounded,
+                                      size: 15,
+                                      color: isThisSpeaking
+                                          ? Colors.redAccent
+                                          : AppColors.primary,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      isThisSpeaking ? 'Arrêter' : 'Écouter',
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: isThisSpeaking
+                                            ? Colors.redAccent
+                                            : AppColors.primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 );

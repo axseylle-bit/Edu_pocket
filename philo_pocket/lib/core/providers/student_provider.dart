@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/academic_progression.dart';
+import '../models/foyer_models.dart';
 import '../models/student_level.dart';
 import '../models/programmes_officiels.dart';
 import '../services/supabase_service.dart';
@@ -14,8 +18,12 @@ class StudentState {
   final int streak;
   final int creditsEva;
   final String statutEva;
+  final CampusProgressionState campus;
+  final String province;
+  final String villePrivee;
+  final String etablissementPrive;
 
-  StudentState({
+  const StudentState({
     this.tier = SubscriptionTier.gratuit,
     this.globalProgress = 0.0,
     this.isLoading = false,
@@ -25,7 +33,170 @@ class StudentState {
     this.streak = 0,
     this.creditsEva = 0,
     this.statutEva = 'Initié',
+    this.campus = const CampusProgressionState.initial(),
+    this.province = '',
+    this.villePrivee = '',
+    this.etablissementPrive = '',
   });
+
+  AcademicRank get academicRank => AcademicRank.fromNiveau(niveau);
+  CampusPavilion get pavilion => campus.pavilion;
+  String get publicFirstName => FoyerMessage.firstNameOnly(userName);
+
+  bool get hasConfiguredProfile =>
+      niveau.trim().isNotEmpty && serie.trim().isNotEmpty;
+
+  bool get isTechnicalStream {
+    final combined = '${niveau.toLowerCase()} ${serie.toLowerCase()}';
+    const techKeywords = [
+      'cet',
+      'cap',
+      'stmg',
+      'sti',
+      'stl',
+      'f1',
+      'f2',
+      'f3',
+      'f4',
+      'mva',
+      'tcg',
+      'tga',
+      'biomed',
+      'bioméd',
+      'maintenance',
+      'électric',
+      'electric',
+      'mécanique',
+      'mecanique',
+      'menuiserie',
+      'maçonnerie',
+      'maconnerie',
+      'métallique',
+      'metallique',
+      'secrétariat',
+      'secretariat',
+      'couture',
+      'mercatique',
+      'rhc',
+      'gsi',
+      'cfe',
+      'ingénierie',
+      'ingenierie',
+      'laboratoire',
+      'carrelage',
+      'c-bat',
+      'peinture',
+      'p-bat',
+      'plâtrerie',
+      'platrerie',
+      'pl-bat',
+      'sanitaire',
+      'plomberie',
+      '(mis)',
+      'ct-btp',
+      'cb-tp',
+      'btp',
+      'génie civil',
+      'genie civil',
+      'structure bois',
+      'tapisserie',
+      'malu',
+      'aluminium',
+      'croc',
+      'chaudron',
+      'maec',
+      'mef',
+      'frigorifique',
+      'agricole',
+      'production végétale',
+      'production vegetale',
+      'production animale',
+      'ifetp',
+      'pro ',
+    ];
+    return techKeywords.any(combined.contains);
+  }
+
+  /// Indique si la philosophie figure au programme de la classe actuelle.
+  bool get hasPhilosophyInClass {
+    if (isTechnicalStream) return false;
+    final n = niveau.toLowerCase().trim();
+    if (n.isEmpty) return false;
+    return n.contains('1') || n.contains('prem') || n.contains('t');
+  }
+
+  String get recommendedTechSector {
+    final combined = '${niveau.toLowerCase()} ${serie.toLowerCase()}';
+    if (combined.contains('carrelage') ||
+        combined.contains('c-bat') ||
+        combined.contains('peinture') ||
+        combined.contains('p-bat') ||
+        combined.contains('plâtrerie') ||
+        combined.contains('platrerie') ||
+        combined.contains('pl-bat') ||
+        combined.contains('sanitaire') ||
+        combined.contains('plomberie') ||
+        combined.contains('(mis)') ||
+        combined.contains('ct-btp') ||
+        combined.contains('cb-tp') ||
+        combined.contains('btp') ||
+        combined.contains('génie civil') ||
+        combined.contains('genie civil') ||
+        combined.contains('structure bois') ||
+        combined.contains('tapisserie')) {
+      return 'genie_civil';
+    }
+    if (combined.contains('agricole') ||
+        combined.contains('production végétale') ||
+        combined.contains('production vegetale') ||
+        combined.contains('production animale') ||
+        combined.contains('(pv)') ||
+        combined.contains('(pa)')) {
+      return 'agricole';
+    }
+    if (combined.contains('cet') || combined.contains('cap')) return 'cet';
+    if (combined.contains('stl') || combined.contains('laboratoire')) {
+      return 'labo';
+    }
+    if (combined.contains('stmg') ||
+        combined.contains('mercatique') ||
+        combined.contains('rhc') ||
+        combined.contains('gsi') ||
+        combined.contains('cfe') ||
+        combined.contains('tcg') ||
+        combined.contains('tga')) {
+      return 'tertiaire';
+    }
+    if (combined.contains('sti') ||
+        combined.contains('f1') ||
+        combined.contains('f2') ||
+        combined.contains('f3') ||
+        combined.contains('f4') ||
+        combined.contains('mva') ||
+        combined.contains('maintenance') ||
+        combined.contains('biomed') ||
+        combined.contains('bioméd') ||
+        combined.contains('malu') ||
+        combined.contains('aluminium') ||
+        combined.contains('croc') ||
+        combined.contains('chaudron') ||
+        combined.contains('maec') ||
+        combined.contains('mef') ||
+        combined.contains('frigorifique') ||
+        combined.contains('si')) {
+      return 'industriel';
+    }
+    return 'all';
+  }
+
+  String? get primaryGeneralPole {
+    if (isTechnicalStream) return null;
+    final s = serie.toLowerCase().trim();
+    if (s == 'c' || s == 'd' || s == 's') return 'science';
+    if (s == 'a' || s == 'a1' || s == 'a2' || s == 'le') return 'litterature';
+    if (s == 'b') return 'economie';
+    return null;
+  }
 
   StudentState copyWith({
     SubscriptionTier? tier,
@@ -37,6 +208,10 @@ class StudentState {
     int? streak,
     int? creditsEva,
     String? statutEva,
+    CampusProgressionState? campus,
+    String? province,
+    String? villePrivee,
+    String? etablissementPrive,
   }) {
     return StudentState(
       tier: tier ?? this.tier,
@@ -48,77 +223,121 @@ class StudentState {
       streak: streak ?? this.streak,
       creditsEva: creditsEva ?? this.creditsEva,
       statutEva: statutEva ?? this.statutEva,
+      campus: campus ?? this.campus,
+      province: province ?? this.province,
+      villePrivee: villePrivee ?? this.villePrivee,
+      etablissementPrive: etablissementPrive ?? this.etablissementPrive,
     );
   }
 }
 
 class StudentNotifier extends StateNotifier<StudentState> {
-  StudentNotifier() : super(StudentState()) {
+  StudentNotifier() : super(const StudentState()) {
     loadStudentData();
   }
 
   Future<void> loadStudentData() async {
     state = state.copyWith(isLoading: true);
 
-    final supabase = SupabaseService();
-    if (!supabase.isAuthenticated) {
-      state = state.copyWith(isLoading: false);
-      return;
-    }
-
-    final user = supabase.currentUser;
-    final String name = user?.userMetadata?['nom'] ?? 'Élève';
-
-    final palierString = await supabase.getStudentSubscription();
-    final tier = SubscriptionTier.fromDbValue(palierString);
-
-    final profile = await supabase.getStudentProfile();
-    final niveau = profile?['niveau'] as String? ?? '1ere';
-    final serie = profile?['serie'] as String? ?? 'A1';
-
-    final readCourses =
-        await supabase.getReadCourses(discipline: 'philo', niveau: niveau);
-
-    // Calcul de la progression globale
-    double progress = 0.0;
-    int totalNotions = 0;
-
-    for (int i = 1; i <= 3; i++) {
-      final notionsTrimestre = _notionsForDiscipline('philo', niveau, serie, i);
-      for (var segment in notionsTrimestre.values) {
-        totalNotions += segment.length;
+    try {
+      final supabase = SupabaseService();
+      if (!supabase.isAuthenticated) {
+        final localCampus = await _loadCampusProgression('local');
+        final prefs = await SharedPreferences.getInstance();
+        state = state.copyWith(
+          campus: localCampus,
+          province: prefs.getString('student_province_local') ?? '',
+          villePrivee: prefs.getString('student_ville_privee_local') ?? '',
+          etablissementPrive:
+              prefs.getString('student_etablissement_prive_local') ?? '',
+          isLoading: false,
+        );
+        return;
       }
-    }
 
-    if (totalNotions > 0) {
-      progress = (readCourses.length / totalNotions).clamp(0.0, 1.0);
-    }
+      final user = supabase.currentUser;
+      final String name = user?.userMetadata?['nom'] ?? 'Élève';
 
-    // Calcul dynamique de l'Académie EVA (Excell Virtual Academy)
-    int dbCredits = (profile?['credits_eva'] as num?)?.toInt() ?? 0;
-    int calculatedCredits = 50 + (readCourses.length * 25);
-    if (tier == SubscriptionTier.essentiel) calculatedCredits += 100;
-    if (tier == SubscriptionTier.confort) calculatedCredits += 250;
-    int creditsEva = dbCredits > 0 ? dbCredits : calculatedCredits;
+      final palierString = await supabase.getStudentSubscription();
+      final tier = SubscriptionTier.fromDbValue(palierString);
 
-    String statutEva = profile?['statut_eva'] as String? ?? '';
-    if (statutEva.isEmpty) {
-      statutEva = evaStatusForCredits(creditsEva);
-    }
+      final profile = await supabase.getStudentProfile();
+      final niveau = profile?['niveau'] as String? ?? '1ere';
+      final serie = profile?['serie'] as String? ?? 'A1';
 
-    state = state.copyWith(
-      tier: tier,
-      globalProgress: progress,
-      userName: name,
-      niveau: niveau,
-      serie: serie,
-      creditsEva: creditsEva,
-      statutEva: statutEva,
-      isLoading: false,
-    );
+      final progress = await _loadTrimesterProgress(
+        supabase,
+        niveau: niveau,
+        serie: serie,
+      );
 
-    if (user != null) {
-      await _calculateStreak(user.id);
+      final readPhiloCourses =
+          await supabase.getReadCourses(discipline: 'philo', niveau: niveau);
+
+      // Compatibilité arrière-plan Académie EVA
+      int dbCredits = (profile?['credits_eva'] as num?)?.toInt() ?? 0;
+      int calculatedCredits = 50 + (readPhiloCourses.length * 25);
+      if (tier == SubscriptionTier.essentiel) calculatedCredits += 100;
+      if (tier == SubscriptionTier.confort) calculatedCredits += 250;
+      int creditsEva = dbCredits > 0 ? dbCredits : calculatedCredits;
+
+      String statutEva = profile?['statut_eva'] as String? ?? '';
+      if (statutEva.isEmpty) {
+        statutEva = evaStatusForCredits(creditsEva);
+      }
+
+      final userId = user?.id ?? 'local';
+      final loadedCampus = await _loadCampusProgression(userId);
+      final rawRemoteCampus = profile?['campus_state'];
+      final remoteCampusMap = rawRemoteCampus is Map
+          ? Map<String, dynamic>.from(rawRemoteCampus)
+          : null;
+      final mergedCampus = loadedCampus.mergeRemote(
+        remotePavilionName: profile?['pavillon_campus'] as String?,
+        remoteValidatedTrimestersCount:
+            (profile?['trimestres_valides'] as num?)?.toInt(),
+        remoteCampusState: remoteCampusMap,
+      );
+      final syncedCampus = mergedCampus.withTrimesterProgress(progress);
+      final prefs = await SharedPreferences.getInstance();
+      final province = (profile?['province'] as String?) ??
+          prefs.getString('student_province_$userId') ??
+          '';
+      final villePrivee = (profile?['ville_privee'] as String?) ??
+          prefs.getString('student_ville_privee_$userId') ??
+          '';
+      final etablissementPrive =
+          (profile?['etablissement_prive'] as String?) ??
+              prefs.getString('student_etablissement_prive_$userId') ??
+              '';
+
+      state = state.copyWith(
+        tier: tier,
+        globalProgress: progress,
+        userName: name,
+        niveau: niveau,
+        serie: serie,
+        creditsEva: creditsEva,
+        statutEva: statutEva,
+        campus: syncedCampus,
+        province: province,
+        villePrivee: villePrivee,
+        etablissementPrive: etablissementPrive,
+        isLoading: false,
+      );
+
+      if (syncedCampus.pavilion != loadedCampus.pavilion ||
+          syncedCampus.validatedTrimesters.length !=
+              loadedCampus.validatedTrimesters.length ||
+          syncedCampus.totalCompletedActions !=
+              loadedCampus.totalCompletedActions ||
+          syncedCampus.currentTrimesterProgress !=
+              loadedCampus.currentTrimesterProgress) {
+        await _persistCampusProgression(userId, syncedCampus);
+      }
+    } catch (e) {
+      debugPrint('Chargement profil étudiant différé: $e');
+      state = state.copyWith(isLoading: false);
     }
   }
 
@@ -131,38 +350,208 @@ class StudentNotifier extends StateNotifier<StudentState> {
     return 'Initié';
   }
 
-  Future<void> _calculateStreak(String userId) async {
-    final prefs = await SharedPreferences.getInstance();
-    final lastLoginKey = 'last_login_date_$userId';
-    final streakKey = 'current_streak_$userId';
-    final lastLoginStr = prefs.getString(lastLoginKey);
-    int currentStreak = prefs.getInt(streakKey) ?? 0;
+  String _campusStorageKey(String userId) => 'campus_progression_$userId';
 
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+  String _currentUserIdOrLocal() {
+    try {
+      final supabase = SupabaseService();
+      if (supabase.isAuthenticated) {
+        return supabase.currentUser?.id ?? 'local';
+      }
+    } catch (_) {}
+    return 'local';
+  }
 
-    if (lastLoginStr != null) {
-      final lastLoginDate = DateTime.tryParse(lastLoginStr);
-      if (lastLoginDate == null) {
-        currentStreak = 1;
-      } else {
-        final difference = today.difference(lastLoginDate).inDays;
-
-        if (difference == 1) {
-          currentStreak++;
-        } else if (difference > 1) {
-          currentStreak = 1; // Remise à zéro mais on compte aujourd'hui
+  Future<CampusProgressionState> _loadCampusProgression(String userId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_campusStorageKey(userId));
+      if (raw != null && raw.isNotEmpty) {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) {
+          return CampusProgressionState.fromJson(decoded);
         }
       }
-      // si difference == 0, on ne fait rien (même jour)
-    } else {
-      currentStreak = 1; // Première connexion
+    } catch (e) {
+      debugPrint('Lecture progression campus locale: $e');
+    }
+    return const CampusProgressionState.initial();
+  }
+
+  Future<void> _persistCampusProgression(
+      String userId, CampusProgressionState campus) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        _campusStorageKey(userId),
+        jsonEncode(campus.toJson()),
+      );
+    } catch (e) {
+      debugPrint('Sauvegarde progression campus locale: $e');
     }
 
-    await prefs.setString(lastLoginKey, today.toIso8601String());
-    await prefs.setInt(streakKey, currentStreak);
+    try {
+      final supabase = SupabaseService();
+      if (supabase.isAuthenticated && userId != 'local') {
+        try {
+          await supabase.client.from('profils_eleves').update({
+            'pavillon_campus': campus.pavilion.name,
+            'trimestres_valides': campus.validatedTrimesters.length,
+            'actions_validees_total': campus.totalCompletedActions,
+            'campus_state': campus.toJson(),
+          }).eq('utilisateur_id', userId);
+        } catch (_) {
+          // Fallback si campus_state ou actions_validees_total n'est pas encore migré
+          await supabase.client.from('profils_eleves').update({
+            'pavillon_campus': campus.pavilion.name,
+            'trimestres_valides': campus.validatedTrimesters.length,
+          }).eq('utilisateur_id', userId);
+        }
+      }
+    } catch (_) {
+      // Synchronisation Supabase non bloquante si les colonnes ne sont pas encore migrées
+    }
+  }
 
-    state = state.copyWith(streak: currentStreak);
+  /// Met à jour la province (Foyer) et les champs privés (ville, établissement).
+  Future<void> updateLocation({
+    String? province,
+    String? villePrivee,
+    String? etablissementPrive,
+  }) async {
+    state = state.copyWith(
+      province: province ?? state.province,
+      villePrivee: villePrivee?.trim() ?? state.villePrivee,
+      etablissementPrive:
+          etablissementPrive?.trim() ?? state.etablissementPrive,
+    );
+    await SupabaseService().updateStudentLocationAndSchool(
+      province: province,
+      villePrivee: villePrivee,
+      etablissementPrive: etablissementPrive,
+    );
+  }
+
+  /// Enregistre une tâche quotidienne (Cours, Quiz/TD, Synthèse/Aleckse)
+  /// et met à jour les badges d'effort et le pavillon ascendant.
+  Future<void> recordDailyEffort(
+    DailyEffortTask task, {
+    DateTime? now,
+  }) async {
+    final updated = state.campus.recordTask(
+      task,
+      now: now,
+      trimesterProgress: state.globalProgress,
+    );
+    state = state.copyWith(campus: updated);
+    await _persistCampusProgression(_currentUserIdOrLocal(), updated);
+  }
+
+  /// Masque le message d'accueil explicatif d'Aleckse après la première connexion.
+  Future<void> dismissCampusWelcome() async {
+    if (state.campus.welcomeBannerDismissed) return;
+    final updated = state.campus.copyWith(welcomeBannerDismissed: true);
+    state = state.copyWith(campus: updated);
+    await _persistCampusProgression(_currentUserIdOrLocal(), updated);
+  }
+
+  static List<String> disciplinesForNiveau(String niveau) {
+    final rank = AcademicRank.fromNiveau(niveau);
+    if (rank == AcademicRank.primus || rank == AcademicRank.elitis) {
+      return const [
+        'philo',
+        'maths',
+        'pc',
+        'svt',
+        'francais',
+        'anglais',
+        'espagnol',
+        'allemand',
+      ];
+    }
+    return const [
+      'maths',
+      'pc',
+      'svt',
+      'francais',
+      'anglais',
+      'espagnol',
+      'allemand',
+    ];
+  }
+
+  /// Calcule la progression sur le trimestre en cours à travers toutes les
+  /// disciplines effectivement entamées par l'élève (sans dilution par les
+  /// matières non ouvertes ni par les autres trimestres de l'année).
+  static double computeTrimesterProgress({
+    required Map<String, List<String>> currentTrimesterNotionsByDiscipline,
+    required Map<String, List<String>> readCoursesByDiscipline,
+  }) {
+    var totalRead = 0;
+    var totalNotions = 0;
+
+    for (final entry in currentTrimesterNotionsByDiscipline.entries) {
+      final notions = entry.value;
+      if (notions.isEmpty) continue;
+      final readCourses = readCoursesByDiscipline[entry.key] ?? const [];
+      if (readCourses.isEmpty) continue;
+
+      final normalizedRead =
+          readCourses.map((c) => c.trim().toLowerCase()).toSet();
+      var matched = 0;
+      for (final notion in notions) {
+        if (normalizedRead.contains(notion.trim().toLowerCase())) {
+          matched++;
+        }
+      }
+      final effectiveRead =
+          matched > 0 ? matched : readCourses.length.clamp(0, notions.length);
+      totalRead += effectiveRead;
+      totalNotions += notions.length;
+    }
+
+    if (totalNotions == 0) return 0.0;
+    return (totalRead / totalNotions).clamp(0.0, 1.0);
+  }
+
+  Future<double> _loadTrimesterProgress(
+    SupabaseService supabase, {
+    required String niveau,
+    required String serie,
+    DateTime? now,
+  }) async {
+    final currentTrimester =
+        CampusProgressionState.trimesterForDate(now ?? DateTime.now());
+    final disciplines = disciplinesForNiveau(niveau);
+    final notionsByDiscipline = <String, List<String>>{};
+
+    for (final disc in disciplines) {
+      final segments =
+          _notionsForDiscipline(disc, niveau, serie, currentTrimester);
+      final flat = <String>[
+        for (final segment in segments.values) ...segment,
+      ];
+      if (flat.isNotEmpty) {
+        notionsByDiscipline[disc] = flat;
+      }
+    }
+
+    if (notionsByDiscipline.isEmpty) return 0.0;
+
+    final activeDiscs = notionsByDiscipline.keys.toList();
+    final readLists = await Future.wait(
+      activeDiscs.map(
+        (d) => supabase.getReadCourses(discipline: d, niveau: niveau),
+      ),
+    );
+    final readByDiscipline = <String, List<String>>{
+      for (var i = 0; i < activeDiscs.length; i++) activeDiscs[i]: readLists[i],
+    };
+
+    return computeTrimesterProgress(
+      currentTrimesterNotionsByDiscipline: notionsByDiscipline,
+      readCoursesByDiscipline: readByDiscipline,
+    );
   }
 
   Future<void> reloadProgress(
@@ -171,24 +560,18 @@ class StudentNotifier extends StateNotifier<StudentState> {
     if (!supabase.isAuthenticated) return;
 
     final currentLevel = niveau ?? state.niveau;
-    final readCourses = await supabase.getReadCourses(
-        discipline: discipline, niveau: currentLevel);
-    double progress = 0.0;
-    int totalNotions = 0;
+    final progress = await _loadTrimesterProgress(
+      supabase,
+      niveau: currentLevel,
+      serie: state.serie,
+    );
 
-    for (int i = 1; i <= 3; i++) {
-      final notionsTrimestre =
-          _notionsForDiscipline(discipline, currentLevel, state.serie, i);
-      for (var segment in notionsTrimestre.values) {
-        totalNotions += segment.length;
-      }
-    }
-
-    if (totalNotions > 0) {
-      progress = (readCourses.length / totalNotions).clamp(0.0, 1.0);
-    }
-
-    state = state.copyWith(globalProgress: progress);
+    final updatedCampus = state.campus.withTrimesterProgress(progress);
+    state = state.copyWith(
+      globalProgress: progress,
+      campus: updatedCampus,
+    );
+    await _persistCampusProgression(_currentUserIdOrLocal(), updatedCampus);
   }
 
   Map<String, List<String>> _notionsForDiscipline(

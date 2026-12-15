@@ -21,34 +21,44 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Future<void> _checkAuth() async {
-    final supabase = SupabaseService();
-    if (Uri.base.toString().contains('reset') || Uri.base.toString().contains('test')) {
-      await supabase.signOut();
-      if (mounted) setState(() => _isCheckingAuth = false);
-      return;
-    }
+    try {
+      final supabase = SupabaseService();
+      if (Uri.base.toString().contains('reset') ||
+          Uri.base.toString().contains('test')) {
+        await supabase.signOut();
+        if (mounted) setState(() => _isCheckingAuth = false);
+        return;
+      }
 
-    if (supabase.isAuthenticated) {
-      final role = await supabase.getCurrentUserRole();
-      if (role == 'parent') {
-        if (mounted) context.go('/parent');
-        return;
-      }
-      if (role == 'enseignant') {
-        if (mounted) context.go('/teacher-partner');
-        return;
-      }
-      final profile = await supabase.getStudentProfile();
-      if (mounted) {
-        if (profile != null && profile['niveau'] != null) {
-          context.go('/main');
-        } else {
-          context.go('/subscription');
+      if (supabase.isAuthenticated) {
+        final role = await supabase.getCurrentUserRole();
+        if (role == 'parent') {
+          if (mounted) context.go('/parent');
+          return;
+        }
+        if (role == 'enseignant') {
+          if (mounted) context.go('/teacher-partner');
+          return;
+        }
+        final profile = await supabase.getStudentProfile();
+        if (mounted) {
+          if (profile != null && profile['niveau'] != null) {
+            context.go('/hub');
+          } else {
+            context.go('/hub?view=doors&onboarding=1');
+          }
+        }
+      } else {
+        if (mounted) {
+          setState(() => _isCheckingAuth = false);
         }
       }
-    } else {
+    } catch (_) {
+      _isCheckingAuth = false;
       if (mounted) {
-        setState(() => _isCheckingAuth = false);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() {});
+        });
       }
     }
   }
@@ -125,26 +135,35 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            RichText(
-                              text: const TextSpan(
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.2,
-                                  fontFamily: 'Serif',
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: RichText(
+                                  text: const TextSpan(
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 1.2,
+                                      fontFamily: 'Serif',
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: 'PHILO ',
+                                        style:
+                                            TextStyle(color: AppColors.primary),
+                                      ),
+                                      TextSpan(
+                                        text: 'POCKET',
+                                        style:
+                                            TextStyle(color: Color(0xFFE5989B)),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                children: [
-                                  TextSpan(
-                                    text: 'PHILO ',
-                                    style: TextStyle(color: AppColors.primary),
-                                  ),
-                                  TextSpan(
-                                    text: 'POCKET',
-                                    style: TextStyle(color: Color(0xFFE5989B)),
-                                  ),
-                                ],
                               ),
                             ),
+                            const SizedBox(width: 8),
                             const Icon(Icons.notifications_none,
                                 color: AppColors.primary),
                           ],
@@ -173,9 +192,36 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             image: true,
                             label:
                                 'ALECKSE, professeure virtuelle de philosophie',
-                            child: Image.asset(
-                              'assets/images/aleckse.png',
-                              fit: BoxFit.contain,
+                            child: Center(
+                              child: AspectRatio(
+                                aspectRatio: 1,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(24),
+                                    border: Border.all(
+                                      color: AppColors.secondary
+                                          .withValues(alpha: 0.7),
+                                      width: 2.5,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: AppColors.primary
+                                            .withValues(alpha: 0.14),
+                                        blurRadius: 18,
+                                        offset: const Offset(0, 8),
+                                      ),
+                                    ],
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(22),
+                                    child: Image.asset(
+                                      'assets/images/aleckse.png',
+                                      fit: BoxFit.cover,
+                                      alignment: Alignment.topCenter,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),

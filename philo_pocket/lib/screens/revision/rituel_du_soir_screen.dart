@@ -1,12 +1,17 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/academic_progression.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../chat/widgets/aleckse_avatar_widget.dart';
 
 class RituelDuSoirScreen extends ConsumerStatefulWidget {
+  static const int maxSessionSeconds = 7 * 60;
+
   const RituelDuSoirScreen({super.key});
 
   @override
@@ -22,6 +27,9 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   final List<Map<String, dynamic>> _messages = [];
   bool _isLoading = false;
   bool _isFinished = false;
+  Timer? _sessionTimer;
+  int _remainingSeconds = RituelDuSoirScreen.maxSessionSeconds;
+  bool _oneMinuteWarningSent = false;
 
   // État didactique de la session
   // 0: Accueil & Saisie des matières du jour
@@ -55,6 +63,73 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   void initState() {
     super.initState();
     _startRituel();
+    _startSessionTimer();
+  }
+
+  @override
+  void dispose() {
+    _sessionTimer?.cancel();
+    _inputController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _startSessionTimer() {
+    _sessionTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted || _isFinished) {
+        timer.cancel();
+        return;
+      }
+      if (_remainingSeconds <= 1) {
+        timer.cancel();
+        _finishByTimeLimit();
+        return;
+      }
+      setState(() {
+        _remainingSeconds--;
+      });
+      if (_remainingSeconds == 60 && !_oneMinuteWarningSent) {
+        _oneMinuteWarningSent = true;
+        setState(() {
+          _messages.add({
+            'isMe': false,
+            'text':
+                '⏱️ **Dernière minute !** La Synthèse Révision est limitée à 7 minutes maximum pour te laisser te reposer. Bouclons rapidement ton coup d\'avance pour demain !',
+          });
+        });
+        _scrollToBottom();
+      }
+    });
+  }
+
+  Future<void> _finishByTimeLimit() async {
+    if (_isFinished || !mounted) return;
+    final hasParticipated = _currentStep >= 1 || _notesCahier.isNotEmpty;
+    setState(() {
+      _remainingSeconds = 0;
+      _isFinished = true;
+      _messages.add({
+        'isMe': false,
+        'text': hasParticipated
+            ? '⏱️ **Temps écoulé (7 minutes max atteintes) !**\n'
+                'Bravo pour ta synthèse : ta journée est validée et ton Cahier EduPocket est prêt. File te reposer !'
+            : '⏱️ **Temps écoulé (7 minutes max atteintes) !**\n'
+                'La séance est close pour préserver ton temps de repos. Reviens demain pour un résumé rapide !',
+      });
+    });
+    _scrollToBottom();
+
+    if (hasParticipated) {
+      final notifier = ref.read(studentProvider.notifier);
+      await notifier.addCreditsEva(50);
+      await notifier.recordDailyEffort(DailyEffortTask.synthesisOrAleckse);
+    }
+  }
+
+  String _formatRemainingTime() {
+    final mins = (_remainingSeconds ~/ 60).toString().padLeft(2, '0');
+    final secs = (_remainingSeconds % 60).toString().padLeft(2, '0');
+    return '$mins:$secs';
   }
 
   void _startRituel() {
@@ -66,7 +141,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     _messages.add({
       'isMe': false,
       'text':
-          "Bonsoir $prenom ! 🌙 C'est l'heure de ton **Rituel du Soir EduPocket** (5 minutes chrono).\n\n"
+          "Bonsoir $prenom ! 🌙 C'est l'heure de ton **Rituel du Soir EduPocket** (7 minutes maximum).\n\n"
           "Pour préparer ton **Cahier EduPocket** et impressionner tes profs demain, dis-moi :\n"
           "👉 **Quelles sont les matières que tu as eues aujourd'hui en classe ?**",
     });
@@ -230,6 +305,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   Future<void> _processStep2AnticipationDemain(String eleveResponse) async {
     _currentStep = 3;
     _isFinished = true;
+    _sessionTimer?.cancel();
 
     String prompt = "L'élève prépare ses cours de demain : \"$eleveResponse\". "
         "Donne-lui un 'Coup d'Avance Secret' : la formule maîtresse, la question piège d'ouverture ou l'énigme que l'enseignant va poser en début de séance pour qu'il soit le premier à lever la main. "
@@ -254,8 +330,11 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       'note': eleveResponse,
     });
 
-    // Attribution automatique des 50 Crédits EVA
+    // Attribution automatique des Crédits EVA + validation tâche synthèse/bilan
     await ref.read(studentProvider.notifier).addCreditsEva(50);
+    await ref
+        .read(studentProvider.notifier)
+        .recordDailyEffort(DailyEffortTask.synthesisOrAleckse);
 
     _messages.add({
       'isMe': false,
@@ -492,15 +571,53 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             Text(
-              'Cahier EduPocket • 5 min chrono',
+              'Cahier EduPocket • 7 min max',
               style: TextStyle(fontSize: 12, color: Colors.amber.shade300),
             ),
           ],
         ),
         actions: [
+          Container(
+            margin: const EdgeInsets.only(right: 8, top: 10, bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+            decoration: BoxDecoration(
+              color: _remainingSeconds <= 60
+                  ? Colors.redAccent.withValues(alpha: 0.22)
+                  : Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: _remainingSeconds <= 60
+                    ? Colors.redAccent
+                    : Colors.white24,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.timer_outlined,
+                  size: 14,
+                  color: _remainingSeconds <= 60
+                      ? Colors.redAccent.shade100
+                      : Colors.white,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  _formatRemainingTime(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: _remainingSeconds <= 60
+                        ? Colors.redAccent.shade100
+                        : Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
           // Badge Crédits EVA
           Container(
-            margin: const EdgeInsets.only(right: 16, top: 10, bottom: 10),
+            margin: const EdgeInsets.only(right: 12, top: 10, bottom: 10),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: Colors.amber.withValues(alpha: 0.15),
@@ -729,17 +846,10 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
               const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircleAvatar(
-                    radius: 10,
-                    backgroundColor: Colors.amber,
-                    child: Text(
-                      'A',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
+                  AleckseMiniAvatar(
+                    size: 22,
+                    borderWidth: 1.4,
+                    borderColor: Colors.amber,
                   ),
                   SizedBox(width: 6),
                   Text(

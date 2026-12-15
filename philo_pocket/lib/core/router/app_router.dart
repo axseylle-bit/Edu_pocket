@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+import '../models/philosopher_persona.dart';
 import '../services/supabase_service.dart';
 import '../../screens/onboarding/welcome_screen.dart';
 import '../../screens/onboarding/aleckse_screen.dart';
@@ -10,6 +11,8 @@ import '../../screens/auth/progression_setup_screen.dart';
 import '../../screens/auth/subscription_choice_screen.dart';
 import '../../screens/auth/teacher_partner_screen.dart';
 import '../../screens/chat/aleckse_chat_screen.dart';
+import '../../screens/chat/philosophers_hub_screen.dart';
+import '../../screens/chat/philosopher_chat_screen.dart';
 import '../../screens/dashboard/discipline_selection_screen.dart';
 import '../../screens/main/main_navigation_screen.dart';
 import '../../screens/cours/philo_pocket_screen.dart';
@@ -29,6 +32,7 @@ import '../../screens/parent/rapport_detaille_screen.dart';
 import '../../screens/resources/ipn_resources_screen.dart';
 import '../../screens/resources/library_screen.dart';
 import '../../screens/onboarding/general_intro_screen.dart';
+import '../../screens/foyer/foyer_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
 import '../../screens/revision/rituel_du_soir_screen.dart';
@@ -178,7 +182,11 @@ final GoRouter appRouter = GoRouter(
       path: '/subscription',
       builder: (context, state) {
         final discipline = state.uri.queryParameters['discipline'] ?? 'philo';
-        return SubscriptionChoiceScreen(targetDiscipline: discipline);
+        final fromOnboarding = state.uri.queryParameters['fromOnboarding'] == '1';
+        return SubscriptionChoiceScreen(
+          targetDiscipline: discipline,
+          fromOnboarding: fromOnboarding,
+        );
       },
     ),
     GoRoute(
@@ -191,7 +199,10 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/profile-setup',
-      builder: (context, state) => const ProfileSetupScreen(),
+      builder: (context, state) {
+        final stream = state.uri.queryParameters['stream'];
+        return ProfileSetupScreen(initialStream: stream);
+      },
     ),
     GoRoute(
       path: '/progression-setup',
@@ -207,8 +218,18 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/hub',
       builder: (context, state) {
-        final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '0') ?? 0;
-        return DisciplineSelectionScreen(initialTab: tab);
+        final rawTab = state.uri.queryParameters['tab'];
+        final tab = rawTab != null ? int.tryParse(rawTab) : null;
+        final view = state.uri.queryParameters['view'];
+        final showDoorsFirst = view == 'doors'
+            ? true
+            : (view == 'disciplines' ? false : null);
+        final isOnboarding = state.uri.queryParameters['onboarding'] == '1';
+        return DisciplineSelectionScreen(
+          initialTab: tab,
+          showDoorsFirst: showDoorsFirst,
+          isOnboarding: isOnboarding,
+        );
       },
     ),
     GoRoute(
@@ -356,8 +377,40 @@ final GoRouter appRouter = GoRouter(
       },
     ),
     GoRoute(
+      path: '/philosophes',
+      builder: (context, state) {
+        final notion = state.uri.queryParameters['notion'];
+        final rawLevel = state.uri.queryParameters['level']?.toLowerCase() ?? '';
+        PhilosopherLevel? parsedLevel;
+        if (rawLevel.contains('1') || rawLevel.contains('prem')) {
+          parsedLevel = PhilosopherLevel.premiere;
+        } else if (rawLevel.contains('t')) {
+          parsedLevel = PhilosopherLevel.terminale;
+        }
+        return PhilosophersHubScreen(
+          initialNotion: notion,
+          initialLevel: parsedLevel,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/philosophe-chat',
+      builder: (context, state) {
+        final id = state.uri.queryParameters['id'] ?? 'socrates';
+        final notion = state.uri.queryParameters['notion'];
+        return PhilosopherChatScreen(
+          philosopherId: id,
+          notion: notion,
+        );
+      },
+    ),
+    GoRoute(
       path: '/general-intro',
       builder: (context, state) => const GeneralIntroScreen(),
+    ),
+    GoRoute(
+      path: '/foyer',
+      builder: (context, state) => const FoyerScreen(),
     ),
   ],
 );

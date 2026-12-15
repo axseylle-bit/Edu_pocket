@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/models/academic_progression.dart';
 import '../../core/models/quiz_model.dart';
 import '../../core/constants/app_colors.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/orientation_service.dart';
 
@@ -60,6 +63,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final total = questions.isNotEmpty ? questions.length : 1;
     final pct = ((_score / total) * 100).round();
     final bonus = (pct / 20).round().clamp(1, 5);
+    final evaGain = pct >= 80 ? 30 : (pct >= 50 ? 20 : 10);
 
     // Enregistrement automatique de l'impact sur l'Orientation
     OrientationService().enregistrerProgressionOrientation(
@@ -67,6 +71,15 @@ class _QuizScreenState extends State<QuizScreen> {
       scorePourcentage: pct,
       typeActivite: 'qcm',
     );
+
+    try {
+      final notifier = ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider.notifier);
+      notifier.recordDailyEffort(DailyEffortTask.quizOrTd);
+      notifier.addCreditsEva(evaGain);
+    } catch (_) {
+      // Hors ProviderScope dans les tests isolés
+    }
 
     showDialog(
       context: context,
@@ -111,6 +124,16 @@ class _QuizScreenState extends State<QuizScreen> {
                   Text(
                     '+$bonus pts enregistrés sur ton profil d\'aptitudes !',
                     style: const TextStyle(fontSize: 12, color: Colors.black87),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '+$evaGain Crédits EVA gagnés automatiquement',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.amber.shade900,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ],

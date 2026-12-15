@@ -209,7 +209,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Phase Pilote active : Ouverture exclusive aux Enseignants Référents provinciaux.',
+                      'Phase Pilote active : Ouverture aux Enseignants Partenaires volontaires.',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -226,7 +226,7 @@ class RoleSelectionScreen extends StatelessWidget {
             _buildRoleCard(
               context,
               title: 'Enseignant / Collègue',
-              description: 'Accédez en avant-première pour tester l\'application et réserver votre quota provincial.',
+              description: 'Accédez en avant-première pour tester l\'application et rejoindre les enseignants partenaires.',
               icon: Icons.workspace_premium_rounded,
               isFeatured: true,
               badgeText: 'ACCÈS OUVERT',

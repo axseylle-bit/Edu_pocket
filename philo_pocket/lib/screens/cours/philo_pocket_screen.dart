@@ -2,159 +2,98 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/academic_progression.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/models/student_level.dart';
+import '../../core/services/philosopher_catalog_service.dart';
+import '../chat/widgets/aleckse_avatar_widget.dart';
+import '../dashboard/widgets/campus_status_widgets.dart';
 
 class PhiloPocketScreen extends ConsumerWidget {
-  const PhiloPocketScreen({super.key});
+  final StudentState? overrideStudentState;
+
+  const PhiloPocketScreen({super.key, this.overrideStudentState});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final studentState = ref.watch(studentProvider);
+    final StudentState studentState =
+        overrideStudentState ?? ref.watch(studentProvider);
     final tier = studentState.tier;
 
     return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Hero Section
-              _buildHeroSection(context, ref, studentState)
+          padding: const EdgeInsets.all(20.0),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 820),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+              // Bandeau d'état Campus (PhiloPocket : 3D Primus / TP Elitis)
+              CampusHeroHeader(
+                studentState: studentState,
+                isPhiloContext: true,
+                onTapCampusDetails: () => showCampusProgressionSheet(
+                  context,
+                  studentState,
+                  isPhiloContext: true,
+                ),
+                onTapFoyer: () => context.push('/foyer'),
+              )
                   .animate()
                   .fade(duration: 600.ms)
                   .slideY(begin: -0.1, end: 0, curve: Curves.easeOutQuad),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 16),
 
+              DailyEffortGaugeCard(
+                campus: studentState.campus,
+                onTapCourse: () => context.push('/cours'),
+                onTapQuiz: () => context.push(
+                    '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
+                onTapAleckse: () => context.push('/rituel-du-soir'),
+                onTapTd: () => context.push(
+                  tier.canAccessTD ? '/td' : '/subscription?discipline=philo',
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              const Text(
+                'PHILOPOCKET · VAISSEAU AMIRAL',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.2,
+                  color: AppColors.aristoteViolet,
+                ),
+              ),
+              const SizedBox(height: 4),
               Text(
-                'Actions Rapides',
-                style: Theme.of(context).textTheme.titleLarge,
-              ).animate().fade(delay: 200.ms).slideX(begin: -0.1),
+                'Le Cabinet du Philosophe',
+                style: GoogleFonts.playfairDisplay(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textDark,
+                ),
+              ).animate().fade(delay: 150.ms).slideX(begin: -0.06),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 18),
 
-              // Bento Box Layout
+              // Bento Box structuré en 3 strates
               _buildBentoBox(context, tier, studentState)
                   .animate()
-                  .fade(delay: 300.ms)
-                  .scale(begin: const Offset(0.95, 0.95)),
-            ],
+                  .fade(delay: 250.ms)
+                  .scale(begin: const Offset(0.97, 0.97)),
+                ],
+              ),
+            ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeroSection(BuildContext context, WidgetRef ref, StudentState studentState) {
-    final tierName = studentState.tier.name;
-    final userName = studentState.userName;
-    final globalProgress = studentState.globalProgress;
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: AppColors.primaryGradient,
-        borderRadius: BorderRadius.circular(32),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Bonjour $userName 👋',
-                      style:
-                          Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        'Abonnement $tierName',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.5), width: 2),
-                ),
-                child: const CircleAvatar(
-                  radius: 32,
-                  backgroundColor: Colors.white,
-                  backgroundImage: AssetImage('assets/images/logo.jpg'),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 32),
-          Text(
-            'Progression Globale',
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.9), fontSize: 14),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: LinearProgressIndicator(
-                    value: globalProgress,
-                    backgroundColor: Colors.white.withValues(alpha: 0.2),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                        AppColors.secondary),
-                    minHeight: 14,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Text(
-                '${(globalProgress * 100).toInt()}%',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Niveau ${studentState.niveau} ${studentState.serie} • Prochain palier dans 350 pts',
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.8), fontSize: 13),
-          ),
-        ],
       ),
     );
   }
@@ -164,119 +103,489 @@ class PhiloPocketScreen extends ConsumerWidget {
     final nivLower = studentState.niveau.toLowerCase();
     final philoNiveau =
         (nivLower.contains('1') || nivLower.contains('prem')) ? '1ère' : 'Tle';
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return Column(
+    final rank = studentState.academicRank;
+    final String ateliersTitle = rank.hasPhilo3DAnimations
+        ? 'Mythes 3D (Primus)'
+        : (rank.hasPhiloPracticalWork
+            ? 'TP & Labo (Elitis)'
+            : 'Ateliers Philo');
+    final String ateliersSubtitle = rank.hasPhilo3DAnimations
+        ? 'Animations 3D · 1ère'
+        : (rank.hasPhiloPracticalWork
+            ? 'Travaux Pratiques · Tle'
+            : '3D (1ère) · TP (Tle)');
+    final IconData ateliersIcon = rank.hasPhilo3DAnimations
+        ? Icons.view_in_ar_rounded
+        : (rank.hasPhiloPracticalWork
+            ? Icons.biotech_rounded
+            : Icons.construction_rounded);
+    final String ateliersRoute =
+        rank.hasPhilo3DAnimations ? '/myths-3d' : '/tp';
+
+    final String aleckseSubtitle = switch (tier) {
+      SubscriptionTier.confort => 'Professeure IA · Accès avancé (150 req/j)',
+      SubscriptionTier.essentiel => 'Professeure IA · Accès élargi (40 req/j)',
+      SubscriptionTier.gratuit => 'Professeure IA · Accès limité (5 req/j)',
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildStrataLabel(
+          'RÉFÉRENTIEL OFFICIEL IPN · CADRE RÉGLEMENTAIRE (HORS FORMULES)',
+          AppColors.ipnCrimson,
+        ),
+        const SizedBox(height: 8),
+        _buildCompactStripCard(
+          context,
+          title: 'Documents Officiels IPN',
+          subtitle: 'Programmes, progressions, méthodologies et grilles d’évaluation',
+          tag: 'IPN',
+          accentColor: AppColors.ipnCrimson,
+          onTap: () => context.push('/ipn'),
+        ),
+        const SizedBox(height: 20),
+
+        _buildStrataLabel(
+          '1 · FORMULE SOCRATE · ACCÈS GRATUIT',
+          AppColors.socrateGreen,
+        ),
+        const SizedBox(height: 10),
+        Row(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: _buildBentoCard(
-                    context,
-                    title: 'Mes cours',
-                    subtitle: 'Programme de classe ($philoNiveau)',
-                    icon: Icons.menu_book_rounded,
-                    color: AppColors.primary,
-                    gradient: AppColors.primaryGradient,
-                    height: 180,
-                    onTap: () => context.push(
-                        '/cours?discipline=philo&pole=philo&niveau=$philoNiveau'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  flex: 2,
-                  child: _buildBentoCard(
-                    context,
-                    title: 'Quiz',
-                    subtitle: 'Évalue-toi',
-                    icon: Icons.quiz_rounded,
-                    color: AppColors.accent,
-                    height: 180,
-                    onTap: () => context.push(
-                        '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
-                  ),
-                ),
-              ],
+            Expanded(
+              flex: 3,
+              child: _buildBentoCard(
+                context,
+                title: 'Mes cours',
+                subtitle: 'Cours simples · Classe ($philoNiveau)',
+                icon: Icons.menu_book_rounded,
+                color: AppColors.primary,
+                gradient: AppColors.primaryGradient,
+                borderColor: AppColors.secondary.withValues(alpha: 0.65),
+                topBadge: 'Socrate · Gratuit',
+                height: 156,
+                onTap: () => context.push(
+                    '/cours?discipline=philo&pole=philo&niveau=$philoNiveau'),
+              ),
             ),
-            const SizedBox(height: 16),
-            _buildBentoCard(
-              context,
-              title: 'Documents IPN',
-              subtitle: 'Méthodologies, progressions et grilles officielles',
-              icon: Icons.picture_as_pdf_rounded,
-              color: const Color(0xFF9C3B3B),
-              height: 124,
-              onTap: () => context.push('/ipn'),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: _buildBentoCard(
-                    context,
-                    title: 'ALECKSE',
-                    subtitle: 'Ton IA',
-                    icon: Icons.smart_toy_rounded,
-                    color: const Color(0xFF6366F1), // Violet premium
-                    gradient: AppColors.premiumGradient,
-                    height: 160,
-                    onTap: () => context.push('/chat'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  flex: 3,
-                  child: _buildBentoCard(
-                    context,
-                    title: 'Citations',
-                    subtitle: 'Auteurs & Phrases',
-                    icon: Icons.format_quote_rounded,
-                    color: AppColors.secondary,
-                    textColor: AppColors.textDark,
-                    height: 160,
-                    isLocked: tier.level < 2, // Essentiel requis
-                    onTap: () => context.push('/citations'),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: _buildBentoCard(
-                    context,
-                    title: 'TD & Bac',
-                    subtitle: 'Pratique avec ALECKSE',
-                    icon: Icons.school_rounded,
-                    color: AppColors.textDark,
-                    height: 140,
-                    onTap: () => context.push('/td'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  flex: 2,
-                  child: _buildBentoCard(
-                    context,
-                    title: 'TP & Ateliers',
-                    subtitle: 'Mythes 3D & Projets Philo',
-                    icon: Icons.construction_rounded,
-                    color: Colors.blueGrey,
-                    height: 140,
-                    isLocked: !tier.canAccessTP,
-                    onTap: () => context.push('/tp'),
-                  ),
-                ),
-              ],
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 2,
+              child: _buildBentoCard(
+                context,
+                title: 'Quiz',
+                subtitle: tier.canAccessUnlimitedQuiz
+                    ? 'Quiz illimités actifs'
+                    : '1 quiz / notion',
+                icon: Icons.quiz_rounded,
+                color: Colors.white,
+                textColor: AppColors.textDark,
+                iconAccentColor: AppColors.accent,
+                borderColor: AppColors.accent.withValues(alpha: 0.55),
+                borderWidth: 1.5,
+                height: 156,
+                onTap: () => context.push(
+                    '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
+              ),
             ),
           ],
-        );
-      },
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: _buildBentoCard(
+            context,
+            title: 'ALECKSE',
+            subtitle: aleckseSubtitle,
+            icon: Icons.smart_toy_rounded,
+            customIcon: const AleckseMiniAvatar(
+              size: 46,
+              borderWidth: 2.2,
+              borderColor: AppColors.goldSoft,
+            ),
+            color: AppColors.sapphireNight,
+            gradient: const LinearGradient(
+              colors: [AppColors.sapphireNight, AppColors.sapphireNightLight],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderColor: AppColors.secondary.withValues(alpha: 0.45),
+            topBadge: tier == SubscriptionTier.gratuit
+                ? 'Accès limité'
+                : (tier == SubscriptionTier.essentiel ? 'Élargi' : 'Avancé'),
+            height: 136,
+            onTap: () => context.push('/chat'),
+          ),
+        ),
+        const SizedBox(height: 20),
+
+        _buildStrataLabel(
+          '2 · FORMULE PLATON · ESSENTIEL (INCLUT SOCRATE)',
+          AppColors.platonCoral,
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: _buildBentoCard(
+                context,
+                title: 'Citations choisies',
+                subtitle: 'Anthologie & repères du Bac',
+                icon: Icons.format_quote_rounded,
+                color: AppColors.parchmentWarm,
+                textColor: AppColors.textDark,
+                iconAccentColor: const Color(0xFF8C6D1F),
+                borderColor: AppColors.secondary.withValues(alpha: 0.65),
+                topBadge: 'Platon',
+                watermarkText: '“',
+                height: 146,
+                isLocked: !tier.canAccessCitations,
+                onTap: () => context.push('/citations'),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 2,
+              child: _buildBentoCard(
+                context,
+                title: 'TD & Bac',
+                subtitle: 'Sujets guidés',
+                icon: Icons.school_rounded,
+                color: AppColors.slateWarm,
+                borderColor: AppColors.secondary.withValues(alpha: 0.35),
+                topBadge: 'Platon',
+                height: 146,
+                isLocked: !tier.canAccessTD,
+                onTap: () => context.push('/td'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _buildBentoCard(
+                context,
+                title: 'Quiz illimités',
+                titleFontSize: 14.5,
+                subtitle: 'Entraînement libre · toutes notions',
+                icon: Icons.all_inclusive_rounded,
+                color: Colors.white,
+                textColor: AppColors.textDark,
+                iconAccentColor: AppColors.platonCoral,
+                borderColor: AppColors.platonCoral.withValues(alpha: 0.45),
+                borderWidth: 1.4,
+                topBadge: 'Platon',
+                height: 142,
+                isLocked: !tier.canAccessUnlimitedQuiz,
+                onTap: () => context.push(
+                  '/quiz?discipline=philo&notion=Gen%C3%A8se%20de%20la%20philosophie%20:%20du%20mythe%20%C3%A0%20la%20rationalit%C3%A9',
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _buildBentoCard(
+                context,
+                title: 'Bulletin parents',
+                titleFontSize: 14.5,
+                subtitle: 'Suivi & bilan hebdomadaire',
+                icon: Icons.insights_rounded,
+                color: AppColors.parchmentWarm,
+                textColor: AppColors.textDark,
+                iconAccentColor: AppColors.primary,
+                borderColor: AppColors.primary.withValues(alpha: 0.35),
+                borderWidth: 1.4,
+                topBadge: 'Platon',
+                height: 142,
+                isLocked: !tier.canAccessParentReport,
+                onTap: () => _showWeeklyParentReportSheet(context, studentState),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+
+        _buildStrataLabel(
+          '3 · FORMULE ARISTOTE · CONFORT (INCLUT PLATON)',
+          AppColors.aristoteViolet,
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: _buildBentoCard(
+            context,
+            title: ateliersTitle,
+            subtitle: '$ateliersSubtitle · Ateliers immersifs Aristote',
+            icon: ateliersIcon,
+            color: AppColors.tealNight,
+            gradient: const LinearGradient(
+              colors: [AppColors.tealNight, AppColors.tealNightDark],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderColor: const Color(0xFF5EEAD4).withValues(alpha: 0.35),
+            topBadge: 'Aristote',
+            height: 140,
+            isLocked: !tier.canAccessTP,
+            onTap: () => context.push(ateliersRoute),
+          ),
+        ),
+        const SizedBox(height: 12),
+        _buildAgoraFeaturedBanner(context, tier),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _buildBentoCard(
+                context,
+                title: 'Bac blanc IA',
+                titleFontSize: 14.5,
+                subtitle: 'Corrigé par ALECKSE avancé',
+                icon: Icons.edit_document,
+                color: AppColors.sapphireNight,
+                gradient: const LinearGradient(
+                  colors: [AppColors.sapphireNight, AppColors.aristoteViolet],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderColor: AppColors.secondary.withValues(alpha: 0.55),
+                topBadge: 'Aristote',
+                height: 142,
+                isLocked: !tier.canAccessBacBlanc,
+                onTap: () => context.push(
+                  '/chat?mode=bac_blanc&subject=Bac%20blanc%20Philosophie%20($philoNiveau)',
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _buildBentoCard(
+                context,
+                title: 'Mode hors-ligne',
+                titleFontSize: 14.5,
+                subtitle: 'Cours & fiches sans connexion',
+                icon: Icons.offline_pin_rounded,
+                color: AppColors.primary,
+                gradient: AppColors.primaryGradient,
+                borderColor: AppColors.secondary.withValues(alpha: 0.5),
+                topBadge: 'Aristote',
+                height: 142,
+                isLocked: !tier.canAccessOfflineMode,
+                onTap: () =>
+                    _showOfflineModeSheet(context, studentState, philoNiveau),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStrataLabel(String label, Color color) {
+    return Text(
+      label,
+      style: TextStyle(
+        fontSize: 10.5,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1.0,
+        color: color.withValues(alpha: 0.85),
+      ),
+    );
+  }
+
+  Widget _buildCompactStripCard(
+    BuildContext context, {
+    required String title,
+    required String subtitle,
+    required String tag,
+    required Color accentColor,
+    required VoidCallback onTap,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.textDark.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: accentColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    tag,
+                    style: TextStyle(
+                      color: accentColor,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13.5,
+                          color: AppColors.textDark,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.arrow_forward_rounded, color: accentColor, size: 18),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAgoraFeaturedBanner(
+      BuildContext context, SubscriptionTier tier) {
+    final isLocked = !tier.canAccessPhilosopherChat;
+    return Container(
+      decoration: BoxDecoration(
+        gradient: AppColors.flagshipGradient,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: AppColors.secondary.withValues(alpha: 0.72),
+          width: 1.4,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.flagshipMid.withValues(alpha: 0.28),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () => context.push('/philosophes'),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'PALIER ARISTOTE · EXCLUSIF',
+                        style: TextStyle(
+                          color: AppColors.goldSoft,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.9,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Chat des Philosophes · L’Agora',
+                        style: GoogleFonts.playfairDisplay(
+                          color: Colors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        'Dialoguer avec ${PhilosopherCatalogService.catalog.length} grands auteurs · 1ère & Tle',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 11.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                if (isLocked)
+                  Container(
+                    padding: const EdgeInsets.all(9),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.35),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.secondary.withValues(alpha: 0.6),
+                      ),
+                    ),
+                    child: const Icon(Icons.lock_rounded,
+                        color: AppColors.goldSoft, size: 18),
+                  )
+                else
+                  const SizedBox(
+                    width: 68,
+                    height: 32,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: 0,
+                          child: _MiniMedallionChip(
+                            initials: 'Pt',
+                            color: Color(0xFF0F766E),
+                          ),
+                        ),
+                        Positioned(
+                          left: 18,
+                          child: _MiniMedallionChip(
+                            initials: 'So',
+                            color: AppColors.primaryLight,
+                          ),
+                        ),
+                        Positioned(
+                          left: 36,
+                          child: _MiniMedallionChip(
+                            initials: 'CD',
+                            color: AppColors.aristoteViolet,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -285,89 +594,530 @@ class PhiloPocketScreen extends ConsumerWidget {
     required String title,
     required String subtitle,
     required IconData icon,
+    Widget? customIcon,
     required Color color,
     Gradient? gradient,
     required double height,
     required VoidCallback onTap,
     Color textColor = Colors.white,
+    Color? iconAccentColor,
+    Color? borderColor,
+    double borderWidth = 1.0,
+    double titleFontSize = 16.5,
+    String? topBadge,
+    String? watermarkText,
     bool isLocked = false,
   }) {
+    final effectiveIconColor = iconAccentColor ?? textColor;
+    final iconBgColor = iconAccentColor != null
+        ? iconAccentColor.withValues(alpha: 0.14)
+        : textColor.withValues(alpha: 0.16);
+
     return Container(
       height: height,
       decoration: BoxDecoration(
         color: gradient == null ? color : null,
         gradient: gradient,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: borderColor ?? Colors.transparent,
+          width: borderColor != null ? borderWidth : 0,
+        ),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.2),
-            blurRadius: 15,
-            offset: const Offset(0, 8),
+            color: AppColors.textDark.withValues(alpha: 0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(28),
-          onTap: isLocked ? () => context.push('/subscription') : onTap,
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: isLocked
+                ? () => context.push('/subscription?discipline=philo')
+                : onTap,
+            child: Stack(
+              children: [
+                if (watermarkText != null)
+                  Positioned(
+                    right: 14,
+                    bottom: -22,
+                    child: Text(
+                      watermarkText,
+                      style: GoogleFonts.playfairDisplay(
+                        fontSize: 72,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.secondary.withValues(alpha: 0.22),
+                      ),
+                    ),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.all(14.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          customIcon ??
+                              Container(
+                                padding: const EdgeInsets.all(9),
+                                decoration: BoxDecoration(
+                                  color: iconBgColor,
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: Icon(icon,
+                                    color: effectiveIconColor, size: 21),
+                              ),
+                          if (topBadge != null && !isLocked) ...[
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: textColor == AppColors.textDark
+                                      ? AppColors.secondary.withValues(alpha: 0.25)
+                                      : Colors.white.withValues(alpha: 0.16),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  topBadge,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: textColor == AppColors.textDark
+                                        ? const Color(0xFF6B4F10)
+                                        : AppColors.goldSoft,
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.playfairDisplay(
+                              color: textColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: titleFontSize,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            subtitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: textColor.withValues(alpha: 0.78),
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                if (isLocked)
+                  Positioned(
+                    top: 12,
+                    right: 12,
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: textColor.withValues(alpha: 0.2),
+                        color: AppColors.flagshipDark.withValues(alpha: 0.75),
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(icon, color: textColor, size: 28),
+                      child: const Icon(Icons.lock_rounded,
+                          color: AppColors.goldSoft, size: 15),
                     ),
-                    Column(
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showWeeklyParentReportSheet(
+      BuildContext context, StudentState studentState) {
+    final now = DateTime.now();
+    final weekDays = studentState.campus.validatedDaysInWeek(now);
+    final bronzeWeeks = studentState.campus.bronzeWeeksInMonth(now);
+    final progressPct = (studentState.globalProgress.clamp(0.0, 1.0) * 100)
+        .round();
+    final classLabel = studentState.niveau.trim().isEmpty
+        ? 'Classe non renseignée'
+        : (studentState.serie.trim().isEmpty
+            ? studentState.niveau
+            : '${studentState.niveau} · Série ${studentState.serie}');
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        padding: const EdgeInsets.all(22),
+        decoration: const BoxDecoration(
+          color: AppColors.backgroundLight,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 44,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.insights_rounded,
+                      color: AppColors.primary,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          title,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: textColor,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                          'Suivi & Bulletin hebdomadaire',
+                          style: GoogleFonts.playfairDisplay(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textDark,
+                          ),
                         ),
-                        const SizedBox(height: 4),
                         Text(
-                          subtitle,
-                          style: TextStyle(
-                            color: textColor.withValues(alpha: 0.8),
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
+                          '${studentState.userName} · $classLabel',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textMuted,
                           ),
                         ),
                       ],
                     ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  children: [
+                    _ReportMetricRow(
+                      label: 'Rang académique & Pavillon',
+                      value:
+                          '${studentState.academicRank.label} · ${studentState.pavilion.shortLabel}',
+                    ),
+                    const Divider(height: 16),
+                    _ReportMetricRow(
+                      label: 'Avancement du trimestre',
+                      value: '$progressPct %',
+                    ),
+                    const Divider(height: 16),
+                    _ReportMetricRow(
+                      label: 'Assiduité cette semaine',
+                      value:
+                          '$weekDays / ${CampusProgressionState.requiredDaysPerBronzeWeek} j (Table d’Élan)',
+                    ),
+                    const Divider(height: 16),
+                    _ReportMetricRow(
+                      label: 'Semaines Bronze ce mois',
+                      value:
+                          '$bronzeWeeks / ${CampusProgressionState.requiredBronzeWeeksPerSilverMonth}',
+                    ),
+                    const Divider(height: 16),
+                    _ReportMetricRow(
+                      label: 'Actions validées & Crédits EVA',
+                      value:
+                          '${studentState.campus.totalCompletedActions} actions · ${studentState.creditsEva} EVA',
+                    ),
                   ],
                 ),
               ),
-              if (isLocked)
-                Positioned(
-                  top: 16,
-                  right: 16,
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.4),
-                      shape: BoxShape.circle,
+              const SizedBox(height: 14),
+              const Text(
+                'Ce bulletin synthétique permet aux parents de suivre la régularité hebdomadaire et les progrès en philosophie tout au long du trimestre.',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textMuted,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    showCampusProgressionSheet(
+                      context,
+                      studentState,
+                      isPhiloContext: true,
+                    );
+                  },
+                  icon: const Icon(Icons.analytics_rounded, size: 18),
+                  label: const Text('Voir le détail de progression Campus'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(Icons.lock_rounded,
-                        color: Colors.amber, size: 20),
                   ),
                 ),
+              ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  void _showOfflineModeSheet(
+      BuildContext context, StudentState studentState, String philoNiveau) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        padding: const EdgeInsets.all(22),
+        decoration: const BoxDecoration(
+          color: AppColors.backgroundLight,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 44,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.offline_pin_rounded,
+                      color: AppColors.primary,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Mode hors-ligne · Palier Aristote',
+                          style: GoogleFonts.playfairDisplay(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                        const Text(
+                          'Ressources embarquées prêtes sans connexion',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: const Column(
+                  children: [
+                    _ReportMetricRow(
+                      label: 'Fiches de cours IPN (1ère & Tle)',
+                      value: 'Disponibles hors-ligne',
+                    ),
+                    Divider(height: 16),
+                    _ReportMetricRow(
+                      label: 'Anthologie de citations & Quiz',
+                      value: 'Disponibles hors-ligne',
+                    ),
+                    Divider(height: 16),
+                    _ReportMetricRow(
+                      label: '10 Mythes Anime 2.5D & 6 Labos TP',
+                      value: 'Embarqués localement',
+                    ),
+                    Divider(height: 16),
+                    _ReportMetricRow(
+                      label: 'ALECKSE IA & L’Agora',
+                      value: 'Connexion requise',
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    context.push(
+                      '/cours?discipline=philo&pole=philo&niveau=$philoNiveau',
+                    );
+                  },
+                  icon: const Icon(Icons.menu_book_rounded, size: 18),
+                  label: Text('Ouvrir mes cours ($philoNiveau) hors-ligne'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                height: 44,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    context.push('/myths-3d');
+                  },
+                  icon: const Icon(Icons.view_in_ar_rounded, size: 18),
+                  label: const Text('Explorer les Mythes 2.5D hors-ligne'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primary,
+                    side: const BorderSide(color: AppColors.primary),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReportMetricRow extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _ReportMetricRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12.5,
+              color: AppColors.textMuted,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 12.5,
+            color: AppColors.textDark,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MiniMedallionChip extends StatelessWidget {
+  final String initials;
+  final Color color;
+
+  const _MiniMedallionChip({required this.initials, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.secondary, width: 1.5),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        initials,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
         ),
       ),
     );

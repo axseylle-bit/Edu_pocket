@@ -32,6 +32,7 @@ dependencies:
   model_viewer_plus: ^1.10.0
   flutter_native_splash: ^2.4.4
   pdfrx: ^2.2.24
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
@@ -66,6 +67,7 @@ flutter:
     - assets/ipn/bac_pro/
     - assets/ipn/francais/
     - assets/images/aleckse.png
+    - assets/images/aleckse_banner.jpg
     - assets/images/logo.jpg
     - assets/myths/
     - assets/courses/

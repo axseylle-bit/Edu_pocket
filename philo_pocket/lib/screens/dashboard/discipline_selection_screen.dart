@@ -1,13 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 
 class DisciplineSelectionScreen extends ConsumerStatefulWidget {
-  final int initialTab;
-  const DisciplineSelectionScreen({super.key, this.initialTab = 0});
+  final int? initialTab;
+  final bool? showDoorsFirst;
+  final bool isOnboarding;
+  final StudentState? overrideStudentState;
+
+  const DisciplineSelectionScreen({
+    super.key,
+    this.initialTab,
+    this.showDoorsFirst,
+    this.isOnboarding = false,
+    this.overrideStudentState,
+  });
 
   @override
   ConsumerState<DisciplineSelectionScreen> createState() =>
@@ -15,174 +26,301 @@ class DisciplineSelectionScreen extends ConsumerStatefulWidget {
 }
 
 class _DisciplineSelectionScreenState
-    extends ConsumerState<DisciplineSelectionScreen>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-  String _selectedTechSector =
-      'all'; // 'all', 'industriel', 'tertiaire', 'leconi'
+    extends ConsumerState<DisciplineSelectionScreen> {
+  late bool _showingDoors;
+  late int _selectedStreamIndex; // 0: Général, 1: Technique
+  String _selectedTechSector = 'all';
+  bool _initializedFromProfile = false;
+  final ScrollController _doorsScrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _doorsScrollController.dispose();
+    super.dispose();
+  }
+
+  StudentState get _studentState =>
+      widget.overrideStudentState ?? ref.watch(studentProvider);
 
   @override
   void initState() {
     super.initState();
-    final safeIndex = (widget.initialTab >= 0 && widget.initialTab <= 1)
-        ? widget.initialTab
-        : 0;
-    _tabController =
-        TabController(length: 2, vsync: this, initialIndex: safeIndex);
-    _tabController.addListener(() {
-      if (mounted) setState(() {});
-    });
+    _showingDoors = widget.isOnboarding || (widget.showDoorsFirst ?? false);
+    _selectedStreamIndex =
+        (widget.initialTab != null && widget.initialTab! >= 0 && widget.initialTab! <= 1)
+            ? widget.initialTab!
+            : 0;
   }
 
   @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initializedFromProfile) return;
+    final StudentState state =
+        widget.overrideStudentState ?? ref.read(studentProvider);
+    _syncFromStudentState(state);
+    _initializedFromProfile = true;
+  }
+
+  void _syncFromStudentState(StudentState state) {
+    if (widget.initialTab == null && state.hasConfiguredProfile) {
+      _selectedStreamIndex = state.isTechnicalStream ? 1 : 0;
+    }
+    if (state.isTechnicalStream) {
+      _selectedTechSector = state.recommendedTechSector;
+    }
+    if (widget.showDoorsFirst == null && !widget.isOnboarding && !state.hasConfiguredProfile) {
+      _showingDoors = true;
+    }
+  }
+
+  void _openDoor(int streamIndex) {
+    if (widget.isOnboarding) {
+      final streamParam = streamIndex == 1 ? 'tech' : 'general';
+      final router = GoRouter.maybeOf(context);
+      if (router != null) {
+        context.go('/profile-setup?stream=$streamParam');
+      }
+      return;
+    }
+    setState(() {
+      _selectedStreamIndex = streamIndex;
+      _showingDoors = false;
+    });
+  }
+
+  void _pushRoute(String route) {
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      context.push(route);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final studentState = ref.watch(studentProvider);
-    final nivLower = studentState.niveau.toLowerCase();
-    final isTerminal = nivLower.contains('tle') || nivLower.contains('term');
+    final studentState = _studentState;
+    if (widget.overrideStudentState == null &&
+        !studentState.isLoading &&
+        studentState.hasConfiguredProfile &&
+        widget.initialTab == null &&
+        widget.showDoorsFirst == null &&
+        !widget.isOnboarding) {
+      // Met à jour automatiquement la voie si le profil vient de charger asynchrone.
+      if (_showingDoors && studentState.hasConfiguredProfile) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          setState(() {
+            _showingDoors = false;
+            _selectedStreamIndex = studentState.isTechnicalStream ? 1 : 0;
+            if (studentState.isTechnicalStream) {
+              _selectedTechSector = studentState.recommendedTechSector;
+            }
+          });
+        });
+      }
+    }
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       body: SafeArea(
-        child: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) {
-            return [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Header
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 280),
+          child: _showingDoors
+              ? _buildTwoDoorsPortal(context, studentState)
+              : _buildDisciplinesShell(context, studentState),
+        ),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // ÉCRAN 1 : LE PORTAIL DES DEUX PORTES
+  // ===========================================================================
+  Widget _buildTwoDoorsPortal(BuildContext context, StudentState studentState) {
+    final viewportHeight = MediaQuery.sizeOf(context).height;
+    final isShortViewport = viewportHeight < 720;
+
+    return Scrollbar(
+      key: const ValueKey('doors_portal'),
+      controller: _doorsScrollController,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        controller: _doorsScrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          isShortViewport ? 10 : 16,
+          20,
+          isShortViewport ? 12 : 24,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 740),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    'eduPocket',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineMedium
-                                        ?.copyWith(
-                                          fontWeight: FontWeight.w900,
-                                          color: AppColors.primary,
-                                        ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.accent
-                                          .withValues(alpha: 0.15),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: const Text(
-                                      'Gabon IPN',
-                                      style: TextStyle(
-                                        color: AppColors.accent,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                'Portail officiel des cours & filières',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(
-                                      color: AppColors.textMuted,
-                                    ),
-                              ),
-                            ],
+                          Text(
+                            'eduPocket',
+                            style: GoogleFonts.playfairDisplay(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: AppColors.primary,
+                            ),
                           ),
-                          InkWell(
-                            onTap: () => context.push('/profile-setup'),
-                            borderRadius: BorderRadius.circular(30),
-                            child: const CircleAvatar(
-                              radius: 22,
-                              backgroundColor: Colors.white,
-                              child: Icon(Icons.person_outline,
-                                  color: AppColors.primary),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: const Text(
+                              'Gabon · Programmes IPN',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],
-                      ).animate().fade().slideY(begin: -0.2),
-
-                      const SizedBox(height: 20),
-
-                      // Onglets d'orientation : Enseignement Général vs Technique & Pro
-                      Container(
-                        height: 52,
-                        padding: const EdgeInsets.all(4),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    InkWell(
+                      onTap: () => _pushRoute('/profile-setup'),
+                      borderRadius: BorderRadius.circular(30),
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.04),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.border),
                         ),
-                        child: TabBar(
-                          controller: _tabController,
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          indicator: BoxDecoration(
-                            gradient: AppColors.primaryGradient,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          labelColor: Colors.white,
-                          unselectedLabelColor: AppColors.textDark,
-                          labelStyle: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                          unselectedLabelStyle: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                          ),
-                          tabs: const [
-                            Tab(
-                              iconMargin: EdgeInsets.zero,
-                              text: '🎓 Enseignement Général',
-                            ),
-                            Tab(
-                              iconMargin: EdgeInsets.zero,
-                              text: '⚙️ Technique & Pro',
-                            ),
-                          ],
+                        child: const Icon(
+                          Icons.person_outline_rounded,
+                          color: AppColors.primary,
+                          size: 20,
                         ),
-                      ).animate().fade(delay: 100.ms),
-                    ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: isShortViewport ? 10 : 20),
+                Text(
+                  'Choisis ton type d’enseignement',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.playfairDisplay(
+                    fontSize: isShortViewport ? 22 : 25,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
+                    height: 1.15,
+                  ),
+                ).animate().fade().slideY(begin: -0.08),
+                SizedBox(height: isShortViewport ? 4 : 8),
+                const Text(
+                  'Ouvre la porte de ton parcours (Général ou Technique) pour révéler tes disciplines et filières',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textMuted,
+                    height: 1.35,
                   ),
                 ),
-              ),
-            ];
-          },
-          body: TabBarView(
-            controller: _tabController,
-            children: [
-              // 1. VUE ENSEIGNEMENT GÉNÉRAL
-              _buildGeneralStreamView(context, isTerminal, studentState),
+                SizedBox(height: isShortViewport ? 12 : 22),
 
-              // 2. VUE ENSEIGNEMENT TECHNIQUE & PROFESSIONNEL
-              _buildTechnicalStreamView(context),
-            ],
+                // Deux battants monumentaux côte à côte même sur smartphone
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final doorMinHeight = constraints.maxWidth >= 560
+                        ? (viewportHeight - 235).clamp(275.0, 390.0)
+                        : (viewportHeight - 255).clamp(275.0, 336.0);
+                    return ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: doorMinHeight),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: _ArchitecturalDoorCard(
+                                key: const Key('door_general'),
+                                eyebrow: 'VOIE DE GAUCHE',
+                                title: 'Enseignement Général',
+                                subtitle: '6e à Terminale\nSéries A1, A2, B, C, D',
+                                sealOverline: 'Vaisseau Amiral',
+                                sealTitle: 'PhiloPocket inclus',
+                                ctaLabel: 'Ouvrir →',
+                                gradient: AppColors.generalDoorGradient,
+                                accentColor: AppColors.goldSoft,
+                                borderColor:
+                                    AppColors.secondary.withValues(alpha: 0.7),
+                                sealGradient: AppColors.flagshipGradient,
+                                icon: Icons.local_fire_department_rounded,
+                                isRightAlignedCta: true,
+                                isCompact: isShortViewport,
+                                onTap: () => _openDoor(0),
+                              ).animate().fade(delay: 100.ms).slideX(begin: -0.06),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _ArchitecturalDoorCard(
+                                key: const Key('door_tech'),
+                                eyebrow: 'VOIE DE DROITE',
+                                title: 'Enseignement Technique & Pro',
+                                subtitle: 'CET dès la 4e · CAP\nSTI, STL, STMG',
+                                sealOverline: 'LTNOB · IFETP · Léconi · Nkok',
+                                sealTitle: '7 Secteurs · 45+ Filières',
+                                ctaLabel: 'Ouvrir →',
+                                gradient: AppColors.techDoorGradient,
+                                accentColor: AppColors.techCopperLight,
+                                borderColor:
+                                    AppColors.techCopper.withValues(alpha: 0.65),
+                                showBlueprintGrid: true,
+                                icon: Icons.precision_manufacturing_rounded,
+                                isRightAlignedCta: false,
+                                isCompact: isShortViewport,
+                                onTap: () => _openDoor(1),
+                              ).animate().fade(delay: 150.ms).slideX(begin: 0.06),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(height: isShortViewport ? 10 : 18),
+                if (!widget.isOnboarding && studentState.hasConfiguredProfile)
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: () => setState(() => _showingDoors = false),
+                      icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                      label: Text(
+                        'Revenir à mes disciplines (${studentState.niveau} · ${studentState.serie})',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  const Text(
+                    'Touche un battant pour ouvrir ta voie d’apprentissage.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -190,238 +328,594 @@ class _DisciplineSelectionScreenState
   }
 
   // ===========================================================================
-  // SECTION 1 : ENSEIGNEMENT GÉNÉRAL
+  // ÉCRAN 2 : DISCIPLINES & VAISSEAU AMIRAL (APRÈS OUVERTURE D'UNE PORTE)
   // ===========================================================================
-  Widget _buildGeneralStreamView(
-      BuildContext context, bool isTerminal, dynamic studentState) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+  Widget _buildDisciplinesShell(
+      BuildContext context, StudentState studentState) {
+    final isGeneral = _selectedStreamIndex == 0;
+    final profileLabel = studentState.hasConfiguredProfile
+        ? '${studentState.niveau} · ${studentState.serie}'
+        : 'Configurer ma classe';
+
+    return Column(
+      key: const ValueKey('disciplines_shell'),
       children: [
-        // Badge descriptif
         Container(
-          padding: const EdgeInsets.all(12),
-          margin: const EdgeInsets.only(bottom: 16),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.15),
-            ),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(bottom: BorderSide(color: AppColors.border)),
           ),
-          child: Row(
-            children: [
-              const Icon(Icons.school_rounded,
-                  color: AppColors.primary, size: 20),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  'Séries A1, A2 (Littéraires), B (Économique), C & D (Scientifiques)',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primary.withValues(alpha: 0.9),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 880),
+              child: Column(
+                children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: InkWell(
+                      onTap: () => setState(() => _showingDoors = true),
+                      borderRadius: BorderRadius.circular(999),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: AppColors.backgroundLight,
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.meeting_room_outlined,
+                              size: 15,
+                              color: isGeneral
+                                  ? AppColors.primary
+                                  : AppColors.techBlueprintDark,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                '← Les Deux Portes',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.bold,
+                                  color: isGeneral
+                                      ? AppColors.primary
+                                      : AppColors.techBlueprintDark,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: InkWell(
+                      onTap: () => _pushRoute('/profile-setup'),
+                      borderRadius: BorderRadius.circular(999),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: (isGeneral
+                                  ? AppColors.primary
+                                  : AppColors.techBlueprintDark)
+                              .withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.school_outlined,
+                              size: 14,
+                              color: isGeneral
+                                  ? AppColors.primary
+                                  : AppColors.techBlueprintDark,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                profileLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  color: isGeneral
+                                      ? AppColors.primary
+                                      : AppColors.techBlueprintDark,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: AppColors.backgroundLight,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Row(
+                  children: [
+                    _StreamPillButton(
+                      label: 'Enseignement Général',
+                      isSelected: isGeneral,
+                      selectedColor: AppColors.primary,
+                      onTap: () => setState(() => _selectedStreamIndex = 0),
+                    ),
+                    _StreamPillButton(
+                      label: 'Enseignement Technique & Pro',
+                      isSelected: !isGeneral,
+                      selectedColor: AppColors.techBlueprintDark,
+                      selectedTextColor: AppColors.techCopperLight,
+                      onTap: () => setState(() => _selectedStreamIndex = 1),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
         ),
-
-        // Titre Vaisseau Amiral Solo
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Vaisseau Amiral (100% Indépendant)',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Text(
-                'Solo · Socrate / Platon / Aristote',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ],
         ),
-        const SizedBox(height: 8),
-
-        // Matière Phare : Philosophie (Philo Pocket)
-        _buildDisciplineCard(
-          context,
-          title: 'Philo Pocket',
-          subtitle:
-              'Philosophie Solo · Progression officielle IPN · 3 Paliers d\'Excellence',
-          icon: Icons.local_fire_department_rounded,
-          gradient: AppColors.premiumGradient,
-          isPrimary: true,
-          badgeText: 'Vaisseau Amiral Solo',
-          isObligatoire: isTerminal,
-          onTap: () => context.push('/philo-pocket'),
-        ).animate().fade(delay: 150.ms).scale(begin: const Offset(0.95, 0.95)),
-
-        const SizedBox(height: 24),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Pôles d\'Enseignement Général',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textDark,
-                  ),
-            ),
-            const Text(
-              '2 Paliers par Pôle',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textMuted,
-              ),
-            ),
-          ],
-        ).animate().fade(delay: 200.ms),
-        const SizedBox(height: 12),
-
-        // Grille des Pôles généraux
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
-          childAspectRatio: 0.88,
-          children: [
-            // 1. Pôle Sciences
-            _buildDisciplineCard(
-              context,
-              title: 'Pôle Sciences',
-              subtitle: 'Maths + Physique-Chimie + SVT',
-              icon: Icons.science_rounded,
-              color: const Color(0xFF00897B),
-              badgeText: 'Séries C & D · 2 Paliers (2 500 & 5 000 F)',
-              isObligatoire: isTerminal &&
-                  (studentState.serie == 'C' || studentState.serie == 'D'),
-              onTap: () => _showDisciplineDetailsModal(
-                context,
-                title: 'Pôle Sciences (Séries C & D)',
-                filiere: 'Mathématiques + Physique-Chimie + S.V.T.',
-                description:
-                    'Les 3 matières scientifiques indispensables réunies dans un package mutualisé : cours conformes IPN, TD dirigés, formules et annales officielles du Bac C & D.',
-                etablissements:
-                    'Lycées d\'État de Libreville, Port-Gentil, Franceville, Oyem',
-                targetDiscipline: 'science',
-                isPole: true,
-              ),
-            ).animate().fade(delay: 250.ms).slideY(begin: 0.1),
-
-            // 2. Pôle Littérature & Langues
-            _buildDisciplineCard(
-              context,
-              title: 'Pôle Littérature',
-              subtitle: 'Français + Anglais + Espagnol + Allemand',
-              icon: Icons.menu_book_rounded,
-              color: const Color(0xFFE65100),
-              badgeText: 'Séries A · Palier Unique 2 500 F',
-              isObligatoire: isTerminal &&
-                  (studentState.serie == 'A1' || studentState.serie == 'A2'),
-              onTap: () => _showDisciplineDetailsModal(
-                context,
-                title: 'Pôle Littérature & Langues (Séries A)',
-                filiere: 'Français + Anglais + Espagnol + Allemand',
-                description:
-                    'Maîtrise de la langue française, commentaire composé, dissertation littéraire et cours complets de langues vivantes pour réussir les épreuves des séries A.',
-                etablissements:
-                    'Lycée Léon Mba, Lycée Paul Indjendjet Gondjout, tous lycées du Gabon',
-                targetDiscipline: 'litterature',
-                isPole: true,
-              ),
-            ).animate().fade(delay: 300.ms).slideY(begin: 0.1),
-
-            // 3. Pôle Économique & Sciences Humaines
-            _buildDisciplineCard(
-              context,
-              title: 'Pôle Économique',
-              subtitle: 'Histoire-Géo + Économie (SES)',
-              icon: Icons.trending_up_rounded,
-              color: const Color(0xFF2E7D32),
-              badgeText: 'Série B · Palier Unique 2 500 F',
-              isObligatoire: isTerminal && studentState.serie == 'B',
-              onTap: () => _showDisciplineDetailsModal(
-                context,
-                title: 'Pôle Économique & Sciences Humaines',
-                filiere: 'Histoire-Géographie + Économie (S.E.S)',
-                description:
-                    'Analyse macroéconomique, sociologie, mutations contemporaines, cartographie et repères historiques indispensables pour le grand écrit du Bac B.',
-                etablissements:
-                    'Lycée Léon Mba, Lycée d\'État de l\'Estuaire, lycées du Gabon',
-                targetDiscipline: 'economie',
-                isPole: true,
-              ),
-            ).animate().fade(delay: 350.ms).slideY(begin: 0.1),
-
-            // 4. Pôle Arts, Culture & EPS
-            _buildDisciplineCard(
-              context,
-              title: 'Pôle Arts & Sport',
-              subtitle: 'EPS + Arts plastiques + Musique + Théâtre',
-              icon: Icons.palette_rounded,
-              color: const Color(0xFF7B1FA2),
-              badgeText: 'Palier unique · 2 500 FCFA/mois',
-              isObligatoire: false,
-              onTap: () => _showDisciplineDetailsModal(
-                context,
-                title: 'Pôle Arts, Culture & EPS',
-                filiere:
-                    'Éducation physique + Arts plastiques + Musique + Théâtre',
-                description:
-                    'Un espace pour les apprentissages sportifs, l’expression plastique, la musique et les arts de la scène. Les documents IPN peuvent être classés par discipline.',
-                etablissements:
-                    'Enseignement général · Collèges et lycées du Gabon',
-                targetDiscipline: 'arts_sport',
-                isPole: true,
-              ),
-            ).animate().fade(delay: 400.ms).slideY(begin: 0.1),
-          ],
         ),
-        const SizedBox(height: 32),
+        Expanded(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 880),
+              child: isGeneral
+                  ? _buildGeneralStreamView(context, studentState)
+                  : _buildTechnicalStreamView(context),
+            ),
+          ),
+        ),
       ],
     );
   }
 
   // ===========================================================================
-  // SECTION 2 : ENSEIGNEMENT TECHNIQUE ET PROFESSIONNEL
+  // SECTION 1 : ENSEIGNEMENT GÉNÉRAL + VAISSEAU AMIRAL PHILOPOCKET
+  // ===========================================================================
+  Widget _buildGeneralStreamView(
+      BuildContext context, StudentState studentState) {
+    final hasPhilo = studentState.hasPhilosophyInClass;
+    final philoAudienceBadge = hasPhilo
+        ? '1ère & Terminale · Programme IPN'
+        : 'Dès la 1ère · Découverte libre';
+
+    final primaryPole = studentState.primaryGeneralPole;
+
+    final poles = <_GeneralPoleSpec>[
+      const _GeneralPoleSpec(
+        id: 'science',
+        title: 'Pôle Sciences',
+        subtitle: 'Maths + Physique-Chimie + SVT',
+        icon: Icons.science_rounded,
+        color: AppColors.poleSciences,
+        badgeText: 'Séries C & D · 2 500 / 5 000 F',
+        filiere: 'Mathématiques + Physique-Chimie + S.V.T.',
+        description:
+            'Les 3 matières scientifiques réunies dans un package mutualisé : cours conformes IPN, TD dirigés, formules et annales officielles du Bac C & D.',
+        etablissements:
+            'Lycées d\'État de Libreville, Port-Gentil, Franceville, Oyem',
+      ),
+      const _GeneralPoleSpec(
+        id: 'litterature',
+        title: 'Pôle Littérature',
+        subtitle: 'Français + Anglais + Espagnol + Allemand',
+        icon: Icons.menu_book_rounded,
+        color: AppColors.poleLitterature,
+        badgeText: 'Séries A · 2 500 F / mois',
+        filiere: 'Français + Anglais + Espagnol + Allemand',
+        description:
+            'Maîtrise de la langue française, commentaire composé, dissertation littéraire et cours complets de langues vivantes pour réussir les séries A.',
+        etablissements:
+            'Lycée Léon Mba, Lycée Paul Indjendjet Gondjout, lycées du Gabon',
+      ),
+      const _GeneralPoleSpec(
+        id: 'economie',
+        title: 'Pôle Économique',
+        subtitle: 'Histoire-Géo + Économie (SES)',
+        icon: Icons.trending_up_rounded,
+        color: AppColors.poleEconomie,
+        badgeText: 'Série B · 2 500 F / mois',
+        filiere: 'Histoire-Géographie + Économie (S.E.S)',
+        description:
+            'Analyse macroéconomique, sociologie, mutations contemporaines, cartographie et repères historiques indispensables pour le Bac B.',
+        etablissements:
+            'Lycée Léon Mba, Lycée d\'État de l\'Estuaire, lycées du Gabon',
+      ),
+      const _GeneralPoleSpec(
+        id: 'arts_sport',
+        title: 'Pôle Arts & Sport',
+        subtitle: 'EPS + Arts plastiques + Musique + Théâtre',
+        icon: Icons.palette_rounded,
+        color: AppColors.poleArtsSport,
+        badgeText: 'Palier unique · 2 500 F / mois',
+        filiere: 'Éducation physique + Arts plastiques + Musique + Théâtre',
+        description:
+            'Un espace pour les apprentissages sportifs, l’expression plastique, la musique et les arts de la scène.',
+        etablissements: 'Enseignement général · Collèges et lycées du Gabon',
+      ),
+    ];
+
+    if (primaryPole != null) {
+      poles.sort((a, b) {
+        if (a.id == primaryPole) return -1;
+        if (b.id == primaryPole) return 1;
+        return 0;
+      });
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+      children: [
+        // Carte héroïque Vaisseau Amiral PhiloPocket (Obsidienne-Améthyste & Or Bruni)
+        _buildFlagshipPhiloCard(context, philoAudienceBadge)
+            .animate()
+            .fade(delay: 80.ms)
+            .scale(begin: const Offset(0.97, 0.97)),
+
+        const SizedBox(height: 22),
+
+        Row(
+          children: [
+            const Expanded(child: Divider(color: AppColors.border)),
+            Flexible(
+              flex: 4,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  'PÔLES MUTUALISÉS · VOIE GÉNÉRALE',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.9,
+                    color: AppColors.textMuted.withValues(alpha: 0.9),
+                  ),
+                ),
+              ),
+            ),
+            const Expanded(child: Divider(color: AppColors.border)),
+          ],
+        ),
+        const SizedBox(height: 14),
+
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cols = constraints.maxWidth >= 760 ? 4 : 2;
+            return GridView.builder(
+              itemCount: poles.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: cols,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                mainAxisExtent: 196,
+              ),
+              itemBuilder: (context, index) {
+                final pole = poles[index];
+                return _buildGeneralPoleCard(
+                  context,
+                  spec: pole,
+                  isStudentSeries: pole.id == primaryPole,
+                );
+              },
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFlagshipPhiloCard(
+      BuildContext context, String audienceBadge) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: AppColors.flagshipGradient,
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(
+          color: AppColors.secondary.withValues(alpha: 0.75),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.flagshipMid.withValues(alpha: 0.32),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(26),
+          onTap: () => _pushRoute('/philo-pocket'),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: AppColors.secondary.withValues(alpha: 0.65),
+                        ),
+                      ),
+                      child: const Text(
+                        '★ VAISSEAU AMIRAL · MODULE AUTONOME',
+                        style: TextStyle(
+                          color: AppColors.goldSoft,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      audienceBadge,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: AppColors.flagshipDark,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: AppColors.secondary.withValues(alpha: 0.7),
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.local_fire_department_rounded,
+                        color: AppColors.goldSoft,
+                        size: 28,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'PhiloPocket',
+                            style: GoogleFonts.playfairDisplay(
+                              color: Colors.white,
+                              fontSize: 23,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'L’univers philosophique complet : cours IPN, ALECKSE, Mythes 3D & Agora',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11.5,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                const Row(
+                  children: [
+                    _FlagshipStatChip(value: '58', label: 'Auteurs'),
+                    SizedBox(width: 8),
+                    _FlagshipStatChip(value: '10', label: 'Mythes 3D'),
+                    SizedBox(width: 8),
+                    _FlagshipStatChip(value: '6', label: 'Labos TP'),
+                    SizedBox(width: 8),
+                    _FlagshipStatChip(value: '100%', label: 'Cours IPN'),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(vertical: 11),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.goldSoft, AppColors.secondary],
+                    ),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Text(
+                    'Embarquer sur le bureau PhiloPocket →',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.flagshipDark,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGeneralPoleCard(
+    BuildContext context, {
+    required _GeneralPoleSpec spec,
+    required bool isStudentSeries,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isStudentSeries
+              ? spec.color.withValues(alpha: 0.7)
+              : AppColors.border,
+          width: isStudentSeries ? 1.6 : 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.textDark.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () => _showDisciplineDetailsModal(
+            context,
+            title: '${spec.title} (${spec.filiere})',
+            filiere: spec.filiere,
+            description: spec.description,
+            etablissements: spec.etablissements,
+            targetDiscipline: spec.id,
+            isPole: true,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: spec.color.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(spec.icon, color: spec.color, size: 19),
+                    ),
+                    if (isStudentSeries)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: spec.color.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          'Ta série',
+                          style: TextStyle(
+                            color: spec.color,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      spec.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.playfairDisplay(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      spec.subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textMuted,
+                        height: 1.25,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  spec.badgeText,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: spec.color,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // SECTION 2 : ENSEIGNEMENT TECHNIQUE ET PROFESSIONNEL (BLUEPRINT & CUIVRE)
   // ===========================================================================
   Widget _buildTechnicalStreamView(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
       children: [
-        // Bandeau d'information Lycées Techniques du Gabon
         Container(
           padding: const EdgeInsets.all(16),
-          margin: const EdgeInsets.only(bottom: 20),
+          margin: const EdgeInsets.only(bottom: 18),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF1E3A8A), Color(0xFF3B82F6)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+            gradient: AppColors.techDoorGradient,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: AppColors.techCopper.withValues(alpha: 0.6),
+              width: 1.2,
             ),
-            borderRadius: BorderRadius.circular(18),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF1E3A8A).withValues(alpha: 0.25),
-                blurRadius: 12,
+                color: AppColors.techBlueprintDark.withValues(alpha: 0.24),
+                blurRadius: 14,
                 offset: const Offset(0, 6),
               ),
             ],
@@ -434,20 +928,23 @@ class _DisciplineSelectionScreenState
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: AppColors.techCopper.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.techCopperLight.withValues(alpha: 0.6),
+                      ),
                     ),
                     child: const Icon(Icons.precision_manufacturing_rounded,
-                        color: Colors.white, size: 22),
+                        color: AppColors.techCopperLight, size: 22),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Lycées Techniques & Professionnels',
-                      style: TextStyle(
+                      style: GoogleFonts.playfairDisplay(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                        fontSize: 17,
                       ),
                     ),
                   ),
@@ -455,35 +952,35 @@ class _DisciplineSelectionScreenState
               ),
               const SizedBox(height: 10),
               Text(
-                'Lycée Technique National Omar Bongo (LTNOB), Lycée Technologique de Léconi, Nyonda Makita, LTAO, LTK, Lycée Technique de Ntoum, Agathe Obendze, Paul Kouya.',
+                'Lycée Technique National Omar Bongo (LTNOB), IFETP (ex-ENSET), Lycée Technologique de Léconi, Nyonda Makita, LTAO, LTK, Ntoum, Agathe Obendze, Paul Kouya.',
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.9),
+                  color: Colors.white.withValues(alpha: 0.88),
                   fontSize: 12,
                   height: 1.4,
                 ),
               ),
             ],
           ),
-        ).animate().fade().slideY(begin: 0.1),
+        ).animate().fade().slideY(begin: 0.08),
 
-        // Filtre de secteur
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
               _buildFilterChip('Toutes les filières', 'all'),
               _buildFilterChip('1er Cycle : CET & CAP (Dès la 4e)', 'cet'),
+              _buildFilterChip('Génie Civil & Bâtiment (IFETP)', 'genie_civil'),
               _buildFilterChip('Industriel & STI (LTNOB)', 'industriel'),
               _buildFilterChip('Tertiaire & Management (STMG)', 'tertiaire'),
               _buildFilterChip('Laboratoire (STL & Léconi)', 'labo'),
+              _buildFilterChip('Sciences Agricoles (IFETP)', 'agricole'),
               _buildFilterChip('Métiers d\'Avenir & NTIC (Nkok)', 'metiers'),
             ],
           ),
         ),
 
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
 
-        // 0. SOUS-SECTION : 1ER CYCLE TECHNIQUE – COLLÈGES D'ENSEIGNEMENT TECHNIQUE (CET) & CAP
         if (_selectedTechSector == 'all' || _selectedTechSector == 'cet') ...[
           _buildSectorHeader(
             context,
@@ -491,7 +988,7 @@ class _DisciplineSelectionScreenState
             subtitle:
                 'CET de Libreville, CET de Mouila, Fougamou, Port-Gentil, Centres CAP',
             icon: Icons.handyman_rounded,
-            color: const Color(0xFFD97706),
+            color: AppColors.techCopper,
           ),
           const SizedBox(height: 12),
           _buildTechSubcategoryLabel(
@@ -565,7 +1062,88 @@ class _DisciplineSelectionScreenState
           const SizedBox(height: 24),
         ],
 
-        // 1. SOUS-SECTION : SECTEUR INDUSTRIEL – BAC TECHNOLOGIQUE (STI)
+        if (_selectedTechSector == 'all' ||
+            _selectedTechSector == 'genie_civil') ...[
+          _buildSectorHeader(
+            context,
+            title:
+                'Département Génie Civil & Second Œuvre Bâtiment (IFETP / LTNOB)',
+            subtitle:
+                'IFETP (Libreville), LTNOB, CFEP Bois-BTP, CET & Lycées Techniques',
+            icon: Icons.apartment_rounded,
+            color: const Color(0xFFB45309),
+          ),
+          const SizedBox(height: 12),
+          _buildTechCard(
+            context,
+            code: 'CB-TP',
+            title: 'Construction Bâtiment et Travaux Publics',
+            lycees: 'Département Génie Civil · IFETP, LTNOB, CFEP Bois-BTP',
+            icon: Icons.domain_rounded,
+            color: const Color(0xFF475569),
+          ),
+          _buildTechCard(
+            context,
+            code: 'C-Bat',
+            title: 'Carrelage Bâtiment',
+            lycees: 'Département Génie Civil · IFETP, CFEP Bois-BTP, CET',
+            icon: Icons.grid_view_rounded,
+            color: const Color(0xFFB45309),
+            isHighlight: true,
+          ),
+          _buildTechCard(
+            context,
+            code: 'P-Bat',
+            title: 'Peinture Bâtiment',
+            lycees: 'Département Génie Civil · IFETP, CFEP Bois-BTP, CET',
+            icon: Icons.format_paint_rounded,
+            color: const Color(0xFFD97706),
+            isHighlight: true,
+          ),
+          _buildTechCard(
+            context,
+            code: 'PL-Bat',
+            title: 'Plâtrerie Bâtiment',
+            lycees: 'Département Génie Civil · IFETP, CFEP Bois-BTP, CET',
+            icon: Icons.layers_rounded,
+            color: const Color(0xFF0369A1),
+            isHighlight: true,
+          ),
+          _buildTechCard(
+            context,
+            code: 'MIS',
+            title: 'Maintenance des Installations Sanitaires (Plomberie)',
+            lycees: 'Département Génie Civil · IFETP, CET & Lycées Techniques',
+            icon: Icons.plumbing_rounded,
+            color: const Color(0xFF0284C7),
+          ),
+          _buildTechCard(
+            context,
+            code: 'CT-BTP',
+            title: 'Conducteur de Travaux BTP',
+            lycees: 'Département Génie Civil · IFETP, LTNOB',
+            icon: Icons.engineering_rounded,
+            color: const Color(0xFF334155),
+          ),
+          _buildTechCard(
+            context,
+            code: 'SB',
+            title: 'Structure Bois & Charpente',
+            lycees: 'Département Génie Civil · IFETP, ZIS Nkok, CFEP Bois-BTP',
+            icon: Icons.carpenter_rounded,
+            color: const Color(0xFF92400E),
+          ),
+          _buildTechCard(
+            context,
+            code: 'MT',
+            title: 'Menuiserie Tapisserie',
+            lycees: 'Département Génie Civil · IFETP, CET & Centres Pro',
+            icon: Icons.chair_rounded,
+            color: const Color(0xFFA16207),
+          ),
+          const SizedBox(height: 24),
+        ],
+
         if (_selectedTechSector == 'all' ||
             _selectedTechSector == 'industriel') ...[
           _buildSectorHeader(
@@ -693,10 +1271,44 @@ class _DisciplineSelectionScreenState
             icon: Icons.carpenter_rounded,
             color: const Color(0xFFB45309),
           ),
+          _buildTechCard(
+            context,
+            code: 'Malu',
+            title: 'Menuiserie Aluminium',
+            lycees:
+                'Département Sciences de l\'Ingénieur · IFETP, LTNOB, CFEP Bois-BTP',
+            icon: Icons.window_rounded,
+            color: const Color(0xFF0284C7),
+            isHighlight: true,
+          ),
+          _buildTechCard(
+            context,
+            code: 'CROC',
+            title: 'Conception et Réalisation d\'Ouvrages Chaudronnés',
+            lycees:
+                'Département Sciences de l\'Ingénieur · IFETP, LTNOB, CIMFEP Nkok',
+            icon: Icons.precision_manufacturing_rounded,
+            color: const Color(0xFF0369A1),
+          ),
+          _buildTechCard(
+            context,
+            code: 'MAEC',
+            title: 'Maintenance Automobile et Engins de Chantier',
+            lycees: 'Département Génie Mécanique · IFETP, LTNOB, CIMFEP Nkok',
+            icon: Icons.fire_truck_rounded,
+            color: const Color(0xFFEA580C),
+          ),
+          _buildTechCard(
+            context,
+            code: 'MEF',
+            title: 'Maintenance des Équipements Frigorifiques',
+            lycees: 'Département Génie Électrique · IFETP, LTNOB, CIMFEP Nkok',
+            icon: Icons.kitchen_rounded,
+            color: const Color(0xFF0D9488),
+          ),
           const SizedBox(height: 24),
         ],
 
-        // 2. SOUS-SECTION : SCIENCES DE LABORATOIRE (STL) & PÔLE LÉCONI
         if (_selectedTechSector == 'all' || _selectedTechSector == 'labo') ...[
           _buildSectorHeader(
             context,
@@ -767,7 +1379,6 @@ class _DisciplineSelectionScreenState
           const SizedBox(height: 24),
         ],
 
-        // 3. SOUS-SECTION : CYCLE TECHNOLOGIQUE TERTIAIRE (STMG) & CYCLE PRO
         if (_selectedTechSector == 'all' ||
             _selectedTechSector == 'tertiaire') ...[
           _buildSectorHeader(
@@ -840,7 +1451,39 @@ class _DisciplineSelectionScreenState
           const SizedBox(height: 24),
         ],
 
-        // 4. SOUS-SECTION : PÔLE MÉTIERS D'AVENIR & FORMATION PROFESSIONNELLE (NKOK & BIKÉLÉ)
+        if (_selectedTechSector == 'all' ||
+            _selectedTechSector == 'agricole') ...[
+          _buildSectorHeader(
+            context,
+            title: 'Département Sciences et Techniques Agricoles (IFETP)',
+            subtitle: 'IFETP (Libreville), Lycées Agricoles & Pôles Agro-Industriels',
+            icon: Icons.agriculture_rounded,
+            color: const Color(0xFF15803D),
+          ),
+          const SizedBox(height: 12),
+          _buildTechCard(
+            context,
+            code: 'PV',
+            title: 'Production Végétale',
+            lycees:
+                'Département Sciences et Techniques Agricoles · IFETP & Lycées Agricoles',
+            icon: Icons.grass_rounded,
+            color: const Color(0xFF16A34A),
+            isHighlight: true,
+          ),
+          _buildTechCard(
+            context,
+            code: 'PA',
+            title: 'Production Animale',
+            lycees:
+                'Département Sciences et Techniques Agricoles · IFETP & Lycées Agricoles',
+            icon: Icons.pets_rounded,
+            color: const Color(0xFF15803D),
+            isHighlight: true,
+          ),
+          const SizedBox(height: 24),
+        ],
+
         if (_selectedTechSector == 'all' ||
             _selectedTechSector == 'metiers') ...[
           _buildSectorHeader(
@@ -898,10 +1541,6 @@ class _DisciplineSelectionScreenState
     );
   }
 
-  // ===========================================================================
-  // COMPOSANTS UI RÉUTILISABLES
-  // ===========================================================================
-
   Widget _buildFilterChip(String label, String value) {
     final isSelected = _selectedTechSector == value;
     return Padding(
@@ -914,20 +1553,16 @@ class _DisciplineSelectionScreenState
             setState(() => _selectedTechSector = value);
           }
         },
-        selectedColor: AppColors.primary,
+        selectedColor: AppColors.techBlueprintDark,
+        checkmarkColor: AppColors.techCopperLight,
         backgroundColor: Colors.white,
-        labelStyle: TextStyle(
-          color: isSelected ? Colors.white : AppColors.textDark,
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-          fontSize: 12,
+        side: BorderSide(
+          color: isSelected ? AppColors.techBlueprintDark : AppColors.border,
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(
-            color: isSelected
-                ? AppColors.primary
-                : AppColors.border.withValues(alpha: 0.5),
-          ),
+        labelStyle: TextStyle(
+          color: isSelected ? AppColors.techCopperLight : AppColors.textDark,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+          fontSize: 12,
         ),
       ),
     );
@@ -982,14 +1617,16 @@ class _DisciplineSelectionScreenState
       padding: const EdgeInsets.only(top: 8, bottom: 10),
       child: Row(
         children: [
-          Icon(icon, size: 16, color: const Color(0xFF64748B)),
+          Icon(icon, size: 16, color: AppColors.textMuted),
           const SizedBox(width: 7),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Color(0xFF475569),
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
+          Expanded(
+            child: Text(
+              title,
+              style: const TextStyle(
+                color: AppColors.textMuted,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -1012,12 +1649,12 @@ class _DisciplineSelectionScreenState
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isHighlight ? color : AppColors.border.withValues(alpha: 0.5),
+          color: isHighlight ? color : AppColors.border,
           width: isHighlight ? 1.5 : 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.05),
+            color: AppColors.textDark.withValues(alpha: 0.04),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),
@@ -1030,11 +1667,12 @@ class _DisciplineSelectionScreenState
           onTap: () => _showDisciplineDetailsModal(
             context,
             title: title,
-            filiere: 'Filière $code',
+            filiere: code,
             description:
-                'Programme de formation technique et professionnelle conforme aux programmes des lycées techniques gabonais.',
+                'Programme complet officiel conforme IPN & CGBT pour la spécialité $title ($code). Comprend cours illustrés, schémas techniques, TD et protocoles de TP.',
             etablissements: lycees,
             isTechnique: true,
+            targetDiscipline: code.toLowerCase(),
           ),
           child: Padding(
             padding: const EdgeInsets.all(14.0),
@@ -1047,54 +1685,54 @@ class _DisciplineSelectionScreenState
                     color: color.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Center(
-                    child: Icon(icon, color: color, size: 22),
-                  ),
+                  child: Icon(icon, color: color, size: 22),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
+                                horizontal: 7, vertical: 2),
                             decoration: BoxDecoration(
-                              color: color.withValues(alpha: 0.15),
+                              color: color,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               code,
-                              style: TextStyle(
-                                color: color,
-                                fontWeight: FontWeight.w900,
+                              style: const TextStyle(
+                                color: Colors.white,
                                 fontSize: 10,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
                           if (isHighlight)
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: Colors.amber.withValues(alpha: 0.2),
+                                color: AppColors.techCopper.withValues(alpha: 0.14),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
-                                'Très demandée',
+                                'Filière clé',
                                 style: TextStyle(
-                                  color: Colors.amber,
+                                  color: AppColors.techCopper,
+                                  fontSize: 9.5,
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 9,
                                 ),
                               ),
                             ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 5),
                       Text(
                         title,
                         style: const TextStyle(
@@ -1117,7 +1755,7 @@ class _DisciplineSelectionScreenState
                 const Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 14,
-                  color: AppColors.border,
+                  color: AppColors.textMuted,
                 ),
               ],
             ),
@@ -1157,7 +1795,7 @@ class _DisciplineSelectionScreenState
                 width: 48,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: AppColors.border,
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -1168,11 +1806,21 @@ class _DisciplineSelectionScreenState
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
+                    color: (isTechnique
+                            ? AppColors.techBlueprintDark
+                            : AppColors.primary)
+                        .withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.school_rounded,
-                      color: AppColors.primary, size: 24),
+                  child: Icon(
+                    isTechnique
+                        ? Icons.precision_manufacturing_rounded
+                        : Icons.school_rounded,
+                    color: isTechnique
+                        ? AppColors.techBlueprintDark
+                        : AppColors.primary,
+                    size: 24,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -1181,7 +1829,7 @@ class _DisciplineSelectionScreenState
                     children: [
                       Text(
                         title,
-                        style: const TextStyle(
+                        style: GoogleFonts.playfairDisplay(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: AppColors.textDark,
@@ -1189,9 +1837,11 @@ class _DisciplineSelectionScreenState
                       ),
                       Text(
                         filiere,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: AppColors.primary,
+                          color: isTechnique
+                              ? AppColors.techBlueprintDark
+                              : AppColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1236,85 +1886,40 @@ class _DisciplineSelectionScreenState
               ),
             ),
             const SizedBox(height: 20),
-
-            // Encadré Modèle Économique & Tarification
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: isTechnique
-                    ? const Color(0xFF1E3A8A).withValues(alpha: 0.08)
-                    : AppColors.primary.withValues(alpha: 0.08),
+                color: (isTechnique
+                        ? AppColors.techBlueprintDark
+                        : AppColors.primary)
+                    .withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isTechnique
-                      ? const Color(0xFF1E3A8A).withValues(alpha: 0.25)
-                      : AppColors.primary.withValues(alpha: 0.2),
+                  color: (isTechnique
+                          ? AppColors.techBlueprintDark
+                          : AppColors.primary)
+                      .withValues(alpha: 0.22),
                 ),
               ),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: isTechnique
-                          ? const Color(0xFF1E3A8A).withValues(alpha: 0.15)
-                          : AppColors.primary.withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      isTechnique
-                          ? Icons.precision_manufacturing_rounded
-                          : Icons.school_rounded,
-                      color: isTechnique
-                          ? const Color(0xFF1E3A8A)
-                          : AppColors.primary,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isTechnique
-                              ? 'Formule Technique & Professionnelle'
-                              : 'Formule Enseignement Général',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: isTechnique
-                                ? const Color(0xFF1E3A8A)
-                                : AppColors.primary,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          isTechnique
-                              ? 'Cours officiels 100% gratuits · Modules pionniers optionnels : Archimède (Gratuit), Léonard de Vinci (3 000 FCFA/mois), Gustave Eiffel (6 000 FCFA/mois)'
-                              : isArtsSport
-                                  ? 'Cours officiels IPN gratuits · Palier unique Arts, Culture & EPS : 2 500 FCFA/mois'
-                                  : isPole
-                                      ? 'Cours officiels IPN 100% gratuits · Offres de formation du Pôle : Palier Unique (2 500 FCFA/mois) ou Formule Sciences (2 500 & 5 000 FCFA/mois)'
-                                      : 'Cours officiels IPN 100% gratuits · Modules pionniers Philo Pocket : Socrate (Gratuit), Platon (2 500 FCFA/mois), Aristote (5 000 FCFA/mois)',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: isTechnique
-                                ? const Color(0xFF1E3A8A)
-                                : AppColors.primary,
-                            height: 1.3,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              child: Text(
+                isTechnique
+                    ? 'Cours officiels 100% gratuits · Modules pionniers optionnels : Archimède (Gratuit), Léonard de Vinci (3 000 FCFA/mois), Gustave Eiffel (6 000 FCFA/mois)'
+                    : isArtsSport
+                        ? 'Cours officiels IPN gratuits · Palier unique Arts, Culture & EPS : 2 500 FCFA/mois'
+                        : isPole
+                            ? 'Cours officiels IPN 100% gratuits · Offres de formation du Pôle : Palier Unique (2 500 FCFA/mois) ou Formule Sciences (2 500 & 5 000 FCFA/mois)'
+                            : 'Cours officiels IPN 100% gratuits · Modules pionniers PhiloPocket : Socrate (Gratuit), Platon (2 500 FCFA/mois), Aristote (5 000 FCFA/mois)',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: isTechnique
+                      ? AppColors.techBlueprintDark
+                      : AppColors.primary,
+                  height: 1.35,
+                ),
               ),
             ),
             const SizedBox(height: 16),
-
-            // Bouton vers les cours gratuits
             SizedBox(
               width: double.infinity,
               height: 48,
@@ -1322,23 +1927,18 @@ class _DisciplineSelectionScreenState
                 onPressed: () {
                   Navigator.pop(ctx);
                   if (targetDiscipline == 'science') {
-                    context.push(
-                        '/cours?discipline=maths&pole=science&niveau=3eme');
+                    _pushRoute('/cours?discipline=maths&pole=science&niveau=3eme');
                   } else if (targetDiscipline == 'litterature') {
-                    context.push(
+                    _pushRoute(
                         '/cours?discipline=francais&pole=litterature&niveau=3eme');
                   } else if (targetDiscipline == 'economie') {
-                    context.push(
+                    _pushRoute(
                         '/cours?discipline=histoire_geo&pole=economie&niveau=3eme');
                   } else if (targetDiscipline == 'arts_sport') {
-                    context.push(
+                    _pushRoute(
                         '/cours?discipline=eps&pole=arts_sport&niveau=3eme');
-                  } else if (targetDiscipline == 'philo') {
-                    context.push(
-                        '/cours?discipline=philo&pole=philo&niveau=Tle');
                   } else {
-                    context.push(
-                        '/cours?discipline=philo&pole=philo&niveau=Tle');
+                    _pushRoute('/cours?discipline=philo&pole=philo&niveau=Tle');
                   }
                 },
                 icon: const Icon(Icons.menu_book_rounded, size: 20),
@@ -1347,7 +1947,7 @@ class _DisciplineSelectionScreenState
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green.shade700,
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -1356,29 +1956,28 @@ class _DisciplineSelectionScreenState
               ),
             ),
             const SizedBox(height: 8),
-
-            // Bouton vers les progressions officielles IPN
             SizedBox(
               width: double.infinity,
               height: 44,
               child: OutlinedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  context.push(isTechnique
+                  _pushRoute(isTechnique
                       ? '/ipn?order=technique'
                       : '/ipn?order=general');
                 },
                 icon: const Icon(Icons.description_outlined, size: 18),
                 label: const Text(
-                  '📋 Consulter les Progressions Officielles IPN',
+                  'Consulter les Progressions Officielles IPN',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor:
-                      isTechnique ? const Color(0xFF1E3A8A) : AppColors.primary,
+                  foregroundColor: isTechnique
+                      ? AppColors.techBlueprintDark
+                      : AppColors.primary,
                   side: BorderSide(
                     color: isTechnique
-                        ? const Color(0xFF1E3A8A)
+                        ? AppColors.techBlueprintDark
                         : AppColors.primary,
                   ),
                   shape: RoundedRectangleBorder(
@@ -1388,19 +1987,17 @@ class _DisciplineSelectionScreenState
               ),
             ),
             const SizedBox(height: 8),
-
-            // Bouton secondaire pour découvrir les modules de perfectionnement
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  context.push(
+                  _pushRoute(
                     Uri(
                       path: '/subscription',
                       queryParameters: {
                         'discipline':
-                            isTechnique ? 'technique' : targetDiscipline
+                            isTechnique ? 'technique' : targetDiscipline,
                       },
                     ).toString(),
                   );
@@ -1408,134 +2005,264 @@ class _DisciplineSelectionScreenState
                 icon: const Icon(Icons.workspace_premium_rounded, size: 18),
                 label: Text(
                   isTechnique
-                      ? 'Découvrir les modules pionniers de perfectionnement (dès 3 000 FCFA)'
-                      : isArtsSport
-                          ? 'Découvrir le palier unique Arts & Sport (2 500 FCFA/mois)'
-                          : isPole
-                              ? 'Découvrir les offres de formation du Pôle (dès 2 500 FCFA)'
-                              : 'Découvrir les modules pionniers de perfectionnement (dès 2 500 FCFA)',
+                      ? 'Découvrir les modules de perfectionnement (dès 3 000 FCFA)'
+                      : 'Découvrir les formules d’accompagnement',
                   style: const TextStyle(
                       fontSize: 12, fontWeight: FontWeight.w600),
                 ),
               ),
             ),
-            const SizedBox(height: 8),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildDisciplineCard(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    Color? color,
-    Gradient? gradient,
-    bool isPrimary = false,
-    bool isObligatoire = false,
-    String? badgeText,
-    required VoidCallback onTap,
-  }) {
+class _ArchitecturalDoorCard extends StatelessWidget {
+  final String eyebrow;
+  final String title;
+  final String subtitle;
+  final String sealOverline;
+  final String sealTitle;
+  final String ctaLabel;
+  final Gradient gradient;
+  final Color accentColor;
+  final Color borderColor;
+  final Gradient? sealGradient;
+  final IconData icon;
+  final bool showBlueprintGrid;
+  final bool isRightAlignedCta;
+  final bool isCompact;
+  final VoidCallback onTap;
+
+  const _ArchitecturalDoorCard({
+    super.key,
+    required this.eyebrow,
+    required this.title,
+    required this.subtitle,
+    required this.sealOverline,
+    required this.sealTitle,
+    required this.ctaLabel,
+    required this.gradient,
+    required this.accentColor,
+    required this.borderColor,
+    required this.icon,
+    required this.isRightAlignedCta,
+    required this.onTap,
+    this.sealGradient,
+    this.showBlueprintGrid = false,
+    this.isCompact = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const doorRadius = BorderRadius.only(
+      topLeft: Radius.circular(68),
+      topRight: Radius.circular(68),
+      bottomLeft: Radius.circular(20),
+      bottomRight: Radius.circular(20),
+    );
+
+    final handleWidget = Container(
+      width: 9,
+      height: 24,
+      decoration: BoxDecoration(
+        color: accentColor,
+        borderRadius: BorderRadius.circular(999),
+      ),
+    );
+
+    final ctaWidget = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+      decoration: BoxDecoration(
+        color: accentColor,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        ctaLabel,
+        style: const TextStyle(
+          color: AppColors.flagshipDark,
+          fontSize: 10.5,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+
     return Container(
       decoration: BoxDecoration(
-        color: gradient == null ? (color ?? AppColors.surface) : null,
         gradient: gradient,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: doorRadius,
+        border: Border.all(color: borderColor, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: (color ?? AppColors.primary).withValues(alpha: 0.2),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
+            color: AppColors.flagshipDark.withValues(alpha: 0.25),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(22),
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.all(isPrimary ? 20.0 : 14.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: ClipRRect(
+        borderRadius: doorRadius,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            child: Stack(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(isPrimary ? 14 : 10),
+                if (showBlueprintGrid)
+                  Positioned.fill(
+                    child: CustomPaint(painter: _BlueprintGridPainter()),
+                  ),
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.all(7),
+                    child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        icon,
-                        color: Colors.white,
-                        size: isPrimary ? 28 : 22,
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(60),
+                          topRight: Radius.circular(60),
+                          bottomLeft: Radius.circular(14),
+                          bottomRight: Radius.circular(14),
+                        ),
+                        border: Border.all(
+                          color: accentColor.withValues(alpha: 0.35),
+                        ),
                       ),
                     ),
-                    if (badgeText != null)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.25),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          badgeText,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      )
-                    else if (isObligatoire)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: Colors.redAccent,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Text(
-                          'Obligatoire',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
-                SizedBox(height: isPrimary ? 16 : 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: isPrimary ? 22 : 16,
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    12,
+                    isCompact ? 14 : 22,
+                    12,
+                    isCompact ? 12 : 16,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        children: [
+                          Container(
+                            width: isCompact ? 40 : 46,
+                            height: isCompact ? 40 : 46,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.black.withValues(alpha: 0.22),
+                              border: Border.all(
+                                color: accentColor.withValues(alpha: 0.75),
+                              ),
+                            ),
+                            child: Icon(
+                              icon,
+                              color: accentColor,
+                              size: isCompact ? 20 : 24,
+                            ),
                           ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.85),
-                        fontSize: isPrimary ? 13 : 11,
+                          SizedBox(height: isCompact ? 8 : 12),
+                          Text(
+                            eyebrow,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: accentColor,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.3,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            title,
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.playfairDisplay(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              height: 1.15,
+                            ),
+                          ),
+                          SizedBox(height: isCompact ? 6 : 8),
+                          Text(
+                            subtitle,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.82),
+                              fontSize: 10.5,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                      SizedBox(height: isCompact ? 10 : 16),
+                      Column(
+                        children: [
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 8),
+                            decoration: BoxDecoration(
+                              gradient: sealGradient,
+                              color: sealGradient == null
+                                  ? Colors.black.withValues(alpha: 0.28)
+                                  : null,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: accentColor.withValues(alpha: 0.55),
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Text(
+                                  sealOverline.toUpperCase(),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: accentColor,
+                                    fontSize: 8.5,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.7,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  sealTitle,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(height: isCompact ? 8 : 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: isRightAlignedCta
+                                ? [
+                                    handleWidget,
+                                    Flexible(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: ctaWidget,
+                                      ),
+                                    ),
+                                  ]
+                                : [
+                                    Flexible(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: ctaWidget,
+                                      ),
+                                    ),
+                                    handleWidget,
+                                  ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -1544,4 +2271,132 @@ class _DisciplineSelectionScreenState
       ),
     );
   }
+}
+
+class _BlueprintGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.06)
+      ..strokeWidth = 1;
+    const step = 18.0;
+    for (double x = 0; x < size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+    for (double y = 0; y < size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _StreamPillButton extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final Color selectedColor;
+  final Color selectedTextColor;
+  final VoidCallback onTap;
+
+  const _StreamPillButton({
+    required this.label,
+    required this.isSelected,
+    required this.selectedColor,
+    required this.onTap,
+    this.selectedTextColor = Colors.white,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Material(
+        color: isSelected ? selectedColor : Colors.transparent,
+        borderRadius: BorderRadius.circular(999),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(999),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+            child: Text(
+              label,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.15,
+                fontWeight: FontWeight.bold,
+                color: isSelected ? selectedTextColor : AppColors.textMuted,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FlagshipStatChip extends StatelessWidget {
+  final String value;
+  final String label;
+
+  const _FlagshipStatChip({required this.value, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                color: AppColors.goldSoft,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 9,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GeneralPoleSpec {
+  final String id;
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+  final String badgeText;
+  final String filiere;
+  final String description;
+  final String etablissements;
+
+  const _GeneralPoleSpec({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+    required this.badgeText,
+    required this.filiere,
+    required this.description,
+    required this.etablissements,
+  });
 }

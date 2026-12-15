@@ -1,13 +1,19 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:philo_pocket/core/models/philo_myth_model.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
+import 'package:philo_pocket/core/services/myth_narrator_service.dart';
 import 'package:philo_pocket/core/services/philo_myth_service.dart';
 import 'package:philo_pocket/core/services/philo_science_project_service.dart';
+import 'package:philo_pocket/screens/chat/widgets/aleckse_avatar_widget.dart';
 import 'package:philo_pocket/screens/cours/myth_3d_viewer_screen.dart';
 import 'package:philo_pocket/screens/cours/myths_3d_hub_screen.dart';
 import 'package:philo_pocket/screens/cours/widgets/interactive_myth_3d_canvas.dart';
 import 'package:philo_pocket/screens/cours/widgets/interactive_myth_anime_stage.dart';
+import 'package:philo_pocket/screens/onboarding/aleckse_screen.dart';
+import 'package:philo_pocket/screens/onboarding/welcome_screen.dart';
+import 'package:philo_pocket/screens/td/td_screen.dart';
 import 'package:philo_pocket/screens/tp/philo_project_detail_screen.dart';
 import 'package:philo_pocket/screens/tp/philo_projects_screen.dart';
 
@@ -131,28 +137,59 @@ void main() {
       }
     });
 
-    test('PhiloScienceProjectService contient 6 projets complets et résout les notions', () {
+    test('PhiloScienceProjectService cible uniquement la Terminale et suit la progression', () {
       expect(PhiloScienceProjectService.catalog.length, 6);
+      var previousTrimestre = 1;
       for (final project in PhiloScienceProjectService.catalog) {
+        expect(project.niveau, 'Tle');
+        expect(project.trimestre, greaterThanOrEqualTo(previousTrimestre));
+        previousTrimestre = project.trimestre;
         expect(project.materials, isNotEmpty);
         expect(project.protocolSteps, isNotEmpty);
+        expect(project.evaluationCriteria, isNotEmpty);
+        expect(project.complementarySuggestions, isNotEmpty);
         expect(project.philosophers, isNotEmpty);
       }
 
+      // 1er TP de la progression (Trimestre 1)
+      expect(
+        PhiloScienceProjectService.catalog.first.id,
+        'proj_conscience_inconscient',
+      );
       expect(
         PhiloScienceProjectService.getProjectForNotion(
                 "La conscience et l'inconscient")
             ?.id,
-        'proj_perception_conscience',
+        'proj_conscience_inconscient',
       );
       expect(
-        PhiloScienceProjectService.getProjectForNotion('La liberté')?.id,
-        'proj_chaos_liberte',
+        PhiloScienceProjectService.getById('proj_perception_conscience')?.id,
+        'proj_conscience_inconscient',
+      );
+
+      // Notions exclusivement de 1ère exclues des TP Terminale
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('Le rêve et la réalité'),
+        isNull,
       );
       expect(
-        PhiloScienceProjectService.getProjectForNotion("L'expérimentation")?.id,
-        'proj_galilee_verite',
+        PhiloScienceProjectService.getProjectForNotion("L'expérimentation"),
+        isNull,
       );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('La théorie'),
+        isNull,
+      );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('La logique'),
+        isNull,
+      );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion("La nature et l'écologie"),
+        isNull,
+      );
+
+      // Notions de Terminale Trimestres 2 et 3
       expect(
         PhiloScienceProjectService.getProjectForNotion('Le temps et la mémoire')
             ?.id,
@@ -163,18 +200,17 @@ void main() {
         'proj_boole_logique',
       );
       expect(
-        PhiloScienceProjectService.getProjectForNotion('La logique')?.id,
-        'proj_boole_logique',
-      );
-      expect(
         PhiloScienceProjectService.getProjectForNotion('Les sciences du vivant')
             ?.id,
         'proj_vivant_bioethique',
       );
       expect(
-        PhiloScienceProjectService.getProjectForNotion("La nature et l'écologie")
-            ?.id,
-        'proj_vivant_bioethique',
+        PhiloScienceProjectService.getProjectForNotion('La vérité')?.id,
+        'proj_galilee_verite',
+      );
+      expect(
+        PhiloScienceProjectService.getProjectForNotion('La liberté')?.id,
+        'proj_chaos_liberte',
       );
     });
 
@@ -334,7 +370,7 @@ void main() {
       expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
     });
 
-    testWidgets('PhiloProjectsScreen affiche les 6 projets philo-scientifiques', (tester) async {
+    testWidgets('PhiloProjectsScreen affiche les TP de Terminale selon la progression', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectsScreen(),
@@ -343,14 +379,18 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.text('Labo Philo-Sciences'), findsOneWidget);
-      expect(find.text("Mesurer l'Illusion : Perception vs Raison"), findsOneWidget);
+      expect(find.text('TP Maquettes de Terminale'), findsOneWidget);
+      expect(
+        find.text('L’Appareil Psychique : Maquette des Cercles Encastrés'),
+        findsOneWidget,
+      );
 
       for (final title in [
-        'Le Double Pendule : Déterminisme et Liberté',
-        'La Chute des Corps : Preuve et Falsifiabilité',
         'Flèche Thermodynamique vs Durée Vécue',
         'Les Lois de la Pensée : Calcul Logique de Boole',
         'Homéostasie & Génome : Comprendre le Vivant',
+        'La Chute des Corps : Preuve et Falsifiabilité',
+        'Le Double Pendule : Déterminisme et Liberté',
       ]) {
         await tester.scrollUntilVisible(
           find.text(title),
@@ -361,29 +401,65 @@ void main() {
       }
     });
 
-    testWidgets('PhiloProjectDetailScreen affiche le labo Müller-Lyer et le protocole', (tester) async {
+    testWidgets(
+        'PhiloProjectDetailScreen affiche la maquette 3D interactive Freud, les consignes, l’évaluation et les suggestions',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectDetailScreen(
-            projectId: 'proj_perception_conscience',
+            projectId: 'proj_conscience_inconscient',
           ),
         ),
       );
       await tester.pump(const Duration(milliseconds: 100));
 
-      await tester.scrollUntilVisible(
-        find.text('Mesurer scientifiquement'),
-        250.0,
-        scrollable: find.byType(Scrollable),
-      );
-      expect(find.text('Mesurer scientifiquement'), findsOneWidget);
+      expect(find.text('Maquette 3D Interactive à Réaliser'), findsOneWidget);
+      expect(find.textContaining('censeur'), findsWidgets);
 
       await tester.scrollUntilVisible(
-        find.text('Matérialiser en Classe ou à la Maison'),
+        find.text('Inconscient (Noir)'),
         250.0,
         scrollable: find.byType(Scrollable),
       );
-      expect(find.text('Matérialiser en Classe ou à la Maison'), findsOneWidget);
+      await tester.ensureVisible(find.text('Inconscient (Noir)'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Inconscient (Noir)'));
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.textContaining('pulsions de vie (Éros)'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Préconscient (Gris)'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Préconscient (Gris)'));
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.textContaining('entre-deux qui réunit les deux couleurs'),
+          findsOneWidget);
+
+      await tester.ensureVisible(find.text('Le Moi (3 instances)'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Le Moi (3 instances)'));
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.textContaining('traverse les trois instances'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Consignes pour l’activité'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Consignes pour l’activité'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Éléments à évaluer'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Éléments à évaluer'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Suggestions complémentaires'),
+        250.0,
+        scrollable: find.byType(Scrollable),
+      );
+      expect(find.text('Suggestions complémentaires'), findsOneWidget);
     });
 
     testWidgets('PhiloProjectDetailScreen affiche le labo Galilée', (tester) async {
@@ -435,11 +511,11 @@ void main() {
       expect(find.text('Boole : x(1 - x) = 1 × 0 = 0'), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.text('Matérialiser en Classe ou à la Maison'),
+        find.text('Consignes pour l’activité'),
         250.0,
         scrollable: find.byType(Scrollable),
       );
-      expect(find.text('Matérialiser en Classe ou à la Maison'), findsOneWidget);
+      expect(find.text('Consignes pour l’activité'), findsOneWidget);
     });
 
     testWidgets('PhiloProjectDetailScreen affiche le labo Vivant & Bioéthique et le protocole', (tester) async {
@@ -489,11 +565,267 @@ void main() {
       expect(find.textContaining('fin en soi (Kant)'), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.text('Matérialiser en Classe ou à la Maison'),
+        find.text('Consignes pour l’activité'),
         250.0,
         scrollable: find.byType(Scrollable),
       );
-      expect(find.text('Matérialiser en Classe ou à la Maison'), findsOneWidget);
+      expect(find.text('Consignes pour l’activité'), findsOneWidget);
     });
   });
+
+  group('Conteur vocal des Mythes 3D (MythNarratorService)', () {
+    test('buildActSpeechScript nettoie la ponctuation et gère le décryptage', () {
+      const act = MythAct(
+        title: 'Acte I · Les Chaînes et les Ombres',
+        subtitle: 'Dans la caverne',
+        narration: 'Des prisonniers « enchaînés » observent — en silence…',
+        philosophicalDecoding: 'La doxa confond apparence et vérité.',
+        concepts: ['Doxa'],
+        cameraYaw: 0.0,
+        cameraPitch: 0.0,
+        cameraZoom: 1.0,
+        sceneProgress: 0.0,
+      );
+
+      final withDecoding =
+          MythNarratorService.buildActSpeechScript(act, includeDecoding: true);
+      expect(withDecoding, contains('Acte I , Les Chaînes et les Ombres.'));
+      expect(withDecoding, isNot(contains('«')));
+      expect(withDecoding, isNot(contains('»')));
+      expect(withDecoding, contains('Décryptage philosophique.'));
+      expect(withDecoding, contains('La doxa confond apparence et vérité.'));
+
+      final narrationOnly =
+          MythNarratorService.buildActSpeechScript(act, includeDecoding: false);
+      expect(narrationOnly, isNot(contains('Décryptage philosophique.')));
+      expect(narrationOnly, isNot(contains('La doxa confond')));
+    });
+
+    test('selectBestFrenchVoice privilégie fr-FR et les voix naturelles', () {
+      final selected = MythNarratorService.selectBestFrenchVoice(const [
+        {'name': 'English US', 'locale': 'en-US'},
+        {'name': 'Amelie', 'locale': 'fr-CA'},
+        {'name': 'Microsoft Julie', 'locale': 'fr-FR'},
+        {'name': 'Microsoft Henri Online (Natural)', 'locale': 'fr-FR'},
+      ]);
+
+      expect(selected?['name'], 'Microsoft Henri Online (Natural)');
+      expect(selected?['locale'], 'fr-FR');
+    });
+
+    testWidgets('Myth3DViewerScreen lit l’acte et enchaîne sur l’acte suivant',
+        (tester) async {
+      final fakeEngine = _FakeMythTtsEngine();
+      final narrator = MythNarratorService(engine: fakeEngine);
+      addTearDown(narrator.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Myth3DViewerScreen(
+            notion: 'Genèse de la philosophie : du mythe à la rationalité',
+            mythId: 'myth_caverne',
+            narratorService: narrator,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Écouter le conteur'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Écouter le conteur'));
+      await tester.tap(find.text('Écouter le conteur'));
+      await tester.pump();
+
+      expect(fakeEngine.spokenScripts.length, 1);
+      expect(fakeEngine.spokenScripts.first,
+          contains('Acte I , Les Chaînes et les Ombres.'));
+      expect(fakeEngine.spokenScripts.first,
+          contains('Décryptage philosophique.'));
+      expect(find.text('Arrêter la voix'), findsOneWidget);
+
+      // Fin naturelle de l'Acte 1 -> doit enchaîner sur l'Acte 2
+      fakeEngine.simulateComplete();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(
+        find.text('Acte II · Le Feu et le Mur des Marionnettes'),
+        findsOneWidget,
+      );
+      expect(fakeEngine.spokenScripts.length, 2);
+      expect(fakeEngine.spokenScripts.last,
+          contains('Acte II , Le Feu et le Mur des Marionnettes.'));
+
+      // Arrêt manuel
+      await tester.tap(find.text('Arrêter la voix'));
+      await tester.pump();
+
+      expect(find.text('Écouter le conteur'), findsOneWidget);
+      expect(fakeEngine.stopCalls, greaterThanOrEqualTo(1));
+    });
+
+    test('MythNarratorService réinitialise isSpeaking en cas d’erreur moteur',
+        () async {
+      final fakeEngine = _FakeMythTtsEngine();
+      final narrator = MythNarratorService(engine: fakeEngine);
+      addTearDown(narrator.dispose);
+
+      const act = MythAct(
+        title: 'Acte I',
+        subtitle: 'Test',
+        narration: 'Texte court.',
+        philosophicalDecoding: '',
+        concepts: [],
+        cameraYaw: 0,
+        cameraPitch: 0,
+        cameraZoom: 1,
+        sceneProgress: 0,
+      );
+
+      await narrator.speakAct(act);
+      expect(narrator.isSpeaking.value, isTrue);
+
+      fakeEngine.simulateError('audio-busy');
+      expect(narrator.isSpeaking.value, isFalse);
+      expect(narrator.lastError.value, 'audio-busy');
+    });
+
+    test('MythNarratorService.speakText nettoie le Markdown pour Aleckse',
+        () async {
+      final fakeEngine = _FakeMythTtsEngine();
+      final narrator = MythNarratorService(engine: fakeEngine);
+      addTearDown(narrator.dispose);
+
+      await narrator.speakText('**Bonjour** ! Voici *la conscience* — en bref.');
+      expect(fakeEngine.spokenScripts.single,
+          'Bonjour ! Voici la conscience , en bref.');
+    });
+  });
+
+  group('Avatar Aleckse (Portrait & Animation 2.5D)', () {
+    testWidgets('AleckseScreen et WelcomeScreen affichent le nouveau portrait sans débordement à 360px',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(
+        const MaterialApp(home: AleckseScreen()),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+
+      expect(find.byType(AleckseAvatarWidget), findsOneWidget);
+      expect(find.text('Ensemble, cultivons la pensée !'), findsOneWidget);
+
+      await tester.pumpWidget(
+        const MaterialApp(home: WelcomeScreen()),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+
+      expect(find.text('Bienvenue !'), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+    });
+
+    testWidgets('AleckseAvatarWidget rend les états repos, réflexion et parole',
+        (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: AleckseAvatarWidget(
+                size: 120,
+                isSpeaking: true,
+                isThinking: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byType(AleckseAvatarWidget), findsOneWidget);
+    });
+
+    testWidgets('AleckseMiniAvatar et TdScreen affichent le mini-portrait officiel sans exception',
+        (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: AleckseMiniAvatar(size: 40, showShadow: true),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(AleckseMiniAvatar), findsOneWidget);
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: TdScreen(
+            notion: 'Genèse de la philosophie : du mythe à la rationalité',
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(AleckseMiniAvatar), findsWidgets);
+    });
+  });
+}
+
+class _FakeMythTtsEngine implements MythTtsEngine {
+  VoidCallback? _onStart;
+  VoidCallback? _onComplete;
+  VoidCallback? _onCancel;
+  void Function(dynamic message)? _onError;
+
+  final List<String> spokenScripts = [];
+  int stopCalls = 0;
+
+  @override
+  void setStartHandler(VoidCallback handler) => _onStart = handler;
+
+  @override
+  void setCompletionHandler(VoidCallback handler) => _onComplete = handler;
+
+  @override
+  void setCancelHandler(VoidCallback handler) => _onCancel = handler;
+
+  @override
+  void setErrorHandler(void Function(dynamic message) handler) =>
+      _onError = handler;
+
+  @override
+  Future<void> setLanguage(String language) async {}
+
+  @override
+  Future<void> setSpeechRate(double rate) async {}
+
+  @override
+  Future<void> setPitch(double pitch) async {}
+
+  @override
+  Future<List<Map<String, String>>> getVoices() async => const [
+        {'name': 'Microsoft Denise Online (Natural)', 'locale': 'fr-FR'},
+      ];
+
+  @override
+  Future<void> setVoice(Map<String, String> voice) async {}
+
+  @override
+  Future<void> speak(String text) async {
+    spokenScripts.add(text);
+    _onStart?.call();
+  }
+
+  @override
+  Future<void> stop() async {
+    stopCalls++;
+    _onCancel?.call();
+  }
+
+  void simulateComplete() {
+    _onComplete?.call();
+  }
+
+  void simulateError(String err) {
+    _onError?.call(err);
+  }
 }

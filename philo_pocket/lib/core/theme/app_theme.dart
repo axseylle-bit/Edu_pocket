@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
+    final baseOutfit = GoogleFonts.outfitTextTheme();
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
@@ -14,12 +15,14 @@ class AppTheme {
         secondary: AppColors.secondary,
       ),
       scaffoldBackgroundColor: AppColors.backgroundLight,
-      textTheme: GoogleFonts.outfitTextTheme().copyWith(
-        displayLarge: GoogleFonts.outfit(
+      textTheme: baseOutfit.copyWith(
+        displayLarge: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold, color: AppColors.textDark),
-        displayMedium: GoogleFonts.outfit(
+        displayMedium: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold, color: AppColors.textDark),
-        titleLarge: GoogleFonts.outfit(
+        headlineSmall: GoogleFonts.playfairDisplay(
+            fontWeight: FontWeight.bold, color: AppColors.textDark),
+        titleLarge: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold, color: AppColors.textDark),
         titleMedium: GoogleFonts.outfit(
             fontWeight: FontWeight.w600, color: AppColors.textDark),
@@ -31,10 +34,10 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.textDark),
-        titleTextStyle: GoogleFonts.outfit(
+        titleTextStyle: GoogleFonts.playfairDisplay(
           color: AppColors.textDark,
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.bold,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -54,18 +57,18 @@ class AppTheme {
       ),
       cardTheme: CardThemeData(
         color: AppColors.surfaceLight,
-        elevation: 8,
-        shadowColor: AppColors.textDark.withValues(alpha: 0.08),
+        elevation: 3,
+        shadowColor: AppColors.textDark.withValues(alpha: 0.06),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(
-              color: AppColors.border.withValues(alpha: 0.3), width: 1),
+          borderRadius: BorderRadius.circular(22),
+          side: const BorderSide(color: AppColors.border, width: 1),
         ),
       ),
     );
   }
 
   static ThemeData get darkTheme {
+    final baseOutfit = GoogleFonts.outfitTextTheme(ThemeData.dark().textTheme);
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
@@ -76,12 +79,14 @@ class AppTheme {
         secondary: AppColors.secondary,
       ),
       scaffoldBackgroundColor: AppColors.backgroundDark,
-      textTheme: GoogleFonts.outfitTextTheme().copyWith(
-        displayLarge: GoogleFonts.outfit(
+      textTheme: baseOutfit.copyWith(
+        displayLarge: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold, color: AppColors.textLight),
-        displayMedium: GoogleFonts.outfit(
+        displayMedium: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold, color: AppColors.textLight),
-        titleLarge: GoogleFonts.outfit(
+        headlineSmall: GoogleFonts.playfairDisplay(
+            fontWeight: FontWeight.bold, color: AppColors.textLight),
+        titleLarge: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold, color: AppColors.textLight),
         titleMedium: GoogleFonts.outfit(
             fontWeight: FontWeight.w600, color: AppColors.textLight),
@@ -93,10 +98,10 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.textLight),
-        titleTextStyle: GoogleFonts.outfit(
+        titleTextStyle: GoogleFonts.playfairDisplay(
           color: AppColors.textLight,
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.bold,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -116,12 +121,12 @@ class AppTheme {
       ),
       cardTheme: CardThemeData(
         color: AppColors.surfaceDark,
-        elevation: 8,
-        shadowColor: Colors.black.withValues(alpha: 0.3),
+        elevation: 4,
+        shadowColor: Colors.black.withValues(alpha: 0.28),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(22),
           side: BorderSide(
-              color: AppColors.border.withValues(alpha: 0.1), width: 1),
+              color: AppColors.secondary.withValues(alpha: 0.16), width: 1),
         ),
       ),
     );

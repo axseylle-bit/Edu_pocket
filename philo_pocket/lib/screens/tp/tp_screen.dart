@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/student_level.dart';
+import '../../core/providers/student_provider.dart';
 import '../../core/services/philo_myth_service.dart';
 import '../../core/services/philo_science_project_service.dart';
+import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/supabase_service.dart';
 
-class TpScreen extends StatefulWidget {
+class TpScreen extends ConsumerStatefulWidget {
   const TpScreen({super.key});
 
   @override
-  State<TpScreen> createState() => _TpScreenState();
+  ConsumerState<TpScreen> createState() => _TpScreenState();
 }
 
-class _TpScreenState extends State<TpScreen> {
+class _TpScreenState extends ConsumerState<TpScreen> {
   bool _isLoading = true;
   SubscriptionTier _tier = SubscriptionTier.gratuit;
 
@@ -51,7 +54,7 @@ class _TpScreenState extends State<TpScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Le Théâtre des Mythes 3D, le Labo Philo-Sciences et les Ateliers Pratiques sont réservés au palier Aristote (Confort).',
+              'Le Théâtre des Mythes 3D, le Labo Philo-Sciences, le Chat des Philosophes et les Ateliers Pratiques sont réservés au palier Aristote (Confort).',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
@@ -73,37 +76,104 @@ class _TpScreenState extends State<TpScreen> {
   }
 
   Widget _buildPremiumState() {
+    final studentState = ref.watch(studentProvider);
+    final rank = studentState.academicRank;
+    final bool canOpen3D = rank.hasPhilo3DAnimations;
+    final bool canOpenTP = rank.hasPhiloPracticalWork;
+
     return ListView(
       padding: const EdgeInsets.all(24.0),
       children: [
         Text(
-          'Ateliers & Expériences',
+          'Ateliers & Expériences · PhiloPocket',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
               ),
         ),
         const SizedBox(height: 8),
-        Text(
-          'Deux espaces dédiés : plonge dans les mythes philosophiques en 3D ou matérialise les notions par la science.',
-          style: Theme.of(context).textTheme.bodyMedium,
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: AppColors.primary.withValues(alpha: 0.25),
+            ),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.school_rounded,
+                  color: AppColors.primary, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Rang ${rank.label} (${rank.niveauLabel}) : en philosophie, les Animations 3D sont réservées aux Premières (Primus) et les Travaux Pratiques (TP) aux Terminales (Elitis).',
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.textDark,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
         _buildTpCard(
           title: 'Théâtre des Mythes 3D',
           description:
               'Platon, Mvett, Maât, Anansi, Camus… Explore ${PhiloMythService.catalog.length} grands mythes en 3D interactive étape par étape.',
           icon: Icons.view_in_ar_rounded,
           color: AppColors.aristoteViolet,
-          onTap: () => context.push('/myths-3d'),
+          badgeText: canOpen3D ? 'Actif · Primus (1ère)' : 'Dédié Primus (1ère)',
+          muted: !canOpen3D,
+          onTap: () {
+            if (canOpen3D) {
+              context.push('/myths-3d');
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'En philosophie, le Théâtre des Mythes 3D est dédié au rang Primus (Première).',
+                  ),
+                ),
+              );
+            }
+          },
         ),
         _buildTpCard(
-          title: 'Labo Philo-Sciences (Projets)',
+          title: 'Labo Philo-Sciences (TP Terminale)',
           description:
-              'Matérialise ${PhiloScienceProjectService.catalog.length} notions clés par des expériences scientifiques interactives et des maquettes.',
+              '${PhiloScienceProjectService.catalog.length} fiches TP de Terminale selon la progression officielle : maquettes 3D interactives, consignes de fabrication et grilles d’évaluation.',
           icon: Icons.biotech_rounded,
           color: AppColors.primary,
-          onTap: () => context.push('/projets-philo'),
+          badgeText: canOpenTP ? 'Actif · Elitis (Tle)' : 'Dédié Elitis (Tle)',
+          muted: !canOpenTP,
+          onTap: () {
+            if (canOpenTP) {
+              context.push('/projets-philo');
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'En philosophie, le Labo Philo-Sciences (TP) est dédié au rang Elitis (Terminale).',
+                  ),
+                ),
+              );
+            }
+          },
+        ),
+        _buildTpCard(
+          title: 'Chat des Philosophes (Agents IA auteurs)',
+          description:
+              'Dialogue direct avec ${PhilosopherCatalogService.catalog.length} grands penseurs (Première : Homère, Hésiode, Présocratiques… · Terminale : de l’Antiquité au contemporain & auteurs africains).',
+          icon: Icons.forum_rounded,
+          color: AppColors.aristoteViolet,
+          badgeText: 'Actif · 1ère & Tle (Aristote)',
+          onTap: () {
+            context.push('/philosophes');
+          },
         ),
         _buildTpCard(
           title: 'Atelier de Rédaction',
@@ -134,50 +204,78 @@ class _TpScreenState extends State<TpScreen> {
     required String description,
     required IconData icon,
     required Color color,
+    String? badgeText,
+    bool muted = false,
     required VoidCallback onTap,
   }) {
-    return Card(
-      elevation: 2,
-      margin: const EdgeInsets.only(bottom: 16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
+    return Opacity(
+      opacity: muted ? 0.72 : 1.0,
+      child: Card(
+        elevation: 2,
+        margin: const EdgeInsets.only(bottom: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: color, size: 32),
                 ),
-                child: Icon(icon, color: color, size: 32),
-              ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (badgeText != null) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: color.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            badgeText,
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.bold,
+                              color: color,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                      ],
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textDark,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      description,
-                      style: const TextStyle(fontSize: 14, color: Colors.grey),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(
+                        description,
+                        style:
+                            const TextStyle(fontSize: 14, color: Colors.grey),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const Icon(Icons.chevron_right_rounded, color: Colors.grey),
-            ],
+                Icon(
+                  muted ? Icons.lock_outline_rounded : Icons.chevron_right_rounded,
+                  color: Colors.grey,
+                ),
+              ],
+            ),
           ),
         ),
       ),

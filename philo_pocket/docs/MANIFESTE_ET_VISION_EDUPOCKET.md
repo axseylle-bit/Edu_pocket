@@ -19,7 +19,7 @@ Avec un simple smartphone connecté, un enseignant de l'arrière-pays peut accé
 ### 2. Favoriser l'anticipation et une meilleure exécution des programmes
 Les retards et décalages dans l'exécution des progressions officielles créent des disparités entre les établissements. EduPocket permet aux élèves d'accéder aux ressources pédagogiques avant leur utilisation en classe, dans le respect strict des programmes de l'Inspection Pédagogique Nationale (IPN).
 
-L'élève peut préparer le cours de demain, revoir une notion mal comprise ou identifier ses questions en amont. L'enseignant dispose d'un support lui permettant d'anticiper son travail et de suivre plus facilement sa progression.
+L'élève peut préparer le cours de demain, revoir une notion mal comprise ou identifier ses questions en amont. L'enseignant dispose dès la rentrée d'une progression annuelle finie, déjà structurée par IA selon les repères officiels de l'IPN et de la DGEC, qu'il peut librement adapter, enrichir et utiliser en classe.
 
 > **💡 Principe central :** On ne se contente plus de réagir aux difficultés scolaires par le rattrapage ; on donne à l'élève et à l'enseignant les moyens de les anticiper.
 
@@ -28,25 +28,25 @@ L'élève peut préparer le cours de demain, revoir une notion mal comprise ou i
 ### 3. Préserver le patrimoine intellectuel des enseignants
 Chaque année, les enseignants gabonais produisent des cours, des exercices, des corrections et des démarches méthodologiques d'une grande valeur. Pourtant, une grande partie de ce travail reste dispersée dans des cahiers personnels ou des feuilles volantes qui finissent par se perdre.
 
-EduPocket transforme ces productions individuelles en ressources pédagogiques durables, consultables, améliorables et transmissibles. Un cours publié évolue au fil des années, au lieu d'être entièrement reconstruit à chaque rentrée.
+Qu'il s'agisse d'enrichir les cours du socle IA par son expérience de terrain (notes d'alerte examen, exemples locaux, corrections) ou d'intégrer de nouveaux cours originaux, EduPocket transforme ce savoir-faire en ressources pédagogiques durables, signées nominativement, consultables et améliorables au fil des années.
 
 > **💡 Principe central :** Le travail intellectuel d'un enseignant ne devrait jamais disparaître avec la fin d'une année scolaire.
 
 ---
 
 ### 4. Améliorer la qualité des productions pédagogiques
-Lorsqu'un enseignant prépare un cours pour son usage personnel, son travail reste dans un cadre individuel. Lorsqu'il le publie, il accepte de le soumettre à l'examen de ses pairs et des apprenants.
+En combinant un socle didactique structuré par IA avec la relecture critique des enseignants de terrain et le regard des apprenants, chaque cours est continuellement affiné et vérifié.
 
-Cette ouverture encourage une plus grande rigueur, une meilleure vérification des références, des corrections et des mises à jour régulières. Les enseignants s'inspirent mutuellement de leurs démarches didactiques et confrontent leurs pratiques.
+Cette démarche collégiale encourage une plus grande rigueur scientifique, une meilleure vérification des références, des adaptations contextualisées au Gabon et des mises à jour régulières, tout en laissant la liberté de publier des cours entièrement originaux.
 
 > **💡 Principe central :** La publication transforme le cours individuel en une production examinée, critiquée et améliorée collectivement.
 
 ---
 
 ### 5. Valoriser et moderniser le métier d'enseignant
-EduPocket donne à l'enseignant la possibilité de devenir un producteur de ressources numériques, de partager son expertise et de développer un rayonnement professionnel bien au-delà de sa propre salle de classe.
+EduPocket libère du temps précieux à l'enseignant grâce à une progression annuelle déjà prête, tout en lui offrant un rayonnement professionnel bien au-delà de sa propre salle de classe.
 
-Il ne s'agit pas de présenter le numérique comme une fin en soi, mais de permettre aux enseignants de mettre leur savoir-faire au service d'un public national plus large, de collaborer et de percevoir des revenus complémentaires mérités.
+Sur la base du volontariat, chaque enseignant peut certifier les cours IA existants, publier ses propres cours originaux, collaborer avec ses pairs et percevoir une rémunération équitable et garantie (5 % à 15 % de la recette nette, avec ou sans parrainage).
 
 > **💡 Principe central :** L'enseignant n'est pas seulement un transmetteur de connaissances en classe ; il est un producteur de savoirs et un acteur de l'innovation éducative nationale.
 
@@ -70,24 +70,27 @@ Pour garantir la crédibilité et la pérennité d'EduPocket face aux défis du 
 | :--- | :--- |
 | **Fracture numérique & Réseau faible** | Contenus légers, faible consommation de données mobiles et préparation d'un mode hors-ligne. |
 | **Respect des Programmes IPN** | Organisation rigoureuse selon les progressions officielles, sans imposer un cours dogmatique unique. |
-| **Contrôle de la Qualité Didactique** | Processus de vérification collégiale et validation par les enseignants référents de discipline. |
-| **Protection des Enseignants** | Règles claires de droits d'auteur, royalties équitables (70 %) et transparence totale des flux. |
-| **Gamification Pédagogique (Académie EVA)** | L'Académie EVA (Excell Virtual Academy) récompense la régularité, les quiz réussis et la compréhension par des Crédits EVA et des Badges d'excellence, sans dépendance mercantile. |
+| **Contrôle de la Qualité Didactique** | Socle structuré par IA selon l'IPN/DGEC, relu, enrichi et certifié par des enseignants volontaires de terrain avec validation éditoriale. |
+| **Protection & Rémunération des Enseignants** | Mention nominative pérenne, volontariat ouvert sans quota provincial, enveloppe pédagogique dédiée (5 % relecture IA / 10 % cours original) + 5 % parrainage (jusqu'à 10 %–15 %), sans aucune pression sur les élèves. |
+| **Émulation Saine (Campus Virtuel & EVA)** | Un Campus 100 % automatique et non punitif (7 Rangs académiques, 3 Pavillons ascendants sans régression, 4 Badges d'effort, Crédits EVA et Foyer d'entraide sécurisé sans chat libre), conçu pour protéger le repos de l'élève. |
 
 ---
 
-## 4. L'ACADÉMIE EVA (EXCELL VIRTUAL ACADEMY) : LA GAMIFICATION AU SERVICE DE L'EFFORT
+## 4. LE CAMPUS VIRTUEL EDUPOCKET & L'ACADÉMIE EVA : L'ÉMULATION AUTOMATIQUE ET NON PUNITIVE
 
-**EVA (Excell Virtual Academy)** est le cœur battant de la motivation et de l'émulation saine au sein d'EduPocket Gabon. Loin des mécaniques de jeux addictives, EVA est une **académie d'émulation pédagogique et de gratification vertueuse** :
+Loin des mécaniques de jeux addictives ou punitives, le **Campus Virtuel EduPocket** (adossé à l'**Académie EVA**) transforme la régularité scolaire en progression visible, **100 % automatique** : sans bouton à réclamer, la simple assiduité de l'apprenant (lecture de cours, quiz, TD, synthèse du soir avec Aleckse) cumule automatiquement ses Crédits EVA, débloque ses badges successifs et fait évoluer son Pavillon, avec synchronisation cloud sur tous ses appareils.
 
-1. **Les Crédits EVA (`credits_eva`)** : Chaque notion travaillée, chaque devoir surveillé simulé et chaque quiz réussi permet d'engranger des Crédits EVA. Ils mesurent la régularité et la persévérance de l'apprenant, pas le simple temps d'écran.
-2. **Les Badges d'Honneur Académique** : Des distinctions numériques officielles qui attestent des compétences franchies :
-   * *Badge Initié* : Premier cours et premier quiz validés avec succès.
-   * *Badge Pionnier du Savoir* : Progression méthodique sur les programmes conformes IPN.
-   * *Badge Rigueur Méthodique* : Réussite aux exercices de dissertation et commentaire guidé.
-   * *Badge Maître d'Atelier* : Validation des schémas industriels et protocoles en filières techniques.
-3. **Les Paliers de Progression EVA (`statut_eva`)** : De l'élève *Initié* au grade de *Disciple*, puis de *Savant* et enfin d'*Élite Major de Promotion*, l'Académie EVA offre à chaque enfant gabonais une trajectoire claire de reconnaissance de ses efforts scolaires.
-4. **Valorisation auprès de la Famille** : Les Crédits et Badges EVA sont directement intégrés dans les rapports transmis aux parents pour célébrer chaque étape de progression et encourager l'assiduité.
+1. **Les 7 Rangs Académiques (de la 6e à la Terminale)** : Chaque classe dispose de son rang dédié dans le Campus : **Néo** (6e), **Confo** (5e), **Cor** (4e), **Warrior** (3e), **Survivor** (Seconde et CAP), **Primus** (Première, enrichi des *Animations 3D* dans PhiloPocket) et **Elitis** (Terminale, enrichi des *Travaux Pratiques* dans PhiloPocket).
+2. **La Jauge Journalière Protectrice du Temps de Repos** : Zéro *streak* punitif. La journée est validée automatiquement par **1 Synthèse Révision avec Aleckse** (plafonnée à **7 minutes maximum** pour préserver le sommeil) ou par **2 Quiz** terminés. La lecture de cours reste un bonus libre (validé automatiquement en fin de lecture) et le TD pré-compositions n'est ciblé qu'**une seule semaine par mois** (du 22 au 28).
+3. **Les 4 Badges d'Effort Automatiques & Privilèges Symboliques** :
+   * **Bronze — Badge d'Élan** *(semaine)* : 4 jours validés sur 7 → accès symbolique à la *Table d'Élan*.
+   * **Argent — Badge de Constance** *(mois)* : 3 semaines Bronze sur 4 → statut mensuel *Chambre Constance*.
+   * **Or — Badge de Maîtrise** *(trimestre)* : 2 mois Argent + au moins 50 % d'avancement sur le trimestre en cours → déclenche la montée de Pavillon.
+   * **Émeraude — Distinction Annuelle** *(année)* : 3 trimestres Or validés sur l'année scolaire.
+4. **Les 3 Pavillons du Campus (Montée Purement Ascendante)** : L'élève démarre au **Pavillon Standard**, accède au **Pavillon Médium** dès son 1er trimestre validé Or, puis au **Pavillon Prestige** après 2 trimestres validés Or. Un pavillon acquis **ne se perd jamais**, même après une pause.
+5. **Les Crédits EVA & l'Orientation** : En arrière-plan, chaque effort (cours lu, quiz, TD, Rituel du soir) crédite automatiquement des **Crédits EVA** (paliers *Initié*, *Apprenti*, *Initié Supérieur*, *Érudit*, *Maître*) qui enrichissent le bilan d'orientation de l'élève.
+6. **Le Foyer d'Entraide et de Pause (Sécurisé, Sans Chat Libre)** : Un espace encadré réunissant des tables multi-provinces de 30 à 45 élèves du même rang académique sur des créneaux stricts heure du Gabon (**Collège : 18h30–19h00** ; **Lycée : 19h00–19h30**). Confidentialité absolue : **prénom seul et province** (ville et établissement strictement privés), **aucune saisie de texte libre** (phrases guidées d'entraide et réactions en un clic, messages éphémères purgés sous 24 h), accompagné d'un **Tableau d'Honneur** par province et par rang.
+7. **Suivi Transparent pour la Famille** : L'assiduité, la couverture des notions, le temps d'étude et les résultats aux quiz alimentent les rapports transmis aux parents pour célébrer les efforts sans pression toxique.
 
 ---
 
@@ -121,7 +124,7 @@ En déroulant simultanément sous les yeux des collégiens, des lycéens et de l
 ## 6. LA SYNTHÈSE FONDATRICE : 5 PILIERS POUR LE GABON
 
 * **L'Apprenant** : Accéder au savoir d'élite, découvrir tôt sa véritable vocation et réussir son cursus sans encombre.
-* **L'Enseignant** : Sauvegarder son patrimoine pédagogique, transmettre aux générations futures et percevoir des royalties équitables.
+* **L'Enseignant** : Bénéficier d'une progression annuelle finie, valoriser son expertise (relecture certifiée ou cours original) et percevoir une rémunération équitable et garantie (5 % à 15 %).
 * **L'Adéquation Emploi-Formation** : Réduire la fracture entre les diplômes scolaires et les besoins concrets du tissu industriel gabonais grâce à l'éveil technique précoce.
 * **La Communauté Éducative** : Fédérer les enseignants du général et les maîtres d'ateliers au sein d'une même dynamique nationale.
 * **La Nation Gabonaise** : Édifier un patrimoine éducatif numérique souverain, émancipateur et créateur de valeur pour la jeunesse.

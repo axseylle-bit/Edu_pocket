@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../dashboard/main_dashboard_screen.dart';
 import '../chat/aleckse_chat_screen.dart';
+import '../chat/widgets/aleckse_avatar_widget.dart';
 import '../cours/cours_screen.dart';
 import 'profile_screen.dart';
 import 'revisions_screen.dart';
@@ -34,10 +35,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             _currentIndex = 2; // Ouvre ALECKSE
           });
         },
-        backgroundColor: AppColors.accent, // Bouton or chaud pour ALECKSE
+        tooltip: 'Aleckse · Professeure Virtuelle',
+        backgroundColor: AppColors.primary,
         elevation: 4,
-        child: const Icon(Icons.local_fire_department_rounded,
-            color: Colors.white, size: 32),
+        child: const AleckseMiniAvatar(
+          size: 50,
+          borderWidth: 2.2,
+          borderColor: AppColors.secondary,
+        ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomAppBar(
