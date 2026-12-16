@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,48 +97,30 @@ void main() {
       );
     });
 
-    test('Chaque sceneAssetPath Anime pointe vers un fichier existant', () {
+    test('Chaque acte a sa propre planche Anime, existante et unique', () {
+      final seenPaths = <String>{};
+      final seenBytes = <String, String>{};
       int illustratedActs = 0;
       for (final myth in PhiloMythService.catalog) {
-        expect(
-          myth.previewAssetPath,
-          isNotNull,
-          reason: 'Aperçu Anime manquant pour ${myth.id}',
-        );
-        expect(
-          File(myth.previewAssetPath!).existsSync(),
-          isTrue,
-          reason: 'Fichier aperçu manquant : ${myth.previewAssetPath}',
-        );
         for (final act in myth.acts) {
-          if (act.sceneAssetPath != null) {
-            illustratedActs++;
-            expect(
-              File(act.sceneAssetPath!).existsSync(),
-              isTrue,
-              reason: 'Asset manquant : ${act.sceneAssetPath}',
-            );
-          }
+          final path = act.sceneAssetPath;
+          expect(path, isNotNull,
+              reason: 'Planche manquante : ${myth.id} · ${act.title}');
+          expect(File(path!).existsSync(), isTrue,
+              reason: 'Fichier manquant : $path');
+          expect(seenPaths.add(path), isTrue,
+              reason: 'Planche réutilisée : $path');
+          final bytes = File(path).readAsBytesSync();
+          final signature = '${bytes.length}:${base64Encode(bytes)}';
+          expect(seenBytes.containsKey(signature), isFalse,
+              reason: 'Fichier identique : $path = ${seenBytes[signature]}');
+          seenBytes[signature] = path;
+          expect(bytes.length, lessThanOrEqualTo(120 * 1024),
+              reason: 'Planche trop lourde : $path');
+          illustratedActs++;
         }
       }
-      expect(illustratedActs, 27);
-
-      for (final id in const [
-        'myth_caverne',
-        'myth_promethee',
-        'myth_androgyne',
-        'myth_pesee_coeur',
-        'myth_sisyphe',
-        'myth_er',
-        'myth_anansi',
-      ]) {
-        final myth = PhiloMythService.getById(id)!;
-        expect(
-          myth.acts.every((a) => a.sceneAssetPath != null),
-          isTrue,
-          reason: 'Tous les actes doivent avoir une planche pour $id',
-        );
-      }
+      expect(illustratedActs, 31);
     });
 
     test('PhiloScienceProjectService cible uniquement la Terminale et suit la progression', () {
@@ -371,6 +354,37 @@ void main() {
       await tester.tap(find.text('Acte 3'));
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
+    });
+
+    testWidgets(
+        'Myth3DViewerScreen parcourt Gygès et Romulus sans débordement en 390×844 et 1366×600',
+        (tester) async {
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      for (final size in const [Size(390, 844), Size(1366, 600)]) {
+        await tester.binding.setSurfaceSize(size);
+        for (final mythId in const ['myth_gyges', 'myth_romulus_remus']) {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Myth3DViewerScreen(
+                notion: "L'État et le droit",
+                mythId: mythId,
+              ),
+            ),
+          );
+          await tester.pump(const Duration(milliseconds: 120));
+          expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          for (final actLabel in const ['Acte 2', 'Acte 3']) {
+            await tester.ensureVisible(find.text(actLabel));
+            await tester.tap(find.text(actLabel));
+            await tester.pump(const Duration(milliseconds: 150));
+            expect(find.byType(InteractiveMythAnimeStage), findsOneWidget);
+            expect(tester.takeException(), isNull);
+          }
+        }
+      }
     });
 
     testWidgets('PhiloProjectsScreen affiche les TP de Terminale selon la progression', (tester) async {
