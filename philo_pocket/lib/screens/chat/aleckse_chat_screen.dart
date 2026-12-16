@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/academic_progression.dart';
@@ -7,6 +8,7 @@ import '../../core/services/ai_service.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/constants/notion_prompts.dart';
 import '../../core/models/quiz_model.dart';
+import '../../core/utils/math_text_formatter.dart';
 import '../legal/legal_document_viewer_screen.dart';
 import 'widgets/aleckse_avatar_widget.dart';
 
@@ -85,7 +87,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
       await _voice.stop();
       return;
     }
-    final text = _messages[index]['text'] as String;
+    final text = MathTextFormatter.toSpeechText(_messages[index]['text'] as String);
     setState(() {
       _speakingMessageIndex = index;
     });
@@ -196,7 +198,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
     } else {
       firstMessage =
-          'Bonjour ! Je suis Aleckse, ta tutrice virtuelle officielle EduPocket Gabon. Sur quelle notion ou matière souhaites-tu travailler aujourd\'hui ?';
+          'Bonjour ! Je suis Aleckse, ton assistante IA pédagogique sur EduPocket Gabon. Sur quel cours, quelle notion ou quelle méthode souhaites-tu travailler aujourd\'hui ?';
     }
 
     _messages.add({
@@ -286,7 +288,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                             ? 'Réfléchit…'
                             : (widget.mode == 'td'
                                 ? 'Entraînement TD'
-                                : 'Professeure Virtuelle')),
+                                : 'Assistante IA · Professeure Virtuelle')),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         fontSize: 11.5, fontWeight: FontWeight.normal),
                   ),
@@ -403,6 +407,33 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                             color: AppColors.textMuted,
                           ),
                         ),
+                        const SizedBox(height: 4),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1.5),
+                              child: Icon(
+                                Icons.info_outline_rounded,
+                                size: 13,
+                                color:
+                                    AppColors.primary.withValues(alpha: 0.78),
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: Text(
+                                'Assistante IA pédagogique · Vérifie toujours les notions clés dans ton cours officiel IPN.',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color:
+                                      AppColors.textDark.withValues(alpha: 0.72),
+                                  height: 1.25,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                         const SizedBox(height: 6),
                         Wrap(
                           spacing: 8,
@@ -509,12 +540,39 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          message['text'] as String,
-                          style: TextStyle(
-                            color: isMe ? Colors.white : AppColors.textDark,
+                        if (isMe)
+                          Text(
+                            message['text'] as String,
+                            style: const TextStyle(
+                              color: Colors.white,
+                            ),
+                          )
+                        else
+                          MarkdownBody(
+                            data: MathTextFormatter.format(
+                              message['text'] as String,
+                            ),
+                            selectable: true,
+                            styleSheet: MarkdownStyleSheet(
+                              p: const TextStyle(
+                                color: AppColors.textDark,
+                                fontSize: 14,
+                                height: 1.45,
+                              ),
+                              strong: const TextStyle(
+                                color: AppColors.textDark,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              listBullet: const TextStyle(
+                                color: AppColors.textDark,
+                              ),
+                              code: TextStyle(
+                                color: AppColors.primary,
+                                backgroundColor: Colors.grey.shade100,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
                           ),
-                        ),
                         if (!isMe) ...[
                           const SizedBox(height: 6),
                           Align(

@@ -29,6 +29,16 @@ class QuizModelService {
       if (d.contains('anglais') || d.contains('english')) return 'anglais';
       if (d.contains('espagnol') || d.contains('spanish')) return 'espagnol';
       if (d.contains('allemand') || d.contains('german') || d.contains('deutsch')) return 'allemand';
+      if (d.contains('chinois') || d.contains('mandarin')) return 'chinois';
+      if (d.contains('arabe') || d.contains('arabic')) return 'arabe';
+      if (d.contains('fang')) return 'fang';
+      if (d.contains('punu') || d.contains('yipunu')) return 'punu';
+      if (d.contains('myene') ||
+          d.contains('myènè') ||
+          d.contains('omyene') ||
+          d.contains('omyènè')) {
+        return 'myene';
+      }
       if (d.contains('hist') || d.contains('geo')) return 'histoire_geo';
       if (d.contains('fam') || d.contains('efs')) return 'economie_familiale';
       if (d.contains('ses') || d.contains('eco')) return 'ses';
@@ -37,6 +47,111 @@ class QuizModelService {
 
     if (text == null || text.trim().isEmpty) return 'maths';
     final t = text.toLowerCase();
+
+    // 0. Détection prioritaire Langues étrangères & Langues nationales du Gabon
+    if (t.contains('chinois') ||
+        t.contains('mandarin') ||
+        t.contains('pinyin') ||
+        t.contains('hanzi') ||
+        t.contains('hsk') ||
+        t.contains('nǐ hǎo') ||
+        t.contains('ni hao')) {
+      return 'chinois';
+    }
+    if (t.contains('arabe') ||
+        t.contains('arabic') ||
+        t.contains('fatha') ||
+        t.contains('kasra') ||
+        t.contains('damma') ||
+        t.contains('sukun') ||
+        t.contains('shadda') ||
+        t.contains('المبتدأ') ||
+        t.contains('المضارع') ||
+        t.contains('الماضي') ||
+        t.contains('السلام عليكم')) {
+      return 'arabe';
+    }
+    if (t.contains('fang') ||
+        t.contains('mvett') ||
+        t.contains('minkana') ||
+        t.contains('mvog') ||
+        t.contains('mba kiri') ||
+        t.contains('bobenyañ')) {
+      return 'fang';
+    }
+    if (t.contains('punu') ||
+        t.contains('yipunu') ||
+        t.contains('okuyi') ||
+        t.contains('mukudj') ||
+        t.contains('uli bwe')) {
+      return 'punu';
+    }
+    if (t.contains('myene') ||
+        t.contains('myènè') ||
+        t.contains('omyene') ||
+        t.contains('omyènè') ||
+        t.contains('mpongwè') ||
+        t.contains('mpongwe') ||
+        t.contains('orungu') ||
+        t.contains('nkomi') ||
+        t.contains('galoa') ||
+        t.contains('ivanga') ||
+        t.contains('elombo') ||
+        t.contains('mbolani')) {
+      return 'myene';
+    }
+    if (t.contains('anglais') ||
+        t.contains('english') ||
+        t.contains('present tenses') ||
+        t.contains('simple present') ||
+        t.contains('present continuous') ||
+        t.contains('modal auxiliaries') ||
+        t.contains('reading comprehension') ||
+        t.contains('passive voice') ||
+        t.contains('reported speech') ||
+        t.contains('guided writing') ||
+        t.contains('irregular verbs') ||
+        t.contains('link words & connectors')) {
+      return 'anglais';
+    }
+    if (t.contains('espagnol') ||
+        t.contains('español') ||
+        t.contains('ser y estar') ||
+        t.contains('pretérito') ||
+        t.contains('preterito') ||
+        t.contains('subjuntivo') ||
+        t.contains('gramática') ||
+        t.contains('gramatica') ||
+        t.contains('comprensión lectora') ||
+        t.contains('comprension lectora') ||
+        t.contains('conectores discursivos') ||
+        t.contains('tener que / hay que')) {
+      return 'espagnol';
+    }
+    if (t.contains('allemand') ||
+        t.contains('deutsch') ||
+        t.contains('grammatik') ||
+        t.contains('wortschatz') ||
+        t.contains('akkusativ') ||
+        t.contains('perfekt') ||
+        t.contains('konjunktiv') ||
+        t.contains('leseverstehen') ||
+        t.contains('bepc-vorbereitung') ||
+        t.contains('baccalauréat-methodik') ||
+        t.contains('wechselpräpositionen') ||
+        t.contains('nebensätze') ||
+        t.contains('trennbare verben') ||
+        t.contains('modalverben')) {
+      return 'allemand';
+    }
+    if (t.contains('français') ||
+        t.contains('francais') ||
+        t.contains('types de phrases') ||
+        t.contains('formes de phrases') ||
+        t.contains('production écrite :') ||
+        t.contains('production orale :')) {
+      return 'francais';
+    }
 
     // 1. Détection prioritaire Philosophie (notions conceptuelles, auteurs & thèmes)
     if (t.contains('philo') ||
@@ -412,6 +527,24 @@ class QuizModelService {
         return defaultPCQuestions;
       case 'svt':
         return defaultSVTQuestions;
+      case 'francais':
+        return defaultFrancaisQuestions;
+      case 'anglais':
+        return defaultAnglaisQuestions;
+      case 'espagnol':
+        return defaultEspagnolQuestions;
+      case 'allemand':
+        return defaultAllemandQuestions;
+      case 'chinois':
+        return defaultChinoisQuestions;
+      case 'arabe':
+        return defaultArabeQuestions;
+      case 'fang':
+        return defaultFangQuestions;
+      case 'punu':
+        return defaultPunuQuestions;
+      case 'myene':
+        return defaultMyeneQuestions;
       case 'philo':
       default:
         return defaultPhiloQuestions;
@@ -549,6 +682,297 @@ class QuizModelService {
       options: ['L\'essence précède l\'existence', 'L\'existence précède l\'essence', 'L\'homme est entièrement déterminé par sa nature'],
       correctOptionIndex: 1,
       explanation: 'Pour l\'existentialisme de Sartre, l\'homme existe d\'abord, se définit par ses actes et est condamné à être libre.',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultChinoisQuestions = [
+    QuizQuestion(
+      questionText: 'Combien de tons principaux (en plus du ton neutre) structurent la prononciation du mandarin en Pinyin ?',
+      options: ['2 tons', '4 tons', '6 tons'],
+      correctOptionIndex: 1,
+      explanation: 'Le chinois mandarin distingue 4 tons principaux (1er haut plat, 2e montant, 3e descendant-montant, 4e descendant) ainsi qu\'un ton neutre.',
+    ),
+    QuizQuestion(
+      questionText: 'Que signifie l\'expression courante « Nǐ hǎo » (你好) ?',
+      options: ['Merci beaucoup', 'Bonjour / Salut', 'Au revoir'],
+      correctOptionIndex: 1,
+      explanation: '« Nǐ hǎo » (你好) est la salutation de base en mandarin : nǐ (tu/toi) + hǎo (bien).',
+    ),
+    QuizQuestion(
+      questionText: 'En mandarin, quel verbe permet de relier un sujet à un nom (ex. : « Je suis élève ») ?',
+      options: ['是 (shì)', '有 (yǒu)', '在 (zài)'],
+      correctOptionIndex: 0,
+      explanation: 'Le verbe 是 (shì) sert à l\'identification devant un groupe nominal, 有 (yǒu) exprime la possession et 在 (zài) la localisation.',
+    ),
+    QuizQuestion(
+      questionText: 'Quelle particule placée après un verbe marque l\'action accomplie ou le changement d\'état ?',
+      options: ['不 (bù)', '了 (le)', '比 (bǐ)'],
+      correctOptionIndex: 1,
+      explanation: 'La particule 了 (le) marque l\'aspect accompli ou un changement d\'état, tandis que 不 (bù) exprime la négation.',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultArabeQuestions = [
+    QuizQuestion(
+      questionText: 'Combien de consonnes compte l\'alphabet arabe classique ?',
+      options: ['22 lettres', '28 lettres', '32 lettres'],
+      correctOptionIndex: 1,
+      explanation: 'L\'alphabet arabe comporte 28 lettres s\'écrivant de droite à gauche et prenant jusqu\'à 4 formes selon leur position.',
+    ),
+    QuizQuestion(
+      questionText: 'Quelle voyelle brève (haraka) placée au-dessus d\'une lettre produit le son « a » ?',
+      options: ['Fatha (فَتْحَة)', 'Kasra (كَسْرَة)', 'Damma (ضَمَّة)'],
+      correctOptionIndex: 0,
+      explanation: 'La Fatha donne le son « a », la Damma le son « ou » et la Kasra (sous la lettre) le son « i ».',
+    ),
+    QuizQuestion(
+      questionText: 'Dans la phrase nominale arabe (الجملة الاسمية), quels sont les deux éléments essentiels ?',
+      options: [
+        'Le thème (المبتدأ) et le propos/prédicat (الخبر)',
+        'Le verbe et le complément d\'objet uniquement',
+        'L\'article défini et la particule du futur',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Une phrase nominale en arabe s\'organise autour du المبتدأ (ce dont on parle) et du الخبر (l\'information apportée).',
+    ),
+    QuizQuestion(
+      questionText: 'À quoi reconnaît-on l\'article défini arabe « al- » ?',
+      options: ['Au préfixe ال', 'Au suffixe ة', 'À la particule سوف'],
+      correctOptionIndex: 0,
+      explanation: 'Le préfixe ال (al-) rend le nom défini ; sa prononciation assimile la lettre « l » devant les lettres solaires.',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultFangQuestions = [
+    QuizQuestion(
+      questionText: 'Quelle grande épopée orale du patrimoine fang raconte les hauts faits d\'Engong et d\'Oku avec la cithare sur bâton ?',
+      options: ['Le Mvett', 'L\'Ivanga', 'L\'Okuyi'],
+      correctOptionIndex: 0,
+      explanation: 'Le Mvett est l\'épopée chantée et jouée au Gabon, en Guinée équatoriale et au Cameroun, transmise par les maîtres conteurs.',
+    ),
+    QuizQuestion(
+      questionText: 'En langue fang, que signifie l\'expression « Mba kiri » ?',
+      options: ['Bonsoir', 'Bonjour (le matin)', 'Merci beaucoup'],
+      correctOptionIndex: 1,
+      explanation: '« Mba kiri » souhaite un bon matin / bonjour, tandis que « Mba alú » s\'emploie pour le soir/la nuit.',
+    ),
+    QuizQuestion(
+      questionText: 'Dans la tradition orale fang, quel nom désigne les proverbes et maximes de sagesse ?',
+      options: ['Minkana', 'Harakat', 'Hanzi'],
+      correctOptionIndex: 0,
+      explanation: 'Les « Minkana » sont les proverbes fang utilisés pour argumenter, éduquer et résoudre les palabres avec mesure.',
+    ),
+    QuizQuestion(
+      questionText: 'Comment appelle-t-on le système orthographique gabonais conçu pour transcrire les sons et nasales des langues du Gabon ?',
+      options: [
+        'RAG (Rapidité d\'Apprentissage du Gabonais)',
+        'Système Pinyin',
+        'Alphabet cyrillique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'Alphabet / Rapidité d\'Apprentissage du Gabonais (RAG) harmonise l\'écriture des langues nationales gabonaises comme le fang, le yipunu et l\'omyènè.',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultPunuQuestions = [
+    QuizQuestion(
+      questionText: 'Dans quelles provinces du sud du Gabon le yipunu (punu) est-il principalement parlé ?',
+      options: [
+        'Woleu-Ntem et Ogooué-Ivindo',
+        'Ngounié et Nyanga',
+        'Haut-Ogooué et Ogooué-Lolo',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Le yipunu est la langue bantoue majeure de la Ngounié (Mouila, Ndendé…) et de la Nyanga (Tchibanga, Moabi…), ainsi que de la diaspora.',
+    ),
+    QuizQuestion(
+      questionText: 'En yipunu, que signifie la salutation « Uli bwe ? » ?',
+      options: ['Comment vas-tu ?', 'Quel âge as-tu ?', 'Où habites-tu ?'],
+      correctOptionIndex: 0,
+      explanation: '« Uli bwe ? » demande « Comment vas-tu ? » dans les échanges quotidiens de courtoisie en yipunu.',
+    ),
+    QuizQuestion(
+      questionText: 'Quel célèbre masque blanc du patrimoine punu symbolise la beauté morale, la justice et le lien aux ancêtres ?',
+      options: ['Le masque Okuyi (Mukudj)', 'Le Mvett', 'L\'Elombo'],
+      correctOptionIndex: 0,
+      explanation: 'Les masques blancs Okuyi / Mukudj sont une figure emblématique de l\'art sacré et des danses rituelles punu.',
+    ),
+    QuizQuestion(
+      questionText: 'Quel exemple illustre l\'alternance de classe nominale singulier/pluriel en yipunu (groupe B40) ?',
+      options: [
+        'muntu (une personne) → bantu (des personnes)',
+        'nǐ (tu) → nǐmen (vous)',
+        'al-kitab → kutub',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Comme dans les langues bantoues, les préfixes de classe nominales changent entre singulier et pluriel : mu- (muntu) devient ba- (bantu).',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultMyeneQuestions = [
+    QuizQuestion(
+      questionText: 'L\'omyènè (myènè) rassemble plusieurs parlers mutuellement intelligibles du littoral et des lacs gabonais. Lesquels en font partie ?',
+      options: [
+        'Mpongwè, Orungu, Nkomi, Galoa, Adyumba et Enenga',
+        'Yipunu, Gisir et Lumbu uniquement',
+        'Fang, Nzèbi et Téké uniquement',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'aire omyènè couvre l\'Estuaire, Lambaréné (Moyen-Ogooué) et l\'Ogooué-Maritime avec les six groupes Mpongwè, Orungu, Nkomi, Galoa, Adyumba et Enenga.',
+    ),
+    QuizQuestion(
+      questionText: 'Quelle différence d\'emploi distingue « Mbolo » de « Mbolani » en omyènè ?',
+      options: [
+        '« Mbolo » salue une personne et « Mbolani » salue plusieurs personnes',
+        '« Mbolo » s\'emploie le soir et « Mbolani » le matin',
+        'Aucune différence, les deux signifient au revoir',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le suffixe -ni marque le pluriel dans la salutation de courtoisie : on dit « Mbolo » à un interlocuteur et « Mbolani » à un groupe.',
+    ),
+    QuizQuestion(
+      questionText: 'Que nomme-t-on l\'« Ivanga » dans la tradition culturelle myènè ?',
+      options: [
+        'Une danse et expression chorégraphique et musicale patrimoniale',
+        'Un système vocalique arabe',
+        'Un radical chinois à quatre traits',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'Ivanga et l\'Elombo font partie des traditions musicales et poétiques majeures du patrimoine omyènè.',
+    ),
+    QuizQuestion(
+      questionText: 'Dans la numération de base en omyènè, à quel nombre correspond « mori, mbani, tyaro, nayi, tani » ?',
+      options: ['1, 2, 3, 4, 5', '10, 20, 30, 40, 50', '6, 7, 8, 9, 10'],
+      correctOptionIndex: 0,
+      explanation: 'Les cinq premiers nombres cardinaux en omyènè sont mori (1), mbani (2), tyaro (3), nayi (4) et tani (5).',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultFrancaisQuestions = [
+    QuizQuestion(
+      questionText: 'Quels sont les quatre types obligatoires de phrase en grammaire française ?',
+      options: [
+        'Déclaratif, interrogatif, injonctif (impératif) et exclamatif',
+        'Affirmatif, négatif, actif et passif',
+        'Simple, complexe, nominal et verbal',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'On distingue quatre types de phrases (déclaratif, interrogatif, injonctif, exclamatif), qui se combinent avec des formes (affirmative, négative, passive, emphatique).',
+    ),
+    QuizQuestion(
+      questionText: 'Quelle figure de style consiste à rapprocher deux éléments à l\'aide d\'un outil de comparaison (comme, tel, semblable à) ?',
+      options: ['La métaphore', 'La comparaison', 'L\'oxymore'],
+      correctOptionIndex: 1,
+      explanation: 'La comparaison relie explicitement le comparé et le comparant par un mot-outil, contrairement à la métaphore qui opère un rapprochement sans outil comparatif.',
+    ),
+    QuizQuestion(
+      questionText: 'Dans un commentaire littéraire au Baccalauréat, sur quoi doit toujours s\'appuyer l\'interprétation d\'un texte ?',
+      options: [
+        'Sur des procédés d\'écriture précis (champs lexicaux, temps, figures de style)',
+        'Sur la seule biographie de l\'auteur sans citer le texte',
+        'Sur un résumé linéaire du texte ligne par ligne',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le commentaire composé évite la paraphrase : chaque idée d\'analyse est justifiée par des relevés textuels et des procédés stylistiques.',
+    ),
+    QuizQuestion(
+      questionText: 'Quel registre littéraire cherche à susciter la pitié ou une vive émotion devant la souffrance humaine ?',
+      options: ['Le registre comique', 'Le registre pathétique', 'Le registre didactique'],
+      correctOptionIndex: 1,
+      explanation: 'Le registre pathétique (du grec pathos) émeut le lecteur face au malheur ou à la vulnérabilité d\'un personnage.',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultAnglaisQuestions = [
+    QuizQuestion(
+      questionText: 'Which tense is used in English for a habit, a general truth, or a regular routine?',
+      options: ['Present Continuous', 'Simple Present', 'Past Perfect'],
+      correctOptionIndex: 1,
+      explanation: 'The Simple Present expresses habits, routines, and general truths (e.g., "Students attend classes every morning"), whereas Present Continuous describes an action in progress now.',
+    ),
+    QuizQuestion(
+      questionText: 'Which modal auxiliary expresses strong obligation or necessity?',
+      options: ['Must', 'May', 'Could'],
+      correctOptionIndex: 0,
+      explanation: '"Must" expresses strong obligation or necessity, whereas "may" expresses possibility/permission and "could" expresses past ability or polite request.',
+    ),
+    QuizQuestion(
+      questionText: 'Choose the correct passive form of: "The students wrote the essay."',
+      options: [
+        'The essay is writing by the students.',
+        'The essay was written by the students.',
+        'The essay has wrote by the students.',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'In the passive voice at the Simple Past, we use "was/were + past participle" ("wrote" -> "was written").',
+    ),
+    QuizQuestion(
+      questionText: 'Which connector correctly expresses contrast in an English essay?',
+      options: ['Therefore', 'However', 'Moreover'],
+      correctOptionIndex: 1,
+      explanation: '"However" introduces a contrast or opposition, "therefore" marks a consequence, and "moreover" adds an argument.',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultEspagnolQuestions = [
+    QuizQuestion(
+      questionText: 'En español, ¿cuál es la diferencia principal entre « ser » y « estar »?',
+      options: [
+        '« Ser » expresa características esenciales o permanentes; « estar » indica ubicación o estado transitorio',
+        '« Ser » solo se usa en plural y « estar » en singular',
+        'No hay ninguna diferencia entre ambos verbos',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Se usa « ser » para identidad, origen, profesión o cualidad esencial, y « estar » para localización espacial y estados o resultados temporales.',
+    ),
+    QuizQuestion(
+      questionText: '¿Qué tiempo verbal se emplea para describir acciones habituales o decorados en el pasado?',
+      options: ['El Pretérito Imperfecto', 'El Futuro Simple', 'El Imperativo'],
+      correctOptionIndex: 0,
+      explanation: 'El Pretérito Imperfecto describe hábitos, circunstancias y descripciones pasadas, mientras que el Pretérito Indefinido expresa hechos puntuales y terminados.',
+    ),
+    QuizQuestion(
+      questionText: '¿Cuál es la forma correcta para expresar una obligación impersonal en español?',
+      options: ['Hay que + infinitivo', 'Tener que + gerundio', 'Estar + participio'],
+      correctOptionIndex: 0,
+      explanation: '« Hay que + infinitivo » expresa una obligación general o impersonal, mientras que « tener que + infinitivo » expresa una obligación personal.',
+    ),
+    QuizQuestion(
+      questionText: 'Después de verbos de deseo o duda como « espero que... » o « dudo que... », ¿qué modo verbal se utiliza?',
+      options: ['El Indicativo', 'El Subjuntivo', 'El Condicional'],
+      correctOptionIndex: 1,
+      explanation: 'La expresión del deseo, la duda o la voluntad en subordinadas introducidas por « que » exige el modo Subjuntivo (ej.: « Espero que vengas »).',
+    ),
+  ];
+
+  static const List<QuizQuestion> defaultAllemandQuestions = [
+    QuizQuestion(
+      questionText: 'Wie lautet die richtige Präsensform von « sein » für « wir »?',
+      options: ['wir sind', 'wir seid', 'wir bist'],
+      correctOptionIndex: 0,
+      explanation: 'Die Konjugation von « sein » im Präsens lautet : ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.',
+    ),
+    QuizQuestion(
+      questionText: 'Welchen Kasus verlangt das Verb « haben » (z. B. « Ich habe ___ Bruder »)?',
+      options: ['Den Nominativ (ein)', 'Den Akkusativ (einen)', 'Den Genitiv (eines)'],
+      correctOptionIndex: 1,
+      explanation: 'Das Verb « haben » regiert den Akkusativ : maskulin Singular wird zu « einen » (« Ich habe einen Bruder »).',
+    ),
+    QuizQuestion(
+      questionText: 'Wo steht das konjugierte Verb in einem Nebensatz mit « weil » oder « dass »?',
+      options: [
+        'An zweiter Stelle',
+        'Am Ende des Nebensatzes',
+        'Direkt nach dem Komma vor dem Subjekt',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'In deutschen Nebensätzen mit Konjunktionen wie « weil » oder « dass » steht das konjugierte Verb immer am Satzende.',
+    ),
+    QuizQuestion(
+      questionText: 'Mit welchem Hilfsverb bildet man das Perfekt bei Verben der Bewegung (z. B. « gehen », « fahren »)?',
+      options: ['Mit « sein »', 'Mit « haben »', 'Mit « werden »'],
+      correctOptionIndex: 0,
+      explanation: 'Verben der Ortsveränderung oder Zustandsänderung (gehen, kommen, fahren, bleiben) bilden das Perfekt mit « sein » (« Ich bin gegangen »).',
     ),
   ];
 }

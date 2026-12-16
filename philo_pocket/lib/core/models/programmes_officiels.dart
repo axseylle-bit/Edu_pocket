@@ -2110,5 +2110,382 @@ class ProgrammeOfficiel {
         return {};
     }
   }
+
+  // =========================================================================
+  // --- CHINOIS MANDARIN (LV2 DU PÔLE LITTÉRAIRE & LANGUES VIVANTES) ---
+  // =========================================================================
+
+  static Map<String, List<String>> getChinoisNotions(
+      String niveau, int trimestre) {
+    final n = niveau.toLowerCase().trim();
+    final isLycee =
+        n.contains('tle') || n.contains('term') || n.contains('1') || n.contains('2');
+
+    if (isLycee) {
+      switch (trimestre) {
+        case 1:
+          return {
+            'Chinois · Ton, Écriture & Société (Lycée)': [
+              'Système Pinyin, les 4 tons et radicaux essentiels des Hanzi',
+              'Présentations formelles et vie scolaire : structures 是 (shì) et 在 (zài)',
+              'La Chine contemporaine et la coopération sino-gabonaise (HSK 2)',
+              'Expression écrite : rédiger un dialogue ou une présentation personnelle',
+            ],
+          };
+        case 2:
+          return {
+            'Chinois · Temps, Projets & Échanges (Lycée)': [
+              'Aspect accompli 了 (le), négation 不 (bù) vs 没 (méi) et classificateurs',
+              'Ville, transports, commerce et numérique (HSK 2–3)',
+              'Compréhension écrite : textes culturels et presse simplifiée',
+              'Traduction et thème grammatical : phrases complexes avec 因为…所以…',
+            ],
+          };
+        case 3:
+          return {
+            'Chinois · Synthèse & Préparation Bac LV2': [
+              'Comparaisons (比 bǐ), durée et projets d\'avenir (想 / 要)',
+              'Culture chinoise : fêtes traditionnelles, calligraphie et philosophie confucéenne',
+              'Entraînement intensif Bac Série A & Épreuves écrites LV2 (HSK 3)',
+              'Pratique orale : exposé guidé et entretien en mandarin',
+            ],
+          };
+        default:
+          return {};
+      }
+    }
+
+    switch (trimestre) {
+      case 1:
+        return {
+          'Chinois · Premiers Pas & Pinyin (Collège)': [
+            'Alphabet phonétique Pinyin, initiales, finales et les 4 tons',
+            'Salutations et politesse : Nǐ hǎo (你好), Xièxie (谢谢), Zàijiàn (再见)',
+            'Les nombres de 0 à 100, l\'âge et la date en mandarin',
+            'Tracer ses premiers caractères (Hanzi) et règles d\'ordre des traits',
+          ],
+        };
+      case 2:
+        return {
+          'Chinois · Famille, Classe & Goûts (Collège)': [
+            'La famille, les amis et les pronoms personnels (我, 你, 他/她)',
+            'L\'école : matériel scolaire, matières et jours de la semaine',
+            'Grammaire de base : verbes 有 (yǒu), 是 (shì) et négation 不 (bù)',
+            'Dire l\'heure et décrire ses loisirs (HSK 1)',
+          ],
+        };
+      case 3:
+        return {
+          'Chinois · Vie Quotidienne & Révision BEPC (Collège)': [
+            'Alimentation, marché et classificateurs courants (个 gè, 本 běn)',
+            'Se repérer dans la ville et parler de la météo',
+            'Compréhension orale et lecture de courts dialogues en Pinyin + Hanzi',
+            'Bilan annuel et entraînement type BEPC / HSK 1–2',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  // =========================================================================
+  // --- ARABE LITTÉRAIRE MODERNE (LV2 DU PÔLE LITTÉRAIRE) ---
+  // =========================================================================
+
+  static Map<String, List<String>> getArabeNotions(
+      String niveau, int trimestre) {
+    final n = niveau.toLowerCase().trim();
+    final isLycee =
+        n.contains('tle') || n.contains('term') || n.contains('1') || n.contains('2');
+
+    if (isLycee) {
+      switch (trimestre) {
+        case 1:
+          return {
+            'Arabe · Syntaxe & Civilisation (Lycée)': [
+              'La phrase nominale (المبتدأ والخبر) et l\'accord de l\'épithète',
+              'Les lettres solaires et lunaires (الحروف الشمسية والقمرية)',
+              'Dialogue et lecture : jeunesse, éducation et société contemporaine',
+              'Civilisation arabo-africaine et échanges historiques avec l\'Afrique',
+            ],
+          };
+        case 2:
+          return {
+            'Arabe · Système Verbal & Expression Écrite (Lycée)': [
+              'La phrase verbale : accompli (الماضي) et inaccompli (المضارع)',
+              'L\'annexion (الإضافة), les pronoms affixes et le duel/pluriel',
+              'Compréhension de textes : environnement, sciences et médias',
+              'Expression écrite guidée : lettre formelle et paragraphe argumenté',
+            ],
+          };
+        case 3:
+          return {
+            'Arabe · Synthèse & Préparation Bac LV2': [
+              'Les particules du futur (سـ / سوف), négation et interrogation',
+              'Connecteurs logiques pour l\'essai et le résumé en arabe moderne',
+              'Sujets types du Baccalauréat Série A (épreuve écrite d\'arabe LV2)',
+              'Expression orale : lecture vocalisée et commentaire de document',
+            ],
+          };
+        default:
+          return {};
+      }
+    }
+
+    switch (trimestre) {
+      case 1:
+        return {
+          'Arabe · Alphabet & Premiers Contacts (Collège)': [
+            'Les 28 lettres de l\'alphabet arabe et leurs 4 formes (isolée, initiale, médiane, finale)',
+            'Voyelles brèves (Fatha, Kasra, Damma), Sukun, Shadda et voyelles longues',
+            'Salutations usuelles : السلام عليكم (As-salāmu ʿalaykum), صباح الخير',
+            'Les chiffres arabes, les jours et se présenter simplement',
+          ],
+        };
+      case 2:
+        return {
+          'Arabe · Famille, École & Grammaire (Collège)': [
+            'L\'article défini (ال) et le genre (masculin / féminin avec ة)',
+            'Pronoms personnels isolés (أنا، أنتَ، أنتِ، هو، هي) et démonstratifs',
+            'Vocabulaire de la famille, de la maison et de la salle de classe',
+            'Premières phrases nominales simples avec vocalisation complète',
+          ],
+        };
+      case 3:
+        return {
+          'Arabe · Vie Quotidienne & Consolidation (Collège)': [
+            'Verbes usuels au présent (المضارع) : aller, écrire, lire, aimer',
+            'Dire l\'heure, les couleurs et les aliments du quotidien',
+            'Lecture de courts dialogues vocalisés et questions de compréhension',
+            'Bilan annuel et préparation aux épreuves du BEPC (LV2)',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  // =========================================================================
+  // --- LANGUES NATIONALES DU GABON (FANG, PUNU, MYÈNÈ) ---
+  // =========================================================================
+
+  static Map<String, List<String>> getFangNotions(
+      String niveau, int trimestre) {
+    final n = niveau.toLowerCase().trim();
+    final isLycee =
+        n.contains('tle') || n.contains('term') || n.contains('1') || n.contains('2');
+
+    if (isLycee) {
+      switch (trimestre) {
+        case 1:
+          return {
+            'Fang · Orthographe RAG & Sociolinguistique (Lycée)': [
+              'Rapidité d\'Apprentissage du Gabonais (RAG) : voyelles, nasales et tons en fang',
+              'Système des classes nominales bantoues (singularisation et pluriels en fang)',
+              'Organisation sociale : lignage, clan (mvog) et formules d\'hospitalité',
+              'Lecture critique de textes bilingues français ↔ fang',
+            ],
+          };
+        case 2:
+          return {
+            'Fang · Morphosyntaxe & Littérature Orale (Lycée)': [
+              'Conjugaison verbale : présent, passé récent, accompli et futur en fang',
+              'L\'épopée du Mvett : structure poétique, héros et vision du monde',
+              'Les proverbes fang (Minkana) : analyse stylistique et portée morale',
+              'Thème et version : traduire avec fidélité sémantique',
+            ],
+          };
+        case 3:
+          return {
+            'Fang · Patrimoine & Expression Argumentée (Lycée)': [
+              'Lexique de l\'environnement forestier, médecine traditionnelle et société',
+              'Rédaction d\'un court essai ou dialogue structuré en langue fang',
+              'Transmission intergénérationnelle et valorisation des langues gabonaises',
+              'Synthèse orale et commentaire culturel en fang',
+            ],
+          };
+        default:
+          return {};
+      }
+    }
+
+    switch (trimestre) {
+      case 1:
+        return {
+          'Fang · Sons, Salutations & Identité (Collège)': [
+            'Alphabet orthographique gabonais (RAG) et sensibilisation aux tons du fang',
+            'Salutations selon le moment : Mbolo, Mba kiri (bonjour), Mba alú (bonsoir)',
+            'Se présenter : mon nom, mon village, ma province (Estuaire, Woleu-Ntem, Moyen-Ogooué)',
+            'Compter de 1 à 20 en fang (fok, baa, laa, nyin, tan...)',
+          ],
+        };
+      case 2:
+        return {
+          'Fang · Famille, École & Noms (Collège)': [
+            'La famille en fang : ésé (père), nyia (mère), mon (enfant), bobenyañ',
+            'Accords simples du nom et pronoms personnels (ma, wa, nyé, bia)',
+            'Objets de la maison, de l\'école et verbes d\'action du quotidien',
+            'Dialogues guidés entre camarades et respect dû aux aînés',
+          ],
+        };
+      case 3:
+        return {
+          'Fang · Forêt, Marché & Contes (Collège)': [
+            'Nourriture, marché et nature gabonaise (forêt, fleuve, saisons)',
+            'Compréhension de courts proverbes (Minkana) et devinettes traditionnelles',
+            'Introduction culturelle aux récits contés et chants du Mvett',
+            'Jeu de rôle oral et bilan de fin d\'année en fang',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  static Map<String, List<String>> getPunuNotions(
+      String niveau, int trimestre) {
+    final n = niveau.toLowerCase().trim();
+    final isLycee =
+        n.contains('tle') || n.contains('term') || n.contains('1') || n.contains('2');
+
+    if (isLycee) {
+      switch (trimestre) {
+        case 1:
+          return {
+            'Yipunu (Punu) · Phonologie RAG & Classes Nominales (Lycée)': [
+              'Orthographe standardisée (RAG) : voyelles, tons et harmonie en yipunu',
+              'Classes nominales et accords (mu-/ba-, di-/ma-, ki-/bi-, i-/tsi-)',
+              'Espace culturel Ngounié – Nyanga : lignages, alliances et civilité',
+              'Lecture analytique de récits bilingues français ↔ yipunu',
+            ],
+          };
+        case 2:
+          return {
+            'Yipunu (Punu) · Grammaire Verbale & Arts Oratoires (Lycée)': [
+              'Temps, aspects et marques de négation dans le verbe en yipunu',
+              'Proverbes punu, rhétorique de l\'arbre à palabre et sagesse sociale',
+              'Patrimoine culturel : symbolique des masques blancs (Okuyi / Mukudj)',
+              'Traduction français ↔ yipunu : fidélité des images et expressions idiomatiques',
+            ],
+          };
+        case 3:
+          return {
+            'Yipunu (Punu) · Expression Écrite & Transmission (Lycée)': [
+              'Lexique de l\'économie locale, agriculture et développement durable',
+              'Rédaction guidée : portrait, récit ou lettre en yipunu',
+              'Préservation et enseignement des langues nationales du Gabon',
+              'Synthèse orale et restitution culturelle en yipunu',
+            ],
+          };
+        default:
+          return {};
+      }
+    }
+
+    switch (trimestre) {
+      case 1:
+        return {
+          'Yipunu (Punu) · Salutations & Premiers Mots (Collège)': [
+            'Sons et écriture RAG du yipunu (Ngounié, Nyanga et diaspora)',
+            'Formules de salutation : Mbolo, Uli bwe ? (Comment vas-tu ?), Mbote',
+            'Se présenter, dire son âge et nommer sa ville ou son village',
+            'Compter de 1 à 20 en yipunu (mosi, beyi, tatu, ina, tanu...)',
+          ],
+        };
+      case 2:
+        return {
+          'Yipunu (Punu) · Famille, Respect & Quotidien (Collège)': [
+            'Vocabulaire de la famille (tata, mama, mwana) et termes de parenté',
+            'Préfixes du singulier et du pluriel (muntu / bantu, di- / ma-)',
+            'Activités scolaires, jours de la semaine et verbes courants',
+            'Mini-dialogues de politesse en famille et à l\'école',
+          ],
+        };
+      case 3:
+        return {
+          'Yipunu (Punu) · Nature, Contes & Culture (Collège)': [
+            'La cuisine, les fruits locaux, la rivière et les saisons',
+            'Proverbes simples et devinettes éducatives en yipunu',
+            'Découverte du patrimoine artistique et musical (Okuyi, chants)',
+            'Mise en situation orale et bilan annuel en yipunu',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  static Map<String, List<String>> getMyeneNotions(
+      String niveau, int trimestre) {
+    final n = niveau.toLowerCase().trim();
+    final isLycee =
+        n.contains('tle') || n.contains('term') || n.contains('1') || n.contains('2');
+
+    if (isLycee) {
+      switch (trimestre) {
+        case 1:
+          return {
+            'Omyènè (Myènè) · Unité & Variantes Littorales (Lycée)': [
+              'Écriture RAG et tonalité de l\'omyènè (Mpongwè, Orungu, Nkomi, Galoa, Adyumba, Enenga)',
+              'Système des classes nominales (o-/a-, i-/a-, e-/si-, n-/n-) et accords',
+              'Histoire et culture du littoral, de l\'Estuaire et de l\'Ogooué-Maritime',
+              'Lecture et analyse de textes bilingues français ↔ omyènè',
+            ],
+          };
+        case 2:
+          return {
+            'Omyènè (Myènè) · Morphosyntaxe & Oralité (Lycée)': [
+              'Conjugaison verbale, aspect accompli/inaccompli et négation en omyènè',
+              'Proverbes, maximes de courtoisie et éloquence côtière',
+              'Traditions musicales et poétiques : Elombo, Ivanga et récits anciens',
+              'Traduction structurée français ↔ omyènè : nuances lexicales et registres',
+            ],
+          };
+        case 3:
+          return {
+            'Omyènè (Myènè) · Expression & Patrimoine Vivant (Lycée)': [
+              'Lexique maritime, pêche, commerce et écologie côtière (mangroves, lagunes)',
+              'Rédaction d\'un court texte narratif ou dialogue soutenu en omyènè',
+              'Enjeux contemporains de sauvegarde des parlers omyènè',
+              'Synthèse orale et commentaire culturel en omyènè',
+            ],
+          };
+        default:
+          return {};
+      }
+    }
+
+    switch (trimestre) {
+      case 1:
+        return {
+          'Omyènè (Myènè) · Salutations & Découverte (Collège)': [
+            'Alphabet RAG, voyelles et tons en omyènè (parlers Mpongwè, Orungu, Nkomi, Galoa...)',
+            'Salutations et courtoisie : Mbolo (à une personne), Mbolani (à plusieurs)',
+            'Se présenter : mon prénom, ma famille et ma région (Libreville, Lambaréné, Port-Gentil)',
+            'Compter de 1 à 20 en omyènè (mori, mbani, tyaro, nayi, tani...)',
+          ],
+        };
+      case 2:
+        return {
+          'Omyènè (Myènè) · Famille & Vie Scolaire (Collège)': [
+            'La famille en omyènè : rera / tata (père), ngwe (mère), onwana (enfant)',
+            'Singulier, pluriel des noms courants et pronoms personnels (mi, o, ye, azue)',
+            'La maison, l\'école et les verbes simples de la journée',
+            'Petits dialogues de bienvenue et d\'entraide',
+          ],
+        };
+      case 3:
+        return {
+          'Omyènè (Myènè) · Fleuve, Mer & Contes (Collège)': [
+            'Vocabulaire de la mer, de la pirogue, de la pêche et des repas',
+            'Devinettes, formules de sagesse et proverbes simples en omyènè',
+            'Introduction aux chants traditionnels et danses du patrimoine (Ivanga)',
+            'Expression orale guidée et bilan de fin d\'année en omyènè',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
 }
 

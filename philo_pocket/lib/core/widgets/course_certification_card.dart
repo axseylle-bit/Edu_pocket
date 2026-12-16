@@ -57,13 +57,15 @@ class CourseCertificationCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              const Text(
-                'COMITÉ SCIENTIFIQUE & ÉDITORIAL',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.1,
-                  color: AppColors.primary,
+              const Expanded(
+                child: Text(
+                  'COMITÉ SCIENTIFIQUE & ÉDITORIAL',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.1,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -162,18 +164,23 @@ class CourseCertificationCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Ligne de copyright inaliénable
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '© ${DateTime.now().year} EduPocket Éditions Gabon.',
-                style: const TextStyle(fontSize: 11, color: Colors.grey, fontWeight: FontWeight.w500),
-              ),
-              const Text(
-                'Propriété exclusive EduPocket',
-                style: TextStyle(fontSize: 10.5, color: Colors.grey, fontStyle: FontStyle.italic),
-              ),
-            ],
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                Text(
+                  '© ${DateTime.now().year} EduPocket Éditions Gabon.',
+                  style: const TextStyle(fontSize: 11, color: Colors.grey, fontWeight: FontWeight.w500),
+                ),
+                const Text(
+                  'Propriété exclusive EduPocket',
+                  style: TextStyle(fontSize: 10.5, color: Colors.grey, fontStyle: FontStyle.italic),
+                ),
+              ],
+            ),
           ),
         ],
       ),

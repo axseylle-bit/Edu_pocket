@@ -632,6 +632,12 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       case 'anglais':
       case 'espagnol':
       case 'allemand':
+      case 'chinois':
+      case 'arabe':
+      case 'fang':
+      case 'punu':
+      case 'myene':
+      case 'myènè':
       case 'litterature':
         return 'Français & Lettres';
       case 'maths':

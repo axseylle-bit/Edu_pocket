@@ -159,14 +159,18 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
   }
 
   Future<void> _checkIfRead() async {
-    final readCourses = await SupabaseService().getReadCourses(
-      discipline: widget.discipline ?? 'philo',
-      niveau: _effectiveNiveau(),
-    );
-    if (mounted) {
-      setState(() {
-        _isRead = readCourses.contains(widget.notion);
-      });
+    try {
+      final readCourses = await SupabaseService().getReadCourses(
+        discipline: widget.discipline ?? 'philo',
+        niveau: _effectiveNiveau(),
+      );
+      if (mounted) {
+        setState(() {
+          _isRead = readCourses.contains(widget.notion);
+        });
+      }
+    } catch (_) {
+      // Supabase peut ne pas être initialisé lors des tests unitaires/widget.
     }
   }
 
@@ -233,7 +237,12 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     );
 
     // Filigrane dynamique anti-fuite / traçabilité
-    final userEmail = SupabaseService().currentUser?.email ?? '';
+    String userEmail = '';
+    try {
+      userEmail = SupabaseService().currentUser?.email ?? '';
+    } catch (_) {
+      userEmail = '';
+    }
     final userIdent = userEmail.contains('@')
         ? userEmail.split('@').first.toUpperCase()
         : '';
@@ -278,9 +287,20 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 }
 
                 final rawContent = snapshot.data!;
-                final discipline = widget.discipline ?? QuizModelService.inferDiscipline(widget.notion);
-                final isPhilo = discipline == 'philo' || assetPath.startsWith('assets/courses/') || CourseContentFilter.isPhilosophy(rawContent, widget.notion);
-                final sections = CourseContentFilter.splitSections(rawContent, notionTitle: widget.notion);
+                final normalizedExplicitDisc =
+                    widget.discipline?.trim().toLowerCase() ?? '';
+                final discipline = widget.discipline ??
+                    QuizModelService.inferDiscipline(widget.notion);
+                final isPlaceholder =
+                    assetPath == CourseAssetRegistry.placeholder;
+                final isPhilo = discipline == 'philo' ||
+                    (normalizedExplicitDisc.isEmpty &&
+                        !isPlaceholder &&
+                        (assetPath.startsWith('assets/courses/') ||
+                            CourseContentFilter.isPhilosophy(
+                                rawContent, widget.notion)));
+                final sections = CourseContentFilter.splitSections(rawContent,
+                    notionTitle: widget.notion);
 // Philo: trace écrite complète offerte à 100% sans restriction
 
                 final userTier = student.tier;
@@ -293,7 +313,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 final bool hasLockedContent;
                 final bool hasSection1 = sections['section1']!.isNotEmpty;
 
-                if (isPhilo) {
+                if (isPlaceholder) {
+                  displayedContent = rawContent;
+                  hasLockedContent = false;
+                } else if (isPhilo) {
                   // Philosophie (Philo Pocket) : Philo Pocket ne vend pas les cours !
                   // Tous les cours simples et la trace écrite officielle sont 100% GRATUITS et accessibles à tous les élèves.
                   // Les offres payantes Platon (Essentiel - 2 500 F) et Aristote (Confort - 5 000 F) sont des offres
@@ -345,7 +368,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // Badge supérieur explicatif selon la discipline et le palier
-                      if (isPhilo) ...[
+                      if (isPlaceholder) ...[
+                        _buildInPreparationHeaderBadge(discipline),
+                        const SizedBox(height: 16),
+                      ] else if (isPhilo) ...[
                         _buildPhiloHeaderBadge(userTier: userTier),
                         const SizedBox(height: 16),
                       ] else if (isConfort) ...[
@@ -390,13 +416,15 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         ),
                       ),
                       // Section officielle des offres d'accompagnement Philo Pocket
-                      if (isPhilo && !isConfort) ...[
+                      if (!isPlaceholder && isPhilo && !isConfort) ...[
                         const SizedBox(height: 24),
                         _buildPhiloOfferSection(
                           context: context,
                           userTier: userTier,
                         ),
-                      ] else if (!isPhilo && hasLockedContent) ...[
+                      ] else if (!isPlaceholder &&
+                          !isPhilo &&
+                          hasLockedContent) ...[
                         const SizedBox(height: 24),
                         _buildDualTierOfferSection(
                           context: context,
@@ -413,12 +441,14 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           Expanded(
                             child: ElevatedButton.icon(
                               onPressed: () {
-                                final discipline = QuizModelService.inferDiscipline(widget.notion);
+                                final quizDiscipline = widget.discipline ??
+                                    QuizModelService.inferDiscipline(
+                                        widget.notion);
                                 context.push(Uri(
                                         path: '/quiz',
                                         queryParameters: {
                                           'notion': widget.notion,
-                                          'discipline': discipline,
+                                          'discipline': quizDiscipline,
                                         })
                                     .toString());
                               },
@@ -511,20 +541,24 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       // Expériences dédiées à la notion : Mythe 3D / Projet Philo-Sciences / TP Sciences
                       Builder(
                         builder: (context) {
-                          final philoMyth =
-                              PhiloMythService.getMythForNotion(widget.notion);
-                          final philoProject =
-                              PhiloScienceProjectService.getProjectForNotion(
-                                  widget.notion);
-                          final notionPhilosophers = isPhilo
+                          final philoMyth = (isPhilo && !isPlaceholder)
+                              ? PhiloMythService.getMythForNotion(widget.notion)
+                              : null;
+                          final philoProject = (isPhilo && !isPlaceholder)
+                              ? PhiloScienceProjectService.getProjectForNotion(
+                                  widget.notion)
+                              : null;
+                          final notionPhilosophers = (isPhilo && !isPlaceholder)
                               ? PhilosopherCatalogService
                                   .getPhilosophersForNotion(widget.notion)
                               : const [];
-                          final scienceSim =
-                              (philoMyth == null && philoProject == null)
-                                  ? SimulationService.getSimulationForNotion(
-                                      widget.notion)
-                                  : null;
+                          final scienceSim = (!isPlaceholder &&
+                                  !isPhilo &&
+                                  philoMyth == null &&
+                                  philoProject == null)
+                              ? SimulationService.getSimulationForNotion(
+                                  widget.notion)
+                              : null;
 
                           if (philoMyth == null &&
                               philoProject == null &&
@@ -1434,6 +1468,86 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildInPreparationHeaderBadge(String discipline) {
+    final label = _disciplineDisplayName(discipline);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade50,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.amber.shade700, width: 1.2),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.menu_book_rounded, color: Colors.amber.shade900, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Cours en préparation · $label',
+                  style: TextStyle(
+                    color: Colors.amber.shade900,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.5,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Ce cours est en cours de rédaction • Le Quiz et ALECKSE sont déjà disponibles pour t\'entraîner.',
+                  style: TextStyle(
+                    color: Colors.grey.shade700,
+                    fontSize: 11.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _disciplineDisplayName(String discipline) {
+    switch (discipline.trim().toLowerCase()) {
+      case 'francais':
+      case 'français':
+        return 'Français';
+      case 'anglais':
+        return 'Anglais';
+      case 'espagnol':
+        return 'Espagnol';
+      case 'allemand':
+        return 'Allemand';
+      case 'chinois':
+        return 'Chinois';
+      case 'arabe':
+        return 'Arabe';
+      case 'fang':
+        return 'Fang';
+      case 'punu':
+        return 'Punu';
+      case 'myene':
+      case 'myènè':
+        return 'Myènè';
+      case 'histoire_geo':
+        return 'Histoire-Géographie';
+      case 'ses':
+        return 'Économie (S.E.S)';
+      case 'eco_familiale':
+        return 'Économie Familiale';
+      case 'pc':
+        return 'Physique-Chimie';
+      case 'svt':
+        return 'S.V.T.';
+      case 'maths':
+        return 'Mathématiques';
+      default:
+        return 'Programme IPN';
+    }
   }
 
   Widget _buildGratuitHeaderBadge({required bool hasSection1}) {

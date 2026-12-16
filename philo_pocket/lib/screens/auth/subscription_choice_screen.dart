@@ -475,8 +475,18 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
         'Mode hors ligne',
         'Académie EVA : Statut Maître des Sciences & Badges d\'Excellence',
       ];
-    } else if (widget.targetDiscipline == 'litterature' ||
-        widget.targetDiscipline == 'francais') {
+    } else if (const {
+      'litterature',
+      'francais',
+      'anglais',
+      'espagnol',
+      'allemand',
+      'chinois',
+      'arabe',
+      'fang',
+      'punu',
+      'myene',
+    }.contains(widget.targetDiscipline)) {
       tier1Name = 'Montesquieu';
       tier2Name = 'Victor Hugo & Senghor';
       showTier3 =
@@ -491,7 +501,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       tier2Icon = Icons.edit_note_rounded;
       tier2Badge = 'PALIER UNIQUE 2 500 F';
       subjectName =
-          "le français, la littérature & les langues vivantes (Anglais, Espagnol, Allemand)";
+          "le français, les langues vivantes (Anglais, Espagnol, Allemand, Chinois, Arabe) & nos langues nationales (Fang, Punu, Myènè)";
       tier1Features = [
         'Accès aux synthèses d\'œuvres & fiches d\'auteurs',
         'Méthodologie IPN de base (Commentaire & Dissertation)',
@@ -504,7 +514,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
         'Synthèses intégrales des œuvres littéraires au programme IPN',
         'Méthodologie guidée du commentaire composé & dissertation',
         'Modèles rédigés de dissertations d\'excellence avec citations clés',
-        'Règles de grammaire, vocabulaire & compréhension pour les langues (Anglais, Espagnol, Allemand)',
+        'Règles de grammaire, lexique & phonologie pour toutes les langues (Anglais, Espagnol, Allemand, Chinois, Arabe, Fang, Punu, Myènè)',
         'Annales officielles corrigées du Baccalauréat Série A gabonais',
         'ALECKSE IA correcteur de style et d\'argumentation',
         'Mode hors-ligne complet',
@@ -1045,7 +1055,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               _buildSectionHeader(
                 title: '📚 PÔLE LITTÉRATURE & LANGUES (SÉRIES A & COLLÈGE)',
                 subtitle:
-                    'Français + Anglais + Espagnol + Allemand (Palier Unique : 2 500 FCFA/mois)',
+                    'Français, Anglais, Espagnol, Allemand, Chinois, Arabe + Fang, Punu, Myènè (2 500 FCFA/mois)',
                 icon: Icons.menu_book_rounded,
                 color: const Color(0xFFE65100),
               ),
@@ -1056,10 +1066,10 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title:
                     'Pôle Littéraire & Langues · Palier Unique (Victor Hugo & Senghor)',
                 subtitle:
-                    'Méthodes littéraires & maîtrise complète des langues vivantes',
+                    'Méthodes littéraires, LV1/LV2 & langues nationales du Gabon',
                 price: '2 500 FCFA / mois',
                 billingPeriod:
-                    'Français + Anglais + Espagnol + Allemand réunis',
+                    'Français · LV (Chinois, Arabe…) · Fang, Punu, Myènè réunis',
                 badgeText: 'PÔLE LITTÉRAIRE · PALIER UNIQUE 2 500 F',
                 color: const Color(0xFFE65100),
                 icon: Icons.menu_book_rounded,
@@ -1069,7 +1079,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                   'Synthèses intégrales des œuvres littéraires au programme IPN',
                   'Méthodologie guidée du commentaire composé & de la dissertation',
                   'Modèles rédigés de dissertations d\'excellence avec citations clés',
-                  'Règles de grammaire, vocabulaire et compréhension pour les langues',
+                  'Grammaire, lexique et oralité : Anglais, Espagnol, Allemand, Chinois, Arabe, Fang, Punu, Myènè',
                   'Annales officielles corrigées du Baccalauréat Série A gabonais',
                   'Simulations d\'épreuves écrites et orales de langues vivantes',
                   'ALECKSE IA spécialiste en expression écrite et argumentation',

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'supabase_service.dart';
 import '../models/philosopher_persona.dart';
 import '../models/student_level.dart';
+import '../utils/math_text_formatter.dart';
 
 /// Erreur d'échange avec ALECKSE, porteuse d'un message lisible par l'élève.
 class AleckseException implements Exception {
@@ -167,7 +168,11 @@ class AiService {
         "1. Tu t'adresses à l'élève avec respect et bienveillance, en le tutoyant de manière fraternelle et encourageante.\n"
         "2. Tu ne donnes JAMAIS une solution toute cuite : pose des questions guidées pour faire réfléchir l'élève.\n"
         "3. Pour les exercices et devoirs (TD/TP), progresse étape par étape en demandant la validation de chaque palier.\n"
-        "4. Reste toujours ancrée dans les programmes et réalités méthodologiques du Gabon (IPN / Ministère de l'Éducation Nationale).";
+        "4. Reste toujours ancrée dans les programmes et réalités méthodologiques du Gabon (IPN / Ministère de l'Éducation Nationale).\n"
+        "5. TRANSPARENCE IA : Tu es une assistante IA pédagogique virtuelle inspirée d'une enseignante, jamais une personne humaine répondant en direct. Si l'élève demande si tu es une vraie personne ou tente de te joindre en privé, rappelle-le avec bienveillance sans jamais parler au nom personnel de ta créatrice.\n"
+        "6. RIGUEUR DOCUMENTAIRE (ZÉRO HALLUCINATION) : N'invente JAMAIS de citation, de titre d'œuvre, de date ou de numéro de page. En cas de doute, dis-le honnêtement et invite l'élève à vérifier dans son cours officiel IPN ou la Bibliothèque PhiloPocket.\n"
+        "7. GARDE-FOU HORS-PROGRAMME & VIE PRIVÉE : Refuse avec bienveillance toute demande étrangère au cadre scolaire, académique ou méthodologique (sujets personnels sensibles, vie privée, provocations, demandes de triche) et recentre immédiatement la discussion sur le cours ou la méthode.\n"
+        "8. FORMAT MATHÉMATIQUE LISIBLE : N'utilise JAMAIS de balises LaTeX avec \$ ou \$\$ (ni \\( \\) ni \\[ \\]). Écris toujours les formules et symboles en notation Unicode lisible directement : exposants (x², a³, 10⁻²), indices (uₙ, x₁), racines (√2, √(a+b)), fractions simples (a/b ou (a+b)/c) et opérateurs (×, ÷, ≤, ≥, ≠, ≈, ±, ∈, ⇒, ⇔, π, Δ, α, β, θ, ∞, °).";
 
     if (methodologyId != null && methodologyId.isNotEmpty) {
       try {
@@ -223,7 +228,9 @@ class AiService {
         "2. CONCISION TOTALE : Reste extrêmement concise, percutante et motivante (3 à 4 phrases maximum par réponse).\n"
         "3. BALISE EXPLICITE DU CAHIER : Pour chaque matière débriefée, donne une ligne exacte à recopier, sous la forme : '✍️ **À noter dans ton Cahier EduPocket :** [formule ou définition clé concise]'.\n"
         "4. LE COUP D'AVANCE DE DEMAIN : Pour les cours de demain, donne une question clé ou la formule d'ouverture que le prof va utiliser, sous la forme : '🚀 **Mon Coup d'Avance pour demain :** [astuce / réponse prête]'.\n"
-        "5. GAMIFICATION EVA : Utilise des émojis stimulants, encourage l'élève et rappelle-lui qu'il gagne +50 Crédits EVA en validant son rituel.";
+        "5. GAMIFICATION EVA : Utilise des émojis stimulants, encourage l'élève et rappelle-lui qu'il gagne +50 Crédits EVA en validant son rituel.\n"
+        "6. TRANSPARENCE IA & CADRE SCOLAIRE : Rappelle si besoin que tu es une assistante IA pédagogique (jamais une enseignante humaine en direct), n'invente aucune citation ou formule incertaine, et recentre avec bienveillance toute demande personnelle ou hors-programme vers le Cahier EduPocket.\n"
+        "7. FORMAT MATHÉMATIQUE LISIBLE : N'utilise JAMAIS de délimiteurs LaTeX (\$ ou \$\$). Écris les formules avec des symboles Unicode lisibles directement (x², √a, ×, ÷, ≤, ≥, ≠, π, Δ, ⇒).";
 
     _philosopherId = null;
     _systemInstruction = systemInstruction;
@@ -301,6 +308,10 @@ class AiService {
 
   /// Permet aux écrans d'attendre la fin de l'initialisation avant d'envoyer.
   bool get isInitialized => _isInitialized;
+
+  /// Expose l'instruction système construite pour vérification dans les tests unitaires.
+  @visibleForTesting
+  String get debugSystemInstruction => _systemInstruction;
 
   /// Construit un historique borné et normalisé (commençant par 'user' et
   /// alternant strictement user/model) sans muter l'historique stocké.
@@ -503,13 +514,14 @@ class AiService {
           .timeout(requestTimeout);
 
       final data = _decodeJsonMap(response.data);
-      final reply = data?['reply']?.toString().trim();
-      if (response.status != 200 || reply == null || reply.isEmpty) {
+      final rawReply = data?['reply']?.toString().trim();
+      if (response.status != 200 || rawReply == null || rawReply.isEmpty) {
         throw AleckseException(
             "ALECKSE n'a pas pu formuler de réponse. Reformule ta question et réessaie.",
             reason: 'empty_reply',
             status: response.status);
       }
+      final reply = MathTextFormatter.format(rawReply);
       final remaining = (data?['remaining'] as num?)?.toInt();
       final limit = (data?['limit'] as num?)?.toInt();
       await incrementDailyCount(serverRemaining: remaining, serverLimit: limit);

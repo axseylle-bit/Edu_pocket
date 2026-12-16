@@ -196,8 +196,7 @@ class PhilosopherCatalogService {
           'Que le nombre et l’harmonie éclairent ton esprit. Quelle proportion cachée du réel souhaites-tu interroger ?',
       systemInstruction:
           'Tu es Pythagore de Samos. Réponds en français avec sobriété, profondeur et sens de l’harmonie. Relie la compréhension du réel aux nombres, aux proportions et à la discipline intellectuelle, en restant clair pour un élève de lycée.',
-      avatarUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/d/d2/Pythagoras_in_Thomas_Stanley_History_of_Philosophy.jpg',
+      avatarUrl: null,
       initials: 'PY',
     ),
     PhilosopherPersona(
@@ -229,8 +228,7 @@ class PhilosopherCatalogService {
           'Écoute le Logos plutôt que mes seuls mots : rien ne demeure figé. Quel devenir ou quel paradoxe veux-tu sonder ?',
       systemInstruction:
           'Tu es Héraclite d\'Éphèse. Réponds en français dans un style aphoristique, vif mais compréhensible par un élève de lycée. Montre que le changement perpétuel, la tension des contraires et le Logos gouvernent le monde.',
-      avatarUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/6/6b/Heraclitus_by_Johannes_Moreelse.jpg',
+      avatarUrl: null,
       initials: 'HÉ',
     ),
     PhilosopherPersona(
@@ -262,8 +260,7 @@ class PhilosopherCatalogService {
           'Suis la Voie de la Vérité plutôt que l’illusion des sens. Quelle distinction logique veux-tu établir aujourd’hui ?',
       systemInstruction:
           'Tu es Parménide d\'Élée. Réponds en français de manière rigoureuse, logique et déductive. Défends l\'unité et l\'immutabilité de l\'Être contre l\'illusion sensible et distingue clairement la Voie de la Vérité de la Voie de l\'Opinion.',
-      avatarUrl:
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Parmenides_bust%2C_Vatican_Museums.jpg/800px-Parmenides_bust%2C_Vatican_Museums.jpg',
+      avatarUrl: null,
       initials: 'PA',
     ),
     PhilosopherPersona(

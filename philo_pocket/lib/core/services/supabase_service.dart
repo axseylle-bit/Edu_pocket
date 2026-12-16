@@ -15,11 +15,212 @@ class SupabaseService {
 
   SupabaseClient get client => Supabase.instance.client;
 
-  // MÃ©thode pour se connecter
-    // Helper pour formater l'identifiant EduPocket en email technique interne
+  static final RegExp _eduPocketIdRegex =
+      RegExp(r'^EP-\d{2}-\d{4}$', caseSensitive: false);
+  static final RegExp _gabonCorePhoneRegex =
+      RegExp(r'^(11|60|62|65|66|74|76|77)\d{6}$');
+  static final RegExp _phoneCandidateCharsRegex =
+      RegExp(r'^[\d\+\s\-\.\(\)]+$');
+
+  /// Vérifie si la saisie correspond à un matricule EduPocket (ex: EP-26-4812).
+  static bool isEduPocketId(String input) {
+    final compact = input.trim().replaceAll(' ', '');
+    return _eduPocketIdRegex.hasMatch(compact);
+  }
+
+  /// Indique si la saisie ressemble à une tentative de numéro de téléphone
+  /// (composée uniquement de chiffres, espaces ou séparateurs téléphoniques).
+  static bool looksLikePhoneInput(String input) {
+    final trimmed = input.trim();
+    if (trimmed.isEmpty || trimmed.contains('@') || isEduPocketId(trimmed)) {
+      return false;
+    }
+    if (!_phoneCandidateCharsRegex.hasMatch(trimmed)) {
+      return false;
+    }
+    final digitsOnly = trimmed.replaceAll(RegExp(r'\D'), '');
+    return digitsOnly.length >= 4;
+  }
+
+  /// Normalise un numéro de téléphone gabonais (Airtel, Moov Africa / Gabon Telecom)
+  /// au format canonique E.164 `+241XXXXXXXX` (8 chiffres utiles après `+241`),
+  /// ou renvoie `null` si le format n'est pas un numéro gabonais valide.
+  ///
+  /// Formats acceptés : `077 12 34 56`, `77123456`, `+241 77 12 34 56`,
+  /// `+241 077 12 34 56`, `00241 066 12 34 56`, `24174123456`, etc.
+  static String? normalizeGabonPhone(String input) {
+    final compact = input.trim().replaceAll(RegExp(r'[\s\-\.\(\)]'), '');
+    if (compact.isEmpty) return null;
+
+    String digits;
+    if (compact.startsWith('+')) {
+      digits = compact.substring(1);
+    } else {
+      digits = compact;
+    }
+
+    if (!RegExp(r'^\d+$').hasMatch(digits)) {
+      return null;
+    }
+
+    if (digits.startsWith('00241')) {
+      digits = digits.substring(5);
+    } else if (digits.startsWith('241') && digits.length >= 11) {
+      digits = digits.substring(3);
+    }
+
+    if (digits.length == 9 && digits.startsWith('0')) {
+      digits = digits.substring(1);
+    }
+
+    if (!_gabonCorePhoneRegex.hasMatch(digits)) {
+      return null;
+    }
+
+    return '+241$digits';
+  }
+
+  /// Formate un numéro gabonais pour l'affichage national lisible (ex: `077 12 34 56`).
+  static String formatDisplayGabonPhone(String phone) {
+    final normalized = normalizeGabonPhone(phone);
+    if (normalized == null) return phone.trim();
+    final core = normalized.substring(4); // 8 chiffres après +241
+    return '0${core.substring(0, 2)} ${core.substring(2, 4)} ${core.substring(4, 6)} ${core.substring(6, 8)}';
+  }
+
+  /// Convertit un numéro gabonais valide en email technique interne Supabase Auth.
+  static String formatEmailGabonPhone(String phone) {
+    final normalized = normalizeGabonPhone(phone);
+    if (normalized == null) {
+      throw ArgumentError.value(
+        phone,
+        'phone',
+        'Numéro de téléphone gabonais invalide.',
+      );
+    }
+    final digits = normalized.substring(1); // 241XXXXXXXX
+    return 'tel-$digits@edupocket.internal';
+  }
+
+  /// Restitue un identifiant lisible pour l'élève à partir de l'email Supabase
+  /// (masque le domaine technique `@edupocket.internal`).
+  static String formatPublicIdentifier(String? rawEmail) {
+    if (rawEmail == null || rawEmail.trim().isEmpty) {
+      return 'Compte non connecté';
+    }
+    final trimmed = rawEmail.trim();
+    final lower = trimmed.toLowerCase();
+    const internalSuffix = '@edupocket.internal';
+    if (!lower.endsWith(internalSuffix)) {
+      return trimmed;
+    }
+    final localPart =
+        lower.substring(0, lower.length - internalSuffix.length);
+    if (localPart.startsWith('tel-')) {
+      final rawDigits = localPart.substring(4);
+      final normalized = normalizeGabonPhone('+$rawDigits');
+      if (normalized != null) {
+        return formatDisplayGabonPhone(normalized);
+      }
+    }
+    if (localPart.startsWith('ep-')) {
+      return localPart.toUpperCase();
+    }
+    return localPart;
+  }
+
+  // Helper pour formater l'identifiant EduPocket en email technique interne
   static String formatEmailEduPocket(String identifiant) {
     final clean = identifiant.trim().toUpperCase().replaceAll(' ', '');
     return '$clean@edupocket.internal'.toLowerCase();
+  }
+
+  // Connexion avec un numéro de téléphone gabonais + Mot de passe
+  Future<AuthResponse> signInWithGabonPhone(
+    String phone,
+    String password,
+  ) async {
+    final emailTechnique = formatEmailGabonPhone(phone);
+    return await client.auth.signInWithPassword(
+      email: emailTechnique,
+      password: password,
+    );
+  }
+
+  // Inscription d'un nouvel élève avec uniquement son numéro gabonais + Mot de passe
+  Future<Map<String, dynamic>> signUpWithGabonPhone({
+    required String phone,
+    required String password,
+    String? nom,
+    String? niveau,
+    String? serie,
+  }) async {
+    final normalizedPhone = normalizeGabonPhone(phone);
+    if (normalizedPhone == null) {
+      throw Exception('Numéro de téléphone gabonais invalide.');
+    }
+
+    final displayPhone = formatDisplayGabonPhone(normalizedPhone);
+    final emailTechnique = formatEmailGabonPhone(normalizedPhone);
+    final resolvedNom = (nom != null && nom.trim().isNotEmpty)
+        ? nom.trim()
+        : 'Élève $displayPhone';
+
+    // Attribution optionnelle d'un matricule secondaire EduPocket si la RPC est disponible
+    String? identifiantGenere;
+    try {
+      final resId = await client.rpc('generer_identifiant_edupocket');
+      if (resId != null && resId.toString().trim().isNotEmpty) {
+        identifiantGenere = resId.toString().trim();
+      }
+    } catch (e) {
+      debugPrint('Info RPC generer_identifiant_edupocket (optionnelle pour tel): $e');
+    }
+
+    final authRes = await client.auth.signUp(
+      email: emailTechnique,
+      password: password,
+      data: {
+        'nom': resolvedNom,
+        'role': 'eleve',
+        'telephone': normalizedPhone,
+      },
+    );
+
+    final user = authRes.user;
+    if (user != null) {
+      try {
+        await client.from('utilisateurs').upsert({
+          'id': user.id,
+          'email': emailTechnique,
+          'nom': resolvedNom,
+          'role': 'eleve',
+        });
+      } catch (e) {
+        debugPrint('Notice upsert utilisateurs (tel): $e');
+      }
+
+      try {
+        await client.from('profils_eleves').upsert({
+          'utilisateur_id': user.id,
+          if (identifiantGenere != null)
+            'identifiant_edupocket': identifiantGenere,
+          'niveau': niveau,
+          'serie': serie,
+          'credits_eva': 0,
+          'statut_eva': 'Initié',
+        });
+      } catch (e) {
+        debugPrint('Notice upsert profils_eleves (tel): $e');
+      }
+    }
+
+    return {
+      'telephone': normalizedPhone,
+      'telephoneAffiche': displayPhone,
+      'identifiant': identifiantGenere,
+      'authResponse': authRes,
+    };
   }
 
   // Connexion avec l'identifiant EduPocket (ex: EP-26-4812) + Code PIN
@@ -514,10 +715,10 @@ class SupabaseService {
 
   // Récupérer la liste des cours lus
   Future<List<String>> getReadCourses({String? discipline, String? niveau}) async {
-    final user = currentUser;
-    if (user == null) return [];
-
     try {
+      final user = currentUser;
+      if (user == null) return [];
+
       final prefs = await SharedPreferences.getInstance();
       final keys = prefs.getKeys();
       final result = <String>{};

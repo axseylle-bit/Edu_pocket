@@ -44,23 +44,57 @@ class _AuthScreenState extends State<AuthScreen> {
     final input = _emailController.text.trim();
     final password = _passwordController.text;
 
-    final eduPocketIdRegex = RegExp(r'^EP-\d{2}-\d{4}$', caseSensitive: false);
     final isEmailInput = input.contains('@');
-    final isEduPocketId = !isEmailInput;
+    final isEduPocketIdInput =
+        !isEmailInput && SupabaseService.isEduPocketId(input);
+    final normalizedPhone = (!isEmailInput && !isEduPocketIdInput)
+        ? SupabaseService.normalizeGabonPhone(input)
+        : null;
+    final isPhoneInput = normalizedPhone != null;
+    final isMalformedPhoneInput = !isEmailInput &&
+        !isEduPocketIdInput &&
+        !isPhoneInput &&
+        SupabaseService.looksLikePhoneInput(input);
+
+    if (input.isEmpty) {
+      _showError(
+        _isLogin
+            ? 'Veuillez saisir votre numéro de téléphone, identifiant EP-26-XXXX ou email.'
+            : 'Veuillez saisir votre numéro de téléphone gabonais, une adresse email ou votre nom complet.',
+      );
+      return;
+    }
 
     if (isEmailInput) {
       if (!input.contains('.') || input.length < 5) {
-        _showError('Saisissez une adresse email valide ou votre identifiant EduPocket (ex: EP-26-1234).');
+        _showError(
+          'Saisissez une adresse email valide, un numéro gabonais (ex: 077 12 34 56) ou votre identifiant EP-26-XXXX.',
+        );
         return;
       }
+    } else if (isMalformedPhoneInput) {
+      _showError(
+        'Numéro gabonais invalide. Exemples : 077 12 34 56, 066 12 34 56 ou +241 74 12 34 56.',
+      );
+      return;
     } else if (_isLogin) {
-      if (!eduPocketIdRegex.hasMatch(input.replaceAll(' ', ''))) {
-        _showError('Format attendu : EP-26-XXXX (ou saisissez votre adresse email).');
+      if (!isPhoneInput && !isEduPocketIdInput) {
+        _showError(
+          'Format attendu : numéro gabonais (ex: 077 12 34 56), EP-26-XXXX ou adresse email.',
+        );
         return;
       }
     } else {
-      if (input.length < 2) {
-        _showError('Veuillez renseigner votre nom complet ou une adresse email.');
+      if (isEduPocketIdInput) {
+        _showError(
+          'Vous avez saisi un identifiant EP-26-XXXX : cliquez sur « Déjà un compte ? Se connecter ».',
+        );
+        return;
+      }
+      if (!isPhoneInput && input.length < 2) {
+        _showError(
+          'Veuillez renseigner votre numéro de téléphone gabonais, une adresse email ou votre nom complet.',
+        );
         return;
       }
     }
@@ -87,14 +121,34 @@ class _AuthScreenState extends State<AuthScreen> {
     setState(() => _isLoading = true);
     try {
       if (_isLogin) {
-        if (isEduPocketId) {
+        if (isPhoneInput) {
+          await _supabase.signInWithGabonPhone(normalizedPhone, password);
+        } else if (isEduPocketIdInput) {
           await _supabase.signInWithEduPocketId(input, password);
         } else {
           await _supabase.signInWithEmail(input, password);
         }
         await _routeAuthenticatedUser();
       } else {
-        if (isEduPocketId) {
+        if (isPhoneInput) {
+          final res = await _supabase.signUpWithGabonPhone(
+            phone: normalizedPhone,
+            password: password,
+          );
+          final telAffiche = res['telephoneAffiche'] ?? normalizedPhone;
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Compte créé avec succès ! Connectez-vous à tout moment avec le $telAffiche et votre mot de passe.',
+                ),
+                backgroundColor: Colors.green,
+                duration: const Duration(seconds: 8),
+              ),
+            );
+          }
+          await _routeAuthenticatedUser();
+        } else if (!isEmailInput) {
           final res = await _supabase.signUpWithEduPocketId(
             nom: input.isNotEmpty ? input : 'Élève EduPocket',
             pin: password,
@@ -118,19 +172,19 @@ class _AuthScreenState extends State<AuthScreen> {
             password,
             'Utilisateur',
           );
-        if (response.session == null) {
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Compte créé. Vérifiez votre e-mail avant de vous connecter.',
+          if (response.session == null) {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Compte créé. Vérifiez votre e-mail avant de vous connecter.',
+                  ),
                 ),
-              ),
-            );
+              );
+            }
+          } else {
+            await _routeAuthenticatedUser();
           }
-        } else {
-          await _routeAuthenticatedUser();
-        }
         }
       }
     } catch (e) {
@@ -190,7 +244,7 @@ class _AuthScreenState extends State<AuthScreen> {
       return 'Identifiant ou mot de passe incorrect. Vérifiez votre saisie.';
     }
     if (lower.contains('user already registered')) {
-      return 'Un compte existe déjà avec cette adresse email. Essayez de vous connecter.';
+      return 'Un compte existe déjà avec ce numéro ou cette adresse email. Essayez de vous connecter.';
     }
     if (lower.contains('email not confirmed')) {
       return 'Votre adresse email n’est pas encore confirmée. Vérifiez votre boîte de réception.';
@@ -232,7 +286,7 @@ class _AuthScreenState extends State<AuthScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Compte avec identifiant EP-26-XXXX ? Ces comptes n’ont pas de boîte email associée : contactez votre établissement ou le support EduPocket pour une réinitialisation.',
+              'Compte créé avec un numéro de téléphone ou un identifiant EP-26-XXXX ? Ces comptes n’ont pas de boîte email associée : contactez votre établissement ou le support EduPocket pour une réinitialisation.',
               style: TextStyle(fontSize: 11, color: Colors.black54),
             ),
           ],
@@ -310,9 +364,15 @@ class _AuthScreenState extends State<AuthScreen> {
                     controller: _emailController,
                     decoration: InputDecoration(
                       labelText: _isLogin
-                          ? 'Identifiant EduPocket (ex: EP-26-XXXX) ou Email'
-                          : 'Nom complet ou Email',
-                      hintText: _isLogin ? 'EP-26-XXXX ou contact@...' : 'Ex: Alain MVE',
+                          ? 'Téléphone, Identifiant EP-26-XXXX ou Email'
+                          : 'Téléphone (Gabon), Email ou Nom complet',
+                      hintText: _isLogin
+                          ? '077 12 34 56, EP-26-XXXX ou contact@...'
+                          : 'Ex: 077 12 34 56, contact@... ou Alain MVE',
+                      helperText: _isLogin
+                          ? null
+                          : 'Élève : un numéro gabonais et un mot de passe suffisent (sans SMS).',
+                      helperMaxLines: 2,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),

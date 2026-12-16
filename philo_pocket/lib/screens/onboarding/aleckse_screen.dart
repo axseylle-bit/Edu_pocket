@@ -49,6 +49,27 @@ class AleckseScreen extends StatelessWidget {
                       color: AppColors.primary,
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFDF8EC),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFFC89B3C),
+                        width: 1.2,
+                      ),
+                    ),
+                    child: const Text(
+                      'Assistante IA · PhiloPocket',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 20),
@@ -86,12 +107,12 @@ class AleckseScreen extends StatelessWidget {
                           _buildFeatureItem(
                             icon: Icons.menu_book_outlined,
                             title: 'Explique',
-                            subtitle: 'Clair et simplement',
+                            subtitle: 'Clairement et simplement',
                           ),
                           _buildFeatureItem(
                             icon: Icons.chat_bubble_outline,
                             title: 'Répond',
-                            subtitle: 'À toutes vos questions',
+                            subtitle: 'À vos questions de cours',
                           ),
                           _buildFeatureItem(
                             icon: Icons.trending_up,

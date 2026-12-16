@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/ai_service.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/math_text_formatter.dart';
 
 class TeacherGradingScreen extends StatefulWidget {
   const TeacherGradingScreen({super.key});
@@ -282,7 +283,7 @@ class _TeacherGradingScreenState extends State<TeacherGradingScreen> {
     if (_gradingResult != null) {
       return SingleChildScrollView(
         child: SelectableText(
-          _gradingResult!,
+          MathTextFormatter.format(_gradingResult!),
           style: const TextStyle(fontSize: 15, height: 1.5),
         ),
       );

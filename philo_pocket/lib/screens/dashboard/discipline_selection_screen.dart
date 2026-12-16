@@ -62,6 +62,26 @@ class _DisciplineSelectionScreenState
     _initializedFromProfile = true;
   }
 
+  @override
+  void didUpdateWidget(covariant DisciplineSelectionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialTab != oldWidget.initialTab &&
+        widget.initialTab != null &&
+        widget.initialTab! >= 0 &&
+        widget.initialTab! <= 1) {
+      _selectedStreamIndex = widget.initialTab!;
+      if (widget.showDoorsFirst == null && !widget.isOnboarding) {
+        _showingDoors = false;
+      }
+    }
+    if (widget.showDoorsFirst != oldWidget.showDoorsFirst ||
+        widget.isOnboarding != oldWidget.isOnboarding) {
+      _showingDoors = widget.isOnboarding ||
+          (widget.showDoorsFirst ??
+              (widget.initialTab == null && !_studentState.hasConfiguredProfile));
+    }
+  }
+
   void _syncFromStudentState(StudentState state) {
     if (widget.initialTab == null && state.hasConfiguredProfile) {
       _selectedStreamIndex = state.isTechnicalStream ? 1 : 0;
@@ -69,7 +89,10 @@ class _DisciplineSelectionScreenState
     if (state.isTechnicalStream) {
       _selectedTechSector = state.recommendedTechSector;
     }
-    if (widget.showDoorsFirst == null && !widget.isOnboarding && !state.hasConfiguredProfile) {
+    if (widget.showDoorsFirst == null &&
+        widget.initialTab == null &&
+        !widget.isOnboarding &&
+        !state.hasConfiguredProfile) {
       _showingDoors = true;
     }
   }
@@ -518,13 +541,14 @@ class _DisciplineSelectionScreenState
       const _GeneralPoleSpec(
         id: 'litterature',
         title: 'Pôle Littérature',
-        subtitle: 'Français + Anglais + Espagnol + Allemand',
+        subtitle: 'Français · LV (Chinois, Arabe)\nFang, Punu, Myènè',
         icon: Icons.menu_book_rounded,
         color: AppColors.poleLitterature,
-        badgeText: 'Séries A · 2 500 F / mois',
-        filiere: 'Français + Anglais + Espagnol + Allemand',
+        badgeText: 'Séries A & Collège · 2 500 F / mois',
+        filiere:
+            'Français + Anglais, Espagnol, Allemand, Chinois, Arabe + Fang, Punu, Myènè',
         description:
-            'Maîtrise de la langue française, commentaire composé, dissertation littéraire et cours complets de langues vivantes pour réussir les séries A.',
+            'Maîtrise de la langue française, langues vivantes étrangères (Anglais, Espagnol, Allemand, Chinois, Arabe) et langues nationales du Gabon (Fang, Punu, Myènè) pour réussir les séries A et le collège.',
         etablissements:
             'Lycée Léon Mba, Lycée Paul Indjendjet Gondjout, lycées du Gabon',
       ),

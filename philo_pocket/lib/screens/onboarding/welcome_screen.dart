@@ -191,7 +191,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           child: Semantics(
                             image: true,
                             label:
-                                'ALECKSE, professeure virtuelle de philosophie',
+                                'ALECKSE, assistante IA et professeure virtuelle de philosophie',
                             child: Center(
                               child: AspectRatio(
                                 aspectRatio: 1,

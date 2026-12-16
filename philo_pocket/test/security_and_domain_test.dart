@@ -3,6 +3,7 @@ import 'package:philo_pocket/core/models/orientation_profile.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
 import 'package:philo_pocket/core/router/app_router.dart';
+import 'package:philo_pocket/core/services/ai_service.dart';
 import 'package:philo_pocket/core/services/course_cache_service.dart';
 import 'package:philo_pocket/core/services/orientation_service.dart';
 import 'package:philo_pocket/core/services/supabase_service.dart';
@@ -17,6 +18,69 @@ void main() {
       expect(
         SupabaseService.formatEmailEduPocket(' ep-26-4812 '),
         equals('ep-26-4812@edupocket.internal'),
+      );
+      expect(SupabaseService.isEduPocketId('EP-26-4812'), isTrue);
+      expect(SupabaseService.isEduPocketId(' ep-26-4812 '), isTrue);
+      expect(SupabaseService.isEduPocketId('077 12 34 56'), isFalse);
+    });
+
+    test('normalizeGabonPhone et formatEmailGabonPhone unifient toutes les saisies gabonaises', () {
+      const variants = [
+        '077 12 34 56',
+        '077-12-34-56',
+        '077.12.34.56',
+        '77 12 34 56',
+        '+241 77 12 34 56',
+        '+241 077 12 34 56',
+        '00241 077 12 34 56',
+        '24177123456',
+      ];
+      for (final variant in variants) {
+        expect(
+          SupabaseService.normalizeGabonPhone(variant),
+          equals('+24177123456'),
+          reason: 'Échec sur la variante "$variant"',
+        );
+        expect(
+          SupabaseService.formatEmailGabonPhone(variant),
+          equals('tel-24177123456@edupocket.internal'),
+        );
+      }
+
+      // Opérateurs Airtel, Moov Africa / Gabon Telecom et fixe
+      expect(SupabaseService.normalizeGabonPhone('074 00 11 22'), '+24174001122');
+      expect(SupabaseService.normalizeGabonPhone('076 99 88 77'), '+24176998877');
+      expect(SupabaseService.normalizeGabonPhone('060 11 22 33'), '+24160112233');
+      expect(SupabaseService.normalizeGabonPhone('062 11 22 33'), '+24162112233');
+      expect(SupabaseService.normalizeGabonPhone('065 11 22 33'), '+24165112233');
+      expect(SupabaseService.normalizeGabonPhone('066 11 22 33'), '+24166112233');
+      expect(SupabaseService.normalizeGabonPhone('011 72 10 00'), '+24111721000');
+
+      // Rejet des numéros invalides ou hors Gabon
+      expect(SupabaseService.normalizeGabonPhone('099 12 34 56'), isNull);
+      expect(SupabaseService.normalizeGabonPhone('+33 6 12 34 56 78'), isNull);
+      expect(SupabaseService.normalizeGabonPhone('077 12 34'), isNull);
+      expect(SupabaseService.normalizeGabonPhone('Alain MVE'), isNull);
+      expect(SupabaseService.normalizeGabonPhone('EP-26-4812'), isNull);
+
+      // Détection des saisies ressemblant à un numéro mal formé
+      expect(SupabaseService.looksLikePhoneInput('099 12 34'), isTrue);
+      expect(SupabaseService.looksLikePhoneInput('Alain MVE'), isFalse);
+      expect(SupabaseService.looksLikePhoneInput('EP-26-4812'), isFalse);
+      expect(SupabaseService.looksLikePhoneInput('contact@edupocket.ga'), isFalse);
+
+      // Affichage public masquant le domaine technique interne
+      expect(
+        SupabaseService.formatPublicIdentifier('tel-24177123456@edupocket.internal'),
+        equals('077 12 34 56'),
+      );
+      expect(
+        SupabaseService.formatPublicIdentifier('ep-26-4812@edupocket.internal'),
+        equals('EP-26-4812'),
+      );
+      expect(
+        SupabaseService.formatPublicIdentifier('eleve@gmail.com'),
+        equals('eleve@gmail.com'),
       );
     });
 
@@ -220,6 +284,23 @@ Sujet Bac C
         ),
         isNull,
       );
+    });
+
+    test('AiService inclut les garde-fous de transparence IA, zéro hallucination et hors-programme',
+        () async {
+      final ai = AiService();
+      await ai.init(null, null, discipline: 'philo');
+      final instruction = ai.debugSystemInstruction;
+
+      expect(instruction, contains('TRANSPARENCE IA'));
+      expect(instruction, contains('RIGUEUR DOCUMENTAIRE'));
+      expect(instruction, contains("N'invente JAMAIS de citation"));
+      expect(instruction, contains('GARDE-FOU HORS-PROGRAMME'));
+
+      await ai.initRituelSoir(studentNiveau: 'Tle', studentSerie: 'A');
+      final rituelInstruction = ai.debugSystemInstruction;
+      expect(rituelInstruction, contains('TRANSPARENCE IA'));
+      expect(rituelInstruction, contains('assistante IA pédagogique'));
     });
   });
 }

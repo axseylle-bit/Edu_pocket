@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/utils/math_text_formatter.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 
 class RituelDuSoirScreen extends ConsumerStatefulWidget {
@@ -864,14 +866,37 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
               ),
               const SizedBox(height: 6),
             ],
-            Text(
-              text,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                height: 1.45,
+            if (isMe)
+              Text(
+                text,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  height: 1.45,
+                ),
+              )
+            else
+              MarkdownBody(
+                data: MathTextFormatter.format(text),
+                selectable: true,
+                styleSheet: MarkdownStyleSheet(
+                  p: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    height: 1.45,
+                  ),
+                  strong: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  listBullet: const TextStyle(color: Colors.amber),
+                  horizontalRuleDecoration: const BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: Colors.white24, width: 1),
+                    ),
+                  ),
+                ),
               ),
-            ),
           ],
         ),
       ),

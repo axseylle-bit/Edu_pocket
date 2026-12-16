@@ -467,6 +467,11 @@ class StudentNotifier extends StateNotifier<StudentState> {
         'anglais',
         'espagnol',
         'allemand',
+        'chinois',
+        'arabe',
+        'fang',
+        'punu',
+        'myene',
       ];
     }
     return const [
@@ -477,6 +482,11 @@ class StudentNotifier extends StateNotifier<StudentState> {
       'anglais',
       'espagnol',
       'allemand',
+      'chinois',
+      'arabe',
+      'fang',
+      'punu',
+      'myene',
     ];
   }
 
@@ -590,6 +600,17 @@ class StudentNotifier extends StateNotifier<StudentState> {
         return ProgrammeOfficiel.getEspagnolNotions(niveau, trimestre);
       case 'allemand':
         return ProgrammeOfficiel.getAllemandNotions(niveau, trimestre);
+      case 'chinois':
+        return ProgrammeOfficiel.getChinoisNotions(niveau, trimestre);
+      case 'arabe':
+        return ProgrammeOfficiel.getArabeNotions(niveau, trimestre);
+      case 'fang':
+        return ProgrammeOfficiel.getFangNotions(niveau, trimestre);
+      case 'punu':
+        return ProgrammeOfficiel.getPunuNotions(niveau, trimestre);
+      case 'myene':
+      case 'myènè':
+        return ProgrammeOfficiel.getMyeneNotions(niveau, trimestre);
       case 'maths':
         return ProgrammeOfficiel.getMathematiquesNotions(niveau, trimestre);
       case 'pc':

@@ -10,6 +10,7 @@ import '../../core/services/ai_service.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/utils/math_text_formatter.dart';
 import 'widgets/philosopher_avatar.dart';
 
 class PhilosopherChatScreen extends ConsumerStatefulWidget {
@@ -168,7 +169,7 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
       await _voice.stop();
       return;
     }
-    final text = _messages[index]['text'] as String;
+    final text = MathTextFormatter.toSpeechText(_messages[index]['text'] as String);
     setState(() => _speakingMessageIndex = index);
     await _voice.speakText(text, onCompleted: () {
       if (mounted) {
@@ -613,7 +614,11 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              message['text'] as String,
+                              isMe
+                                  ? (message['text'] as String)
+                                  : MathTextFormatter.format(
+                                      message['text'] as String,
+                                    ),
                               style: TextStyle(
                                 color: isMe ? Colors.white : AppColors.textDark,
                                 fontSize: 14,

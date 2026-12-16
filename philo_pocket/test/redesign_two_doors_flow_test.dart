@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:philo_pocket/core/models/programmes_officiels.dart';
+import 'package:philo_pocket/core/models/quiz_model.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
+import 'package:philo_pocket/core/services/course_asset_registry.dart';
+import 'package:philo_pocket/core/services/philosopher_catalog_service.dart';
 import 'package:philo_pocket/screens/auth/profile_setup_screen.dart';
 import 'package:philo_pocket/screens/auth/subscription_choice_screen.dart';
+import 'package:philo_pocket/screens/cours/cours_screen.dart';
+import 'package:philo_pocket/screens/cours/course_viewer_screen.dart';
 import 'package:philo_pocket/screens/cours/philo_pocket_screen.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_selection_screen.dart';
 
@@ -389,6 +395,295 @@ void main() {
         );
         expect(find.text('Menuiserie Aluminium'), findsOneWidget);
         expect(tester.takeException(), isNull);
+      },
+    );
+  });
+
+  group('Correctifs Render & Pôle Langues (Chinois, Arabe, Fang, Punu, Myènè)', () {
+    test('Portraits Pythagore, Héraclite et Parménide désactivés (avatarUrl == null)', () {
+      for (final id in ['pythagoras', 'heraclitus', 'parmenides']) {
+        final persona = PhilosopherCatalogService.catalog.firstWhere(
+          (p) => p.id == id,
+        );
+        expect(persona.avatarUrl, isNull, reason: '$id doit utiliser le monogramme éditorial');
+      }
+    });
+
+    testWidgets(
+      '/hub?tab=1 direct et dynamique ouvre Enseignement Technique & Pro sans passer par les Deux Portes',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        // 1. Accès direct avec initialTab: 1 et showDoorsFirst: null
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              home: DisciplineSelectionScreen(
+                initialTab: 1,
+                overrideStudentState: StudentState(),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(find.text('Lycées Techniques & Professionnels'), findsOneWidget);
+        expect(find.text('Choisis ton type d’enseignement'), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        // 2. Passage dynamique de initialTab: 0 vers initialTab: 1 (didUpdateWidget)
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              home: DisciplineSelectionScreen(
+                initialTab: 0,
+                showDoorsFirst: false,
+                overrideStudentState: StudentState(),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('PhiloPocket'), findsOneWidget);
+
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              home: DisciplineSelectionScreen(
+                initialTab: 1,
+                overrideStudentState: StudentState(),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Lycées Techniques & Professionnels'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    test('ProgrammeOfficiel & QuizModelService couvrent Chinois, Arabe, Fang, Punu et Myènè', () {
+      for (final niveau in ['3ème', 'Tle']) {
+        for (var trim = 1; trim <= 3; trim++) {
+          expect(ProgrammeOfficiel.getChinoisNotions(niveau, trim), isNotEmpty);
+          expect(ProgrammeOfficiel.getArabeNotions(niveau, trim), isNotEmpty);
+          expect(ProgrammeOfficiel.getFangNotions(niveau, trim), isNotEmpty);
+          expect(ProgrammeOfficiel.getPunuNotions(niveau, trim), isNotEmpty);
+          expect(ProgrammeOfficiel.getMyeneNotions(niveau, trim), isNotEmpty);
+        }
+      }
+
+      final cases = <String, String>{
+        'chinois': 'Système Pinyin, les 4 tons et radicaux essentiels des Hanzi',
+        'arabe': 'La phrase nominale (المبتدأ والخبر) et l\'accord de l\'épithète',
+        'fang': 'L\'épopée du Mvett : structure poétique, héros et vision du monde',
+        'punu': 'Patrimoine culturel : symbolique des masques blancs (Okuyi / Mukudj)',
+        'myene': 'Écriture RAG et tonalité de l\'omyènè (Mpongwè, Orungu, Nkomi, Galoa, Adyumba, Enenga)',
+      };
+
+      cases.forEach((expectedDisc, notion) {
+        expect(QuizModelService.inferDiscipline(notion), expectedDisc);
+        final questions = QuizModelService.getQuestionsForNotion(
+          notion,
+          discipline: expectedDisc,
+        );
+        expect(questions, isNotEmpty);
+        expect(questions, isNot(equals(QuizModelService.defaultPhiloQuestions)));
+        expect(questions, isNot(equals(QuizModelService.defaultMathQuestions)));
+      });
+    });
+
+    testWidgets(
+      'CoursScreen affiche les 9 disciplines du Pôle Littérature & Langues sans overflow à 390px',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              home: CoursScreen(
+                initialPole: 'litterature',
+                initialDiscipline: 'fang',
+                initialNiveau: '3ème',
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('Pôle Littéraire · Fang'), findsOneWidget);
+        expect(find.text('🇨🇳 Chinois'), findsOneWidget);
+        expect(find.text('🕌 Arabe'), findsOneWidget);
+        expect(find.text('🇬🇦 Fang'), findsOneWidget);
+        expect(find.text('🇬🇦 Punu'), findsOneWidget);
+        expect(find.text('🇬🇦 Myènè'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        Future<void> scrollDownToChapters() async {
+          await tester.drag(find.byType(ListView).first, const Offset(0, -650));
+          await tester.pumpAndSettle();
+        }
+
+        Future<void> scrollUpToTabs() async {
+          await tester.drag(find.byType(ListView).first, const Offset(0, 650));
+          await tester.pumpAndSettle();
+        }
+
+        await scrollDownToChapters();
+        expect(find.textContaining('Mbolo'), findsWidgets);
+        expect(tester.takeException(), isNull);
+        await scrollUpToTabs();
+
+        await tester.tap(find.text('🇨🇳 Chinois'));
+        await tester.pumpAndSettle();
+        await scrollDownToChapters();
+        expect(find.textContaining('Pinyin'), findsWidgets);
+        expect(tester.takeException(), isNull);
+        await scrollUpToTabs();
+
+        await tester.tap(find.text('🕌 Arabe'));
+        await tester.pumpAndSettle();
+        await scrollDownToChapters();
+        expect(find.textContaining('alphabet arabe'), findsWidgets);
+        expect(tester.takeException(), isNull);
+        await scrollUpToTabs();
+
+        await tester.tap(find.text('🇬🇦 Punu'));
+        await tester.pumpAndSettle();
+        await scrollDownToChapters();
+        expect(find.textContaining('Yipunu'), findsWidgets);
+        expect(tester.takeException(), isNull);
+        await scrollUpToTabs();
+
+        await tester.tap(find.text('🇬🇦 Myènè'));
+        await tester.pumpAndSettle();
+        await scrollDownToChapters();
+        expect(find.textContaining('Omyènè'), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'Carte Pôle Littérature mentionne les nouvelles langues sans débordement à 390px',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              home: DisciplineSelectionScreen(
+                initialTab: 0,
+                showDoorsFirst: false,
+                overrideStudentState: StudentState(
+                  niveau: 'Tle',
+                  serie: 'A1',
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Pôle Littérature'), findsOneWidget);
+        expect(find.textContaining('Chinois, Arabe'), findsOneWidget);
+        expect(find.textContaining('Fang, Punu, Myènè'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    test('CourseAssetRegistry renvoie placeholder pour les 8 langues sans collision avec Philo/Sciences', () {
+      const languages = [
+        'anglais',
+        'espagnol',
+        'allemand',
+        'chinois',
+        'arabe',
+        'fang',
+        'punu',
+        'myene',
+      ];
+      const trickyNotions = [
+        'Culture, nature, histoire et tradition locale',
+        'Les médias numériques, liberté et société contemporaine',
+        'Patrimoine culturel : symbolique des masques blancs',
+      ];
+
+      for (final lang in languages) {
+        for (final niveau in ['3ème', 'Tle']) {
+          for (final notion in trickyNotions) {
+            expect(
+              CourseAssetRegistry.resolveAssetPath(
+                notion,
+                niveau: niveau,
+                discipline: lang,
+              ),
+              CourseAssetRegistry.placeholder,
+              reason: '$lang ($niveau) ne doit jamais résoudre vers Philo/Sciences pour "$notion"',
+            );
+          }
+        }
+      }
+    });
+
+    test('QuizModelService couvre Français, Anglais, Espagnol et Allemand sans repli Philosophie', () {
+      final cases = <String, String>{
+        'francais': 'Grammaire : les types de phrases et les formes',
+        'anglais': 'Present Tenses: Simple Present vs Present Continuous',
+        'espagnol': 'La distinción fundamental entre Ser y Estar',
+        'allemand': 'Grammatik : Der Akkusativ und Wechselpräpositionen',
+      };
+
+      cases.forEach((expectedDisc, notion) {
+        expect(QuizModelService.inferDiscipline(notion), expectedDisc);
+        final withExplicit = QuizModelService.getQuestionsForNotion(
+          notion,
+          discipline: expectedDisc,
+        );
+        expect(withExplicit, isNotEmpty);
+        expect(withExplicit, isNot(equals(QuizModelService.defaultPhiloQuestions)));
+        expect(withExplicit, isNot(equals(QuizModelService.defaultMathQuestions)));
+
+        final fallbackOnly = QuizModelService.getQuestionsForNotion(
+          'Chapitre générique de révision',
+          discipline: expectedDisc,
+        );
+        expect(fallbackOnly, isNotEmpty);
+        expect(fallbackOnly, isNot(equals(QuizModelService.defaultPhiloQuestions)));
+      });
+    });
+
+    testWidgets(
+      'CourseViewerScreen affiche un bandeau "Cours en préparation" sans habillage PhiloPocket sur les langues',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        for (final entry in <String, String>{
+          'fang': 'L\'épopée du Mvett : structure poétique, héros et vision du monde',
+          'anglais': 'Present Tenses: Simple Present vs Present Continuous',
+        }.entries) {
+          await tester.pumpWidget(
+            ProviderScope(
+              child: MaterialApp(
+                home: CourseViewerScreen(
+                  notion: entry.value,
+                  discipline: entry.key,
+                  niveau: 'Tle',
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          expect(find.textContaining('Cours en préparation'), findsWidgets);
+          expect(find.textContaining('Philo Pocket'), findsNothing);
+          expect(find.textContaining('Palier Aristote'), findsNothing);
+          expect(find.textContaining('Palier Socrate'), findsNothing);
+          expect(tester.takeException(), isNull);
+        }
       },
     );
   });

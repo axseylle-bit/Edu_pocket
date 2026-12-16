@@ -3,6 +3,16 @@
 
 class CourseAssetRegistry {
   static const String placeholder = 'assets/courses/placeholder.md';
+  static const Set<String> _languageDisciplines = {
+    'anglais',
+    'espagnol',
+    'allemand',
+    'chinois',
+    'arabe',
+    'fang',
+    'punu',
+    'myene',
+  };
 
     static const Map<String, String> courseAssets = {
     // --- FRANÇAIS 6E (COURS RÉDIGÉS APC) ---
@@ -1870,8 +1880,9 @@ class CourseAssetRegistry {
   static String resolveAssetPath(String notion, {String niveau = '', String? discipline}) {
     final normalized = notion.trim().toLowerCase();
     final lvl = niveau.trim().toLowerCase();
+    final normalizedDisc = discipline?.trim().toLowerCase() ?? '';
 
-    if (discipline?.toLowerCase() == 'francais' || discipline?.toLowerCase() == 'français') {
+    if (normalizedDisc == 'francais' || normalizedDisc == 'français') {
       // 1. Vérification prioritaire si un cours rédigé spécifique existe
       if (courseAssets.containsKey(normalized)) {
         return courseAssets[normalized]!;
@@ -1894,6 +1905,13 @@ class CourseAssetRegistry {
       if (progression != null) {
         return 'assets/ipn/francais/progression_$progression.md';
       }
+    }
+
+    // Garde hermétique pour les langues vivantes & nationales :
+    // correspondance exacte uniquement, sinon repli immédiat vers placeholder.md
+    // pour éviter toute collision avec la Philosophie ou les Sciences.
+    if (_languageDisciplines.contains(normalizedDisc)) {
+      return courseAssets[normalized] ?? placeholder;
     }
 
     // Désambiguïsations prioritaires de niveau (ex: Collège 3ème vs 4ème vs 5ème)
@@ -1922,13 +1940,14 @@ class CourseAssetRegistry {
       return courseAssets["son"] ?? placeholder;
     }
 
-    final isPhiloRequest = (discipline?.toLowerCase().contains('philo') ?? false) ||
-        lvl == '1ère' ||
-        lvl == '1ere' ||
-        lvl == 'tle' ||
-        lvl.contains('terminale') ||
-        lvl.contains('première') ||
-        lvl.contains('premiere');
+    final isPhiloRequest = normalizedDisc.contains('philo') ||
+        (normalizedDisc.isEmpty &&
+            (lvl == '1ère' ||
+                lvl == '1ere' ||
+                lvl == 'tle' ||
+                lvl.contains('terminale') ||
+                lvl.contains('première') ||
+                lvl.contains('premiere')));
 
     // 1. Correspondance exacte
     String matchingKey = courseAssets.keys.firstWhere(

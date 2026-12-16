@@ -61,7 +61,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final name = service.currentUser?.userMetadata?['nom'] ?? 'Élève';
-    final email = service.currentUser?.email ?? 'Compte non connecté';
+    final email = SupabaseService.formatPublicIdentifier(
+      service.currentUser?.email,
+    );
     final studentState = ref.watch(studentProvider);
     if (!_locationInitialized && !studentState.isLoading) {
       _locationInitialized = true;

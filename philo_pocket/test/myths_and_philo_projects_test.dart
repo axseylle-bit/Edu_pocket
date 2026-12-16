@@ -6,6 +6,7 @@ import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/services/myth_narrator_service.dart';
 import 'package:philo_pocket/core/services/philo_myth_service.dart';
 import 'package:philo_pocket/core/services/philo_science_project_service.dart';
+import 'package:philo_pocket/screens/chat/aleckse_chat_screen.dart';
 import 'package:philo_pocket/screens/chat/widgets/aleckse_avatar_widget.dart';
 import 'package:philo_pocket/screens/cours/myth_3d_viewer_screen.dart';
 import 'package:philo_pocket/screens/cours/myths_3d_hub_screen.dart';
@@ -702,19 +703,31 @@ void main() {
   });
 
   group('Avatar Aleckse (Portrait & Animation 2.5D)', () {
-    testWidgets('AleckseScreen et WelcomeScreen affichent le nouveau portrait sans débordement à 360px',
+    testWidgets(
+        'AleckseScreen et WelcomeScreen affichent les textes corrigés et le portrait sans débordement (360px, 390px, 1366px)',
         (tester) async {
-      await tester.binding.setSurfaceSize(const Size(360, 780));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
-      await tester.pumpWidget(
-        const MaterialApp(home: AleckseScreen()),
-      );
-      await tester.pump(const Duration(milliseconds: 120));
+      for (final size in const [
+        Size(360, 780),
+        Size(390, 844),
+        Size(1366, 600),
+      ]) {
+        await tester.binding.setSurfaceSize(size);
+        await tester.pumpWidget(
+          const MaterialApp(home: AleckseScreen()),
+        );
+        await tester.pump(const Duration(milliseconds: 120));
 
-      expect(find.byType(AleckseAvatarWidget), findsOneWidget);
-      expect(find.text('Ensemble, cultivons la pensée !'), findsOneWidget);
+        expect(find.byType(AleckseAvatarWidget), findsOneWidget);
+        expect(find.text('Assistante IA · PhiloPocket'), findsOneWidget);
+        expect(find.text('Clairement et simplement'), findsOneWidget);
+        expect(find.text('À vos questions de cours'), findsOneWidget);
+        expect(find.text('Ensemble, cultivons la pensée !'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
 
+      await tester.binding.setSurfaceSize(const Size(390, 844));
       await tester.pumpWidget(
         const MaterialApp(home: WelcomeScreen()),
       );
@@ -722,6 +735,38 @@ void main() {
 
       expect(find.text('Bienvenue !'), findsOneWidget);
       expect(find.byType(Image), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'AleckseChatScreen affiche le rappel de transparence IA sans débordement à 390px et 1366px',
+        (tester) async {
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      for (final size in const [
+        Size(390, 844),
+        Size(1366, 600),
+      ]) {
+        await tester.binding.setSurfaceSize(size);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: AleckseChatScreen(
+              narratorService: MythNarratorService(engine: _FakeMythTtsEngine()),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 120));
+
+        expect(find.byType(AleckseAvatarWidget), findsOneWidget);
+        expect(find.byType(AleckseMiniAvatar), findsOneWidget);
+        expect(
+          find.text(
+            'Assistante IA pédagogique · Vérifie toujours les notions clés dans ton cours officiel IPN.',
+          ),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      }
     });
 
     testWidgets('AleckseAvatarWidget rend les états repos, réflexion et parole',
