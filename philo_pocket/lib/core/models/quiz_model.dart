@@ -378,16 +378,24 @@ class QuizModelService {
   static List<QuizQuestion> getQuestionsForNotion(String? notion, {String? discipline}) {
     final effectiveDiscipline = inferDiscipline(notion, explicitDiscipline: discipline);
 
+    final hasExplicitDiscipline = discipline != null &&
+        discipline.trim().isNotEmpty &&
+        discipline.trim().toLowerCase() != 'all';
+
     if (notion != null && notion.trim().isNotEmpty) {
-      // 1. Recherche par clé exacte
-      if (quizzesByNotion.containsKey(notion)) {
+      // 1. Recherche par clé exacte (respecte la discipline explicite)
+      if (quizzesByNotion.containsKey(notion) &&
+          (!hasExplicitDiscipline ||
+              inferDiscipline(notion) == effectiveDiscipline)) {
         return quizzesByNotion[notion]!;
       }
 
-      // 2. Recherche par normalisation
+      // 2. Recherche par normalisation (respecte la discipline explicite)
       final normNotion = _normalize(notion);
       for (final entry in quizzesByNotion.entries) {
-        if (_normalize(entry.key) == normNotion) {
+        if (_normalize(entry.key) == normNotion &&
+            (!hasExplicitDiscipline ||
+                inferDiscipline(entry.key) == effectiveDiscipline)) {
           return entry.value;
         }
       }
@@ -546,8 +554,11 @@ class QuizModelService {
       case 'myene':
         return defaultMyeneQuestions;
       case 'philo':
-      default:
         return defaultPhiloQuestions;
+      default:
+        // Une discipline sans banque de quiz dédiée ne doit jamais basculer
+        // sur la Philosophie par défaut.
+        return const [];
     }
   }
 

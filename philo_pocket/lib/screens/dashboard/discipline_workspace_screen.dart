@@ -1,0 +1,446 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../../core/providers/student_provider.dart';
+
+class DisciplineWorkspaceScreen extends ConsumerWidget {
+  final String disciplineId;
+  final String? poleId;
+  final String? label;
+
+  const DisciplineWorkspaceScreen({
+    super.key,
+    required this.disciplineId,
+    this.poleId,
+    this.label,
+  });
+
+  bool get isPole => const {
+        'science',
+        'litterature',
+        'economie',
+        'arts_sport',
+      }.contains(disciplineId);
+
+  bool get isTechnique =>
+      (poleId ?? '').toLowerCase() == 'technique' ||
+      _techFiliereIds.contains(disciplineId.toLowerCase());
+
+  String get title {
+    if (label != null && label!.trim().isNotEmpty) return label!;
+    return _catalog[disciplineId]?.title ?? 'Espace ${_pretty(disciplineId)}';
+  }
+
+  String get subtitle => isPole
+      ? 'Choisis une discipline pour ouvrir son espace dédié.'
+      : isTechnique
+          ? 'Espace spécialisé de la voie Technique & Professionnelle.'
+          : 'Un espace dédié pour apprendre, progresser et réviser.';
+
+  Color get accent => isTechnique
+      ? AppColors.techBlueprintDark
+      : (_catalog[disciplineId]?.color ?? AppColors.primary);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final student = ref.watch(studentProvider);
+    final children = _catalog[disciplineId]?.children ?? const <String>[];
+    final discipline = _catalog[disciplineId] ??
+        _DisciplineDefinition(
+          id: disciplineId,
+          title: title,
+          icon: isTechnique
+              ? Icons.precision_manufacturing_rounded
+              : Icons.school_rounded,
+          color: accent,
+          pole: poleId ?? (isTechnique ? 'technique' : 'general'),
+        );
+
+    final hasCourses = _hasCourse(discipline.id);
+    final hasProgramme = _hasProgrammeOnly(discipline.id);
+    final hasProgression = _hasProgression(discipline.id, isTechnique);
+    final hasResources = isTechnique || discipline.id == 'philo';
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F7F3),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: AppColors.textDark,
+        title: Text(title),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          _buildHeader(discipline),
+          const SizedBox(height: 20),
+          if (children.isNotEmpty) ...[
+            const _SectionLabel('DISCIPLINES DE CET ESPACE'),
+            const SizedBox(height: 10),
+            ...children.map((id) => _buildDisciplineTile(context, id)),
+            const SizedBox(height: 18),
+          ],
+          if (!isPole) ...[
+            const _SectionLabel('ESPACES DE TRAVAIL'),
+            const SizedBox(height: 10),
+            _buildSpaceTile(
+              context,
+              icon: Icons.menu_book_rounded,
+              title: 'Espace cours',
+              description: hasCourses
+                  ? 'Cours, fiches et notions de ${discipline.title}.'
+                  : hasProgramme
+                      ? 'Programme officiel de ${discipline.title} (cours détaillés en préparation).'
+                      : 'Les cours de ${discipline.title} sont en cours de rédaction.',
+              status: hasCourses
+                  ? 'Disponible'
+                  : (hasProgramme ? 'Programme' : 'En préparation'),
+              onTap: (hasCourses || hasProgramme)
+                  ? () => _openCourses(context, discipline, student)
+                  : null,
+            ),
+            _buildSpaceTile(
+              context,
+              icon: Icons.route_rounded,
+              title: 'Espace progression',
+              description:
+                  'Progression officielle et parcours annuel de ${discipline.title}.',
+              status: hasProgression ? 'Disponible' : 'En préparation',
+              onTap: hasProgression
+                  ? () => context.push(
+                        '/ipn?order=${(isTechnique || discipline.pole == 'technique') ? 'technique' : 'general'}',
+                      )
+                  : null,
+            ),
+            _buildSpaceTile(
+              context,
+              icon: Icons.edit_note_rounded,
+              title: 'Espace exercices',
+              description:
+                  'TD, exercices guidés, annales et entraînement progressif.',
+              status: discipline.id == 'philo' ? 'Disponible' : 'En préparation',
+              onTap: discipline.id == 'philo'
+                  ? () => context.push('/td')
+                  : null,
+            ),
+            _buildSpaceTile(
+              context,
+              icon: Icons.folder_copy_outlined,
+              title: 'Espace ressources',
+              description: isTechnique
+                  ? 'Dictionnaires techniques normalisés (CEI, SYSCOHADA, ISO-OSI) et guides.'
+                  : 'Documents, supports pédagogiques et ressources de référence.',
+              status: hasResources ? 'Disponible' : 'En préparation',
+              onTap: hasResources
+                  ? () => context.push(
+                        isTechnique ? '/library?cycle=technique' : '/library',
+                      )
+                  : null,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader(_DisciplineDefinition discipline) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [discipline.color, discipline.color.withValues(alpha: 0.72)],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: discipline.color.withValues(alpha: 0.22),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Icon(discipline.icon, color: Colors.white, size: 30),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  subtitle,
+                  style: const TextStyle(color: Colors.white70, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDisciplineTile(BuildContext context, String id) {
+    final item = _catalog[id]!;
+    return _buildSpaceTile(
+      context,
+      icon: item.icon,
+      title: item.title,
+      description: 'Ouvrir l’espace dédié de ${item.title}.',
+      status: 'Ouvrir',
+      onTap: () => context.push(
+        '/discipline-space?discipline=${item.id}&pole=${item.pole}',
+      ),
+    );
+  }
+
+  Widget _buildSpaceTile(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String description,
+    required String status,
+    VoidCallback? onTap,
+  }) {
+    final enabled = onTap != null;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      elevation: 0,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: AppColors.border.withValues(alpha: 0.8)),
+      ),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        onTap: onTap,
+        leading: CircleAvatar(
+          backgroundColor: accent.withValues(alpha: enabled ? 0.12 : 0.07),
+          foregroundColor: enabled ? accent : AppColors.textMuted,
+          child: Icon(icon),
+        ),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: enabled ? AppColors.textDark : AppColors.textMuted,
+          ),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(description),
+        ),
+        trailing: Chip(
+          label: Text(status, style: const TextStyle(fontSize: 10)),
+          visualDensity: VisualDensity.compact,
+          backgroundColor: enabled
+              ? accent.withValues(alpha: 0.1)
+              : AppColors.border.withValues(alpha: 0.45),
+          side: BorderSide.none,
+        ),
+      ),
+    );
+  }
+
+  void _openCourses(
+    BuildContext context,
+    _DisciplineDefinition discipline,
+    StudentState student,
+  ) {
+    if (discipline.id == 'philo') {
+      context.push('/philo-pocket');
+      return;
+    }
+    final targetNiveau =
+        (!student.isTechnicalStream && student.niveau.trim().isNotEmpty)
+            ? student.niveau.trim()
+            : '3ème';
+    context.push(
+      Uri(
+        path: '/cours',
+        queryParameters: {
+          'discipline': discipline.id,
+          'pole': discipline.pole,
+          'niveau': targetNiveau,
+        },
+      ).toString(),
+    );
+  }
+
+  bool _hasProgression(String id, bool isTech) {
+    if (isTech) return true;
+    return const {
+      'philo',
+      'maths',
+      'pc',
+      'svt',
+      'francais',
+      'ses',
+    }.contains(id);
+  }
+
+  /// Disciplines disposant de vrais cours rédigés consultables.
+  bool _hasCourse(String id) => const {
+        'philo',
+        'maths',
+        'pc',
+        'svt',
+        'francais',
+      }.contains(id);
+
+  /// Disciplines ayant déjà un programme officiel chapitré (mais pas encore
+  /// les leçons Markdown rédigées : chaque chapitre ouvre "En préparation").
+  bool _hasProgrammeOnly(String id) => const {
+        'anglais',
+        'espagnol',
+        'allemand',
+        'chinois',
+        'arabe',
+        'fang',
+        'punu',
+        'myene',
+        'histoire_geo',
+        'ses',
+        'eco_familiale',
+      }.contains(id);
+
+  String _pretty(String value) => value
+      .replaceAll('_', ' ')
+      .split(' ')
+      .map((word) => word.isEmpty ? word : '${word[0].toUpperCase()}${word.substring(1)}')
+      .join(' ');
+}
+
+const _techFiliereIds = <String>{
+  'f1',
+  'f2',
+  'f3',
+  'f4',
+  'g1',
+  'g2',
+  'g3',
+  'sti',
+  'stmg',
+  'stl',
+  'ti',
+  'tga',
+  'tcg',
+  'mva',
+  'bois',
+  'maintenance',
+  'transit',
+  'technique',
+};
+
+class _SectionLabel extends StatelessWidget {
+  final String text;
+
+  const _SectionLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) => Text(
+        text,
+        style: const TextStyle(
+          color: AppColors.textMuted,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.8,
+        ),
+      );
+}
+
+class _DisciplineDefinition {
+  final String id;
+  final String title;
+  final IconData icon;
+  final Color color;
+  final String pole;
+  final List<String> children;
+
+  const _DisciplineDefinition({
+    required this.id,
+    required this.title,
+    required this.icon,
+    required this.color,
+    required this.pole,
+    this.children = const [],
+  });
+}
+
+const _catalog = <String, _DisciplineDefinition>{
+  'science': _DisciplineDefinition(
+    id: 'science',
+    title: 'Pôle Sciences',
+    icon: Icons.science_rounded,
+    color: AppColors.poleSciences,
+    pole: 'science',
+    children: ['maths', 'pc', 'svt'],
+  ),
+  'litterature': _DisciplineDefinition(
+    id: 'litterature',
+    title: 'Pôle Littérature',
+    icon: Icons.menu_book_rounded,
+    color: AppColors.poleLitterature,
+    pole: 'litterature',
+    children: ['francais', 'anglais', 'espagnol', 'allemand', 'chinois', 'arabe', 'fang', 'punu', 'myene'],
+  ),
+  'economie': _DisciplineDefinition(
+    id: 'economie',
+    title: 'Pôle Économique',
+    icon: Icons.trending_up_rounded,
+    color: AppColors.poleEconomie,
+    pole: 'economie',
+    children: ['histoire_geo', 'ses', 'eco_familiale'],
+  ),
+  'arts_sport': _DisciplineDefinition(
+    id: 'arts_sport',
+    title: 'Pôle Arts & Sport',
+    icon: Icons.palette_rounded,
+    color: AppColors.poleArtsSport,
+    pole: 'arts_sport',
+    children: ['eps', 'arts_plastiques', 'musique', 'theatre'],
+  ),
+  'philo': _DisciplineDefinition(
+    id: 'philo',
+    title: 'Philosophie',
+    icon: Icons.psychology_rounded,
+    color: AppColors.flagshipMid,
+    pole: 'philo',
+  ),
+  'maths': _DisciplineDefinition(id: 'maths', title: 'Mathématiques', icon: Icons.calculate_rounded, color: AppColors.poleSciences, pole: 'science'),
+  'pc': _DisciplineDefinition(id: 'pc', title: 'Physique-Chimie', icon: Icons.bolt_rounded, color: AppColors.poleSciences, pole: 'science'),
+  'svt': _DisciplineDefinition(id: 'svt', title: 'SVT', icon: Icons.biotech_rounded, color: AppColors.poleSciences, pole: 'science'),
+  'francais': _DisciplineDefinition(id: 'francais', title: 'Français', icon: Icons.translate_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'anglais': _DisciplineDefinition(id: 'anglais', title: 'Anglais', icon: Icons.language_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'espagnol': _DisciplineDefinition(id: 'espagnol', title: 'Espagnol', icon: Icons.language_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'allemand': _DisciplineDefinition(id: 'allemand', title: 'Allemand', icon: Icons.language_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'chinois': _DisciplineDefinition(id: 'chinois', title: 'Chinois', icon: Icons.language_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'arabe': _DisciplineDefinition(id: 'arabe', title: 'Arabe', icon: Icons.language_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'fang': _DisciplineDefinition(id: 'fang', title: 'Fang', icon: Icons.record_voice_over_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'punu': _DisciplineDefinition(id: 'punu', title: 'Punu', icon: Icons.record_voice_over_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'myene': _DisciplineDefinition(id: 'myene', title: 'Myènè', icon: Icons.record_voice_over_rounded, color: AppColors.poleLitterature, pole: 'litterature'),
+  'histoire_geo': _DisciplineDefinition(id: 'histoire_geo', title: 'Histoire-Géographie', icon: Icons.public_rounded, color: AppColors.poleEconomie, pole: 'economie'),
+  'ses': _DisciplineDefinition(id: 'ses', title: 'Économie / SES', icon: Icons.insights_rounded, color: AppColors.poleEconomie, pole: 'economie'),
+  'eco_familiale': _DisciplineDefinition(id: 'eco_familiale', title: 'Économie familiale', icon: Icons.home_rounded, color: AppColors.poleEconomie, pole: 'economie'),
+  'eps': _DisciplineDefinition(id: 'eps', title: 'EPS', icon: Icons.directions_run_rounded, color: AppColors.poleArtsSport, pole: 'arts_sport'),
+  'arts_plastiques': _DisciplineDefinition(id: 'arts_plastiques', title: 'Arts plastiques', icon: Icons.brush_rounded, color: AppColors.poleArtsSport, pole: 'arts_sport'),
+  'musique': _DisciplineDefinition(id: 'musique', title: 'Musique', icon: Icons.music_note_rounded, color: AppColors.poleArtsSport, pole: 'arts_sport'),
+  'theatre': _DisciplineDefinition(id: 'theatre', title: 'Théâtre', icon: Icons.theater_comedy_rounded, color: AppColors.poleArtsSport, pole: 'arts_sport'),
+};

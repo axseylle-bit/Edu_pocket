@@ -1876,6 +1876,35 @@ class CourseAssetRegistry {
         'assets/cours_rediges/maths/3eme/trimestre_3/semaine_30_integration_et_remediation_palier_6_bilan_annuel_bepc.md',
   };
 
+  static bool _assetMatchesDiscipline(String assetPath, String normalizedDisc) {
+    if (normalizedDisc.isEmpty) return true;
+    if (normalizedDisc.contains('philo')) {
+      return assetPath.startsWith('assets/courses/') ||
+          assetPath.startsWith('assets/methodologie/');
+    }
+    if (normalizedDisc == 'maths' || normalizedDisc.contains('math')) {
+      return assetPath.startsWith('assets/cours_rediges/maths/');
+    }
+    if (normalizedDisc == 'pc' ||
+        normalizedDisc.contains('physique') ||
+        normalizedDisc.contains('chimie')) {
+      return assetPath.startsWith('assets/cours_rediges/physique_chimie/');
+    }
+    if (normalizedDisc == 'svt' ||
+        normalizedDisc.contains('bio') ||
+        normalizedDisc.contains('terre')) {
+      return assetPath.startsWith('assets/cours_rediges/svt/');
+    }
+    if (normalizedDisc == 'francais' || normalizedDisc == 'français') {
+      return assetPath.startsWith('assets/cours_rediges/francais/') ||
+          assetPath.startsWith('assets/ipn/francais/');
+    }
+    // Toute autre discipline explicite (Histoire-Géo, SES, Éco familiale,
+    // Arts & Sport, filières techniques...) ne doit jamais résoudre vers
+    // un cours de Philosophie ou d'une autre matière.
+    return false;
+  }
+
   /// Résolution intelligente et tolérante du chemin d'accès au cours
   static String resolveAssetPath(String notion, {String niveau = '', String? discipline}) {
     final normalized = notion.trim().toLowerCase();
@@ -1884,10 +1913,12 @@ class CourseAssetRegistry {
 
     if (normalizedDisc == 'francais' || normalizedDisc == 'français') {
       // 1. Vérification prioritaire si un cours rédigé spécifique existe
-      if (courseAssets.containsKey(normalized)) {
-        return courseAssets[normalized]!;
+      final exactFr = courseAssets[normalized];
+      if (exactFr != null && _assetMatchesDiscipline(exactFr, 'francais')) {
+        return exactFr;
       }
       for (final entry in courseAssets.entries) {
+        if (!_assetMatchesDiscipline(entry.value, 'francais')) continue;
         if (entry.key.toLowerCase() == normalized ||
             (normalized.contains('types de phrases') && entry.key.contains('types de phrases'))) {
           return entry.value;
@@ -1905,39 +1936,20 @@ class CourseAssetRegistry {
       if (progression != null) {
         return 'assets/ipn/francais/progression_$progression.md';
       }
+      return placeholder;
     }
 
     // Garde hermétique pour les langues vivantes & nationales :
     // correspondance exacte uniquement, sinon repli immédiat vers placeholder.md
     // pour éviter toute collision avec la Philosophie ou les Sciences.
     if (_languageDisciplines.contains(normalizedDisc)) {
-      return courseAssets[normalized] ?? placeholder;
-    }
-
-    // Désambiguïsations prioritaires de niveau (ex: Collège 3ème vs 4ème vs 5ème)
-    if (normalized == "angles (partie b)") {
-      if (lvl.contains('3')) return courseAssets["angles (partie b) (3ème)"] ?? placeholder;
-      return courseAssets["angles (partie b) (4ème)"] ?? placeholder;
-    }
-    if (normalized == "symétries et translations (partie a)" || normalized == "symetries et translations (partie a)") {
-      if (lvl.contains('3')) return courseAssets["symétries et translations (partie a) (3ème)"] ?? placeholder;
-      return courseAssets["symétries et translations (partie a) (4ème)"] ?? placeholder;
-    }
-    if (normalized == "mouvement d'un solide" ||
-        normalized == "mouvement d un solide" ||
-        normalized == "le mouvement d'un solide" ||
-        normalized == "le mouvement d un solide") {
-      if (lvl.contains('5')) return courseAssets["mouvement d'un solide (5ème)"] ?? placeholder;
-      return courseAssets["le mouvement d'un solide"] ?? placeholder;
-    }
-    if (normalized.contains("réactions chimiques") || normalized.contains("reactions chimiques")) {
-      if (lvl.contains('3')) return courseAssets["étude de quelques réactions chimiques (3ème)"] ?? placeholder;
-      return courseAssets["étude de quelques réactions chimiques"] ?? placeholder;
-    }
-    if (normalized == "le son" || normalized == "son") {
-      if (lvl.contains('3')) return courseAssets["le son (3ème)"] ?? placeholder;
-      if (lvl.contains('4')) return courseAssets["le son (4ème)"] ?? placeholder;
-      return courseAssets["son"] ?? placeholder;
+      final exactLang = courseAssets[normalized];
+      if (exactLang != null &&
+          !exactLang.startsWith('assets/courses/') &&
+          !exactLang.startsWith('assets/methodologie/')) {
+        return exactLang;
+      }
+      return placeholder;
     }
 
     final isPhiloRequest = normalizedDisc.contains('philo') ||
@@ -1949,9 +1961,41 @@ class CourseAssetRegistry {
                 lvl.contains('première') ||
                 lvl.contains('premiere')));
 
-    // 1. Correspondance exacte
+    // Désambiguïsations prioritaires de niveau (ex: Collège 3ème vs 4ème vs 5ème)
+    if (normalizedDisc.isEmpty || normalizedDisc == 'maths') {
+      if (normalized == "angles (partie b)") {
+        if (lvl.contains('3')) return courseAssets["angles (partie b) (3ème)"] ?? placeholder;
+        return courseAssets["angles (partie b) (4ème)"] ?? placeholder;
+      }
+      if (normalized == "symétries et translations (partie a)" || normalized == "symetries et translations (partie a)") {
+        if (lvl.contains('3')) return courseAssets["symétries et translations (partie a) (3ème)"] ?? placeholder;
+        return courseAssets["symétries et translations (partie a) (4ème)"] ?? placeholder;
+      }
+    }
+    if (normalizedDisc.isEmpty || normalizedDisc == 'pc') {
+      if (normalized == "mouvement d'un solide" ||
+          normalized == "mouvement d un solide" ||
+          normalized == "le mouvement d'un solide" ||
+          normalized == "le mouvement d un solide") {
+        if (lvl.contains('5')) return courseAssets["mouvement d'un solide (5ème)"] ?? placeholder;
+        return courseAssets["le mouvement d'un solide"] ?? placeholder;
+      }
+      if (normalized.contains("réactions chimiques") || normalized.contains("reactions chimiques")) {
+        if (lvl.contains('3')) return courseAssets["étude de quelques réactions chimiques (3ème)"] ?? placeholder;
+        return courseAssets["étude de quelques réactions chimiques"] ?? placeholder;
+      }
+      if (normalized == "le son" || normalized == "son") {
+        if (lvl.contains('3')) return courseAssets["le son (3ème)"] ?? placeholder;
+        if (lvl.contains('4')) return courseAssets["le son (4ème)"] ?? placeholder;
+        return courseAssets["son"] ?? placeholder;
+      }
+    }
+
+    // 1. Correspondance exacte respectant strictement la discipline demandée
     String matchingKey = courseAssets.keys.firstWhere(
-      (key) => key.toLowerCase() == normalized,
+      (key) =>
+          key.toLowerCase() == normalized &&
+          _assetMatchesDiscipline(courseAssets[key] ?? '', normalizedDisc),
       orElse: () => '',
     );
 
@@ -1963,6 +2007,9 @@ class CourseAssetRegistry {
           // Interdire l'inclusion partielle sur des clés trop courtes (ex: 'son' dans 'la foi et la raison')
           if (kLower.length < 6) return false;
           final assetPath = courseAssets[key] ?? '';
+          if (!_assetMatchesDiscipline(assetPath, normalizedDisc)) {
+            return false;
+          }
           if (isPhiloRequest &&
               !assetPath.startsWith('assets/courses/') &&
               !assetPath.startsWith('assets/methodologie/')) {

@@ -186,15 +186,74 @@ class _QuizScreenState extends State<QuizScreen> {
     return Colors.grey.shade300;
   }
 
+  String _quizTitle() {
+    if (widget.notion != null && widget.notion!.trim().isNotEmpty) {
+      return widget.notion!;
+    }
+    switch ((widget.discipline ?? '').trim().toLowerCase()) {
+      case 'maths':
+        return 'Quiz de Mathématiques';
+      case 'pc':
+        return 'Quiz de Physique-Chimie';
+      case 'svt':
+        return 'Quiz de S.V.T.';
+      case 'francais':
+        return 'Quiz de Français';
+      case 'philo':
+        return 'Quiz de Philosophie';
+      case '':
+        return 'Quiz EduPocket';
+      default:
+        return 'Quiz · ${widget.discipline!.toUpperCase()}';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final questions = _getQuestions();
 
     if (questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Quiz')),
-        body: const Center(
-            child: Text('Aucun quiz disponible pour cette notion.')),
+        appBar: AppBar(title: Text(_quizTitle())),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.hourglass_top_rounded,
+                    size: 52, color: Colors.amber.shade700),
+                const SizedBox(height: 16),
+                const Text(
+                  'Quiz en cours de préparation',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Les questions dédiées à cette discipline ne sont pas encore publiées. Tu peux t’entraîner dès maintenant avec ALECKSE !',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.textMuted, height: 1.4),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton.icon(
+                  onPressed: () => context.push(
+                    Uri(
+                      path: '/chat',
+                      queryParameters: {
+                        if (widget.notion != null) 'notion': widget.notion!,
+                        if (widget.discipline != null)
+                          'subject': widget.discipline!,
+                      },
+                    ).toString(),
+                  ),
+                  icon: const Icon(Icons.smart_toy_rounded),
+                  label: const Text('Réviser avec ALECKSE'),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
     }
 
@@ -205,12 +264,7 @@ class _QuizScreenState extends State<QuizScreen> {
         title: Column(
           children: [
             Text(
-              widget.notion ??
-                  (widget.discipline == 'maths'
-                      ? 'Quiz de Mathématiques'
-                      : (widget.discipline == 'pc'
-                          ? 'Quiz de Physique-Chimie'
-                          : 'Quiz de Philosophie')),
+              _quizTitle(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),

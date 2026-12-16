@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:philo_pocket/core/models/programmes_officiels.dart';
 import 'package:philo_pocket/core/models/quiz_model.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
@@ -14,6 +16,8 @@ import 'package:philo_pocket/screens/cours/cours_screen.dart';
 import 'package:philo_pocket/screens/cours/course_viewer_screen.dart';
 import 'package:philo_pocket/screens/cours/philo_pocket_screen.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_selection_screen.dart';
+import 'package:philo_pocket/screens/dashboard/discipline_workspace_screen.dart';
+import 'package:philo_pocket/screens/quiz/quiz_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -684,6 +688,213 @@ void main() {
           expect(find.textContaining('Palier Socrate'), findsNothing);
           expect(tester.takeException(), isNull);
         }
+      },
+    );
+  });
+
+  group('Isolation stricte des disciplines sans cours (zéro repli Philosophie)', () {
+    test('CourseAssetRegistry et QuizModelService ne basculent jamais vers la Philosophie', () {
+      const noQuizDisciplines = [
+        'eps',
+        'arts_plastiques',
+        'musique',
+        'theatre',
+        'f3',
+        'g2',
+        'stmg',
+        'technique',
+      ];
+      const trickyNotions = [
+        'La production : facteurs de production (travail et capital)',
+        'La liberté et la justice sociale',
+        'L\'histoire et la culture du Gabon',
+        'La démonstration et la logique',
+        'L\'art et la technique',
+      ];
+
+      for (final disc in [...noQuizDisciplines, 'histoire_geo', 'ses', 'eco_familiale']) {
+        for (final notion in trickyNotions) {
+          final path = CourseAssetRegistry.resolveAssetPath(
+            notion,
+            niveau: 'Tle',
+            discipline: disc,
+          );
+          expect(
+            path,
+            CourseAssetRegistry.placeholder,
+            reason: '$disc ne doit jamais résoudre "$notion" vers un cours de Philo',
+          );
+
+          final quiz = QuizModelService.getQuestionsForNotion(
+            notion,
+            discipline: disc,
+          );
+          expect(
+            quiz,
+            isNot(equals(QuizModelService.defaultPhiloQuestions)),
+            reason: '$disc ne doit jamais renvoyer defaultPhiloQuestions',
+          );
+          if (noQuizDisciplines.contains(disc)) {
+            expect(
+              quiz,
+              isEmpty,
+              reason: '$disc sans banque dédiée doit renvoyer un quiz vide',
+            );
+          }
+        }
+      }
+    });
+
+    testWidgets(
+      'CoursScreen sans paramètres ou sur Technique / Arts & Sport ne bascule jamais sur la Philosophie',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        for (final entry in <String, Widget>{
+          'default': const CoursScreen(),
+          'f3': const CoursScreen(initialDiscipline: 'f3', initialPole: 'technique'),
+          'eps': const CoursScreen(initialDiscipline: 'eps', initialPole: 'arts_sport'),
+        }.entries) {
+          await tester.pumpWidget(
+            ProviderScope(
+              child: MaterialApp(
+                key: ValueKey('cours_${entry.key}'),
+                home: entry.value,
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+
+          expect(find.textContaining('Philo Pocket · Vaisseau Amiral Solo'), findsNothing);
+          expect(find.textContaining('Socrate (Gratuit)'), findsNothing);
+          expect(tester.takeException(), isNull);
+        }
+
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('cours_f3_check'),
+              home: CoursScreen(
+                initialDiscipline: 'f3',
+                initialPole: 'technique',
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(find.textContaining('Cours de F3 en préparation'), findsOneWidget);
+        expect(find.text('Progressions IPN'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'DisciplineWorkspaceScreen affiche les états exacts pour Sciences, EPS et F3 à 390px',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        // 1. EPS : pas de cours embarqué -> En préparation sur les 4 espaces
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('workspace_eps'),
+              home: DisciplineWorkspaceScreen(
+                disciplineId: 'eps',
+                poleId: 'arts_sport',
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('EPS'), findsWidgets);
+        expect(find.text('Espace cours'), findsOneWidget);
+        expect(find.text('Disponible'), findsNothing);
+        await tester.scrollUntilVisible(
+          find.text('Espace ressources'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Disponible'), findsNothing);
+        expect(find.text('En préparation'), findsWidgets);
+        expect(tester.takeException(), isNull);
+
+        // 2. Filière technique F3 : Cours En préparation, Progression et Ressources Disponibles
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('workspace_f3'),
+              home: DisciplineWorkspaceScreen(
+                disciplineId: 'f3',
+                poleId: 'technique',
+                label: 'Électrotechnique (F3)',
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Électrotechnique (F3)'), findsWidgets);
+        expect(find.text('Espace cours'), findsOneWidget);
+        expect(find.text('Espace progression'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Espace ressources'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Espace ressources'), findsOneWidget);
+        expect(find.text('Disponible'), findsWidgets);
+        expect(find.text('En préparation'), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'CourseViewerScreen et QuizScreen sur SES / F3 n’affichent jamais Philosophie',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        rootBundle.evict(CourseAssetRegistry.placeholder);
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('viewer_ses'),
+              home: CourseViewerScreen(
+                notion: 'La production : facteurs de production (travail et capital)',
+                discipline: 'ses',
+                niveau: 'Tle',
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('Cours en préparation'), findsWidgets);
+        expect(find.textContaining('Philo Pocket'), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('quiz_f3'),
+              home: QuizScreen(
+                notion: 'Schémas électriques normalisés',
+                discipline: 'f3',
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Quiz en cours de préparation'), findsOneWidget);
+        expect(find.textContaining('Philosophie'), findsNothing);
+        expect(tester.takeException(), isNull);
       },
     );
   });

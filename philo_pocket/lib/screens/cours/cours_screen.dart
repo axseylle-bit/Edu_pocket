@@ -1,7 +1,9 @@
 import '../auth/mobile_money_payment_modal.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/models/programmes_officiels.dart';
+import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/constants/app_colors.dart';
 
@@ -66,8 +68,43 @@ class _CoursScreenState extends State<CoursScreen> {
   void initState() {
     super.initState();
     // Par défaut, si initialDiscipline est spécifié, on l'utilise
-    final initDisc = widget.initialDiscipline?.toLowerCase() ?? '';
-    final initPole = widget.initialPole?.toLowerCase() ?? '';
+    var initDisc = widget.initialDiscipline?.toLowerCase() ?? '';
+    var initPole = widget.initialPole?.toLowerCase() ?? '';
+
+    // L'onglet Cours de la navigation principale crée CoursScreen sans
+    // paramètres. Dans ce cas, utiliser le profil de l'élève au lieu de
+    // retomber systématiquement sur la philosophie.
+    if (initDisc.isEmpty && initPole.isEmpty) {
+      try {
+        final student = ProviderScope.containerOf(
+          context,
+          listen: false,
+        ).read(studentProvider);
+        if (student.isTechnicalStream) {
+          initPole = 'technique';
+          initDisc = student.serie.trim().isNotEmpty
+              ? student.serie.trim().toLowerCase()
+              : 'technique';
+        } else {
+          switch (student.primaryGeneralPole) {
+            case 'science':
+              initPole = 'science';
+              initDisc = 'maths';
+            case 'litterature':
+              initPole = 'litterature';
+              initDisc = 'francais';
+            case 'economie':
+              initPole = 'economie';
+              initDisc = 'histoire_geo';
+            case 'arts_sport':
+              initPole = 'arts_sport';
+              initDisc = 'eps';
+          }
+        }
+      } catch (_) {
+        // CoursScreen reste utilisable dans les tests ou hors ProviderScope.
+      }
+    }
 
     if (initPole.contains('arts_sport') ||
         initDisc == 'eps' ||
@@ -151,6 +188,12 @@ class _CoursScreenState extends State<CoursScreen> {
     } else if (initPole.contains('philo') || initDisc.contains('philo')) {
       _pole = 'philo';
       _discipline = 'philo';
+    } else if (initPole.contains('tech') ||
+        initDisc == 'technique' ||
+        RegExp(r'^(f[1-4]|g[1-3]|stmg|sti|stl|ti|tga|tcg|mva|cet|cap|bois|maintenance|transit)$')
+            .hasMatch(initDisc)) {
+      _pole = 'technique';
+      _discipline = initDisc.isNotEmpty ? initDisc : 'technique';
     } else if (initPole.contains('science') ||
         initDisc.contains('pc') ||
         initDisc.contains('physique') ||
@@ -168,11 +211,16 @@ class _CoursScreenState extends State<CoursScreen> {
       } else {
         _discipline = 'maths';
       }
+    } else if (initDisc.isNotEmpty || initPole.isNotEmpty) {
+      // Une discipline explicitement demandée sans programme dédié reste
+      // isolée dans son propre espace en préparation : jamais de repli Philo.
+      _pole = initPole.isNotEmpty ? initPole : 'autre';
+      _discipline = initDisc.isNotEmpty ? initDisc : _pole;
     } else {
-      // DÉFAUT PHILO POCKET : Dans l'application Philo Pocket, si aucun pôle
-      // ni discipline n'est spécifié, le défaut absolu est la Philosophie (Philo Pocket).
-      _pole = 'philo';
-      _discipline = 'philo';
+      // Défaut neutre quand aucun contexte n'est fourni : Mathématiques (Pôle Sciences),
+      // car PhiloPocket dispose déjà de son espace dédié (/philo-pocket).
+      _pole = 'science';
+      _discipline = 'maths';
     }
 
     _niveau = widget.initialNiveau ?? (_discipline == 'philo' ? 'Tle' : '3ème');
@@ -236,6 +284,7 @@ class _CoursScreenState extends State<CoursScreen> {
 
   String _getSubscriptionDiscipline() {
     if (_discipline == 'philo') return 'philo';
+    if (_pole == 'technique') return 'technique';
     if (_pole == 'arts_sport') return 'arts_sport';
     if (_pole == 'litterature') return 'litterature';
     if (_pole == 'economie') return 'economie';
@@ -256,9 +305,9 @@ class _CoursScreenState extends State<CoursScreen> {
     final Map<String, List<String>> t2;
     final Map<String, List<String>> t3;
 
-    if (_pole == 'arts_sport') {
+    if (_pole == 'arts_sport' || _pole == 'technique' || _pole == 'autre') {
       // Aucun programme standardisé de ces disciplines n'est encore embarqué.
-      // Les supports sont accessibles dans la bibliothèque IPN.
+      // Les supports sont accessibles dans les ressources IPN / bibliothèque.
       t1 = const {};
       t2 = const {};
       t3 = const {};
@@ -336,11 +385,17 @@ class _CoursScreenState extends State<CoursScreen> {
       t1 = ProgrammeOfficiel.getMyeneNotions(_niveau, 1);
       t2 = ProgrammeOfficiel.getMyeneNotions(_niveau, 2);
       t3 = ProgrammeOfficiel.getMyeneNotions(_niveau, 3);
-    } else {
+    } else if (_discipline == 'maths') {
       // Mathématiques strictes
       t1 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 1);
       t2 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 2);
       t3 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 3);
+    } else {
+      // Toute discipline sans programme embarqué reste isolée (0 chapitre)
+      // au lieu de basculer sur les Mathématiques ou la Philosophie.
+      t1 = const {};
+      t2 = const {};
+      t3 = const {};
     }
 
     final totalCourses =
@@ -350,17 +405,21 @@ class _CoursScreenState extends State<CoursScreen> {
 
     final titleHeader = _discipline == 'philo'
         ? 'Philo Pocket · Vaisseau Amiral Solo'
-        : _pole == 'arts_sport'
-            ? '${_disciplineLabel(_discipline)} · $_niveau'
-            : _pole == 'litterature'
-                ? 'Pôle Littéraire · ${_disciplineLabel(_discipline == 'litterature' ? 'francais' : _discipline)} · $_niveau'
-                : _pole == 'economie'
-                    ? '${_disciplineLabel(_discipline)} · $_niveau'
-                    : (_discipline == 'pc'
-                        ? 'Physique-Chimie · $_niveau'
-                        : _discipline == 'svt'
-                            ? 'S.V.T. · $_niveau'
-                            : 'Mathématiques · $_niveau');
+        : _pole == 'technique'
+            ? '${_disciplineLabel(_discipline)} · Technique & Pro'
+            : _pole == 'arts_sport'
+                ? '${_disciplineLabel(_discipline)} · $_niveau'
+                : _pole == 'litterature'
+                    ? 'Pôle Littéraire · ${_disciplineLabel(_discipline == 'litterature' ? 'francais' : _discipline)} · $_niveau'
+                    : _pole == 'economie'
+                        ? '${_disciplineLabel(_discipline)} · $_niveau'
+                        : (_discipline == 'pc'
+                            ? 'Physique-Chimie · $_niveau'
+                            : _discipline == 'svt'
+                                ? 'S.V.T. · $_niveau'
+                                : _discipline == 'maths'
+                                    ? 'Mathématiques · $_niveau'
+                                    : _disciplineLabel(_discipline));
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -395,6 +454,8 @@ class _CoursScreenState extends State<CoursScreen> {
           // 1. EN-TÊTE OU SÉLECTEUR DU PÔLE
           if (_discipline == 'philo') ...[
             _buildPhiloSoloHeaderCard(),
+          ] else if (_pole == 'technique' || _pole == 'autre') ...[
+            _buildDisciplinePreparationHeader(),
           ] else if (_pole == 'arts_sport') ...[
             _buildArtsSportDisciplineTabs(),
           ] else if (_pole == 'litterature') ...[
@@ -416,7 +477,9 @@ class _CoursScreenState extends State<CoursScreen> {
           if (_discipline == 'philo') ...[
             _buildPhiloClassSelector(),
             const SizedBox(height: 14),
-          ] else ...[
+          ] else if (_pole != 'technique' &&
+              _pole != 'arts_sport' &&
+              _pole != 'autre') ...[
             _buildCollegeClassSelector(),
             const SizedBox(height: 14),
           ],
@@ -492,10 +555,137 @@ class _CoursScreenState extends State<CoursScreen> {
 
           const SizedBox(height: 10),
 
-          // 4. LISTE DES COURS PAR TRIMESTRE
-          _buildTrimestreSection(context, '1er Trimestre', t1),
-          _buildTrimestreSection(context, '2e Trimestre', t2),
-          _buildTrimestreSection(context, '3e Trimestre', t3),
+          // 4. LISTE DES COURS PAR TRIMESTRE (ou état "En préparation")
+          if (totalCourses == 0)
+            _buildEmptyPreparationCard(context)
+          else ...[
+            _buildTrimestreSection(context, '1er Trimestre', t1),
+            _buildTrimestreSection(context, '2e Trimestre', t2),
+            _buildTrimestreSection(context, '3e Trimestre', t3),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDisciplinePreparationHeader() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: AppColors.techBlueprintDark.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.precision_manufacturing_rounded,
+              color: AppColors.techBlueprintDark,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _disciplineLabel(_discipline),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    color: AppColors.textDark,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _pole == 'technique'
+                      ? 'Filière Enseignement Technique & Professionnel'
+                      : 'Espace disciplinaire dédié',
+                  style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyPreparationCard(BuildContext context) {
+    final isTech = _pole == 'technique';
+    final label = _disciplineLabel(_discipline);
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: Colors.amber.shade300),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.hourglass_top_rounded, color: Colors.amber.shade800),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'Cours de $label en préparation',
+                  style: const TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Les fiches rédigées de cette discipline sont en cours d’intégration avec nos enseignants partenaires. En attendant, accède aux progressions officielles IPN ou révise avec ALECKSE.',
+            style: TextStyle(
+              fontSize: 13,
+              color: AppColors.textMuted,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () => context.push(
+                  isTech ? '/ipn?order=technique' : '/ipn?order=general',
+                ),
+                icon: const Icon(Icons.route_rounded, size: 18),
+                label: const Text('Progressions IPN'),
+              ),
+              if (isTech)
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/library?cycle=technique'),
+                  icon: const Icon(Icons.menu_book_rounded, size: 18),
+                  label: const Text('Mémentos Techniques'),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => context.push(
+                  Uri(
+                    path: '/chat',
+                    queryParameters: {'subject': label},
+                  ).toString(),
+                ),
+                icon: const Icon(Icons.smart_toy_rounded, size: 18),
+                label: const Text('Demander à ALECKSE'),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -699,13 +889,15 @@ class _CoursScreenState extends State<CoursScreen> {
                     size: 18, color: Color(0xFF00897B)),
               ),
               const SizedBox(width: 8),
-              const Text(
-                'PÔLE SCIENTIFIQUE (Séries C & D)',
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF00897B),
-                  letterSpacing: 0.5,
+              const Expanded(
+                child: Text(
+                  'PÔLE SCIENTIFIQUE (Séries C & D)',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF00897B),
+                    letterSpacing: 0.5,
+                  ),
                 ),
               ),
             ],
@@ -1182,8 +1374,14 @@ class _CoursScreenState extends State<CoursScreen> {
         return 'Physique-Chimie';
       case 'svt':
         return 'SVT';
-      default:
+      case 'philo':
         return 'Philosophie';
+      case 'technique':
+        return 'Enseignement Technique & Pro';
+      default:
+        return discipline.trim().isEmpty
+            ? 'Discipline'
+            : discipline.trim().toUpperCase();
     }
   }
 
@@ -1247,24 +1445,29 @@ class _CoursScreenState extends State<CoursScreen> {
 
     final isEconomy = _pole == 'economie';
     final isArtsSport = _pole == 'arts_sport';
+    final isTechnique = _pole == 'technique';
     final title = isPhilo
         ? 'Philo Pocket (Vaisseau Amiral Solo)'
-        : isLitt
-            ? 'Offres Pôle Littérature & Langues (Lettres, LV & Langues Gabonaises)'
-            : isEconomy
-                ? 'Offres Pôle Économique & Sciences Humaines'
-                : isArtsSport
-                    ? 'Pôle Arts, Culture & EPS'
-                    : 'Offres Pôle Sciences (Maths + Physique-Chimie + SVT)';
+        : isTechnique
+            ? 'Offres Filières Techniques & Professionnelles'
+            : isLitt
+                ? 'Offres Pôle Littérature & Langues (Lettres, LV & Langues Gabonaises)'
+                : isEconomy
+                    ? 'Offres Pôle Économique & Sciences Humaines'
+                    : isArtsSport
+                        ? 'Pôle Arts, Culture & EPS'
+                        : 'Offres Pôle Sciences (Maths + Physique-Chimie + SVT)';
     final subtitle = isPhilo
         ? 'Socrate (Gratuit) · Platon (2 500 F) · Aristote (5 000 F)'
-        : isLitt
-            ? 'Palier Unique (2 500 F/mois) · Programmes officiels 100% gratuits'
-            : isEconomy
-                ? 'Histoire-Géo · S.E.S · Économie familiale · Palier unique 2 500 F/mois'
-                : isArtsSport
-                    ? 'EPS · Arts plastiques · Musique · Théâtre'
-                    : 'Pack 3 Matières réunies : 2 500 F (Essentiel) · 5 000 F (Confort)';
+        : isTechnique
+            ? 'Archimède (Gratuit) · Léonard de Vinci (3 000 F) · Gustave Eiffel (6 000 F)'
+            : isLitt
+                ? 'Palier Unique (2 500 F/mois) · Programmes officiels 100% gratuits'
+                : isEconomy
+                    ? 'Histoire-Géo · S.E.S · Économie familiale · Palier unique 2 500 F/mois'
+                    : isArtsSport
+                        ? 'EPS · Arts plastiques · Musique · Théâtre'
+                        : 'Pack 3 Matières réunies : 2 500 F (Essentiel) · 5 000 F (Confort)';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -1317,18 +1520,12 @@ class _CoursScreenState extends State<CoursScreen> {
           ),
           ElevatedButton(
             onPressed: () {
-              if (isEconomy) {
+              if (isEconomy || isLitt || isArtsSport || isTechnique) {
                 context.push(Uri(
                     path: '/subscription',
-                    queryParameters: {'discipline': 'economie'}).toString());
-              } else if (isLitt) {
-                context.push(Uri(
-                    path: '/subscription',
-                    queryParameters: {'discipline': 'litterature'}).toString());
-              } else if (isArtsSport) {
-                context.push(Uri(
-                    path: '/subscription',
-                    queryParameters: {'discipline': 'arts_sport'}).toString());
+                    queryParameters: {
+                      'discipline': _getSubscriptionDiscipline(),
+                    }).toString());
               } else {
                 _showTiersComparisonModal(context);
               }

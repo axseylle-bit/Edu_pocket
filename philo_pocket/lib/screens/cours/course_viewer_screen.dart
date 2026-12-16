@@ -158,10 +158,16 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     return sNiv.isNotEmpty ? sNiv : 'Tle';
   }
 
+  String _resolvedDiscipline() {
+    final explicit = widget.discipline?.trim();
+    if (explicit != null && explicit.isNotEmpty) return explicit;
+    return QuizModelService.inferDiscipline(widget.notion);
+  }
+
   Future<void> _checkIfRead() async {
     try {
       final readCourses = await SupabaseService().getReadCourses(
-        discipline: widget.discipline ?? 'philo',
+        discipline: _resolvedDiscipline(),
         niveau: _effectiveNiveau(),
       );
       if (mounted) {
@@ -179,9 +185,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     _isMarkingRead = true;
     try {
       final effectiveNiveau = _effectiveNiveau();
+      final resolvedDiscipline = _resolvedDiscipline();
       final savedToCloud = await SupabaseService().markCourseAsRead(
         widget.notion,
-        discipline: widget.discipline ?? 'philo',
+        discipline: resolvedDiscipline,
         niveau: effectiveNiveau,
       );
       if (!mounted) return;
@@ -191,7 +198,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       final notifier = ref.read(studentProvider.notifier);
       // Mettre à jour la jauge de progression trimestrielle et les Crédits EVA automatiquement
       await notifier.reloadProgress(
-        discipline: widget.discipline ?? 'philo',
+        discipline: resolvedDiscipline,
         niveau: effectiveNiveau,
       );
       await notifier.recordDailyEffort(DailyEffortTask.course);
@@ -1545,6 +1552,18 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
         return 'S.V.T.';
       case 'maths':
         return 'Mathématiques';
+      case 'philo':
+        return 'Philosophie';
+      case 'eps':
+        return 'Éducation physique et sportive';
+      case 'arts_plastiques':
+        return 'Arts plastiques';
+      case 'musique':
+        return 'Musique';
+      case 'theatre':
+        return 'Théâtre';
+      case 'technique':
+        return 'Enseignement Technique & Pro';
       default:
         return 'Programme IPN';
     }
@@ -1581,12 +1600,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     required BuildContext context,
     required SubscriptionTier userTier,
   }) {
-    final discipline = QuizModelService.inferDiscipline(widget.notion);
-    final isMaths = discipline == 'maths';
-    final isPc = discipline == 'pc';
-    final disciplineLabel = isMaths
-        ? 'Mathématiques'
-        : (isPc ? 'Physique-Chimie' : 'Philosophie');
+    final discipline = _resolvedDiscipline();
+    final disciplineLabel = _disciplineDisplayName(discipline);
 
     if (userTier == SubscriptionTier.essentiel) {
       // Déjà Essentiel : propose uniquement le surclassement Confort pour la Section III
@@ -1955,10 +1970,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     required String title,
     required String description,
   }) {
-    final discipline = QuizModelService.inferDiscipline(widget.notion);
-    final disciplineLabel = discipline == 'maths'
-        ? 'Mathématiques'
-        : (discipline == 'pc' ? 'Physique-Chimie' : 'Philosophie');
+    final discipline = _resolvedDiscipline();
+    final disciplineLabel = _disciplineDisplayName(discipline);
 
     showModalBottomSheet(
       context: context,

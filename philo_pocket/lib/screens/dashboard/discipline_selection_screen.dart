@@ -1950,24 +1950,23 @@ class _DisciplineSelectionScreenState
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  if (targetDiscipline == 'science') {
-                    _pushRoute('/cours?discipline=maths&pole=science&niveau=3eme');
-                  } else if (targetDiscipline == 'litterature') {
-                    _pushRoute(
-                        '/cours?discipline=francais&pole=litterature&niveau=3eme');
-                  } else if (targetDiscipline == 'economie') {
-                    _pushRoute(
-                        '/cours?discipline=histoire_geo&pole=economie&niveau=3eme');
-                  } else if (targetDiscipline == 'arts_sport') {
-                    _pushRoute(
-                        '/cours?discipline=eps&pole=arts_sport&niveau=3eme');
-                  } else {
-                    _pushRoute('/cours?discipline=philo&pole=philo&niveau=Tle');
-                  }
+                  // Chaque pôle ou discipline ouvre désormais son propre
+                  // espace de travail (cours, progression, exercices,
+                  // ressources), avec les contenus en préparation visibles.
+                  _pushRoute(
+                    Uri(
+                      path: '/discipline-space',
+                      queryParameters: {
+                        'discipline': targetDiscipline,
+                        'pole': isTechnique ? 'technique' : targetDiscipline,
+                        'label': title,
+                      },
+                    ).toString(),
+                  );
                 },
                 icon: const Icon(Icons.menu_book_rounded, size: 20),
                 label: const Text(
-                  'Consulter les cours & fiches gratuits',
+                  'Ouvrir l’espace dédié',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 style: ElevatedButton.styleFrom(

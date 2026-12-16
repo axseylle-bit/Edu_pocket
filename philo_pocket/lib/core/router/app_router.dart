@@ -14,6 +14,7 @@ import '../../screens/chat/aleckse_chat_screen.dart';
 import '../../screens/chat/philosophers_hub_screen.dart';
 import '../../screens/chat/philosopher_chat_screen.dart';
 import '../../screens/dashboard/discipline_selection_screen.dart';
+import '../../screens/dashboard/discipline_workspace_screen.dart';
 import '../../screens/main/main_navigation_screen.dart';
 import '../../screens/cours/philo_pocket_screen.dart';
 import '../../screens/dashboard/parent_dashboard_screen.dart';
@@ -229,6 +230,18 @@ final GoRouter appRouter = GoRouter(
           initialTab: tab,
           showDoorsFirst: showDoorsFirst,
           isOnboarding: isOnboarding,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/discipline-space',
+      builder: (context, state) {
+        final discipline =
+            state.uri.queryParameters['discipline'] ?? 'philo';
+        return DisciplineWorkspaceScreen(
+          disciplineId: discipline,
+          poleId: state.uri.queryParameters['pole'],
+          label: state.uri.queryParameters['label'],
         );
       },
     ),
