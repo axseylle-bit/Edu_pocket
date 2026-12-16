@@ -84,8 +84,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               builder: (context, constraints) {
                 final isCompact = constraints.maxHeight < 650;
                 final emblemSize =
-                    (constraints.maxHeight * (isCompact ? 0.24 : 0.27))
-                        .clamp(92.0, 190.0)
+                    (constraints.maxHeight * (isCompact ? 0.34 : 0.32))
+                        .clamp(160.0, 236.0)
                         .toDouble();
 
                 return SingleChildScrollView(
@@ -123,9 +123,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           const Center(
-                            child: EduPocketWordmark(fontSize: 21),
+                            child: EduPocketWordmark(fontSize: 24),
                           ),
-                          SizedBox(height: isCompact ? 8 : 16),
+                          SizedBox(height: isCompact ? 6 : 12),
                           Center(
                             child: EduPocketBrandEmblem(size: emblemSize),
                           ),

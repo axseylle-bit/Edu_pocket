@@ -10,6 +10,8 @@ import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
 import 'package:philo_pocket/core/services/course_asset_registry.dart';
 import 'package:philo_pocket/core/services/philosopher_catalog_service.dart';
+import 'package:philo_pocket/core/widgets/edupocket_brand_emblem.dart';
+import 'package:philo_pocket/screens/auth/auth_screen.dart';
 import 'package:philo_pocket/screens/auth/profile_setup_screen.dart';
 import 'package:philo_pocket/screens/auth/subscription_choice_screen.dart';
 import 'package:philo_pocket/screens/cours/cours_screen.dart';
@@ -17,6 +19,7 @@ import 'package:philo_pocket/screens/cours/course_viewer_screen.dart';
 import 'package:philo_pocket/screens/cours/philo_pocket_screen.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_selection_screen.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_workspace_screen.dart';
+import 'package:philo_pocket/screens/onboarding/welcome_screen.dart';
 import 'package:philo_pocket/screens/quiz/quiz_screen.dart';
 
 void main() {
@@ -895,6 +898,71 @@ void main() {
         expect(find.text('Quiz en cours de préparation'), findsOneWidget);
         expect(find.textContaining('Philosophie'), findsNothing);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'Logos agrandis sur Welcome, Auth et /hub sans débordement en 390×844 et 1366×600',
+      (tester) async {
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+
+        for (final size in const [Size(390, 844), Size(1366, 600)]) {
+          await tester.binding.setSurfaceSize(size);
+
+          // 1. WelcomeScreen
+          await tester.pumpWidget(
+            const ProviderScope(
+              child: MaterialApp(home: WelcomeScreen()),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(find.byType(EduPocketBrandEmblem), findsOneWidget);
+          final welcomeEmblem = tester.widget<EduPocketBrandEmblem>(
+            find.byType(EduPocketBrandEmblem),
+          );
+          expect(welcomeEmblem.size, greaterThanOrEqualTo(160));
+          expect(tester.takeException(), isNull);
+
+          // 2. AuthScreen
+          await tester.pumpWidget(
+            const ProviderScope(
+              child: MaterialApp(home: AuthScreen()),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 250));
+          final authEmblem = tester.widget<EduPocketBrandEmblem>(
+            find.byType(EduPocketBrandEmblem),
+          );
+          expect(authEmblem.size, 164);
+          expect(tester.takeException(), isNull);
+
+          // 3. Portail des Deux Portes (/hub?view=doors)
+          await tester.pumpWidget(
+            const ProviderScope(
+              child: MaterialApp(
+                home: DisciplineSelectionScreen(
+                  showDoorsFirst: true,
+                  overrideStudentState: StudentState(),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 350));
+          expect(find.byType(EduPocketBrandEmblem), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // 4. Voie Générale & Carte Vaisseau Amiral PhiloPocket
+          await tester.tap(find.byKey(const Key('door_general')));
+          await tester.pumpAndSettle();
+          final flagshipEmblem = tester.widget<EduPocketBrandEmblem>(
+            find.byType(EduPocketBrandEmblem),
+          );
+          expect(flagshipEmblem.size, 66);
+          expect(tester.takeException(), isNull);
+        }
       },
     );
   });

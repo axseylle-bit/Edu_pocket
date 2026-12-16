@@ -45,10 +45,12 @@ class EduPocketWordmark extends StatelessWidget {
 /// flamme rouge de feu et langues bleues de combustion parfaite) avec halo doux.
 class EduPocketBrandEmblem extends StatelessWidget {
   final double size;
+  final double opticalScale;
 
   const EduPocketBrandEmblem({
     super.key,
-    this.size = 156,
+    this.size = 188,
+    this.opticalScale = 1.16,
   });
 
   @override
@@ -62,31 +64,35 @@ class EduPocketBrandEmblem extends StatelessWidget {
         height: size,
         child: Stack(
           alignment: Alignment.center,
+          clipBehavior: Clip.none,
           children: [
             Container(
-              width: size * 0.86,
-              height: size * 0.86,
+              width: size * 0.92,
+              height: size * 0.92,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFFE63946).withValues(alpha: 0.16),
-                    const Color(0xFF00B4D8).withValues(alpha: 0.08),
+                    const Color(0xFFE63946).withValues(alpha: 0.18),
+                    const Color(0xFF00B4D8).withValues(alpha: 0.09),
                     Colors.transparent,
                   ],
-                  stops: const [0.0, 0.55, 1.0],
+                  stops: const [0.0, 0.58, 1.0],
                 ),
               ),
             ),
-            Image.asset(
-              'assets/images/edupocket_logo.png',
-              width: size,
-              height: size,
-              fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => Icon(
-                Icons.local_fire_department_rounded,
-                size: size * 0.6,
-                color: const Color(0xFFE63946),
+            Transform.scale(
+              scale: opticalScale,
+              child: Image.asset(
+                'assets/images/edupocket_logo.png',
+                width: size,
+                height: size,
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => Icon(
+                  Icons.local_fire_department_rounded,
+                  size: size * 0.65,
+                  color: const Color(0xFFE63946),
+                ),
               ),
             ),
           ],

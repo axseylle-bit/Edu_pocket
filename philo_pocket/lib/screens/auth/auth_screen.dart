@@ -358,11 +358,11 @@ class _AuthScreenState extends State<AuthScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const Center(
-                    child: EduPocketBrandEmblem(size: 92),
+                    child: EduPocketBrandEmblem(size: 164),
                   ),
                   const SizedBox(height: 10),
                   const Center(
-                    child: EduPocketWordmark(fontSize: 20),
+                    child: EduPocketWordmark(fontSize: 24),
                   ),
                   const SizedBox(height: 14),
                   Text(

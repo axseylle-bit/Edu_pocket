@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edupocket_brand_emblem.dart';
 
 class DisciplineSelectionScreen extends ConsumerStatefulWidget {
   final int? initialTab;
@@ -187,18 +188,12 @@ class _DisciplineSelectionScreenState
                   children: [
                     Expanded(
                       child: Wrap(
-                        spacing: 8,
+                        spacing: 10,
                         runSpacing: 4,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(
-                            'eduPocket',
-                            style: GoogleFonts.playfairDisplay(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.primary,
-                            ),
-                          ),
+                          const EduPocketBrandEmblem(size: 56),
+                          const EduPocketWordmark(fontSize: 24),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 3),
@@ -719,20 +714,24 @@ class _DisciplineSelectionScreenState
                 Row(
                   children: [
                     Container(
-                      width: 50,
-                      height: 50,
+                      width: 76,
+                      height: 76,
+                      padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         color: AppColors.flagshipDark,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: AppColors.secondary.withValues(alpha: 0.7),
+                          color: AppColors.secondary.withValues(alpha: 0.85),
+                          width: 1.5,
                         ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.secondary.withValues(alpha: 0.22),
+                            blurRadius: 18,
+                          ),
+                        ],
                       ),
-                      child: const Icon(
-                        Icons.local_fire_department_rounded,
-                        color: AppColors.goldSoft,
-                        size: 28,
-                      ),
+                      child: const EduPocketBrandEmblem(size: 66),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -743,7 +742,7 @@ class _DisciplineSelectionScreenState
                             'PhiloPocket',
                             style: GoogleFonts.playfairDisplay(
                               color: Colors.white,
-                              fontSize: 23,
+                              fontSize: 26,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
