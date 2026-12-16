@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
-
 import '../../core/services/supabase_service.dart';
+import '../../core/widgets/edupocket_brand_emblem.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -68,199 +68,193 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     if (_isCheckingAuth) {
       return const Scaffold(
         backgroundColor: AppColors.backgroundLight,
-        body:
-            Center(child: CircularProgressIndicator(color: AppColors.primary)),
+        body: Center(
+          child: CircularProgressIndicator(color: AppColors.primary),
+        ),
       );
     }
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 24,
-                    height: 24,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isCompact = constraints.maxHeight < 650;
+                final emblemSize =
+                    (constraints.maxHeight * (isCompact ? 0.24 : 0.27))
+                        .clamp(92.0, 190.0)
+                        .toDouble();
+
+                return SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.0,
+                    vertical: isCompact ? 10.0 : 16.0,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: (constraints.maxHeight -
+                              (isCompact ? 20.0 : 32.0))
+                          .clamp(0.0, double.infinity),
                     ),
-                    child: const Center(
-                      child: Text(
-                        '1',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(32),
+                        border: Border.all(
+                          color: AppColors.border.withValues(alpha: 0.65),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 22,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'ACCUEIL',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Expanded(
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(32),
-                    border: Border.all(
-                        color: AppColors.border.withValues(alpha: 0.5)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 22.0,
+                        vertical: isCompact ? 16.0 : 24.0,
                       ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: RichText(
-                                  text: const TextSpan(
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: 1.2,
-                                      fontFamily: 'Serif',
-                                    ),
-                                    children: [
-                                      TextSpan(
-                                        text: 'PHILO ',
-                                        style:
-                                            TextStyle(color: AppColors.primary),
-                                      ),
-                                      TextSpan(
-                                        text: 'POCKET',
-                                        style:
-                                            TextStyle(color: Color(0xFFE5989B)),
-                                      ),
-                                    ],
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Center(
+                            child: EduPocketWordmark(fontSize: 21),
+                          ),
+                          SizedBox(height: isCompact ? 8 : 16),
+                          Center(
+                            child: EduPocketBrandEmblem(size: emblemSize),
+                          ),
+                          SizedBox(height: isCompact ? 10 : 18),
+                          Column(
+                            children: [
+                              Text(
+                                'Bienvenue sur\nEduPocket',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Serif',
+                                  fontSize: isCompact ? 24 : 28,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.primary,
+                                  height: 1.18,
+                                ),
+                              ),
+                              SizedBox(height: isCompact ? 8 : 12),
+                              Text(
+                                'Tous vos cours officiels en poche,\ndu Collège au Baccalauréat.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: isCompact ? 13.5 : 15,
+                                  color: AppColors.textMuted,
+                                  height: 1.45,
+                                ),
+                              ),
+                              SizedBox(height: isCompact ? 10 : 16),
+                              const Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  _WelcomeStreamBadge(
+                                    label: 'Enseignement Général',
+                                    backgroundColor: AppColors.techBlueprintDark,
+                                  ),
+                                  _WelcomeStreamBadge(
+                                    label: 'Technique & Pro',
+                                    backgroundColor: AppColors.primary,
+                                  ),
+                                  _WelcomeStreamBadge(
+                                    label: 'Branche Solo : PhiloPocket',
+                                    backgroundColor: AppColors.accent,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: isCompact ? 14 : 22),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ElevatedButton(
+                                onPressed: () => context.go('/auth'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.primary,
+                                  foregroundColor: Colors.white,
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: isCompact ? 14 : 17,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  elevation: 0,
+                                ),
+                                child: const Text(
+                                  'Commencer',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.notifications_none,
-                                color: AppColors.primary),
-                          ],
-                        ),
-                        const SizedBox(height: 32),
-                        const Text(
-                          'Bienvenue !',
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        const Text(
-                          'La philosophie en poche,\npour éclairer votre esprit\nau quotidien.',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: AppColors.textMuted,
-                            height: 1.5,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Expanded(
-                          child: Semantics(
-                            image: true,
-                            label:
-                                'ALECKSE, assistante IA et professeure virtuelle de philosophie',
-                            child: Center(
-                              child: AspectRatio(
-                                aspectRatio: 1,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(24),
-                                    border: Border.all(
-                                      color: AppColors.secondary
-                                          .withValues(alpha: 0.7),
-                                      width: 2.5,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: AppColors.primary
-                                            .withValues(alpha: 0.14),
-                                        blurRadius: 18,
-                                        offset: const Offset(0, 8),
-                                      ),
-                                    ],
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(22),
-                                    child: Image.asset(
-                                      'assets/images/aleckse.png',
-                                      fit: BoxFit.cover,
-                                      alignment: Alignment.topCenter,
-                                    ),
+                              const SizedBox(height: 6),
+                              TextButton.icon(
+                                onPressed: () => context.go('/teacher-partner'),
+                                icon: const Icon(
+                                  Icons.star_rounded,
+                                  color: AppColors.secondary,
+                                  size: 20,
+                                ),
+                                label: const Text(
+                                  'Accès Enseignant Partenaire',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primary,
                                   ),
                                 ),
                               ),
-                            ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 24),
-                        ElevatedButton(
-                          onPressed: () {
-                            context.go('/auth');
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 18),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(24),
-                            ),
-                            elevation: 0,
-                          ),
-                          child: const Text(
-                            'Commencer',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        TextButton.icon(
-                          onPressed: () => context.go('/teacher-partner'),
-                          icon: const Icon(Icons.workspace_premium_rounded, color: AppColors.primary, size: 20),
-                          label: const Text(
-                            'Accès Enseignant Partenaire / Testeur',
-                            style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.primary),
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ],
+                );
+              },
+            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WelcomeStreamBadge extends StatelessWidget {
+  final String label;
+  final Color backgroundColor;
+
+  const _WelcomeStreamBadge({
+    required this.label,
+    required this.backgroundColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

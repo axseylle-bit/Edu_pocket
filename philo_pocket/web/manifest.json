@@ -1,11 +1,11 @@
 {
-    "name": "philo_pocket",
-    "short_name": "philo_pocket",
+    "name": "EduPocket — Le savoir en poche",
+    "short_name": "EduPocket",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAF7F2",
+    "theme_color": "#0F3D2E",
+    "description": "EduPocket — Tous vos cours officiels du Gabon (IPN) en poche, du Collège au Baccalauréat, et sa branche solo PhiloPocket.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

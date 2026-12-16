@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/widgets/edupocket_brand_emblem.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -28,9 +29,11 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Future<void> _checkExistingAuth() async {
-    if (_supabase.isAuthenticated) {
-      await _routeAuthenticatedUser();
-    }
+    try {
+      if (_supabase.isAuthenticated) {
+        await _routeAuthenticatedUser();
+      }
+    } catch (_) {}
   }
 
   @override
@@ -354,12 +357,27 @@ class _AuthScreenState extends State<AuthScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    Icons.lock_outline_rounded,
-                    size: 64,
-                    color: AppColors.primary,
+                  const Center(
+                    child: EduPocketBrandEmblem(size: 92),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 10),
+                  const Center(
+                    child: EduPocketWordmark(fontSize: 20),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    _isLogin
+                        ? 'Connexion à votre espace'
+                        : 'Créer votre espace EduPocket',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Serif',
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
                   TextFormField(
                     controller: _emailController,
                     decoration: InputDecoration(

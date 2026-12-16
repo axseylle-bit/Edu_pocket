@@ -1,5 +1,5 @@
 name: philo_pocket
-description: "La philosophie en poche - Programme officiel du Gabon."
+description: "EduPocket — Le savoir en poche (Programmes officiels du Gabon & branche solo PhiloPocket)."
 publish_to: 'none'
 
 version: 1.0.3+4
@@ -47,11 +47,13 @@ flutter_launcher_icons:
   min_sdk_android: 21
 
 flutter_native_splash:
-  color: "#ffffff"
+  color: "#FAF7F2"
   image: "assets/images/logo.png"
+  color_dark: "#0E1320"
+  image_dark: "assets/images/edupocket_logo.png"
   android_12:
     image: "assets/images/logo.png"
-    icon_background_color: "#ffffff"
+    icon_background_color: "#FAF7F2"
 
 flutter:
   uses-material-design: true
@@ -68,6 +70,8 @@ flutter:
     - assets/ipn/francais/
     - assets/images/aleckse.png
     - assets/images/aleckse_banner.jpg
+    - assets/images/edupocket_logo.png
+    - assets/images/logo.png
     - assets/images/logo.jpg
     - assets/myths/
     - assets/courses/

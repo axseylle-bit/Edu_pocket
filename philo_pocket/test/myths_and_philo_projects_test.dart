@@ -6,6 +6,8 @@ import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/services/myth_narrator_service.dart';
 import 'package:philo_pocket/core/services/philo_myth_service.dart';
 import 'package:philo_pocket/core/services/philo_science_project_service.dart';
+import 'package:philo_pocket/core/widgets/edupocket_brand_emblem.dart';
+import 'package:philo_pocket/screens/auth/auth_screen.dart';
 import 'package:philo_pocket/screens/chat/aleckse_chat_screen.dart';
 import 'package:philo_pocket/screens/chat/widgets/aleckse_avatar_widget.dart';
 import 'package:philo_pocket/screens/cours/myth_3d_viewer_screen.dart';
@@ -727,15 +729,42 @@ void main() {
         expect(tester.takeException(), isNull);
       }
 
-      await tester.binding.setSurfaceSize(const Size(390, 844));
-      await tester.pumpWidget(
-        const MaterialApp(home: WelcomeScreen()),
-      );
-      await tester.pump(const Duration(milliseconds: 120));
+      for (final size in const [
+        Size(360, 780),
+        Size(390, 844),
+        Size(1366, 600),
+      ]) {
+        await tester.binding.setSurfaceSize(size);
+        await tester.pumpWidget(
+          const MaterialApp(home: WelcomeScreen()),
+        );
+        await tester.pump(const Duration(milliseconds: 120));
 
-      expect(find.text('Bienvenue !'), findsOneWidget);
-      expect(find.byType(Image), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        expect(find.byType(EduPocketBrandEmblem), findsOneWidget);
+        expect(find.byType(EduPocketWordmark), findsOneWidget);
+        expect(find.textContaining('Bienvenue sur'), findsOneWidget);
+        expect(
+          find.textContaining('Tous vos cours officiels en poche'),
+          findsOneWidget,
+        );
+        expect(find.text('Enseignement Général'), findsOneWidget);
+        expect(find.text('Technique & Pro'), findsOneWidget);
+        expect(find.text('Branche Solo : PhiloPocket'), findsOneWidget);
+        expect(find.byType(AleckseAvatarWidget), findsNothing);
+        expect(find.byType(AleckseMiniAvatar), findsNothing);
+        expect(find.textContaining('La philosophie en poche'), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          const MaterialApp(home: AuthScreen()),
+        );
+        await tester.pump(const Duration(milliseconds: 120));
+
+        expect(find.byType(EduPocketBrandEmblem), findsOneWidget);
+        expect(find.byType(EduPocketWordmark), findsOneWidget);
+        expect(find.text('Connexion à votre espace'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
     });
 
     testWidgets(
