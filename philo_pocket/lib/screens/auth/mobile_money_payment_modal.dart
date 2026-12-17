@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/services/supabase_service.dart';
 
 class MobileMoneyPaymentModal extends StatelessWidget {
   final String tierTitle;
@@ -22,6 +23,18 @@ class MobileMoneyPaymentModal extends StatelessWidget {
     required int amountFcfa,
     required VoidCallback onSuccess,
   }) {
+    if (SupabaseService().hasFullAdminAccess) {
+      onSuccess();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Mode Super Admin : $tierTitle déjà débloqué sans paiement.'),
+            backgroundColor: AppColors.primary,
+          ),
+        );
+      }
+      return Future.value();
+    }
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,

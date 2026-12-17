@@ -10,6 +10,7 @@ import '../../core/models/foyer_models.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
+import '../dashboard/widgets/admin_mode_badge.dart';
 import '../dashboard/widgets/campus_status_widgets.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
@@ -98,6 +99,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.grey)),
           const SizedBox(height: 28),
+
+          if (studentState.isAdmin) ...[
+            const AdminPreviewControlCard(),
+            const SizedBox(height: 16),
+          ],
 
           // Section Code Invitation Parent
           Card(

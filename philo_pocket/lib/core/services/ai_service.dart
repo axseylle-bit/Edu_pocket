@@ -72,10 +72,14 @@ class AiService {
 
   // Nombre de requêtes restantes aujourd'hui
   static Future<int> getRemainingDailyQuestions() async {
+    final supabase = SupabaseService();
     final user = Supabase.instance.client.auth.currentUser;
     if (user == null) return dailyFreeQuota;
+    if (await supabase.fetchIsAdmin() && supabase.hasFullAdminAccess) {
+      return 999999;
+    }
 
-    final subTierStr = await SupabaseService().getStudentSubscription();
+    final subTierStr = await supabase.getStudentSubscription();
     final tier = SubscriptionTier.fromDbValue(subTierStr);
 
     final int limit;
@@ -99,6 +103,7 @@ class AiService {
   // Incrémenter le compteur de requêtes consommées ou synchroniser avec le serveur
   static Future<void> incrementDailyCount(
       {int? serverRemaining, int? serverLimit}) async {
+    if (SupabaseService().hasFullAdminAccess) return;
     final user = Supabase.instance.client.auth.currentUser;
     if (user == null) return;
     final prefs = await SharedPreferences.getInstance();
@@ -421,28 +426,39 @@ class AiService {
       }
     }
 
-    // 1. Contrôle local du plafond quotidien (le serveur reste l'autorité)
-    final subTierStr = await SupabaseService()
-        .getStudentSubscription()
-        .timeout(const Duration(seconds: 10),
-            onTimeout: () =>
-                SupabaseService().isCreatorOrAdmin ? 'confort' : 'gratuit');
+    // 1. Contrôle local du plafond quotidien (contourné pour Super Admin en accès illimité)
+    final supabase = SupabaseService();
+    final isAdmin = await supabase.fetchIsAdmin();
+    final hasFullAdminAccess = isAdmin && supabase.hasFullAdminAccess;
+
+    final subTierStr = hasFullAdminAccess
+        ? 'confort'
+        : await supabase
+            .getStudentSubscription()
+            .timeout(const Duration(seconds: 10),
+                onTimeout: () =>
+                    supabase.isCreatorOrAdmin ? 'confort' : 'gratuit');
     final tier = SubscriptionTier.fromDbValue(subTierStr);
-    if (_philosopherId != null && !tier.canAccessPhilosopherChat) {
+    if (!hasFullAdminAccess &&
+        _philosopherId != null &&
+        !tier.canAccessPhilosopherChat) {
       throw const AleckseException(
           '🔒 Le Chat des Philosophes est réservé au palier Aristote (Confort). Passe au palier Aristote pour dialoguer directement avec les grands auteurs !',
           reason: 'tier_required',
           status: 403);
     }
-    final dailyLimit = switch (tier) {
-      SubscriptionTier.confort => dailyConfortQuota,
-      SubscriptionTier.essentiel => dailyEssentielQuota,
-      SubscriptionTier.gratuit => dailyFreeQuota,
-    };
 
-    final usedToday = await getDailyUsedQuestions();
-    if (usedToday >= dailyLimit) {
-      throw AleckseException(_quotaMessage(tier), reason: 'daily_quota', status: 429);
+    if (!hasFullAdminAccess) {
+      final dailyLimit = switch (tier) {
+        SubscriptionTier.confort => dailyConfortQuota,
+        SubscriptionTier.essentiel => dailyEssentielQuota,
+        SubscriptionTier.gratuit => dailyFreeQuota,
+      };
+
+      final usedToday = await getDailyUsedQuestions();
+      if (usedToday >= dailyLimit) {
+        throw AleckseException(_quotaMessage(tier), reason: 'daily_quota', status: 429);
+      }
     }
 
     // 2. Protection anti-flood (au moins 1,5 s entre chaque question)

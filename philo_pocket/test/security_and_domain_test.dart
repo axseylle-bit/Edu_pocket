@@ -302,6 +302,52 @@ Sujet Bac C
       expect(rituelInstruction, contains('TRANSPARENCE IA'));
       expect(rituelInstruction, contains('assistante IA pédagogique'));
     });
+
+    test('StudentState gère le Super Admin (hasFullAccess) et la prévisualisation de paliers', () {
+      const regularStudent = StudentState(
+        tier: SubscriptionTier.gratuit,
+        isAdmin: false,
+      );
+      expect(regularStudent.hasFullAccess, isFalse);
+      expect(regularStudent.isPreviewingStudentTier, isFalse);
+      expect(regularStudent.effectiveTier, SubscriptionTier.gratuit);
+      expect(regularStudent.canAccessTP, isFalse);
+      expect(regularStudent.hasUnlimitedAi, isFalse);
+
+      const superAdmin = StudentState(
+        tier: SubscriptionTier.gratuit,
+        isAdmin: true,
+      );
+      expect(superAdmin.hasFullAccess, isTrue);
+      expect(superAdmin.isPreviewingStudentTier, isFalse);
+      expect(superAdmin.effectiveTier, SubscriptionTier.confort);
+      expect(superAdmin.canAccessCitations, isTrue);
+      expect(superAdmin.canAccessTD, isTrue);
+      expect(superAdmin.canAccessUnlimitedQuiz, isTrue);
+      expect(superAdmin.canAccessParentReport, isTrue);
+      expect(superAdmin.canAccessTP, isTrue);
+      expect(superAdmin.canAccessPhilosopherChat, isTrue);
+      expect(superAdmin.canAccessBacBlanc, isTrue);
+      expect(superAdmin.canAccessOfflineMode, isTrue);
+      expect(superAdmin.hasUnlimitedAi, isTrue);
+
+      final adminPreviewGratuit = superAdmin.copyWith(
+        adminPreviewTier: SubscriptionTier.gratuit,
+      );
+      expect(adminPreviewGratuit.isAdmin, isTrue);
+      expect(adminPreviewGratuit.isPreviewingStudentTier, isTrue);
+      expect(adminPreviewGratuit.hasFullAccess, isFalse);
+      expect(adminPreviewGratuit.effectiveTier, SubscriptionTier.gratuit);
+      expect(adminPreviewGratuit.canAccessTD, isFalse);
+      expect(adminPreviewGratuit.canAccessTP, isFalse);
+
+      final restoredAdmin = adminPreviewGratuit.copyWith(
+        clearAdminPreviewTier: true,
+      );
+      expect(restoredAdmin.hasFullAccess, isTrue);
+      expect(restoredAdmin.effectiveTier, SubscriptionTier.confort);
+      expect(restoredAdmin.canAccessTP, isTrue);
+    });
   });
 }
 

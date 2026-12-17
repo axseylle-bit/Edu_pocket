@@ -310,10 +310,11 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     notionTitle: widget.notion);
 // Philo: trace écrite complète offerte à 100% sans restriction
 
-                final userTier = student.tier;
-                final isConfort = userTier == SubscriptionTier.confort;
-                final isEssentiel = userTier == SubscriptionTier.essentiel;
-                final isGratuit = userTier == SubscriptionTier.gratuit;
+                final userTier = student.effectiveTier;
+                final hasFullAccess = student.hasFullAccess;
+                final isConfort = hasFullAccess || userTier == SubscriptionTier.confort;
+                final isEssentiel = !hasFullAccess && userTier == SubscriptionTier.essentiel;
+                final isGratuit = !hasFullAccess && userTier == SubscriptionTier.gratuit;
 
                 // Contenu affiché selon la discipline et le palier d'abonnement
                 final String displayedContent;
@@ -423,13 +424,14 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         ),
                       ),
                       // Section officielle des offres d'accompagnement Philo Pocket
-                      if (!isPlaceholder && isPhilo && !isConfort) ...[
+                      if (!hasFullAccess && !isPlaceholder && isPhilo && !isConfort) ...[
                         const SizedBox(height: 24),
                         _buildPhiloOfferSection(
                           context: context,
                           userTier: userTier,
                         ),
-                      ] else if (!isPlaceholder &&
+                      ] else if (!hasFullAccess &&
+                          !isPlaceholder &&
                           !isPhilo &&
                           hasLockedContent) ...[
                         const SizedBox(height: 24),
@@ -574,10 +576,13 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                             return const SizedBox.shrink();
                           }
 
-                          final tier = ref.watch(studentProvider).tier;
-                          final canAccessTP = tier.canAccessTP;
+                          final studentState = ref.watch(studentProvider);
+                          final tier = studentState.effectiveTier;
+                          final canAccessTP =
+                              studentState.hasFullAccess || tier.canAccessTP;
                           final canAccessPhilosopherChat =
-                              tier.canAccessPhilosopherChat;
+                              studentState.hasFullAccess ||
+                                  tier.canAccessPhilosopherChat;
 
                           void showLockedSnackBar({bool forPhilosophers = false}) {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -1219,6 +1224,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     required String title,
     required String description,
   }) {
+    if (ref.read(studentProvider).hasFullAccess) return;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -1970,6 +1976,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     required String title,
     required String description,
   }) {
+    if (ref.read(studentProvider).hasFullAccess) return;
     final discipline = _resolvedDiscipline();
     final disciplineLabel = _disciplineDisplayName(discipline);
 

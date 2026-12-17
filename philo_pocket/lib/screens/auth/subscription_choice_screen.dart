@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/providers/student_provider.dart';
+import '../../core/services/supabase_service.dart';
 import 'mobile_money_payment_modal.dart';
 
 class SubscriptionChoiceScreen extends StatefulWidget {
@@ -19,6 +22,15 @@ class SubscriptionChoiceScreen extends StatefulWidget {
 }
 
 class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
+  bool _hasFullAdminAccess(BuildContext context) {
+    try {
+      return ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider)
+          .hasFullAccess;
+    } catch (_) {
+      return SupabaseService().hasFullAdminAccess;
+    }
+  }
   final bool _isLoading = false;
   int _selectedTab =
       0; // 0: Formules Mensuelles (Pionniers), 1: Packages & Bundles
@@ -34,7 +46,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
         tierKey == 'archimede' ||
         tierKey == 'leonard_de_vinci' ||
         tierKey == 'gustave_eiffel';
-    if (amountFcfa == 0 ||
+    if (_hasFullAdminAccess(context) ||
+        amountFcfa == 0 ||
         tierKey == 'gratuit' ||
         tierKey == 'socrate' ||
         tierKey == 'archimede') {
@@ -756,6 +769,37 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 ],
               ),
             ),
+
+            if (_hasFullAdminAccess(context))
+              Container(
+                margin: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0F172A),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
+                  ),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.admin_panel_settings_rounded,
+                        color: Color(0xFFFBBF24), size: 22),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Mode Super Admin actif : toutes les formules (Socrate, Platon et Aristote) et ALECKSE illimité sont déjà débloqués sans aucun paiement.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
             // =================================================================
             // SÉLECTEUR D'ONGLETS : PALIERS PIONNIERS VS PACKAGES & BUNDLES

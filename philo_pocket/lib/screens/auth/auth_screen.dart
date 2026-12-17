@@ -208,6 +208,7 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Future<void> _routeAuthenticatedUser() async {
+    await _supabase.fetchIsAdmin(forceRefresh: true);
     if (_supabase.isCreatorOrAdmin) {
       await _supabase.saveUserRole('eleve');
       if (!mounted) return;

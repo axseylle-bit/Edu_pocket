@@ -284,6 +284,10 @@ class _TpScreenState extends ConsumerState<TpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final studentState = ref.watch(studentProvider);
+    final effectiveTier = studentState.isAdmin ? studentState.effectiveTier : _tier;
+    final canAccessTP = studentState.hasFullAccess || effectiveTier.canAccessTP;
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
@@ -293,7 +297,7 @@ class _TpScreenState extends ConsumerState<TpScreen> {
       body: SafeArea(
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
-            : (!_tier.canAccessTP ? _buildLockedState() : _buildPremiumState()),
+            : (!canAccessTP ? _buildLockedState() : _buildPremiumState()),
       ),
     );
   }

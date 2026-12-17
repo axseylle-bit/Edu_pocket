@@ -965,5 +965,79 @@ void main() {
         }
       },
     );
+
+    testWidgets(
+      'Mode Super Admin affiche le badge discret et débloque les paliers sans erreur en 390px',
+      (tester) async {
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.binding.setSurfaceSize(const Size(390, 844));
+
+        // 1. Élève classique : aucun badge Mode Admin visible
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('cabinet_regular'),
+              home: PhiloPocketScreen(
+                overrideStudentState: StudentState(
+                  tier: SubscriptionTier.gratuit,
+                  isAdmin: false,
+                  niveau: 'Tle',
+                  serie: 'A1',
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(find.text('Mode Admin'), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        // 2. Super Admin : badge Mode Admin visible, tout débloqué (zéro verrou)
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('cabinet_admin'),
+              home: PhiloPocketScreen(
+                overrideStudentState: StudentState(
+                  tier: SubscriptionTier.gratuit,
+                  isAdmin: true,
+                  niveau: 'Tle',
+                  serie: 'A1',
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(find.text('Mode Admin'), findsOneWidget);
+        expect(find.byIcon(Icons.lock_rounded), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        // 3. Super Admin en aperçu Socrate (Gratuit) : pilule Aperçu visible
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              key: ValueKey('cabinet_admin_preview'),
+              home: PhiloPocketScreen(
+                overrideStudentState: StudentState(
+                  tier: SubscriptionTier.gratuit,
+                  isAdmin: true,
+                  adminPreviewTier: SubscriptionTier.gratuit,
+                  niveau: 'Tle',
+                  serie: 'A1',
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(find.text('Aperçu · Socrate'), findsOneWidget);
+        expect(find.byIcon(Icons.lock_rounded), findsWidgets);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

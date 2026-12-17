@@ -4,6 +4,7 @@ import '../../../core/models/academic_progression.dart';
 import '../../../core/models/foyer_models.dart';
 import '../../../core/providers/student_provider.dart';
 import '../../chat/widgets/aleckse_avatar_widget.dart';
+import 'admin_mode_badge.dart';
 
 /// Bandeau d'état principal (Haut) : Rang Académique, Pavillon en cours
 /// et jauge d'avancement du trimestre, avec thème adaptatif au Pavillon.
@@ -162,6 +163,8 @@ class CampusHeroHeader extends StatelessWidget {
                   borderColor: AppColors.secondary,
                   textColor: const Color(0xFFFEF3C7),
                 ),
+              if (studentState.isAdmin)
+                AdminModeBadgePill(studentState: studentState),
             ],
           ),
           const SizedBox(height: 16),

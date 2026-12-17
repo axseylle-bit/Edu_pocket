@@ -140,8 +140,10 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
 
   SubscriptionTier get _effectiveTier {
     if (widget.overrideTier != null) return widget.overrideTier!;
+    final studentState = ref.watch(studentProvider);
+    if (studentState.isAdmin) return studentState.effectiveTier;
     if (_fetchedTier != null) return _fetchedTier!;
-    return ref.watch(studentProvider).tier;
+    return studentState.tier;
   }
 
   void _navigateTo(String location) {

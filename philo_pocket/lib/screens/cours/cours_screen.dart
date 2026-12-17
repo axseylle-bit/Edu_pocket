@@ -7,7 +7,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/constants/app_colors.dart';
 
-class CoursScreen extends StatefulWidget {
+class CoursScreen extends ConsumerStatefulWidget {
   final String? initialNiveau;
   final String? initialDiscipline;
   final String? initialPole;
@@ -20,10 +20,10 @@ class CoursScreen extends StatefulWidget {
   });
 
   @override
-  State<CoursScreen> createState() => _CoursScreenState();
+  ConsumerState<CoursScreen> createState() => _CoursScreenState();
 }
 
-class _CoursScreenState extends State<CoursScreen> {
+class _CoursScreenState extends ConsumerState<CoursScreen> {
   // Pôle actif : 'science', 'litterature', 'economie', 'arts_sport', ou 'philo'
   late String _pole;
   // Discipline active : 'maths', 'pc', 'svt', 'francais', 'anglais', 'espagnol', 'allemand', 'chinois', 'arabe', 'fang', 'punu', 'myene', 'philo'
@@ -36,10 +36,12 @@ class _CoursScreenState extends State<CoursScreen> {
   String _seriePhilo = 'A';
 
   final List<Map<String, String>> _seriesPhilo = [
-    {'id': 'A', 'label': 'Série A (Lettres · Coef 5/4)'},
-    {'id': 'B', 'label': 'Série B (SES · Coef 3)'},
-    {'id': 'CD', 'label': 'Séries C & D (Sciences · Coef 2)'},
-    {'id': 'STMG', 'label': 'STMG & Séries Tech (Coef 2)'},
+    {'id': 'A', 'label': 'Séries A1-A2 (Lettres · 8h/3h)'},
+    {'id': 'B', 'label': 'Série B (SES · 5h/2h)'},
+    {'id': 'CD', 'label': 'Séries C & D / 1ère S (3h/2h)'},
+    {'id': 'SI', 'label': 'Séries SI – STI – STL (3h/2h)'},
+    {'id': 'STMG', 'label': 'Filière STMG (Gestion · 3h)'},
+    {'id': 'PRO', 'label': 'Filières PRO (TCG-TGA-STG · 2h)'},
   ];
   bool _isLoading = true;
   List<String> _readCourses = [];
@@ -252,15 +254,30 @@ class _CoursScreenState extends State<CoursScreen> {
           final s = (data['serie'] as String?)?.toUpperCase() ?? '';
           if (s.startsWith('A')) {
             _seriePhilo = 'A';
-          } else if (s.startsWith('B')) {
+          } else if (s.startsWith('B') && !s.contains('BAC')) {
             _seriePhilo = 'B';
-          } else if (s.startsWith('C') || s.startsWith('D')) {
-            _seriePhilo = 'CD';
           } else if (s.contains('STMG') ||
-              s.contains('TECH') ||
-              s.startsWith('F') ||
+              s.contains('CFE') ||
+              s.contains('CGRH') ||
+              s.contains('GSI') ||
               s.startsWith('G')) {
             _seriePhilo = 'STMG';
+          } else if (s.contains('PRO') ||
+              s.contains('TCG') ||
+              s.contains('TGA') ||
+              s.contains('STG') ||
+              s.contains('CET')) {
+            _seriePhilo = 'PRO';
+          } else if (s.contains('SI') ||
+              s.contains('STI') ||
+              s.contains('STL') ||
+              s.startsWith('F') ||
+              s == 'TI') {
+            _seriePhilo = 'SI';
+          } else if (s.startsWith('C') ||
+              s.startsWith('D') ||
+              s.startsWith('S')) {
+            _seriePhilo = 'CD';
           }
           setState(() {});
         }
@@ -421,6 +438,9 @@ class _CoursScreenState extends State<CoursScreen> {
                                     ? 'Mathématiques · $_niveau'
                                     : _disciplineLabel(_discipline));
 
+    final studentState = ref.watch(studentProvider);
+    final hasFullAccess = studentState.hasFullAccess;
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
@@ -433,19 +453,22 @@ class _CoursScreenState extends State<CoursScreen> {
               )
             : null,
         actions: [
-          IconButton(
-            tooltip: 'Offres & Paliers de formation',
-            icon: const Icon(Icons.workspace_premium_rounded,
-                color: Colors.amber),
-            onPressed: () => (_pole == 'economie' ||
-                    _pole == 'litterature' ||
-                    _pole == 'arts_sport')
-                ? context.push(Uri(
-                    path: '/subscription',
-                    queryParameters: {'discipline': _getSubscriptionDiscipline()},
-                  ).toString())
-                : _showTiersComparisonModal(context),
-          ),
+          if (!hasFullAccess)
+            IconButton(
+              tooltip: 'Offres & Paliers de formation',
+              icon: const Icon(Icons.workspace_premium_rounded,
+                  color: Colors.amber),
+              onPressed: () => (_pole == 'economie' ||
+                      _pole == 'litterature' ||
+                      _pole == 'arts_sport')
+                  ? context.push(Uri(
+                      path: '/subscription',
+                      queryParameters: {
+                        'discipline': _getSubscriptionDiscipline(),
+                      },
+                    ).toString())
+                  : _showTiersComparisonModal(context),
+            ),
         ],
       ),
       body: ListView(
@@ -466,10 +489,11 @@ class _CoursScreenState extends State<CoursScreen> {
             _buildScienceDisciplineTabs(),
           ],
 
-          const SizedBox(height: 14),
-
-          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION DÉDIÉE À LA MATIÈRE
-          _buildSubscriptionBanner(context),
+          if (!hasFullAccess) ...[
+            const SizedBox(height: 14),
+            // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION DÉDIÉE À LA MATIÈRE
+            _buildSubscriptionBanner(context),
+          ],
 
           const SizedBox(height: 14),
 

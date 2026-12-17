@@ -355,14 +355,27 @@ class SupabaseService {
     } catch (e) {
       debugPrint('Nettoyage de session locale lors de signOut: $e');
     }
+    _cachedDbIsAdmin = null;
+    _cachedDbAdminUserId = null;
+    _adminPreviewTierDbOverride = null;
     await client.auth.signOut();
   }
 
   // Vérifie si un utilisateur est connecté
-  bool get isAuthenticated => client.auth.currentUser != null;
+  bool get isAuthenticated => currentUser != null;
 
-  // Récupère l'utilisateur actuel
-  User? get currentUser => client.auth.currentUser;
+  // Récupère l'utilisateur actuel (sécurisé même avant initialisation Supabase en test)
+  User? get currentUser {
+    try {
+      return client.auth.currentUser;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  bool? _cachedDbIsAdmin;
+  String? _cachedDbAdminUserId;
+  String? _adminPreviewTierDbOverride;
 
   // Comptes Concepteur / Super-Testeur disposant d'un accès intégral permanent
   static const Set<String> creatorEmails = {
@@ -370,14 +383,86 @@ class SupabaseService {
     'axseylle@gmail.com',
   };
 
+  bool get isAdmin => isCreatorOrAdmin;
+
+  bool get hasFullAdminAccess => isAdmin && _adminPreviewTierDbOverride == null;
+
+  String? get adminPreviewTierDbOverride =>
+      isAdmin ? _adminPreviewTierDbOverride : null;
+
+  void setAdminPreviewTierDbOverride(String? dbValue) {
+    if (!isAdmin) {
+      _adminPreviewTierDbOverride = null;
+      return;
+    }
+    _adminPreviewTierDbOverride = dbValue;
+  }
+
   bool get isCreatorOrAdmin {
-    final email = currentUser?.email?.trim().toLowerCase() ?? '';
+    final user = currentUser;
+    if (user == null) return false;
+    final email = user.email?.trim().toLowerCase() ?? '';
     final appRole =
-        currentUser?.appMetadata['role']?.toString().toLowerCase() ?? '';
-    return creatorEmails.contains(email) ||
+        user.appMetadata['role']?.toString().toLowerCase() ?? '';
+    if (creatorEmails.contains(email) ||
         appRole == 'admin' ||
         appRole == 'superadmin' ||
-        appRole == 'concepteur';
+        appRole == 'concepteur') {
+      return true;
+    }
+    return _cachedDbAdminUserId == user.id && _cachedDbIsAdmin == true;
+  }
+
+  Future<bool> fetchIsAdmin({bool forceRefresh = false}) async {
+    final User? user;
+    try {
+      user = currentUser;
+    } catch (_) {
+      return false;
+    }
+    if (user == null) {
+      _cachedDbIsAdmin = null;
+      _cachedDbAdminUserId = null;
+      _adminPreviewTierDbOverride = null;
+      return false;
+    }
+
+    final email = user.email?.trim().toLowerCase() ?? '';
+    final appRole =
+        user.appMetadata['role']?.toString().toLowerCase() ?? '';
+    if (creatorEmails.contains(email) ||
+        appRole == 'admin' ||
+        appRole == 'superadmin' ||
+        appRole == 'concepteur') {
+      _cachedDbAdminUserId = user.id;
+      _cachedDbIsAdmin = true;
+      return true;
+    }
+
+    if (!forceRefresh &&
+        _cachedDbAdminUserId == user.id &&
+        _cachedDbIsAdmin != null) {
+      return _cachedDbIsAdmin!;
+    }
+
+    try {
+      final row = await client
+          .from('utilisateurs')
+          .select('is_admin, role')
+          .eq('id', user.id)
+          .maybeSingle();
+      final dbRole = (row?['role'] as String?)?.trim().toLowerCase() ?? '';
+      final isDbAdmin = row?['is_admin'] == true ||
+          dbRole == 'admin' ||
+          dbRole == 'superadmin' ||
+          dbRole == 'concepteur';
+      _cachedDbAdminUserId = user.id;
+      _cachedDbIsAdmin = isDbAdmin;
+      return isDbAdmin;
+    } catch (e) {
+      debugPrint('Lecture Supabase utilisateurs.is_admin indisponible: $e');
+      return _cachedDbAdminUserId == user.id && (_cachedDbIsAdmin ?? false);
+    }
   }
 
   /// Renvoie le rôle choisi à l'onboarding, ou `null` si celui-ci n'est pas
@@ -426,13 +511,28 @@ class SupabaseService {
     } catch (_) {}
 
     // La ligne n'est pas créée automatiquement sur tous les projets Supabase.
-    // L'upsert rend le parcours robuste avec ou sans trigger auth.users.
+    // L'upsert rend le parcours robuste avec ou sans trigger auth.users,
+    // sans jamais écraser un rôle privilégié existant ni le champ is_admin.
     try {
+      String roleToPersist = role;
+      final existing = await client
+          .from('utilisateurs')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+      final existingRole =
+          (existing?['role'] as String?)?.trim().toLowerCase() ?? '';
+      if (existingRole == 'admin' ||
+          existingRole == 'superadmin' ||
+          existingRole == 'concepteur') {
+        roleToPersist = existing!['role'] as String;
+      }
+
       await client.from('utilisateurs').upsert({
         'id': user.id,
         'email': user.email,
         'nom': user.userMetadata?['nom'] ?? 'Utilisateur',
-        'role': role,
+        'role': roleToPersist,
       });
     } catch (e) {
       debugPrint("Erreur lors de la sauvegarde dans utilisateurs (RLS probable): $e");
@@ -607,7 +707,10 @@ class SupabaseService {
   Future<String> getStudentSubscription() async {
     final user = currentUser;
     if (user == null) return 'gratuit';
-    if (isCreatorOrAdmin) return 'confort';
+    final isUserAdmin = await fetchIsAdmin();
+    if (isUserAdmin) {
+      return _adminPreviewTierDbOverride ?? 'confort';
+    }
 
     try {
       final res = await client

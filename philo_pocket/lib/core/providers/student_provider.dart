@@ -10,6 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class StudentState {
   final SubscriptionTier tier;
+  final bool isAdmin;
+  final SubscriptionTier? adminPreviewTier;
   final double globalProgress; // 0.0 à 1.0
   final bool isLoading;
   final String userName;
@@ -25,6 +27,8 @@ class StudentState {
 
   const StudentState({
     this.tier = SubscriptionTier.gratuit,
+    this.isAdmin = false,
+    this.adminPreviewTier,
     this.globalProgress = 0.0,
     this.isLoading = false,
     this.userName = 'Élève',
@@ -38,6 +42,30 @@ class StudentState {
     this.villePrivee = '',
     this.etablissementPrive = '',
   });
+
+  /// Vrai lorsque le compte est Super Admin sans mode aperçu élève restrictif actif.
+  bool get hasFullAccess => isAdmin && adminPreviewTier == null;
+
+  /// Vrai lorsque le Super Admin prévisualise temporairement l'interface d'un palier élève.
+  bool get isPreviewingStudentTier => isAdmin && adminPreviewTier != null;
+
+  /// Palier effectif appliqué à l'interface (Aristote pour Super Admin, ou palier prévisualisé).
+  SubscriptionTier get effectiveTier =>
+      hasFullAccess ? SubscriptionTier.confort : (adminPreviewTier ?? tier);
+
+  bool get canAccessCitations => hasFullAccess || effectiveTier.canAccessCitations;
+  bool get canAccessTD => hasFullAccess || effectiveTier.canAccessTD;
+  bool get canAccessUnlimitedQuiz =>
+      hasFullAccess || effectiveTier.canAccessUnlimitedQuiz;
+  bool get canAccessParentReport =>
+      hasFullAccess || effectiveTier.canAccessParentReport;
+  bool get canAccessTP => hasFullAccess || effectiveTier.canAccessTP;
+  bool get canAccessPhilosopherChat =>
+      hasFullAccess || effectiveTier.canAccessPhilosopherChat;
+  bool get canAccessBacBlanc => hasFullAccess || effectiveTier.canAccessBacBlanc;
+  bool get canAccessOfflineMode =>
+      hasFullAccess || effectiveTier.canAccessOfflineMode;
+  bool get hasUnlimitedAi => hasFullAccess;
 
   AcademicRank get academicRank => AcademicRank.fromNiveau(niveau);
   CampusPavilion get pavilion => campus.pavilion;
@@ -200,6 +228,9 @@ class StudentState {
 
   StudentState copyWith({
     SubscriptionTier? tier,
+    bool? isAdmin,
+    SubscriptionTier? adminPreviewTier,
+    bool clearAdminPreviewTier = false,
     double? globalProgress,
     bool? isLoading,
     String? userName,
@@ -215,6 +246,10 @@ class StudentState {
   }) {
     return StudentState(
       tier: tier ?? this.tier,
+      isAdmin: isAdmin ?? this.isAdmin,
+      adminPreviewTier: clearAdminPreviewTier
+          ? null
+          : (adminPreviewTier ?? this.adminPreviewTier),
       globalProgress: globalProgress ?? this.globalProgress,
       isLoading: isLoading ?? this.isLoading,
       userName: userName ?? this.userName,
@@ -258,8 +293,11 @@ class StudentNotifier extends StateNotifier<StudentState> {
       final user = supabase.currentUser;
       final String name = user?.userMetadata?['nom'] ?? 'Élève';
 
+      final isAdmin = await supabase.fetchIsAdmin();
       final palierString = await supabase.getStudentSubscription();
-      final tier = SubscriptionTier.fromDbValue(palierString);
+      final resolvedTier = isAdmin
+          ? SubscriptionTier.confort
+          : SubscriptionTier.fromDbValue(palierString);
 
       final profile = await supabase.getStudentProfile();
       final niveau = profile?['niveau'] as String? ?? '1ere';
@@ -277,8 +315,8 @@ class StudentNotifier extends StateNotifier<StudentState> {
       // Compatibilité arrière-plan Académie EVA
       int dbCredits = (profile?['credits_eva'] as num?)?.toInt() ?? 0;
       int calculatedCredits = 50 + (readPhiloCourses.length * 25);
-      if (tier == SubscriptionTier.essentiel) calculatedCredits += 100;
-      if (tier == SubscriptionTier.confort) calculatedCredits += 250;
+      if (resolvedTier == SubscriptionTier.essentiel) calculatedCredits += 100;
+      if (resolvedTier == SubscriptionTier.confort) calculatedCredits += 250;
       int creditsEva = dbCredits > 0 ? dbCredits : calculatedCredits;
 
       String statutEva = profile?['statut_eva'] as String? ?? '';
@@ -312,7 +350,9 @@ class StudentNotifier extends StateNotifier<StudentState> {
               '';
 
       state = state.copyWith(
-        tier: tier,
+        tier: resolvedTier,
+        isAdmin: isAdmin,
+        clearAdminPreviewTier: !isAdmin,
         globalProgress: progress,
         userName: name,
         niveau: niveau,
@@ -624,6 +664,18 @@ class StudentNotifier extends StateNotifier<StudentState> {
 
   void setTier(SubscriptionTier newTier) {
     state = state.copyWith(tier: newTier);
+  }
+
+  /// Active ou désactive l'aperçu d'un palier élève depuis le Mode Super Admin.
+  /// Passer `null` restaure l'accès complet illimité Super Admin.
+  void setAdminPreviewTier(SubscriptionTier? previewTier) {
+    if (!state.isAdmin) return;
+    SupabaseService().setAdminPreviewTierDbOverride(previewTier?.dbValue);
+    if (previewTier == null) {
+      state = state.copyWith(clearAdminPreviewTier: true);
+    } else {
+      state = state.copyWith(adminPreviewTier: previewTier);
+    }
   }
 
   /// Ajouter des Crédits EVA (Gamification transversale Académie EVA)

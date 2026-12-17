@@ -20,7 +20,7 @@ class PhiloPocketScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final StudentState studentState =
         overrideStudentState ?? ref.watch(studentProvider);
-    final tier = studentState.tier;
+    final tier = studentState.effectiveTier;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
