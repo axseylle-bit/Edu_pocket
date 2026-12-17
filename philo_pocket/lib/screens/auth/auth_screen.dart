@@ -6,14 +6,29 @@ import '../../core/widgets/edupocket_brand_emblem.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
 class AuthScreen extends StatefulWidget {
-  const AuthScreen({super.key});
+  final String? redirectTo;
+  final bool initialIsLogin;
+
+  const AuthScreen({
+    super.key,
+    this.redirectTo,
+    this.initialIsLogin = true,
+  });
+
+  static bool isSafeInternalRedirect(String? target) {
+    if (target == null || target.trim().isEmpty) return false;
+    final trimmed = target.trim();
+    return trimmed.startsWith('/') &&
+        !trimmed.startsWith('//') &&
+        !trimmed.contains('://');
+  }
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  bool _isLogin = true;
+  late bool _isLogin;
   bool _isLoading = false;
   bool _acceptTerms = false;
   bool _obscurePassword = true;
@@ -22,9 +37,17 @@ class _AuthScreenState extends State<AuthScreen> {
   final _passwordController = TextEditingController();
   final _supabase = SupabaseService();
 
+  String? get _safeRedirect =>
+      AuthScreen.isSafeInternalRedirect(widget.redirectTo)
+          ? widget.redirectTo!.trim()
+          : null;
+
+  bool get _isTeacherOnboardingFlow => _safeRedirect == '/teacher-onboarding';
+
   @override
   void initState() {
     super.initState();
+    _isLogin = widget.initialIsLogin;
     _checkExistingAuth();
   }
 
@@ -209,6 +232,21 @@ class _AuthScreenState extends State<AuthScreen> {
 
   Future<void> _routeAuthenticatedUser() async {
     await _supabase.fetchIsAdmin(forceRefresh: true);
+    final targetRedirect = _safeRedirect;
+
+    if (targetRedirect != null) {
+      if (!_supabase.isCreatorOrAdmin &&
+          targetRedirect == '/teacher-onboarding') {
+        final existingRole = await _supabase.getCurrentUserRole();
+        if (existingRole == null || existingRole.trim().isEmpty) {
+          await _supabase.saveUserRole('enseignant');
+        }
+      }
+      if (!mounted) return;
+      context.go(targetRedirect);
+      return;
+    }
+
     if (_supabase.isCreatorOrAdmin) {
       await _supabase.saveUserRole('eleve');
       if (!mounted) return;
@@ -225,7 +263,7 @@ class _AuthScreenState extends State<AuthScreen> {
     }
 
     if (role == 'enseignant') {
-      context.go('/teacher-partner');
+      context.go('/teacher-onboarding');
       return;
     }
 
@@ -378,6 +416,40 @@ class _AuthScreenState extends State<AuthScreen> {
                       color: AppColors.primary,
                     ),
                   ),
+                  if (_isTeacherOnboardingFlow) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF001B2A).withValues(alpha: 0.07),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(
+                            Icons.verified_user_rounded,
+                            color: Color(0xFF001B2A),
+                            size: 20,
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Parcours Enseignant Partenaire : connectez-vous ou créez votre compte pour accéder directement à votre dossier (Matricule Fonctionnaire ou justificatifs Contractuel / Étranger).',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF001B2A),
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   TextFormField(
                     controller: _emailController,
@@ -605,7 +677,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               ),
                               SizedBox(height: 2),
                               Text(
-                                'Rejoindre le réseau des enseignants partenaires & consulter le manifeste',
+                                'Matricule Fonctionnaire, justificatifs Contractuel / Étranger & signature',
                                 style: TextStyle(fontSize: 11, color: Colors.black54),
                               ),
                             ],

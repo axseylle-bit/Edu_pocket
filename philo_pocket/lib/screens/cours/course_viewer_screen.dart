@@ -19,6 +19,7 @@ import '../../core/services/course_cache_service.dart';
 import '../../core/services/orientation_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
 import '../../core/widgets/course_certification_card.dart';
+import '../../modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
 import '../../core/services/security_service.dart';
 
 /// Découpage didactique d'un segment de connaissance de Philosophie
@@ -440,6 +441,14 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           userTier: userTier,
                         ),
                       ],
+
+                      // Éclairages modulaires des enseignants certifiés (Focus, Méthode, Analyse de texte)
+                      if (!isPlaceholder)
+                        CourseTeacherContributionsSection(
+                          disciplineCode: discipline,
+                          notionKey: widget.notion,
+                          defaultClassLevel: widget.niveau,
+                        ),
 
                       // Cartouche officiel de certification didactique
                       const CourseCertificationCard(),

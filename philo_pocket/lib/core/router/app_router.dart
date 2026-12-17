@@ -35,6 +35,9 @@ import '../../screens/resources/library_screen.dart';
 import '../../screens/onboarding/general_intro_screen.dart';
 import '../../screens/foyer/foyer_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
+import '../../modules/teacher_onboarding/teacher_onboarding_wizard_screen.dart';
+import '../../modules/teacher_onboarding/teacher_validation_admin_screen.dart';
+import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
 import '../../screens/revision/rituel_du_soir_screen.dart';
 
@@ -58,7 +61,12 @@ const Set<String> _parentOnlyRoutes = {
 
 const String _roleSelectionRoute = '/role-selection';
 
+const Set<String> _adminOnlyRoutes = {
+  '/editorial-queue',
+  '/teacher-validation',
+};
 const Set<String> _roleRestrictedRoutes = {
+  ..._adminOnlyRoutes,
   ..._teacherOnlyRoutes,
   ..._parentOnlyRoutes,
   _roleSelectionRoute,
@@ -67,6 +75,7 @@ const Set<String> _roleRestrictedRoutes = {
 const Set<String> _teacherAuthorizedRoles = {
   'enseignant',
   'professeur',
+  'certified_teacher',
   'admin',
   'superadmin',
   'concepteur',
@@ -97,6 +106,11 @@ String? resolveAuthorizedRoute({
   }
 
   final normalizedRole = userRole?.trim().toLowerCase() ?? '';
+
+  if (_adminOnlyRoutes.contains(location)) {
+    if (isCreatorOrAdmin) return null;
+    return '/main';
+  }
 
   if (_teacherOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin || _teacherAuthorizedRoles.contains(normalizedRole)) {
@@ -134,6 +148,9 @@ final GoRouter appRouter = GoRouter(
 
     final supabase = SupabaseService();
     if (!supabase.isAuthenticated) {
+      if (location == '/teacher-onboarding') {
+        return '/auth?redirect=%2Fteacher-onboarding';
+      }
       return '/auth';
     }
 
@@ -177,7 +194,14 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/auth',
-      builder: (context, state) => const AuthScreen(),
+      builder: (context, state) {
+        final redirect = state.uri.queryParameters['redirect'];
+        final mode = state.uri.queryParameters['mode'];
+        return AuthScreen(
+          redirectTo: redirect,
+          initialIsLogin: mode == 'signup' ? false : true,
+        );
+      },
     ),
     GoRoute(
       path: '/subscription',
@@ -197,6 +221,18 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/teacher-partner',
       builder: (context, state) => const TeacherPartnerScreen(),
+    ),
+    GoRoute(
+      path: '/teacher-onboarding',
+      builder: (context, state) => const TeacherOnboardingWizardScreen(),
+    ),
+    GoRoute(
+      path: '/teacher-validation',
+      builder: (context, state) => const TeacherValidationAdminScreen(),
+    ),
+    GoRoute(
+      path: '/editorial-queue',
+      builder: (context, state) => const EditorialModerationScreen(),
     ),
     GoRoute(
       path: '/profile-setup',

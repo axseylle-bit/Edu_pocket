@@ -226,7 +226,8 @@ class RoleSelectionScreen extends StatelessWidget {
             _buildRoleCard(
               context,
               title: 'Enseignant / Collègue',
-              description: 'Accédez en avant-première pour tester l\'application et rejoindre les enseignants partenaires.',
+              description:
+                  'Constituez votre dossier officiel (Matricule Fonctionnaire ou justificatifs Contractuel / Privé / Étranger) et signez la charte partenaire.',
               icon: Icons.workspace_premium_rounded,
               isFeatured: true,
               badgeText: 'ACCÈS OUVERT',
@@ -235,7 +236,7 @@ class RoleSelectionScreen extends StatelessWidget {
               onTap: () async {
                 try {
                   await supabase.saveUserRole('enseignant');
-                  if (context.mounted) context.go('/teacher-partner');
+                  if (context.mounted) context.go('/teacher-onboarding');
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(

@@ -204,8 +204,101 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
     );
   }
 
+  void _openOfficialOnboardingWizard(BuildContext context) {
+    final supabase = SupabaseService();
+    if (supabase.isAuthenticated) {
+      context.push('/teacher-onboarding');
+    } else {
+      context.go('/auth?redirect=%2Fteacher-onboarding');
+    }
+  }
+
+  Widget _buildAccreditationProfileRow({
+    required IconData icon,
+    required String badge,
+    required String title,
+    required String requirement,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFFD4AF37).withValues(alpha: 0.22),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, color: const Color(0xFFFDE68A), size: 20),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13.5,
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD4AF37).withValues(alpha: 0.25),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        badge,
+                        style: const TextStyle(
+                          color: Color(0xFFFDE68A),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  requirement,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final supabase = SupabaseService();
+    final isConnected = supabase.isAuthenticated;
+    final isAdmin = supabase.isCreatorOrAdmin;
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
@@ -222,11 +315,11 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               const Center(
                 child: Icon(
                   Icons.handshake_rounded,
-                  size: 76,
+                  size: 72,
                   color: AppColors.primary,
                 ),
               ).animate().fade().scale(delay: 100.ms),
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
               
               Text(
                 'Devenez Enseignant Partenaire EduPocket',
@@ -239,10 +332,187 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               
               const SizedBox(height: 8),
               const Text(
-                'Profitez d\'une progression annuelle IPN/DGEC déjà structurée par IA : enrichissez les cours existants ou proposez de nouveaux cours originaux sur la base du volontariat, avec une rémunération garantie de 5 % à 15 %.',
+                'Parcours officiel d\'habilitation ouvert aux enseignants fonctionnaires (matricule), contractuels, du secteur privé et étrangers (justificatifs sécurisés), avec signature électronique de la charte IPN.',
                 style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.4),
                 textAlign: TextAlign.center,
               ),
+
+              const SizedBox(height: 20),
+
+              // =======================================================
+              // BLOC PRIORITAIRE : PARCOURS OFFICIEL D'HABILITATION EN 4 ÉTAPES
+              // (Matricule Fonctionnaire / Justificatifs Contractuel & Étranger)
+              // =======================================================
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF001B2A), Color(0xFF0F3D2E)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(
+                    color: const Color(0xFFD4AF37).withValues(alpha: 0.65),
+                    width: 1.4,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.16),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD4AF37).withValues(alpha: 0.2),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.verified_user_rounded,
+                            color: Color(0xFFFDE68A),
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Dossier Officiel d\'Habilitation (4 étapes)',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16.5,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(height: 2),
+                              Text(
+                                'Vérification adaptée à votre statut + Signature électronique',
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+
+                    _buildAccreditationProfileRow(
+                      icon: Icons.badge_rounded,
+                      badge: 'Flux A · Fonction Publique',
+                      title: 'Enseignant Fonctionnaire',
+                      requirement:
+                          'Numéro de matricule Fonction Publique obligatoire (+ arrêté d\'affectation ou carte professionnelle en option).',
+                    ),
+                    _buildAccreditationProfileRow(
+                      icon: Icons.assignment_ind_rounded,
+                      badge: 'Flux B · Dépôt sécurisé',
+                      title: 'Enseignant Contractuel / Vacataire & Secteur Privé',
+                      requirement:
+                          'Diplôme académique ou professionnel (CAPES, Master, Licence…) + contrat de travail, attestation de vacation ou autorisation d\'enseigner.',
+                    ),
+                    _buildAccreditationProfileRow(
+                      icon: Icons.public_rounded,
+                      badge: 'Flux B · International',
+                      title: 'Enseignant Étranger / International',
+                      requirement:
+                          'Diplôme certifié + justificatif d\'exercice + pièce d\'identité ou passeport valide (stockage chiffré privé PDF/JPG/PNG ≤ 10 Mo).',
+                    ),
+
+                    const SizedBox(height: 8),
+                    ElevatedButton.icon(
+                      onPressed: () => _openOfficialOnboardingWizard(context),
+                      icon: const Icon(Icons.rocket_launch_rounded, size: 19),
+                      label: Text(
+                        isConnected
+                            ? 'Ouvrir mon Dossier d\'Habilitation (Matricule / Pièces)'
+                            : 'Se connecter & Constituer mon Dossier Officiel',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFD4AF37),
+                        foregroundColor: const Color(0xFF001B2A),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 14,
+                          horizontal: 14,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                    ),
+                    if (!isConnected) ...[
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: () => context.go(
+                          '/auth?redirect=%2Fteacher-onboarding&mode=signup',
+                        ),
+                        child: const Text(
+                          'Nouveau sur EduPocket ? Créer mon compte enseignant →',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFFFDE68A),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (isAdmin) ...[
+                      const SizedBox(height: 10),
+                      const Divider(color: Colors.white24),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          OutlinedButton.icon(
+                            onPressed: () => context.push('/teacher-validation'),
+                            icon: const Icon(
+                              Icons.admin_panel_settings_rounded,
+                              size: 17,
+                            ),
+                            label: const Text('Validation Admin des Dossiers'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white38),
+                            ),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: () => context.push('/editorial-queue'),
+                            icon: const Icon(
+                              Icons.fact_check_rounded,
+                              size: 17,
+                            ),
+                            label: const Text('Modération Éditoriale'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white38),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ).animate().fade(delay: 260.ms).slideY(begin: 0.08),
 
               const SizedBox(height: 22),
               

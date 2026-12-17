@@ -465,6 +465,26 @@ class SupabaseService {
     }
   }
 
+  /// Indique si l'utilisateur connecté est un Enseignant Partenaire certifié
+  /// (`is_validated_teacher = true` ou rôle serveur `certified_teacher`).
+  Future<bool> fetchIsValidatedTeacher() async {
+    final user = currentUser;
+    if (user == null) return false;
+    try {
+      final data = await client
+          .from('utilisateurs')
+          .select('is_validated_teacher, role')
+          .eq('id', user.id)
+          .maybeSingle();
+      final role = (data?['role'] as String?)?.trim().toLowerCase() ?? '';
+      return data?['is_validated_teacher'] == true ||
+          role == 'certified_teacher';
+    } catch (e) {
+      debugPrint('Lecture Supabase is_validated_teacher indisponible: $e');
+      return false;
+    }
+  }
+
   /// Renvoie le rôle choisi à l'onboarding, ou `null` si celui-ci n'est pas
   /// encore terminé.
   Future<String?> getCurrentUserRole() async {

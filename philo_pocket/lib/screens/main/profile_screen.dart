@@ -102,8 +102,47 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
           if (studentState.isAdmin) ...[
             const AdminPreviewControlCard(),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: () => context.push('/editorial-queue'),
+              icon: const Icon(Icons.verified_user_rounded),
+              label: const Text('File éditoriale & Enseignants'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF001B2A),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
           ],
+
+          OutlinedButton.icon(
+            onPressed: () => context.push('/teacher-onboarding'),
+            icon: Icon(
+              studentState.isValidatedTeacher
+                  ? Icons.verified_rounded
+                  : Icons.school_outlined,
+              color: const Color(0xFF001B2A),
+            ),
+            label: Text(
+              studentState.isValidatedTeacher
+                  ? 'Mon espace Enseignant Certifié'
+                  : 'Devenir / Suivre mon dossier Enseignant Partenaire',
+              style: const TextStyle(color: Color(0xFF001B2A)),
+            ),
+            style: OutlinedButton.styleFrom(
+              backgroundColor: const Color(0xFFFDF1F5),
+              side: const BorderSide(color: Color(0xFFF7C6D7)),
+              padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
 
           // Section Code Invitation Parent
           Card(

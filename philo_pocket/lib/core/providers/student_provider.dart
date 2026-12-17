@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class StudentState {
   final SubscriptionTier tier;
   final bool isAdmin;
+  final bool isValidatedTeacher;
   final SubscriptionTier? adminPreviewTier;
   final double globalProgress; // 0.0 à 1.0
   final bool isLoading;
@@ -28,6 +29,7 @@ class StudentState {
   const StudentState({
     this.tier = SubscriptionTier.gratuit,
     this.isAdmin = false,
+    this.isValidatedTeacher = false,
     this.adminPreviewTier,
     this.globalProgress = 0.0,
     this.isLoading = false,
@@ -66,6 +68,7 @@ class StudentState {
   bool get canAccessOfflineMode =>
       hasFullAccess || effectiveTier.canAccessOfflineMode;
   bool get hasUnlimitedAi => hasFullAccess;
+  bool get canContributeToCourse => hasFullAccess || isValidatedTeacher;
 
   AcademicRank get academicRank => AcademicRank.fromNiveau(niveau);
   CampusPavilion get pavilion => campus.pavilion;
@@ -229,6 +232,7 @@ class StudentState {
   StudentState copyWith({
     SubscriptionTier? tier,
     bool? isAdmin,
+    bool? isValidatedTeacher,
     SubscriptionTier? adminPreviewTier,
     bool clearAdminPreviewTier = false,
     double? globalProgress,
@@ -247,6 +251,7 @@ class StudentState {
     return StudentState(
       tier: tier ?? this.tier,
       isAdmin: isAdmin ?? this.isAdmin,
+      isValidatedTeacher: isValidatedTeacher ?? this.isValidatedTeacher,
       adminPreviewTier: clearAdminPreviewTier
           ? null
           : (adminPreviewTier ?? this.adminPreviewTier),
@@ -294,6 +299,7 @@ class StudentNotifier extends StateNotifier<StudentState> {
       final String name = user?.userMetadata?['nom'] ?? 'Élève';
 
       final isAdmin = await supabase.fetchIsAdmin();
+      final isValidatedTeacher = await supabase.fetchIsValidatedTeacher();
       final palierString = await supabase.getStudentSubscription();
       final resolvedTier = isAdmin
           ? SubscriptionTier.confort
@@ -352,6 +358,7 @@ class StudentNotifier extends StateNotifier<StudentState> {
       state = state.copyWith(
         tier: resolvedTier,
         isAdmin: isAdmin,
+        isValidatedTeacher: isValidatedTeacher,
         clearAdminPreviewTier: !isAdmin,
         globalProgress: progress,
         userName: name,
