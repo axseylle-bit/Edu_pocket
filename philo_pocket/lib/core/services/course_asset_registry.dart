@@ -135,6 +135,10 @@ class CourseAssetRegistry {
         'assets/courses/reve_et_realite.md',
     'rêve et réalité':
         'assets/courses/reve_et_realite.md',
+    'la foi et la raison':
+        'assets/courses/foi_et_raison.md',
+    'foi et raison':
+        'assets/courses/foi_et_raison.md',
     'méthodologie ipn : le sujet-question (dissertation)':
         'assets/courses/le_sujet_question.md',
     'le sujet-question':
@@ -148,9 +152,13 @@ class CourseAssetRegistry {
     'être et pensée : la nature, l\'écologie, l\'homme et l\'âme':
         'assets/courses/etre_et_pensee.md',
     'la nature et l\'écologie':
-        'assets/courses/etre_et_pensee.md',
+        'assets/courses/la_nature_et_ecologie.md',
+    'la nature. l\'écologie':
+        'assets/courses/la_nature_et_ecologie.md',
     'l\'homme : l\'âme et le corps':
-        'assets/courses/etre_et_pensee.md',
+        'assets/courses/l_homme_corps_et_ame.md',
+    'l\'homme : le corps et l\'âme':
+        'assets/courses/l_homme_corps_et_ame.md',
     'la conscience et l\'inconscient':
         'assets/courses/conscience_et_inconscient.md',
     'l\'individu et la société : autrui et les passions':
@@ -168,23 +176,29 @@ class CourseAssetRegistry {
     'le monde et les valeurs : la conscience, le bien et la démocratie':
         'assets/courses/le_monde_et_les_valeurs.md',
     'la conscience et la dignité':
-        'assets/courses/le_monde_et_les_valeurs.md',
+        'assets/courses/la_conscience_et_la_dignite.md',
+    'la conscience. la dignité':
+        'assets/courses/la_conscience_et_la_dignite.md',
     'le bien':
-        'assets/courses/le_monde_et_les_valeurs.md',
+        'assets/courses/le_bien.md',
     'la démocratie':
-        'assets/courses/le_monde_et_les_valeurs.md',
+        'assets/courses/la_democratie.md',
     'la coutume et le sacré':
-        'assets/courses/la_tradition.md',
+        'assets/courses/la_coutume_et_le_sacre.md',
+    'la coutume. le sacré':
+        'assets/courses/la_coutume_et_le_sacre.md',
     'la coutume':
-        'assets/courses/la_tradition.md',
+        'assets/courses/la_coutume_et_le_sacre.md',
     'science et vérité : la théorie, l\'expérimentation et la logique':
         'assets/courses/science_et_verite.md',
     'la théorie':
-        'assets/courses/science_et_verite.md',
+        'assets/courses/la_theorie_et_l_experience.md',
     'l\'expérimentation':
-        'assets/courses/science_et_verite.md',
+        'assets/courses/la_theorie_et_l_experience.md',
+    'la théorie et l\'expérience':
+        'assets/courses/la_theorie_et_l_experience.md',
     'la logique':
-        'assets/courses/science_et_verite.md',
+        'assets/courses/la_logique.md',
     'la culture et la civilisation':
         'assets/courses/culture_et_civilisation.md',
     'culture et civilisation':
