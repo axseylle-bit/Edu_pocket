@@ -695,6 +695,8 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     });
   }
 
+  final Map<String, int> _recallRetries = {};
+
   Future<String?> _askAleckse(String prompt) async {
     if (widget.aiSendOverride != null) {
       return widget.aiSendOverride!(prompt);
@@ -789,6 +791,52 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     final matiere = _matieresAujourdhui[_currentMatiereIndex];
     final total = _matieresAujourdhui.length;
 
+    // Garde-fou : Aleckse ne valide un cours que si l'élève a réellement résumé
+    // ce qu'il a retenu (une relance puis, après 2 relances, on passe au cours suivant).
+    if (!_isSubstantiveRecall(matiere, eleveResponse, student)) {
+      final attempts = (_recallRetries[matiere] ?? 0) + 1;
+      _recallRetries[matiere] = attempts;
+      if (attempts < 3) {
+        _messages.add({
+          'isMe': false,
+          'text':
+              "Je n'ai pas encore de résumé de ton cours de **$matiere** 🙂\n\n"
+              "Dis-moi en une ou deux phrases **ce que ton professeur a expliqué aujourd'hui** et **ce que tu en as retenu** "
+              "(une définition, une idée, un exemple…). Tu peux aussi toucher une notion proposée en bas pour l'insérer, puis la compléter.\n\n"
+              "*Je ne valide un cours qu'après ton résumé, pour que ta synthèse soit juste.*",
+        });
+        return;
+      }
+      _messages.add({
+        'isMe': false,
+        'text':
+            "Pas de souci, on laisse **$matiere** de côté pour ce soir : aucune synthèse ne sera inventée pour ce cours. Pense à le revoir demain.",
+      });
+      _currentMatiereIndex++;
+      if (_currentMatiereIndex < total) {
+        final nextMatiere = _matieresAujourdhui[_currentMatiereIndex];
+        _messages.add({
+          'isMe': false,
+          'text':
+              "📘 **Cours ${_currentMatiereIndex + 1}/$total — $nextMatiere**\n"
+              "En quelques mots, **qu'avez-vous vu dans ce cours aujourd'hui et qu'as-tu retenu ?**",
+        });
+        return;
+      }
+      if (_echangesDuJour.isEmpty) {
+        _messages.add({
+          'isMe': false,
+          'text':
+              "Sans résumé de tes cours, je ne peux pas rédiger ta synthèse. Reviens quand tu auras revu ce que tu as appris aujourd'hui 📚",
+        });
+        _currentMatiereIndex = total - 1;
+        _recallRetries.clear();
+        return;
+      }
+      _advanceToTomorrowStep(student, '');
+      return;
+    }
+
     final resolvedNotion = _detectNotionFromStudentRecall(
       matiere,
       eleveResponse,
@@ -839,6 +887,42 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       return;
     }
 
+    _advanceToTomorrowStep(student, feedbackLine);
+  }
+
+  /// Une réponse est « substantielle » si elle cite une notion du programme ou
+  /// contient au moins 4 mots porteurs de sens (hors formules creuses).
+  bool _isSubstantiveRecall(
+    String subject,
+    String text,
+    StudentState student,
+  ) {
+    final low = text.toLowerCase();
+    final notions = _getTrimesterNotionsForSubject(subject, student);
+    for (final n in notions) {
+      final nLow = n.toLowerCase();
+      if (low.contains(nLow)) return true;
+      final keywords = nLow
+          .split(RegExp(r'[^a-zàâçéèêëîïôûùüÿœæ0-9]+'))
+          .where((w) => w.length >= 6);
+      if (keywords.any((kw) => low.contains(kw))) return true;
+    }
+    const filler = {
+      'cours', 'vu', 'vue', 'vus', 'aujourd', 'hui', 'aujourd\'hui', 'chapitre',
+      'notion', 'avons', 'avait', 'cest', 'quon', 'dans', 'pour', 'avec',
+      'nous', 'fait', 'etait', 'était', 'rien', 'tout', 'dit', 'parle', 'parlé',
+      'madame', 'monsieur', 'prof', 'professeur', 'oui', 'non', 'bien', 'cela',
+      'cette', 'cest', 'comme', 'mais', 'donc',
+    };
+    final words = low
+        .split(RegExp(r'[^a-zàâçéèêëîïôûùüÿœæ0-9]+'))
+        .where((w) => w.length >= 4 && !filler.contains(w))
+        .toSet();
+    return words.length >= 4;
+  }
+
+  void _advanceToTomorrowStep(StudentState student, String feedbackLine) {
+    _recallRetries.clear();
     // Toutes les matières du jour ont été débriefées -> Étape 2 : Anticipation de demain
     _currentStep = 2;
     final memorizedTomorrow = _weeklySchedule[_tomorrowSchoolDay] ?? const [];
@@ -869,7 +953,9 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
     _messages.add({
       'isMe': false,
-      'text': "$feedbackLine\n\n---\n\n$tomorrowPromptBlock",
+      'text': feedbackLine.isEmpty
+          ? tomorrowPromptBlock
+          : "$feedbackLine\n\n---\n\n$tomorrowPromptBlock",
     });
   }
 
