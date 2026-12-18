@@ -2088,6 +2088,1074 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
   ],
 
   // =========================================================================
+  // --- PHILOSOPHIE PREMIÈRE A1-A2 : 10 NOUVEAUX QUIZ DÉDIÉS ---
+  // =========================================================================
+
+  'La foi et la raison': [
+    const QuizQuestion(
+      questionText: 'Quelle est l\'étymologie latine des termes « foi » et « raison » ?',
+      options: [
+        'Fides (confiance, fidélité) et ratio (calcul, faculté de juger)',
+        'Logos (parole) et mythos (récit)',
+        'Natura (naissance) et civitas (cité)',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La foi vient du latin fides (confiance) et la raison du latin ratio (calcul et faculté critique de juger).',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel mot d\'ordre clérical Emmanuel Kant dénonce-t-il en 1784 dans Qu\'est-ce que les Lumières ?',
+      options: [
+        '« Connais-toi toi-même »',
+        '« Ne raisonnez pas, mais croyez »',
+        '« Le cœur a ses raisons »',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Kant critique toute tutelle intellectuelle qui interdit l\'usage public et libre de la raison.',
+    ),
+    const QuizQuestion(
+      questionText: 'Selon Averroès dans Le Discours décisif, pourquoi ne faut-il pas interdire la philosophie au nom de la foi ?',
+      options: [
+        'Parce que ce serait priver un assoiffé d\'eau sous prétexte que certains se sont noyés',
+        'Parce que la raison doit remplacer entièrement toute religion',
+        'Parce que la philosophie ne s\'intéresse jamais à la vérité',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Averroès montre que la recherche rationnelle répond à une soif de vérité compatible avec la Révélation.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quels sont les « deux excès » dénoncés par Blaise Pascal dans ses Pensées ?',
+      options: [
+        'Croire et douter',
+        'Exclure la raison, n\'admettre que la raison',
+        'Étudier la physique et ignorer l\'histoire',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Pascal écarte à la fois le fidéisme (qui exclut la raison) et le scientisme (qui n\'admet que la raison).',
+    ),
+    const QuizQuestion(
+      questionText: 'Pour Pascal, de quel ordre relève la foi ?',
+      options: [
+        'De la démonstration géométrique',
+        'De l\'ordre du cœur qui sent Dieu, distinct de la raison démonstrative',
+        'De la contrainte politique de l\'État',
+      ],
+      correctOptionIndex: 1,
+      explanation: '« C\'est le cœur qui sent Dieu, et non la raison » : séparer les ordres garantit l\'équilibre entre foi et raison.',
+    ),
+  ],
+
+  'La nature et l\'écologie': [
+    const QuizQuestion(
+      questionText: 'Que signifie étymologiquement le mot « écologie » ?',
+      options: [
+        'Science de la maison ou de l\'habitat commun (du grec oikos et logos)',
+        'Domination technique des ressources naturelles',
+        'Étude des astres et du cosmos',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Écologie vient du grec oikos (maison, habitat) et logos (science) : elle étudie et protège notre habitat commun.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que signifie la formule de Francis Bacon : « On ne commande à la nature qu\'en lui obéissant » ?',
+      options: [
+        'Il faut renoncer à toute technique humaine',
+        'La maîtrise technique suppose de connaître et respecter les lois naturelles',
+        'La nature obéit spontanément aux désirs humains',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Bacon montre que toute action technique efficace repose sur la connaissance rigoureuse des causes naturelles.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Descartes écrit-il nous rendre « comme » maîtres et possesseurs de la nature ?',
+      options: [
+        'Par prudence : l\'homme maîtrise techniquement les effets naturels sans être le créateur de la nature',
+        'Parce qu\'il refuse toute application pratique de la science',
+        'Parce qu\'il pense que la technique est impossible',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le « comme » rappelle que la maîtrise humaine reste relative et pratique, jamais une toute-puissance créatrice.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Aristote définit-il la nature dans sa Physique ?',
+      options: [
+        'Une matière morte et inerte offerte au profit',
+        'Ce qui a en soi le principe du mouvement et du repos',
+        'Une simple invention du langage humain',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Aristote rappelle que le monde naturel possède une dynamique interne que l\'exploitation brutale détruit.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel impératif formule Hans Jonas dans Le Principe responsabilité (1979) ?',
+      options: [
+        'Agir de façon que les effets de son action soient compatibles avec la permanence d\'une vie authentiquement humaine sur terre',
+        'Accroître sans limite la production industrielle',
+        'Revenir à l\'état sauvage en supprimant la médecine',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Jonas fonde une éthique du long terme qui intègre la vulnérabilité de la biosphère et des générations futures.',
+    ),
+  ],
+
+  'L\'homme : l\'âme et le corps': [
+    const QuizQuestion(
+      questionText: 'Que défend le dualisme philosophique (Platon, Descartes) au sujet de l\'homme ?',
+      options: [
+        'L\'homme se réduit entièrement à sa matière corporelle',
+        'L\'homme est composé de deux réalités de nature différente : le corps matériel et l\'âme pensante',
+        'L\'âme n\'existe que chez les plantes',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Le dualisme distingue la substance corporelle matérielle de l\'âme, principe autonome de la pensée.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que prouve l\'accident de Phineas Gage (1848) dans le débat entre l\'âme et le corps ?',
+      options: [
+        'Qu\'une lésion physique du cerveau peut transformer profondément le caractère et la conduite d\'un individu',
+        'Que le cerveau n\'a aucun lien avec la personnalité',
+        'Que la pensée fonctionne sans aucun organe vivant',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La lésion du lobe frontal de Phineas Gage a bouleversé son comportement, illustrant l\'ancrage corporel du psychisme.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel préjugé Baruch Spinoza critique-t-il en affirmant : « Personne jusqu\'ici n\'a déterminé ce que peut le corps » ?',
+      options: [
+        'Le préjugé selon lequel seul un esprit séparé pourrait produire des actions complexes',
+        'L\'idée que le corps a besoin de nourriture',
+        'L\'existence de la médecine moderne',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Spinoza montre que l\'organisation biologique du corps possède une puissance propre souvent sous-estimée.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quels sont les trois niveaux d\'âme distingués par Aristote dans De l\'âme ?',
+      options: [
+        'Âme végétative (plantes), âme sensitive (animaux) et âme intellective (être humain)',
+        'Âme matérielle, âme électrique et âme mécanique',
+        'Âme inconsciente, âme sociale et âme politique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pour Aristote, l\'âme intellective de l\'homme intègre les fonctions végétatives et sensitives en y ajoutant la raison.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Descartes rejette-t-il dans la Sixième méditation l\'image d\'un pilote dans son navire ?',
+      options: [
+        'Parce que la douleur, la faim et la soif prouvent que l\'âme et le corps sont étroitement unis en un seul tout',
+        'Parce qu\'il pense que le corps n\'existe pas réellement',
+        'Parce qu\'il nie toute faculté de penser chez l\'homme',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Un pilote constaterait une avarie sans souffrir ; la douleur éprouvée atteste l\'union substantielle du corps et de l\'âme.',
+    ),
+  ],
+
+  'La conscience et la dignité': [
+    const QuizQuestion(
+      questionText: 'Que signifie la métaphore du « roseau pensant » chez Blaise Pascal ?',
+      options: [
+        'L\'homme est physiquement fragile mais sa pensée consciente le rend plus noble que l\'univers matériel',
+        'L\'homme est l\'être le plus puissant physiquement dans la nature',
+        'La pensée empêche l\'homme de connaître sa faiblesse',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pascal montre que la dignité humaine ne vient pas de la force physique mais de la conscience réflexive.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle distinction fondamentale Emmanuel Kant établit-il entre le prix et la dignité ?',
+      options: [
+        'Ce qui a un prix peut être remplacé par un équivalent, tandis que ce qui a une dignité est au-dessus de tout prix',
+        'La dignité dépend de la richesse matérielle d\'une personne',
+        'Prix et dignité sont deux synonymes exacts',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Les objets sont échangeables (prix), mais la personne humaine est irremplaçable et possède une valeur absolue (dignité).',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel risque pose une définition de la dignité limitée aux seules personnes pleinement conscientes ?',
+      options: [
+        'Elle risque d\'exclure les nouveau-nés, les patients dans le coma ou les personnes atteintes de troubles mentaux graves',
+        'Elle protège automatiquement tous les êtres vulnérables',
+        'Elle interdit l\'usage de la raison en morale',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Conditionner la dignité aux performances intellectuelles actuelles créerait une hiérarchie inacceptable entre humains.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que proclame l\'article premier de la Déclaration universelle des droits de l\'homme (1948) ?',
+      options: [
+        'La dignité se mérite par le niveau d\'instruction',
+        'Tous les êtres humains naissent libres et égaux en dignité et en droits',
+        'Seuls les citoyens majeurs possèdent une dignité',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'La dignité est inhérente, universelle et égale dès la naissance, indépendamment du degré de lucidité présent.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel est alors le véritable rôle de la conscience face à la dignité humaine ?',
+      options: [
+        'Sélectionner qui mérite d\'être respecté',
+        'Reconnaître, respecter et protéger concrètement une dignité déjà inhérente à tout être humain',
+        'Remplacer la dignité par l\'intérêt personnel',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'La conscience éveillée ne fabrique pas la dignité : elle veille sur elle, en particulier auprès des plus fragiles.',
+    ),
+  ],
+
+  'Le bien': [
+    const QuizQuestion(
+      questionText: 'Quelle thèse défend Baruch Spinoza sur l\'origine de nos jugements concernant le bien ?',
+      options: [
+        'Nous désirons une chose parce qu\'elle est objectivement bonne en soi',
+        'Nous jugeons qu\'une chose est bonne parce que nous la désirons et nous efforçons vers elle',
+        'Le bien est identique dans toutes les cultures sans exception',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Spinoza montre que c\'est l\'élan du désir qui confère à un objet sa valeur relative.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que signifie la formule de Friedrich Nietzsche : « Il n\'y a pas de phénomènes moraux, mais seulement une interprétation morale des phénomènes » ?',
+      options: [
+        'Les valeurs de bien et de mal résultent d\'interprétations humaines situées dans l\'histoire',
+        'Les lois morales sont gravées dans la nature physique',
+        'La morale ne varie jamais selon les civilisations',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Nietzsche souligne le caractère historique et perspectif des évaluations morales.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans La République de Platon, quel statut possède l\'Idée du Bien ?',
+      options: [
+        'Un simple plaisir sensible passager',
+        'Le principe suprême qui éclaire l\'intelligence et donne mesure aux biens particuliers',
+        'Une convention arbitraire votée par hasard',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Par l\'analogie du soleil, Platon place le Bien au sommet de l\'ordre intelligible et moral.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pour Emmanuel Kant, qu\'est-ce qui seul peut être tenu pour bon « sans restriction » ?',
+      options: [
+        'La richesse et la santé',
+        'Une bonne volonté agissant par devoir selon une règle universalisable',
+        'La popularité sociale',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Les talents ou richesses peuvent servir au mal ; seule la droiture de la bonne volonté est absolument bonne.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Aristote dépasse-t-il l\'opposition entre biens particuliers et bien universel ?',
+      options: [
+        'En ordonnant la diversité des biens particuliers vers une fin supérieure partagée : le bien commun de la cité',
+        'En supprimant toute liberté individuelle',
+        'En affirmant que tout bien est illusoire',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans la Morale à Nicomaque, Aristote montre que le bien commun harmonise et protège les biens particuliers.',
+    ),
+  ],
+
+  'La coutume et le sacré': [
+    const QuizQuestion(
+      questionText: 'Que signifie la célèbre formule de Blaise Pascal : « La coutume est une seconde nature » ?',
+      options: [
+        'La répétition des usages ancestraux s\'enracine si profondément qu\'elle prend la force d\'une nécessité naturelle',
+        'La coutume n\'a aucune influence sur nos comportements',
+        'La nature biologique dépend des lois votées au parlement',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pascal montre comment l\'habitude collective finit par paraître aussi évidente et impérieuse que la nature elle-même.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Émile Durkheim définit-il les choses sacrées dans Les Formes élémentaires de la vie religieuse ?',
+      options: [
+        'Les objets les plus coûteux sur le marché',
+        'Celles que les interdits protègent et isolent du domaine profane',
+        'Les habitudes individuelles sans règle collective',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Pour Durkheim, le sacré se caractérise par la mise à part et le système d\'interdits qui renforcent la cohésion du groupe.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Michel de Montaigne qualifie-t-il la coutume de « violente et traîtresse maîtresse d\'école » ?',
+      options: [
+        'Parce qu\'elle s\'installe discrètement par l\'habitude jusqu\'à exercer une autorité tyrannique qui paraît indiscutable',
+        'Parce qu\'elle provient directement d\'une révélation divine immuable',
+        'Parce qu\'elle est identique chez tous les peuples du monde',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Montaigne démystifie la coutume : sa force vient de l\'habitude, non d\'une perfection absolue ou sacrée.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel risque entraîne la confusion totale entre coutume et sacré ?',
+      options: [
+        'L\'impossibilité de discerner et de réformer des usages devenus injustes ou inadaptés',
+        'La disparition immédiate de toute mémoire collective',
+        'Un excès d\'esprit critique envers les traditions',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Figer toute coutume dans le sacré intouchable empêche la société de faire évoluer ses pratiques avec sagesse.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment articuler de manière équilibrée la coutume et le sacré ?',
+      options: [
+        'En rejetant toutes les coutumes comme inutiles',
+        'En reconnaissant la coutume comme mémoire vivante et médiation symbolique vers le sacré, sans la confondre avec l\'absolu',
+        'En déclarant chaque habitude quotidienne absolument immuable',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Comme l\'éclaire Mircea Eliade, les rites et coutumes servent de langage symbolique sans se substituer au sacré lui-même.',
+    ),
+  ],
+
+  'La démocratie': [
+    const QuizQuestion(
+      questionText: 'Que signifie étymologiquement le mot « démocratie » ?',
+      options: [
+        'Le pouvoir du peuple (du grec dêmos et kratos)',
+        'Le pouvoir d\'un seul dirigeant (monarchie)',
+        'Le gouvernement d\'une petite élite riche (oligarchie)',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Démocratie provient du grec dêmos (peuple) et kratos (pouvoir, souveraineté).',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Jean-Jacques Rousseau concilie-t-il l\'obéissance aux lois et la liberté dans Du contrat social ?',
+      options: [
+        'En supprimant toutes les lois civiles',
+        'En affirmant que l\'obéissance à la loi qu\'on s\'est prescrite est liberté',
+        'En confiant la loi à un monarque absolu',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Lorsque les citoyens participent à l\'élaboration des lois communes, l\'obéissance civique devient autonomie collective.',
+    ),
+    const QuizQuestion(
+      questionText: 'Selon Platon au Livre VIII de La République, quelle dérive menace la démocratie livrée à l\'excès de licence ?',
+      options: [
+        'Elle risque de dégénérer en tyrannie',
+        'Elle garantit éternellement la sagesse des gouvernants',
+        'Elle se transforme automatiquement en paix perpétuelle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Platon montre que la démagogie et la perte de mesure ouvrent la voie à un chef autoritaire promettant l\'ordre.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel péril spécifique Alexis de Tocqueville identifie-t-il dans De la démocratie en Amérique ?',
+      options: [
+        'La toute-puissance ou tyrannie de la majorité qui peut écraser les minorités',
+        'L\'absence totale d\'élections',
+        'La suppression de la presse',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Tocqueville montre que le vote majoritaire exige des contre-pouvoirs juridiques pour protéger la liberté des minorités.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quels sont les deux piliers indispensables pour consolider la démocratie comme régime perfectible ?',
+      options: [
+        'La censure médiatique et le parti unique',
+        'Des institutions solides (État de droit, séparation des pouvoirs) et une éducation civique formant l\'esprit critique',
+        'Le tirage au sort sans aucune constitution',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Institutions protectrices et citoyens éclairés permettent à la démocratie de corriger pacifiquement ses propres excès.',
+    ),
+  ],
+
+  'La théorie': [
+    const QuizQuestion(
+      questionText: 'Que signifie la formule d\'Emmanuel Kant : « La raison ne voit que ce qu\'elle produit elle-même d\'après ses propres plans » ?',
+      options: [
+        'Le savant aborde le réel avec des hypothèses et des questions théoriques qui guident l\'observation',
+        'La science peut se passer de toute observation de la nature',
+        'Les sens livrent immédiatement toutes les lois scientifiques',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Kant compare le chercheur à un juge qui oblige la nature à répondre aux questions préparées par la théorie.',
+    ),
+    const QuizQuestion(
+      questionText: 'Selon Gaston Bachelard dans La Formation de l\'esprit scientifique, qu\'est-ce qui caractérise le véritable esprit scientifique ?',
+      options: [
+        'L\'observation passive des apparences quotidiennes',
+        'Le sens du problème : les problèmes ne se posent pas d\'eux-mêmes, ils sont construits par l\'esprit',
+        'La répétition fidèle des opinions anciennes',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Pour Bachelard, toute connaissance scientifique est d\'abord une réponse à une question construite théoriquement.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi la construction théorique implique-t-elle souvent une rupture avec nos sens immédiats ?',
+      options: [
+        'Parce que les apparences sensibles peuvent tromper, comme la Terre qui paraît immobile sous nos pieds',
+        'Parce que les instruments de mesure sont inutiles en physique',
+        'Parce que la théorie refuse toute vérification',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La science construit des modèles mathématiques abstraits pour dépasser les illusions de la perception ordinaire.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel risque court une théorie coupée de toute confrontation avec l\'expérience ?',
+      options: [
+        'Devenir immédiatement une loi physique indiscutable',
+        'Tourner à vide dans la spéculation imaginaire sans lien avec le réel',
+        'Remplacer définitivement les mathématiques',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'La théorie sans expérience reste vide : elle doit s\'exposer au contrôle des faits.',
+    ),
+    const QuizQuestion(
+      questionText: 'Selon Karl Popper, à quelle condition une théorie mérite-t-elle le statut de théorie scientifique ?',
+      options: [
+        'Si elle ne peut jamais être contredite par aucun fait',
+        'Si elle est réfutable, c\'est-à-dire exposée à un test expérimental capable de la mettre en défaut',
+        'Si elle repose uniquement sur la tradition',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'La réfutabilité (ou falsifiabilité) oblige toute théorie scientifique à se confronter loyalement à l\'expérience.',
+    ),
+  ],
+
+  'L\'expérimentation': [
+    const QuizQuestion(
+      questionText: 'Que défend l\'empirisme de John Locke dans l\'Essai sur l\'entendement humain ?',
+      options: [
+        'Toutes nos idées scientifiques sont innées dès la naissance',
+        'Il n\'y a rien dans l\'intellect qui n\'ait d\'abord été dans les sens (l\'esprit comme table rase)',
+        'L\'observation sensible est toujours inutile en science',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Locke montre que l\'esprit puise la matière première de ses connaissances dans le contact sensible avec le monde.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle règle méthodologique Claude Bernard énonce-t-il face à un fait qui contredit une théorie admise ?',
+      options: [
+        'Ignorer le fait pour protéger la réputation de la théorie',
+        'Accepter le fait et abandonner ou réviser la théorie',
+        'Interdire toute nouvelle expérience',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Dans l\'Introduction à l\'étude de la médecine expérimentale, Claude Bernard fait du fait expérimental le juge souverain.',
+    ),
+    const QuizQuestion(
+      questionText: 'En quoi l\'expérimentation scientifique se distingue-t-elle d\'une simple observation passive ?',
+      options: [
+        'Elle provoque, isole et mesure méthodiquement un phénomène à partir d\'une hypothèse théorique',
+        'Elle se fait au hasard sans aucun protocole',
+        'Elle rejette tout appareil de mesure',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Expérimenter consiste à interroger activement la nature dans un dispositif contrôlé pour tester une idée directrice.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment collaborent la théorie et l\'expérimentation dans le progrès scientifique ?',
+      options: [
+        'Par un va-et-vient dialectique : l\'hypothèse guide l\'expérience et les résultats corrigent la théorie',
+        'En s\'ignorant totalement l\'une l\'autre',
+        'En remplaçant définitivement la théorie par des faits bruts',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La théorie éclaire les faits et l\'expérimentation discipline la pensée théorique.',
+    ),
+    const QuizQuestion(
+      questionText: 'Selon Claude Bernard, à quoi doit toujours être soumise l\'« idée expérimentale » du chercheur ?',
+      options: [
+        'Au vote majoritaire de l\'opinion publique',
+        'Au critérium de l\'expérience qui la valide ou l\'infirme',
+        'À l\'autorité des anciens livres',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'L\'idée théorique ouvre la recherche, mais seul le test expérimental décide de sa validité scientifique.',
+    ),
+  ],
+
+  'La logique': [
+    const QuizQuestion(
+      questionText: 'Quel principe fondamental Aristote énonce-t-il dans la Métaphysique pour garantir la cohérence du discours ?',
+      options: [
+        'Le principe de non-contradiction : un même attribut ne peut appartenir et ne pas appartenir en même temps au même sujet sous le même rapport',
+        'Le principe selon lequel toute opinion est vraie',
+        'Le principe de la majorité politique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Sans le principe de non-contradiction, les mots perdent tout sens stable et tout débat rationnel devient impossible.',
+    ),
+    const QuizQuestion(
+      questionText: 'Qu\'est-ce qu\'un syllogisme selon Aristote dans les Premiers Analytiques ?',
+      options: [
+        'Une figure de style poétique',
+        'Un raisonnement déductif où la conclusion résulte nécessairement des prémisses posées',
+        'Une expérience menée en laboratoire',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Le syllogisme garantit la transmission formelle de la vérité des prémisses vers la conclusion.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi un raisonnement formellement valide peut-il être matériellement faux ?',
+      options: [
+        'Parce que la logique ne contrôle pas la vérité réelle des prémisses de départ',
+        'Parce que la logique interdit la déduction',
+        'Parce que toute déduction est forcément fausse',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Si une prémisse est fausse (« tous les oiseaux volent »), une déduction pourtant logique conduit à une erreur (« l\'autruche vole »).',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle limite René Descartes reproche-t-il aux syllogismes dans le Discours de la méthode ?',
+      options: [
+        'Ils sont contraires aux mathématiques',
+        'Ils servent plutôt à expliquer à autrui ce que l\'on sait déjà qu\'à découvrir des vérités nouvelles',
+        'Ils empêchent de parler clairement',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'La conclusion étant déjà contenue dans les prémisses, la logique pure ne suffit pas à explorer le monde réel.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Emmanuel Kant définit-il le statut exact de la logique face à la vérité ?',
+      options: [
+        'Elle est la condition négative (nécessaire mais non suffisante) de toute vérité',
+        'Elle garantit à elle seule toute vérité matérielle',
+        'Elle est inutile pour les sciences',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La logique écarte la contradiction formelle, mais doit s\'allier à la connaissance des faits pour fonder un savoir vrai.',
+    ),
+  ],
+
+  // =========================================================================
+  // --- PHILOSOPHIE TERMINALE A1 : 10 QUIZ DÉDIÉS COMPLÉMENTAIRES ---
+  // =========================================================================
+
+  'Le développement et le progrès': [
+    const QuizQuestion(
+      questionText: 'En quoi la science pratique chez René Descartes apparaît-elle comme un moteur du développement matériel ?',
+      options: [
+        'Elle permet d\'inventer des techniques qui soulagent le travail humain et améliorent la santé',
+        'Elle interdit toute transformation technique de la nature',
+        'Elle rejette la méthode scientifique au profit de la tradition',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans le Discours de la méthode, Descartes lie la connaissance des lois naturelles à l\'amélioration concrète de la vie humaine.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle critique Jean-Jacques Rousseau adresse-t-il au progrès des sciences et des arts ?',
+      options: [
+        'Le progrès matériel et technique ne garantit pas automatiquement le progrès moral ni la vertu',
+        'La technique supprime toutes les inégalités sociales',
+        'L\'instruction rend l\'homme immortel',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Rousseau montre que le luxe et l\'essor technique peuvent s\'accompagner d\'une corruption des mœurs et d\'inégalités.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que dénonce Aimé Césaire dans son Discours sur le colonialisme face au modèle de développement imposé par la colonisation ?',
+      options: [
+        'Un progrès purement extérieur qui détruit les cultures locales et réduit l\'homme colonisé à un instrument',
+        'L\'excès de solidarité entre les peuples',
+        'L\'existence d\'universités africaines',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Césaire critique l\'assimilation entre colonisation et civilisation, rappelant que le vrai progrès respecte la dignité humaine.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle différence fondamentale distingue la croissance économique du véritable développement humain ?',
+      options: [
+        'La croissance mesure la production matérielle, tandis que le développement intègre la justice sociale, l\'éducation, la santé et la durabilité',
+        'Ils signifient exactement la même chose',
+        'Le développement exclut toute activité économique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Un développement authentique est endogène, équitable et durable, au service de l\'épanouissement humain.',
+    ),
+    const QuizQuestion(
+      questionText: 'À quelle condition le développement technique devient-il un véritable progrès pour l\'humanité ?',
+      options: [
+        'Lorsqu\'il est guidé par l\'éthique, l\'équité sociale et le respect de l\'environnement',
+        'Lorsqu\'il privilégie uniquement le profit à court terme',
+        'Lorsqu\'il supprime tout débat citoyen',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le progrès suppose d\'orienter la puissance technique vers la dignité humaine et la préservation de la planète.',
+    ),
+  ],
+
+  'Le temps et la mémoire': [
+    const QuizQuestion(
+      questionText: 'Comment Henri Bergson caractérise-t-il le rôle de la mémoire dans la conscience humaine ?',
+      options: [
+        'Toute conscience est mémoire : elle conserve le passé et assure la continuité de notre identité dans la durée',
+        'La mémoire est un simple défaut de l\'esprit',
+        'La conscience vit uniquement dans un instant sans passé',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pour Bergson, la mémoire relie le passé au présent et constitue le socle même de la durée vécue.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel paradoxe du rapport au temps Blaise Pascal souligne-t-il dans ses Pensées ?',
+      options: [
+        'Nous ne vivons jamais pleinement le présent : nous rappelons le passé ou anticipons l\'avenir',
+        'Les hommes oublient toujours l\'avenir',
+        'Le temps n\'a aucun effet sur l\'existence humaine',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pascal observe que l\'homme fuit le présent en se réfugiant dans les souvenirs ou les projets futurs.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Friedrich Nietzsche valorise-t-il la capacité d\'oubli actif ?',
+      options: [
+        'Parce qu\'une mémoire qui ne sait rien oublier paralyse l\'action présente et enferme dans le ressentiment',
+        'Parce qu\'il faut effacer toute connaissance scientifique',
+        'Parce que le passé n\'a jamais existé',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Nietzsche montre que l\'oubli actif est une force vitale qui libère la capacité de créer et d\'agir au présent.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi la mémoire ne suffit-elle pas à nous affranchir totalement de la fuite du temps ?',
+      options: [
+        'Parce qu\'elle est sélective, faillible et ne peut inverser le caractère irréversible du temps qui passe',
+        'Parce qu\'elle efface automatiquement tous nos souvenirs',
+        'Parce qu\'elle arrête le vieillissement biologique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La mémoire sauve le sens du passé, mais ne supprime ni l\'irréversibilité du temps ni les illusions du souvenir.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment l\'être humain peut-il habiter le temps avec lucidité ?',
+      options: [
+        'En articulant mémoire fidèle, oubli libérateur et engagement créateur dans le présent',
+        'En vivant uniquement dans la nostalgie du passé',
+        'En refusant tout projet d\'avenir',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La maîtrise du temps unit la fidélité lucide au passé, la sélection nécessaire de l\'oubli et l\'action présente.',
+    ),
+  ],
+
+  'L\'histoire': [
+    const QuizQuestion(
+      questionText: 'Sur quelle méthode l\'histoire s\'appuie-t-elle pour prétendre au statut de connaissance scientifique ?',
+      options: [
+        'La critique rigoureuse des sources, des archives et le croisement des témoignages',
+        'L\'imagination libre de récits légendaires',
+        'La répétition en laboratoire des guerres passées',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'historien établit les faits par une méthode critique vérifiant l\'authenticité et la fiabilité des documents.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle analyse Karl Marx et Friedrich Engels proposent-ils du moteur de l\'histoire ?',
+      options: [
+        'Les transformations matérielles, économiques et les rapports sociaux entre classes expliquent l\'évolution historique',
+        'L\'histoire dépend uniquement du hasard climatique',
+        'Les sociétés humaines ne changent jamais',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le matérialisme historique cherche les causes profondes des événements dans les conditions matérielles et sociales.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi l\'histoire ne peut-elle pas être une science expérimentale exacte comme la physique ?',
+      options: [
+        'Parce que les événements historiques sont singuliers, irréversibles et toujours interprétés par un sujet situé',
+        'Parce que les historiens n\'utilisent aucune archive',
+        'Parce que le passé ne laisse aucune trace',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'On ne peut pas reproduire la Révolution française ou les indépendances en laboratoire : l\'histoire relève des sciences humaines.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel rôle Frantz Fanon et Amílcar Cabral attribuent-ils aux peuples dans l\'histoire ?',
+      options: [
+        'Les peuples ne sont pas de simples objets passifs mais des acteurs responsables qui reconquièrent leur propre histoire',
+        'L\'histoire est entièrement écrite d\'avance sans intervention humaine',
+        'Seuls les empires coloniaux font l\'histoire',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Fanon et Cabral montrent que l\'émancipation politique et culturelle fait des peuples les sujets actifs de leur destin.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel statut épistémologique caractérise finalement la discipline historique ?',
+      options: [
+        'Une science humaine critique et interprétative qui éclaire le présent sans prédire mécaniquement l\'avenir',
+        'Une pure fiction littéraire sans rapport avec le vrai',
+        'Une science exacte aux lois mathématiques immuables',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'histoire vise l\'objectivité critique par la confrontation des sources tout en reconnaissant la liberté humaine.',
+    ),
+  ],
+
+  'La démonstration': [
+    const QuizQuestion(
+      questionText: 'Quelle est la caractéristique propre d\'une démonstration mathématique ou logique ?',
+      options: [
+        'Elle établit la nécessité d\'une conclusion par un enchaînement déductif rigoureux à partir de principes posés',
+        'Elle convainc l\'auditoire par des émotions et des métaphores',
+        'Elle repose sur un sondage d\'opinion',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Démontrer consiste à prouver de manière contraignante pour tout esprit rationnel, indépendamment des préférences.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Blaise Pascal montre-t-il qu\'il est impossible de tout démontrer ?',
+      options: [
+        'Parce que toute démonstration part nécessairement de principes premiers et d\'axiomes saisis intuitivement sans pouvoir être démontrés à l\'infini',
+        'Parce que les mathématiques sont toujours fausses',
+        'Parce que la raison est incapable de raisonner',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Vouloir tout démontrer conduirait à une régression à l\'infini : il faut des principes premiers connus par le cœur ou l\'intuition.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que prouve le théorème d\'incomplétude de Kurt Gödel (1931) ?',
+      options: [
+        'Dans tout système formel cohérent assez riche pour l\'arithmétique, il existe des propositions vraies mais indémontrables dans ce système',
+        'Toutes les vérités du monde peuvent être démontrées par une seule formule',
+        'La logique formelle ne sert à rien en informatique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Gödel établit mathématiquement que la vérité dépasse la démontrabilité au sein d\'un système formel donné.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle distinction oppose la validité formelle d\'une démonstration à la vérité matérielle ?',
+      options: [
+        'Un raisonnement peut être formellement valide tout en partant de prémisses fausses sur le réel',
+        'Tout raisonnement valide est automatiquement confirmé par la nature',
+        'Il n\'existe aucune différence entre validité et vérité',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La démonstration garantit la cohérence interne, tandis que l\'expérience vérifie l\'accord avec le monde réel.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment le savoir complet articule-t-il démonstration, expérience et argumentation ?',
+      options: [
+        'La démonstration assure la rigueur formelle, l\'expérience teste les faits et l\'argumentation éclaire les domaines humains non calculables',
+        'La démonstration supprime le besoin d\'expérience et de débat moral',
+        'L\'argumentation remplace les mathématiques',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Chaque mode de preuve opère dans son domaine propre pour bâtir une rationalité complète et critique.',
+    ),
+  ],
+
+  'Les sciences de la matière': [
+    const QuizQuestion(
+      questionText: 'Selon Galilée dans L\'Essayeur, en quelle langue le grand livre de la nature est-il écrit ?',
+      options: [
+        'En langue mathématique (triangles, cercles et figures géométriques)',
+        'En récits mythologiques anciens',
+        'Uniquement par des sensations qualitatives',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La révolution galiléenne fonde la physique moderne en traduisant les phénomènes matériels en lois mathématiques.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que traduit le déterminisme formulé par Pierre-Simon de Laplace ?',
+      options: [
+        'L\'idée que les phénomènes physiques obéissent à des lois causales permettant de prévoir l\'état futur à partir de l\'état présent',
+        'L\'impossibilité de toute prévision en physique',
+        'Le refus de mesurer les mouvements de la matière',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Laplace incarne l\'idéal classique d\'une physique capable de calculer et prévoir rigoureusement l\'évolution de la matière.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Gaston Bachelard affirme-t-il que le fait scientifique est « conquis, construit et constaté » ?',
+      options: [
+        'Parce que la physique ne copie pas passivement le réel brut : elle construit ses instruments et rectifie ses modèles',
+        'Parce que la science invente des faits sans lien avec la réalité',
+        'Parce que le sens commun suffit à comprendre l\'atome',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Bachelard montre que l\'objectivité scientifique se conquiert contre les obstacles épistémologiques de l\'opinion.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel critère Karl Popper propose-t-il pour distinguer une théorie physique scientifique d\'une doctrine dogmatique ?',
+      options: [
+        'La falsifiabilité (ou réfutabilité) par des expériences critiques',
+        'L\'ancienneté de la théorie',
+        'L\'unanimité politique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Une théorie physique est scientifique lorsqu\'elle prédit des faits précis susceptibles de la réfuter si elle échoue.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel enjeu Cheikh Anta Diop et Paulin Hountondji soulignent-ils concernant la recherche scientifique en Afrique ?',
+      options: [
+        'L\'appropriation souveraine et endogène des sciences pour dépasser l\'extraversion scientifique et servir le développement',
+        'L\'abandon des sciences physiques modernes',
+        'L\'idée que la science appartient exclusivement à un seul continent',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La science est un patrimoine rationnel universel que chaque société doit maîtriser pour son autonomie.',
+    ),
+  ],
+
+  'Les sciences du vivant': [
+    const QuizQuestion(
+      questionText: 'Quelle inquiétude morale soulève la modification du génome humain (comme l\'édition génétique transmissible) ?',
+      options: [
+        'Le risque de réduire la personne humaine à un objet fabriqué sur mesure et de porter atteinte à sa dignité',
+        'L\'impossibilité de soigner les maladies infectieuses',
+        'La disparition de la biologie cellulaire',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Transformer l\'être humain en produit programmable menace le principe kantien selon lequel la personne est une fin en soi.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel argument bioéthique défend l\'usage médical encadré des biotechnologies sur le vivant ?',
+      options: [
+        'Elles prolongent la mission thérapeutique de la médecine en prévenant ou guérissant des maladies génétiques graves',
+        'Elles visent à créer une hiérarchie biologique entre les humains',
+        'Elles suppriment tout besoin de consentement des patients',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La distinction entre soin thérapeutique et augmentation eugénique est centrale en bioéthique contemporaine.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle notion de Jean-Jacques Rousseau éclaire la capacité humaine de se transformer par la technique et la culture ?',
+      options: [
+        'La perfectibilité, faculté ambivalente qui permet aussi bien le progrès que de nouvelles dérives',
+        'L\'instinct animal immuable',
+        'Le déterminisme génétique absolu',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La perfectibilité humaine ouvre la possibilité du soin, mais exige une vigilance éthique constante.',
+    ),
+    const QuizQuestion(
+      questionText: 'Selon Emmanuel Kant, quelle limite morale doit encadrer toute expérimentation sur l\'être humain ?',
+      options: [
+        'Ne jamais traiter l\'humanité en soi ou en autrui simplement comme un moyen, mais toujours comme une fin',
+        'Autoriser toute expérience tant qu\'elle est techniquement possible',
+        'Réserver la dignité aux individus en parfaite santé',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'impératif de dignité interdit toute instrumentalisation du corps humain dans la recherche biomédicale.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle synthèse bioéthique permet d\'encadrer les avancées des sciences du vivant ?',
+      options: [
+        'Séparer clairement le soin médical légitime des projets d\'augmentation humaine dans un cadre juridique et éthique universel',
+        'Interdire toute recherche médicale moderne',
+        'Laisser le marché décider sans aucune règle éthique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La bioéthique protège la dignité humaine tout en autorisant les progrès thérapeutiques encadrés.',
+    ),
+  ],
+
+  'La justice': [
+    const QuizQuestion(
+      questionText: 'Pourquoi la justice exige-t-elle d\'abord le respect des lois communes de la cité ?',
+      options: [
+        'Parce que la loi protège contre l\'arbitraire, la vengeance privée et la loi du plus fort',
+        'Parce que toute loi écrite est automatiquement parfaite',
+        'Parce que le citoyen ne doit jamais réfléchir aux lois',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans le Criton de Platon, Socrate rappelle que le respect des lois garantit la stabilité et la paix de la cité.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle distinction oppose la légalité positive à la légitimité morale ?',
+      options: [
+        'La légalité désigne la conformité aux lois en vigueur, tandis que la légitimité mesure la conformité à la justice et à la dignité humaine',
+        'Légalité et légitimité sont toujours identiques',
+        'La légitimité interdit toute loi écrite',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'histoire montre que des lois légales (esclavage, apartheid) peuvent être profondément injustes et illégitimes.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que rappelle Blaise Pascal en liant la justice et la force dans ses Pensées ?',
+      options: [
+        'La justice sans la force est impuissante, et la force sans la justice est tyrannique',
+        'La force seule suffit à créer la justice',
+        'La justice n\'a jamais besoin d\'institutions',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pascal montre qu\'une société juste doit mettre la force publique au service d\'un droit légitime.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle dimension de la justice l\'éthique Ubuntu (analysée par Mogobe Ramose) met-elle en avant ?',
+      options: [
+        'La justice restauratrice, l\'équité et la reconnaissance mutuelle de l\'humanité au sein de la communauté',
+        'La domination individuelle du plus riche',
+        'Le rejet de toute solidarité sociale',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Ubuntu relie la justice à la dignité partagée et à la réparation du lien communautaire.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment concevoir une justice véritablement accomplie ?',
+      options: [
+        'En unissant le respect de la loi commune à l\'exigence universelle d\'équité et de dignité humaine',
+        'En obéissant aveuglément à n\'importe quel ordre injuste',
+        'En supprimant les tribunaux',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La justice s\'appuie sur le droit positif tout en le corrigeant sans cesse au nom de la dignité et de l\'équité.',
+    ),
+  ],
+
+  'La citoyenneté': [
+    const QuizQuestion(
+      questionText: 'Comment Aristote définit-il le citoyen dans la Politique ?',
+      options: [
+        'Celui qui a le droit de participer au pouvoir délibératif et judiciaire de la cité',
+        'Celui qui obéit en silence sans jamais participer aux affaires publiques',
+        'Un simple consommateur économique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pour Aristote, la citoyenneté est active : elle suppose la participation à la délibération sur le bien commun.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle différence sépare le simple « sujet » du véritable « citoyen » chez Jean-Jacques Rousseau ?',
+      options: [
+        'Le sujet subit les lois, tandis que le citoyen participe souverainement à leur élaboration',
+        'Le citoyen n\'a aucun devoir envers l\'État',
+        'Sujet et citoyen ont exactement le même sens',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans Du contrat social, les membres du peuple sont citoyens comme participants à la souveraineté et sujets comme soumis aux lois.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel danger guette une citoyenneté réduite à l\'obéissance passive ?',
+      options: [
+        'Elle laisse le champ libre aux abus de pouvoir et transforme le citoyen en sujet résigné',
+        'Elle renforce automatiquement la démocratie',
+        'Elle garantit l\'esprit critique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Sans vigilance civique ni esprit critique, l\'obéissance passive affaiblit l\'État de droit.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Emmanuel Kant articule-t-il discipline civique et liberté critique dans Qu\'est-ce que les Lumières ?',
+      options: [
+        'En distinguant l\'obéissance dans sa fonction de l\'usage public libre de sa raison pour critiquer et améliorer les lois',
+        'En interdisant tout débat public',
+        'En appelant à ignorer toutes les lois',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Kant concilie l\'ordre public avec la liberté d\'expression rationnelle nécessaire au progrès de la cité.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle exigence Amílcar Cabral associe-t-il à la citoyenneté dans les sociétés africaines contemporaines ?',
+      options: [
+        'L\'engagement conscient, la responsabilité collective et le service du développement communautaire',
+        'Le repli égoïste sur la sphère privée',
+        'L\'imitation passive de modèles étrangers sans esprit critique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La citoyenneté accomplie unit le respect des devoirs civiques à la participation active au bien commun.',
+    ),
+  ],
+
+  'La violence': [
+    const QuizQuestion(
+      questionText: 'Pourquoi Jean-Jacques Rousseau affirme-t-il dans Du contrat social que « le plus fort n\'est jamais assez fort pour être toujours le maître » ?',
+      options: [
+        'Parce que la force physique est précaire et ne crée jamais aucun droit ni aucune obligation morale durable',
+        'Parce que la violence est la seule source du droit',
+        'Parce que les lois sont inutiles pour gouverner',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Céder à la force est un acte de nécessité, non de volonté : seule la légitimité du droit fonde l\'autorité.',
+    ),
+    const QuizQuestion(
+      questionText: 'À quelle condition la contrainte exercée par l\'État prétend-elle se distinguer de la violence arbitraire ?',
+      options: [
+        'Lorsqu\'elle est strictement encadrée par la loi, proportionnée et mise au service de la protection des droits de tous',
+        'Lorsqu\'elle s\'exerce sans contrôle judiciaire',
+        'Lorsqu\'elle vise à écraser l\'opposition pacifique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans un État de droit, la force publique est subordonnée à la justice afin de contenir la violence privée.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans quel contexte historique Frantz Fanon analyse-t-il la violence dans Les Damnés de la terre ?',
+      options: [
+        'Dans le contexte du système colonial, qu\'il décrit comme une violence structurelle engendrant une contre-violence de libération',
+        'Dans le cadre d\'une compétition sportive',
+        'Comme un idéal moral valable en temps de paix',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Fanon analyse le mécanisme tragique par lequel la violence coloniale appelle une résistance radicale, tout en montrant ses traumatismes.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel avertissement Achille Mbembe formule-t-il face aux logiques contemporaines d\'inimitié et de violence ?',
+      options: [
+        'La violence détruit le monde commun en transformant l\'autre en ennemi absolu, appelant une politique de la reconnaissance',
+        'La violence garantit une paix durable',
+        'Il faut renoncer à tout dialogue politique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Mbembe montre combien la spirale de l\'inimitié menace la coexistence humaine et la démocratie.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment dépasser durablement le cycle de la violence dans une société ?',
+      options: [
+        'En subordonnant strictement la force publique au droit, à la justice sociale et au dialogue démocratique',
+        'En répondant systématiquement à toute offense par la vengeance privée',
+        'En supprimant toute règle juridique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Seul l\'État de droit juste, allié au dialogue, limite la violence sans la reproduire indéfiniment.',
+    ),
+  ],
+
+  'Le bonheur': [
+    const QuizQuestion(
+      questionText: 'Comment Épicure conçoit-il le bonheur dans la Lettre à Ménécée ?',
+      options: [
+        'L\'absence de trouble dans l\'âme (ataraxie) et de souffrance dans le corps, par la mesure et le tri des désirs',
+        'L\'accumulation illimitée de richesses et de plaisirs excessifs',
+        'Le refus total de l\'amitié et de la philosophie',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'épicurisme repose sur la sobriété rationnelle : satisfaire les désirs naturels et nécessaires pour atteindre la sérénité.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle règle de sagesse Épictète enseigne-t-il dans le Manuel pour atteindre la tranquillité ?',
+      options: [
+        'Distinguer ce qui dépend de nous (nos jugements, nos choix) de ce qui n\'en dépend pas (fortune, maladie, réputation)',
+        'Vouloir contrôler tous les événements extérieurs',
+        'Fuir toute responsabilité morale',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le stoïcisme fonde la sérénité sur la maîtrise de nos propres représentations face aux aléas extérieurs.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Emmanuel Kant affirme-t-il que le bonheur est « un idéal, non de la raison, mais de l\'imagination » ?',
+      options: [
+        'Parce que son contenu varie selon chaque individu et ne peut être garanti par aucune recette rationnelle universelle',
+        'Parce que personne ne désire être heureux',
+        'Parce que la raison interdit de chercher le bonheur',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans les Fondements de la métaphysique des mœurs, Kant montre que le bonheur est indéterminé : la morale vise d\'abord à s\'en rendre digne.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi la poursuite effrénée de tous les désirs ne conduit-elle pas au bonheur durable ?',
+      options: [
+        'Parce que le désir insatiable renaît sans cesse et engendre l\'inquiétude, la dépendance et la frustration',
+        'Parce que le plaisir n\'existe pas',
+        'Parce que le bonheur dépend uniquement du hasard génétique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La sagesse antique montre que l\'excès asservit l\'âme au lieu de l\'apaiser.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment articuler la recherche du bonheur avec l\'exigence morale ?',
+      options: [
+        'En construisant un équilibre lucide entre sobriété, vertu, dignité morale et solidarité avec autrui',
+        'En sacrifiant toujours la justice à son plaisir immédiat',
+        'En s\'isolant de toute vie humaine',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le bonheur durable s\'accorde avec la rectitude morale et le lien sincère aux autres.',
+    ),
+  ],
+
+  // =========================================================================
   // --- PHYSIQUE-CHIMIE 6ÈME (DONNÉES EXISTANTES PRÉSERVÉES) ---
   // =========================================================================
 

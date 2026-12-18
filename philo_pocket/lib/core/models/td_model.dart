@@ -770,6 +770,218 @@ final Map<String, List<TdSubject>> tdsByNotion = {
           'Comparer la stratégie d\'introduction du sujet-question (type 1) et du sujet-citation (type 2).',
     ),
   ],
+  // --- PREMIÈRE A1-A2 : 10 NOUVELLES NOTIONS ---
+  'La foi et la raison': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'La foi s\'oppose-t-elle à la raison ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette pensée de Blaise Pascal : « Deux excès : exclure la raison, n\'admettre que la raison. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte d\'Emmanuel Kant (Texte 1, Qu\'est-ce que les Lumières ?) sur l\'usage public de la raison face aux tutelles.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 1) : Kant oppose le libre usage public de la raison au mot d\'ordre « ne raisonnez pas, mais croyez ».',
+    ),
+  ],
+  'La nature et l\'écologie': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'L\'homme doit-il dominer la nature ou la protéger ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette formule de Francis Bacon : « On ne commande à la nature qu\'en lui obéissant. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte de Hans Jonas (Texte 2, Le Principe responsabilité) sur l\'impératif écologique envers les générations futures.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 2) : Jonas formule un impératif moral imposant de ne pas compromettre les conditions de survie de l\'humanité sur terre.',
+    ),
+  ],
+  'L\'homme : l\'âme et le corps': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content:
+          'L\'homme se réduit-il à son corps, ou se définit-il par l\'union du corps et de l\'âme ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Commentez et discutez cette remarque de Baruch Spinoza : « Personne jusqu\'ici n\'a déterminé ce que peut le corps. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte de René Descartes (Texte 1, Sixième méditation) sur l\'union intime de l\'âme et du corps.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 1) : Descartes montre par la douleur et la faim que l\'âme n\'est pas simplement logée dans le corps comme un pilote en son navire.',
+    ),
+  ],
+  'La conscience et la dignité': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'La conscience suffit-elle à fonder la dignité humaine ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette pensée de Blaise Pascal : « Toute notre dignité consiste donc en la pensée. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte d\'Emmanuel Kant (Texte 2, Fondements de la métaphysique des mœurs) distinguant le prix et la dignité.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 2) : Kant distingue ce qui a un prix remplaçable de la personne humaine qui possède une dignité sans équivalent.',
+    ),
+  ],
+  'Le bien': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'Le bien est-il universel ou relatif ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette thèse de Baruch Spinoza : « Nous jugeons qu\'un objet est bon parce que nous nous efforçons vers lui, le voulons et le désirons. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte d\'Emmanuel Kant (Texte 2, Fondements de la métaphysique des mœurs) sur la bonne volonté comme seul bien sans restriction.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 2) : Kant fonde le bien moral absolu sur la droiture de la volonté plutôt que sur des avantages extérieurs.',
+    ),
+  ],
+  'La coutume et le sacré': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'La coutume est-elle sacrée ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette formule de Blaise Pascal : « La coutume est une seconde nature, qui détruit la première. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte de Michel de Montaigne (Texte 1, Essais, Livre I, chapitre XXIII) sur l\'autorité de la coutume.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 1) : Montaigne montre comment la coutume installe peu à peu une autorité qui finit par paraître tyrannique et indiscutable.',
+    ),
+  ],
+  'La démocratie': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'La démocratie est-elle le meilleur des régimes ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Commentez et discutez cette formule de Jean-Jacques Rousseau : « L\'obéissance à la loi qu\'on s\'est prescrite est liberté. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte d\'Alexis de Tocqueville (Texte 2, De la démocratie en Amérique) sur l\'empire moral de la majorité.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 2) : Tocqueville analyse le péril de la toute-puissance majoritaire lorsqu\'aucun contre-pouvoir ne protège les minorités.',
+    ),
+  ],
+  'La théorie': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'La théorie précède-t-elle l\'expérience ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette remarque de Gaston Bachelard : « Dans la vie scientifique, les problèmes ne se posent pas d\'eux-mêmes. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte d\'Emmanuel Kant (Texte 1, Critique de la raison pure) sur la raison qui interroge la nature d\'après ses propres plans.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 1) : Kant compare le savant à un juge qui oblige la nature à répondre aux questions préparées par la théorie.',
+    ),
+  ],
+  'L\'expérimentation': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'L\'expérience suffit-elle à fonder une théorie scientifique ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette règle de Claude Bernard : « Quand le fait qu\'on rencontre est en opposition avec une théorie régnante, il faut accepter le fait et abandonner la théorie. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte de Claude Bernard (Texte 2, Introduction à l\'étude de la médecine expérimentale) sur la souveraineté du fait expérimental.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 2) : Claude Bernard montre que toute théorie, même défendue par de grands noms, doit s\'incliner devant un fait expérimental contraire.',
+    ),
+  ],
+  'La logique': [
+    const TdSubject(
+      type: 'Sujet Question',
+      content: 'La logique garantit-elle la vérité ?',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Citation',
+      content:
+          'Expliquez et discutez cette observation de René Descartes : « Les syllogismes servent plutôt à expliquer à autrui les choses qu\'on sait qu\'à les apprendre. »',
+      methodologyId: 'methodologie_dissertation.md',
+    ),
+    const TdSubject(
+      type: 'Sujet Texte',
+      content:
+          'Dégager l\'intérêt philosophique du texte d\'Emmanuel Kant (Texte 2, Critique de la raison pure) sur la logique comme condition négative de toute vérité.',
+      methodologyId: 'sujet_texte.md',
+      extraContext:
+          'Rappel (Texte 2) : Kant explique que la logique écarte la contradiction formelle mais ne peut découvrir seule les erreurs portant sur le contenu matériel.',
+    ),
+  ],
 };
 
 /// Retourne les sujets de TD associés à une notion donnée, ou génère
