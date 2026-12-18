@@ -912,7 +912,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       'notion', 'avons', 'avait', 'cest', 'quon', 'dans', 'pour', 'avec',
       'nous', 'fait', 'etait', 'était', 'rien', 'tout', 'dit', 'parle', 'parlé',
       'madame', 'monsieur', 'prof', 'professeur', 'oui', 'non', 'bien', 'cela',
-      'cette', 'cest', 'comme', 'mais', 'donc',
+      'cette', 'comme', 'mais', 'donc',
     };
     final words = low
         .split(RegExp(r'[^a-zàâçéèêëîïôûùüÿœæ0-9]+'))
