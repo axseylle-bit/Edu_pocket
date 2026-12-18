@@ -520,7 +520,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.textContaining('Pôle Littéraire · Fang'), findsOneWidget);
+        expect(find.textContaining('Pôle Littérature et Langues · Fang'), findsOneWidget);
         expect(find.text('🇨🇳 Chinois'), findsOneWidget);
         expect(find.text('🕌 Arabe'), findsOneWidget);
         expect(find.text('🇬🇦 Fang'), findsOneWidget);
@@ -594,7 +594,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Pôle Littérature'), findsOneWidget);
+        expect(find.text('Pôle Littérature et Langues'), findsOneWidget);
         expect(find.textContaining('Chinois, Arabe'), findsOneWidget);
         expect(find.textContaining('Fang, Punu, Myènè'), findsOneWidget);
         expect(tester.takeException(), isNull);

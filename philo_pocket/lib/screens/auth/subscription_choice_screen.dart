@@ -1102,7 +1102,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               // 2. PÔLE LITTÉRATURE & LANGUES (SÉRIES A & COLLÈGE) : PALIER UNIQUE 2 500 F
               // ===============================================================
               _buildSectionHeader(
-                title: '📚 PÔLE LITTÉRATURE & LANGUES (SÉRIES A & COLLÈGE)',
+                title: '📚 PÔLE LITTÉRATURE ET LANGUES',
                 subtitle:
                     'Français, Anglais, Espagnol, Allemand, Chinois, Arabe + Fang, Punu, Myènè (2 500 FCFA/mois)',
                 icon: Icons.menu_book_rounded,
@@ -1113,13 +1113,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               _buildSubscriptionCard(
                 context,
                 title:
-                    'Pôle Littéraire & Langues · Palier Unique (Victor Hugo & Senghor)',
+                    'Pôle Littérature et Langues · Palier Unique',
                 subtitle:
                     'Méthodes littéraires, LV1/LV2 & langues nationales du Gabon',
                 price: '2 500 FCFA / mois',
                 billingPeriod:
                     'Français · LV (Chinois, Arabe…) · Fang, Punu, Myènè réunis',
-                badgeText: 'PÔLE LITTÉRAIRE · PALIER UNIQUE 2 500 F',
+                badgeText: 'PÔLE LITTÉRATURE ET LANGUES · PALIER UNIQUE 2 500 F',
                 color: const Color(0xFFE65100),
                 icon: Icons.menu_book_rounded,
                 tierKey: 'pack_pole_litteraire',

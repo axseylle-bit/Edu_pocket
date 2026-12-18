@@ -395,7 +395,7 @@ const _catalog = <String, _DisciplineDefinition>{
   ),
   'litterature': _DisciplineDefinition(
     id: 'litterature',
-    title: 'Pôle Littérature',
+    title: 'Pôle Littérature et Langues',
     icon: Icons.menu_book_rounded,
     color: AppColors.poleLitterature,
     pole: 'litterature',
@@ -411,7 +411,7 @@ const _catalog = <String, _DisciplineDefinition>{
   ),
   'arts_sport': _DisciplineDefinition(
     id: 'arts_sport',
-    title: 'Pôle Arts & Sport',
+    title: 'Pôle Arts, Culture et EPS',
     icon: Icons.palette_rounded,
     color: AppColors.poleArtsSport,
     pole: 'arts_sport',

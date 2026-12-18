@@ -535,7 +535,7 @@ class _DisciplineSelectionScreenState
       ),
       const _GeneralPoleSpec(
         id: 'litterature',
-        title: 'Pôle Littérature',
+        title: 'Pôle Littérature et Langues',
         subtitle: 'Français · LV (Chinois, Arabe)\nFang, Punu, Myènè',
         icon: Icons.menu_book_rounded,
         color: AppColors.poleLitterature,
@@ -562,7 +562,7 @@ class _DisciplineSelectionScreenState
       ),
       const _GeneralPoleSpec(
         id: 'arts_sport',
-        title: 'Pôle Arts & Sport',
+        title: 'Pôle Arts, Culture et EPS',
         subtitle: 'EPS + Arts plastiques + Musique + Théâtre',
         icon: Icons.palette_rounded,
         color: AppColors.poleArtsSport,

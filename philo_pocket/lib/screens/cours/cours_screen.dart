@@ -427,7 +427,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             : _pole == 'arts_sport'
                 ? '${_disciplineLabel(_discipline)} · $_niveau'
                 : _pole == 'litterature'
-                    ? 'Pôle Littéraire · ${_disciplineLabel(_discipline == 'litterature' ? 'francais' : _discipline)} · $_niveau'
+                    ? 'Pôle Littérature et Langues · ${_disciplineLabel(_discipline == 'litterature' ? 'francais' : _discipline)} · $_niveau'
                     : _pole == 'economie'
                         ? '${_disciplineLabel(_discipline)} · $_niveau'
                         : (_discipline == 'pc'
@@ -833,7 +833,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                           color: Color(0xFFFFB74D), size: 14),
                       SizedBox(width: 5),
                       Text(
-                        'Pôle Littérature ➔',
+                        'Pôle Littérature et Langues ➔',
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -868,6 +868,40 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                       SizedBox(width: 5),
                       Text(
                         'Pôle Économie ➔',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  setState(() {
+                    _pole = 'arts_sport';
+                    _discipline = 'eps';
+                    _niveau = '3ème';
+                  });
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.palette_rounded,
+                          color: Color(0xFFCE93D8), size: 14),
+                      SizedBox(width: 5),
+                      Text(
+                        'Pôle Arts, Culture et EPS ➔',
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -990,7 +1024,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                         SizedBox(width: 4),
                         Flexible(
                           child: Text(
-                            'Pôle Littérature (Français & Langues) ➔',
+                            'Pôle Littérature et Langues ➔',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 11,
@@ -1074,7 +1108,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
-                  'PÔLE LITTÉRAIRE & LANGUES (Séries A & Collège)',
+                  'PÔLE LITTÉRATURE ET LANGUES',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
@@ -1425,7 +1459,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('PÔLE ARTS, CULTURE & EPS',
+          const Text('PÔLE ARTS, CULTURE ET EPS',
               style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.bold,
@@ -1475,11 +1509,11 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
         : isTechnique
             ? 'Offres Filières Techniques & Professionnelles'
             : isLitt
-                ? 'Offres Pôle Littérature & Langues (Lettres, LV & Langues Gabonaises)'
+                ? 'Offres Pôle Littérature et Langues'
                 : isEconomy
                     ? 'Offres Pôle Économique & Sciences Humaines'
                     : isArtsSport
-                        ? 'Pôle Arts, Culture & EPS'
+                        ? 'Pôle Arts, Culture et EPS'
                         : 'Offres Pôle Sciences (Maths + Physique-Chimie + SVT)';
     final subtitle = isPhilo
         ? 'Socrate (Gratuit) · Platon (2 500 F) · Aristote (5 000 F)'
