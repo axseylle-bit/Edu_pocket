@@ -22,75 +22,107 @@ class ProgrammeOfficiel {
 
     // 3. Première (Générale & Technique)
     if (n.contains('1') || n.contains('prem')) {
-      if (s.startsWith('B')) {
-        return _premiereB(trimestre);
-      } else if (s.startsWith('S') || s.startsWith('C') || s.startsWith('D')) {
-        return _premiereS(trimestre);
-      }
-      return _premiereA(trimestre);
+      return getPhilosophiePremiereNotions(trimestre, serie: s);
     }
 
     // 4. Terminale (Générale, STMG & Technique)
     if (n.contains('tle') || n.contains('term')) {
-      if (s.startsWith('B')) {
-        return _terminaleB(trimestre);
-      } else if (s.startsWith('C') || s.startsWith('D') || s.startsWith('S') || s.startsWith('CD')) {
-        return _terminaleCD(trimestre);
-      }
-      return _terminaleA(trimestre);
+      return getPhilosophieTerminaleNotions(trimestre, serie: s);
     }
 
     // Fallback résilient
     return _terminaleA(trimestre);
   }
 
-  // --- PROGRAMMES PREMIERE ---
+  static String _normalizePhiloSerie(String? serie) {
+    final s = (serie ?? '').trim().toUpperCase();
+    if (s.isEmpty || s.startsWith('A')) return 'A';
+    if (s == 'B' || s.startsWith('B ') || s == 'SES') return 'B';
+    if (s.contains('STMG') ||
+        s.contains('CFE') ||
+        s.contains('CGRH') ||
+        s.contains('GSI') ||
+        s.contains('MERCATIQUE') ||
+        RegExp(r'^G[1-3]\b').hasMatch(s)) {
+      return 'STMG';
+    }
+    if (s.contains('PRO') ||
+        s.contains('TCG') ||
+        s.contains('TGA') ||
+        s.contains('STG') ||
+        s.contains('CET')) {
+      return 'PRO';
+    }
+    if (s.contains('SI') ||
+        s.contains('STI') ||
+        s.contains('STL') ||
+        s.contains('BIOTECH') ||
+        s.contains('SPCL') ||
+        s == 'TI' ||
+        RegExp(r'^F[1-4]\b').hasMatch(s)) {
+      return 'SI';
+    }
+    if (s.startsWith('C') || s.startsWith('D') || s.startsWith('S')) {
+      return 'CD';
+    }
+    return 'A';
+  }
+
+  // --- PROGRAMMES PREMIERE (ENSEIGNEMENT GÉNÉRAL & TECHNIQUE / PRO) ---
 
   static Map<String, List<String>> _premiereA(int trimestre) {
     switch (trimestre) {
       case 1:
         return {
           'Mythe et Philosophie': [
-            'Genèse de la philosophie : du mythe à la rationalité'
+            'Introduction au segment : Mythe et Philosophie',
+            'Genèse de la philosophie : du mythe à la rationalité',
           ],
           'Quelques grands courants philosophiques': [
-            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme'
+            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
           ],
           'Méthodologie': ['Le sujet-question'],
           'Croyance et Savoir': [
+            'Introduction au segment : Croyance et Savoir',
             'La sorcellerie et le fétiche',
             'Le rêve et la réalité',
-            'La foi et la raison'
+            'La foi et la raison',
           ],
           'Être et Pensée': [
+            'Introduction au segment : Être et Pensée',
             'La nature et l\'écologie',
-            'L\'homme : l\'âme et le corps'
-          ]
+            'L\'homme : l\'âme et le corps',
+          ],
         };
       case 2:
         return {
-          'Méthodologie': [
+          'Œuvres & Méthodologie': [
             'Étude de l\'œuvre et contrôle de lecture',
-            'Le sujet-citation'
+            'Le sujet-citation',
           ],
           'Le Monde et les Valeurs': [
+            'Introduction au segment : Le Monde et les Valeurs',
             'La conscience et la dignité',
             'Le bien',
+          ],
+          'Méthodologie ': ['Le sujet-texte'],
+          'Le Monde et les Valeurs (suite et fin)': [
             'La coutume et le sacré',
-            'La démocratie'
-          ]
+            'La démocratie',
+          ],
         };
       case 3:
         return {
           'Science et Vérité': [
+            'Introduction au segment : Science et Vérité',
             'La théorie',
             'L\'expérimentation',
-            'La logique'
+            'La logique',
           ],
           'Méthodologie': [
             'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
-            'Évaluation type bac'
-          ]
+            'Évaluation type bac',
+          ],
         };
       default:
         return {};
@@ -102,44 +134,52 @@ class ProgrammeOfficiel {
       case 1:
         return {
           'Mythe et Philosophie': [
-            'Genèse de la philosophie : du mythe à la rationalité'
+            'Introduction au segment : Mythe et Philosophie',
+            'Genèse de la philosophie : du mythe à la rationalité',
           ],
           'Quelques grands courants philosophiques': [
-            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme'
+            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
           ],
           'Méthodologie': ['Le sujet-question'],
           'Croyance et Savoir': [
+            'Introduction au segment : Croyance et Savoir',
             'La sorcellerie et le fétiche',
-            'Le rêve et la réalité'
+            'Le rêve et la réalité',
           ],
           'Être et Pensée': [
+            'Introduction au segment : Être et Pensée',
             'La nature et l\'écologie',
-            'L\'homme : l\'âme et le corps'
-          ]
+            'L\'homme : l\'âme et le corps',
+          ],
         };
       case 2:
         return {
-          'Méthodologie': [
+          'Œuvres & Méthodologie': [
             'Étude de l\'œuvre et contrôle de lecture',
-            'Le sujet-citation'
+            'Le sujet-citation',
           ],
           'Le Monde et les Valeurs': [
+            'Introduction au segment : Le Monde et les Valeurs',
             'La conscience et la dignité',
+          ],
+          'Méthodologie ': ['Le sujet-texte'],
+          'Le Monde et les Valeurs (suite et fin)': [
             'La coutume',
-            'La démocratie'
-          ]
+            'La démocratie',
+          ],
         };
       case 3:
         return {
           'Science et Vérité': [
+            'Introduction au segment : Science et Vérité',
             'La théorie',
             'L\'expérimentation',
-            'La logique'
+            'La logique',
           ],
           'Méthodologie': [
             'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
-            'Évaluation type bac'
-          ]
+            'Évaluation type bac',
+          ],
         };
       default:
         return {};
@@ -151,108 +191,237 @@ class ProgrammeOfficiel {
       case 1:
         return {
           'Mythe et Philosophie': [
-            'Genèse de la philosophie : du mythe à la rationalité'
+            'Introduction au segment : Mythe et Philosophie',
+            'Genèse de la philosophie : du mythe à la rationalité',
           ],
           'Quelques grands courants philosophiques': [
-            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme'
+            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
           ],
-          'Croyance et Savoir': ['La sorcellerie', 'Le rêve et la réalité'],
+          'Croyance et Savoir': [
+            'Introduction au segment : Croyance et Savoir',
+            'La sorcellerie',
+            'Le rêve et la réalité',
+          ],
           'Méthodologie': ['Le sujet-question'],
           'Être et Pensée': [
+            'Introduction au segment : Être et Pensée',
             'La nature et l\'écologie',
-            'L\'homme : l\'âme et le corps'
-          ]
+            'L\'homme : l\'âme et le corps',
+          ],
         };
       case 2:
         return {
-          'Méthodologie': [
+          'Œuvres & Méthodologie': [
             'Étude de l\'œuvre et contrôle de lecture',
-            'Le sujet-citation'
+            'Le sujet-citation',
           ],
           'Le Monde et les Valeurs': [
+            'Introduction au segment : Le Monde et les Valeurs',
             'La conscience et la dignité',
-            'La démocratie'
+            'La démocratie',
           ],
-          'Science et Vérité': ['La théorie']
+          'Méthodologie ': ['Le sujet-texte'],
+          'Science et Vérité': [
+            'Introduction au segment : Science et Vérité',
+            'La théorie',
+          ],
         };
       case 3:
         return {
-          'Science et Vérité': ['L\'expérimentation', 'La logique'],
+          'Science et Vérité (suite et fin)': [
+            'L\'expérimentation',
+            'La logique',
+          ],
           'Méthodologie': [
             'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
-            'Évaluation type bac'
-          ]
+            'Évaluation type bac',
+          ],
         };
       default:
         return {};
     }
   }
 
-  // --- PROGRAMMES TERMINALE ---
+  /// Première SI – STI – STL (BIOTECH-SPCL) · 2h hebdomadaires (IPN p. 11)
+  static Map<String, List<String>> _premiereSiStiStl(int trimestre) =>
+      _premiereS(trimestre);
+
+  /// Première STMG (CFE – CGRH – GSI – Mercatique) (IPN p. 12)
+  static Map<String, List<String>> _premiereStmg(int trimestre) {
+    switch (trimestre) {
+      case 1:
+        return {
+          'Mythe et Philosophie': [
+            'Introduction au segment : Mythe et Philosophie',
+            'Genèse de la philosophie : du mythe à la rationalité',
+          ],
+          'Croyance et Savoir': [
+            'Introduction au segment : Croyance et Savoir',
+            'La sorcellerie',
+            'La foi et la raison',
+            'Le sacré',
+          ],
+          'Méthodologie': ['Le sujet-question'],
+          'Être et Pensée': [
+            'Introduction au segment : Être et Pensée',
+            'La nature et l\'écologie',
+            'L\'homme : l\'âme et le corps',
+          ],
+        };
+      case 2:
+        return {
+          'Œuvres & Méthodologie': [
+            'Étude partielle de l\'œuvre et contrôle de lecture',
+            'Le sujet-citation',
+          ],
+          'Le Monde et les Valeurs': [
+            'Introduction au segment : Le Monde et les Valeurs',
+            'La démocratie',
+            'La conscience et la dignité',
+            'Le beau',
+          ],
+          'Méthodologie ': ['Le sujet-texte'],
+        };
+      case 3:
+        return {
+          'Science et Vérité': [
+            'Introduction au segment : Science et Vérité',
+            'La théorie',
+            'L\'expérimentation',
+            'La logique',
+          ],
+          'Méthodologie': [
+            'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+            'Évaluation type bac',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  /// Première PRO (TCG – TGA – STG) · 2h hebdomadaires (IPN p. 13)
+  static Map<String, List<String>> _premierePro(int trimestre) {
+    switch (trimestre) {
+      case 1:
+        return {
+          'Mythe et Philosophie': [
+            'Introduction au segment : Mythe et Philosophie',
+            'Genèse de la philosophie : du mythe à la rationalité',
+            'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
+          ],
+          'Croyance et Savoir': [
+            'Introduction au segment : Croyance et Savoir',
+            'La sorcellerie',
+            'La foi et la raison',
+          ],
+          'Méthodologie': ['Le sujet-question'],
+          'Être et Pensée': [
+            'Introduction au segment : Être et Pensée',
+            'La nature et l\'écologie',
+            'L\'homme : l\'âme et le corps',
+          ],
+        };
+      case 2:
+        return {
+          'Œuvres & Méthodologie': [
+            'Étude de l\'œuvre et contrôle de lecture',
+            'Le sujet-citation',
+          ],
+          'Le Monde et les Valeurs': [
+            'Introduction au segment : Le Monde et les Valeurs',
+            'La conscience et la dignité',
+            'La démocratie',
+          ],
+          'Méthodologie ': ['Le sujet-texte'],
+        };
+      case 3:
+        return {
+          'Science et Vérité': [
+            'Introduction au segment : Science et Vérité',
+            'La théorie',
+            'L\'expérimentation',
+          ],
+          'Méthodologie': [
+            'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+            'Évaluation type bac',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  // --- PROGRAMMES TERMINALE (ENSEIGNEMENT GÉNÉRAL & TECHNIQUE / PRO) ---
 
   static Map<String, List<String>> _terminaleA(int trimestre) {
     switch (trimestre) {
       case 1:
         return {
           'L\'Individu et la Société': [
+            'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
             'Les passions',
             'Autrui',
-            'L\'ethnie et la nation'
+            'L\'ethnie et la nation',
           ],
           'Méthodologie': ['Le sujet-question'],
           'Culture et Civilisation (Partie 1)': [
+            'Introduction au segment : Culture et Civilisation',
             'Le langage',
             'Les médias',
-            'Le travail et les échanges'
+            'Le travail et les échanges',
           ],
           'Méthodologie ': [
             'Le sujet-citation',
-            'Étude intégrale d\'une œuvre'
+            'Étude intégrale d\'une œuvre',
           ],
           'Culture et Civilisation (Partie 1) ': [
             'L\'art et la technique',
-            'La religion'
+            'La religion',
           ],
-          'Méthodologie  ': ['Le sujet-texte']
+          'Méthodologie  ': ['Le sujet-texte'],
         };
       case 2:
         return {
           'Culture et Civilisation (Partie 2)': [
             'La tradition',
-            'Le développement et le progrès'
+            'Le développement et le progrès',
           ],
           'Le Relatif et L\'Absolu': [
+            'Introduction au segment : Le Relatif et l\'Absolu',
             'L\'existence et la mort',
             'Le temps et la mémoire',
-            'L\'histoire'
+            'L\'histoire',
           ],
           'Méthodologie   ': ['Étude d\'une œuvre en partie'],
           'La Raison et le Réel': [
+            'Introduction au segment : La Raison et le Réel',
             'La démonstration',
             'Les sciences de la matière',
             'Les sciences du vivant',
-            'La vérité'
+            'La vérité',
           ],
           'La Politique et la Morale (Partie 1)': [
+            'Introduction au segment : La Politique et la Morale',
             'L\'État et le droit',
             'La justice',
-            'La citoyenneté'
-          ]
+            'La citoyenneté',
+          ],
         };
       case 3:
         return {
           'La Politique et la Morale (Partie 2)': [
             'La violence',
             'La liberté',
-            'Le bonheur'
+            'Le bonheur',
           ],
           'Méthodologie    ': ['La question au choix'],
           'Évaluations et Révisions': [
             'L\'épreuve orale au baccalauréat',
             'Les récapitulatifs de la préparation à l\'oral du bac',
-            'Les révisions générales'
-          ]
+            'Les révisions générales',
+          ],
         };
       default:
         return {};
@@ -264,56 +433,64 @@ class ProgrammeOfficiel {
       case 1:
         return {
           'L\'Individu et la Société': [
+            'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
             'Les passions',
             'Autrui',
-            'L\'ethnie et la nation'
+            'L\'ethnie et la nation',
           ],
           'Méthodologie': ['Le sujet-question'],
           'Culture et Civilisation (Partie 1)': [
+            'Introduction au segment : Culture et Civilisation',
             'Le langage',
             'Les médias',
-            'Le travail et les échanges'
+            'Le travail et les échanges',
           ],
           'Méthodologie ': ['Le sujet-citation'],
           'Culture et Civilisation (Partie 1) ': [
             'La technique',
             'La religion',
-            'La tradition'
+            'La tradition',
           ],
-          'Méthodologie  ': ['Le sujet-texte']
+          'Méthodologie  ': ['Le sujet-texte'],
         };
       case 2:
         return {
           'Culture et Civilisation (Partie 2)': [
-            'Le développement et le progrès'
+            'Le développement et le progrès',
           ],
-          'Le Relatif et L\'Absolu': ['L\'existence et la mort', 'L\'histoire'],
+          'Le Relatif et L\'Absolu': [
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'existence et la mort',
+            'L\'histoire',
+          ],
           'Méthodologie   ': ['Étude d\'une œuvre en partie'],
           'La Raison et le Réel': [
+            'Introduction au segment : La Raison et le Réel',
             'La démonstration',
             'Les sciences du vivant',
-            'La vérité'
+            'La vérité',
           ],
           'La Politique et la Morale (Partie 1)': [
+            'Introduction au segment : La Politique et la Morale',
             'L\'État',
             'La justice',
-            'La citoyenneté'
-          ]
+            'La citoyenneté',
+          ],
         };
       case 3:
         return {
           'La Politique et la Morale (Partie 2)': [
             'La violence',
             'La liberté',
-            'Le bonheur'
+            'Le bonheur',
           ],
           'Méthodologie    ': ['La question au choix'],
           'Évaluations et Révisions': [
             'L\'épreuve orale au baccalauréat',
             'Les récapitulatifs de la préparation à l\'oral du bac',
-            'Les révisions générales'
-          ]
+            'Les révisions générales',
+          ],
         };
       default:
         return {};
@@ -325,48 +502,189 @@ class ProgrammeOfficiel {
       case 1:
         return {
           'L\'Individu et la Société': [
+            'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
-            'Les passions'
+            'Les passions',
           ],
           'Méthodologie': ['Le sujet-question'],
           'L\'Individu et la Société ': ['Autrui', 'L\'ethnie et la nation'],
           'Méthodologie ': ['Le sujet-citation'],
-          'Culture et Civilisation (Partie 1)': ['Le langage', 'Le travail'],
-          'Méthodologie  ': ['Le sujet-texte']
+          'Culture et Civilisation (Partie 1)': [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Le travail',
+          ],
+          'Méthodologie  ': ['Le sujet-texte'],
         };
       case 2:
         return {
           'Culture et Civilisation (Partie 2)': [
             'La technique',
             'La religion',
-            'La tradition'
+            'La tradition',
           ],
           'Le Relatif et L\'Absolu': [
+            'Introduction au segment : Le Relatif et l\'Absolu',
             'L\'existence et la mort',
-            'Le temps et la mémoire'
+            'Le temps et la mémoire',
           ],
           'Méthodologie   ': ['Étude d\'une œuvre en partie'],
           'La Raison et le Réel': [
+            'Introduction au segment : La Raison et le Réel',
             'La démonstration',
             'Les sciences de la matière',
             'Les sciences du vivant',
-            'La vérité'
+            'La vérité',
           ],
-          'La Politique et la Morale (Partie 1)': ['L\'État']
+          'La Politique et la Morale (Partie 1)': [
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État',
+          ],
         };
       case 3:
         return {
           'La Politique et la Morale (Partie 2)': [
             'La justice',
             'La citoyenneté',
-            'La liberté'
+            'La liberté',
           ],
           'Méthodologie    ': ['La question au choix'],
           'Évaluations et Révisions': [
             'L\'épreuve orale au baccalauréat',
             'Les récapitulatifs de la préparation à l\'oral du bac',
-            'Les révisions générales'
-          ]
+            'Les révisions générales',
+          ],
+        };
+      default:
+        return {};
+    }
+  }
+
+  /// Terminale SI – STI – STL (BIOTECH-SPCL) · 3h hebdomadaires (IPN p. 15)
+  static Map<String, List<String>> _terminaleSiStiStl(int trimestre) {
+    if (trimestre == 3) {
+      return {
+        'La Politique et la Morale (Partie 2)': [
+          'La justice',
+          'La citoyenneté',
+          'La liberté',
+        ],
+        'Œuvres & Méthodologie': [
+          'La question au choix',
+          'L\'épreuve orale au baccalauréat',
+        ],
+        'Évaluations et Révisions': ['Les révisions générales'],
+      };
+    }
+    return _terminaleCD(trimestre);
+  }
+
+  /// Terminale STMG (CFE, CGRH, GSI et Mercatique) · 3h hebdomadaires (IPN p. 16)
+  static Map<String, List<String>> _terminaleStmg(int trimestre) {
+    switch (trimestre) {
+      case 1:
+        return {
+          'L\'Individu et la Société': [
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Autrui',
+          ],
+          'Méthodologie': ['Le sujet-question'],
+          'L\'Individu et la Société (suite et fin)': [
+            'L\'ethnie et la nation',
+          ],
+          'Méthodologie ': ['Le sujet-citation'],
+          'Culture et Civilisation (Partie 1)': [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'L\'art et la technique',
+            'Le travail',
+            'Les médias',
+          ],
+          'Méthodologie  ': ['Le sujet-texte'],
+        };
+      case 2:
+        return {
+          'Culture et Civilisation (Partie 2)': [
+            'Le travail et les échanges',
+            'La technique',
+          ],
+          'Le Relatif et L\'Absolu': [
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'histoire',
+          ],
+          'Œuvres & Méthodologie': [
+            'Étude partielle d\'une œuvre et contrôle de lecture',
+          ],
+          'La Raison et le Réel': [
+            'Introduction au segment : La Raison et le Réel',
+            'Mathématiques et réalité',
+            'La vérité',
+          ],
+          'La Politique et la Morale (Partie 1)': [
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État et le droit',
+          ],
+        };
+      case 3:
+        return {
+          'La Politique et la Morale (Partie 2)': [
+            'La citoyenneté',
+            'La liberté',
+          ],
+          'Évaluations et Révisions': ['Les révisions générales'],
+        };
+      default:
+        return {};
+    }
+  }
+
+  /// Terminale PRO (TCG – TGA – STG) · 2h hebdomadaires (IPN p. 17)
+  static Map<String, List<String>> _terminalePro(int trimestre) {
+    switch (trimestre) {
+      case 1:
+        return {
+          'L\'Individu et la Société': [
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Autrui',
+          ],
+          'Méthodologie': ['Le sujet-question'],
+          'L\'Individu et la Société (suite et fin)': [
+            'L\'ethnie et la nation',
+          ],
+          'Méthodologie ': ['Le sujet-citation'],
+          'Culture et Civilisation (Partie 1)': [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Les médias',
+          ],
+          'Méthodologie  ': ['Le sujet-texte'],
+        };
+      case 2:
+        return {
+          'Culture et Civilisation (Partie 2)': ['La technique'],
+          'Le Relatif et L\'Absolu': [
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'Le temps et la mémoire',
+          ],
+          'La Raison et le Réel': [
+            'Introduction au segment : La Raison et le Réel',
+            'Mathématiques et réalité',
+            'La vérité',
+          ],
+          'La Politique et la Morale (Partie 1)': [
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État et le droit',
+          ],
+        };
+      case 3:
+        return {
+          'La Politique et la Morale (Partie 2)': [
+            'La citoyenneté',
+            'La liberté',
+          ],
+          'Évaluations et Révisions': ['Les révisions générales'],
         };
       default:
         return {};
@@ -379,21 +697,37 @@ class ProgrammeOfficiel {
   // ==========================================
 
   static Map<String, List<String>> getPhilosophiePremiereNotions(int trimestre, {String? serie}) {
-    if (serie == 'B') {
-      return _premiereB(trimestre);
-    } else if (serie == 'S' || serie == 'C' || serie == 'D') {
-      return _premiereS(trimestre);
+    switch (_normalizePhiloSerie(serie)) {
+      case 'B':
+        return _premiereB(trimestre);
+      case 'CD':
+        return _premiereS(trimestre);
+      case 'SI':
+        return _premiereSiStiStl(trimestre);
+      case 'STMG':
+        return _premiereStmg(trimestre);
+      case 'PRO':
+        return _premierePro(trimestre);
+      default:
+        return _premiereA(trimestre);
     }
-    return _premiereA(trimestre);
   }
 
   static Map<String, List<String>> getPhilosophieTerminaleNotions(int trimestre, {String? serie}) {
-    if (serie == 'B') {
-      return _terminaleB(trimestre);
-    } else if (serie == 'C' || serie == 'D' || serie == 'S' || serie == 'CD') {
-      return _terminaleCD(trimestre);
+    switch (_normalizePhiloSerie(serie)) {
+      case 'B':
+        return _terminaleB(trimestre);
+      case 'CD':
+        return _terminaleCD(trimestre);
+      case 'SI':
+        return _terminaleSiStiStl(trimestre);
+      case 'STMG':
+        return _terminaleStmg(trimestre);
+      case 'PRO':
+        return _terminalePro(trimestre);
+      default:
+        return _terminaleA(trimestre);
     }
-    return _terminaleA(trimestre);
   }
 
   static Map<String, List<String>> getPhilosophieNotions(int trimestre, {String? niveau, String? serie}) {

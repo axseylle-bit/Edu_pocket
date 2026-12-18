@@ -12,4 +12,12 @@ Ce segment vous invite ainsi à comprendre comment l'homme, par son génie créa
 
 ---
 
-*(Les cours détaillés sur « Le langage », « Les médias », « Le travail et les échanges », « L'art et la technique », « La religion », « La tradition » et « Le développement et le progrès » viendront s'ajouter ici)*
+## Notions constitutives du segment (Classe de Terminale)
+
+- **Le langage** : analyser l'instrument de la pensée conceptuelle et du dialogue humain.
+- **Les médias** : interroger la circulation de l'information, l'espace public et l'esprit critique à l'ère numérique.
+- **Le travail et les échanges** : comprendre la transformation humanisante de la nature et le lien social par-delà la seule logique marchande.
+- **L'art et la technique** : saisir la complémentarité et la divergence entre maîtrise utilitaire du monde et création esthétique désintéressée.
+- **La religion** : examiner le sens du lien sacré, ses dérives fanatiques et son exigence éthique.
+- **La tradition** : penser la transmission vivante et critique du patrimoine culturel.
+- **Le développement et le progrès** : subordonner la croissance matérielle et technologique au perfectionnement moral et écologique de l'humanité.

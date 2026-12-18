@@ -8,4 +8,8 @@ De cette alliance entre théorie, expérience et rigueur logique naît ce que l'
 
 ---
 
-*(Les cours détaillés sur les notions "La théorie", "L'expérimentation", et "La logique" viendront s'ajouter ici)*
+## Notions constitutives du segment (Classe de Première)
+
+- **La théorie** : comprendre le rôle créateur des hypothèses et des modèles rationnels dans l'explication scientifique du réel.
+- **L'expérimentation** : distinguer l'observation passive du protocole expérimental actif qui met les hypothèses à l'épreuve des faits.
+- **La logique** : maîtriser les règles formelles de validité du raisonnement tout en distinguant cohérence logique et vérité matérielle.

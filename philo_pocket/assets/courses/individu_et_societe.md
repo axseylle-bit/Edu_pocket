@@ -12,4 +12,9 @@ Ce premier grand segment vous invite ainsi à une véritable odyssée humaine. V
 
 ---
 
-*(Les cours détaillés sur les notions "La conscience et l'inconscient", "Les passions", "Autrui", et "L'ethnie et la nation" viendront s'ajouter ici)*
+## Notions constitutives du segment (Classe de Terminale)
+
+- **La conscience et l'inconscient** : mesurer la souveraineté du sujet moral face aux déterminismes psychiques profonds.
+- **Les passions** : évaluer la force motrice et les périls d'aliénation de la vie affective.
+- **Autrui** : penser l'intersubjectivité comme condition de la conscience de soi et de l'exigence éthique.
+- **L'ethnie et la nation** : articuler la richesse des enracinements culturels particuliers avec l'unité civique républicaine.

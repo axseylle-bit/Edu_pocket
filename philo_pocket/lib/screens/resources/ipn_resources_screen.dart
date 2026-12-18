@@ -465,6 +465,40 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       'color': AppColors.primary,
       'docs': [
         {
+          'title':
+              'Terminale Générale (Séries A1-A2, B, C & D) — Progressions IPN',
+          'path': 'assets/ipn/philosophie/progression_terminale_generale.md',
+          'type': 'md',
+          'desc':
+              'Découpage mensuel officiel, segments, notions et 13 œuvres Oral Bac',
+        },
+        {
+          'title':
+              'Première Générale (Séries A1-A2, B, S) — Progressions IPN',
+          'path': 'assets/ipn/philosophie/progression_premiere_generale.md',
+          'type': 'md',
+          'desc':
+              'Découpage mensuel officiel, segments, méthodologie et 7 œuvres',
+        },
+        {
+          'title':
+              'Terminale Technique & Pro (SI/STI/STL, STMG, PRO) — Progressions IPN',
+          'path':
+              'assets/ipn/philosophie/progression_terminale_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Progressions nationales adaptées aux séries technologiques et professionnelles',
+        },
+        {
+          'title':
+              'Première Technique & Pro (SI/STI/STL, STMG, PRO) — Progressions IPN',
+          'path':
+              'assets/ipn/philosophie/progression_premiere_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Progressions nationales Première SI, STI, STL, STMG et Bac Pro',
+        },
+        {
           'title': 'Progressions Nationales 2025-2026 (PDF)',
           'path': 'assets/ipn/progressions_nationales.pdf',
           'type': 'pdf',
@@ -523,6 +557,15 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'desc':
               'Guide officiel IPN, plan 15-20 pages, fiche de suivi et grille de notation /20',
         },
+        {
+          'title':
+              'Philosophie STMG (1ère & Terminale) — Progressions Officielles IPN',
+          'path':
+              'assets/ipn/philosophie/progression_terminale_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Segments, notions adaptées (Mathématiques et réalité, Échanges...) et œuvres',
+        },
       ],
     },
     {
@@ -538,6 +581,15 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'desc':
               'Les 4 pôles, grille horaire, 16 semaines de stages, épreuves et philo adaptée',
         },
+        {
+          'title':
+              'Philosophie Filières PRO (TCG, TGA, STG) — Progressions IPN',
+          'path':
+              'assets/ipn/philosophie/progression_terminale_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Progressions officielles 2h/semaine Première et Terminale Bac Pro',
+        },
       ],
     },
     {
@@ -545,7 +597,26 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       'order': 'technique',
       'icon': Icons.precision_manufacturing_rounded,
       'color': Color(0xFF1E3A8A),
-      'docs': <Map<String, dynamic>>[],
+      'docs': [
+        {
+          'title':
+              'Philosophie Séries SI – STI – STL (Terminale · 3h/semaine)',
+          'path':
+              'assets/ipn/philosophie/progression_terminale_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Progression nationale officielle IPN/IGS pour les séries technologiques et industrielles',
+        },
+        {
+          'title':
+              'Philosophie Séries SI – STI – STL (Première · 2h/semaine)',
+          'path':
+              'assets/ipn/philosophie/progression_premiere_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Progression nationale officielle IPN/IGS pour la classe de Première technique',
+        },
+      ],
     },
   ];
 

@@ -10,4 +10,10 @@ Ce segment révèle ainsi une vérité essentielle : nos valeurs ne sont ni inn�
 
 ---
 
-*(Les cours détaillés sur les notions "La conscience et la dignité", "Le bien", "La coutume et le sacré", et "La démocratie" viendront s'ajouter ici)*
+## Notions constitutives du segment (Classe de Première)
+
+- **La conscience et la dignité** : fonder le respect inconditionnel dû à toute personne humaine.
+- **Le bien** *(Série A)* : distinguer l'exigence morale universelle du simple calcul de l'utile ou de l'agréable.
+- **Le beau** *(Filière STMG)* : comprendre comment le jugement esthétique dépasse la simple relativité des goûts individuels.
+- **La coutume et le sacré** *(Séries A, B, STMG)* : concilier la fonction cohésive des héritages symboliques avec le libre examen de la raison.
+- **La démocratie** : penser la souveraineté civique, l'État de droit et la délibération commune au service de la liberté de tous.

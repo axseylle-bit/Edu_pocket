@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import 'mobile_money_payment_modal.dart';
+import '../../modules/payments/mobile_money_numbers_card.dart';
 
 class SubscriptionChoiceScreen extends StatefulWidget {
   final String targetDiscipline;
@@ -607,6 +608,10 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
             child: ListView(
               padding: const EdgeInsets.all(20.0),
           children: [
+            const Padding(
+              padding: EdgeInsets.only(bottom: 16),
+              child: MobileMoneyNumbersCard(),
+            ),
             if (widget.fromOnboarding)
               Container(
                 margin: const EdgeInsets.only(bottom: 16),

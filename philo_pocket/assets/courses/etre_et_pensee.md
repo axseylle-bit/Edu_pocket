@@ -10,4 +10,7 @@ Ainsi, penser l'être, c'est refuser de séparer ce que nous sommes de ce qui no
 
 ---
 
-*(Les cours détaillés sur les notions "La nature et l'écologie" et "L'homme : l'âme et le corps" viendront s'ajouter ici)*
+## Notions constitutives du segment (Classe de Première)
+
+- **La nature et l'écologie** : interroger la place de l'homme au sein de la biosphère et les devoirs éthiques qu'impose la puissance technique contemporaine.
+- **L'homme : l'âme et le corps** : comprendre comment la conscience pensante et l'organisme vivant s'articulent dans l'unité concrète de la personne humaine.

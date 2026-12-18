@@ -3,8 +3,10 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/academic_progression.dart';
+import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../../modules/payments/progressive_upgrade_modal.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/constants/notion_prompts.dart';
 import '../../core/models/quiz_model.dart';
@@ -46,6 +48,10 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   bool _showAvatarBanner = true;
   bool _tdEvaAwardedThisSession = false;
   int? _speakingMessageIndex;
+  int _remainingQuestions = AiService.dailyFreeQuota;
+  int _dailyLimit = AiService.dailyFreeQuota;
+  bool _isUnlimitedQuota = false;
+  SubscriptionTier _currentTier = SubscriptionTier.gratuit;
 
   @override
   void initState() {
@@ -55,6 +61,20 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     _voice.isSpeaking.addListener(_onVoiceStateChanged);
     final initialMsg = _initChat();
     _initAi(initialMsg);
+    _refreshQuota();
+  }
+
+  Future<void> _refreshQuota() async {
+    try {
+      final snap = await AiService.getDailyQuotaSnapshot();
+      if (!mounted) return;
+      setState(() {
+        _remainingQuestions = snap.remaining;
+        _dailyLimit = snap.limit;
+        _isUnlimitedQuota = snap.isUnlimited;
+        _currentTier = snap.tier;
+      });
+    } catch (_) {}
   }
 
   void _onVoiceStateChanged() {
@@ -225,10 +245,12 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     _messageController.clear();
 
     String reply;
+    bool quotaReached = false;
     try {
       reply = await _aiService.sendMessage(question);
     } on AleckseException catch (e) {
       reply = e.userMessage;
+      quotaReached = e.isQuotaExceeded;
     } catch (e) {
       debugPrint('ALECKSE chat error: $e');
       reply =
@@ -245,6 +267,21 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
       });
     });
     _scrollToBottom();
+    await _refreshQuota();
+    if (!mounted) return;
+
+    if (quotaReached && !_isUnlimitedQuota) {
+      await showProgressiveUpgradeModal(
+        context,
+        currentTier: _currentTier,
+        hasFullAccess: _isUnlimitedQuota,
+        limitReason: _currentTier == SubscriptionTier.gratuit
+            ? 'Tu as utilisé tes 5 questions gratuites de compréhension aujourd\'hui.'
+            : 'Tu as atteint ton quota journalier Platon pour aujourd\'hui.',
+        onUpgraded: _refreshQuota,
+      );
+      if (!mounted) return;
+    }
 
     if (widget.mode == 'td') {
       try {
@@ -620,7 +657,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
             ),
           ),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             decoration: BoxDecoration(
               color: Colors.white,
               boxShadow: [
@@ -631,38 +668,81 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                 ),
               ],
             ),
-            child: Row(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: TextField(
-                    controller: _messageController,
-                    textInputAction: TextInputAction.send,
-                    decoration: InputDecoration(
-                      hintText: 'Écris ton message...',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        borderSide: BorderSide.none,
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    children: [
+                      Icon(
+                        _isUnlimitedQuota
+                            ? Icons.all_inclusive_rounded
+                            : (_remainingQuestions == 0
+                                ? Icons.lock_clock_rounded
+                                : Icons.school_outlined),
+                        size: 14,
+                        color: _remainingQuestions == 0 && !_isUnlimitedQuota
+                            ? Colors.deepOrange
+                            : AppColors.primary,
                       ),
-                      filled: true,
-                      fillColor: Colors.grey.shade100,
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 12),
-                    ),
-                    onSubmitted: (_) => _sendMessage(),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          _isUnlimitedQuota
+                              ? 'Mode Super Admin — Questions illimitées (cours EduPocket & classe IPN)'
+                              : _dailyLimit == AiService.dailyFreeQuota
+                                  ? '$_remainingQuestions/5 questions de compréhension restantes aujourd\'hui • Cours app & classe (IPN)'
+                                  : '$_remainingQuestions/$_dailyLimit questions restantes aujourd\'hui • Cours app & classe (IPN)',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: _remainingQuestions == 0 && !_isUnlimitedQuota
+                                ? Colors.deepOrange.shade700
+                                : Colors.black54,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 12),
-                Container(
-                  decoration: BoxDecoration(
-                    color: _isLoading
-                        ? AppColors.accent.withValues(alpha: 0.5)
-                        : AppColors.accent,
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    icon: const Icon(Icons.send_rounded, color: Colors.white),
-                    onPressed: _isLoading ? null : _sendMessage,
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _messageController,
+                        textInputAction: TextInputAction.send,
+                        decoration: InputDecoration(
+                          hintText: 'Pose une question sur ton cours (app ou classe)...',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(24),
+                            borderSide: BorderSide.none,
+                          ),
+                          filled: true,
+                          fillColor: Colors.grey.shade100,
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 12),
+                        ),
+                        onSubmitted: (_) => _sendMessage(),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: _isLoading
+                            ? AppColors.accent.withValues(alpha: 0.5)
+                            : AppColors.accent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: IconButton(
+                        icon: const Icon(Icons.send_rounded, color: Colors.white),
+                        onPressed: _isLoading ? null : _sendMessage,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

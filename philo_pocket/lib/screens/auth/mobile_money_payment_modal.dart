@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
+import '../../modules/payments/mobile_money_numbers_card.dart';
+import '../../modules/payments/payment_settings_service.dart';
 
 class MobileMoneyPaymentModal extends StatelessWidget {
   final String tierTitle;
@@ -108,7 +110,7 @@ class MobileMoneyPaymentModal extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '$amountFcfa FCFA',
+                    MobileMoneyPaymentConfig.formatFcfa(amountFcfa),
                     style: const TextStyle(
                       fontWeight: FontWeight.w900,
                       fontSize: 16,
@@ -119,60 +121,35 @@ class MobileMoneyPaymentModal extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.amber.shade50,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.amber.shade300),
-              ),
-              child: const Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.rocket_launch_rounded, color: Colors.orange, size: 24),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Offre de lancement — Bientôt activé',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                            color: Colors.black87,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'Le paiement sécurisé Airtel Money (074/076/077) et Moov Money (062/065/066) arrive très prochainement. Aucun débit ne sera effectué : vous pouvez continuer immédiatement avec l’accès gratuit.',
-                          style: TextStyle(fontSize: 12, color: Colors.black87, height: 1.4),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            MobileMoneyNumbersCard(
+              highlightedAmountFcfa: amountFcfa,
+              planLabel: 'Formule $tierTitle',
+              compact: true,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             ElevatedButton.icon(
               onPressed: () {
                 Navigator.of(context).pop();
                 onSuccess();
               },
-              icon: const Icon(Icons.arrow_forward_rounded),
+              icon: const Icon(Icons.check_circle_outline_rounded),
               label: const Text(
-                'Continuer gratuitement',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                'Confirmer mon dépôt / Continuer',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 15),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
+            ),
+            const SizedBox(height: 6),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Plus tard'),
             ),
             const SizedBox(height: 8),
           ],

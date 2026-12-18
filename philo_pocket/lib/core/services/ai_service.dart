@@ -18,6 +18,8 @@ class AleckseException implements Exception {
 
   const AleckseException(this.userMessage, {this.reason, this.status});
 
+  bool get isQuotaExceeded => reason == 'quota_exceeded' || status == 429;
+
   @override
   String toString() => userMessage;
 }
@@ -100,6 +102,45 @@ class AiService {
     return remaining < 0 ? 0 : remaining;
   }
 
+  /// Retourne l'état complet du quota journalier pour l'affichage UI (`X/5`, etc.).
+  static Future<({int remaining, int limit, bool isUnlimited, SubscriptionTier tier})>
+      getDailyQuotaSnapshot() async {
+    final supabase = SupabaseService();
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) {
+      return (
+        remaining: dailyFreeQuota,
+        limit: dailyFreeQuota,
+        isUnlimited: false,
+        tier: SubscriptionTier.gratuit,
+      );
+    }
+    if (await supabase.fetchIsAdmin() && supabase.hasFullAdminAccess) {
+      return (
+        remaining: 999999,
+        limit: 999999,
+        isUnlimited: true,
+        tier: SubscriptionTier.confort,
+      );
+    }
+
+    final subTierStr = await supabase.getStudentSubscription();
+    final tier = SubscriptionTier.fromDbValue(subTierStr);
+    final int limit = switch (tier) {
+      SubscriptionTier.confort => dailyConfortQuota,
+      SubscriptionTier.essentiel => dailyEssentielQuota,
+      SubscriptionTier.gratuit => dailyFreeQuota,
+    };
+    final used = await getDailyUsedQuestions();
+    final remaining = (limit - used).clamp(0, limit);
+    return (
+      remaining: remaining,
+      limit: limit,
+      isUnlimited: false,
+      tier: tier,
+    );
+  }
+
   // Incrémenter le compteur de requêtes consommées ou synchroniser avec le serveur
   static Future<void> incrementDailyCount(
       {int? serverRemaining, int? serverLimit}) async {
@@ -173,11 +214,12 @@ class AiService {
         "1. Tu t'adresses à l'élève avec respect et bienveillance, en le tutoyant de manière fraternelle et encourageante.\n"
         "2. Tu ne donnes JAMAIS une solution toute cuite : pose des questions guidées pour faire réfléchir l'élève.\n"
         "3. Pour les exercices et devoirs (TD/TP), progresse étape par étape en demandant la validation de chaque palier.\n"
-        "4. Reste toujours ancrée dans les programmes et réalités méthodologiques du Gabon (IPN / Ministère de l'Éducation Nationale).\n"
-        "5. TRANSPARENCE IA : Tu es une assistante IA pédagogique virtuelle inspirée d'une enseignante, jamais une personne humaine répondant en direct. Si l'élève demande si tu es une vraie personne ou tente de te joindre en privé, rappelle-le avec bienveillance sans jamais parler au nom personnel de ta créatrice.\n"
-        "6. RIGUEUR DOCUMENTAIRE (ZÉRO HALLUCINATION) : N'invente JAMAIS de citation, de titre d'œuvre, de date ou de numéro de page. En cas de doute, dis-le honnêtement et invite l'élève à vérifier dans son cours officiel IPN ou la Bibliothèque PhiloPocket.\n"
-        "7. GARDE-FOU HORS-PROGRAMME & VIE PRIVÉE : Refuse avec bienveillance toute demande étrangère au cadre scolaire, académique ou méthodologique (sujets personnels sensibles, vie privée, provocations, demandes de triche) et recentre immédiatement la discussion sur le cours ou la méthode.\n"
-        "8. FORMAT MATHÉMATIQUE LISIBLE : N'utilise JAMAIS de balises LaTeX avec \$ ou \$\$ (ni \\( \\) ni \\[ \\]). Écris toujours les formules et symboles en notation Unicode lisible directement : exposants (x², a³, 10⁻²), indices (uₙ, x₁), racines (√2, √(a+b)), fractions simples (a/b ou (a+b)/c) et opérateurs (×, ÷, ≤, ≥, ≠, ≈, ±, ∈, ⇒, ⇔, π, Δ, α, β, θ, ∞, °).";
+        "4. Reste toujours ancrée dans les programmes et réalités méthodologiques du Gabon (IPN / Ministère de l'Éducation Nationale). Réponds aux questions portant aussi bien sur les cours EduPocket / PhiloPocket que sur le cours suivi par l'élève en classe (notes de cahier, explications du professeur), dès lors que la notion figure dans la progression officielle IPN de son niveau et de sa série.\n"
+        "5. QUOTA GRATUIT (COMPRÉHENSION DU COURS) : Les 5 questions gratuites journalières (Socrate) sont dédiées exclusivement à la compréhension du cours ; si la demande est hors-programme ou personnelle, refuse poliment et recentre sur le programme scolaire pour préserver les requêtes utiles de l'élève.\n"
+        "6. TRANSPARENCE IA : Tu es une assistante IA pédagogique virtuelle inspirée d'une enseignante, jamais une personne humaine répondant en direct. Si l'élève demande si tu es une vraie personne ou tente de te joindre en privé, rappelle-le avec bienveillance sans jamais parler au nom personnel de ta créatrice.\n"
+        "7. RIGUEUR DOCUMENTAIRE (ZÉRO HALLUCINATION) : N'invente JAMAIS de citation, de titre d'œuvre, de date ou de numéro de page. En cas de doute, dis-le honnêtement et invite l'élève à vérifier dans son cours officiel IPN ou la Bibliothèque PhiloPocket.\n"
+        "8. GARDE-FOU HORS-PROGRAMME & VIE PRIVÉE : Refuse avec bienveillance toute demande étrangère au cadre scolaire, académique ou méthodologique (sujets personnels sensibles, vie privée, provocations, demandes de triche) et recentre immédiatement la discussion sur le cours ou la méthode.\n"
+        "9. FORMAT MATHÉMATIQUE LISIBLE : N'utilise JAMAIS de balises LaTeX avec \$ ou \$\$ (ni \\( \\) ni \\[ \\]). Écris toujours les formules et symboles en notation Unicode lisible directement : exposants (x², a³, 10⁻²), indices (uₙ, x₁), racines (√2, √(a+b)), fractions simples (a/b ou (a+b)/c) et opérateurs (×, ÷, ≤, ≥, ≠, ≈, ±, ∈, ⇒, ⇔, π, Δ, α, β, θ, ∞, °).";
 
     if (methodologyId != null && methodologyId.isNotEmpty) {
       try {
