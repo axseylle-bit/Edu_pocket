@@ -25,12 +25,14 @@ class CourseAssetRegistry {
 
     // --- PHILOSOPHIE OFFICIELLE DU GABON (DOCUMENTS OFFICIELS IPN) ---
     // --- NOUVEAUX REGROUPEMENTS PAR SEGMENT & NOTIONS (PREMIÈRE & TERMINALE) ---
+    'introduction au segment : mythe et philosophie':
+        'assets/courses/mythe_et_philosophie.md',
     'introduction au segment : du mythe à la rationalité':
         'assets/courses/genese_de_la_philosophie.md',
     'du mythe à la rationalité':
         'assets/courses/genese_de_la_philosophie.md',
     'introduction au segment : croyance et savoir':
-        'assets/courses/sorcellerie_fetiche.md',
+        'assets/courses/croyance_et_savoir.md',
     'introduction au segment : être et pensée':
         'assets/courses/etre_et_pensee.md',
     'introduction au segment : le monde et les valeurs':
@@ -46,7 +48,7 @@ class CourseAssetRegistry {
     'introduction au segment : culture et civilisation':
         'assets/courses/culture_et_civilisation.md',
     'introduction au segment : le relatif et l\'absolu':
-        'assets/courses/introduction_generale_a.md',
+        'assets/courses/relatif_et_absolu.md',
     'l\'histoire et le temps':
         'assets/courses/l_histoire.md',
     'la mémoire':
@@ -60,7 +62,7 @@ class CourseAssetRegistry {
     'le temps et la memoire':
         'assets/courses/temps_et_memoire.md',
     'introduction au segment : la raison et le réel':
-        'assets/courses/introduction_generale_cd.md',
+        'assets/courses/raison_et_reel.md',
     'la vérité et la démonstration':
         'assets/courses/introduction_generale_cd.md',
     'les sciences de la matière et du vivant':
@@ -84,7 +86,7 @@ class CourseAssetRegistry {
     'la verite':
         'assets/courses/la_verite.md',
     'introduction au segment : la politique et la morale':
-        'assets/courses/introduction_generale_a.md',
+        'assets/courses/politique_et_morale.md',
     'l\'état et le droit':
         'assets/courses/l_etat_et_le_droit.md',
     'l\'etat et le droit':
