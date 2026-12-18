@@ -202,5 +202,82 @@ void main() {
         expect(tester.takeException(), isNull);
       }
     });
+
+    testWidgets(
+        'ALECKSE comprend "le prof était absent" et passe à demain sans réclamer de résumé',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: RituelDuSoirScreen(
+              referenceDate: DateTime(2026, 10, 9, 20, 0), // Vendredi
+              aiSendOverride: (prompt) async {
+                if (prompt.contains('[STATUT:ABSENT]')) {
+                  return 'D’accord, on note que ton professeur de Philosophie était absent aujourd’hui.\n[STATUT:ABSENT]';
+                }
+                return 'Super anticipation !';
+              },
+            ),
+          ),
+        ),
+      );
+      await pumpChatTransition(tester);
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Philosophie'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.textContaining('Valider mes cours du jour'));
+      await pumpChatTransition(tester);
+
+      await tester.enterText(find.byType(TextField), 'le prof était absent');
+      await tester.tap(find.byIcon(Icons.send));
+      await pumpChatTransition(tester);
+
+      expect(
+        find.textContaining('professeur de Philosophie était absent',
+            findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Anticipons ta journée de demain',
+            findRichText: true),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets(
+        'ALECKSE relance sur une réponse vague sans valider le cours',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: RituelDuSoirScreen(
+              referenceDate: DateTime(2026, 10, 9, 20, 0),
+              aiSendOverride: (prompt) async =>
+                  'Tu me dis que vous l’avez vu, mais qu’as-tu retenu concrètement sur Autrui ?\n[STATUT:RELANCE]',
+            ),
+          ),
+        ),
+      );
+      await pumpChatTransition(tester);
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Philosophie'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.textContaining('Valider mes cours du jour'));
+      await pumpChatTransition(tester);
+
+      await tester.enterText(find.byType(TextField), "c ce KON a vu aujourd'hui");
+      await tester.tap(find.byIcon(Icons.send));
+      await pumpChatTransition(tester);
+
+      expect(
+        find.textContaining('qu’as-tu retenu concrètement sur Autrui',
+            findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.textContaining('2. Retenu (0/1)', findRichText: true),
+          findsOneWidget);
+    });
   });
 }

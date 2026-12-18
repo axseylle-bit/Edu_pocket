@@ -791,20 +791,57 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     final matiere = _matieresAujourdhui[_currentMatiereIndex];
     final total = _matieresAujourdhui.length;
 
-    // Garde-fou : Aleckse ne valide un cours que si l'élève a réellement résumé
-    // ce qu'il a retenu (une relance puis, après 2 relances, on passe au cours suivant).
-    if (!_isSubstantiveRecall(matiere, eleveResponse, student)) {
+    final expectedNotion = _nextExpectedNotionForSubject(matiere, student);
+    final nextNotion = _nextExpectedNotionForSubject(
+          matiere,
+          student,
+          afterNotion: expectedNotion,
+        ) ??
+        'Approfondissement et exercices d\'application';
+
+    String? rawAiReply;
+    try {
+      rawAiReply = await _askAleckse(
+        _buildStep1DebriefAiPrompt(
+          matiere: matiere,
+          eleveResponse: eleveResponse,
+          expectedNotion: expectedNotion,
+          nextNotion: nextNotion,
+          student: student,
+        ),
+      );
+    } catch (_) {
+      rawAiReply = null;
+    }
+
+    final parsed = _parseStep1AiDecision(
+      rawAiReply: rawAiReply,
+      matiere: matiere,
+      eleveResponse: eleveResponse,
+      expectedNotion: expectedNotion,
+      nextNotion: nextNotion,
+      student: student,
+    );
+
+    if (parsed.status == _Step1Status.absent) {
+      _recallRetries.remove(matiere);
+      _currentMatiereIndex++;
+      if (_currentMatiereIndex < total) {
+        _appendNextSubjectPrompt(parsed.replyText, total, student);
+        return;
+      }
+      final transitionNote = _echangesDuJour.isEmpty
+          ? "${parsed.replyText}\n\nComme il n'y a pas eu cours à synthétiser aujourd'hui, préparons directement ta journée de demain."
+          : parsed.replyText;
+      _advanceToTomorrowStep(student, transitionNote);
+      return;
+    }
+
+    if (parsed.status == _Step1Status.relance) {
       final attempts = (_recallRetries[matiere] ?? 0) + 1;
       _recallRetries[matiere] = attempts;
       if (attempts < 3) {
-        _messages.add({
-          'isMe': false,
-          'text':
-              "Je n'ai pas encore de résumé de ton cours de **$matiere** 🙂\n\n"
-              "Dis-moi en une ou deux phrases **ce que ton professeur a expliqué aujourd'hui** et **ce que tu en as retenu** "
-              "(une définition, une idée, un exemple…). Tu peux aussi toucher une notion proposée en bas pour l'insérer, puis la compléter.\n\n"
-              "*Je ne valide un cours qu'après ton résumé, pour que ta synthèse soit juste.*",
-        });
+        _messages.add({'isMe': false, 'text': parsed.replyText});
         return;
       }
       _messages.add({
@@ -814,13 +851,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       });
       _currentMatiereIndex++;
       if (_currentMatiereIndex < total) {
-        final nextMatiere = _matieresAujourdhui[_currentMatiereIndex];
-        _messages.add({
-          'isMe': false,
-          'text':
-              "📘 **Cours ${_currentMatiereIndex + 1}/$total — $nextMatiere**\n"
-              "En quelques mots, **qu'avez-vous vu dans ce cours aujourd'hui et qu'as-tu retenu ?**",
-        });
+        _appendNextSubjectPrompt('', total, student);
         return;
       }
       if (_echangesDuJour.isEmpty) {
@@ -837,6 +868,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       return;
     }
 
+    // Statut VALIDE : l'élève a réellement partagé ce qu'il a retenu.
     final resolvedNotion = _detectNotionFromStudentRecall(
       matiere,
       eleveResponse,
@@ -844,50 +876,141 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     );
     _lastNotionBySubject[_canonicalSubject(matiere)] = resolvedNotion;
 
-    final nextNotion = _nextExpectedNotionForSubject(
+    final resolvedNextNotion = _nextExpectedNotionForSubject(
           matiere,
           student,
           afterNotion: resolvedNotion,
         ) ??
-        'Approfondissement et exercices d\'application';
+        nextNotion;
 
     _echangesDuJour.add(
       _DailySubjectExchange(
         matiere: matiere,
         studentRecall: eleveResponse,
         resolvedNotion: resolvedNotion,
-        nextProgressionNotion: nextNotion,
+        nextProgressionNotion: resolvedNextNotion,
       ),
     );
     await _saveMemorizedSchedule();
 
-    final feedbackLine = _buildWarmTutorStep1Rebound(
-      matiere: matiere,
-      resolvedNotion: resolvedNotion,
-      nextNotion: nextNotion,
-    );
-
     _currentMatiereIndex++;
 
     if (_currentMatiereIndex < total) {
-      final nextMatiere = _matieresAujourdhui[_currentMatiereIndex];
-      final expectedNextSubjectNotion =
-          _nextExpectedNotionForSubject(nextMatiere, student);
-      final hintLine = expectedNextSubjectNotion != null
-          ? "\n*(Repère de progression : **$expectedNextSubjectNotion** — précise s'il y a un décalage.)*"
-          : '';
-
-      _messages.add({
-        'isMe': false,
-        'text':
-            "$feedbackLine\n\n---\n\n"
-            "📘 **Cours ${_currentMatiereIndex + 1}/$total — $nextMatiere**\n"
-            "En quelques mots, **qu'avez-vous vu dans ce cours aujourd'hui et qu'as-tu retenu ?**$hintLine",
-      });
+      _appendNextSubjectPrompt(parsed.replyText, total, student);
       return;
     }
 
-    _advanceToTomorrowStep(student, feedbackLine);
+    _advanceToTomorrowStep(student, parsed.replyText);
+  }
+
+  void _appendNextSubjectPrompt(
+    String feedbackLine,
+    int total,
+    StudentState student,
+  ) {
+    final nextMatiere = _matieresAujourdhui[_currentMatiereIndex];
+    final expectedNextSubjectNotion =
+        _nextExpectedNotionForSubject(nextMatiere, student);
+    final hintLine = expectedNextSubjectNotion != null
+        ? "\n*(Repère de progression : **$expectedNextSubjectNotion** — précise s'il y a un décalage.)*"
+        : '';
+    final prefix = feedbackLine.trim().isEmpty ? '' : '$feedbackLine\n\n---\n\n';
+    _messages.add({
+      'isMe': false,
+      'text':
+          "$prefix📘 **Cours ${_currentMatiereIndex + 1}/$total — $nextMatiere**\n"
+          "En quelques mots, **qu'avez-vous vu dans ce cours aujourd'hui et qu'as-tu retenu ?**$hintLine",
+    });
+  }
+
+  String _buildStep1DebriefAiPrompt({
+    required String matiere,
+    required String eleveResponse,
+    required String? expectedNotion,
+    required String nextNotion,
+    required StudentState student,
+  }) {
+    final expectedText = expectedNotion ?? 'progression du Trimestre $_currentTrimester';
+    return "DÉBRIEFING EN COURS — Matière : $matiere (${student.niveau}, ${student.serie}, Trimestre $_currentTrimester).\n"
+        "Repère de progression : $expectedText | Suite prévue : $nextNotion.\n"
+        "Message exact de l'élève : « $eleveResponse »\n\n"
+        "Réponds directement à ce que l'élève vient d'écrire (2 à 3 phrases maximum, ton humain, naturel et bienveillant, sans réponse toute faite) :\n"
+        "- Si l'élève explique qu'il n'y a pas eu cours (professeur absent, cours annulé, élève absent), reconnais-le simplement sans lui demander de résumé.\n"
+        "- S'il donne un vrai résumé ou une idée clé du cours, réagis précisément à ce qu'il a dit (valide ce qui est juste, clarifie brièvement si besoin) sans rédiger la synthèse finale.\n"
+        "- S'il reste vague ou sans contenu sur le cours, réponds à sa remarque et pose une question courte pour l'aider à formuler en 1 ou 2 phrases ce qu'il a retenu.\n\n"
+        "Termine impérativement ta réponse sur une nouvelle ligne par EXACTEMENT l'une de ces 3 balises :\n"
+        "[STATUT:ABSENT]\n"
+        "[STATUT:VALIDE]\n"
+        "[STATUT:RELANCE]";
+  }
+
+  _Step1Decision _parseStep1AiDecision({
+    required String? rawAiReply,
+    required String matiere,
+    required String eleveResponse,
+    required String? expectedNotion,
+    required String nextNotion,
+    required StudentState student,
+  }) {
+    final raw = (rawAiReply ?? '').trim();
+    final hasExplicitTag = raw.contains('[STATUT:ABSENT]') ||
+        raw.contains('[STATUT:VALIDE]') ||
+        raw.contains('[STATUT:RELANCE]');
+    final isCahierMock = raw.contains('===DEBUT_CAHIER===');
+
+    _Step1Status status;
+    if (raw.contains('[STATUT:ABSENT]')) {
+      status = _Step1Status.absent;
+    } else if (raw.contains('[STATUT:VALIDE]')) {
+      status = _Step1Status.valide;
+    } else if (raw.contains('[STATUT:RELANCE]')) {
+      status = _Step1Status.relance;
+    } else if (_isAbsenceMessage(eleveResponse)) {
+      status = _Step1Status.absent;
+    } else if (_isSubstantiveRecall(matiere, eleveResponse, student)) {
+      status = _Step1Status.valide;
+    } else {
+      status = _Step1Status.relance;
+    }
+
+    var cleanText = raw
+        .replaceAll('[STATUT:ABSENT]', '')
+        .replaceAll('[STATUT:VALIDE]', '')
+        .replaceAll('[STATUT:RELANCE]', '')
+        .trim();
+
+    if (cleanText.isEmpty || isCahierMock || !hasExplicitTag && status == _Step1Status.absent) {
+      if (status == _Step1Status.absent) {
+        cleanText =
+            "C'est noté pour **$matiere** : pas de cours aujourd'hui. Aucune synthèse ne sera inventée sur cette matière.";
+      } else if (status == _Step1Status.valide) {
+        final resolved = _detectNotionFromStudentRecall(matiere, eleveResponse, student);
+        cleanText = _buildWarmTutorStep1Rebound(
+          matiere: matiere,
+          resolvedNotion: resolved,
+          nextNotion: nextNotion,
+        );
+      } else {
+        cleanText =
+            "Je n'ai pas encore de résumé de ton cours de **$matiere** 🙂\n"
+            "Dis-moi en une ou deux phrases ce que tu en as retenu (une définition, une idée, un exemple), ou touche une notion ci-dessous pour l'insérer et la compléter.";
+      }
+    }
+
+    return _Step1Decision(status: status, replyText: cleanText);
+  }
+
+  bool _isAbsenceMessage(String text) {
+    final low = text.toLowerCase();
+    return low.contains('absent') ||
+        low.contains('absente') ||
+        low.contains('pas eu cours') ||
+        low.contains('pas de cours') ||
+        low.contains('annulé') ||
+        low.contains('annule') ||
+        low.contains('pas venu') ||
+        low.contains('pas venue') ||
+        low.contains('pas fait cours');
   }
 
   /// Une réponse est « substantielle » si elle cite une notion du programme ou
@@ -2156,4 +2279,12 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       ),
     );
   }
+}
+
+enum _Step1Status { valide, relance, absent }
+
+class _Step1Decision {
+  final _Step1Status status;
+  final String replyText;
+  const _Step1Decision({required this.status, required this.replyText});
 }
