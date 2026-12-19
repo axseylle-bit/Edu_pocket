@@ -50,6 +50,9 @@ import '../../modules/scientific_stories/scientific_story_model.dart';
 import '../../modules/history_stories/history_stories_hub_screen.dart';
 import '../../modules/history_stories/history_story_detail_screen.dart';
 import '../../modules/history_stories/history_story_model.dart';
+import '../../modules/interactive_labs/interactive_labs_hub_screen.dart';
+import '../../modules/interactive_labs/interactive_lab_detail_screen.dart';
+import '../../modules/interactive_labs/interactive_lab_model.dart';
 import '../../screens/revision/rituel_du_soir_screen.dart';
 
 const Set<String> _publicRoutes = {
@@ -219,6 +222,28 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final slug = state.pathParameters['slug'] ?? '';
         return HistoryStoryDetailScreen(slug: slug);
+      },
+    ),
+    GoRoute(
+      path: '/tp-sciences',
+      builder: (context, state) {
+        final rawSubject = state.uri.queryParameters['subject'];
+        final subject = (rawSubject != null && rawSubject.trim().isNotEmpty)
+            ? LabSubject.fromDbKey(rawSubject)
+            : null;
+        final classId = state.uri.queryParameters['classId'];
+        return InteractiveLabsHubScreen(
+          initialSubject: subject,
+          initialClassId:
+              (classId != null && classId.trim().isNotEmpty) ? classId : null,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/tp-sciences/:id',
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        return InteractiveLabDetailScreen(labId: id);
       },
     ),
     GoRoute(

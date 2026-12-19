@@ -78,6 +78,8 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
           const SizedBox(height: 20),
           if (const {'science', 'maths', 'pc', 'svt'}.contains(discipline.id)) ...[
             _buildScientificInventionsCard(context, discipline.id),
+            const SizedBox(height: 12),
+            _buildInteractiveLabsCard(context, discipline.id),
             const SizedBox(height: 18),
           ],
           if (const {'economie', 'histoire_geo'}.contains(discipline.id)) ...[
@@ -266,6 +268,84 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                   SizedBox(height: 3),
                   Text(
                     '6 scènes 3D interactives · Maths, Physique-Chimie & SVT',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 11.8,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInteractiveLabsCard(
+    BuildContext context,
+    String disciplineId,
+  ) {
+    final subjectParam = switch (disciplineId) {
+      'maths' => '?subject=maths',
+      'pc' => '?subject=physique_chimie',
+      'svt' => '?subject=svt',
+      _ => '',
+    };
+    return InkWell(
+      key: const Key('open_interactive_labs_card'),
+      borderRadius: BorderRadius.circular(20),
+      onTap: () => context.push('/tp-sciences$subjectParam'),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF0F766E), Color(0xFF15803D)],
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF0F766E).withValues(alpha: 0.22),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Icon(
+                Icons.science_rounded,
+                color: Colors.white,
+                size: 26,
+              ),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'TP Interactifs Sciences',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  SizedBox(height: 3),
+                  Text(
+                    'Manipuler, mesurer & conclure · PC, Maths & SVT (IPN)',
                     style: TextStyle(
                       color: Colors.white70,
                       fontSize: 11.8,
@@ -491,16 +571,74 @@ const _techFiliereIds = <String>{
   'g1',
   'g2',
   'g3',
+  'si',
+  'bac_si',
   'sti',
+  'sti_f1',
+  'sti_f1c',
+  'sti_f1d',
+  'sti_f2',
+  'sti_f3',
+  'sti_f4',
+  'sti_aec',
+  'sti_ere',
+  'sti_mi',
+  'stt',
+  'stt_aca',
+  'stt_cg',
+  'stt_acc',
   'stmg',
+  'stmg_merca',
+  'stmg_rhc',
+  'stmg_gsi',
+  'stmg_cfe',
   'stl',
+  'stl_biotech',
+  'stl_spcl',
+  'stl_bgb',
+  'stl_clpi',
   'ti',
   'tga',
   'tcg',
   'mva',
+  'mvi',
+  'isec',
+  'meh',
+  'mei',
+  'cqa',
+  'c-bat',
+  'p-bat',
+  'pl-bat',
+  'mis',
+  'ct-btp',
+  'cb-tp',
+  'sb',
+  'mt',
+  'malu',
+  'croc',
+  'maec',
+  'mef',
+  'pv',
+  'pa',
+  'biomedical',
+  'info_indus',
   'bois',
   'maintenance',
   'transit',
+  'bt',
+  'bt_fc',
+  'bt_mmd',
+  'bpb',
+  'bpb_banque',
+  'denc',
+  'denc_cab_cgi',
+  'bep',
+  'bep_industriel',
+  'bep_tertiaire',
+  'cap',
+  'cap_industriel',
+  'cap_tertiaire',
+  'cet',
   'technique',
 };
 
