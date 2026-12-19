@@ -205,9 +205,12 @@ class _BacBlancExamRoomScreenState extends State<BacBlancExamRoomScreen>
       statut: status,
       dateSoumission: DateTime.now(),
     );
-    await _service.saveSubmissionProgress(collected);
+    // Sauvegarde locale immédiate (anti-crash) sans verrouiller prématurément
+    // la ligne distante en `ramassee` avant l'enregistrement de la note Aleckse.
+    await _service.saveSubmissionLocalOnly(collected);
 
-    // Correction hybride pilotée en priorité par Aleckse dès le ramassage.
+    // Correction hybride pilotée en priorité par Aleckse dès le ramassage,
+    // puis persistance atomique (copie + note_aleckse + appreciation + statut).
     final graded = await _service.gradeSubmissionWithAleckse(
       submission: collected,
       subject: widget.subject,

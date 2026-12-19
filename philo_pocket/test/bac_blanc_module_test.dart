@@ -250,6 +250,14 @@ void main() {
         expect(find.text('Copie verrouillée'), findsOneWidget);
         expect(capturedSystemPrompt, contains('temps réduit'));
         expect(find.textContaining('13.5 / 20'), findsOneWidget);
+
+        // Vérifie que la pré-correction Aleckse et le statut sont bien persistés
+        final savedSubs =
+            await service.fetchSubmissionsForRegistration(reg.id);
+        expect(savedSubs, hasLength(1));
+        expect(savedSubs.first.noteAleckse, 13.5);
+        expect(savedSubs.first.appreciation, contains('Bonne problématisation'));
+        expect(savedSubs.first.statut, MockSubmissionStatus.verrouilleeTriche);
       },
     );
   });

@@ -331,9 +331,11 @@ class BacBlancService {
     return created;
   }
 
-  /// Auto-sauvegarde silencieuse (toutes les 25s ou lors d'un événement anti-triche).
-  /// Sauvegarde d'abord localement (tolérance micro-coupure réseau) puis en base.
-  Future<bool> saveSubmissionProgress(MockExamSubmission submission) async {
+  /// Sauvegarde locale uniquement (utilisée avant la pré-correction Aleckse
+  /// afin de protéger le texte sans verrouiller prématurément la ligne RLS distante).
+  Future<MockExamSubmission> saveSubmissionLocalOnly(
+    MockExamSubmission submission,
+  ) async {
     final wordCount = _countWords(submission.contenuTexte);
     final updated = submission.copyWith(nombreMots: wordCount);
 
@@ -360,6 +362,13 @@ class BacBlancService {
         'enseignant_validateur_id': updated.enseignantValidateurId,
       }),
     );
+    return updated;
+  }
+
+  /// Auto-sauvegarde silencieuse (toutes les 25s ou lors d'un événement anti-triche).
+  /// Sauvegarde d'abord localement (tolérance micro-coupure réseau) puis en base.
+  Future<bool> saveSubmissionProgress(MockExamSubmission submission) async {
+    final updated = await saveSubmissionLocalOnly(submission);
 
     if (_currentUserId == null) return false;
     try {
@@ -445,7 +454,24 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
           ? MockSubmissionStatus.verrouilleeTriche
           : MockSubmissionStatus.corrigee,
     );
-    await saveSubmissionProgress(graded);
+    final savedRemote = await saveSubmissionProgress(graded);
+    if (!savedRemote && _currentUserId != null) {
+      // Repli sécurisé si la ligne distante était déjà passée en `ramassee`
+      // ou `verrouillee_triche` (la policy UPDATE élève exige `statut = 'en_cours'`).
+      try {
+        await _supabase.client.rpc(
+          'save_aleckse_mock_grade',
+          params: {
+            'p_registration_id': graded.registrationId,
+            'p_subject_id': graded.subjectId,
+            'p_note_aleckse': parsed.note,
+            'p_appreciation': parsed.appreciation,
+          },
+        );
+      } catch (e) {
+        debugPrint('save_aleckse_mock_grade fallback non appliqué: $e');
+      }
+    }
     return graded;
   }
 
