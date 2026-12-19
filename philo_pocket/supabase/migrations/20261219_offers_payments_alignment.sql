@@ -426,7 +426,7 @@ BEGIN
       INTO v_existing_sub_id
       FROM public.abonnements
      WHERE utilisateur_id = v_pay.utilisateur_id
-     ORDER BY created_at DESC
+     ORDER BY date_fin DESC NULLS LAST, date_debut DESC NULLS LAST, id DESC
      LIMIT 1;
 
     IF v_existing_sub_id IS NOT NULL THEN
@@ -439,14 +439,16 @@ BEGIN
         UPDATE public.abonnements
            SET palier = v_pay.palier_key,
                statut = 'actif',
+               date_debut = timezone('utc', now()),
                date_fin = timezone('utc', now()) + make_interval(days => v_days)
          WHERE id = v_existing_sub_id;
     ELSE
-        INSERT INTO public.abonnements (utilisateur_id, palier, statut, date_fin)
+        INSERT INTO public.abonnements (utilisateur_id, palier, statut, date_debut, date_fin)
         VALUES (
             v_pay.utilisateur_id,
             v_pay.palier_key,
             'actif',
+            timezone('utc', now()),
             timezone('utc', now()) + make_interval(days => v_days)
         );
     END IF;
