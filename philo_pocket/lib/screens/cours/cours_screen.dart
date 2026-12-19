@@ -48,23 +48,32 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   List<String> _readCourses = [];
 
   final List<Map<String, String>> _classesSciences = [
-    {'id': 'Tle D', 'label': 'Tle D (Bac)'},
-    {'id': '1ère D', 'label': '1ère D'},
-    {'id': '2nde S', 'label': '2nde S'},
-    {'id': '3ème', 'label': '3ème (BEPC)'},
-    {'id': '4ème', 'label': '4ème'},
-    {'id': '5ème', 'label': '5ème'},
     {'id': '6ème', 'label': '6ème'},
+    {'id': '5ème', 'label': '5ème'},
+    {'id': '4ème', 'label': '4ème'},
+    {'id': '3ème', 'label': '3ème (BEPC)'},
+    {'id': '2nde LE', 'label': '2nde LE'},
+    {'id': '2nde S', 'label': '2nde S'},
+    {'id': '1ère A1', 'label': '1ère A1'},
+    {'id': '1ère A2', 'label': '1ère A2'},
+    {'id': '1ère B', 'label': '1ère B'},
+    {'id': '1ère C', 'label': '1ère C'},
+    {'id': '1ère D', 'label': '1ère D'},
+    {'id': 'Tle A1', 'label': 'Tle A1 (Bac)'},
+    {'id': 'Tle A2', 'label': 'Tle A2 (Bac)'},
+    {'id': 'Tle B', 'label': 'Tle B (Bac)'},
+    {'id': 'Tle C', 'label': 'Tle C (Bac)'},
+    {'id': 'Tle D', 'label': 'Tle D (Bac)'},
   ];
 
   final List<Map<String, String>> _classesLitterature = [
-    {'id': 'Tle', 'label': 'Terminale (Bac)'},
-    {'id': '1ère', 'label': '1ère'},
-    {'id': '2nde', 'label': '2nde'},
-    {'id': '3ème', 'label': '3ème (BEPC)'},
-    {'id': '4ème', 'label': '4ème'},
-    {'id': '5ème', 'label': '5ème'},
     {'id': '6ème', 'label': '6ème'},
+    {'id': '5ème', 'label': '5ème'},
+    {'id': '4ème', 'label': '4ème'},
+    {'id': '3ème', 'label': '3ème (BEPC)'},
+    {'id': '2nde', 'label': '2nde'},
+    {'id': '1ère', 'label': '1ère'},
+    {'id': 'Tle', 'label': 'Terminale (Bac)'},
   ];
 
   @override
@@ -1808,18 +1817,19 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: classes.map((c) {
-              final isSelected = _niveau == c['id'] ||
-                  (_niveau.startsWith('3') && c['id'] == '3ème') ||
-                  (_niveau.startsWith('4') && c['id'] == '4ème') ||
-                  (_niveau.startsWith('5') && c['id'] == '5ème') ||
-                  (_niveau.startsWith('6') && c['id'] == '6ème') ||
-                  ((_niveau.toLowerCase().contains('tle') ||
-                          _niveau.toLowerCase().contains('term')) &&
-                      (c['id'] == 'Tle D' || c['id'] == 'Tle')) ||
-                  (_niveau.contains('1') &&
-                      (c['id'] == '1ère D' || c['id'] == '1ère')) ||
-                  (_niveau.contains('2') &&
-                      (c['id'] == '2nde S' || c['id'] == '2nde'));
+              final normalizedNiveau = _niveau.trim().toLowerCase();
+              final normalizedId = c['id']!.trim().toLowerCase();
+              final isSelected = normalizedNiveau == normalizedId ||
+                  (normalizedNiveau.startsWith('3') && normalizedId == '3ème') ||
+                  (normalizedNiveau.startsWith('4') && normalizedId == '4ème') ||
+                  (normalizedNiveau.startsWith('5') && normalizedId == '5ème') ||
+                  (normalizedNiveau.startsWith('6') && normalizedId == '6ème') ||
+                  ((normalizedNiveau == 'tle' || normalizedNiveau == 'terminale') &&
+                      (normalizedId == 'tle' || normalizedId == 'tle d')) ||
+                  ((normalizedNiveau == '1ère' || normalizedNiveau == '1ere') &&
+                      (normalizedId == '1ère' || normalizedId == '1ère d')) ||
+                  ((normalizedNiveau == '2nde' || normalizedNiveau == '2de') &&
+                      (normalizedId == '2nde' || normalizedId == '2nde s'));
 
               return Padding(
                 padding: const EdgeInsets.only(right: 8.0),

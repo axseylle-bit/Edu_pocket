@@ -72,14 +72,27 @@ class BacBlancService {
       final rows = await _supabase.client
           .from('mock_exam_series')
           .select()
-          .order('code', ascending: true);
+          .order('sort_order', ascending: true);
       final list = (rows as List)
           .whereType<Map>()
           .map((e) => MockExamSerie.fromMap(Map<String, dynamic>.from(e)))
           .toList();
       if (list.isNotEmpty) return list;
     } catch (e) {
-      debugPrint('fetchSeries fallback: $e');
+      debugPrint('fetchSeries sort_order fallback: $e');
+      try {
+        final rows = await _supabase.client
+            .from('mock_exam_series')
+            .select()
+            .order('code', ascending: true);
+        final list = (rows as List)
+            .whereType<Map>()
+            .map((e) => MockExamSerie.fromMap(Map<String, dynamic>.from(e)))
+            .toList();
+        if (list.isNotEmpty) return list;
+      } catch (e2) {
+        debugPrint('fetchSeries fallback: $e2');
+      }
     }
     return _defaultSeries();
   }
@@ -689,9 +702,15 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
     String? serieCode,
   }) {
     final now = DateTime.now();
-    final isScience = serieCode == 'C' || serieCode == 'D';
-    final isEco = serieCode == 'B';
-    return [
+    final code = (serieCode ?? '').toUpperCase();
+    final isC = code == 'C';
+    final isD = code == 'D';
+    final isScience = isC || isD;
+    final isEco = code == 'B';
+    final isA1 = code == 'A1';
+    final isA2 = code == 'A2';
+
+    final list = <MockExamSubject>[
       MockExamSubject(
         id: '${serieId}_philo',
         serieId: serieId,
@@ -707,7 +726,7 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
         id: '${serieId}_francais',
         serieId: serieId,
         nomMatiere: 'Français',
-        coefficient: isScience ? 2 : 4,
+        coefficient: isScience ? 2 : (isEco ? 3 : 5),
         estFacultative: false,
         dureeOfficielleMinutes: 240,
         dureeMinutes: compressOfficialDurationMinutes(240),
@@ -715,20 +734,74 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
         dateHeureDebut: now.add(const Duration(days: 1)),
       ),
       MockExamSubject(
-        id: '${serieId}_spe',
+        id: '${serieId}_maths',
         serieId: serieId,
-        nomMatiere: isScience
-            ? 'Mathématiques'
-            : isEco
-                ? 'Sciences Économiques & Sociales'
-                : 'Histoire-Géographie',
-        coefficient: isScience ? 6 : 4,
+        nomMatiere: 'Mathématiques',
+        coefficient: isC ? 7 : (isD || isEco || isA1 ? 4 : (isA2 ? 2 : 4)),
         estFacultative: false,
-        dureeOfficielleMinutes: 180,
-        dureeMinutes: compressOfficialDurationMinutes(180),
+        dureeOfficielleMinutes: isScience ? 240 : 180,
+        dureeMinutes: compressOfficialDurationMinutes(isScience ? 240 : 180),
         ordreEpreuve: 3,
         dateHeureDebut: now.add(const Duration(days: 2)),
       ),
+    ];
+
+    if (isScience) {
+      list.addAll([
+        MockExamSubject(
+          id: '${serieId}_pc',
+          serieId: serieId,
+          nomMatiere: 'Physique-Chimie',
+          coefficient: isC ? 5 : 4,
+          estFacultative: false,
+          dureeOfficielleMinutes: 180,
+          dureeMinutes: compressOfficialDurationMinutes(180),
+          ordreEpreuve: 4,
+          dateHeureDebut: now.add(const Duration(days: 3)),
+        ),
+        MockExamSubject(
+          id: '${serieId}_svt',
+          serieId: serieId,
+          nomMatiere: 'Sciences de la Vie et de la Terre (SVT)',
+          coefficient: isD ? 5 : 3,
+          estFacultative: false,
+          dureeOfficielleMinutes: 180,
+          dureeMinutes: compressOfficialDurationMinutes(180),
+          ordreEpreuve: 5,
+          dateHeureDebut: now.add(const Duration(days: 4)),
+        ),
+      ]);
+    } else if (isEco) {
+      list.add(
+        MockExamSubject(
+          id: '${serieId}_ses',
+          serieId: serieId,
+          nomMatiere: 'Sciences Économiques & Sociales',
+          coefficient: 5,
+          estFacultative: false,
+          dureeOfficielleMinutes: 240,
+          dureeMinutes: compressOfficialDurationMinutes(240),
+          ordreEpreuve: 4,
+          dateHeureDebut: now.add(const Duration(days: 3)),
+        ),
+      );
+    } else {
+      list.add(
+        MockExamSubject(
+          id: '${serieId}_hg',
+          serieId: serieId,
+          nomMatiere: 'Histoire-Géographie',
+          coefficient: 4,
+          estFacultative: false,
+          dureeOfficielleMinutes: 180,
+          dureeMinutes: compressOfficialDurationMinutes(180),
+          ordreEpreuve: 4,
+          dateHeureDebut: now.add(const Duration(days: 3)),
+        ),
+      );
+    }
+
+    list.add(
       MockExamSubject(
         id: '${serieId}_lv2_fac',
         serieId: serieId,
@@ -737,10 +810,11 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
         estFacultative: true,
         dureeOfficielleMinutes: 120,
         dureeMinutes: compressOfficialDurationMinutes(120),
-        ordreEpreuve: 4,
-        dateHeureDebut: now.add(const Duration(days: 3)),
+        ordreEpreuve: 6,
+        dateHeureDebut: now.add(const Duration(days: 5)),
       ),
-    ];
+    );
+    return list;
   }
 
   MockExamPaper _defaultPaperForSubject(

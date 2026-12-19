@@ -15,9 +15,9 @@ class ProgrammeOfficiel {
       return _getRawCollege('3ème', trimestre);
     }
 
-    // 2. Seconde
+    // 2. Seconde (pas de programme de philosophie en Seconde)
     if (n.contains('2') || n.contains('sec')) {
-      return _secondeSvt(trimestre);
+      return const {};
     }
 
     // 3. Première (Générale & Technique)

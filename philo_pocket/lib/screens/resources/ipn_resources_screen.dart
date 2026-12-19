@@ -43,6 +43,48 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       'color': Color(0xFFE65100),
       'docs': [
         {
+          'title': '6ème — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/francais/progression_6eme.md',
+          'type': 'md',
+          'desc': 'Entrée au collège (APC)',
+        },
+        {
+          'title': '5ème — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/francais/progression_5eme.md',
+          'type': 'md',
+          'desc': 'Cycle d’observation (APC)',
+        },
+        {
+          'title': '4ème — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/francais/progression_4eme.md',
+          'type': 'md',
+          'desc': 'Cycle secondaire 1 (APC)',
+        },
+        {
+          'title': '3ème — Progression Nationale & BEPC',
+          'path': 'assets/ipn/francais/progression_3eme.md',
+          'type': 'md',
+          'desc': 'Préparation au BEPC Gabon',
+        },
+        {
+          'title': '2nde — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/francais/progression_2nde.md',
+          'type': 'md',
+          'desc': 'Second cycle (Lycée)',
+        },
+        {
+          'title': '1ère — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/francais/progression_1ere.md',
+          'type': 'md',
+          'desc': 'Préparation épreuve anticipée / Lycée',
+        },
+        {
+          'title': 'Terminale — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/francais/progression_tle.md',
+          'type': 'md',
+          'desc': 'Baccalauréat Général & Technique',
+        },
+        {
           'title': 'Proposition de progressions APC — 6e, 5e, 4e et 3e',
           'path':
               'assets/ipn/francais/IPN_GABON_FRANCAIS_PROGRESSIONS_COLLEGE.pdf',
@@ -144,16 +186,40 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'desc': 'Horaires hebdomadaires et découpage trimestriel national',
         },
         {
-          'title': 'Terminale A1 & B — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_tle_a1_b.md',
+          'title': '6ème — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_6eme.md',
           'type': 'md',
-          'desc': 'Séries littéraires et économiques',
+          'desc': 'Entrée au collège',
         },
         {
-          'title': '1ère S & SI — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_1ere_s_si.md',
+          'title': '5ème — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_5eme.md',
           'type': 'md',
-          'desc': 'Séries scientifiques et industrielles',
+          'desc': 'Cycle d\'observation',
+        },
+        {
+          'title': '4ème — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_4eme.md',
+          'type': 'md',
+          'desc': 'Cycle secondaire 1',
+        },
+        {
+          'title': '3ème — Progression Nationale & Référentiel BEPC',
+          'path': 'assets/ipn/maths/progression_3eme.md',
+          'type': 'md',
+          'desc': 'Classe d\'examen BEPC Gabon',
+        },
+        {
+          'title': '2nde LE & STMG — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_2de_le_stmg.md',
+          'type': 'md',
+          'desc': 'Séries tertiaires et littéraires',
+        },
+        {
+          'title': '2nde S & STI — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_2de_s_sti.md',
+          'type': 'md',
+          'desc': 'Tronc commun scientifique',
         },
         {
           'title': '1ère A1 & B — Progression Nationale 2026-2027',
@@ -168,40 +234,16 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'desc': 'Série littéraire & langues vivantes',
         },
         {
-          'title': '2nde S & STI — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_2de_s_sti.md',
+          'title': '1ère S & SI — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_1ere_s_si.md',
           'type': 'md',
-          'desc': 'Tronc commun scientifique',
+          'desc': 'Séries scientifiques et industrielles',
         },
         {
-          'title': '2nde LE & STMG — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_2de_le_stmg.md',
+          'title': 'Terminale A1 & B — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/maths/progression_tle_a1_b.md',
           'type': 'md',
-          'desc': 'Séries tertiaires et littéraires',
-        },
-        {
-          'title': '3ème — Progression Nationale & Référentiel BEPC',
-          'path': 'assets/ipn/maths/progression_3eme.md',
-          'type': 'md',
-          'desc': 'Classe d\'examen BEPC Gabon',
-        },
-        {
-          'title': '4ème — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_4eme.md',
-          'type': 'md',
-          'desc': 'Cycle secondaire 1',
-        },
-        {
-          'title': '5ème — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_5eme.md',
-          'type': 'md',
-          'desc': 'Cycle d\'observation',
-        },
-        {
-          'title': '6ème — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/maths/progression_6eme.md',
-          'type': 'md',
-          'desc': 'Entrée au collège',
+          'desc': 'Séries littéraires et économiques',
         },
         {
           'title': 'Référentiel d\'Évaluation & Typologie BEPC',
@@ -256,40 +298,10 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
               'Matrice taxonomique, tolérances BEPC/Bac et fiche de remédiation',
         },
         {
-          'title': 'Terminale D — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/physique_chimie/progression_tle_d.md',
+          'title': '6ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/physique_chimie/progression_6eme.md',
           'type': 'md',
-          'desc': 'Baccalauréat Scientifique D',
-        },
-        {
-          'title': 'Terminale C & SI — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/physique_chimie/progression_tle_c_si.md',
-          'type': 'md',
-          'desc': 'Baccalauréat Mathématiques & Technique',
-        },
-        {
-          'title': '1ère S & SI — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/physique_chimie/progression_1ere_s_si.md',
-          'type': 'md',
-          'desc': 'Lycée Général & Technologique',
-        },
-        {
-          'title': '2nde S & STI — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/physique_chimie/progression_2nde_s_sti.md',
-          'type': 'md',
-          'desc': 'Sciences Physiques 2nde',
-        },
-        {
-          'title': '3ème — Progression Annuelle BEPC',
-          'path': 'assets/ipn/physique_chimie/progression_3eme.md',
-          'type': 'md',
-          'desc': 'Préparation au BEPC',
-        },
-        {
-          'title': '4ème — Progression Annuelle 2026-2027',
-          'path': 'assets/ipn/physique_chimie/progression_4eme.md',
-          'type': 'md',
-          'desc': 'Physique-Chimie Collège',
+          'desc': 'Initiation aux sciences physiques',
         },
         {
           'title': '5ème — Progression Annuelle 2026-2027',
@@ -298,10 +310,40 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'desc': 'Physique-Chimie Collège',
         },
         {
-          'title': '6ème — Progression Annuelle 2026-2027',
-          'path': 'assets/ipn/physique_chimie/progression_6eme.md',
+          'title': '4ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/physique_chimie/progression_4eme.md',
           'type': 'md',
-          'desc': 'Initiation aux sciences physiques',
+          'desc': 'Physique-Chimie Collège',
+        },
+        {
+          'title': '3ème — Progression Annuelle BEPC',
+          'path': 'assets/ipn/physique_chimie/progression_3eme.md',
+          'type': 'md',
+          'desc': 'Préparation au BEPC',
+        },
+        {
+          'title': '2nde S & STI — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/physique_chimie/progression_2nde_s_sti.md',
+          'type': 'md',
+          'desc': 'Sciences Physiques 2nde',
+        },
+        {
+          'title': '1ère S & SI — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/physique_chimie/progression_1ere_s_si.md',
+          'type': 'md',
+          'desc': 'Lycée Général & Technologique',
+        },
+        {
+          'title': 'Terminale C & SI — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/physique_chimie/progression_tle_c_si.md',
+          'type': 'md',
+          'desc': 'Baccalauréat Mathématiques & Technique',
+        },
+        {
+          'title': 'Terminale D — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/physique_chimie/progression_tle_d.md',
+          'type': 'md',
+          'desc': 'Baccalauréat Scientifique D',
         },
       ],
     },
@@ -376,38 +418,11 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
               'Tableaux de spécification BEPC/Bac et grille critériée C1-C4',
         },
         {
-          'title': 'Terminale D — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/svt/progression_tle_d.md',
+          'title': '6ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/svt/progression_6eme.md',
           'type': 'md',
           'desc':
-              'Baccalauréat Scientifique D (Génétique, Immunologie, Neurobiologie)',
-        },
-        {
-          'title': '1ère D — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/svt/progression_1ere_d.md',
-          'type': 'md',
-          'desc':
-              'Lycée Scientifique (Communications nerveuse et hormonale, Magmatisme)',
-        },
-        {
-          'title': '2nde S — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/svt/progression_2nde_s.md',
-          'type': 'md',
-          'desc':
-              'Biologie cellulaire, métabolisme, roches et écosystèmes gabonais',
-        },
-        {
-          'title': '3ème — Progression Annuelle BEPC',
-          'path': 'assets/ipn/svt/progression_3eme.md',
-          'type': 'md',
-          'desc':
-              'Tectonique des plaques, reproduction humaine/ESSR et génétique',
-        },
-        {
-          'title': '4ème — Progression Annuelle 2026-2027',
-          'path': 'assets/ipn/svt/progression_4eme.md',
-          'type': 'md',
-          'desc': 'Séismes, volcanisme, reproduction et système immunitaire',
+              'Écosystèmes du Gabon, respiration, nutrition végétale et roches',
         },
         {
           'title': '5ème — Progression Annuelle 2026-2027',
@@ -417,11 +432,38 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
               'Respiration des êtres vivants, digestion et géologie de surface',
         },
         {
-          'title': '6ème — Progression Annuelle 2026-2027',
-          'path': 'assets/ipn/svt/progression_6eme.md',
+          'title': '4ème — Progression Annuelle 2026-2027',
+          'path': 'assets/ipn/svt/progression_4eme.md',
+          'type': 'md',
+          'desc': 'Séismes, volcanisme, reproduction et système immunitaire',
+        },
+        {
+          'title': '3ème — Progression Annuelle BEPC',
+          'path': 'assets/ipn/svt/progression_3eme.md',
           'type': 'md',
           'desc':
-              'Écosystèmes du Gabon, respiration, nutrition végétale et roches',
+              'Tectonique des plaques, reproduction humaine/ESSR et génétique',
+        },
+        {
+          'title': '2nde S — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/svt/progression_2nde_s.md',
+          'type': 'md',
+          'desc':
+              'Biologie cellulaire, métabolisme, roches et écosystèmes gabonais',
+        },
+        {
+          'title': '1ère D — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/svt/progression_1ere_d.md',
+          'type': 'md',
+          'desc':
+              'Lycée Scientifique (Communications nerveuse et hormonale, Magmatisme)',
+        },
+        {
+          'title': 'Terminale D — Progression Nationale 2026-2027',
+          'path': 'assets/ipn/svt/progression_tle_d.md',
+          'type': 'md',
+          'desc':
+              'Baccalauréat Scientifique D (Génétique, Immunologie, Neurobiologie)',
         },
       ],
     },
@@ -432,10 +474,10 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       'color': Color(0xFF0288D1),
       'docs': [
         {
-          'title': 'Terminale B — Progression Indicative 2026-2027',
-          'path': 'assets/ipn/ses/progression_terminale_b.md',
+          'title': '2de LE & S — Progression Indicative 2026-2027',
+          'path': 'assets/ipn/ses/progression_2de.md',
           'type': 'md',
-          'desc': 'Sciences Éco & Sociales · Bac Série B',
+          'desc': 'Initiation à l\'économie et la société',
         },
         {
           'title': '1ère B — Progression Indicative 2026-2027',
@@ -444,10 +486,10 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'desc': 'Sciences Économiques et Sociales 1ère B',
         },
         {
-          'title': '2de LE & S — Progression Indicative 2026-2027',
-          'path': 'assets/ipn/ses/progression_2de.md',
+          'title': 'Terminale B — Progression Indicative 2026-2027',
+          'path': 'assets/ipn/ses/progression_terminale_b.md',
           'type': 'md',
-          'desc': 'Initiation à l\'économie et la société',
+          'desc': 'Sciences Éco & Sociales · Bac Série B',
         },
       ],
     },
@@ -466,14 +508,6 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       'docs': [
         {
           'title':
-              'Terminale Générale (Séries A1-A2, B, C & D) — Progressions IPN',
-          'path': 'assets/ipn/philosophie/progression_terminale_generale.md',
-          'type': 'md',
-          'desc':
-              'Découpage mensuel officiel, segments, notions et 13 œuvres Oral Bac',
-        },
-        {
-          'title':
               'Première Générale (Séries A1-A2, B, S) — Progressions IPN',
           'path': 'assets/ipn/philosophie/progression_premiere_generale.md',
           'type': 'md',
@@ -482,12 +516,11 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
         },
         {
           'title':
-              'Terminale Technique & Pro (SI/STI/STL, STMG, PRO) — Progressions IPN',
-          'path':
-              'assets/ipn/philosophie/progression_terminale_technique_pro.md',
+              'Terminale Générale (Séries A1-A2, B, C & D) — Progressions IPN',
+          'path': 'assets/ipn/philosophie/progression_terminale_generale.md',
           'type': 'md',
           'desc':
-              'Progressions nationales adaptées aux séries technologiques et professionnelles',
+              'Découpage mensuel officiel, segments, notions et 13 œuvres Oral Bac',
         },
         {
           'title':
@@ -497,6 +530,15 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'type': 'md',
           'desc':
               'Progressions nationales Première SI, STI, STL, STMG et Bac Pro',
+        },
+        {
+          'title':
+              'Terminale Technique & Pro (SI/STI/STL, STMG, PRO) — Progressions IPN',
+          'path':
+              'assets/ipn/philosophie/progression_terminale_technique_pro.md',
+          'type': 'md',
+          'desc':
+              'Progressions nationales adaptées aux séries technologiques et professionnelles',
         },
         {
           'title': 'Progressions Nationales 2025-2026 (PDF)',
@@ -723,6 +765,7 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
       case 'ses':
       case 'economie':
       case 'économie':
+      case 'eco_familiale':
       case 'histoire_geo':
       case 'histoire-géographie':
         return 'S.E.S (Économie)';
@@ -755,12 +798,23 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
 
   Future<void> _loadRemoteEducationDocuments() async {
     try {
-      final rows = await Supabase.instance.client
-          .from('education_documents')
-          .select(
-              'title, description, subject, level, category, file_name, storage_path, mime_type')
-          .eq('is_active', true)
-          .order('updated_at', ascending: false);
+      dynamic rows;
+      try {
+        rows = await Supabase.instance.client
+            .from('education_documents')
+            .select(
+                'title, description, subject, level, category, file_name, storage_path, mime_type')
+            .eq('is_active', true)
+            .order('sort_order', ascending: true)
+            .order('updated_at', ascending: false);
+      } catch (_) {
+        rows = await Supabase.instance.client
+            .from('education_documents')
+            .select(
+                'title, description, subject, level, category, file_name, storage_path, mime_type')
+            .eq('is_active', true)
+            .order('updated_at', ascending: false);
+      }
       final documents = rows.map<Map<String, dynamic>>((row) {
         final path = row['storage_path'] as String;
         final mime = row['mime_type'] as String? ?? '';

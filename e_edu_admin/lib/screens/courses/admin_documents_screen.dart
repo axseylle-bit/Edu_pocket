@@ -15,22 +15,35 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
   final _client = Supabase.instance.client;
   static const _subjectOptions = <String, String>{
     'francais': 'Général · Français & Lettres',
-    'anglais': 'Général · Anglais',
-    'espagnol': 'Général · Espagnol',
-    'allemand': 'Général · Allemand',
     'maths': 'Général · Mathématiques',
     'physique_chimie': 'Général · Physique-Chimie',
     'svt': 'Général · Sciences de la Vie et de la Terre',
-    'ses': 'Général · Sciences économiques et sociales',
     'histoire_geo': 'Général · Histoire-Géographie',
+    'ses': 'Général · Sciences économiques et sociales',
+    'eco_familiale': 'Général · Économie familiale',
     'philo': 'Général · Philosophie',
+    'anglais': 'Général · Anglais (LV1)',
+    'espagnol': 'Général · Espagnol (LV2)',
+    'allemand': 'Général · Allemand (LV2)',
+    'chinois': 'Général · Chinois (LV)',
+    'arabe': 'Général · Arabe (LV)',
+    'fang': 'Général · Fang (Langue nationale)',
+    'punu': 'Général · Punu (Langue nationale)',
+    'myene': 'Général · Myènè (Langue nationale)',
     'eps': 'Général · Arts, culture & EPS · Éducation physique (EPS)',
     'arts_plastiques':
         'Général · Arts, culture & EPS · Arts plastiques / dessin',
     'musique': 'Général · Arts, culture & EPS · Musique',
     'theatre': 'Général · Arts, culture & EPS · Théâtre / art dramatique',
-    'stmg': 'Technique · STMG',
+    'cet': 'Technique · CET / CAP (1er cycle)',
+    'bep': 'Technique · BEP (Industriel & Tertiaire)',
+    'si': 'Technique · Sciences de l’Ingénieur (SI)',
+    'sti': 'Technique · STI (F1–F4, AEC, ERE, MI)',
+    'stt': 'Technique · STT (ACA, CG, ACC)',
+    'stmg': 'Technique · STMG (Mercatique, RHC, GSI, CFE)',
+    'stl': 'Technique · STL (Biotech, SPCL, BGB, CLPI)',
     'bac_pro': 'Technique · Baccalauréat professionnel',
+    'bt': 'Technique · BT / BPB / DENC',
     'technique': 'Technique · Autres filières et séries',
   };
   List<Map<String, dynamic>> _documents = [];
@@ -49,11 +62,21 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
       _error = null;
     });
     try {
-      final rows = await _client
-          .from('education_documents')
-          .select()
-          .eq('is_active', true)
-          .order('updated_at', ascending: false);
+      dynamic rows;
+      try {
+        rows = await _client
+            .from('education_documents')
+            .select()
+            .eq('is_active', true)
+            .order('sort_order', ascending: true)
+            .order('updated_at', ascending: false);
+      } catch (_) {
+        rows = await _client
+            .from('education_documents')
+            .select()
+            .eq('is_active', true)
+            .order('updated_at', ascending: false);
+      }
       if (!mounted) return;
       setState(() => _documents = List<Map<String, dynamic>>.from(rows));
     } catch (e) {

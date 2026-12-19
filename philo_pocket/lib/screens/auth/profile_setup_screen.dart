@@ -77,12 +77,13 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       ];
     } else if (_selectedCycle == 'Lycée Général') {
       if (_selectedNiveau == '2nde') return ['LE', 'S'];
-      if (_selectedNiveau == '1ère') return ['A', 'B', 'S'];
+      if (_selectedNiveau == '1ère') return ['A1', 'A2', 'B', 'C', 'D'];
       if (_selectedNiveau == 'Tle') return ['A1', 'A2', 'B', 'C', 'D'];
     } else if (_selectedCycle == 'Lycée Technique & Professionnel') {
       if (_selectedNiveau == '2nde') {
         return [
           '2nde STMG',
+          '2nde STT (ACA / CG / ACC)',
           '2nde Industrielle (STI)',
           '2nde Génie Civil & Bâtiment (CB-TP / C-Bat / P-Bat / PL-Bat)',
           '2nde STL (Laboratoire)',
@@ -93,11 +94,12 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       if (_selectedNiveau == '1ère') {
         return [
           '1ère STMG',
+          '1ère STT (ACA / CG / ACC)',
+          '1ère SI (Sciences Ingénierie)',
           '1ère F1-F4 (Génie Industriel)',
           '1ère Génie Civil & Second Œuvre (CB-TP / C-Bat / P-Bat / PL-Bat / MIS)',
           '1ère Menuiserie Alu & Chaudronnerie (Malu / CROC)',
           '1ère MAEC / MEF (Engins & Froid)',
-          '1ère SI (Sciences Ingénierie)',
           '1ère MVA (Automobile)',
           '1ère STL (Laboratoire)',
           '1ère Sciences Agricoles (PV / PA)',
@@ -110,6 +112,10 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
           'Tle RHC (STMG)',
           'Tle GSI (STMG)',
           'Tle CFE (STMG)',
+          'Tle STT ACA (ex-G1)',
+          'Tle STT CG (ex-G2)',
+          'Tle STT ACC (ex-G3)',
+          'Tle SI (Sciences de l\'Ingénierie)',
           'Tle F1 (Mécanique)',
           'Tle F2 (Électronique)',
           'Tle F3 (Électrotech)',
@@ -124,7 +130,6 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
           'Tle Ouvrages Chaudronnés (CROC)',
           'Tle MAEC (Auto & Engins)',
           'Tle MEF (Équipements Frigorifiques)',
-          'Tle SI (Sciences de l\'Ingénierie)',
           'Tle MVA (Automobile)',
           'Tle MI (Maintenance)',
           'Tle Biomédical',
@@ -132,6 +137,8 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
           'Tle Production Végétale (PV)',
           'Tle Production Animale (PA)',
           'Tle Pro (TCG / TGA)',
+          'BT Froid & Climatisation / Moteur Diesel',
+          'BPB / DENC / BEP',
         ];
       }
     }
