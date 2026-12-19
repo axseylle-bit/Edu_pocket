@@ -117,6 +117,33 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.worker.min.mjs';
     window.pdfjsLib = pdfjsLib;
   </script>
+  <script>
+    (async function () {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+        const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const remoteVersion = String(data.version || '') + '+' + String(data.build_number || '');
+        const localVersion = localStorage.getItem('edupocket_web_version');
+        if (localVersion && localVersion !== remoteVersion &&
+            sessionStorage.getItem('edupocket_reloaded_for') !== remoteVersion) {
+          localStorage.setItem('edupocket_web_version', remoteVersion);
+          sessionStorage.setItem('edupocket_reloaded_for', remoteVersion);
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+          window.location.reload();
+          return;
+        }
+        localStorage.setItem('edupocket_web_version', remoteVersion);
+      } catch (_) {}
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async=""></script>
 
 
