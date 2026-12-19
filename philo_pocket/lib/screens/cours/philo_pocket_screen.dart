@@ -337,47 +337,51 @@ class PhiloPocketScreen extends ConsumerWidget {
         const SizedBox(height: 12),
         _buildAgoraFeaturedBanner(context, tier),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _buildBentoCard(
-                context,
-                title: 'Bac blanc IA',
-                titleFontSize: 14.5,
-                subtitle: 'Pass séparé · Session simulée',
-                icon: Icons.edit_document,
-                color: AppColors.sapphireNight,
-                gradient: const LinearGradient(
-                  colors: [AppColors.sapphireNight, AppColors.aristoteViolet],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderColor: AppColors.secondary.withValues(alpha: 0.55),
-                topBadge: 'Pass Bac Blanc',
-                height: 142,
-                isLocked: false,
-                onTap: () => context.push('/bac-blanc'),
-              ),
+        SizedBox(
+          width: double.infinity,
+          child: _buildBentoCard(
+            context,
+            title: 'Mode hors-ligne',
+            titleFontSize: 15,
+            subtitle: 'Cours & fiches disponibles sans connexion',
+            icon: Icons.offline_pin_rounded,
+            color: AppColors.primary,
+            gradient: AppColors.primaryGradient,
+            borderColor: AppColors.secondary.withValues(alpha: 0.5),
+            topBadge: 'Aristote',
+            height: 132,
+            isLocked: !tier.canAccessOfflineMode,
+            onTap: () =>
+                _showOfflineModeSheet(context, studentState, philoNiveau),
+          ),
+        ),
+        const SizedBox(height: 20),
+        _buildStrataLabel(
+          '4 · FORFAIT SÉPARÉ · EXAMENS BLANCS',
+          AppColors.sapphireNight,
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: _buildBentoCard(
+            context,
+            title: 'Bac blanc IA',
+            titleFontSize: 15,
+            subtitle:
+                'Session simulée en temps réel (non incluse dans Platon ou Aristote)',
+            icon: Icons.edit_document,
+            color: AppColors.sapphireNight,
+            gradient: const LinearGradient(
+              colors: [AppColors.sapphireNight, AppColors.aristoteViolet],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _buildBentoCard(
-                context,
-                title: 'Mode hors-ligne',
-                titleFontSize: 14.5,
-                subtitle: 'Cours & fiches sans connexion',
-                icon: Icons.offline_pin_rounded,
-                color: AppColors.primary,
-                gradient: AppColors.primaryGradient,
-                borderColor: AppColors.secondary.withValues(alpha: 0.5),
-                topBadge: 'Aristote',
-                height: 142,
-                isLocked: !tier.canAccessOfflineMode,
-                onTap: () =>
-                    _showOfflineModeSheet(context, studentState, philoNiveau),
-              ),
-            ),
-          ],
+            borderColor: AppColors.secondary.withValues(alpha: 0.55),
+            topBadge: 'Pass Bac Blanc',
+            height: 136,
+            isLocked: false,
+            onTap: () => context.push('/bac-blanc'),
+          ),
         ),
       ],
     );

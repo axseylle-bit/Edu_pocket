@@ -4,6 +4,7 @@ import '../../core/services/philo_science_project_service.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/course_asset_registry.dart';
 import '../auth/mobile_money_payment_modal.dart';
+import '../../modules/payments/payment_settings_service.dart';
 import '../../core/models/quiz_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
@@ -143,8 +144,39 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     super.dispose();
   }
 
+  static const Set<String> _segmentIntroAssets = {
+    'assets/courses/introduction_generale.md',
+    'assets/courses/introduction_generale_a.md',
+    'assets/courses/introduction_generale_cd.md',
+    'assets/courses/introduction_generale_s.md',
+    'assets/courses/mythe_et_philosophie.md',
+    'assets/courses/croyance_et_savoir.md',
+    'assets/courses/etre_et_pensee.md',
+    'assets/courses/le_monde_et_les_valeurs.md',
+    'assets/courses/science_et_verite.md',
+    'assets/courses/individu_et_societe.md',
+    'assets/courses/culture_et_civilisation.md',
+    'assets/courses/relatif_et_absolu.md',
+    'assets/courses/raison_et_reel.md',
+    'assets/courses/politique_et_morale.md',
+  };
+
+  bool _isSegmentIntroNotion(String notion, {String? assetPath}) {
+    final lower = notion.trim().toLowerCase();
+    if (lower.startsWith('introduction au segment') ||
+        lower.startsWith('introduction générale') ||
+        lower.startsWith('introduction generale')) {
+      return true;
+    }
+    if (assetPath != null && _segmentIntroAssets.contains(assetPath)) {
+      return true;
+    }
+    return false;
+  }
+
   void _onCourseScroll() {
     if (_isRead || _isMarkingRead || !_scrollController.hasClients) return;
+    if (_isSegmentIntroNotion(widget.notion)) return;
     final position = _scrollController.position;
     if (position.maxScrollExtent > 0 &&
         position.pixels >= position.maxScrollExtent * 0.85) {
@@ -310,13 +342,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 final sections = CourseContentFilter.splitSections(rawContent,
                     notionTitle: widget.notion);
                 // Introduction de segment / générale : on n'affiche QUE le texte
-                // d'introduction qui annonce les notions à venir (ni quiz, ni TD,
-                // ni contributions, ni offres, ni Mythes 3D...).
-                final lowerNotion = widget.notion.trim().toLowerCase();
+                // d'introduction qui annonce les notions à venir (ni badge, ni quiz,
+                // ni TD, ni contributions, ni offres, ni Mythes 3D, ni validation).
                 final isSegmentIntro = !isPlaceholder &&
-                    (lowerNotion.startsWith('introduction au segment') ||
-                        lowerNotion.startsWith('introduction générale') ||
-                        lowerNotion.startsWith('introduction generale'));
+                    _isSegmentIntroNotion(widget.notion, assetPath: assetPath);
 // Philo: trace écrite complète offerte à 100% sans restriction
 
                 final userTier = student.effectiveTier;
@@ -490,9 +519,12 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                                     borderRadius: BorderRadius.circular(12)),
                               ),
                               icon: const Icon(Icons.quiz),
-                              label: const Text('Le Quiz',
-                                  style: TextStyle(
-                                      fontSize: 16,
+                              label: Text(
+                                  isPhilo && !isPlaceholder
+                                      ? 'Le Quiz (${hasFullAccess ? 9 : userTier.philoQuizQuestionCount} Q)'
+                                      : 'Le Quiz',
+                                  style: const TextStyle(
+                                      fontSize: 15.5,
                                       fontWeight: FontWeight.bold)),
                             ),
                           ),
@@ -504,13 +536,15 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                                   _showPhiloUpgradeDialog(
                                     context: context,
                                     title: 'Travaux Dirigés (TD) Philo Pocket',
-                                    description: 'Les fiches de Travaux Dirigés résolus (Dissertation et Explication de texte) avec corrigés méthodologiques pas-à-pas selon les normes IPN sont accessibles dès le Palier Platon (2 500 FCFA / mois) ou Aristote (5 000 FCFA / mois).',
+                                    description:
+                                        'Les fiches de Travaux Dirigés résolus (Dissertation et Explication de texte) avec corrigés méthodologiques pas-à-pas selon les normes IPN sont accessibles dès le Palier Platon (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois) ou Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois).',
                                   );
                                 } else if (!isPhilo && isGratuit) {
                                   _showUpgradeDialog(
                                     context: context,
                                     title: 'Travaux Dirigés (TD) Résolus',
-                                    description: 'Les fiches de Travaux Dirigés résolus pas-à-pas et exercices d\'entraînement méthodologiques sont accessibles à partir du Palier Essentiel (2 500 FCFA / mois).',
+                                    description:
+                                        'Les fiches de Travaux Dirigés résolus pas-à-pas et exercices d\'entraînement méthodologiques sont accessibles à partir du Palier Essentiel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois).',
                                   );
                                 } else {
                                   context.push(Uri(
@@ -536,6 +570,115 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           ),
                         ],
                       ),
+                      if (isPhilo && !isPlaceholder) ...[
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  final canFlash = hasFullAccess ||
+                                      userTier.canAccessFlashcards;
+                                  if (!canFlash) {
+                                    _showPhiloUpgradeDialog(
+                                      context: context,
+                                      title: 'Flashcards recto/verso · Platon',
+                                      description:
+                                          'Les Flashcards interactives (notions clés, citations expliquées et Textes Antithétiques) ainsi que 7 questions au Quiz sont inclus dès le Palier Platon (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois).',
+                                    );
+                                  } else {
+                                    context.push(Uri(
+                                      path: '/flashcards',
+                                      queryParameters: {
+                                        'notion': widget.notion,
+                                        if (widget.niveau != null)
+                                          'niveau': widget.niveau!,
+                                      },
+                                    ).toString());
+                                  }
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: (hasFullAccess ||
+                                          userTier.canAccessFlashcards)
+                                      ? AppColors.platonCoral
+                                      : Colors.grey.shade600,
+                                  foregroundColor: Colors.white,
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 15),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                icon: Icon((hasFullAccess ||
+                                        userTier.canAccessFlashcards)
+                                    ? Icons.style_rounded
+                                    : Icons.lock_outline),
+                                label: Text(
+                                  (hasFullAccess ||
+                                          userTier.canAccessFlashcards)
+                                      ? 'Flashcards'
+                                      : 'Flashcards 🔒',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  final canQcm = hasFullAccess ||
+                                      userTier.canAccessAdvancedQcm;
+                                  if (!canQcm) {
+                                    _showPhiloUpgradeDialog(
+                                      context: context,
+                                      title:
+                                          'QCM approfondi chronométré · Aristote',
+                                      description:
+                                          'Le QCM Bac chronométré (9 questions en 7 min, choix multiples, note sur 20 et correction détaillée) ainsi que 9 questions au Quiz sont inclus dans le Palier Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois).',
+                                    );
+                                  } else {
+                                    context.push(Uri(
+                                      path: '/qcm-approfondi',
+                                      queryParameters: {
+                                        'notion': widget.notion,
+                                      },
+                                    ).toString());
+                                  }
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: (hasFullAccess ||
+                                          userTier.canAccessAdvancedQcm)
+                                      ? AppColors.aristoteViolet
+                                      : Colors.grey.shade600,
+                                  foregroundColor: Colors.white,
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 15),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                icon: Icon((hasFullAccess ||
+                                        userTier.canAccessAdvancedQcm)
+                                    ? Icons.timer_rounded
+                                    : Icons.lock_outline),
+                                label: Text(
+                                  (hasFullAccess ||
+                                          userTier.canAccessAdvancedQcm)
+                                      ? 'QCM Bac ⏱️'
+                                      : 'QCM Bac 🔒',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                       const SizedBox(height: 14),
                       SizedBox(
                         width: double.infinity,
@@ -824,6 +967,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       const SizedBox(height: 24),
                       
                       // Bouton de validation manuelle (en complément de l'auto-validation en fin de lecture)
+                      if (!isSegmentIntro)
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
@@ -868,19 +1012,19 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
     if (isConfort) {
       title = '👑 Philo Pocket • Palier Aristote (Confort & Excellence)';
-      subtitle = 'Cours 100% gratuit • Inclus : Mythes 3D, Mode Hors-ligne & Aleckse 150 req/j';
+      subtitle = 'Cours 100% gratuit • Quiz 9 Q, Flashcards, QCM Bac chronométré, Mythes 3D & Aleckse 150 req/j';
       borderColor = const Color(0xFF6A4C93);
       bgColor = const Color(0xFF6A4C93).withValues(alpha: 0.12);
       icon = Icons.workspace_premium;
     } else if (isEssentiel) {
       title = '🏛️ Philo Pocket • Palier Platon (Essentiel)';
-      subtitle = 'Cours 100% gratuit • Inclus : TD résolus pas-à-pas, Quiz illimités, Bulletin parents & Aleckse 40 req/j';
+      subtitle = 'Cours 100% gratuit • Quiz 7 Q, Flashcards recto/verso, TD résolus & Aleckse 40 req/j';
       borderColor = Colors.amber.shade800;
       bgColor = Colors.amber.shade50;
       icon = Icons.stars_rounded;
     } else {
       title = '📜 Philo Pocket • Palier Socrate (Accès Libre Gratuit)';
-      subtitle = 'Trace écrite et cours officiel 100% gratuits • Fiche IPN • 1 quiz/notion • Aleckse 5 req/j';
+      subtitle = 'Cours officiel 100% gratuit • Quiz 5 questions/notion • Aleckse 5 req/j';
       borderColor = const Color(0xFF1B5E20);
       bgColor = const Color(0xFFE8F5E9);
       icon = Icons.auto_stories;
@@ -976,7 +1120,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              '⭐ Vous profitez déjà du cours 100% gratuit, des TD résolus et de 40 requêtes IA/j avec Platon.\n\nPour débloquer l\'Excellence Baccalauréat (Mythes 3D immersifs, ateliers pratiques, dialogue direct avec les philosophes, mode 100% hors-ligne et 150 requêtes IA/j), passez au Palier Aristote :',
+              '⭐ Vous profitez déjà du cours 100% gratuit, des Quiz 7 Q, des Flashcards recto/verso, des TD résolus et de 40 requêtes IA/j avec Platon.\n\nPour débloquer l\'Excellence Baccalauréat (Quiz 9 Q, QCM approfondi chronométré type Bac, Mythes 3D immersifs, dialogue direct avec les philosophes, mode 100% hors-ligne et 150 requêtes IA/j), passez au Palier Aristote :',
               style: TextStyle(fontSize: 13, color: AppColors.textDark, height: 1.45),
             ),
             const SizedBox(height: 16),
@@ -988,17 +1132,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     context,
                     tierTitle: 'Philo Pocket • Palier Aristote (Confort)',
                     tierKey: 'aristote',
-                    amountFcfa: 5000,
-                    onSuccess: () {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Palier Aristote activé avec succès !'),
-                            backgroundColor: Colors.green,
-                          ),
-                        );
-                      }
-                    },
+                    amountFcfa: PaymentSettingsService()
+                        .currentConfig
+                        .aristotePriceFcfa,
+                    onSuccess: () {},
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -1008,9 +1145,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 icon: const Icon(Icons.rocket_launch, size: 18),
-                label: const Text(
-                  'Débloquer Aristote (5 000 FCFA / mois)',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold),
+                label: Text(
+                  'Débloquer Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois)',
+                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -1098,7 +1235,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        '2 500 FCFA / mois',
+                        '${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois',
                         style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: Colors.amber.shade900),
                       ),
                     ),
@@ -1120,17 +1257,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Philo Pocket • Palier Platon (Essentiel)',
                         tierKey: 'platon',
-                        amountFcfa: 2500,
-                        onSuccess: () {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Palier Platon activé avec succès !'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        },
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .platonPriceFcfa,
+                        onSuccess: () {},
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -1140,9 +1270,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     icon: const Icon(Icons.bolt, size: 18),
-                    label: const Text(
-                      'Débloquer Platon (2 500 FCFA)',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                    label: Text(
+                      'Débloquer Platon (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)})',
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -1182,9 +1312,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         color: const Color(0xFF6A4C93).withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Text(
-                        '5 000 FCFA / mois',
-                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: Color(0xFF6A4C93)),
+                      child: Text(
+                        '${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois',
+                        style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: Color(0xFF6A4C93)),
                       ),
                     ),
                   ],
@@ -1206,17 +1336,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Philo Pocket • Palier Aristote (Confort)',
                         tierKey: 'aristote',
-                        amountFcfa: 5000,
-                        onSuccess: () {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Palier Aristote activé avec succès !'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        },
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .aristotePriceFcfa,
+                        onSuccess: () {},
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -1226,9 +1349,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     icon: const Icon(Icons.rocket_launch, size: 18),
-                    label: const Text(
-                      'Débloquer Aristote (5 000 FCFA)',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                    label: Text(
+                      'Débloquer Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)})',
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -1334,17 +1457,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Philo Pocket • Palier Platon (Essentiel)',
                         tierKey: 'platon',
-                        amountFcfa: 2500,
-                        onSuccess: () {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Palier Platon activé avec succès !'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        },
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .platonPriceFcfa,
+                        onSuccess: () {},
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -1353,7 +1469,11 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
-                    child: const Text('2 500 F', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    child: Text(
+                      MobileMoneyPaymentConfig.formatFcfaShort(
+                          PaymentSettingsService().currentConfig.platonPriceFcfa),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),
@@ -1389,17 +1509,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Philo Pocket • Palier Aristote (Confort)',
                         tierKey: 'aristote',
-                        amountFcfa: 5000,
-                        onSuccess: () {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Palier Aristote activé avec succès !'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        },
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .aristotePriceFcfa,
+                        onSuccess: () {},
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -1408,7 +1521,11 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
-                    child: const Text('5 000 F', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    child: Text(
+                      MobileMoneyPaymentConfig.formatFcfaShort(
+                          PaymentSettingsService().currentConfig.aristotePriceFcfa),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),
@@ -1689,17 +1806,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     context,
                     tierTitle: 'Palier Confort ($disciplineLabel)',
                     tierKey: 'confort',
-                    amountFcfa: 5000,
-                    onSuccess: () {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Félicitations ! Palier Confort activé.'),
-                            backgroundColor: Colors.green,
-                          ),
-                        );
-                      }
-                    },
+                    amountFcfa: PaymentSettingsService()
+                        .currentConfig
+                        .aristotePriceFcfa,
+                    onSuccess: () {},
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -1709,9 +1819,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 icon: const Icon(Icons.bolt, size: 20),
-                label: const Text(
-                  'Passer au Palier Confort (5 000 FCFA / mois)',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                label: Text(
+                  'Passer au Palier Confort (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois)',
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -1807,9 +1917,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         color: Colors.blue.shade100,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Text(
-                        '2 500 FCFA / mois',
-                        style: TextStyle(
+                      child: Text(
+                        '${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois',
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: Colors.blue,
@@ -1838,17 +1948,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Palier Essentiel ($disciplineLabel)',
                         tierKey: 'essentiel',
-                        amountFcfa: 2500,
-                        onSuccess: () {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Félicitations ! Palier Essentiel débloqué.'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        },
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .platonPriceFcfa,
+                        onSuccess: () {},
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -1858,9 +1961,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     icon: const Icon(Icons.check_circle_outline, size: 18),
-                    label: const Text(
-                      'Débloquer l\'Essentiel (2 500 FCFA)',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                    label: Text(
+                      'Débloquer l\'Essentiel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)})',
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -1909,9 +2012,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         color: const Color(0xFF6A4C93),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Text(
-                        '5 000 FCFA / mois',
-                        style: TextStyle(
+                      child: Text(
+                        '${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois',
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -1940,17 +2043,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Palier Confort ($disciplineLabel)',
                         tierKey: 'confort',
-                        amountFcfa: 5000,
-                        onSuccess: () {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Félicitations ! Palier Confort activé.'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        },
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .aristotePriceFcfa,
+                        onSuccess: () {},
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -1960,9 +2056,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     icon: const Icon(Icons.bolt, size: 18),
-                    label: const Text(
-                      'Débloquer le Confort (5 000 FCFA)',
-                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                    label: Text(
+                      'Débloquer le Confort (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)})',
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -2089,7 +2185,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Palier Essentiel ($disciplineLabel)',
                         tierKey: 'essentiel',
-                        amountFcfa: 2500,
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .platonPriceFcfa,
                         onSuccess: () {},
                       );
                     },
@@ -2098,7 +2196,11 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     ),
-                    child: const Text('2 500 F', style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(
+                      MobileMoneyPaymentConfig.formatFcfaShort(
+                          PaymentSettingsService().currentConfig.platonPriceFcfa),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),
@@ -2134,7 +2236,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         context,
                         tierTitle: 'Palier Confort ($disciplineLabel)',
                         tierKey: 'confort',
-                        amountFcfa: 5000,
+                        amountFcfa: PaymentSettingsService()
+                            .currentConfig
+                            .aristotePriceFcfa,
                         onSuccess: () {},
                       );
                     },
@@ -2143,7 +2247,11 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     ),
-                    child: const Text('5 000 F', style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: Text(
+                      MobileMoneyPaymentConfig.formatFcfaShort(
+                          PaymentSettingsService().currentConfig.aristotePriceFcfa),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),

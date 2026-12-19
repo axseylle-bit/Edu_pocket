@@ -141,20 +141,23 @@ class ParentDashboardScreen extends ConsumerWidget {
                     child: Text(firstLetter, style: const TextStyle(color: Colors.white)),
                   ),
                   const SizedBox(width: 16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '$name ($niveau $serie)',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 18),
-                      ),
-                      Text(
-                        (child['etablissement'] as String?) ?? 'Programme officiel IPN • Gabon',
-                        style: TextStyle(
-                            color: Colors.grey.shade600, fontSize: 13),
-                      ),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '$name ($niveau $serie)',
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 18),
+                        ),
+                        Text(
+                          (child['etablissement'] as String?) ??
+                              'Programme officiel IPN • Gabon',
+                          style: TextStyle(
+                              color: Colors.grey.shade600, fontSize: 13),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

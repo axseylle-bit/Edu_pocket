@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/widgets/edupocket_brand_emblem.dart';
+import '../../modules/payments/payment_settings_service.dart';
 
 class DisciplineSelectionScreen extends ConsumerStatefulWidget {
   final int? initialTab;
@@ -519,27 +520,31 @@ class _DisciplineSelectionScreenState
 
     final primaryPole = studentState.primaryGeneralPole;
 
+    final cfg = PaymentSettingsService().currentConfig;
+    final platonShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa);
+    final aristoteShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa);
+    final poleShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa);
     final poles = <_GeneralPoleSpec>[
-      const _GeneralPoleSpec(
+      _GeneralPoleSpec(
         id: 'science',
         title: 'Pôle Sciences',
         subtitle: 'Maths + Physique-Chimie + SVT',
         icon: Icons.science_rounded,
         color: AppColors.poleSciences,
-        badgeText: 'Séries C & D · 2 500 / 5 000 F',
+        badgeText: 'Séries C & D · $platonShort / $aristoteShort',
         filiere: 'Mathématiques + Physique-Chimie + S.V.T.',
         description:
             'Les 3 matières scientifiques réunies dans un package mutualisé : cours conformes IPN, TD dirigés, formules et annales officielles du Bac C & D.',
         etablissements:
             'Lycées d\'État de Libreville, Port-Gentil, Franceville, Oyem',
       ),
-      const _GeneralPoleSpec(
+      _GeneralPoleSpec(
         id: 'litterature',
         title: 'Pôle Littérature et Langues',
         subtitle: 'Français · LV (Chinois, Arabe)\nFang, Punu, Myènè',
         icon: Icons.menu_book_rounded,
         color: AppColors.poleLitterature,
-        badgeText: 'Séries A & Collège · 2 500 F / mois',
+        badgeText: 'Séries A & Collège · $poleShort / mois',
         filiere:
             'Français + Anglais, Espagnol, Allemand, Chinois, Arabe + Fang, Punu, Myènè',
         description:
@@ -547,26 +552,26 @@ class _DisciplineSelectionScreenState
         etablissements:
             'Lycée Léon Mba, Lycée Paul Indjendjet Gondjout, lycées du Gabon',
       ),
-      const _GeneralPoleSpec(
+      _GeneralPoleSpec(
         id: 'economie',
         title: 'Pôle Économique',
         subtitle: 'Histoire-Géo + Économie (SES)',
         icon: Icons.trending_up_rounded,
         color: AppColors.poleEconomie,
-        badgeText: 'Série B · 2 500 F / mois',
+        badgeText: 'Série B · $poleShort / mois',
         filiere: 'Histoire-Géographie + Économie (S.E.S)',
         description:
             'Analyse macroéconomique, sociologie, mutations contemporaines, cartographie et repères historiques indispensables pour le Bac B.',
         etablissements:
             'Lycée Léon Mba, Lycée d\'État de l\'Estuaire, lycées du Gabon',
       ),
-      const _GeneralPoleSpec(
+      _GeneralPoleSpec(
         id: 'arts_sport',
         title: 'Pôle Arts, Culture et EPS',
         subtitle: 'EPS + Arts plastiques + Musique + Théâtre',
         icon: Icons.palette_rounded,
         color: AppColors.poleArtsSport,
-        badgeText: 'Palier unique · 2 500 F / mois',
+        badgeText: 'Palier unique · $poleShort / mois',
         filiere: 'Éducation physique + Arts plastiques + Musique + Théâtre',
         description:
             'Un espace pour les apprentissages sportifs, l’expression plastique, la musique et les arts de la scène.',
@@ -1926,12 +1931,12 @@ class _DisciplineSelectionScreenState
               ),
               child: Text(
                 isTechnique
-                    ? 'Cours officiels 100% gratuits · Modules pionniers optionnels : Archimède (Gratuit), Léonard de Vinci (3 000 FCFA/mois), Gustave Eiffel (6 000 FCFA/mois)'
+                    ? 'Cours officiels 100% gratuits · Modules pionniers optionnels : Héron (Gratuit), Léonard de Vinci (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.techEssentielPriceFcfa)}/mois), Gustave Eiffel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.techConfortPriceFcfa)}/mois)'
                     : isArtsSport
-                        ? 'Cours officiels IPN gratuits · Palier unique Arts, Culture & EPS : 2 500 FCFA/mois'
+                        ? 'Cours officiels IPN gratuits · Palier unique Arts, Culture & EPS : ${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.poleUniquePriceFcfa)}/mois'
                         : isPole
-                            ? 'Cours officiels IPN 100% gratuits · Offres de formation du Pôle : Palier Unique (2 500 FCFA/mois) ou Formule Sciences (2 500 & 5 000 FCFA/mois)'
-                            : 'Cours officiels IPN 100% gratuits · Modules pionniers PhiloPocket : Socrate (Gratuit), Platon (2 500 FCFA/mois), Aristote (5 000 FCFA/mois)',
+                            ? 'Cours officiels IPN 100% gratuits · Offres de formation du Pôle : Palier Unique (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.poleUniquePriceFcfa)}/mois) ou Formule Sciences (${MobileMoneyPaymentConfig.formatAmount(PaymentSettingsService().currentConfig.platonPriceFcfa)} & ${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)}/mois)'
+                            : 'Cours officiels IPN 100% gratuits · Modules pionniers PhiloPocket : Socrate (Gratuit), Platon (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)}/mois), Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)}/mois)',
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
@@ -2027,7 +2032,7 @@ class _DisciplineSelectionScreenState
                 icon: const Icon(Icons.workspace_premium_rounded, size: 18),
                 label: Text(
                   isTechnique
-                      ? 'Découvrir les modules de perfectionnement (dès 3 000 FCFA)'
+                      ? 'Découvrir les modules de perfectionnement (dès ${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.techEssentielPriceFcfa)})'
                       : 'Découvrir les formules d’accompagnement',
                   style: const TextStyle(
                       fontSize: 12, fontWeight: FontWeight.w600),

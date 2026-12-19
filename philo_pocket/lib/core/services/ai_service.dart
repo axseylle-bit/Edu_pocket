@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'supabase_service.dart';
 import '../models/philosopher_persona.dart';
 import '../models/student_level.dart';
+import '../../modules/payments/payment_settings_service.dart';
 import '../utils/math_text_formatter.dart';
 
 /// Erreur d'échange avec ALECKSE, porteuse d'un message lisible par l'élève.
@@ -37,7 +38,7 @@ class AiService {
   String? _philosopherId;
 
   // Plafonds officiels de requêtes IA calibrés par palier d'offre EduPocket :
-  // - Palier Gratuit (Socrate / Archimède) : 5 questions/jour (découverte / très limité)
+  // - Palier Gratuit (Socrate / Héron) : 5 questions/jour (découverte / très limité)
   // - Palier Essentiel (Platon / 2 500 FCFA) : 40 questions/jour (champ élargi pour les TD et devoirs)
   // - Palier Confort (Aristote / 5 000 FCFA) : 150 questions/jour (accès exhaustif & prioritaire)
   static const int dailyFreeQuota = 5;
@@ -569,10 +570,13 @@ class AiService {
   }
 
   static String _quotaMessage(SubscriptionTier tier) {
+    final platonPrice = MobileMoneyPaymentConfig.formatFcfa(
+      PaymentSettingsService().currentConfig.platonPriceFcfa,
+    );
     switch (tier) {
       case SubscriptionTier.gratuit:
         return "⏳ Tu as atteint ton plafond de $dailyFreeQuota questions gratuites pour aujourd'hui avec ALECKSE.\n\n"
-            "Ton quota d'initiation sera réinitialisé demain. Pour poser plus de questions, travailler sur les TD et approfondir tes cours, passe au Palier Essentiel (2 500 FCFA/mois) ou Confort !";
+            "Ton quota d'initiation sera réinitialisé demain. Pour poser plus de questions, travailler sur les TD et approfondir tes cours, passe au Palier Essentiel ($platonPrice/mois) ou Confort !";
       case SubscriptionTier.essentiel:
         return "⏳ Tu as atteint ton quota de $dailyEssentielQuota questions pour aujourd'hui sur le Palier Essentiel.\n\n"
             "Ton quota sera réinitialisé demain. Pour un accès exhaustif, découvre le Palier Confort !";

@@ -1,4 +1,5 @@
 import '../auth/mobile_money_payment_modal.dart';
+import '../../modules/payments/payment_settings_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -1515,17 +1516,23 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                     : isArtsSport
                         ? 'Pôle Arts, Culture et EPS'
                         : 'Offres Pôle Sciences (Maths + Physique-Chimie + SVT)';
+    final cfg = PaymentSettingsService().currentConfig;
+    final platonShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa);
+    final aristoteShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa);
+    final poleShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa);
+    final techEssShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa);
+    final techConfShort = MobileMoneyPaymentConfig.formatFcfaShort(cfg.techConfortPriceFcfa);
     final subtitle = isPhilo
-        ? 'Socrate (Gratuit) · Platon (2 500 F) · Aristote (5 000 F)'
+        ? 'Socrate (Gratuit) · Platon ($platonShort) · Aristote ($aristoteShort)'
         : isTechnique
-            ? 'Archimède (Gratuit) · Léonard de Vinci (3 000 F) · Gustave Eiffel (6 000 F)'
+            ? 'Héron (Gratuit) · Léonard de Vinci ($techEssShort) · Gustave Eiffel ($techConfShort)'
             : isLitt
-                ? 'Palier Unique (2 500 F/mois) · Programmes officiels 100% gratuits'
+                ? 'Palier Unique ($poleShort/mois) · Programmes officiels 100% gratuits'
                 : isEconomy
-                    ? 'Histoire-Géo · S.E.S · Économie familiale · Palier unique 2 500 F/mois'
+                    ? 'Histoire-Géo · S.E.S · Économie familiale · Palier unique $poleShort/mois'
                     : isArtsSport
                         ? 'EPS · Arts plastiques · Musique · Théâtre'
-                        : 'Pack 3 Matières réunies : 2 500 F (Essentiel) · 5 000 F (Confort)';
+                        : 'Pack 3 Matières réunies : $platonShort (Essentiel) · $aristoteShort (Confort)';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -1883,8 +1890,11 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               ),
               children: notions.map((notion) {
                 final isRead = _readCourses.contains(notion);
+                final lowerNotion = notion.toLowerCase();
                 final isSegmentIntro =
-                    notion.toLowerCase().startsWith('introduction au segment');
+                    lowerNotion.startsWith('introduction au segment') ||
+                    lowerNotion.startsWith('introduction générale') ||
+                    lowerNotion.startsWith('introduction generale');
                 return InkWell(
                   onTap: () async {
                     await context
@@ -2107,18 +2117,10 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                                 context,
                                 tierTitle: 'Palier Confort ($disciplineTitle)',
                                 tierKey: isPhilo ? 'aristote' : 'confort',
-                                amountFcfa: 5000,
-                                onSuccess: () {
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(
-                                        content: Text(
-                                            'Palier Confort activé avec succès !'),
-                                        backgroundColor: Colors.green,
-                                      ),
-                                    );
-                                  }
-                                },
+                                amountFcfa: PaymentSettingsService()
+                                    .currentConfig
+                                    .aristotePriceFcfa,
+                                onSuccess: () {},
                               );
                             },
                             style: ElevatedButton.styleFrom(
@@ -2129,9 +2131,9 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                                   borderRadius: BorderRadius.circular(10)),
                             ),
                             icon: const Icon(Icons.rocket_launch, size: 18),
-                            label: const Text(
-                              'Débloquer le Confort (5 000 FCFA)',
-                              style: TextStyle(
+                            label: Text(
+                              'Débloquer le Confort (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)})',
+                              style: const TextStyle(
                                   fontSize: 13, fontWeight: FontWeight.bold),
                             ),
                           ),

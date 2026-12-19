@@ -121,28 +121,54 @@ class _BacBlancHubScreenState extends ConsumerState<BacBlancHubScreen> {
     final serie = _selectedSerie;
     if (session == null || serie == null) return;
 
+    final optionalIds = _selectedOptionalIds.toList();
+
     await MobileMoneyPaymentModal.show(
       context,
       tierTitle: 'Pass Bac Blanc (${serie.code})',
       tierKey: 'pass_bac_blanc_${session.id}',
       amountFcfa: session.prixFcfa > 0 ? session.prixFcfa : _passPriceFcfa,
-      onSuccess: () async {
-        final reg = await _service.registerAndPayPass(
-          session: session,
-          serie: serie,
-          matieresFacultativesIds: _selectedOptionalIds.toList(),
-        );
-        if (!mounted) return;
-        setState(() => _registration = reg);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Pass Bac Blanc activé ! Table ${reg.numeroTableVirtuel}',
-            ),
-            backgroundColor: Colors.green,
-          ),
-        );
+      metadata: {
+        'session_id': session.id,
+        'serie_id': serie.id,
+        'serie_code': serie.code,
+        'matieres_facultatives_ids': optionalIds,
       },
+      onPaymentSubmitted: (paymentId) async {
+        try {
+          final reg = await _service.registerPassRequest(
+            session: session,
+            serie: serie,
+            matieresFacultativesIds: optionalIds,
+            paiementId: paymentId,
+          );
+          if (!mounted) return;
+          setState(() => _registration = reg);
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            SnackBar(
+              content: Text(
+                reg.isPaid
+                    ? 'Mode Super Admin : Pass Bac Blanc débloqué (Table ${reg.numeroTableVirtuel}).'
+                    : 'Inscription enregistrée en attente de validation du paiement Mobile Money.',
+              ),
+              backgroundColor: reg.isPaid ? Colors.green : AppColors.primary,
+            ),
+          );
+        } catch (e) {
+          debugPrint('registerPassRequest error: $e');
+          if (!mounted) return;
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Paiement enregistré, mais impossible de finaliser votre pré-inscription pour le moment. Contactez le support avec votre référence SMS.',
+              ),
+              backgroundColor: Colors.orange,
+              duration: Duration(seconds: 6),
+            ),
+          );
+        }
+      },
+      onSuccess: () {},
     );
   }
 
@@ -225,6 +251,10 @@ class _BacBlancHubScreenState extends ConsumerState<BacBlancHubScreen> {
                       _buildMaskedBepcCard(),
                     ],
                     const SizedBox(height: 16),
+                    if (_registration != null && _registration!.isPendingPayment) ...[
+                      _buildPendingRegistrationCard(session),
+                      const SizedBox(height: 14),
+                    ],
                     if (_registration == null || !_registration!.isPaid)
                       _buildPassRegistrationCard(session)
                     else ...[
@@ -334,6 +364,45 @@ class _BacBlancHubScreenState extends ConsumerState<BacBlancHubScreen> {
     );
   }
 
+  Widget _buildPendingRegistrationCard(MockExamSession session) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade50,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.amber.shade300),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.hourglass_top_rounded, color: Colors.amber.shade800),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Text(
+                  'Pass Bac Blanc en attente de validation',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Votre demande d’inscription et votre preuve de dépôt sont enregistrées. Dès validation par l’équipe EduPocket, votre convocation officielle et le planning des épreuves se débloqueront ici.',
+            style: TextStyle(fontSize: 12.5, color: Colors.black87),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _loadAll,
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: const Text('Actualiser le statut'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPassRegistrationCard(MockExamSession session) {
     final optionalSubjects = _subjects.where((s) => s.estFacultative).toList();
     final price = session.prixFcfa > 0 ? session.prixFcfa : _passPriceFcfa;
@@ -404,7 +473,9 @@ class _BacBlancHubScreenState extends ConsumerState<BacBlancHubScreen> {
               icon: const Icon(Icons.payment_rounded),
               label: Text(
                 registrationOpen
-                    ? 'Activer le Pass Bac Blanc (${MobileMoneyPaymentConfig.formatFcfa(price)})'
+                    ? (_registration?.isPendingPayment == true
+                        ? 'Renvoyer une preuve de dépôt (${MobileMoneyPaymentConfig.formatFcfa(price)})'
+                        : 'Réserver le Pass Bac Blanc (${MobileMoneyPaymentConfig.formatFcfa(price)})')
                     : 'Inscriptions clôturées (48h avant la session)',
               ),
               style: ElevatedButton.styleFrom(

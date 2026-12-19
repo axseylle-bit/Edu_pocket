@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/widgets/legal_transparency_notice.dart';
 import 'mobile_money_payment_modal.dart';
 import '../../modules/payments/mobile_money_numbers_card.dart';
+import '../../modules/payments/payment_settings_service.dart';
 
 class SubscriptionChoiceScreen extends StatefulWidget {
   final String targetDiscipline;
@@ -35,6 +37,20 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
   final bool _isLoading = false;
   int _selectedTab =
       0; // 0: Formules Mensuelles (Pionniers), 1: Packages & Bundles
+  MobileMoneyPaymentConfig _config = PaymentSettingsService().currentConfig;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPaymentConfig();
+  }
+
+  Future<void> _loadPaymentConfig() async {
+    final cfg = await PaymentSettingsService().fetchConfig();
+    if (mounted) {
+      setState(() => _config = cfg);
+    }
+  }
 
   void _onSelectPlan({
     required String tierKey,
@@ -44,28 +60,45 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
   }) {
     final routeIsTech = isTechnique ||
         tierKey.contains('technique') ||
+        tierKey == 'heron' ||
         tierKey == 'archimede' ||
         tierKey == 'leonard_de_vinci' ||
         tierKey == 'gustave_eiffel';
-    if (_hasFullAdminAccess(context) ||
-        amountFcfa == 0 ||
+    if (amountFcfa == 0 ||
         tierKey == 'gratuit' ||
         tierKey == 'socrate' ||
+        tierKey == 'heron' ||
         tierKey == 'archimede') {
       _activateFreeSubscription(isTechnique: routeIsTech);
-    } else {
-      MobileMoneyPaymentModal.show(
-        context,
-        tierTitle: tierTitle,
-        tierKey: tierKey,
-        amountFcfa: amountFcfa,
-        onSuccess: () {
-          if (mounted) {
-            context.go('/hub?view=disciplines&tab=${routeIsTech ? 1 : 0}');
-          }
-        },
-      );
+      return;
     }
+
+    if (_hasFullAdminAccess(context)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Mode Super Admin actif : $tierTitle est déjà débloqué sans paiement. '
+            'Pour tester le formulaire élève, passez en aperçu Socrate/Platon ou utilisez un compte élève.',
+          ),
+          backgroundColor: AppColors.primary,
+          duration: const Duration(seconds: 5),
+        ),
+      );
+      _activateFreeSubscription(isTechnique: routeIsTech);
+      return;
+    }
+
+    MobileMoneyPaymentModal.show(
+      context,
+      tierTitle: tierTitle,
+      tierKey: tierKey,
+      amountFcfa: amountFcfa,
+      onSuccess: () {
+        if (mounted) {
+          context.go('/hub?view=disciplines&tab=${routeIsTech ? 1 : 0}');
+        }
+      },
+    );
   }
 
   void _activateFreeSubscription({bool isTechnique = false}) {
@@ -237,6 +270,40 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                         ],
                       ),
                     )),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: _isLoading
+                        ? null
+                        : () => _onSelectPlan(
+                              tierKey: tierKey,
+                              tierTitle: title,
+                              amountFcfa: amountFcfa,
+                              isTechnique: isTechnique,
+                            ),
+                    icon: Icon(
+                      amountFcfa > 0
+                          ? Icons.payment_rounded
+                          : Icons.play_arrow_rounded,
+                      size: 18,
+                    ),
+                    label: Text(
+                      amountFcfa > 0
+                          ? 'Choisir & payer cette formule'
+                          : 'Continuer gratuitement',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: color,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -348,11 +415,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     bool showTier3 = true;
     String subjectName = "la philosophie";
 
-    int tier2Amount = 2500;
-    int tier3Amount = 5000;
+    final cfg = _config;
+    int tier2Amount = cfg.platonPriceFcfa;
+    int tier3Amount = cfg.aristotePriceFcfa;
     String tier1Price = 'Gratuit';
-    String tier2Price = '2500 FCFA/mois (Essentiel)';
-    String tier3Price = '5000 FCFA/mois (Confort)';
+    String tier2Price =
+        '${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)}/mois (Essentiel)';
+    String tier3Price =
+        '${MobileMoneyPaymentConfig.formatFcfa(cfg.aristotePriceFcfa)}/mois (Confort)';
     String tier1Key = 'socrate';
     String tier2Key = 'platon';
     String tier3Key = 'aristote';
@@ -371,13 +441,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
 
     List<String> tier1Features = [
       'Accès aux fiches de cours simples conformes IPN',
-      '1 quiz d\'évaluation par notion',
+      'Quiz d\'évaluation (5 questions par notion)',
       'ALECKSE accès limité (5 requêtes / jour)',
       'Académie EVA : Statut Initié & 50 Crédits EVA offerts',
     ];
 
     List<String> tier2Features = [
       'Tout le contenu Socrate',
+      'Quiz enrichis (7 questions/notion) & Flashcards recto/verso',
       'Anthologie de citations choisies',
       'Travaux Dirigés (TD) & exercices guidés',
       'Quiz illimités pour s\'entraîner',
@@ -388,6 +459,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
 
     List<String> tier3Features = [
       'Tout le contenu Platon',
+      'Quiz complets (9 questions/notion) & QCM approfondis chronométrés type Bac',
       'Mythes philosophiques en 3D (1ère)',
       'TP & Labo Philo-Sciences (Tle)',
       'Chat des Philosophes · L’Agora des 58 auteurs',
@@ -398,7 +470,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
 
     // MODÈLE ÉCONOMIQUE TECHNIQUE : PIONNIERS DE L'INGÉNIERIE & MINIMUM 3000 FCFA
     if (isTechnique) {
-      tier1Name = 'Archimède';
+      tier1Name = 'Héron';
       tier1Subtitle = null;
       tier2Name = 'Léonard de Vinci';
       tier2Subtitle = null;
@@ -407,12 +479,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       showTier3 = true;
       subjectName = "l'enseignement technique & professionnel";
 
-      tier2Amount = 3000; // Minimum strict de 3 000 FCFA
-      tier3Amount = 6000; // Palier supérieur atelier
+      tier2Amount = cfg.techEssentielPriceFcfa;
+      tier3Amount = cfg.techConfortPriceFcfa;
       tier1Price = 'Gratuit';
-      tier2Price = '3000 FCFA/mois (Essentiel Pro)';
-      tier3Price = '6000 FCFA/mois (Confort & Ateliers)';
-      tier1Key = 'archimede';
+      tier2Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)}/mois (Essentiel Pro)';
+      tier3Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.techConfortPriceFcfa)}/mois (Confort & Ateliers)';
+      tier1Key = 'heron';
       tier2Key = 'leonard_de_vinci';
       tier3Key = 'gustave_eiffel';
 
@@ -434,7 +508,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       ];
 
       tier2Features = [
-        'Tout le contenu Archimède',
+        'Tout le contenu Héron',
         'Cours théoriques & technologiques complets (STI, STL, STMG, CET dès la 4e)',
         'Schémas techniques industriels & dessins cotés aux normes',
         'ALECKSE IA Assistant Technique spécialisé d\'atelier',
@@ -457,8 +531,10 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       tier2Name = 'Archimède';
       tier3Name = 'Isaac Newton';
       tier1Price = 'Gratuit';
-      tier2Price = '2500 FCFA/mois (Essentiel)';
-      tier3Price = '5000 FCFA/mois (Confort)';
+      tier2Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)}/mois (Essentiel)';
+      tier3Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.aristotePriceFcfa)}/mois (Confort)';
       tier1Color = AppColors.socrateGreen;
       tier2Color = AppColors.platonCoral;
       tier3Color = AppColors.aristoteViolet;
@@ -506,14 +582,16 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       showTier3 =
           false; // Un seul palier payant pour la Littérature et Langues (2 500 FCFA)
       tier1Price = 'Gratuit';
-      tier2Price = '2500 FCFA/mois (Palier Unique)';
-      tier2Amount = 2500;
+      tier2Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)}/mois (Palier Unique)';
+      tier2Amount = cfg.poleUniquePriceFcfa;
       tier2Key = 'pack_pole_litteraire';
       tier1Color = AppColors.socrateGreen;
       tier2Color = AppColors.platonCoral;
       tier1Icon = Icons.menu_book_rounded;
       tier2Icon = Icons.edit_note_rounded;
-      tier2Badge = 'PALIER UNIQUE 2 500 F';
+      tier2Badge =
+          'PALIER UNIQUE ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa)}';
       subjectName =
           "le français, les langues vivantes (Anglais, Espagnol, Allemand, Chinois, Arabe) & nos langues nationales (Fang, Punu, Myènè)";
       tier1Features = [
@@ -540,14 +618,16 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       showTier3 =
           false; // Un seul palier payant pour le Pôle Économie & SHS (2 500 FCFA)
       tier1Price = 'Gratuit';
-      tier2Price = '2500 FCFA/mois (Palier Unique)';
-      tier2Amount = 2500;
+      tier2Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)}/mois (Palier Unique)';
+      tier2Amount = cfg.poleUniquePriceFcfa;
       tier2Key = 'pack_pole_eco';
       tier1Color = AppColors.socrateGreen;
       tier2Color = AppColors.platonCoral;
       tier1Icon = Icons.trending_up_rounded;
       tier2Icon = Icons.analytics_rounded;
-      tier2Badge = 'PALIER UNIQUE 2 500 F';
+      tier2Badge =
+          'PALIER UNIQUE ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa)}';
       subjectName = "l'économie (S.E.S) & Histoire-Géo";
       tier1Features = [
         'Définitions macroéconomiques & fiches IPN',
@@ -572,14 +652,16 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       tier2Name = 'Arts & Sport';
       showTier3 = false;
       tier1Price = 'Gratuit';
-      tier2Price = '2500 FCFA/mois (Palier unique)';
-      tier2Amount = 2500;
+      tier2Price =
+          '${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)}/mois (Palier unique)';
+      tier2Amount = cfg.poleUniquePriceFcfa;
       tier2Key = 'pack_arts_sport';
       tier1Color = AppColors.socrateGreen;
       tier2Color = AppColors.platonCoral;
       tier1Icon = Icons.palette_outlined;
       tier2Icon = Icons.sports_rounded;
-      tier2Badge = 'PALIER UNIQUE 2 500 F';
+      tier2Badge =
+          'PALIER UNIQUE ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa)}';
       subjectName = 'les Arts, la Culture & l’Éducation Physique et Sportive';
       tier1Features = [
         'Découverte des disciplines artistiques et sportives',
@@ -952,8 +1034,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     Expanded(
                       child: Text(
                         isTechnique
-                            ? 'Filières Techniques & Professionnelles (LTNOB, Léconi, Bikélé, CET dès la 4e) : Paliers Archimède (Gratuit), Léonard de Vinci (3 000 F/mois) et Gustave Eiffel (6 000 F/mois). Minimum légal de 3 000 F respecté pour les paliers payants.'
-                            : 'Philo Pocket est le vaisseau amiral 100% indépendant : la Philosophie ne se mélange à aucune autre matière et fonctionne en solo avec ses 3 paliers d\'excellence (Socrate gratuit, Platon 2 500 F, Aristote 5 000 F). Retrouvez les autres matières réunies par pôles dans l\'onglet Packages ci-contre.',
+                            ? 'Filières Techniques & Professionnelles (LTNOB, Léconi, Bikélé, CET dès la 4e) : Paliers Héron (Gratuit), Léonard de Vinci (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)}/mois) et Gustave Eiffel (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techConfortPriceFcfa)}/mois). Minimum légal de ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)} respecté pour les paliers payants.'
+                            : 'Philo Pocket est le vaisseau amiral 100% indépendant : la Philosophie ne se mélange à aucune autre matière et fonctionne en solo avec ses 3 paliers d\'excellence (Socrate gratuit, Platon ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}, Aristote ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}). Retrouvez les autres matières réunies par pôles dans l\'onglet Packages ci-contre.',
                         style: const TextStyle(
                             fontSize: 11.5,
                             color: AppColors.textDark,
@@ -1019,15 +1101,15 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                   border: Border.all(
                       color: const Color(0xFFD97706).withValues(alpha: 0.25)),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.stars_rounded,
+                    const Icon(Icons.stars_rounded,
                         color: Color(0xFFD97706), size: 22),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Pôles d\'Excellence & Filières : Choisissez votre pack mutualisé (Sciences, Littérature & Langues, Économie, ou Technique & Pro). En enseignement général, il n\'y a que deux tarifs pour deux paliers : 2 500 F et 5 000 F (seuls la Philo et les Sciences ont 2 paliers en raison des niveaux de difficulté ; la Littérature et l\'Éco ont un palier unique à 2 500 F). Seules les matières du Technique sont à 3 000 F et 6 000 F. Philo Pocket reste 100% solo et indépendant dans le 1er onglet.',
-                        style: TextStyle(
+                        'Pôles d\'Excellence & Filières : Choisissez votre pack mutualisé (Sciences, Littérature & Langues, Économie, ou Technique & Pro). En enseignement général, il n\'y a que deux tarifs pour deux paliers : ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)} et ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)} (seuls la Philo et les Sciences ont 2 paliers en raison des niveaux de difficulté ; la Littérature et l\'Éco ont un palier unique à ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa)}). Seules les matières du Technique sont à ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)} et ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techConfortPriceFcfa)}. Philo Pocket reste 100% solo et indépendant dans le 1er onglet.',
+                        style: const TextStyle(
                             fontSize: 11.5,
                             color: AppColors.textDark,
                             height: 1.3),
@@ -1054,14 +1136,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pôle Sciences · Palier Essentiel (Galilée & Newton)',
                 subtitle:
                     'Socle scientifique renforcé sur les 3 matières du pôle',
-                price: '2 500 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)} / mois',
                 billingPeriod:
-                    'Maths + Physique-Chimie + SVT réunies (2 500 FCFA / mois)',
+                    'Maths + Physique-Chimie + SVT réunies (${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)} / mois)',
                 badgeText: 'PÔLE SCIENCES · ESSENTIEL',
                 color: const Color(0xFF00897B),
                 icon: Icons.science_rounded,
                 tierKey: 'pack_pole_sciences_essentiel',
-                amountFcfa: 2500,
+                amountFcfa: cfg.platonPriceFcfa,
                 features: [
                   'Débloque les 3 matières phares du Bac scientifique (Maths, Physique-Chimie, SVT)',
                   'Formulaires complets & synthèses de cours conformes IPN',
@@ -1078,7 +1160,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pôle Sciences · Palier Confort (Albert Einstein)',
                 subtitle:
                     'Préparation d\'excellence intégrale au Baccalauréat C & D',
-                price: '5 000 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.aristotePriceFcfa)} / mois',
                 billingPeriod:
                     'Toutes les matières scientifiques en formule d\'excellence',
                 badgeText: 'PÔLE SCIENCES · CONFORT (EXCELLENCE)',
@@ -1086,7 +1168,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 color: AppColors.aristoteViolet,
                 icon: Icons.military_tech_rounded,
                 tierKey: 'pack_pole_sciences_confort',
-                amountFcfa: 5000,
+                amountFcfa: cfg.aristotePriceFcfa,
                 features: [
                   'Tout le contenu Essentiel Sciences',
                   'Annales officielles résolues du Baccalauréat C & D gabonais',
@@ -1116,14 +1198,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     'Pôle Littérature et Langues · Palier Unique',
                 subtitle:
                     'Méthodes littéraires, LV1/LV2 & langues nationales du Gabon',
-                price: '2 500 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)} / mois',
                 billingPeriod:
                     'Français · LV (Chinois, Arabe…) · Fang, Punu, Myènè réunis',
-                badgeText: 'PÔLE LITTÉRATURE ET LANGUES · PALIER UNIQUE 2 500 F',
+                badgeText: 'PÔLE LITTÉRATURE ET LANGUES · PALIER UNIQUE ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa)}',
                 color: const Color(0xFFE65100),
                 icon: Icons.menu_book_rounded,
                 tierKey: 'pack_pole_litteraire',
-                amountFcfa: 2500,
+                amountFcfa: cfg.poleUniquePriceFcfa,
                 features: [
                   'Synthèses intégrales des œuvres littéraires au programme IPN',
                   'Méthodologie guidée du commentaire composé & de la dissertation',
@@ -1155,13 +1237,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     'Pôle Éco & Humain · Palier Unique (Adam Smith & Keynes)',
                 subtitle:
                     'Analyse économique approfondie & maîtrise du Baccalauréat Série B',
-                price: '2 500 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)} / mois',
                 billingPeriod: 'Histoire-Géographie + S.E.S incluses',
-                badgeText: 'PÔLE ÉCO & HUMAIN · PALIER UNIQUE 2 500 F',
+                badgeText: 'PÔLE ÉCO & HUMAIN · PALIER UNIQUE ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.poleUniquePriceFcfa)}',
                 color: const Color(0xFF2E7D32),
                 icon: Icons.trending_up_rounded,
                 tierKey: 'pack_pole_eco',
-                amountFcfa: 2500,
+                amountFcfa: cfg.poleUniquePriceFcfa,
                 features: [
                   'Définitions macroéconomiques & fiches IPN en sciences économiques',
                   'Repères historiques essentiels, frises chronologiques & cartes du Gabon',
@@ -1193,14 +1275,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     'Filières Tech · Palier Léonard de Vinci (Essentiel Pro)',
                 subtitle:
                     'Cours théoriques & technologiques de filière (Minimum strict 3 000 F)',
-                price: '3 000 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)} / mois',
                 billingPeriod:
-                    'Mensuel · Minimum strict de 3 000 FCFA respecté',
-                badgeText: 'MIN. STRICT 3 000 FCFA (PRO)',
+                    'Mensuel · Minimum strict de ${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)} respecté',
+                badgeText: 'MIN. STRICT ${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)} (PRO)',
                 color: const Color(0xFF0284C7),
                 icon: Icons.precision_manufacturing_rounded,
                 tierKey: 'leonard_de_vinci',
-                amountFcfa: 3000,
+                amountFcfa: cfg.techEssentielPriceFcfa,
                 features: [
                   'Cours technologiques complets (STI, STL, STMG, CET dès la 4e de métier)',
                   'Schémas techniques industriels, cotations & plans normalisés',
@@ -1218,13 +1300,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     'Filières Tech · Palier Gustave Eiffel (Confort & Ateliers TP)',
                 subtitle:
                     'Pratique intensive en atelier & protocoles de travaux pratiques',
-                price: '6 000 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.techConfortPriceFcfa)} / mois',
                 billingPeriod: 'Mensuel · Formule atelier d\'excellence',
                 badgeText: 'ATELIERS & TRAVAUX PRATIQUES',
                 color: const Color(0xFF1E3A8A),
                 icon: Icons.engineering_rounded,
                 tierKey: 'gustave_eiffel',
-                amountFcfa: 6000,
+                amountFcfa: cfg.techConfortPriceFcfa,
                 features: [
                   'Tout le contenu Léonard de Vinci',
                   'Guides complets de Travaux Pratiques (TP) & protocoles d\'atelier',
@@ -1242,13 +1324,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pack Filière Intégrale (All-in-One Technique)',
                 subtitle:
                     'Toutes les matières techniques + enseignement général de la série',
-                price: '6 000 FCFA / mois',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.techConfortPriceFcfa)} / mois',
                 billingPeriod: 'Toutes les matières de la filière incluses',
                 badgeText: 'FORMULE TOUT-EN-UN COMPLÈTE',
                 color: const Color(0xFFD97706),
                 icon: Icons.account_tree_rounded,
                 tierKey: 'pack_technique_filiere',
-                amountFcfa: 6000,
+                amountFcfa: cfg.techConfortPriceFcfa,
                 features: [
                   'Débloque 100% des matières de votre filière (STI, STL, STMG ou CET)',
                   'Matières technologiques ET matières générales (Maths appliquées, etc.)',
@@ -1265,14 +1347,14 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pack Trimestre Réussite Tech (3 Mois)',
                 subtitle:
                     'Forfait 90 jours pour sécuriser tout le trimestre en lycée technique',
-                price: '8 000 FCFA / trimestre',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packTechTrimestrePriceFcfa)} / trimestre',
                 billingPeriod:
-                    'Paiement unique pour 3 mois (Soit 2 667 F/mois)',
-                badgeText: 'ÉCONOMISEZ 1 000 FCFA · 90 JOURS',
+                    'Paiement unique pour 3 mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((cfg.packTechTrimestrePriceFcfa / 3).round())}/mois)',
+                badgeText: 'FORFAIT 90 JOURS · TECHNIQUE',
                 color: const Color(0xFF059669),
                 icon: Icons.date_range_rounded,
                 tierKey: 'pack_technique_trimestre',
-                amountFcfa: 8000,
+                amountFcfa: cfg.packTechTrimestrePriceFcfa,
                 features: [
                   'Accès ininterrompu pendant 3 mois consécutifs (90 jours)',
                   'Toutes les matières de la filière incluses sans restriction',
@@ -1289,13 +1371,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pack Annuel Examen d\'État Tech (Bac Tech / CAP)',
                 subtitle:
                     'Abonnement annuel intégral jusqu\'aux épreuves pratiques et écrites du Bac ou CAP',
-                price: '24 000 FCFA / an',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packTechAnnuelPriceFcfa)} / an',
                 billingPeriod: 'Paiement unique pour 9 mois d\'année scolaire',
-                badgeText: 'PACK ANNUEL TECH · ÉCONOMIE 3 000 F+',
+                badgeText: 'PACK ANNUEL TECH · 9 MOIS',
                 color: const Color(0xFF1E3A8A),
                 icon: Icons.workspace_premium_rounded,
                 tierKey: 'pack_technique_annuel',
-                amountFcfa: 24000,
+                amountFcfa: cfg.packTechAnnuelPriceFcfa,
                 features: [
                   'Accès garanti 9 mois (octobre à juillet, jusqu\'aux délibérations)',
                   'Toutes les annales officielles du CGBT & CAP avec corrigés ministériels',
@@ -1323,13 +1405,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pack Trimestre Réussite Général (3 Mois)',
                 subtitle:
                     'Couvre l\'intégralité d\'un trimestre scolaire pour tous les pôles',
-                price: '6 500 FCFA / trimestre',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packGeneralTrimestrePriceFcfa)} / trimestre',
                 billingPeriod: 'Paiement unique pour 3 mois (90 jours)',
-                badgeText: 'ÉCONOMISEZ 1 000 FCFA',
+                badgeText: 'FORFAIT 90 JOURS · GÉNÉRAL',
                 color: AppColors.socrateGreen,
                 icon: Icons.date_range_rounded,
                 tierKey: 'pack_general_trimestre',
-                amountFcfa: 6500,
+                amountFcfa: cfg.packGeneralTrimestrePriceFcfa,
                 features: [
                   'Accès ininterrompu pendant 90 jours consécutifs',
                   'Devoirs surveillés types & compositions trimestrielles corrigées',
@@ -1345,13 +1427,13 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title: 'Pack Annuel Examen d\'État (Bac Général - 9 Mois)',
                 subtitle:
                     'Abonnement annuel complet pour toute l\'année scolaire (9 mois)',
-                price: '19 000 FCFA / an',
+                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packGeneralAnnuelPriceFcfa)} / an',
                 billingPeriod: 'Paiement unique pour 9 mois d\'année scolaire',
-                badgeText: 'PACK ANNUEL · ÉCONOMIE 3 500 F',
+                badgeText: 'PACK ANNUEL · 9 MOIS',
                 color: AppColors.aristoteViolet,
                 icon: Icons.military_tech_rounded,
                 tierKey: 'pack_general_annuel',
-                amountFcfa: 19000,
+                amountFcfa: cfg.packGeneralAnnuelPriceFcfa,
                 features: [
                   'Accès garanti pendant 9 mois jusqu\'aux délibérations du Bac',
                   'Toutes les annales officielles du Bac gabonais corrigées pas-à-pas',
@@ -1361,6 +1443,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 ],
               ),
             ],
+            const SizedBox(height: 12),
+            const LegalIndependenceFooter(),
           ],
         ),
           ),

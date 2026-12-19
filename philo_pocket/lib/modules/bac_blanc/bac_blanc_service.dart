@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/services/ai_service.dart';
 import '../../core/services/supabase_service.dart';
+import '../payments/payment_settings_service.dart';
 import 'bac_blanc_models.dart';
 
 class BacBlancService {
@@ -40,18 +41,13 @@ class BacBlancService {
   }) : _supabase = supabase ?? SupabaseService();
 
   Future<int> fetchPassBacBlancPriceFcfa() async {
-    try {
-      final res = await _supabase.client
-          .from('app_settings')
-          .select('value')
-          .eq('key', 'PASS_BAC_BLANC_PRICE_FCFA')
-          .maybeSingle();
-      final parsed = int.tryParse(res?['value']?.toString().trim() ?? '');
-      if (parsed != null && parsed >= 0) return parsed;
-    } catch (e) {
-      debugPrint('Lecture tarif Pass Bac Blanc indisponible (repli): $e');
-    }
-    return defaultPassPriceFcfa;
+    final config = await PaymentSettingsService().fetchConfig();
+    return config.passBacBlancPriceFcfa;
+  }
+
+  Future<int> fetchPassBepcBlancPriceFcfa() async {
+    final config = await PaymentSettingsService().fetchConfig();
+    return config.passBepcBlancPriceFcfa;
   }
 
   Future<List<MockExamSession>> fetchSessions() async {
@@ -140,50 +136,86 @@ class BacBlancService {
     }
   }
 
-  Future<MockExamRegistration> registerAndPayPass({
+  Future<MockExamRegistration> registerPassRequest({
     required MockExamSession session,
     required MockExamSerie serie,
     required List<String> matieresFacultativesIds,
+    String? paiementId,
   }) async {
-    final uid = _currentUserId ?? 'local_student';
+    final uid = _currentUserId;
+    final isAdmin = _supabase.hasFullAdminAccess;
+    final targetStatus = isAdmin ? 'paye' : 'en_attente';
+
     final seq = 100 + math.Random().nextInt(8900);
     final numeroTable = generateVirtualTableNumber(serie.code, seq);
     final codeAnonymat = generateAnonymityCode(serie.code, seq);
 
-    final payload = {
-      'session_id': session.id,
-      'student_id': uid,
-      'serie_id': serie.id,
-      'matieres_facultatives_ids': matieresFacultativesIds,
-      'numero_table_virtuel': numeroTable,
-      'code_anonymat': codeAnonymat,
-      'statut_paiement': 'paye',
-    };
+    if (uid != null) {
+      final existingRow = await _supabase.client
+          .from('mock_exam_registrations')
+          .select()
+          .eq('session_id', session.id)
+          .eq('student_id', uid)
+          .maybeSingle();
 
-    if (_currentUserId != null) {
-      try {
-        final row = await _supabase.client
+      if (existingRow != null) {
+        final existingReg =
+            MockExamRegistration.fromMap(Map<String, dynamic>.from(existingRow));
+        if (existingReg.isPaid) {
+          await _cacheRegistrationLocally(existingReg);
+          return existingReg;
+        }
+
+        final updatePayload = <String, dynamic>{
+          'serie_id': serie.id,
+          'matieres_facultatives_ids': matieresFacultativesIds,
+          'statut_paiement': targetStatus,
+          if (paiementId != null && paiementId.isNotEmpty)
+            'paiement_id': paiementId,
+        };
+        final updatedRow = await _supabase.client
             .from('mock_exam_registrations')
-            .upsert(payload, onConflict: 'session_id,student_id')
+            .update(updatePayload)
+            .eq('id', existingReg.id)
             .select()
             .single();
-        final reg = MockExamRegistration.fromMap(Map<String, dynamic>.from(row));
-        await _cacheRegistrationLocally(reg);
-        return reg;
-      } catch (e) {
-        debugPrint('registerAndPayPass local fallback: $e');
+        final updatedReg =
+            MockExamRegistration.fromMap(Map<String, dynamic>.from(updatedRow));
+        await _cacheRegistrationLocally(updatedReg);
+        return updatedReg;
       }
+
+      final insertPayload = <String, dynamic>{
+        'session_id': session.id,
+        'student_id': uid,
+        'serie_id': serie.id,
+        'matieres_facultatives_ids': matieresFacultativesIds,
+        'numero_table_virtuel': numeroTable,
+        'code_anonymat': codeAnonymat,
+        'statut_paiement': targetStatus,
+        if (paiementId != null && paiementId.isNotEmpty)
+          'paiement_id': paiementId,
+      };
+
+      final row = await _supabase.client
+          .from('mock_exam_registrations')
+          .insert(insertPayload)
+          .select()
+          .single();
+      final reg = MockExamRegistration.fromMap(Map<String, dynamic>.from(row));
+      await _cacheRegistrationLocally(reg);
+      return reg;
     }
 
     final localReg = MockExamRegistration(
-      id: 'reg_${session.id}_$uid',
+      id: 'reg_${session.id}_local_student',
       sessionId: session.id,
-      studentId: uid,
+      studentId: 'local_student',
       serieId: serie.id,
       matieresFacultativesIds: matieresFacultativesIds,
       numeroTableVirtuel: numeroTable,
       codeAnonymat: codeAnonymat,
-      statutPaiement: 'paye',
+      statutPaiement: targetStatus,
     );
     await _cacheRegistrationLocally(localReg);
     return localReg;
@@ -599,7 +631,7 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
         dateDebut: now.subtract(const Duration(hours: 1)),
         dateFin: now.add(const Duration(days: 3)),
         dateClotureInscriptions: now.add(const Duration(days: 1)),
-        prixFcfa: defaultPassPriceFcfa,
+        prixFcfa: PaymentSettingsService().currentConfig.passBacBlancPriceFcfa,
         statut: MockExamSessionStatus.inscriptionsOuvertes,
       ),
       MockExamSession(
@@ -610,7 +642,7 @@ APPRECIATION: <appréciation rigoureuse précisant les points acquis et ce qu'il
         dateDebut: now.add(const Duration(days: 30)),
         dateFin: now.add(const Duration(days: 33)),
         dateClotureInscriptions: now.add(const Duration(days: 28)),
-        prixFcfa: 2500,
+        prixFcfa: PaymentSettingsService().currentConfig.passBepcBlancPriceFcfa,
         statut: MockExamSessionStatus.aVenir,
       ),
     ];

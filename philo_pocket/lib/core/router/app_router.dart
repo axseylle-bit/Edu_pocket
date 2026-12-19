@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import '../models/philosopher_persona.dart';
+import '../models/student_level.dart';
 import '../services/supabase_service.dart';
+import '../../modules/payments/tier_access_gate.dart';
 import '../../screens/onboarding/welcome_screen.dart';
 import '../../screens/onboarding/aleckse_screen.dart';
 import '../../screens/auth/auth_screen.dart';
@@ -24,6 +26,8 @@ import '../../screens/cours/course_viewer_screen.dart';
 import '../../screens/cours/myth_3d_viewer_screen.dart';
 import '../../screens/cours/myths_3d_hub_screen.dart';
 import '../../screens/quiz/quiz_screen.dart';
+import '../../screens/quiz/advanced_qcm_screen.dart';
+import '../../screens/revision/flashcards_screen.dart';
 import '../../screens/td/td_screen.dart';
 import '../../screens/tp/tp_screen.dart';
 import '../../screens/tp/philo_projects_screen.dart';
@@ -333,22 +337,46 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'] ?? 'Notion';
         final mythId = state.uri.queryParameters['id'];
-        return Myth3DViewerScreen(notion: notion, mythId: mythId);
+        return TierAccessGate(
+          minimumTier: SubscriptionTier.confort,
+          featureTitle: 'Théâtre des Mythes 3D',
+          description:
+              'Les animations immersives des grands mythes philosophiques en 3D sont réservées à la formule Aristote (Confort).',
+          child: Myth3DViewerScreen(notion: notion, mythId: mythId),
+        );
       },
     ),
     GoRoute(
       path: '/myths-3d',
-      builder: (context, state) => const Myths3DHubScreen(),
+      builder: (context, state) => const TierAccessGate(
+        minimumTier: SubscriptionTier.confort,
+        featureTitle: 'Théâtre des Mythes 3D',
+        description:
+            'Le catalogue complet des mythes philosophiques interactifs en 3D est réservé à la formule Aristote (Confort).',
+        child: Myths3DHubScreen(),
+      ),
     ),
     GoRoute(
       path: '/projets-philo',
-      builder: (context, state) => const PhiloProjectsScreen(),
+      builder: (context, state) => const TierAccessGate(
+        minimumTier: SubscriptionTier.confort,
+        featureTitle: 'Labo Philo-Sciences',
+        description:
+            'Les TP maquettes et ateliers pratiques de Terminale sont réservés à la formule Aristote (Confort).',
+        child: PhiloProjectsScreen(),
+      ),
     ),
     GoRoute(
       path: '/projet-philo',
       builder: (context, state) {
         final projectId = state.uri.queryParameters['id'] ?? '';
-        return PhiloProjectDetailScreen(projectId: projectId);
+        return TierAccessGate(
+          minimumTier: SubscriptionTier.confort,
+          featureTitle: 'Labo Philo-Sciences',
+          description:
+              'Les fiches détaillées et maquettes 3D des TP sont réservées à la formule Aristote (Confort).',
+          child: PhiloProjectDetailScreen(projectId: projectId),
+        );
       },
     ),
     GoRoute(
@@ -360,10 +388,31 @@ final GoRouter appRouter = GoRouter(
       },
     ),
     GoRoute(
+      path: '/flashcards',
+      builder: (context, state) {
+        final notion = state.uri.queryParameters['notion'] ?? 'Philosophie';
+        final niveau = state.uri.queryParameters['niveau'];
+        return FlashcardsScreen(notion: notion, niveau: niveau);
+      },
+    ),
+    GoRoute(
+      path: '/qcm-approfondi',
+      builder: (context, state) {
+        final notion = state.uri.queryParameters['notion'] ?? 'Philosophie';
+        return AdvancedQcmScreen(notion: notion);
+      },
+    ),
+    GoRoute(
       path: '/td',
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'];
-        return TdScreen(notion: notion);
+        return TierAccessGate(
+          minimumTier: SubscriptionTier.essentiel,
+          featureTitle: 'Travaux Dirigés (TD)',
+          description:
+              'Les sujets de Travaux Dirigés résolus et l’accompagnement méthodologique sont accessibles dès la formule Platon (Essentiel).',
+          child: TdScreen(notion: notion),
+        );
       },
     ),
     GoRoute(
@@ -372,7 +421,13 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/citations',
-      builder: (context, state) => const CitationsScreen(),
+      builder: (context, state) => const TierAccessGate(
+        minimumTier: SubscriptionTier.essentiel,
+        featureTitle: 'Répertoire des Citations',
+        description:
+            'Le répertoire commenté des citations officielles de Terminale est accessible dès la formule Platon (Essentiel).',
+        child: CitationsScreen(),
+      ),
     ),
     GoRoute(
       path: '/rapport',

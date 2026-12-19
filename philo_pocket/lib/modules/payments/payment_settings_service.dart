@@ -8,29 +8,60 @@ class MobileMoneyPaymentConfig {
   final String moovMoneyNumber;
   final int platonPriceFcfa;
   final int aristotePriceFcfa;
+  final int passBacBlancPriceFcfa;
+  final int passBepcBlancPriceFcfa;
+  final int poleUniquePriceFcfa;
+  final int techEssentielPriceFcfa;
+  final int techConfortPriceFcfa;
+  final int packGeneralTrimestrePriceFcfa;
+  final int packGeneralAnnuelPriceFcfa;
+  final int packTechTrimestrePriceFcfa;
+  final int packTechAnnuelPriceFcfa;
 
   const MobileMoneyPaymentConfig({
     this.airtelMoneyNumber = defaultAirtelMoneyNumber,
     this.moovMoneyNumber = defaultMoovMoneyNumber,
     this.platonPriceFcfa = defaultPlatonPriceFcfa,
     this.aristotePriceFcfa = defaultAristotePriceFcfa,
+    this.passBacBlancPriceFcfa = defaultPassBacBlancPriceFcfa,
+    this.passBepcBlancPriceFcfa = defaultPassBepcBlancPriceFcfa,
+    this.poleUniquePriceFcfa = defaultPoleUniquePriceFcfa,
+    this.techEssentielPriceFcfa = defaultTechEssentielPriceFcfa,
+    this.techConfortPriceFcfa = defaultTechConfortPriceFcfa,
+    this.packGeneralTrimestrePriceFcfa = defaultPackGeneralTrimestrePriceFcfa,
+    this.packGeneralAnnuelPriceFcfa = defaultPackGeneralAnnuelPriceFcfa,
+    this.packTechTrimestrePriceFcfa = defaultPackTechTrimestrePriceFcfa,
+    this.packTechAnnuelPriceFcfa = defaultPackTechAnnuelPriceFcfa,
   });
 
   static const String defaultAirtelMoneyNumber = '077 14 19 12';
   static const String defaultMoovMoneyNumber = '066 61 53 99';
   static const int defaultPlatonPriceFcfa = 2500;
   static const int defaultAristotePriceFcfa = 5000;
+  static const int defaultPassBacBlancPriceFcfa = 3500;
+  static const int defaultPassBepcBlancPriceFcfa = 2500;
+  static const int defaultPoleUniquePriceFcfa = 2500;
+  static const int defaultTechEssentielPriceFcfa = 3000;
+  static const int defaultTechConfortPriceFcfa = 6000;
+  static const int defaultPackGeneralTrimestrePriceFcfa = 6500;
+  static const int defaultPackGeneralAnnuelPriceFcfa = 19000;
+  static const int defaultPackTechTrimestrePriceFcfa = 8000;
+  static const int defaultPackTechAnnuelPriceFcfa = 24000;
 
   String get airtelRawDigits =>
       airtelMoneyNumber.replaceAll(RegExp(r'\s+'), '');
   String get moovRawDigits =>
       moovMoneyNumber.replaceAll(RegExp(r'\s+'), '');
 
-  static String formatFcfa(int amount) {
+  static String formatAmount(int amount) {
     final s = amount.toString();
-    if (s.length <= 3) return '$s FCFA';
-    return '${s.substring(0, s.length - 3)} ${s.substring(s.length - 3)} FCFA';
+    if (s.length <= 3) return s;
+    return '${s.substring(0, s.length - 3)} ${s.substring(s.length - 3)}';
   }
+
+  static String formatFcfa(int amount) => '${formatAmount(amount)} FCFA';
+
+  static String formatFcfaShort(int amount) => '${formatAmount(amount)} F';
 }
 
 class PaymentSettingsService {
@@ -43,6 +74,10 @@ class PaymentSettingsService {
   bool _hasLoadedFromDb = false;
 
   MobileMoneyPaymentConfig get currentConfig => _cached;
+
+  static int _parseInt(String raw, int fallback) {
+    return int.tryParse(raw.replaceAll(RegExp(r'[^0-9]'), '')) ?? fallback;
+  }
 
   Future<MobileMoneyPaymentConfig> fetchConfig({bool forceRefresh = false}) async {
     if (_hasLoadedFromDb && !forceRefresh) {
@@ -59,12 +94,31 @@ class PaymentSettingsService {
         'MOOV_MONEY_NUMBER',
         'PLATON_PRICE_FCFA',
         'ARISTOTE_PRICE_FCFA',
+        'PASS_BAC_BLANC_PRICE_FCFA',
+        'PASS_BEPC_BLANC_PRICE_FCFA',
+        'POLE_UNIQUE_PRICE_FCFA',
+        'TECH_ESSENTIEL_PRICE_FCFA',
+        'TECH_CONFORT_PRICE_FCFA',
+        'PACK_GENERAL_TRIMESTRE_PRICE_FCFA',
+        'PACK_GENERAL_ANNUEL_PRICE_FCFA',
+        'PACK_TECH_TRIMESTRE_PRICE_FCFA',
+        'PACK_TECH_ANNUEL_PRICE_FCFA',
       ]);
 
       String airtel = MobileMoneyPaymentConfig.defaultAirtelMoneyNumber;
       String moov = MobileMoneyPaymentConfig.defaultMoovMoneyNumber;
       int platon = MobileMoneyPaymentConfig.defaultPlatonPriceFcfa;
       int aristote = MobileMoneyPaymentConfig.defaultAristotePriceFcfa;
+      int passBac = MobileMoneyPaymentConfig.defaultPassBacBlancPriceFcfa;
+      int passBepc = MobileMoneyPaymentConfig.defaultPassBepcBlancPriceFcfa;
+      int poleUnique = MobileMoneyPaymentConfig.defaultPoleUniquePriceFcfa;
+      int techEss = MobileMoneyPaymentConfig.defaultTechEssentielPriceFcfa;
+      int techConf = MobileMoneyPaymentConfig.defaultTechConfortPriceFcfa;
+      int genTrim =
+          MobileMoneyPaymentConfig.defaultPackGeneralTrimestrePriceFcfa;
+      int genAnn = MobileMoneyPaymentConfig.defaultPackGeneralAnnuelPriceFcfa;
+      int techTrim = MobileMoneyPaymentConfig.defaultPackTechTrimestrePriceFcfa;
+      int techAnn = MobileMoneyPaymentConfig.defaultPackTechAnnuelPriceFcfa;
 
       for (final raw in (rows as List)) {
         final key = (raw['key'] ?? '').toString().trim().toUpperCase();
@@ -78,12 +132,37 @@ class PaymentSettingsService {
             moov = value;
             break;
           case 'PLATON_PRICE_FCFA':
-            platon = int.tryParse(value.replaceAll(RegExp(r'[^0-9]'), '')) ??
-                platon;
+            platon = _parseInt(value, platon);
             break;
           case 'ARISTOTE_PRICE_FCFA':
-            aristote = int.tryParse(value.replaceAll(RegExp(r'[^0-9]'), '')) ??
-                aristote;
+            aristote = _parseInt(value, aristote);
+            break;
+          case 'PASS_BAC_BLANC_PRICE_FCFA':
+            passBac = _parseInt(value, passBac);
+            break;
+          case 'PASS_BEPC_BLANC_PRICE_FCFA':
+            passBepc = _parseInt(value, passBepc);
+            break;
+          case 'POLE_UNIQUE_PRICE_FCFA':
+            poleUnique = _parseInt(value, poleUnique);
+            break;
+          case 'TECH_ESSENTIEL_PRICE_FCFA':
+            techEss = _parseInt(value, techEss);
+            break;
+          case 'TECH_CONFORT_PRICE_FCFA':
+            techConf = _parseInt(value, techConf);
+            break;
+          case 'PACK_GENERAL_TRIMESTRE_PRICE_FCFA':
+            genTrim = _parseInt(value, genTrim);
+            break;
+          case 'PACK_GENERAL_ANNUEL_PRICE_FCFA':
+            genAnn = _parseInt(value, genAnn);
+            break;
+          case 'PACK_TECH_TRIMESTRE_PRICE_FCFA':
+            techTrim = _parseInt(value, techTrim);
+            break;
+          case 'PACK_TECH_ANNUEL_PRICE_FCFA':
+            techAnn = _parseInt(value, techAnn);
             break;
         }
       }
@@ -93,6 +172,15 @@ class PaymentSettingsService {
         moovMoneyNumber: moov,
         platonPriceFcfa: platon,
         aristotePriceFcfa: aristote,
+        passBacBlancPriceFcfa: passBac,
+        passBepcBlancPriceFcfa: passBepc,
+        poleUniquePriceFcfa: poleUnique,
+        techEssentielPriceFcfa: techEss,
+        techConfortPriceFcfa: techConf,
+        packGeneralTrimestrePriceFcfa: genTrim,
+        packGeneralAnnuelPriceFcfa: genAnn,
+        packTechTrimestrePriceFcfa: techTrim,
+        packTechAnnuelPriceFcfa: techAnn,
       );
       _hasLoadedFromDb = true;
     } catch (e) {

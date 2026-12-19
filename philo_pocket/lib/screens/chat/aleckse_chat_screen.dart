@@ -165,7 +165,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           "MODE LABO PHILO-SCIENCES : L'élève travaille sur le projet scientifique « ${widget.subject ?? ''} » matérialisant la notion « ${widget.notion ?? ''} ». Aide-le à relier l'observation expérimentale à la problématique philosophique et aux auteurs du programme.\n\n${extraContext ?? ''}";
     } else if (widget.mode == 'bac_blanc') {
       extraContext =
-          "MODE BAC BLANC CORRIGÉ (PALIER ARISTOTE) : L'élève prépare l'épreuve de philosophie (${widget.subject ?? 'Baccalauréat gabonais'}) selon les critères officiels de l'IPN Gabon. Propose-lui un sujet type Bac conforme (dissertation ou commentaire de texte philosophique) ou corrige sa copie en évaluant problématisation, plan dialectique, mobilisation rigoureuse des auteurs, clarté de la langue, avec une note indicative sur 20 et des axes de progrès précis.\n\n${extraContext ?? ''}";
+          "MODE BAC BLANC CORRIGÉ (FORFAIT SÉPARÉ PASS BAC BLANC) : L'élève prépare l'épreuve de philosophie (${widget.subject ?? 'Baccalauréat gabonais'}) selon les critères officiels de l'IPN Gabon. Propose-lui un sujet type Bac conforme (dissertation ou commentaire de texte philosophique) ou corrige sa copie en évaluant problématisation, plan dialectique, mobilisation rigoureuse des auteurs, clarté de la langue, avec une note indicative sur 20 et des axes de progrès précis.\n\n${extraContext ?? ''}";
     }
 
     try {
@@ -212,7 +212,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           'Bienvenue au Labo Philo-Sciences ! Nous travaillons sur le projet « ${widget.subject} »${widget.notion != null ? ' (notion : ${widget.notion})' : ''}.\n\nPartage-moi tes observations expérimentales ou demande-moi comment les mobiliser dans une dissertation !';
     } else if (widget.mode == 'bac_blanc') {
       firstMessage =
-          'Bienvenue au Bac blanc corrigé par ALECKSE (Palier Aristote) !\n\nChoisis ton épreuve (${widget.subject ?? 'Philosophie'}) : veux-tu traiter une **Dissertation**, un **Commentaire de texte**, ou me coller ton devoir pour recevoir une correction détaillée notée sur 20 selon la grille IPN ?';
+          'Bienvenue au Bac blanc corrigé par ALECKSE (Pass Bac Blanc séparé) !\n\nChoisis ton épreuve (${widget.subject ?? 'Philosophie'}) : veux-tu traiter une **Dissertation**, un **Commentaire de texte**, ou me coller ton devoir pour recevoir une correction détaillée notée sur 20 selon la grille IPN ?';
     } else if (widget.notion != null && widget.notion!.isNotEmpty) {
       firstMessage =
           'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';

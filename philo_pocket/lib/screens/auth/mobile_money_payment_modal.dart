@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
 import '../../modules/payments/mobile_money_numbers_card.dart';
 import '../../modules/payments/payment_settings_service.dart';
 
-class MobileMoneyPaymentModal extends StatelessWidget {
+class MobileMoneyPaymentModal extends StatefulWidget {
   final String tierTitle;
   final String tierKey;
   final int amountFcfa;
   final VoidCallback onSuccess;
+  final Map<String, dynamic>? metadata;
+  final void Function(String? paymentId)? onPaymentSubmitted;
 
   const MobileMoneyPaymentModal({
     super.key,
@@ -16,6 +19,8 @@ class MobileMoneyPaymentModal extends StatelessWidget {
     required this.tierKey,
     required this.amountFcfa,
     required this.onSuccess,
+    this.metadata,
+    this.onPaymentSubmitted,
   });
 
   static Future<void> show(
@@ -24,8 +29,11 @@ class MobileMoneyPaymentModal extends StatelessWidget {
     required String tierKey,
     required int amountFcfa,
     required VoidCallback onSuccess,
+    Map<String, dynamic>? metadata,
+    void Function(String? paymentId)? onPaymentSubmitted,
   }) {
     if (SupabaseService().hasFullAdminAccess) {
+      onPaymentSubmitted?.call(null);
       onSuccess();
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -46,8 +54,94 @@ class MobileMoneyPaymentModal extends StatelessWidget {
         tierKey: tierKey,
         amountFcfa: amountFcfa,
         onSuccess: onSuccess,
+        metadata: metadata,
+        onPaymentSubmitted: onPaymentSubmitted,
       ),
     );
+  }
+
+  @override
+  State<MobileMoneyPaymentModal> createState() =>
+      _MobileMoneyPaymentModalState();
+}
+
+class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
+  static final RegExp _gabonPhoneRegex =
+      RegExp(r'^(241)?0?(60|62|65|66|74|76|77)[0-9]{6}$');
+
+  final _formKey = GlobalKey<FormState>();
+  final _phoneController = TextEditingController();
+  final _referenceController = TextEditingController();
+
+  String _operateur = 'airtel';
+  bool _isSubmitting = false;
+  String? _errorMessage;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _referenceController.dispose();
+    super.dispose();
+  }
+
+  String _mapSubmissionError(Object error) {
+    if (error is PostgrestException) {
+      if (error.code == '23505') {
+        return 'Cette référence de transaction a déjà été soumise.';
+      }
+      if (error.code == '42501') {
+        return 'Demande refusée : vérifiez le numéro gabonais ou attendez la validation de vos demandes en cours (max 5 en attente).';
+      }
+    }
+    if (error is StateError) {
+      return error.message;
+    }
+    return 'Impossible d’enregistrer la demande. Vérifiez votre connexion Internet puis réessayez.';
+  }
+
+  Future<void> _submitPayment() async {
+    if (_isSubmitting) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    setState(() {
+      _isSubmitting = true;
+      _errorMessage = null;
+    });
+
+    final phoneText = _phoneController.text.trim();
+    final refUpper = _referenceController.text.trim().toUpperCase();
+
+    try {
+      final paymentId = await SupabaseService().enregistrerPaiementMobileMoney(
+        referenceTransaction: refUpper,
+        operateur: _operateur,
+        numeroTelephone: phoneText,
+        montant: widget.amountFcfa,
+        palierKey: widget.tierKey,
+        metadata: widget.metadata,
+      );
+
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      Navigator.of(context).pop();
+      messenger?.showSnackBar(
+        SnackBar(
+          content: Text(
+            'Demande enregistrée (réf. $refUpper). Votre formule ${widget.tierTitle} sera activée après vérification du dépôt.',
+          ),
+          backgroundColor: AppColors.primary,
+          duration: const Duration(seconds: 5),
+        ),
+      );
+      widget.onPaymentSubmitted?.call(paymentId);
+      widget.onSuccess();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = _mapSubmissionError(e);
+        _isSubmitting = false;
+      });
+    }
   }
 
   @override
@@ -62,97 +156,260 @@ class MobileMoneyPaymentModal extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Mobile Money (Gabon)',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
-                      ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.06),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Formule $tierTitle',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  Text(
-                    MobileMoneyPaymentConfig.formatFcfa(amountFcfa),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 16,
-                      color: AppColors.primary,
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Mobile Money (Gabon)',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textDark,
+                          ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: _isSubmitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.06),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Formule ${widget.tierTitle}',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Text(
+                        MobileMoneyPaymentConfig.formatFcfa(widget.amountFcfa),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Étape 1 / 2 · Effectuez votre dépôt',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                MobileMoneyNumbersCard(
+                  highlightedAmountFcfa: widget.amountFcfa,
+                  planLabel: 'Formule ${widget.tierTitle}',
+                  compact: true,
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Étape 2 / 2 · Confirmez votre transfert',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Opérateur utilisé pour le dépôt',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textDark,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ChoiceChip(
+                        label: const Center(child: Text('Airtel Money')),
+                        selected: _operateur == 'airtel',
+                        onSelected: _isSubmitting
+                            ? null
+                            : (_) => setState(() => _operateur = 'airtel'),
+                        selectedColor: Colors.red.shade50,
+                        labelStyle: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: _operateur == 'airtel'
+                              ? Colors.red.shade800
+                              : AppColors.textDark,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: ChoiceChip(
+                        label: const Center(child: Text('Moov Money')),
+                        selected: _operateur == 'moov',
+                        onSelected: _isSubmitting
+                            ? null
+                            : (_) => setState(() => _operateur = 'moov'),
+                        selectedColor: Colors.blue.shade50,
+                        labelStyle: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: _operateur == 'moov'
+                              ? Colors.blue.shade800
+                              : AppColors.textDark,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                TextFormField(
+                  controller: _phoneController,
+                  enabled: !_isSubmitting,
+                  keyboardType: TextInputType.phone,
+                  decoration: InputDecoration(
+                    labelText: 'Votre numéro Mobile Money',
+                    hintText: 'Ex : 077 12 34 56',
+                    prefixIcon: const Icon(Icons.phone_android_rounded),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  validator: (value) {
+                    final digits =
+                        (value ?? '').replaceAll(RegExp(r'[\s\-\+]'), '');
+                    if (digits.isEmpty) {
+                      return 'Veuillez saisir le numéro ayant effectué le dépôt.';
+                    }
+                    if (!_gabonPhoneRegex.hasMatch(digits)) {
+                      return 'Numéro gabonais invalide (ex : 077 12 34 56 ou 066 12 34 56).';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _referenceController,
+                  enabled: !_isSubmitting,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: InputDecoration(
+                    labelText: 'Référence du SMS de transfert',
+                    hintText: 'Ex : MP261219.1422.A12345',
+                    prefixIcon: const Icon(Icons.receipt_long_rounded),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  validator: (value) {
+                    final ref = (value ?? '').trim();
+                    if (ref.length < 4 || ref.length > 64) {
+                      return 'Saisissez la référence du SMS (4 à 64 caractères).';
+                    }
+                    return null;
+                  },
+                ),
+                if (_errorMessage != null) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.red.shade50,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.red.shade200),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.error_outline_rounded,
+                          color: Colors.red.shade700,
+                          size: 18,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _errorMessage!,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: Colors.red.shade900,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            MobileMoneyNumbersCard(
-              highlightedAmountFcfa: amountFcfa,
-              planLabel: 'Formule $tierTitle',
-              compact: true,
-            ),
-            const SizedBox(height: 18),
-            ElevatedButton.icon(
-              onPressed: () {
-                Navigator.of(context).pop();
-                onSuccess();
-              },
-              icon: const Icon(Icons.check_circle_outline_rounded),
-              label: const Text(
-                'Confirmer mon dépôt / Continuer',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                const SizedBox(height: 18),
+                ElevatedButton.icon(
+                  onPressed: _isSubmitting ? null : _submitPayment,
+                  icon: _isSubmitting
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.send_rounded),
+                  label: Text(
+                    _isSubmitting
+                        ? 'Enregistrement...'
+                        : 'Envoyer ma preuve de dépôt',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 6),
+                TextButton(
+                  onPressed: _isSubmitting
+                      ? null
+                      : () => Navigator.of(context).pop(),
+                  child: const Text('Plus tard'),
+                ),
+                const SizedBox(height: 8),
+              ],
             ),
-            const SizedBox(height: 6),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Plus tard'),
-            ),
-            const SizedBox(height: 8),
-          ],
+          ),
         ),
       ),
     );

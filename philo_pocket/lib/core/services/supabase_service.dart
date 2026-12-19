@@ -757,28 +757,44 @@ class SupabaseService {
   }
 
   // Enregistrer une demande Mobile Money en attente. Ce n'est pas une preuve de paiement.
-  Future<void> enregistrerPaiementMobileMoney({
+  Future<String?> enregistrerPaiementMobileMoney({
     required String referenceTransaction,
     required String operateur,
     required String numeroTelephone,
     required int montant,
     required String palierKey,
     String? idempotenceToken,
+    Map<String, dynamic>? metadata,
   }) async {
     final user = currentUser;
-    if (user == null) return;
+    if (user == null) {
+      throw StateError(
+        'Veuillez vous connecter pour enregistrer un paiement Mobile Money.',
+      );
+    }
+
+    final cleanRef = referenceTransaction.trim().toUpperCase();
+    final cleanOp = operateur.trim().toLowerCase();
+    final cleanPhone = numeroTelephone.trim();
+    final cleanPalier = palierKey.trim();
 
     try {
-      await client.from('paiements_mobile_money').insert({
-        'utilisateur_id': user.id,
-        'reference_transaction': referenceTransaction,
-        'operateur': operateur,
-        'numero_telephone': numeroTelephone,
-        'montant': montant,
-        'palier_key': palierKey,
-        'idempotence_token': idempotenceToken ?? referenceTransaction,
-        'statut': 'en_attente',
-      });
+      final row = await client
+          .from('paiements_mobile_money')
+          .insert({
+            'utilisateur_id': user.id,
+            'reference_transaction': cleanRef,
+            'operateur': cleanOp,
+            'numero_telephone': cleanPhone,
+            'montant': montant,
+            'palier_key': cleanPalier,
+            'idempotence_token': (idempotenceToken ?? cleanRef).trim(),
+            'statut': 'en_attente',
+            if (metadata != null) 'metadata': metadata,
+          })
+          .select('id')
+          .single();
+      return row['id']?.toString();
     } catch (e) {
       debugPrint("Erreur création de la demande Mobile Money: $e");
       rethrow;

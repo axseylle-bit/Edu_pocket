@@ -291,6 +291,7 @@ class MockExamRegistration {
   });
 
   bool get isPaid => statutPaiement == 'paye';
+  bool get isPendingPayment => statutPaiement == 'en_attente';
 
   MockExamRegistration copyWith({
     String? statutPaiement,
