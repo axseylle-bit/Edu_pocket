@@ -2072,7 +2072,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                               '• 💬 Dialogue direct avec les grands philosophes (Agents IA auteurs)',
                               style: TextStyle(fontSize: 12)),
                           const Text(
-                              '• 🏆 Sujets et Annales de Bac blanc entièrement corrigés et commentés',
+                              '• 🏆 Sujets et Annales officiels commentés',
                               style: TextStyle(fontSize: 12)),
                           const Text(
                               '• ⚡ Mode 100% Hors-ligne (téléchargement pour réviser sans connexion)',

@@ -249,7 +249,7 @@ void main() {
       expect(SubscriptionTier.confort.canAccessParentReport, isTrue);
       expect(SubscriptionTier.confort.canAccessTP, isTrue);
       expect(SubscriptionTier.confort.canAccessPhilosopherChat, isTrue);
-      expect(SubscriptionTier.confort.canAccessBacBlanc, isTrue);
+      expect(SubscriptionTier.confort.canAccessBacBlanc, isFalse);
       expect(SubscriptionTier.confort.canAccessOfflineMode, isTrue);
     });
 

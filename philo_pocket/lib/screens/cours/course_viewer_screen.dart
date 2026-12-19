@@ -309,6 +309,14 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                                 rawContent, widget.notion)));
                 final sections = CourseContentFilter.splitSections(rawContent,
                     notionTitle: widget.notion);
+                // Introduction de segment / générale : on n'affiche QUE le texte
+                // d'introduction qui annonce les notions à venir (ni quiz, ni TD,
+                // ni contributions, ni offres, ni Mythes 3D...).
+                final lowerNotion = widget.notion.trim().toLowerCase();
+                final isSegmentIntro = !isPlaceholder &&
+                    (lowerNotion.startsWith('introduction au segment') ||
+                        lowerNotion.startsWith('introduction générale') ||
+                        lowerNotion.startsWith('introduction generale'));
 // Philo: trace écrite complète offerte à 100% sans restriction
 
                 final userTier = student.effectiveTier;
@@ -380,6 +388,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       if (isPlaceholder) ...[
                         _buildInPreparationHeaderBadge(discipline),
                         const SizedBox(height: 16),
+                      ] else if (isSegmentIntro) ...[
+                        // Aucun badge d'offre sur une introduction de segment
                       ] else if (isPhilo) ...[
                         _buildPhiloHeaderBadge(userTier: userTier),
                         const SizedBox(height: 16),
@@ -424,6 +434,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           ),
                         ),
                       ),
+                      if (!isSegmentIntro) ...[
                       // Section officielle des offres d'accompagnement Philo Pocket
                       if (!hasFullAccess && !isPlaceholder && isPhilo && !isConfort) ...[
                         const SizedBox(height: 24),
@@ -808,6 +819,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           );
                         },
                       ),
+                      ], // fin du bloc masqué pour les introductions de segment
                       
                       const SizedBox(height: 24),
                       
@@ -856,7 +868,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
     if (isConfort) {
       title = '👑 Philo Pocket • Palier Aristote (Confort & Excellence)';
-      subtitle = 'Cours 100% gratuit • Inclus : Mythes 3D, Bac Blanc, Mode Hors-ligne & Aleckse 150 req/j';
+      subtitle = 'Cours 100% gratuit • Inclus : Mythes 3D, Mode Hors-ligne & Aleckse 150 req/j';
       borderColor = const Color(0xFF6A4C93);
       bgColor = const Color(0xFF6A4C93).withValues(alpha: 0.12);
       icon = Icons.workspace_premium;
@@ -964,7 +976,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              '⭐ Vous profitez déjà du cours 100% gratuit, des TD résolus et de 40 requêtes IA/j avec Platon.\n\nPour débloquer l\'Excellence Baccalauréat (Mythes 3D immersifs, Annales et Sujets de Bac blanc corrigés, ateliers pratiques, dialogue direct avec les philosophes, mode 100% hors-ligne et 150 requêtes IA/j), passez au Palier Aristote :',
+              '⭐ Vous profitez déjà du cours 100% gratuit, des TD résolus et de 40 requêtes IA/j avec Platon.\n\nPour débloquer l\'Excellence Baccalauréat (Mythes 3D immersifs, ateliers pratiques, dialogue direct avec les philosophes, mode 100% hors-ligne et 150 requêtes IA/j), passez au Palier Aristote :',
               style: TextStyle(fontSize: 13, color: AppColors.textDark, height: 1.45),
             ),
             const SizedBox(height: 16),
@@ -1050,7 +1062,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
           ),
           const SizedBox(height: 8),
           const Text(
-            'Le cours et la trace écrite officielle ci-dessus sont 100% gratuits pour tous les élèves. Pour vous entraîner activement avec les Travaux Dirigés (TD) résolus, les quiz illimités, les Mythes 3D ou le Bac blanc, découvrez nos formules d\'accompagnement :',
+            'Le cours et la trace écrite officielle ci-dessus sont 100% gratuits pour tous les élèves. Pour vous entraîner activement avec les Travaux Dirigés (TD) résolus, les quiz illimités ou les Mythes 3D, découvrez nos formules d\'accompagnement :',
             style: TextStyle(fontSize: 12.5, color: Colors.black87, height: 1.4),
           ),
           const SizedBox(height: 16),
@@ -1182,7 +1194,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 _buildOfferBullet('🌌 Mythes philosophiques immersifs en 3D (Allégorie de la caverne de Platon...)'),
                 _buildOfferBullet('🎭 TP et Ateliers pratiques de réflexion philosophique'),
                 _buildOfferBullet('💬 Dialogue direct avec les grands philosophes (Agents IA auteurs)'),
-                _buildOfferBullet('🏆 Sujets et Annales de Bac blanc entièrement corrigés et commentés'),
+                _buildOfferBullet('🏆 Sujets et Annales officiels commentés'),
                 _buildOfferBullet('⚡ Mode 100% Hors-ligne (téléchargement pour réviser sans connexion Internet)'),
                 _buildOfferBullet('🤖 Correction personnalisée des dissertations par ALECKSE Grand Confort (150 requêtes / jour)'),
                 const SizedBox(height: 12),
@@ -1366,7 +1378,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Palier Aristote (Confort & Bac)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF6A4C93))),
-                        Text('Tout Platon + Mythes 3D + Bac Blanc corrigé + Hors-ligne + IA (150 req/j)', style: TextStyle(fontSize: 11.5, color: Colors.black87)),
+                        Text('Tout Platon + Mythes 3D + Hors-ligne + IA (150 req/j)', style: TextStyle(fontSize: 11.5, color: Colors.black87)),
                       ],
                     ),
                   ),

@@ -59,7 +59,7 @@ class ProgressiveUpgradeRecommendation {
       highlights: const [
         'Plafond maximal Aleckse avancé & corrections de dissertations',
         'Mythes philosophiques 2.5D/3D, Labo TP et Agora des 58 Philosophes',
-        'Annales et sujets de Bac blanc corrigés intégralement',
+        'Ateliers pratiques & philosophie interactive',
         'Mode hors-ligne complet pour réviser partout',
       ],
     );

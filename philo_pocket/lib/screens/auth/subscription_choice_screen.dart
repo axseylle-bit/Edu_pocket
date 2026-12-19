@@ -391,7 +391,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       'Mythes philosophiques en 3D (1ère)',
       'TP & Labo Philo-Sciences (Tle)',
       'Chat des Philosophes · L’Agora des 58 auteurs',
-      'Bac blanc corrigé par ALECKSE avancé (150 requêtes / jour)',
+      'ALECKSE avancé (150 requêtes / jour)',
       'Mode hors ligne',
       'Académie EVA : Statut Maître & Badges d\'Excellence certifiés',
     ];

@@ -13,7 +13,7 @@ enum SubscriptionTier {
   ),
   confort(
     name: 'Aristote (Confort)',
-    description: 'TP, Bac Blanc & ALECKSE Avancé',
+    description: 'TP, Agora & ALECKSE Avancé',
     level: 3,
     dbValue: 'aristote',
   );
@@ -36,7 +36,7 @@ enum SubscriptionTier {
   bool get canAccessParentReport => level >= 2;
   bool get canAccessTP => level >= 3;
   bool get canAccessPhilosopherChat => canAccessTP;
-  bool get canAccessBacBlanc => level >= 3;
+  bool get canAccessBacBlanc => false;
   bool get canAccessOfflineMode => level >= 3;
 
   static SubscriptionTier fromDbValue(String? value) {

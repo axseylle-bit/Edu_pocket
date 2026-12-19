@@ -39,6 +39,7 @@ import '../../modules/teacher_onboarding/teacher_onboarding_wizard_screen.dart';
 import '../../modules/teacher_onboarding/teacher_validation_admin_screen.dart';
 import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
+import '../../modules/bac_blanc/bac_blanc_hub_screen.dart';
 import '../../screens/revision/rituel_du_soir_screen.dart';
 
 const Set<String> _publicRoutes = {
@@ -168,6 +169,10 @@ final GoRouter appRouter = GoRouter(
     );
   },
   routes: [
+    GoRoute(
+      path: '/bac-blanc',
+      builder: (context, state) => const BacBlancHubScreen(),
+    ),
     GoRoute(
       path: '/rituel-du-soir',
       builder: (context, state) => const RituelDuSoirScreen(),
