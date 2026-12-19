@@ -86,11 +86,21 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
 
   String _mapSubmissionError(Object error) {
     if (error is PostgrestException) {
-      if (error.code == '23505') {
+      final code = (error.code ?? '').trim();
+      if (code == '23505') {
         return 'Cette référence de transaction a déjà été soumise.';
       }
-      if (error.code == '42501') {
+      if (code == '42501') {
         return 'Demande refusée : vérifiez le numéro gabonais ou attendez la validation de vos demandes en cours (max 5 en attente).';
+      }
+      if (code == '23503') {
+        return 'Votre profil utilisateur n’est pas encore synchronisé (code 23503). Déconnectez-vous puis reconnectez-vous.';
+      }
+      if (code == '42P17') {
+        return 'Configuration serveur de paiement à mettre à jour (code 42P17).';
+      }
+      if (code.isNotEmpty) {
+        return 'Enregistrement refusé par le serveur (code $code). Réessayez ou signalez ce code.';
       }
     }
     if (error is StateError) {
