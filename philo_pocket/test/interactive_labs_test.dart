@@ -17,9 +17,9 @@ void main() {
   });
 
   group('Données & alignement IPN TP Interactifs', () {
-    test('contient les 3 TP pilotes complets (PC, Maths, SVT) avec source IPN',
+    test('contient les 7 TP confirmés IPN (PC, Maths, SVT) avec source IPN',
         () {
-      expect(kInteractiveLabsSeed, hasLength(3));
+      expect(kInteractiveLabsSeed, hasLength(7));
       final subjects = kInteractiveLabsSeed.map((l) => l.subject).toSet();
       expect(subjects, equals(LabSubject.values.toSet()));
 
@@ -41,6 +41,9 @@ void main() {
     test('détecte les progressions IPN manquantes sans inventer de TP', () {
       expect(hasConfirmedIpnProgression('3eme', LabSubject.physiqueChimie), isTrue);
       expect(hasConfirmedIpnProgression('2nde_s', LabSubject.svt), isTrue);
+      expect(hasConfirmedIpnProgression('1ere_s', LabSubject.maths), isTrue);
+      expect(hasConfirmedIpnProgression('tle_d', LabSubject.physiqueChimie), isTrue);
+      expect(hasConfirmedIpnProgression('tle_d', LabSubject.svt), isTrue);
       // Aucun document progression_tle_c/d.md en Maths dans assets/ipn/maths/
       expect(hasConfirmedIpnProgression('tle_c', LabSubject.maths), isFalse);
       expect(hasConfirmedIpnProgression('tle_d', LabSubject.maths), isFalse);

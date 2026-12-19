@@ -364,7 +364,7 @@ class _InteractiveLabsHubScreenState
           ),
           SizedBox(height: 4),
           Text(
-            'Sélectionne « 3ème » ou « Seconde S » pour tester les 3 TP pilotes confirmés IPN.',
+            'Sélectionne « 3ème », « Seconde S », « Première S & SI » ou « Terminale D » pour explorer les 7 TP confirmés IPN.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.2, color: AppColors.textMuted),
           ),
