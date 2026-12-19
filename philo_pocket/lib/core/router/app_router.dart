@@ -44,6 +44,12 @@ import '../../modules/teacher_onboarding/teacher_validation_admin_screen.dart';
 import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
 import '../../modules/bac_blanc/bac_blanc_hub_screen.dart';
+import '../../modules/scientific_stories/scientific_stories_hub_screen.dart';
+import '../../modules/scientific_stories/scientific_story_detail_screen.dart';
+import '../../modules/scientific_stories/scientific_story_model.dart';
+import '../../modules/history_stories/history_stories_hub_screen.dart';
+import '../../modules/history_stories/history_story_detail_screen.dart';
+import '../../modules/history_stories/history_story_model.dart';
 import '../../screens/revision/rituel_du_soir_screen.dart';
 
 const Set<String> _publicRoutes = {
@@ -176,6 +182,44 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/bac-blanc',
       builder: (context, state) => const BacBlancHubScreen(),
+    ),
+    GoRoute(
+      path: '/origines-inventions',
+      builder: (context, state) {
+        final rawSubject = state.uri.queryParameters['subject'];
+        final subject = (rawSubject != null && rawSubject.trim().isNotEmpty)
+            ? ScientificSubject.fromDbKey(rawSubject)
+            : null;
+        return ScientificStoriesHubScreen(initialSubject: subject);
+      },
+    ),
+    GoRoute(
+      path: '/origines-inventions/:slug',
+      builder: (context, state) {
+        final slug = state.pathParameters['slug'] ?? '';
+        return ScientificStoryDetailScreen(slug: slug);
+      },
+    ),
+    GoRoute(
+      path: '/voyages-histoire',
+      builder: (context, state) {
+        final rawPeriod = state.uri.queryParameters['period'];
+        final period = (rawPeriod != null && rawPeriod.trim().isNotEmpty)
+            ? HistoryPeriod.fromDbKey(rawPeriod)
+            : null;
+        final level = state.uri.queryParameters['level'];
+        return HistoryStoriesHubScreen(
+          initialPeriod: period,
+          initialLevel: (level != null && level.trim().isNotEmpty) ? level : null,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/voyages-histoire/:slug',
+      builder: (context, state) {
+        final slug = state.pathParameters['slug'] ?? '';
+        return HistoryStoryDetailScreen(slug: slug);
+      },
     ),
     GoRoute(
       path: '/rituel-du-soir',

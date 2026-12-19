@@ -76,6 +76,14 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
         children: [
           _buildHeader(discipline),
           const SizedBox(height: 20),
+          if (const {'science', 'maths', 'pc', 'svt'}.contains(discipline.id)) ...[
+            _buildScientificInventionsCard(context, discipline.id),
+            const SizedBox(height: 18),
+          ],
+          if (const {'economie', 'histoire_geo'}.contains(discipline.id)) ...[
+            _buildHistoryVoyagesCard(context),
+            const SizedBox(height: 18),
+          ],
           if (children.isNotEmpty) ...[
             const _SectionLabel('DISCIPLINES DE CET ESPACE'),
             const SizedBox(height: 10),
@@ -193,6 +201,153 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildScientificInventionsCard(
+    BuildContext context,
+    String disciplineId,
+  ) {
+    final subjectParam = switch (disciplineId) {
+      'maths' => '?subject=maths',
+      'pc' => '?subject=physique_chimie',
+      'svt' => '?subject=svt',
+      _ => '',
+    };
+    return InkWell(
+      key: const Key('open_scientific_inventions_card'),
+      borderRadius: BorderRadius.circular(20),
+      onTap: () => context.push('/origines-inventions$subjectParam'),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF1E56A0), Color(0xFF0F766E)],
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.poleSciences.withValues(alpha: 0.22),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Icon(
+                Icons.view_in_ar_rounded,
+                color: Colors.white,
+                size: 26,
+              ),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Origine des grandes inventions',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  SizedBox(height: 3),
+                  Text(
+                    '6 scènes 3D interactives · Maths, Physique-Chimie & SVT',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 11.8,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHistoryVoyagesCard(BuildContext context) {
+    return InkWell(
+      key: const Key('open_history_voyages_card'),
+      borderRadius: BorderRadius.circular(20),
+      onTap: () => context.push('/voyages-histoire'),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF8A5A2B), Color(0xFF1F7A54)],
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF8A5A2B).withValues(alpha: 0.22),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Icon(
+                Icons.museum_rounded,
+                color: Colors.white,
+                size: 26,
+              ),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Voyages dans l’Histoire',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  SizedBox(height: 3),
+                  Text(
+                    '9 dioramas 3D · Périodes, civilisations & XP (Histoire seule)',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 11.8,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+          ],
+        ),
       ),
     );
   }

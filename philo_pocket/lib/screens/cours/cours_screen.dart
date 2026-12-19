@@ -488,6 +488,10 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             _buildEconomyDisciplineTabs(),
           ] else ...[
             _buildScienceDisciplineTabs(),
+            if (_pole == 'science') ...[
+              const SizedBox(height: 12),
+              _buildScientificInventionsBanner(context),
+            ],
           ],
 
           if (!hasFullAccess) ...[
@@ -915,6 +919,59 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildScientificInventionsBanner(BuildContext context) {
+    final subjectParam = switch (_discipline) {
+      'maths' => '?subject=maths',
+      'pc' => '?subject=physique_chimie',
+      'svt' => '?subject=svt',
+      _ => '',
+    };
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: const Key('cours_scientific_inventions_banner'),
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => context.push('/origines-inventions$subjectParam'),
+        child: Ink(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF1E56A0), Color(0xFF0F766E)],
+            ),
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 22),
+              SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Origine des grandes inventions · 3D',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      'Fleming, Curie, Newton, Archimède & méningite',
+                      style: TextStyle(color: Colors.white70, fontSize: 11),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward_ios_rounded,
+                  color: Colors.white, size: 14),
+            ],
+          ),
+        ),
       ),
     );
   }
