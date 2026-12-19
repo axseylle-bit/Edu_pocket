@@ -59,9 +59,15 @@ class StudentState {
   bool get canAccessTD => hasFullAccess || effectiveTier.canAccessTD;
   bool get canAccessUnlimitedQuiz =>
       hasFullAccess || effectiveTier.canAccessUnlimitedQuiz;
+  bool get canAccessFlashcards =>
+      hasFullAccess || effectiveTier.canAccessFlashcards;
   bool get canAccessParentReport =>
       hasFullAccess || effectiveTier.canAccessParentReport;
   bool get canAccessTP => hasFullAccess || effectiveTier.canAccessTP;
+  bool get canAccessAdvancedQcm =>
+      hasFullAccess || effectiveTier.canAccessAdvancedQcm;
+  int get philoQuizQuestionCount =>
+      hasFullAccess ? 9 : effectiveTier.philoQuizQuestionCount;
   bool get canAccessPhilosopherChat =>
       hasFullAccess || effectiveTier.canAccessPhilosopherChat;
   bool get canAccessBacBlanc => hasFullAccess || effectiveTier.canAccessBacBlanc;

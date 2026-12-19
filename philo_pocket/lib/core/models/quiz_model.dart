@@ -1,4 +1,6 @@
+import '../data/philo_culture_generale_questions.dart';
 import '../data/quiz_catalog.dart';
+import 'student_level.dart';
 export '../data/quiz_catalog.dart';
 
 class QuizQuestion {
@@ -155,6 +157,29 @@ class QuizModelService {
 
     // 1. Détection prioritaire Philosophie (notions conceptuelles, auteurs & thèmes)
     if (t.contains('philo') ||
+        (t.contains('math') && (t.contains('réalité') || t.contains('realite'))) ||
+        t.contains('épreuve orale') ||
+        t.contains('epreuve orale') ||
+        t.contains('question au choix') ||
+        t.contains('étude de l\'œuvre') ||
+        t.contains('étude d\'une œuvre') ||
+        t.contains('étude intégrale') ||
+        t.contains('étude partielle') ||
+        t.contains('révisions générales') ||
+        t.contains('revisions generales') ||
+        t.contains('évaluation type bac') ||
+        t.contains('evaluation type bac') ||
+        t.contains('renforcement des acquis méthodologiques') ||
+        t.trim() == 'le beau' ||
+        t.trim() == 'le bien' ||
+        t.trim() == "l'histoire" ||
+        t.trim() == 'l’histoire' ||
+        t.contains('la théorie') ||
+        t.contains('la theorie') ||
+        t.contains('expérimentation') ||
+        t.contains('experimentation') ||
+        t.contains('la logique') ||
+        t.trim() == 'logique' ||
         t.contains('conscience') ||
         t.contains('inconscient') ||
         t.contains('morale') ||
@@ -369,6 +394,8 @@ class QuizModelService {
         .replaceAll(RegExp(r'[ôö]'), 'o')
         .replaceAll(RegExp(r'[ûüù]'), 'u')
         .replaceAll(RegExp(r'[ç]'), 'c')
+        .replaceAll('œ', 'oe')
+        .replaceAll('æ', 'ae')
         .replaceAll(RegExp(r'[^a-z0-9]'), ' ')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
@@ -464,6 +491,24 @@ class QuizModelService {
           return quizzesByNotion['Les trois états de la matière'] ?? defaultPCQuestions;
         }
       } else if (effectiveDiscipline == 'philo') {
+        if (normNotion.contains('mathematique') && normNotion.contains('realite')) {
+          return quizzesByNotion['Mathématiques et réalité'] ?? defaultPhiloQuestions;
+        }
+        if (normNotion.contains('sujet texte') || normNotion.contains('commentaire de texte')) {
+          return quizzesByNotion['Le sujet-texte'] ?? defaultPhiloQuestions;
+        }
+        if (normNotion.contains('oeuvre') || normNotion.contains('controle de lecture')) {
+          return quizzesByNotion['Étude de l\'œuvre et contrôle de lecture'] ?? defaultPhiloQuestions;
+        }
+        if (normNotion.contains('epreuve orale') || normNotion.contains('question au choix') || normNotion.contains('oral du bac')) {
+          return quizzesByNotion['L\'épreuve orale au baccalauréat'] ?? defaultPhiloQuestions;
+        }
+        if (normNotion.contains('revision') || normNotion.contains('evaluation type bac') || normNotion.contains('renforcement des acquis')) {
+          return quizzesByNotion['Les révisions générales'] ?? defaultPhiloQuestions;
+        }
+        if (normNotion == 'le beau') {
+          return quizzesByNotion['Le beau'] ?? defaultPhiloQuestions;
+        }
         if (normNotion.contains('mythe') || normNotion.contains('rationalite')) {
           return quizzesByNotion['Genèse de la philosophie : du mythe à la rationalité'] ?? defaultPhiloQuestions;
         }
@@ -512,6 +557,9 @@ class QuizModelService {
         if (normNotion.contains('liberte')) {
           return quizzesByNotion['La liberté'] ?? defaultPhiloQuestions;
         }
+        if (normNotion == 'l etat' || normNotion == 'etat') {
+          return quizzesByNotion['L\'État'] ?? defaultPhiloQuestions;
+        }
         if (normNotion.contains('etat') || normNotion.contains('droit') || normNotion.contains('justice') || normNotion.contains('citoyennete') || normNotion.contains('violence')) {
           return quizzesByNotion['L\'État et le droit'] ?? defaultPhiloQuestions;
         }
@@ -522,7 +570,7 @@ class QuizModelService {
           return quizzesByNotion['Le sujet-citation'] ?? defaultPhiloQuestions;
         }
         if (normNotion.contains('dissertation') || normNotion.contains('sujet')) {
-          return quizzesByNotion['Méthodologie IPN : Le sujet-question (Dissertation)'] ?? defaultPhiloQuestions;
+          return quizzesByNotion['Le sujet-question'] ?? defaultPhiloQuestions;
         }
       }
     }
@@ -560,6 +608,46 @@ class QuizModelService {
         // sur la Philosophie par défaut.
         return const [];
     }
+  }
+
+  /// Retourne les questions adaptées à la formule de l'élève :
+  /// - Philosophie : Socrate = 5 Q · Platon = 7 Q (+2) · Aristote / Admin = 9 Q (+2).
+  ///   Complétées sans doublon par la banque de culture générale du segment.
+  /// - Autres disciplines : délègue intégralement à `getQuestionsForNotion`.
+  static List<QuizQuestion> getQuestionsForTier(
+    String? notion, {
+    String? discipline,
+    required SubscriptionTier tier,
+    bool hasFullAccess = false,
+  }) {
+    final effectiveDiscipline =
+        inferDiscipline(notion, explicitDiscipline: discipline);
+    final base = getQuestionsForNotion(notion, discipline: discipline);
+    if (effectiveDiscipline != 'philo') return base;
+
+    final targetCount = hasFullAccess ? 9 : tier.philoQuizQuestionCount;
+    final seen = <String>{};
+    final result = <QuizQuestion>[];
+
+    for (final q in base) {
+      final key = q.questionText.trim();
+      if (seen.add(key)) {
+        result.add(q);
+      }
+      if (result.length >= targetCount) return result;
+    }
+
+    final segmentKey = resolvePhiloSegmentForNotion(notion);
+    final extras = philoCultureGeneraleBySegment[segmentKey] ?? const [];
+    for (final q in extras) {
+      final key = q.questionText.trim();
+      if (seen.add(key)) {
+        result.add(q);
+      }
+      if (result.length >= targetCount) return result;
+    }
+
+    return result;
   }
 
   // --- QUESTIONS PAR DÉFAUT PAR DISCIPLINE ---

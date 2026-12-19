@@ -33,11 +33,17 @@ enum SubscriptionTier {
   bool get canAccessCitations => level >= 2;
   bool get canAccessTD => level >= 2;
   bool get canAccessUnlimitedQuiz => level >= 2;
+  bool get canAccessFlashcards => level >= 2;
   bool get canAccessParentReport => level >= 2;
   bool get canAccessTP => level >= 3;
+  bool get canAccessAdvancedQcm => level >= 3;
   bool get canAccessPhilosopherChat => canAccessTP;
   bool get canAccessBacBlanc => false;
   bool get canAccessOfflineMode => level >= 3;
+
+  /// Nombre de questions servies dans un Quiz de Philosophie selon la formule :
+  /// Socrate : 5 questions · Platon : 7 questions (+2) · Aristote : 9 questions (+2).
+  int get philoQuizQuestionCount => level >= 3 ? 9 : (level >= 2 ? 7 : 5);
 
   static SubscriptionTier fromDbValue(String? value) {
     final v = value?.toLowerCase().trim() ?? '';
@@ -55,7 +61,11 @@ enum SubscriptionTier {
         v.contains('vinci') ||
         v.contains('solo') ||
         v.contains('premium') ||
-        v.contains('technique_essentiel')) {
+        v.contains('technique_essentiel') ||
+        v.contains('pack_pole_') ||
+        v.contains('litteraire') ||
+        v.contains('eco') ||
+        v.contains('arts_sport')) {
       return SubscriptionTier.essentiel;
     }
     return SubscriptionTier.gratuit;
