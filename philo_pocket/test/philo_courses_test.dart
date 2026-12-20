@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:philo_pocket/core/models/programmes_officiels.dart';
+import 'package:philo_pocket/core/models/quiz_model.dart';
 import 'package:philo_pocket/core/services/course_asset_registry.dart';
 
 void main() {
@@ -153,6 +156,251 @@ void main() {
       final notionsPremT1 =
           ProgrammeOfficiel.getPhilosophiePremiereNotions(1, serie: 'A');
       expect(notionsPremT1, isNotEmpty);
+    });
+
+    test('every philosophy notion across all series resolves strictly without Series A leakage', () {
+      const series = ['A', 'B', 'CD', 'SI', 'STMG', 'PRO'];
+      final reachedAssets = <String>{};
+      final missing = <String>[];
+      final leakedToDraft = <String>[];
+
+      for (final serie in series) {
+        for (var t = 1; t <= 3; t++) {
+          for (final entry in [
+            ('1ere', ProgrammeOfficiel.getPhilosophiePremiereNotions(t, serie: serie)),
+            ('Tle', ProgrammeOfficiel.getPhilosophieTerminaleNotions(t, serie: serie)),
+          ]) {
+            final niveau = entry.$1;
+            final map = entry.$2;
+            for (final notions in map.values) {
+              for (final notion in notions) {
+                final expectedDraft = CourseAssetRegistry.isPhiloToDraft(
+                  notion,
+                  niveau: niveau,
+                  serie: serie,
+                );
+                final path = CourseAssetRegistry.resolveAssetPath(
+                  notion,
+                  niveau: niveau,
+                  discipline: 'philo',
+                  serie: serie,
+                );
+                if (expectedDraft) {
+                  if (path != CourseAssetRegistry.placeholder) {
+                    leakedToDraft.add('$niveau $serie T$t: $notion -> $path');
+                  }
+                } else {
+                  if (path == CourseAssetRegistry.placeholder ||
+                      !File(path).existsSync()) {
+                    missing.add('$niveau $serie T$t: $notion -> $path');
+                  } else {
+                    reachedAssets.add(path.replaceAll('\\', '/'));
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      expect(leakedToDraft, isEmpty,
+          reason: 'to_draft notions/intros leaked Series A content: $leakedToDraft');
+      expect(missing, isEmpty, reason: 'Unresolved published notions: $missing');
+
+      // Vérifications ciblées : chaque notion autonome et chaque intro de série
+      // résout vers son fichier dédié (zéro fuite de la série A)
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'La sorcellerie',
+          niveau: '1ere',
+          discipline: 'philo',
+          serie: 'S',
+        ),
+        equals('assets/courses/la_sorcellerie.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'Introduction au segment : Croyance et Savoir',
+          niveau: '1ere',
+          discipline: 'philo',
+          serie: 'S',
+        ),
+        equals('assets/courses/croyance_et_savoir_1ere_s.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'Introduction au segment : Philosophie',
+          niveau: '1ere',
+          discipline: 'philo',
+          serie: 'STMG',
+        ),
+        equals('assets/courses/philosophie_1ere_stmg.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'Introduction au segment : Culture et Civilisation',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'CD',
+        ),
+        equals('assets/courses/culture_et_civilisation_tle_cd_si.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'La technique',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'CD',
+        ),
+        equals('assets/courses/la_technique.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'L\'art',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'STMG',
+        ),
+        equals('assets/courses/l_art.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'Les échanges',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'STMG',
+        ),
+        equals('assets/courses/les_echanges.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'La conscience',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'STMG',
+        ),
+        equals('assets/courses/la_conscience.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'Le temps',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'PRO',
+        ),
+        equals('assets/courses/le_temps.md'),
+      );
+      expect(
+        CourseAssetRegistry.resolveAssetPath(
+          'La mémoire',
+          niveau: 'Tle',
+          discipline: 'philo',
+          serie: 'PRO',
+        ),
+        equals('assets/courses/la_memoire.md'),
+      );
+      expect(CourseAssetRegistry.philoToDraftStandaloneNotions, isEmpty);
+
+      final courseDir = Directory('assets/courses');
+      final orphans = courseDir
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.path.replaceAll('\\', '/'))
+          .where((p) => p.endsWith('.md') && !p.endsWith('/placeholder.md'))
+          .where((p) => !reachedAssets.contains(p))
+          .toList()
+        ..sort();
+
+      expect(orphans, isEmpty, reason: 'Orphan course files: $orphans');
+    });
+
+    test('philosophy quizzes have no duplicate questions and route every notion without collision', () {
+      // Collect philosophy quiz keys strictly (between Genèse and Le bonheur)
+      final seenQuestions = <String, String>{};
+      final duplicates = <String>[];
+      var inPhiloSection = false;
+
+      for (final entry in quizzesByNotion.entries) {
+        if (entry.key == 'Genèse de la philosophie : du mythe à la rationalité') {
+          inPhiloSection = true;
+        }
+        if (entry.key == 'Les trois états de la matière') {
+          inPhiloSection = false;
+        }
+        if (!inPhiloSection) continue;
+
+        for (final q in entry.value) {
+          final normalizedQ = q.questionText.trim();
+          if (seenQuestions.containsKey(normalizedQ)) {
+            duplicates.add('${seenQuestions[normalizedQ]} == ${entry.key}: $normalizedQ');
+          } else {
+            seenQuestions[normalizedQ] = entry.key;
+          }
+        }
+      }
+
+      expect(duplicates, isEmpty, reason: 'Duplicate philo quiz questions: $duplicates');
+
+      // Every non-intro notion across all series resolves to a non-default dedicated quiz
+      const series = ['A', 'B', 'CD', 'SI', 'STMG', 'PRO'];
+      final fallbackNotions = <String>[];
+      for (final serie in series) {
+        for (var t = 1; t <= 3; t++) {
+          for (final map in [
+            ProgrammeOfficiel.getPhilosophiePremiereNotions(t, serie: serie),
+            ProgrammeOfficiel.getPhilosophieTerminaleNotions(t, serie: serie),
+          ]) {
+            for (final notions in map.values) {
+              for (final notion in notions) {
+                final lower = notion.toLowerCase();
+                if (lower.startsWith('introduction au segment') ||
+                    lower.startsWith('introduction générale') ||
+                    CourseAssetRegistry.philoToDraftStandaloneNotions
+                        .contains(lower)) {
+                  continue;
+                }
+                final qs = QuizModelService.getQuestionsForNotion(
+                  notion,
+                  discipline: 'philo',
+                );
+                if (qs.isEmpty ||
+                    identical(qs, QuizModelService.defaultPhiloQuestions)) {
+                  fallbackNotions.add(notion);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      expect(fallbackNotions, isEmpty,
+          reason: 'Notions falling back to defaultPhiloQuestions: $fallbackNotions');
+
+      // Anti-collision checks
+      expect(
+        QuizModelService.getQuestionsForNotion('Mathématiques et réalité',
+            discipline: 'philo'),
+        isNot(equals(QuizModelService.getQuestionsForNotion(
+            'Le rêve et la réalité',
+            discipline: 'philo'))),
+      );
+      expect(
+        QuizModelService.inferDiscipline('Mathématiques et réalité'),
+        equals('philo'),
+      );
+      expect(
+        QuizModelService.getQuestionsForNotion('Le sujet-texte',
+            discipline: 'philo'),
+        isNot(equals(QuizModelService.getQuestionsForNotion(
+            'Le sujet-question',
+            discipline: 'philo'))),
+      );
+      expect(
+        QuizModelService.getQuestionsForNotion('L\'État', discipline: 'philo'),
+        isNot(equals(QuizModelService.getQuestionsForNotion(
+            'L\'État et le droit',
+            discipline: 'philo'))),
+      );
     });
   });
 }

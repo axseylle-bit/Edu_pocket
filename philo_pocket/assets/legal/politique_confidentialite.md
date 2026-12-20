@@ -1,56 +1,60 @@
 # POLITIQUE DE CONFIDENTIALITÉ ET DE PROTECTION DE LA VIE PRIVÉE (APDPVP & GOOGLE PLAY)
 
 **PLATEFORME ÉDUCATIVE : EDUPOCKET GABON**  
-*Dernière mise à jour : 27 Novembre 2026*  
+*Dernière mise à jour : 19 Décembre 2026*  
 *Conforme à la Loi n° 001/2011 modifiée par la Loi n° 025/2023 du 9 juillet 2023 portant protection des données à caractère personnel en République Gabonaise (APDPVP), à la Loi n° 025/2021 sur les transactions électroniques, et aux exigences Google Play / Apple relatives aux applications destinées aux mineurs et aux familles.*
 
 ---
 
 ### PRÉAMBULE ET ENGAGEMENT D'EDUPOCKET
 
-La société / entité éditrice d'**EduPocket Gabon** (ci-après désignée **« EduPocket »**, **« Nous »** ou le **« Responsable de Traitement »**) accorde une priorité absolue à la sécurité, à la confidentialité et à la protection des données personnelles de ses utilisateurs, particulièrement des **élèves mineurs scolarisés dès la classe de 6e (collège, lycée général et enseignement technique/professionnel)** ainsi que de leurs parents ou tuteurs légaux.
+L'entité éditrice d'**EduPocket Gabon** (ci-après **« EduPocket »**, **« Nous »** ou le **« Responsable de Traitement »**) accorde une priorité absolue à la sécurité, à la confidentialité et à la minimisation des données personnelles de ses utilisateurs, en particulier des **élèves mineurs scolarisés dès la classe de 6e (collège, lycée général et enseignement technique/professionnel)**, des candidats libres, de leurs parents ou tuteurs légaux et des enseignants partenaires.
 
-La présente Politique de Confidentialité a pour objet d'informer en toute transparence les élèves, les parents, les enseignants partenaires et les autorités de contrôle (notamment l'**Autorité pour la Protection des Données à Caractère Personnel et de la Vie Privée - APDPVP**) de la manière dont les données sont collectées, traitées, hébergées et protégées.
+La présente Politique de Confidentialité informe en toute transparence les utilisateurs et l'**Autorité pour la Protection des Données à Caractère Personnel et de la Vie Privée (APDPVP)** de la nature exacte des données collectées, de leurs finalités, de leur durée de conservation et des droits garantis à chacun.
 
 ---
 
 ### ARTICLE 1 : IDENTITÉ DU RESPONSABLE DU TRAITEMENT
 
-* **Nom de l'application** : EDUPOCKET GABON (anciennement PhiloPocket, élargi à toutes les disciplines du secondaire général et technique)
+* **Nom de l'application** : EDUPOCKET GABON (incluant la branche spécialisée PhiloPocket)
+* **Nature du service** : Plateforme éducative privée et indépendante (non affiliée au Ministère de l'Éducation Nationale ni à l'IPN)
 * **Éditeur / Responsable du traitement** : Direction EduPocket Gabon
-* **Siège social & Représentation** : Libreville, République Gabonaise
-* **Délégué à la Protection des Données (DPO / Référent APDPVP)** : axseylle@gmail.com
-* **Contact Assistance / Réclamations** : axseylle@gmail.com — WhatsApp : +241 77 14 19 12
-* **Autorité nationale de tutelle** : Autorité pour la Protection des Données à Caractère Personnel et de la Vie Privée (APDPVP Gabon), Haut de Gué-Gué, Libreville.
+* **Siège social & Localisation** : Libreville, République Gabonaise
+* **Référent Protection des Données (DPO / Contact APDPVP)** : axseylle@gmail.com
+* **Contact Assistance & Exercice des droits** : axseylle@gmail.com — WhatsApp : +241 77 14 19 12
+* **Autorité nationale de contrôle** : Autorité pour la Protection des Données à Caractère Personnel et de la Vie Privée (APDPVP Gabon), Haut de Gué-Gué, Libreville.
 
 ---
 
 ### ARTICLE 2 : PROTECTION RENFORCÉE DES ÉLÈVES MINEURS (DÈS LA CLASSE DE 6e)
 
-*(Conformément aux Articles 190 et 195 à 199 de la Loi n° 025/2023 du 9 juillet 2023 et à la politique Famille de Google Play)*
+*(Conformément aux Articles 190 et 195 à 199 de la Loi n° 025/2023 du 9 juillet 2023 et à la Politique Familles de Google Play)*
 
-2.1. **Âge des Utilisateurs et Autorité Parentale**  
-L'application EduPocket s'adresse aux élèves scolarisés du collège au lycée (âgés de 10 à 18 ans et plus). Pour tout élève mineur (âgé de moins de 18 ans au Gabon) :
-* L'inscription et l'accès aux services payants nécessitent **le consentement préalable et explicite des parents ou du titulaire de l'autorité parentale**.
-* Un mécanisme de **« Compte Parent / Tuteur »** est intégré permettant à l'adulte responsable de valider le profil, de superviser les activités scolaires et de gérer les abonnements.
+2.1. **Autorité Parentale et Supervision Familiale**  
+Pour tout élève mineur (âgé de moins de 18 ans en République Gabonaise) :
+* L'inscription et toute souscription à une formule payante ou à un Pass Examen Blanc requièrent **le consentement préalable des parents ou du représentant légal**.
+* Un dispositif de **Code de liaison Parent** permet au parent ou tuteur de rattacher son propre compte à celui de son enfant afin de superviser ses révisions, ses bilans hebdomadaires et ses abonnements.
 
-2.2. **Protection contre le Profilage et Encadrement Publicitaire** *(Art. 193 de la Loi 025/2023 et Règles Famille Google Play)*  
-EduPocket garantit que :
-* **Interdiction Absolue du Profilage Comportemental** : Aucune donnée d'élève ou de mineur ne fait l'objet d'un traçage publicitaire intrusif ou de revente à des régies publicitaires externes ou courtiers en données (*data brokers*).
-* **Application Actuellement 100 % Sans Publicité (Conformité Google Play Familles)** : À ce jour, l'application EduPocket n'intègre **aucun SDK publicitaire tiers** et n'affiche **aucune publicité**, y compris sur le palier gratuit. Si des partenariats éducatifs contextuels non profilés devaient être introduits ultérieurement sur le palier gratuit, ils respecteraient strictement la réglementation APDPVP et la politique Famille de Google Play (aucun traçage comportemental, aucun contenu inadapté aux mineurs), tandis que les paliers payants resteraient rigoureusement exempts de toute publicité (*Ad-Free*).
+2.2. **Cloisonnement de la Vie Privée des Élèves & Encadrement Publicitaire** *(Art. 193 de la Loi n° 025/2023)*  
+* **Séparation stricte Province publique / Ville & Établissement privés** : Afin d'empêcher toute localisation précise d'un mineur par d'autres utilisateurs, seule la **province** choisie par l'élève peut apparaître dans le Foyer d'entraide. La **ville** et le **nom de l'établissement scolaire** sont facultatifs et restent **strictement privés** (jamais affichés publiquement).
+* **Absence de messagerie privée entre élèves** : L'application ne comporte aucun chat privé inter-élèves. Le Foyer d'entraide n'ouvre que sur des créneaux de 30 minutes et bloque automatiquement tout échange de numéro de téléphone, réseau social, lien ou adresse.
+* **Interdiction absolue du profilage publicitaire** : Aucune donnée d'élève n'est vendue, louée ou cédée à des régies publicitaires ou courtiers en données (*data brokers*).
+* **Application actuellement 100 % sans publicité** : EduPocket n'intègre **aucun SDK publicitaire tiers** et n'affiche aucune publicité, y compris sur l'accès gratuit. Toute formule payante est garantie durablement **100 % sans publicité (*Ad-Free*)**.
 
 ---
 
-### ARTICLE 3 : DONNÉES PERSONNELLES COLLECTÉES ET FINALITÉS DU TRAITEMENT
+### ARTICLE 3 : REGISTRE DES DONNÉES COLLECTÉES ET FINALITÉS DU TRAITEMENT
 
-Conformément au principe de minimisation des données, EduPocket ne collecte que les informations strictement nécessaires à la fourniture de son service éducatif.
+Conformément au principe de minimisation, EduPocket ne traite que les données strictement nécessaires au fonctionnement pédagogique et sécuritaire de chaque module :
 
-| Catégorie d'Utilisateur | Données Collectées | Finalité Légitime du Traitement | Base Légale (Loi APDPVP) |
+| Catégorie / Module | Données Collectées | Finalité Légitime du Traitement | Base Légale (Loi APDPVP) |
 | :--- | :--- | :--- | :--- |
-| **Élève ou Candidat Libre (Collégien / Lycéen)** | * Nom, prénom(s) (ou nom d'utilisateur)<br>* Niveau ou classe préparée (6e à Tle, CAP/CET 4e)<br>* Établissement scolaire ou statut « Candidat Libre / Prépa »<br>* Série / Spécialité (A, B, C, D, STI, STL, STMG)<br>* Progression, scores aux QCM et chapitres consultés | Fourniture personnalisée des cours, adaptation du syllabus officiel IPN/DGEC, calcul des statistiques d'apprentissage. | Exécution du contrat de service & Intérêt légitime éducatif |
-| **Parent / Tuteur Légal** | * Nom, prénom(s) du parent ou tuteur<br>* Numéro de téléphone portable (Airtel ou Moov)<br>* Adresse email de notification (facultative) | Gestion du compte famille, supervision parentale, réceptions des alertes de progression, facturation sécurisée. | Consentement exprès et exécution contractuelle |
-| **Paiements Mobile Money** | * Numéro de transaction opérateur (ID Transaction)<br>* Montant et palier souscrit<br>* Horodatage de l'opération | Validation et activation de l'accès payant, prévention des fraudes, comptabilité légale. *(Aucun code PIN n'est collecté)* | Obligation légale et contractuelle (Réglementation CEMAC / COBAC) |
-| **Enseignant Partenaire** | * Nom, prénom, civilité<br>* Numéro de téléphone / Compte Mobile Money de versement<br>* Diplôme le plus élevé ou certification d'enseignement<br>* Matière enseignée et niveau d'expertise<br>* Contrat de partenariat signé | Gestion contractuelle, reversement des royalties (70/50), validation pédagogique des cours et fiches. | Exécution du contrat de partenariat & Ordonnance n° 0011/PR/2024 |
+| **Compte Élève ou Candidat Libre** | * Prénom / nom (ou pseudonyme)<br>* Identifiant de connexion : e-mail, numéro mobile gabonais (converti en identifiant interne sans SMS) ou matricule généré `EP-26-XXXX`<br>* Classe, voie, série ou filière (6e à Tle, CET/CAP, STI/STL/STMG)<br>* **Province** (visible au Foyer) ; **ville & établissement** (optionnels et strictement privés)<br>* Cours lus, scores Quiz/QCM, Crédits EVA, Rang & Pavillon du Campus, Code de liaison Parent | Adaptation des cours aux programmes officiels IPN, sauvegarde multi-appareils de la progression, émulation non punitive du Campus Virtuel et liaison parentale. | Exécution du contrat de service & consentement parental pour les mineurs |
+| **Foyer d'Entraide (Échanges éphémères)** | * Prénom public et province<br>* Phrases guidées ou messages courts scolaires (140 caractères max) contrôlés par filtre serveur anti-injures et anti-coordonnées personnelles | Émulation collective encadrée sur créneaux horaires (18h30–19h00 Collège ; 19h00–19h30 Lycée) et protection des mineurs. | Intérêt légitime éducatif & sécurité des mineurs *(purge sous 24 h)* |
+| **Examens Blancs Simulés (Bac / BEPC Blanc)** | * Session, série et matières facultatives<br>* **Numéro de table virtuel** et **code d'anonymat**<br>* Texte de la copie, nombre de mots, horodatage<br>* Compteurs techniques d'intégrité durant l'épreuve uniquement (nombre de sorties de l'écran d'examen et indicateur de copier-coller)<br>* Pré-note IA, note finale, appréciation et résultat simulé | Organisation d'épreuves blanches équitables, **correction anonymisée** (le correcteur ne voit pas l'identité de l'élève), prévention de la triche et édition du relevé pédagogique. | Exécution du Pass Examen Blanc souscrit |
+| **Compte Parent / Tuteur Légal** | * Nom, prénom, numéro de téléphone ou e-mail<br>* Liaison chiffrée au compte enfant via le Code de liaison Parent | Supervision parentale de l'assiduité, consultation des bilans de progression et gestion des formules familiales. | Consentement exprès & autorité parentale |
+| **Paiements Mobile Money** | * Opérateur (Airtel Money / Moov Money)<br>* Numéro émetteur, référence de transaction opérateur, montant, formule/Pass visé, jeton d'idempotence et horodatages *(aucun code PIN n'est jamais demandé ni collecté)* | Vérification de concordance du paiement, activation sécurisée de l'abonnement ou du Pass Examen Blanc, lutte contre la fraude et obligations comptables. | Exécution contractuelle & obligations légales CEMAC / OHADA |
+| **Enseignant Partenaire & Contributeur** | * Identité, date de naissance, nationalité, pays/ville, WhatsApp, e-mail, établissement/académie, disciplines, classes et expérience<br>* **Flux A (Fonctionnaire)** : matricule Fonction Publique (et arrêté facultatif)<br>* **Flux B (Contractuel, Privé, Étranger)** : copies chiffrées privées du diplôme, justificatif d'exercice et pièce d'identité/passeport + empreinte SHA-256<br>* **Signature électronique** des 5 clauses éthiques (nom saisi, tracé, horodatage, empreinte SHA-256)<br>* Compte Mobile Money de versement et statistiques de lecture / mentions « Utile » | Vérification d'habilitation et de moralité pour la protection des élèves, attribution nominative des certifications et contributions modulaires (*Focus, Méthode, Analyse de texte*), correction d'examens blancs et versement des rémunérations ou primes d'impact contractuelles. | Exécution du contrat de partenariat, protection des mineurs & Ordonnance n° 0011/PR/2024 |
 
 ---
 
@@ -58,94 +62,78 @@ Conformément au principe de minimisation des données, EduPocket ne collecte qu
 
 *(Conformément aux Articles 175 à 178 de la Loi n° 025/2023 relatifs à l'éthique de l'IA et aux traitements automatisés)*
 
-Le tuteur virtuel intelligent **ALECKSE IA** est conçu pour assister l'élève dans la compréhension de ses cours, de ses exercices et de ses dissertations méthodologiques.
+4.1. **Confidentialité dès la Conception (*Privacy by Design*)**  
+* Lors des échanges avec **ALECKSE IA** (questions de cours, Rituel du soir, Agora des Philosophes ou pré-évaluation méthodologique d'une copie d'examen blanc), **aucune donnée nominative directe** (nom de famille, numéro de téléphone, adresse e-mail, matricule ou établissement) n'est transmise au moteur d'intelligence artificielle.
+* Seuls l'énoncé pédagogique, la réponse scolaire à analyser et le niveau d'études sont traités.
 
-4.1. **Principe de Confidentialité Dès la Conception (*Privacy by Design*)**  
-* Lorsque l'élève pose une question à ALECKSE IA, **aucune donnée nominative d'identification (ni nom de famille, ni numéro de téléphone, ni adresse personnelle)** n'est transmise aux serveurs de traitement de l'IA.
-* Seul le contenu méthodologique de la question scolaire (ex. : *"Comment démontrer le théorème de Pythagore ?"*, *"Aide-moi à comprendre le concept d'aliénation selon Marx"*, ou *"Explique-moi le fonctionnement d'un moteur asynchrone en STI"*) ainsi que le niveau de classe sont traités.
+4.2. **Gestion Équitable des Quotas Techniques**  
+Un compteur journalier interne (`ai_usage_daily`), strictement isolé et inaccessible aux tiers, comptabilise uniquement le nombre quotidien de requêtes (5 / 40 / 150 selon la formule) afin d'appliquer les plafonds de service sans aucun profilage comportemental.
 
-4.2. **Supervision Humaine et Non-Substitution**  
-* L'IA scolaire ne prend aucune décision automatique susceptible d'affecter le statut scolaire ou l'orientation officielle de l'élève.
-* L'élève et le parent disposent d'un droit d'explication et peuvent à tout moment solliciter une intervention humaine auprès d'un enseignant ou de l'équipe support.
+4.3. **Supervision Humaine Garantie**  
+* ALECKSE IA n'adopte aucune décision administrative ou officielle.
+* Dans le module d'Examens Blancs, la note indicative proposée par ALECKSE IA fait l'objet d'une **revue et validation humaine par un enseignant habilité** avant délibération du relevé simulé.
 
 ---
 
 ### ARTICLE 5 : DESTINATAIRES DES DONNÉES ET SOUS-TRAITANTS TECHNIQUES
 
-Les données collectées par EduPocket sont traitées en toute confidentialité. Elles sont transmises uniquement aux prestataires techniques indispensables au fonctionnement du service :
+Les données sont strictement réservées au fonctionnement d'EduPocket et ne sont accessibles qu'aux destinataires habilités suivants :
 
-1. **Opérateurs de Téléphonie Mobile & Paiement Électronique** :
-   * **Airtel Gabon** (*Airtel Money*) et **Moov Africa Gabon** (*Moov Money*) : pour le traitement sécurisé et direct des ordres de débit initiés par l'utilisateur.
-2. **Infrastructure Cloud et Base de Données Sécurisée** :
-   * **Supabase Inc. / Cloud Sécurisé** : hébergement chiffré des profils utilisateurs, des banques de questions et des tables de progression avec règles strictes de sécurité au niveau des lignes (*Row-Level Security - RLS*).
-3. **Prestataire d'Intelligence Artificielle Pédagogique (ALECKSE IA)** :
-   * **Google LLC (API Google Gemini)** : traitement sécurisé des requêtes pédagogiques anonymisées adressées au tuteur virtuel ALECKSE IA. Conformément au principe *Privacy by Design*, aucune donnée d'identité directe (nom, email, numéro de téléphone, matricule) n'est transmise à l'API Gemini.
-4. **Autorités Administratives et Judiciaires Gabonaises** :
-   * Uniquement sur réquisition judiciaire formelle émanant des tribunaux compétents de la République Gabonaise ou de l'APDPVP.
+1. **Infrastructure Cloud, Authentification & Stockage Chiffré** :
+   * **Supabase Inc.** : hébergement sécurisé de la base de données PostgreSQL protégée par *Row-Level Security (RLS)* et stockage privé chiffré des pièces justificatives du dossier Enseignant Partenaire (accessibles uniquement au déposant et aux administrateurs habilités à la vérification).
+2. **Moteur d'Intelligence Artificielle Pédagogique** :
+   * **Google LLC (API Google Gemini via fonctions serveur sécurisées)** : traitement exclusif des requêtes scolaires anonymisées adressées à ALECKSE IA.
+3. **Opérateurs Nationaux de Monnaie Électronique** :
+   * **Airtel Gabon (Airtel Money)** et **Moov Africa Gabon Telecom (Moov Money)** : vérification des références de paiement initiées par l'Utilisateur.
+4. **Autorités Légales et Judiciaires** :
+   * Uniquement sur réquisition légale formelle des juridictions compétentes de la République Gabonaise ou de l'APDPVP.
 
 ---
 
-### ARTICLE 6 : LIEU D'HÉBERGEMENT ET TRANSFERTS DE DONNÉES
+### ARTICLE 6 : HÉBERGEMENT, SÉCURITÉ ET TRANSFERTS ENCADRÉS
 
-6.1. **Conformité aux exigences de l'Article 138 de la Loi n° 025/2021**  
-Les archives des transactions commerciales et la traçabilité des opérations de paiement relatives aux utilisateurs gabonais sont conservées conformément à la législation sur les transactions électroniques.
-
-6.2. **Transferts Internationaux Encadrés**  
-Lorsque des sous-traitants techniques opèrent des serveurs cloud situés hors du territoire gabonais, EduPocket garantit que ces transferts font l'objet de garanties de protection équivalentes à celles prescrites par la Loi n° 001/2011 modifiée par la Loi n° 025/2023, avec chiffrement systématique des données en transit (protocole TLS/HTTPS) et au repos (chiffrement AES-256).
+* **Chiffrement systématique** : Toutes les communications entre l'application (mobile ou Web) et les serveurs sont chiffrées via **HTTPS / TLS 1.3**, et les données stockées bénéficient d'un chiffrement au repos (**AES-256**).
+* **Isolation stricte des accès (RLS & Anonymat)** : Les politiques *Row-Level Security* garantissent qu'un élève ou un parent n'accède qu'à son propre périmètre. Lors des corrections d'examens blancs, des vues anonymisées masquent l'identité de l'élève aux enseignants correcteurs.
+* **Intégrité cryptographique** : Les pièces justificatives et signatures des enseignants partenaires sont protégées par empreinte **SHA-256** empêchant toute altération.
+* Lorsque des serveurs cloud partenaires opèrent hors du territoire national, EduPocket veille au maintien d'un niveau de sécurité conforme aux standards exigés par la Loi n° 025/2023 et l'Article 138 de la Loi n° 025/2021.
 
 ---
 
 ### ARTICLE 7 : DURÉES DE CONSERVATION DES DONNÉES
 
-EduPocket ne conserve les données personnelles que pendant la durée strictement nécessaire aux finalités pour lesquelles elles ont été collectées :
-
-* **Données de compte et progression scolaire de l'élève** : Conservées pendant toute la durée de scolarité active de l'élève sur la plateforme, puis archivées pour une durée maximale de douze (12) mois après la fin de la dernière année scolaire d'utilisation, avant suppression définitive.
-* **Données de transactions et d'abonnements** : Conservées pendant la durée légale fiscale et comptable de trois (3) à cinq (5) ans conformément au droit commercial OHADA et à la réglementation bancaire CEMAC.
-* **Données des enseignants partenaires** : Conservées pendant toute la durée du contrat de partenariat et dix (10) ans au titre des obligations comptables et de propriété intellectuelle.
-* **Journaux de connexion technique (*Logs*)** : Conservés pour une durée n'excédant pas six (6) mois à des fins exclusives de sécurité informatique et de diagnostic de bugs.
-
----
-
-### ARTICLE 8 : MESURES DE SÉCURITÉ TECHNIQUES ET ORGANISATIONNELLES
-
-EduPocket met en œuvre un ensemble rigoureux de mesures de sécurité conformes aux standards de l'APDPVP :
-* **Cloisonnement RLS (*Row Level Security*)** : Chaque élève ou parent ne peut accéder qu'aux données strictement rattachées à son propre identifiant unique (*UUID*).
-* **Chiffrement de bout en bout** : Toutes les communications entre l'application mobile et les serveurs sont chiffrées selon les protocoles cryptographiques modernes (TLS 1.3 / HTTPS).
-* **Politique de mots de passe et d'authentification** : Authentification sécurisée empêchant toute intrusion non autorisée.
-* **Sauvegardes chiffrées régulières** : Prévention contre la perte accidentelle de données ou les pannes logicielles.
+* **Messages du Foyer d'Entraide** : Éphémères par conception et **purgés sous vingt-quatre (24) heures** maximum.
+* **Compte élève, progression scolaire et copies d'entraînement** : Conservés pendant la scolarité active sur la plateforme, puis archivés au maximum **douze (12) mois** après la dernière année scolaire d'activité avant suppression définitive (ou supprimés immédiatement sur demande de l'Utilisateur).
+* **Transactions Mobile Money et justificatifs comptables** : Conservés pendant la durée légale fiscale et commerciale de **trois (3) à cinq (5) ans** (normes OHADA / CEMAC).
+* **Dossiers d'habilitation, pièces justificatives et contrats signés des Enseignants Partenaires** : Conservés pendant la durée d'habilitation active, puis archivés selon les délais légaux applicables en matière contractuelle et de propriété intellectuelle (jusqu'à **dix (10) ans** pour les preuves de licence éditoriale ; suppression anticipée des pièces d'un dossier refusé sous **six (6) mois**).
+* **Journaux techniques de sécurité et compteurs journaliers IA** : Conservés au maximum **six (6) mois**.
 
 ---
 
-### ARTICLE 9 : DROITS DES UTILISATEURS (ÉLÈVES, PARENTS, ENSEIGNANTS)
+### ARTICLE 8 : DROITS DES UTILISATEURS (ÉLÈVES, PARENTS, ENSEIGNANTS)
 
-Conformément à la Loi n° 001/2011 modifiée par la Loi n° 025/2023, toute personne concernée dispose des droits suivants :
+Conformément à la Loi n° 001/2011 modifiée par la Loi n° 025/2023, chaque Utilisateur (ou son parent/tuteur légal) dispose des droits suivants :
+1. **Droit d'accès et d'information** sur les données le concernant ;
+2. **Droit de rectification** immédiate (classe, province, informations privées, dossier enseignant) ;
+3. **Droit à l'effacement (« Droit à l'oubli »)** et à la suppression complète du compte ;
+4. **Droit d'opposition et de limitation** pour motif légitime ;
+5. **Droit à la portabilité** de son historique de progression scolaire.
 
-1. **Droit d'accès et de communication** : Obtenir la confirmation que des données la concernant sont traitées et en recevoir une copie lisible.
-2. **Droit de rectification** : Exiger la correction immédiate de données inexactes, incomplètes ou obsolètes (ex. : changement d'établissement scolaire ou de classe).
-3. **Droit à l'effacement (« Droit à l'oubli »)** : Demander la suppression définitive de son compte et de ses données personnelles, sous réserve des obligations légales de conservation des factures.
-4. **Droit à la limitation et d'opposition** : S'opposer pour des motifs légitimes au traitement de certaines données ou en demander la limitation temporaire.
-5. **Droit à la portabilité** : Recevoir ses données de progression scolaire dans un format ouvert et structuré.
-
-#### Procédure d'exercice des droits :
-Pour exercer l'un de ces droits, l'Utilisateur ou son représentant légal peut :
-* Utiliser directement la fonction **« Supprimer mon compte »** intégrée dans l'application mobile EduPocket (**Onglet Profil > Supprimer mon compte**).
-* Adresser une demande par courrier électronique au DPO d'EduPocket : **axseylle@gmail.com** en joignant un justificatif d'identité légitime.
-* EduPocket s'engage à répondre à toute demande dans un délai maximum de **trente (30) jours ouvrés**.
+#### Comment exercer vos droits :
+* **Directement dans l'application** : via le bouton **« Supprimer mon compte et mes données »** situé tout en bas de l'écran **Mon profil**.
+* **Par courrier électronique au Référent APDPVP / DPO** : **axseylle@gmail.com** (réponse garantie sous **trente (30) jours ouvrés** maximum).
 
 ---
 
-### ARTICLE 10 : SAISINE DE L'AUTORITÉ DE CONTRÔLE (APDPVP GABON)
+### ARTICLE 9 : SAISINE DE L'AUTORITÉ DE CONTRÔLE (APDPVP GABON)
 
-Si l'Utilisateur estime, après avoir contacté l'équipe EduPocket, que ses droits sur ses données personnelles ne sont pas respectés, il dispose du droit légal d'introduire une réclamation ou de saisir directement l'autorité nationale compétente :
+En cas de difficulté non résolue auprès de notre équipe, tout Utilisateur dispose du droit d'introduire une réclamation auprès de l'autorité nationale compétente :
 
 > **Autorité pour la Protection des Données à Caractère Personnel et de la Vie Privée (APDPVP)**  
 > Siège : Haut de Gué-Gué, Libreville, République Gabonaise  
-> Site officiel : [https://apdpvp.ga](https://apdpvp.ga) *(ou adresse physique officielle)*  
-> Tél / Contact : Permanence institutionnelle APDPVP Libreville.
+> Site institutionnel : https://apdpvp.ga
 
 ---
 
-### ARTICLE 11 : MISES À JOUR DE LA POLITIQUE DE CONFIDENTIALITÉ
+### ARTICLE 10 : ÉVOLUTION DE LA POLITIQUE DE CONFIDENTIALITÉ
 
-EduPocket se réserve le droit de modifier la présente Politique de Confidentialité à tout moment pour refléter les évolutions légales, réglementaires ou technologiques.  
-En cas de modification substantielle (notamment concernant le traitement des données des mineurs ou l'usage de l'IA), une notification expresse sera transmise aux utilisateurs via l'application mobile ou par notification avant l'entrée en vigueur de la nouvelle version.
+Toute mise à jour substantielle de la présente Politique (notamment relative à la protection des mineurs, au Foyer d'entraide ou à l'usage d'ALECKSE IA) fait l'objet d'une mention de date actualisée et d'une information claire des utilisateurs au sein de l'application.

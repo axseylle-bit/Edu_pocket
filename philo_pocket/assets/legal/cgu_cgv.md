@@ -1,197 +1,225 @@
 # CONDITIONS GÉNÉRALES D'UTILISATION ET DE VENTE (CGU / CGV)
 
 **APPLICATION MOBILE & SERVICES ÉDUCATIFS : EDUPOCKET GABON**  
-*Dernière mise à jour : 27 Novembre 2026*  
-*Régies par les lois en vigueur en République Gabonaise, notamment la Loi n° 025/2021 sur les transactions électroniques, l'Ordonnance n° 0011/PR/2024 sur le droit d'auteur, la Loi n° 001/2011 modifiée par la Loi n° 025/2023 sur la protection des données personnelles, et la réglementation bancaire CEMAC/COBAC.*
+*Dernière mise à jour : 19 Décembre 2026*  
+*Régies par les lois en vigueur en République Gabonaise, notamment la Loi n° 025/2021 sur les transactions électroniques, l'Ordonnance n° 0011/PR/2024 sur le droit d'auteur, la Loi n° 001/2011 modifiée par la Loi n° 025/2023 sur la protection des données personnelles (APDPVP), et la réglementation bancaire CEMAC/COBAC.*
 
 ---
 
 ### PRÉAMBULE ET CHAMP D'APPLICATION
 
-Les présentes Conditions Générales d'Utilisation et de Vente (ci-après les **« CGU / CGV »**) constituent le contrat liant tout utilisateur (ci-après **« L'Utilisateur »**, qu'il soit élève, parent, tuteur légal ou enseignant partenaire) à la plateforme éducative numérique **EDUPOCKET GABON** (ci-après **« EduPocket »** ou **« La Plateforme »**).
+Les présentes Conditions Générales d'Utilisation et de Vente (ci-après les **« CGU / CGV »**) constituent le contrat liant tout utilisateur (ci-après **« L'Utilisateur »**, qu'il soit élève, candidat libre, parent, tuteur légal ou enseignant partenaire) à la plateforme éducative numérique **EDUPOCKET GABON** (ci-après **« EduPocket »** ou **« La Plateforme »**).
 
-Toute création de compte, tout accès aux cours, tout dépôt de contenus par un enseignant et toute souscription à une formule payante implique l'acceptation pleine, entière et sans réserve des présentes conditions.
-
----
-
-### ARTICLE 1 : DESCRIPTION DU SERVICE ET EXAMENS OFFICIELS PRÉPARÉS
-
-EduPocket est une application mobile d'accompagnement scolaire, d'entraînement interactif, de renforcement méthodologique et de préparation aux **examens et concours officiels organisés par le Ministère de l'Éducation Nationale de la République Gabonaise (DGEC / CGBT / IPN)**. Elle s'adresse à **tous les élèves et apprenants, qu'ils soient scolarisés dans un établissement ou candidats libres (cours du soir, prépas, candidatures individuelles)**.
-
-La plateforme structure ses cours et modules selon les cycles et niveaux scolaires suivants :
-
-1. **Cycle 1 : Collège de l'Enseignement Général (Classes de 6e, 5e, 4e, 3e)**  
-   * Préparation renforcée aux évaluations continues et à l'examen officiel du **BEPC (Brevet d'Études du Premier Cycle)**.
-2. **Cycle 2 : Lycée de l'Enseignement Général (Classes de 2nde, 1ère, Terminale)**  
-   * Séries littéraires, économiques et scientifiques : **Séries A1, A2, B, C, D**.  
-   * Préparation officielle aux épreuves du **Baccalauréat Général**.
-3. **Cycle 3 : Enseignement Technique et Professionnel (1er Cycle - Dès la classe de 4e)**  
-   * Collèges d'Enseignement Technique (**CET**) et centres de formation professionnelle.  
-   * Préparation officielle au **CAP (Certificat d'Aptitude Professionnelle)** industriel et commercial.
-4. **Cycle 4 : Enseignement Technologique, Industriel & Tertiaire (2nd Cycle - 2nde, 1ère, Terminale)**  
-   * Séries technologiques : **STI** (Génie Mécanique, Électrotechnique, Génie Civil), **STL** (Sciences et Technologies de Laboratoire), **STMG** (Sciences et Technologies du Management et de la Gestion).  
-   * Préparation officielle au **Baccalauréat Technologique, Brevet de Technicien (BT)** et examens de la Commission Générale du Baccalauréat Technologique (**CGBT**).
-5. **Le Tuteur Intelligent ALECKSE IA** : Assistant virtuel méthodologique fournissant des explications guidées, des démarches pas-à-pas et des indices conformes aux curricula officiels gabonais.
-
-> **Clause de Non-Affiliation Gouvernementale** : EduPocket Gabon est une initiative éducative **privée et indépendante**. L'application n'est ni éditée, ni affiliée, ni mandatée par le Ministère de l'Éducation Nationale de la République Gabonaise, l'IPN, la DGEC ou la CGBT. Les curricula et programmes officiels de référence restent la propriété exclusive de l'État Gabonais.
+Toute création de compte, tout accès aux cours ou aux espaces pédagogiques, tout dépôt de dossier ou de contribution par un enseignant et toute souscription à une formule payante ou à un Pass d'examen blanc implique l'acceptation pleine, entière et sans réserve des présentes conditions.
 
 ---
 
-### ARTICLE 2 : CATÉGORIES D'UTILISATEURS ET CONDITIONS D'ACCÈS
+### ARTICLE 1 : DESCRIPTION DU SERVICE, INDÉPENDANCE & EXAMENS PRÉPARÉS
+
+EduPocket est une plateforme éducative numérique privée et indépendante d'accompagnement scolaire, d'entraînement interactif, de renforcement méthodologique et de préparation aux **examens et concours nationaux de la République Gabonaise (BEPC, Baccalauréat Général, Baccalauréat Technologique, CAP)**. Elle s'adresse à **tous les élèves et apprenants, qu'ils soient scolarisés dans un établissement public ou privé, inscrits en cours du soir/prépas, ou candidats libres**.
+
+La plateforme structure ses ressources selon les cycles, voies et modules suivants :
+
+1. **Cycle 1 — Collège de l'Enseignement Général (Classes de 6e, 5e, 4e, 3e)**  
+   * Consolidation continue des acquis et préparation à l'examen national du **BEPC (Brevet d'Études du Premier Cycle)**.
+2. **Cycle 2 — Lycée de l'Enseignement Général (Classes de 2nde, 1ère, Terminale)**  
+   * Séries littéraires, économiques et scientifiques (**Séries A1, A2, B, C, D**) et préparation au **Baccalauréat Général**.  
+   * Inclut la branche autonome **PhiloPocket** (cours complets, quiz progressifs, flashcards recto/verso, QCM approfondis chronométrés, travaux dirigés, anthologie de citations, Mythes philosophiques 3D, Labo Philo-Sciences et Agora des Philosophes).
+3. **Cycle 3 — Enseignement Technique et Professionnel (1er Cycle — Dès la 4e de métier)**  
+   * Collèges d'Enseignement Technique (**CET**) et centres de formation professionnelle, préparation au **CAP (Certificat d'Aptitude Professionnelle)**.
+4. **Cycle 4 — Enseignement Technologique, Industriel & Tertiaire (2nd Cycle — 2nde, 1ère, Terminale)**  
+   * Séries technologiques (**STI, STL, STMG** et spécialités d'atelier des lycées techniques) et préparation au **Baccalauréat Technologique / Brevet de Technicien (CGBT)**.
+5. **Le Tuteur Intelligent ALECKSE IA & le Rituel du Soir**  
+   * Assistant méthodologique d'orientation socratique fournissant explications guidées, indices pas-à-pas et synthèses vocales ou écrites plafonnées pour préserver le temps de repos de l'élève.
+6. **Sessions d'Examens Blancs Simulés en Temps Réel (Bac Blanc & BEPC Blanc)**  
+   * Épreuves chronométrées en conditions proches de l'examen avec numéro de table virtuel, anonymat des copies, pré-évaluation IA et correction/validation par des enseignants habilités.
+
+> **Indépendance & Conformité pédagogique** : EduPocket est une plateforme éducative privée et indépendante d'accompagnement scolaire et de révision. Les cours, fiches de synthèse, exercices et évaluations proposés sont des créations originales rédigées par des enseignants partenaires et contributeurs, alignées sur les programmes officiels et la progression nationale de l'Institut Pédagogique National (IPN). EduPocket n'est ni affiliée, ni agréée, ni éditée par le Ministère de l'Éducation Nationale, l'IPN, la DGEC ou la CGBT, et n'utilise aucun logo ni emblème officiel de l'administration. Les programmes officiels de référence demeurent la propriété publique de la République Gabonaise.
+
+---
+
+### ARTICLE 2 : CATÉGORIES D'UTILISATEURS, IDENTIFIANTS ET CONDITIONS D'ACCÈS
 
 2.1. **L'Élève ou Apprenant Utilisateur (Scolarisé ou Candidat Libre, Mineur dès la 6e ou Majeur)**  
-* Tout élève ou apprenant — **qu'il soit régulièrement scolarisé dans un établissement d'enseignement public ou privé, inscrit en cours du soir/centres de prépa, ou candidat libre** préparant de manière autonome les examens officiels de la République Gabonaise (BEPC, Baccalauréat Général, Bac Technologique, CAP) — peut créer un compte pour accéder à l'ensemble des cours, fiches méthodologiques, QCM et entraînements intensifs.
-* **Élèves Mineurs (Dès la classe de 6e)** : Pour tout apprenant mineur (âgé de moins de 18 ans au Gabon), l'inscription et la souscription payante nécessitent **l'autorisation préalable expresse de ses parents ou de son tuteur légal**.
-* **Candidats Libres Majeurs** : Les candidats libres ayant atteint la majorité légale (18 ans révolus) peuvent s'inscrire, gérer leur compte et régler leurs abonnements directement sous leur propre responsabilité.
+* Pour faciliter l'inclusion numérique sur tout le territoire, l'apprenant peut créer son espace à l'aide d'une adresse e-mail, d'un **numéro de téléphone mobile gabonais** (sans obligation de réception SMS) ou d'un **identifiant matricule EduPocket généré (`EP-26-XXXX`)**, associé à un mot de passe confidentiel d'au moins 8 caractères lors de toute nouvelle inscription.
+* **Élèves Mineurs (moins de 18 ans)** : L'inscription et toute souscription payante nécessitent **l'autorisation préalable expresse d'un parent ou du tuteur légal**.
+* **Candidats Libres Majeurs (18 ans révolus)** : S'inscrivent et gèrent leurs formules sous leur propre responsabilité.
 
 2.2. **Le Parent ou Tuteur Légal**  
-* Dispose d'un **Compte Parent** pour superviser les révisions de ses enfants, consulter leurs résultats et valider les paiements des abonnements via son propre compte Mobile Money (Airtel Money ou Moov Money).
+* Peut relier son **Compte Parent** au profil de son enfant grâce au **Code de liaison Parent** unique affiché dans l'espace de l'élève, afin de consulter ses bilans d'assiduité, superviser sa progression et régler ses formules via Mobile Money.
 
-2.3. **L'Enseignant Partenaire**  
-* Titulaire d'un compte professionnel certifié lui permettant de publier des cours, concevoir des fiches méthodologiques et des QCM, et suivre ses statistiques d'audience et de rémunération conformément à son contrat de partenariat.
+2.3. **L'Enseignant Partenaire & Contributeur Certifié**  
+* L'accès aux fonctions de publication, de certification ou de correction est subordonné à la validation préalable d'un **dossier d'habilitation Enseignant Partenaire** par l'administration EduPocket :
+  * **Flux A (Enseignant Fonctionnaire)** : déclaration vérifiée du matricule Fonction Publique et de l'établissement d'exercice ;
+  * **Flux B (Enseignant Contractuel, Secteur Privé ou Enseignant Étranger/International)** : dépôt sécurisé et chiffré des pièces justificatives requises (diplôme académique, attestation d'exercice ou contrat, et pièce d'identité/passeport pour les profils internationaux).
+* L'enseignant signe électroniquement (avec empreinte cryptographique d'intégrité SHA-256) les **cinq (5) clauses obligatoires** : conformité stricte aux programmes officiels IPN, authenticité des titres sur l'honneur, protection absolue des mineurs et moralité, propriété intellectuelle/licence d'exploitation, et confidentialité des données scolaires.
+* **Modes d'intervention et rémunération** :
+  * Les **Réviseurs / Certificateurs de cours socles** et les **Correcteurs / Membres de secrétariat d'Examens Blancs** interviennent dans le cadre d'un accord dédié de certification, de vacation pédagogique ou de royalties selon le barème en vigueur validé par EduPocket.
+  * Les **Contributeurs d'éclairages modulaires** (*Focus*, *Méthode*, *Analyse de texte*) bénéficient de la mention officielle de leur nom et établissement sur leurs publications validées ainsi que de l'éligibilité aux **primes trimestrielles d'impact**, calculées selon l'utilité réelle mesurée auprès des élèves (lectures effectives et mentions *« Utile »*) et validées par l'administration EduPocket.
+* **Tolérance zéro pour la protection des élèves** : Tout comportement déplacé, démarchage privé ou échange non autorisé de coordonnées personnelles avec un élève entraîne la radiation immédiate et définitive du compte enseignant, le signalement aux autorités compétentes et des poursuites judiciaires.
 
-2.4. **Exactitude des Informations**  
-Chaque Utilisateur s'engage à renseigner avec exactitude son niveau d'études, sa série/spécialité, et le cas échéant son établissement scolaire ou la mention expresse **« Candidat Libre / Prépa »**.
-
----
-
-### ARTICLE 3 : TARIFS, OFFRES ET GRILLE SELON LE NIVEAU D'ÉTUDES
-
-Les tarifs sont libellés en **Francs CFA (XAF) toutes taxes comprises (TTC)**.  
-Ils sont rigoureusement adaptés **selon le niveau d'études (Enseignement Général vs Enseignement Technique & Professionnel)** en tenant compte de la complexité technique et du volume d'ateliers pratiques.
-
-#### 3.1. Formule Découverte / Initiation (Gratuite pour tous les niveaux)
-* **0 FCFA (Accès libre)** : Accès sans frais aux chapitres d'introduction, fiches de méthodologie et syllabus officiel de chaque classe.
-* *Régime Publicitaire* : L'application EduPocket est **actuellement 100 % sans publicité** (aucun SDK publicitaire tiers intégré). Si des messages de partenaires éducatifs agréés (orientation, concours, livres) devaient être introduits ultérieurement sur le palier gratuit, ils seraient strictement conformes aux règles de protection des mineurs, et **l'ensemble des formules payantes restent rigoureusement garanties sans aucune publicité (*Ad-Free*)**.
+2.4. **Exactitude des Informations & Confidentialité de l'Établissement**  
+Chaque Utilisateur renseigne avec exactitude sa classe et sa série ou filière. Dans le profil élève, **seule la province** est susceptible d'apparaître dans le Foyer d'entraide ; la ville et le nom de l'établissement scolaire demeurent **strictement privés et facultatifs**.
 
 ---
 
-#### 3.2. Formules Mensuelles (Abonnement pour 30 jours consécutifs)
+### ARTICLE 3 : ARCHITECTURE DES OFFRES, TARIFS (FCFA TTC) ET QUOTAS IA
 
-* **Option 1 : Pack Matière Solo (1 seule matière au choix de l'élève)** :
-  * Pour le **Collège & Lycée Général** (ex. : uniquement Philosophie en Tle, ou uniquement Mathématiques) : **2 500 FCFA / mois**.
-  * Pour l'**Enseignement Technique & Professionnel** (ex. : Construction mécanique, Dessin industriel, Électrotechnique, Comptabilité) : **3 000 FCFA / mois** *(Minimum strict de 3 000 FCFA garanti pour valoriser la spécialité technique)*.
+Les tarifs sont exprimés en **Francs CFA (XAF) toutes taxes comprises (TTC)**. Le tarif applicable est toujours affiché clairement dans l'application avant toute validation de paiement.
 
-* **Option 2 : Pack Filière Complète (Toutes les matières de la classe/série de l'élève)** :
-  * Donne accès à 100 % des matières de la série de l'élève (matières dominantes + matières secondaires + annales complètes) :
-  * Pour le **Général (Collège / Lycée)** : **5 000 FCFA / mois**.
-  * Pour le **Technique & Professionnel (CET / Lycées Techniques)** : **6 000 FCFA / mois**.
+#### 3.1. Formules Gratuites d'Accès de Base (0 FCFA)
+* **0 FCFA (Socrate en Philosophie · Archimède en Voie Technique · Découverte dans les Pôles)** : Accès gratuit aux cours officiels complets de référence alignés sur la progression IPN, aux quiz d'évaluation de base (5 questions par notion en Philosophie), au tuteur **ALECKSE IA en quota découverte (5 requêtes / jour)**, ainsi qu'au Campus Virtuel et au Foyer d'entraide.
+* **Régime Publicitaire** : L'application EduPocket est **actuellement 100 % sans publicité** (aucun SDK publicitaire tiers intégré). Si des annonces éducatives non profilées (livres scolaires, bourses, orientation) devaient être introduites ultérieurement sur le seul palier gratuit, elles respecteraient strictement la protection des mineurs, et **toutes les formules payantes demeurent garanties 100 % sans publicité (*Ad-Free*)**.
 
 ---
 
-#### 3.3. Offres Forfaitaires Préférentielles (Forfaits Trimestriels et Annuels)
+#### 3.2. Formules Mensuelles — Enseignement Général (30 jours)
 
-> [!NOTE]
-> **Précision importante sur les forfaits** : Les montants ci-dessous ne sont **PAS** des mensualités, mais des **forfaits globaux payés en une seule fois** pour couvrir l'intégralité de la période scolaire, offrant une économie directe aux parents par rapport au paiement mois par mois.
+1. **Branche Solo PhiloPocket (Module autonome Philosophie — 1ère & Terminale)** :
+   * **Palier Socrate** : **0 FCFA (Gratuit)** — Cours complets, quiz de 5 questions par notion, ALECKSE IA (5 requêtes/jour).
+   * **Palier Platon (Essentiel)** : **2 500 FCFA / mois** — Tout Socrate + quiz enrichis (7 questions/notion), Flashcards recto/verso, anthologie de citations choisies, Travaux Dirigés (TD), quiz illimités, suivi & bulletin hebdomadaire parents, ALECKSE IA élargi (**40 requêtes / jour**).
+   * **Palier Aristote (Confort)** : **5 000 FCFA / mois** — Tout Platon + quiz complets (9 questions/notion), QCM approfondis chronométrés type Bac (notés sur 20), Mythes philosophiques en 3D, Labo Philo-Sciences, Agora des 58 Philosophes, mode hors-ligne, ALECKSE IA avancé (**150 requêtes / jour**).
 
-* **Pack Trimestre Réussite (Forfait unique pour 1 Trimestre scolaire complet - 3 mois / 90 jours)** :
-  * Permet à l'élève de réviser sereinement pendant tout un trimestre d'évaluation sans risque de coupure mensuelle :
-  * Niveau **Général** (Collège & Lycée) : **6 500 FCFA pour tout le trimestre** *(au lieu de 7 500 FCFA en payant 2 500 F x 3 mois, soit 1 000 FCFA d'économie directe pour la famille)*.
-  * Niveau **Technique & Professionnel** (CET, CAP, STI, STL, STMG) : **8 000 FCFA pour tout le trimestre** *(au lieu de 9 000 FCFA en payant 3 000 F x 3 mois, soit 1 000 FCFA d'économie directe pour la famille)*.
-
-* **Pack Annuel Examen d'État (Forfait unique pour l'Année Scolaire complète - 9 mois d'octobre aux examens)** :
-  * Passeport complet couvrant l'année scolaire entière jusqu'aux délibérations officielles des examens d'État (BEPC, Bac Général, Bac Technique, CAP) :
-  * Niveau **Général** (Collège & Lycée) : **19 000 FCFA pour l'année entière** *(au lieu de 22 500 FCFA en payant chaque mois, soit plus de 3 500 FCFA d'économie pour la famille)*.
-  * Niveau **Technique & Professionnel** : **24 000 FCFA pour l'année entière** *(au lieu de 27 000 FCFA en payant chaque mois, soit plus de 3 000 FCFA d'économie pour la famille)*.
-
----
-
-#### 3.4. Module Optionnel Payant : « Bac Training / Entraînement Intensif Mention » (Sessions Mini Pré-Bac & Examens Blancs)
-
-Pour répondre aux besoins des élèves candidats aux examens officiels (BEPC, Baccalauréat Général, Bac Technologique, CAP) désireux de viser l'excellence et d'obtenir des **Mentions d'honneur (Assez Bien, Bien, Très Bien)**, EduPocket propose un programme optionnel d'entraînement intensif à haute valeur ajoutée :
-
-* **Contenu Exclusif du Pack Training & Perfectionnement** :
-  * **Épreuves Types d'Examens Blancs (« Mini Pré-Bac » / « Pré-BEPC »)** : Sujets inédits conçus par des enseignants d'élite, calibrés selon les normes rigoureuses de la DGEC et de la Commission Générale du Baccalauréat Technologique (CGBT).
-  * **Corrigés Modèles & Barèmes des Correcteurs Nationaux** : Décomposition méthodique pas-à-pas des points, analyse des pièges fréquents et critères d'attribution des mentions.
-  * **Entraînement Méthodologique de Haute Performance** : Maîtrise des épreuves reines (dissertations littéraires et philosophiques, épreuves de synthèse mathématique et physique, études de cas et schémas d'ateliers techniques).
-  * **Diagnostic Évaluatif Personnalisé** : Analyse algorithmique et conseils de remédiation par le tuteur ALECKSE IA et retours pédagogiques des enseignants.
-
-* **Tarification Spécifique et Concertation Pédagogique (Coût Optionnel Supplémentaire)** :
-  * Les sessions intensives de pré-examen nécessitant un travail soutenu de la part des enseignants (heures de formation méthodologique, conception des sujets inédits, rédaction des corrigés pas-à-pas et corrections individualisées), les modalités et calendriers sont arrêtés en concertation avec les enseignants partenaires.
-  * La participation à ce module d'excellence fait l'objet d'un tarif plafonné et encadré par session intensive :
-    * **Enseignement Général (BEPC & Baccalauréat Général)** : **Plafonné à 5 000 FCFA maximum par session intensive** *(tarifs préférentiels envisageables pour les élèves déjà détenteurs du Pack Annuel)*.
-    * **Enseignement Technique & Professionnel (CAP & Bac Technologique STI/STL/STMG)** : **Plafonné à 6 000 FCFA maximum par session intensive** *(rémunérant la complexité des dossiers techniques industriels, études de cas et schémas d'ateliers)*.
-
-EduPocket se réserve le droit de faire évoluer ses tarifs pour les années scolaires ultérieures. Tout abonnement déjà réglé reste acquis pour sa durée sans modification de prix.
+2. **Packs de Pôles Mutualisés (Autres disciplines de l'Enseignement Général)** :
+   * **Pôle Sciences (Mathématiques + Physique-Chimie + SVT)** :
+     * *Palier Essentiel* : **2 500 FCFA / mois** (cours, formulaires, TD résolus, quiz réguliers, ALECKSE IA 40 requêtes/jour).
+     * *Palier Confort* : **5 000 FCFA / mois** (tout Essentiel + annales résolues du Bac C & D, problèmes de synthèse, mode hors-ligne, ALECKSE IA 150 requêtes/jour).
+   * **Pôles à Palier Unique (2 500 FCFA / mois · ALECKSE IA 40 requêtes / jour)** :
+     * *Pôle Littérature & Langues* : Français, langues vivantes (Anglais, Espagnol, Allemand, Chinois, Arabe) et langues nationales gabonaises (Fang, Punu, Myènè).
+     * *Pôle Économique & Sciences Humaines (Série B)* : Histoire-Géographie et Économie (S.E.S).
+     * *Pôle Arts, Culture & Sport* : Ressources progressives d'éducation artistique, culturelle et sportive.
 
 ---
 
-### ARTICLE 4 : MODALITÉS DE PAIEMENT SÉCURISÉ
+#### 3.3. Formules Mensuelles — Enseignement Technique & Professionnel (30 jours)
 
-4.1. **Moyens de Paiement Acceptés & Phase de Lancement**  
-Durant la phase d'ouverture et de lancement, l'accès à l'application s'effectue **gratuitement** et aucun débit Mobile Money n'est déclenché. Dès l'activation commerciale officielle des passerelles opérateurs, les paiements s'effectueront par voie de monnaie électronique sécurisée via les opérateurs nationaux gabonais :
+Afin de valoriser l'ingénierie d'atelier, les schémas cotés et les protocoles techniques (CET dès la 4e, CAP, séries STI, STL, STMG), le tarif payant respecte un seuil minimal de **3 000 FCFA** :
+* **Palier Archimède** : **0 FCFA (Gratuit)** — Syllabus, panorama des filières industrielles au Gabon et fiches d'initiation.
+* **Palier Léonard de Vinci (Essentiel Pro)** : **3 000 FCFA / mois** — Cours technologiques complets, schémas industriels normalisés, QCM d'atelier et ALECKSE IA (40 requêtes/jour).
+* **Palier Gustave Eiffel (Confort & Ateliers TP) / Pack Filière Intégrale Technique** : **6 000 FCFA / mois** — Guides complets de Travaux Pratiques (TP), annales corrigées CGBT & CAP, matières techniques et générales de la filière, mode hors-ligne et ALECKSE IA (150 requêtes/jour).
+
+---
+
+#### 3.4. Forfaits Préférentiels Longue Durée : 3 mois (90 j), 6 mois (180 j) et 9 mois (270 j)
+
+> **Précision importante sur les forfaits et l'étanchéité des offres** : Chaque offre et chaque pôle/discipline est **strictement autonome**. Les montants ci-dessous sont des **forfaits globaux réglés en une seule fois** calculés sur la base de `prix mensuel × durée` avec une **remise de −15 % arrondie aux 50 FCFA**. Un paiement ne débloque **exclusivement** que le **niveau exact payé** (*Essentiel* ne débloque jamais *Confort*), la **discipline ou le pôle exact choisi** (et aucune autre discipline), pour la **durée exacte payée** (30, 90, 180 ou 270 jours).
+
+* **Enseignement Général — Palier Essentiel (base 2 500 FCFA / mois · ALECKSE IA 40 req/j)** :
+  * **3 mois (90 j)** : **6 400 FCFA** *(au lieu de 7 500 FCFA, soit −15 % arrondi aux 50 F)*.
+  * **6 mois (180 j)** : **12 750 FCFA** *(au lieu de 15 000 FCFA, soit −15 %)*.
+  * **9 mois (270 j)** : **19 150 FCFA** *(au lieu de 22 500 FCFA, soit −15 % arrondi aux 50 F)*.
+* **Enseignement Général — Palier Confort (base 5 000 FCFA / mois · ALECKSE IA 150 req/j)** :
+  * **3 mois (90 j)** : **12 750 FCFA** *(au lieu de 15 000 FCFA, soit −15 %)*.
+  * **6 mois (180 j)** : **25 500 FCFA** *(au lieu de 30 000 FCFA, soit −15 %)*.
+  * **9 mois (270 j)** : **38 250 FCFA** *(au lieu de 45 000 FCFA, soit −15 %)*.
+* **Enseignement Technique & Professionnel — Palier Essentiel Pro (base 3 000 FCFA / mois · ALECKSE IA 40 req/j)** :
+  * **3 mois (90 j)** : **7 650 FCFA** *(au lieu de 9 000 FCFA, soit −15 %)*.
+  * **6 mois (180 j)** : **15 300 FCFA** *(au lieu de 18 000 FCFA, soit −15 %)*.
+  * **9 mois (270 j)** : **22 950 FCFA** *(au lieu de 27 000 FCFA, soit −15 %)*.
+* **Enseignement Technique & Professionnel — Palier Confort / Filière Intégrale (base 6 000 FCFA / mois · ALECKSE IA 150 req/j)** :
+  * **3 mois (90 j)** : **15 300 FCFA** *(au lieu de 18 000 FCFA, soit −15 %)*.
+  * **6 mois (180 j)** : **30 600 FCFA** *(au lieu de 36 000 FCFA, soit −15 %)*.
+  * **9 mois (270 j)** : **45 900 FCFA** *(au lieu de 54 000 FCFA, soit −15 %)*.
+
+---
+
+#### 3.5. Forfaits Événementiels Séparés : « Pass Bac Blanc » & « Pass BEPC Blanc » (Examens Simulés en Temps Réel)
+
+Les sessions officielles d'examens blancs organisées sur EduPocket constituent un **forfait indépendant par session, distinct et non inclus** dans les formules mensuelles (*Socrate*, *Platon*, *Aristote* ou *Packs de Pôles*), afin de rémunérer la conception des sujets inédits, l'organisation des secrétariats et la validation professorale des copies.
+
+* **Tarifs de référence par session** *(sauf tarif promotionnel spécifique affiché sur la session)* :
+  * **Pass Bac Blanc** : **3 500 FCFA / session**.
+  * **Pass BEPC Blanc** : **2 500 FCFA / session**.
+* **Conditions d'organisation et anonymat** :
+  * Chaque candidat inscrit reçoit un **numéro de table virtuel** et un **code d'anonymat** garantissant que sa copie est corrigée sans divulgation de son identité aux enseignants correcteurs.
+  * Les épreuves se déroulent selon un calendrier horaire précis, une durée chronométrée et les coefficients officiels de la série choisie.
+  * Chaque copie bénéficie d'une pré-évaluation méthodologique par ALECKSE IA suivie de la notation finale et de l'appréciation d'un enseignant validateur, puis d'une délibération par secrétariat (*Admis*, *Admissible au 2e tour* ou *Ajourné*).
+* **Discipline d'examen & Dispositif Anti-Triche** :
+  * Pendant toute la durée d'ouverture d'une copie en salle d'examen virtuelle, l'application contrôle automatiquement les **sorties de l'écran d'épreuve** ainsi que les tentatives de **copier-coller externe**.
+  * En cas de franchissement du seuil de sorties autorisées ou de fraude caractérisée, la copie est automatiquement **verrouillée pour triche** et transmise en l'état au jury, **sans aucun droit à remboursement ni reprise de l'épreuve**.
+* **Portée strictement pédagogique** : Les notes, moyennes et relevés délivrés à l'issue d'un Bac Blanc ou BEPC Blanc EduPocket ont une valeur exclusivement pédagogique et préparatoire ; ils ne constituent en aucun cas un acte administratif ni un diplôme officiel de l'État Gabonais.
+
+EduPocket se réserve le droit de faire évoluer ses tarifs pour les sessions ou périodes futures. Toute formule déjà payée et validée reste acquise pour la durée souscrite.
+
+---
+
+### ARTICLE 4 : MODALITÉS DE PAIEMENT MOBILE MONEY & ACTIVATION SÉCURISÉE
+
+4.1. **Moyens de Paiement Nationaux**  
+Les règlements des formules payantes et des Pass Examens Blancs s'effectuent par monnaie électronique via les opérateurs nationaux gabonais aux numéros officiels affichés dans l'application :
 * **Airtel Money Gabon**
 * **Moov Money Gabon**
 
-4.2. **Sécurité des Transactions (Réglementation CEMAC / COBAC)**  
-Les transactions sont opérées via une passerelle de paiement certifiée et chiffrée. EduPocket ne conserve à aucun moment les codes PIN confidentiels de l'Utilisateur. L'Utilisateur valide personnellement le débit sur son téléphone mobile par invite USSD sécurisée.
+4.2. **Sécurité des Opérations & Absence de Collecte de Code PIN**  
+EduPocket ne demande et ne stocke **jamais** le code PIN Mobile Money de l'Utilisateur. Le règlement est initié par l'Utilisateur auprès de son opérateur mobile, puis l'Utilisateur renseigne dans l'application le numéro émetteur et la **référence officielle de transaction** reçue par SMS opérateur.
 
-4.3. **Activation Immédiate du Service**  
-L'accès au palier ou package souscrit est activé automatiquement et immédiatement dès la confirmation du succès de la transaction par l'opérateur mobile.
+4.3. **Vérification et Activation du Service**  
+Afin de prévenir toute fraude, toute déclaration de paiement est enregistrée avec le statut *« en attente »* et fait l'objet d'un contrôle de concordance côté serveur. L'activation de l'abonnement (30 jours, 90 jours ou annuel) ou du Pass Examen Blanc intervient dès validation effective de la transaction Mobile Money par le système sécurisé ou l'équipe de gestion EduPocket. Toute soumission de fausse référence de transaction entraîne le rejet de la demande et expose le compte à une suspension.
 
 ---
 
 ### ARTICLE 5 : DROIT DE RÉTRACTATION ET POLITIQUE DE REMBOURSEMENT
 
-5.1. **Fourniture de Contenu Numérique Immédiat**  
-Conformément aux règles du commerce électronique applicables aux services numériques dématérialisés, l'Utilisateur reconnaît et accepte expressément que la fourniture des cours et services interactifs débute immédiatement après le paiement. Par conséquent, il renonce expressément à tout droit de rétractation une fois le contenu débloqué.
+5.1. **Fourniture de Contenu Numérique**  
+Conformément aux règles applicables aux services numériques dématérialisés (Loi n° 025/2021), l'Utilisateur reconnaît et accepte que l'ouverture des droits numériques ou l'inscription confirmée à une session d'examen blanc débute dès la validation du paiement, emportant renonciation au droit de rétractation.
 
-5.2. **Remboursements Exceptionnels**  
-Aucun remboursement ne sera accordé pour cause d'inutilisation volontaire de l'application. Toutefois, en cas d'incident technique avéré imputable exclusivement à EduPocket (ex. indisponibilité totale du service supérieure à 72 heures consécutives ou double débit d'un compte mobile pour la même période), l'Utilisateur peut adresser une réclamation écrite au service client pour obtenir une régularisation ou une extension gratuite de son abonnement.
-
----
-
-### ARTICLE 6 : CHARTE D'USAGE D'ALECKSE IA ET ÉTHIQUE SCOLAIRE
-
-6.1. **Rôle d'ALECKSE IA**  
-Le tuteur d'intelligence artificielle ALECKSE est un assistant pédagogique d'apprentissage destiné à expliquer les démarches, débloquer les incompréhensions méthodologiques et proposer des indices de résolution.
-
-6.2. **Interdiction de la Fraude et de la Triche**  
-ALECKSE ne doit en aucun cas être utilisé pour réaliser des devoirs surveillés ou des examens en situation de classe sans autorisation professorale. ALECKSE est programmé pour guider l'élève pas-à-pas et non pour lui fournir des devoirs rédigés sans effort intellectuel.
-
-6.3. **Complémentarité avec l'Enseignant**  
-ALECKSE constitue un soutien parascolaire d'appoint. Il ne remplace en aucun cas l'autorité pédagogique et les directives de l'enseignant de la classe physique de l'élève.
+5.2. **Régularisations Exceptionnelles**  
+Aucun remboursement n'est dû en cas d'inutilisation volontaire, d'absence à une épreuve blanche planifiée ou de verrouillage de copie pour triche. En revanche, en cas de double débit avéré pour la même formule ou d'indisponibilité technique totale imputable à EduPocket excédant 72 heures consécutives (ou empêchant la tenue complète d'une session d'examen blanc), l'Utilisateur bénéficie, sur réclamation justifiée, d'une prolongation équivalente, d'un report sur la session suivante ou d'un remboursement du trop-perçu.
 
 ---
 
-### ARTICLE 7 : SYSTÈME DE GAMIFICATION PÉDAGOGIQUE — ACADÉMIE EVA (EXCELL VIRTUAL ACADEMY)
+### ARTICLE 6 : CHARTE D'USAGE D'ALECKSE IA, DE L'AGORA & ÉTHIQUE SCOLAIRE
 
-7.1. **Vocation et Fonctionnement**  
-L'**Académie EVA (Excell Virtual Academy)** est le système intégré de gamification et de motivation pédagogique d'EduPocket. Elle récompense l'assiduité, la régularité du travail personnel et l'amélioration des résultats scolaires à travers des **Crédits EVA** (`credits_eva`), des **Badges d'Honneur** et des **Statuts de Progression Académique** (*Initié, Apprenti, Disciple, Savant, Maître / Élite*).
+6.1. **Méthode Socratique et Rôle d'Accompagnement**  
+Le tuteur virtuel ALECKSE IA et les dialogues pédagogiques de l'Agora des Philosophes ont pour mission d'éclairer les notions, de guider la réflexion et d'enseigner la méthode. Ils ne remplacent ni le travail personnel de l'élève ni l'enseignement dispensé en classe par son professeur.
 
-7.2. **Attribution au Mérite et Gratifications d'Abonnement**  
-* Les Crédits EVA sont obtenus par l'effort scolaire continu (lecture de résumés de cours, complétion de quiz d'évaluation, résolution d'annales d'examen).
-* Les formules d'abonnement (Packs Mensuels, Forfaits Annuels) octroient des gratifications d'honneur sous forme de bonus d'adhésion à l'Académie, de badges certifiés et de multiplicateurs de crédits pour valoriser l'engagement scolaire de l'élève.
+6.2. **Quotas Journaliers Équitables**  
+Pour garantir la stabilité du service et encourager la réflexion autonome, l'usage d'ALECKSE IA est encadré par un quota journalier renouvelé chaque jour selon la formule active (5 requêtes/jour en accès gratuit, 40 requêtes/jour en paliers Essentiel et Pôles uniques, 150 requêtes/jour en paliers Confort, Trimestre et Annuel), assorti d'une limitation anti-abus entre deux envois consécutifs.
 
-7.3. **Inaliénabilité et Absence de Valeur Fiduciaire**  
-Les Crédits EVA et Badges de l'Académie constituent des récompenses purement pédagogiques et ludiques. Ils ne possèdent aucune valeur monétaire en devise réelle, ne peuvent être vendus, échangés, transférés à des tiers ni convertis en espèces monétaires.
+6.3. **Interdiction de la Fraude Scolaire**  
+Il est strictement interdit d'utiliser ALECKSE IA pendant un devoir surveillé en classe, un examen officiel ou une épreuve blanche chronométrée.
+
+---
+
+### ARTICLE 7 : CAMPUS VIRTUEL, ACADÉMIE EVA & FOYER D'ENTRAIDE MODÉRÉ
+
+7.1. **Campus Virtuel & Académie EVA (Émulation Non Punitive)**  
+Le Campus Virtuel EduPocket et l'**Académie EVA (Excell Virtual Academy)** valorisent automatiquement la régularité scolaire à travers **7 Rangs académiques** (de *Néo* en 6e à *Elitis* en Terminale), **3 Pavillons ascendants** (*Standard*, *Médium*, *Prestige* — acquis sans régression), **4 Badges d'effort** (*Bronze, Argent, Or, Émeraude*) et des **Crédits EVA**.
+
+7.2. **Absence Totale de Valeur Monétaire**  
+Les Crédits EVA, Rangs, Pavillons et Badges constituent des distinctions purement pédagogiques et symboliques. Ils ne possèdent aucune valeur fiduciaire ou marchande et ne sont ni achetables à l'unité, ni échangeables, ni convertibles en espèces.
+
+7.3. **Règles de Conduite du Foyer d'Entraide**  
+Le **Foyer d'Entraide** est un espace collectif d'émulation ouvert uniquement sur des créneaux horaires quotidiens encadrés (heure du Gabon : **18h30–19h00 pour le Collège**, **19h00–19h30 pour le Lycée**), sans aucune messagerie privée individuelle entre élèves.
+* Les échanges s'effectuent uniquement sous le **prénom et la province** de l'élève, au moyen de phrases d'encouragement guidées ou de **messages courts strictement scolaires (140 caractères maximum)** soumis à une **modération automatique serveur en temps réel** et purgés automatiquement sous 24 heures.
+* Sont formellement interdits et bloqués : toute injure, moquerie ou harcèlement, ainsi que tout partage de **numéro de téléphone, compte WhatsApp/réseau social, lien Internet, adresse e-mail, adresse postale ou nom d'établissement scolaire**. Toute tentative répétée de contournement expose le compte à une suspension.
 
 ---
 
 ### ARTICLE 8 : PROPRIÉTÉ INTELLECTUELLE
 
-*(Ordonnance n° 0011/PR/2024 du 26 février 2024)*
+*(Ordonnance n° 0011/PR/2024 du 26 février 2024 & Accords OAPI)*
 
-8.1. L'ensemble des éléments composant l'application EduPocket (architecture logicielle, code source, graphismes, logos, marques, textes explicatifs, schémas techniques industriels, vidéos et banques de QCM) est protégé par les lois sur la propriété intellectuelle et le droit d'auteur.  
-8.2. Il est formellement interdit à tout Utilisateur de reproduire, copier, revendre, diffuser sur des groupes publics (WhatsApp, Telegram, réseaux sociaux) ou d'exploiter commercialement les cours et contenus d'EduPocket sans autorisation écrite préalable.  
-8.3. Tout partage abusif ou piratage de contenus entraînera la suspension immédiate et définitive du compte de l'Utilisateur sans remboursement, sans préjudice de poursuites civiles et pénales.
+8.1. L'architecture logicielle, le code source, les marques **« EduPocket »** et **« PhiloPocket »**, l'emblème « Feu en poche », les cours socles, les éclairages modulaires des enseignants partenaires, les planches illustrées des mythes, les simulations, les sujets d'examens blancs et les banques de quiz/QCM sont protégés par le droit d'auteur.  
+8.2. Toute reproduction, capture massive, revente ou diffusion non autorisée des contenus payants ou gratuits sur des groupes externes (WhatsApp, Telegram, réseaux sociaux, sites tiers) est strictement interdite.  
+8.3. Tout piratage ou partage frauduleux de compte ou de contenus entraîne la suspension immédiate du compte sans remboursement, sous réserve de poursuites civiles et pénales.
 
 ---
 
 ### ARTICLE 9 : RÉSILIATION ET SUPPRESSION DE COMPTE
 
-9.1. **À l'initiative de l'Élève ou du Parent** : L'Utilisateur peut cesser d'utiliser l'application à tout moment et demander la suppression intégrale de ses données personnelles depuis les paramètres de son profil. L'abonnement en cours arrive simplement à son terme sans renouvellement forcé.  
-9.2. **À l'initiative d'EduPocket** : EduPocket se réserve le droit de suspendre ou supprimer tout compte en cas de propos injurieux, de tentative de piratage du système ou de non-respect manifeste des présentes CGU.
+9.1. **À l'initiative de l'Utilisateur** : L'Utilisateur (ou son parent/tuteur légal) peut à tout moment supprimer définitivement son compte et ses données personnelles directement depuis l'application (**Mon profil > Supprimer mon compte et mes données**) ou par demande écrite au support. Les formules EduPocket ne comportent aucun prélèvement automatique récurrent forcé.  
+9.2. **À l'initiative d'EduPocket** : EduPocket peut suspendre ou clôturer tout compte en cas de fraude au paiement Mobile Money, de triche grave, de manquement à la protection des mineurs, de fausse déclaration dans un dossier enseignant ou de violation caractérisée des présentes CGU / CGV.
 
 ---
 
-### ARTICLE 10 : DROIT APPLICABLE ET TRIBUNAUX COMPÉTENTS
+### ARTICLE 10 : DROIT APPLICABLE ET JURIDICTION COMPÉTENTE
 
-Les présentes CGU / CGV sont régies et interprétées conformément au droit de la République Gabonaise et aux actes uniformes de l'OHADA. Tout litige non résolu à l'amiable sera soumis à la juridiction exclusive des tribunaux compétents de Libreville.
+Les présentes CGU / CGV sont régies par le droit de la République Gabonaise et les Actes uniformes de l'OHADA. À défaut de règlement amiable, tout litige relève de la compétence exclusive des juridictions de Libreville.
 
 ---
 
 ### CONTACT ET ASSISTANCE CLIENT
-Pour toute question, réclamation ou assistance technique :  
-* **Support EduPocket Gabon** : axseylle@gmail.com  
-* **WhatsApp Assistance** : +241 77 14 19 12 (également accessible depuis l'onglet Profil).
+* **Support & Coordination EduPocket Gabon** : axseylle@gmail.com  
+* **Assistance Téléphone / WhatsApp** : +241 77 14 19 12  
+* **Accès dans l'application** : rubrique **Mon profil > Informations Légales & Éthique**.

@@ -716,6 +716,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       explanation:
           'Pour Aristote, le mythe est composé de merveilleux qui suscite l\'étonnement, point de départ commun de la quête de savoir.',
     ),
+    const QuizQuestion(
+      questionText: 'Selon Georges Gusdorf (Texte 2), quelle fonction permanente le mythe conserve-t-il face à la raison ?',
+      options: [
+        'Il fournit à l\'homme les premières coordonnées existentielles de son être-au-monde et donne un sens vécu à sa condition fragile',
+        'Il remplace définitivement la physique et la biologie modernes',
+        'Il n\'appartient qu\'à la préhistoire et n\'a plus aucun intérêt culturel',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Gusdorf montre que la conscience mythique répond à une exigence existentielle de sens que la seule abstraction rationnelle ne supprime pas.',
+    ),
   ],
 
   'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme': [
@@ -841,6 +851,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 1,
       explanation:
           'Lévi-Strauss montre que « l\'efficacité de la magie implique la croyance en la magie » : elle agit psychologiquement et socialement.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi Baruch Spinoza qualifie-t-il le recours aux causes occultes et surnaturelles d\'« asile de l\'ignorance » ?',
+      options: [
+        'Parce qu\'il explique tout événement malheureux par la colère divine ou des forces cachées au lieu de rechercher les causes naturelles vérifiables',
+        'Parce qu\'il rejette l\'usage des mathématiques en science',
+        'Parce qu\'il affirme que la nature n\'obéit à aucune loi',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Dans l\'Appendice du Livre I de l\'Éthique, Spinoza oppose la causalité rationnelle aux explications superstitieuses qui masquent notre ignorance des faits.',
     ),
   ],
 
@@ -968,6 +988,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 1,
       explanation: 'Le droit distingue la démence abolissant le discernement des pulsions ordinaires que le sujet conscient a le devoir de maîtriser.',
     ),
+    const QuizQuestion(
+      questionText: 'Dans les Méditations métaphysiques (Texte 2), quelle certitude première René Descartes établit-il face au doute ?',
+      options: [
+        'La pensée consciente (« Je suis, j\'existe » aussi longtemps que je pense) est l\'attribut inséparable du sujet',
+        'Les rêves sont toujours plus réels que la veille',
+        'Le moi est entièrement gouverné par des pulsions invisibles qu\'il ignore',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Face à la thèse psychanalytique de Freud, Descartes fonde le sujet sur l\'évidence réflexive de la conscience pensante.',
+    ),
   ],
 
   'L\'ethnie et la nation': [
@@ -1030,6 +1060,26 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 1,
       explanation: 'À l\'image de la « Nation arc-en-ciel » de Mandela, l\'unité nationale véritable repose sur l\'égalité citoyenne et la valorisation plurielle de nos langues.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans Peau noire, masques blancs (Texte 1), que signifie l\'affirmation de Frantz Fanon selon laquelle « assumer une langue, c\'est assumer une culture » ?',
+      options: [
+        'Parler une langue engage toute une vision du monde, une mémoire collective et un rapport singulier à son identité culturelle',
+        'Toutes les langues se réduisent à de simples codes techniques neutres sans histoire',
+        'Il faut renoncer à toute langue maternelle pour devenir citoyen',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Fanon rappelle que la langue n\'est pas un outil neutre : elle porte un univers culturel et façonne la reconnaissance de soi.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle exigence Amílcar Cabral formule-t-il dans « Libération nationale et culture » (Texte 2) pour bâtir une nation moderne ?',
+      options: [
+        'S\'enraciner dans sa culture tout en liquidant la mentalité tribale et en restant ouvert aux autres peuples',
+        'Enfermer chaque ethnie dans un repli exclusif et hostile aux autres',
+        'Effacer toute mémoire culturelle locale au profit de l\'uniformisation',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Cabral propose un équilibre exigeant : fidélité critique au patrimoine culturel, dépassement du tribalisme et ouverture universelle.',
     ),
   ],
 
@@ -1094,58 +1144,25 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 1,
       explanation: 'La technique médiatique est neutre ; c\'est l\'autonomie critique du citoyen éclairé qui transforme le flux numérique en véritable savoir.',
     ),
-  ],
-
-  'Les médias numériques et l\'information': [
     const QuizQuestion(
-      questionText: 'Quelle distinction essentielle sépare un « média » d\'une « information » véritable ?',
+      questionText: 'Dans Algorithmes : la bombe à retardement (Texte 1), quel risque majeur Cathy O\'Neil dénonce-t-elle pour le débat démocratique ?',
       options: [
-        'Le média est le support technique de diffusion, tandis que l\'information est un énoncé factuel vérifié et porteur de sens qui réduit l\'incertitude',
-        'Tout ce qui circule sur les réseaux sociaux est automatiquement une information vraie',
-        'L\'information désigne uniquement les rumeurs virales',
+        'L\'opacité des algorithmes et le microciblage qui manipulent l\'attention sans contrôle citoyen',
+        'La trop grande lenteur des journaux imprimés au XIXe siècle',
+        'Le partage libre des connaissances dans les bibliothèques publiques',
       ],
       correctOptionIndex: 0,
-      explanation: 'Confondre la rapidité du support (média numérique) avec la véracité du contenu (information vérifiée) est à la source de la désinformation.',
+      explanation: 'Cathy O\'Neil montre que des modèles mathématiques opaques orientés par le profit peuvent amplifier les préjugés et fausser le débat public.',
     ),
     const QuizQuestion(
-      questionText: 'Dans La Démocratie des crédules, comment Gérald Bronner explique-t-il la prolifération des infox sur Internet ?',
+      questionText: 'Quels principes l\'UNESCO recommande-t-elle dans sa Recommandation sur l\'éthique de l\'IA (Texte 2) face aux dérives médiatiques ?',
       options: [
-        'Par l\'absence totale d\'utilisateurs sur Internet',
-        'Par la dérégulation du marché cognitif où l\'économie de l\'attention et le biais de confirmation favorisent le sensationnel au détriment du vrai',
-        'Par la trop grande rigueur scientifique des algorithmes',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'Sans médiation critique, les contenus anxiogènes ou flatteurs pour nos préjugés se propagent plus vite que les démonstrations rigoureuses.',
-    ),
-    const QuizQuestion(
-      questionText: 'Qu\'appelle-t-on une « bulle de filtres » (Eli Pariser) sur les réseaux sociaux ?',
-      options: [
-        'Un logiciel antivirus qui nettoie l\'écran',
-        'Un enfermement algorithmique qui ne propose à l\'internaute que des opinions conformes à ses croyances préexistantes',
-        'Une salle de rédaction journalistique',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'Les algorithmes personnalisent les flux pour maximiser le temps d\'écran, renforçant ainsi les biais cognitifs.',
-    ),
-    const QuizQuestion(
-      questionText: 'Quelle thèse positive Pierre Lévy développe-t-il dans Cyberculture à propos des médias numériques ?',
-      options: [
-        'Internet détruit toute forme de culture humaine',
-        'Le cyberespace brise le monopole des médias traditionnels et permet l\'émergence d\'une « intelligence collective » et démocratique',
-        'Seule la télévision d\'État détient la vérité absolue',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'Pierre Lévy montre que l\'interconnexion mondiale permet la mise en commun des savoirs et le pluralisme citoyen.',
-    ),
-    const QuizQuestion(
-      questionText: 'Pourquoi Hannah Arendt affirme-t-elle que « la liberté d\'opinion est une farce si l\'information sur les faits n\'est pas garantie » ?',
-      options: [
-        'Parce qu\'un débat démocratique authentique exige un socle commun de vérités factuelles vérifiées',
-        'Parce qu\'il faut interdire aux citoyens d\'avoir des opinions',
-        'Parce que les faits n\'ont aucune importance en politique',
+        'La transparence, la responsabilité humaine et l\'éducation critique aux médias et au numérique',
+        'L\'abandon de toute réglementation au profit des plateformes privées',
+        'La suppression de la liberté de la presse et de l\'esprit critique',
       ],
       correctOptionIndex: 0,
-      explanation: 'Dans Vérité et Politique, Arendt souligne que la falsification des faits détruit le monde commun indispensable à la liberté.',
+      explanation: 'L\'UNESCO insiste sur la gouvernance éthique des algorithmes et la formation des citoyens pour préserver la démocratie.',
     ),
   ],
 
@@ -1214,24 +1231,24 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
 
   'Le travail': [
     const QuizQuestion(
-      questionText: 'Selon Adam Smith, d\'où provient la division du travail dans les sociétés humaines ?',
+      questionText: 'Selon le Manifeste du parti communiste (Marx et Engels, Texte 1), quel effet le machinisme et la division du travail ont-ils sur l\'ouvrier ?',
       options: [
-        'D\'un penchant naturel des hommes à trafiquer, négocier et échanger leur surplus contre celui d\'autrui',
-        'D\'une interdiction totale du commerce',
-        'Du refus de toute spécialisation professionnelle',
+        'Ils privent son travail d\'autonomie et d\'attrait, réduisant l\'ouvrier à un simple accessoire de la machine',
+        'Ils lui garantissent une liberté créatrice totale à chaque geste',
+        'Ils suppriment tout effort physique et toute dépendance salariale',
       ],
       correctOptionIndex: 0,
-      explanation: 'Pour Smith, l\'homme obtient le secours de ses semblables par la spécialisation et la réciprocité de l\'échange.',
+      explanation: 'La mécanisation répétitive dépossède le travailleur de la maîtrise globale de sa tâche et réduit sa rémunération à sa simple subsistance.',
     ),
     const QuizQuestion(
-      questionText: 'Que dénonce Karl Marx dans les Manuscrits de 1844 à travers le concept de « travail aliéné » ?',
+      questionText: 'Dans Malaise dans la civilisation (Texte 2), quelle valeur psychique et sociale Sigmund Freud attribue-t-il au travail ?',
       options: [
-        'Le fait que les ouvriers gagnent trop d\'argent',
-        'La réduction de la force de travail à une simple marchandise où l\'ouvrier est dépossédé du fruit de son activité',
-        'L\'existence des artisans indépendants',
+        'Il attache solidement l\'individu à la réalité et l\'intègre durablement à la communauté humaine',
+        'Il n\'a qu\'une utilité biologique passagère sans aucun lien avec la société',
+        'Il empêche toute relation affective ou sociale',
       ],
-      correctOptionIndex: 1,
-      explanation: 'Lorsque le travail est réduit à une pure marchandise, l\'ouvrier devient étranger à son œuvre et à son essence humaine.',
+      correctOptionIndex: 0,
+      explanation: 'Freud montre que le travail offre une voie privilégiée pour canaliser nos énergies psychiques et justifier notre place dans la société.',
     ),
     const QuizQuestion(
       questionText: 'Pour Hegel, pourquoi le travail est-il facteur de libération (« Le travail est désir refréné : il forme ») ?',
@@ -1326,6 +1343,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 0,
       explanation: 'Le design moderne prouve que la perfection fonctionnelle d\'un objet technique et l\'élégance de sa forme artistique s\'enrichissent mutuellement.',
     ),
+    const QuizQuestion(
+      questionText: 'Dans L\'Évolution créatrice (Texte 2), qu\'est-ce qui distingue la création artistique d\'un calcul mécanique selon Henri Bergson ?',
+      options: [
+        'L\'œuvre d\'art exprime une durée irréversible et une nouveauté imprévisible que personne ne pouvait calculer à l\'avance',
+        'L\'artiste ne fait que répéter à l\'identique un programme mathématique fixé',
+        'Un portrait est entièrement prévisible dès qu\'on connaît la palette de couleurs',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Bergson montre que l\'acte créateur porte la marque vivante de la personnalité et ne peut être déduit mécaniquement de ses matériaux.',
+    ),
   ],
 
   'La technique': [
@@ -1378,6 +1405,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 0,
       explanation: 'Dans la sixième partie du Discours de la méthode, Descartes voit dans la technique appliquée le moyen d\'améliorer la condition humaine.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans Malaise dans la civilisation (Texte 2), pourquoi Sigmund Freud qualifie-t-il l\'homme moderne de « dieu prothétique » ?',
+      options: [
+        'Parce que ses machines amplifient prodigieusement ses organes mais ne suffisent pas à le rendre pleinement heureux',
+        'Parce que la technique a définitivement supprimé toute souffrance humaine',
+        'Parce que l\'être humain n\'utilise aucun outil pour survivre',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Freud observe le paradoxe de la puissance technique : elle accroît nos pouvoirs matériels tout en laissant subsister l\'insatisfaction et l\'angoisse.',
     ),
   ],
 
@@ -1442,68 +1479,15 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 1,
       explanation: 'Par ses œuvres, sa descendance et la transmission culturelle, l\'existant transcende sa finitude biologique.',
     ),
-  ],
-
-  'Méthodologie IPN : Le sujet-question (Dissertation)': [
     const QuizQuestion(
-      questionText: 'Dans l\'amorce d\'un sujet-question (« La dignité est-elle naturelle chez l\'homme ? »), quelles sont les deux catégories de mots-clés à définir ?',
+      questionText: 'Pourquoi Épicure affirme-t-il dans la Lettre à Ménécée (Texte 1) que « la mort n\'est rien pour nous » ?',
       options: [
-        'La notion philosophique (ici : la dignité) et le mot vecteur ou expression vectrice (ici : naturelle)',
-        'Uniquement les articles et les prépositions',
-        'La conclusion et la bibliographie',
+        'Parce que tout bien et tout mal résident dans la sensation, et que la mort est la privation complète de sensation',
+        'Parce que le corps humain est biologiquement immortel',
+        'Parce qu\'il faut passer toute sa vie à craindre le néant',
       ],
       correctOptionIndex: 0,
-      explanation: 'L\'amorce opérationnelle définit la notion philosophique centrale et le mot vecteur qui oriente le sens de l\'interrogation, puis les met en relation.',
-    ),
-    const QuizQuestion(
-      questionText: 'Quelle règle formelle s\'applique obligatoirement à la formulation du « problème philosophique » dans l\'introduction ?',
-      options: [
-        'Le problème n\'est jamais une question, mais une suite d\'affirmations confrontant la thèse et l\'antithèse (sans dire explicitement "oui" ni "non") pour dégager la préoccupation du sujet',
-        'Le problème consiste à recopier trois fois la question du sujet',
-        'Il faut répondre par un "Oui" ou un "Non" catégorique dès la première ligne',
-      ],
-      correctOptionIndex: 0,
-      explanation: 'Le problème confronte dialectiquement deux thèses affirmatives (sans dire "oui" ni "non") et nomme la difficulté ou préoccupation centrale.',
-    ),
-    const QuizQuestion(
-      questionText: 'Pourquoi n\'annonce-t-on jamais explicitement le plan (« Dans une première partie nous verrons... ») dans une dissertation philosophique ?',
-      options: [
-        'Parce que la problématique, par sa suite de questions utilisant des opérateurs interrogatifs (« en quoi », « pourquoi », « comment »), fait déjà office d\'annonce de plan implicite',
-        'Parce qu\'une dissertation philosophique n\'a aucun plan',
-        'Parce qu\'il est interdit de poser des questions en philosophie',
-      ],
-      correctOptionIndex: 0,
-      explanation: 'La problématique traduit interrogativement les points de vue antithétiques du problème et constitue l\'annonce implicite du plan.',
-    ),
-    const QuizQuestion(
-      questionText: 'Quelle étape supplémentaire est requise dans l\'introduction d\'un sujet-citation (type 2) par rapport au sujet-question (type 1) ?',
-      options: [
-        'Après la définition des mots-clés, il faut une mise en contexte dans l\'amorce, puis dans le problème : reprendre littéralement la citation, l\'expliquer avec ses propres mots et enfin la discuter',
-        'Il est interdit de citer la phrase du sujet dans l\'introduction',
-        'Il faut supprimer la problématique',
-      ],
-      correctOptionIndex: 0,
-      explanation: 'Le sujet-citation exige une rigueur herméneutique : contextualiser dans l\'amorce, citer littéralement, expliquer le sens de l\'auteur, puis discuter ses limites.',
-    ),
-    const QuizQuestion(
-      questionText: 'Dans une dissertation en 3 parties (Thèse, Antithèse, Synthèse/Dépassement), que représente la synthèse ?',
-      options: [
-        'Un compromis mou disant que "chacun a un peu raison"',
-        'Une élévation conceptuelle qui dépasse la contradiction initiale pour résoudre la préoccupation du sujet',
-        'Un simple résumé mécanique de la première partie',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'La véritable synthèse philosophique surmonte l\'opposition apparente en introduisant une perspective supérieure.',
-    ),
-    const QuizQuestion(
-      questionText: 'Comment doit être structuré chaque argument à l\'intérieur du développement d\'une dissertation ?',
-      options: [
-        'Une simple citation entre guillemets sans commentaire',
-        'Thèse, Argument, Explication, Approfondissement, Exemple précis et Citation expliquée',
-        'Une succession d\'anecdotes personnelles',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'Un paragraphe argumentatif complet démontre une idée, l\'approfondit, l\'illustre par un exemple pertinent et l\'appuie sur une référence philosophique.',
+      explanation: 'Tant que nous sommes là, la mort n\'y est pas ; quand elle survient, nous ne sommes plus pour en souffrir : sa crainte est donc irrationnelle.',
     ),
   ],
 
@@ -1539,14 +1523,24 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       explanation: 'La problématique traduit interrogativement les points de vue antithétiques du problème et constitue l\'annonce implicite du plan.',
     ),
     const QuizQuestion(
-      questionText: 'Quelle étape spécifique caractérise le problème dans l\'introduction d\'un sujet-citation (type 2) ?',
+      questionText: 'Dans une dissertation en 3 parties (Thèse, Antithèse, Synthèse/Dépassement), que représente la synthèse ?',
       options: [
-        'Reprendre littéralement la citation après une mise en contexte, l\'expliquer avec ses propres mots, puis la discuter avant d\'énoncer la préoccupation',
-        'Ne jamais mentionner la citation du sujet',
-        'Répondre uniquement par oui ou par non',
+        'Un compromis mou disant que "chacun a un peu raison"',
+        'Une élévation conceptuelle qui dépasse la contradiction initiale pour résoudre la préoccupation du sujet',
+        'Un simple résumé mécanique de la première partie',
       ],
-      correctOptionIndex: 0,
-      explanation: 'Le sujet-citation impose de comprendre avant de juger : citer, expliquer fidèlement la thèse de l\'auteur, puis la discuter.',
+      correctOptionIndex: 1,
+      explanation: 'La véritable synthèse philosophique surmonte l\'opposition apparente en introduisant une perspective supérieure.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment doit être structuré chaque argument à l\'intérieur du développement d\'une dissertation ?',
+      options: [
+        'Une simple citation entre guillemets sans commentaire',
+        'Thèse, Argument, Explication, Approfondissement, Exemple précis et Citation expliquée',
+        'Une succession d\'anecdotes personnelles',
+      ],
+      correctOptionIndex: 1,
+      explanation: 'Un paragraphe argumentatif complet démontre une idée, l\'approfondit, l\'illustre par un exemple pertinent et l\'appuie sur une référence philosophique.',
     ),
     const QuizQuestion(
       questionText: 'À quoi sert « la difficulté ou préoccupation » située à la fin du problème philosophique ?',
@@ -1674,6 +1668,26 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 0,
       explanation: 'Chez Martin Buber, la relation dialogique du « Je-Tu » respecte le mystère d\'autrui et transforme l\'écart en espace de reconnaissance.',
     ),
+    const QuizQuestion(
+      questionText: 'Selon Edmund Husserl dans les Méditations cartésiennes (Texte 1), comment accédons-nous à l\'existence psychique d\'autrui ?',
+      options: [
+        'De manière indirecte mais réelle, par la concordance cohérente de son comportement corporel qui présente du psychique comme son indice',
+        'Par lecture directe et immédiate dans son esprit sans passer par son corps',
+        'En niant totalement que les autres possèdent une conscience',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Husserl montre que le comportement concordant de l\'organisme étranger atteste indirectement la présence d\'une autre conscience vivante.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que désigne le « visage » d\'Autrui chez Emmanuel Lévinas dans Totalité et Infini (Texte 2) ?',
+      options: [
+        'Une présence éthique qui déborde toute image ou catégorie à ma mesure et m\'appelle à la responsabilité',
+        'La simple description anatomique des traits physiques d\'un inconnu',
+        'Un objet que le Moi peut entièrement posséder et réduire à son savoir',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Chez Lévinas, le visage d\'autrui résiste à toute réduction au Même et instaure un rapport éthique d\'accueil et d\'enseignement.',
+    ),
   ],
 
   'Les passions': [
@@ -1736,6 +1750,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 0,
       explanation: 'Le défi humain n\'est pas de s\'amputer de sa sensibilité, mais d\'élever l\'énergie passionnelle au rang d\'œuvre signifiante.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans Les Passions de l\'âme (Texte 2), quelle vertu René Descartes érige-t-il en remède souverain pour maîtriser les passions ?',
+      options: [
+        'La générosité, qui unit l\'estime légitime de notre libre arbitre et la ferme résolution d\'en bien user',
+        'L\'abandon passif à tous les emportements de la colère et de la peur',
+        'La suppression complète du corps et des émotions humaines',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La générosité cartésienne n\'éteint pas les passions mais donne à la volonté la maîtrise éclairée de ses jugements et de ses actes.',
     ),
   ],
 
@@ -1800,6 +1824,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 0,
       explanation: 'L\'IA calcule magnifiquement le verbe, mais seul l\'homme peut l\'incarner dans sa chair et répondre moralement de sa parole.',
     ),
+    const QuizQuestion(
+      questionText: 'Selon l\'Avis n° 7 du CNPEN sur l\'IA générative (Texte 2), sur quoi reposent les productions linguistiques des modèles de langue ?',
+      options: [
+        'Sur des corrélations statistiques entre mots, dépourvues de compréhension vécue et de sens intentionnel',
+        'Sur une conscience personnelle identique à celle d\'un être humain',
+        'Sur des sensations corporelles éprouvées par le serveur informatique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Un modèle de langue prédit des suites probables de signes sans saisir ni la référence réelle ni la responsabilité éthique de ce qu\'il énonce.',
+    ),
   ],
 
   'La religion': [
@@ -1863,6 +1897,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 0,
       explanation: 'La vérité de la religion réside dans l\'humble et exigeante fidélité au devoir d\'aimer et de protéger l\'homme.',
     ),
+    const QuizQuestion(
+      questionText: 'Dans Malaise dans la civilisation (Texte 1), quelle interprétation critique Sigmund Freud propose-t-il de la religion ?',
+      options: [
+        'Elle fonctionne comme une construction illusoire collective visant à conjurer l\'impuissance humaine face aux souffrances de la réalité',
+        'Elle constitue une démonstration expérimentale rigoureuse des lois de la physique',
+        'Elle n\'a aucun lien avec les désirs affectifs ou la peur de la mort',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Freud voit dans les représentations religieuses une tentative de rendre la réalité supportable par l\'espérance, au risque d\'un délire collectif.',
+    ),
   ],
 
   'La tradition': [
@@ -1925,6 +1969,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 0,
       explanation: 'Une communauté demeure vigoureuse lorsqu\'elle préserve sa solidarité tout en réformant ses institutions face aux défis du présent.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans Les Damnés de la terre (Texte 2), qu\'oppose Frantz Fanon à une coutume figée et inerte ?',
+      options: [
+        'Une culture nationale vivante, réinventée par la lutte et tournée vers l\'avenir du peuple',
+        'L\'imitation mécanique du passé sans jamais rien transformer',
+        'Le mépris total de l\'histoire et de la mémoire collective',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Fanon refuse de confondre la culture vivante avec le folklore figé : une tradition n\'a de sens que lorsqu\'elle soutient l\'émancipation présente.',
     ),
   ],
 
@@ -2032,6 +2086,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 1,
       explanation: 'La séparation des pouvoirs et le respect de la Constitution fondent l\'État de droit et protègent les libertés publiques.',
     ),
+    const QuizQuestion(
+      questionText: 'Selon Karl Marx et Friedrich Engels dans le Manifeste du parti communiste (Texte 2), que représente l\'État représentatif moderne ?',
+      options: [
+        'Un instrument politique gérant les affaires communes de la classe dominante',
+        'Un arbitre absolument neutre sans aucun lien avec les rapports économiques',
+        'La fin définitive de tout conflit social dans l\'histoire',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La critique marxiste montre que le droit et l\'État peuvent refléter les intérêts matériels dominants plutôt que l\'intérêt général pur.',
+    ),
   ],
 
   'La vérité': [
@@ -2084,6 +2148,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 1,
       explanation: 'La science construit ses vérités contre l\'opinion commune et progresse en corrigeant méthodiquement ses propres modèles.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que défend Friedrich Nietzsche dans La Généalogie de la morale (Texte 2) à propos de la connaissance ?',
+      options: [
+        'Le perspectivisme : toute connaissance est située selon un point de vue interprétatif, il n\'existe pas d\'œil absolument neutre sans perspective',
+        'La possibilité d\'une vérité absolue atteinte sans aucun regard ni corps',
+        'L\'inexistence totale de tout jugement ou interprétation humaine',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Nietzsche critique l\'illusion d\'une connaissance purement détachée : multiplier les perspectives enrichit au contraire notre compréhension du réel.',
     ),
   ],
 
@@ -2247,6 +2321,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 0,
       explanation: 'Un pilote constaterait une avarie sans souffrir ; la douleur éprouvée atteste l\'union substantielle du corps et de l\'âme.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que veut dire Friedrich Nietzsche (Texte 2) lorsqu\'il affirme que « je suis corps tout entier, et rien autre chose » ?',
+      options: [
+        'Que le corps constitue la « grande raison » vivante dont l\'âme ou la conscience n\'est qu\'un outil et une expression',
+        'Que le corps humain n\'a aucune importance pour la pensée',
+        'Que l\'âme est une substance éternelle totalement séparée du cerveau',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Contre le dualisme traditionnel qui méprise la matière, Nietzsche réhabilite le corps comme foyer premier de la vie et de l\'intelligence.',
     ),
   ],
 
@@ -2513,6 +2597,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 1,
       explanation: 'La réfutabilité (ou falsifiabilité) oblige toute théorie scientifique à se confronter loyalement à l\'expérience.',
     ),
+    const QuizQuestion(
+      questionText: 'Selon Claude Bernard (Texte 2), que doit faire le savant lorsqu\'un fait expérimental contredit une théorie régnante ?',
+      options: [
+        'Accepter le fait vérifié et abandonner ou modifier la théorie, même si elle est célèbre',
+        'Cacher le fait gênant pour sauver la théorie établie',
+        'Cesser définitivement toute observation expérimentale',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Chez Claude Bernard, la souveraineté du fait expérimental garantit l\'honnêteté scientifique contre tout dogmatisme théorique.',
+    ),
   ],
 
   'L\'expérimentation': [
@@ -2565,6 +2659,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 1,
       explanation: 'L\'idée théorique ouvre la recherche, mais seul le test expérimental décide de sa validité scientifique.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans la Préface de la Critique de la raison pure (Texte 1), comment Emmanuel Kant décrit-il l\'attitude du savant envers la nature ?',
+      options: [
+        'La raison doit prendre les devants avec ses principes et obliger la nature à répondre à ses questions, comme un juge qui interroge un témoin',
+        'Le savant doit se laisser guider passivement en laisse par des observations sans hypothèse',
+        'La nature ne peut jamais être étudiée par la raison humaine',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Kant montre que l\'expérimentation scientifique est active : elle soumet à la nature des hypothèses rationnelles précises.',
     ),
   ],
 
@@ -2782,6 +2886,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 0,
       explanation: 'L\'histoire vise l\'objectivité critique par la confrontation des sources tout en reconnaissant la liberté humaine.',
     ),
+    const QuizQuestion(
+      questionText: 'Selon Georg Wilhelm Friedrich Hegel dans La Raison dans l\'histoire (Texte 1), quel est le sens profond de l\'histoire universelle ?',
+      options: [
+        'Le mouvement rationnel par lequel l\'Esprit prend progressivement conscience de la liberté humaine à travers les peuples',
+        'Une suite purement absurde de hasards sans aucune cohérence',
+        'La répétition immobile et identique d\'un même siècle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Hegel conçoit chaque peuple comme une étape située dans la marche générale de l\'Esprit du monde vers la conscience de la liberté.',
+    ),
   ],
 
   'La démonstration': [
@@ -2835,6 +2949,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       correctOptionIndex: 0,
       explanation: 'Chaque mode de preuve opère dans son domaine propre pour bâtir une rationalité complète et critique.',
     ),
+    const QuizQuestion(
+      questionText: 'Que soutient René Descartes dans le Discours de la méthode (Texte 1) à propos des « longues chaînes de raisons » des géomètres ?',
+      options: [
+        'Qu\'elles prouvent que rien n\'est si éloigné ni si caché qu\'on ne puisse y parvenir en suivant un ordre déductif rigoureux',
+        'Qu\'elles sont réservées aux mathématiques et totalement inutiles aux autres sciences',
+        'Qu\'elles doivent toujours être acceptées sans vérifier leurs étapes',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Descartes admire la clarté de la déduction géométrique et espère étendre cette rigueur méthodique à tout le champ du savoir humain.',
+    ),
   ],
 
   'Les sciences de la matière': [
@@ -2887,6 +3011,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 0,
       explanation: 'La science est un patrimoine rationnel universel que chaque société doit maîtriser pour son autonomie.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment Emmanuel Kant (Texte 2) dépasse-t-il l\'idée d\'une observation purement passive dans les sciences de la matière ?',
+      options: [
+        'En montrant que la raison constructrice élabore des lois et des hypothèses pour interroger activement la nature',
+        'En affirmant que les physiciens doivent rejeter toute expérience',
+        'En identifiant la science à la simple croyance mythologique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La physique moderne naît lorsque l\'expérimentation devient un dialogue dirigé par des hypothèses mathématiques claires.',
     ),
   ],
 
@@ -3152,6 +3286,377 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
       ],
       correctOptionIndex: 0,
       explanation: 'Le bonheur durable s\'accorde avec la rectitude morale et le lien sincère aux autres.',
+    ),
+  ],
+
+  'L\'État': [
+    const QuizQuestion(
+      questionText: 'Selon Thomas Hobbes dans le Léviathan (Texte 1), que devient la vie humaine en l\'absence d\'un pouvoir commun souverain ?',
+      options: [
+        'La guerre de chacun contre chacun, marquée par la peur constante et l\'insécurité',
+        'Une paix spontanée et éternelle garantie par la seule bonté naturelle',
+        'Une société prospère dotée de tribunaux impartiaux',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Sans autorité capable de faire respecter les règles, l\'état de nature hobbesien expose tous les individus à la violence réciproque.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle limite John Locke assigne-t-il au pouvoir de l\'État dans le Traité du gouvernement civil (Texte 2) ?',
+      options: [
+        'L\'État reçoit un mandat limité destiné à protéger les libertés, les biens et une justice impartiale',
+        'L\'État possède un droit absolu et illimité de confisquer les biens des citoyens',
+        'Les lois publiques ne doivent jamais être connues ni contestées',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Contre l\'absolutisme, Locke fonde l\'État moderne sur le consentement des gouvernés et la sauvegarde de leurs droits fondamentaux.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle célèbre définition sociologique de l\'État le penseur allemand Max Weber propose-t-il ?',
+      options: [
+        'La communauté humaine qui revendique le monopole de la violence physique légitime sur un territoire donné',
+        'L\'ensemble des entreprises commerciales d\'une région',
+        'Une association culturelle privée sans autorité juridique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Max Weber caractérise l\'État par son droit exclusif d\'employer la contrainte légale afin de garantir l\'ordre public.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel principe formulé par Montesquieu dans De l\'esprit des lois protège les citoyens contre l\'arbitraire de l\'État ?',
+      options: [
+        'La séparation des pouvoirs législatif, exécutif et judiciaire afin que « le pouvoir arrête le pouvoir »',
+        'La concentration de tous les pouvoirs entre les mains d\'un seul dirigeant',
+        'La suppression de toute constitution écrite',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'En répartissant les compétences étatiques, la séparation des pouvoirs empêche les abus et fonde l\'État de droit.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle différence fondamentale oppose un « État de droit » à un pouvoir tyrannique ?',
+      options: [
+        'Dans un État de droit, les gouvernants eux-mêmes sont soumis à la loi commune et au contrôle de juges indépendants',
+        'Dans un État de droit, le gouvernement n\'a jamais de comptes à rendre',
+        'Un pouvoir tyrannique protège toujours mieux les libertés publiques',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La primauté du droit subordonne l\'exercice de l\'autorité à des règles générales, connues et respectueuses des citoyens.',
+    ),
+  ],
+
+  'Le sujet-texte': [
+    const QuizQuestion(
+      questionText: 'Quelle consigne officielle accompagne le commentaire de texte philosophique au Baccalauréat ?',
+      options: [
+        '« Expliquez le texte suivant, puis dégagez son intérêt philosophique. »',
+        '« Résumez simplement le texte en trois phrases sans le discuter. »',
+        '« Racontez la biographie complète de l\'auteur du texte. »',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le sujet-texte combine deux exigences indissociables : une explication ordonnée fidèle et un examen critique de son intérêt philosophique.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi qualifie-t-on le commentaire de texte de « sujet pivot » des épreuves de philosophie ?',
+      options: [
+        'Parce qu\'il réunit les compétences d\'explication du sujet-citation et de discussion critique du sujet-question',
+        'Parce qu\'il dispense de maîtriser toute méthode argumentative',
+        'Parce qu\'il est interdit au second tour du baccalauréat',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Cet exercice complet mobilise à la fois la rigueur herméneutique (étude ordonnée) et la pensée dialectique (intérêt philosophique).',
+    ),
+    const QuizQuestion(
+      questionText: 'Quels sont les trois éléments indispensables de l\'introduction du commentaire de texte ?',
+      options: [
+        'La présentation (auteur et thème), la thèse défendue dans le texte, et la problématique d\'intérêt philosophique',
+        'Trois citations d\'autres auteurs, une anecdote personnelle et la conclusion',
+        'Une définition du dictionnaire, le nombre de lignes et une liste de dates',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'introduction situe le texte, formule clairement la position de l\'auteur et annonce la tension critique qui guidera la discussion.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment doit être conduite la première grande partie intitulée « Étude ordonnée » ?',
+      options: [
+        'En découpant le texte en 2 ou 3 mouvements logiques expliqués avec clarté, sans tomber dans la paraphrase linéaire',
+        'En recopiant mot pour mot chaque phrase entre guillemets',
+        'En critiquant violemment l\'auteur avant même d\'avoir expliqué ses idées',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'étude ordonnée met au jour l\'architecture argumentative du texte : comment l\'auteur construit et justifie sa thèse.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que comprend la seconde grande partie intitulée « Intérêt philosophique » ?',
+      options: [
+        'D\'abord les mérites et apports du texte, puis une discussion critique qui nuance, approfondit ou discute les limites de la thèse',
+        'Uniquement des compliments vagues envers l\'auteur',
+        'Un second résumé identique à la première partie',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'intérêt philosophique évalue la fécondité doctrinale de l\'extrait avant d\'en mesurer les limites au moyen d\'arguments précis.',
+    ),
+  ],
+
+  'Étude de l\'œuvre et contrôle de lecture': [
+    const QuizQuestion(
+      questionText: 'Dans le canevas officiel IPN d\'étude d\'une œuvre, quelle étape présente la biographie intellectuelle et les œuvres majeures de l\'auteur ?',
+      options: [
+        'A. Aperçu de la vie et de l\'œuvre de l\'auteur',
+        'D. Résumé de l\'idée générale',
+        'E. Explication linéaire d\'un extrait de dix lignes',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le canevas IPN suit cinq étapes précises : vie/œuvre (A), doctrine et contexte (B), projet (C), idée générale (D), et analyse méthodique (E).',
+    ),
+    const QuizQuestion(
+      questionText: 'En quelle année et dans quelle langue René Descartes publie-t-il le Discours de la méthode ?',
+      options: [
+        'En 1637, en français, afin que tout esprit attentif puisse juger par sa propre lumière naturelle',
+        'En 1789, en grec ancien, à destination des seuls érudits',
+        'En 1907, en allemand, comme roman autobiographique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Choisir le français en 1637 marque une rupture démocratique : la raison universelle devient accessible hors du cercle latin scolastique.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelles sont les quatre règles de la méthode exposées dans la deuxième partie du Discours de la méthode ?',
+      options: [
+        'Évidence, analyse, synthèse et dénombrement',
+        'Obéissance, répétition, hasard et rhétorique',
+        'Croyance, autorité, tradition et silence',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Ces quatre préceptes assurent la clarté des idées, la division des difficultés, la progression du simple au complexe et le contrôle complet.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel est le rôle des maximes de la « morale provisoire » dans la troisième partie du Discours de la méthode ?',
+      options: [
+        'Permettre d\'agir avec résolution dans la vie pratique pendant que la raison examine méthodiquement ses opinions',
+        'Interdire définitivement toute recherche scientifique',
+        'Remplacer les lois civiles par le caprice individuel',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le doute méthodique suspend le jugement théorique mais la vie pratique exige un abri moral provisoire pour ne pas rester paralysé.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que contient l\'étape E « Analyse méthodique » du canevas officiel IPN ?',
+      options: [
+        'La structure logique de l\'œuvre, les notions clés du programme et l\'explication d\'extraits choisis de 10 à 20 lignes',
+        'Uniquement la liste des dates de naissance des rois contemporains',
+        'La simple recopie de la table des matières sans explication',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'analyse méthodique relie concrètement l\'œuvre étudiée aux notions du programme et entraîne à l\'explication de texte.',
+    ),
+  ],
+
+  'L\'épreuve orale au baccalauréat': [
+    const QuizQuestion(
+      questionText: 'Quelle obligation s\'applique à la liste d\'oral officielle présentée en Séries A1 et A2 ?',
+      options: [
+        'Présenter 1 œuvre intégrale, 1 œuvre partielle et 1 question au choix, sans deux auteurs de la même période historique',
+        'Présenter uniquement une question libre sans aucune œuvre philosophique',
+        'Choisir obligatoirement deux textes d\'un même siècle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La norme IGS/IPN impose en Série A la diversité des époques afin d\'élargir la culture philosophique du candidat.',
+    ),
+    const QuizQuestion(
+      questionText: 'Combien de temps dure approximativement la préparation et l\'exposé lors de l\'épreuve orale ?',
+      options: [
+        '10 à 15 minutes de préparation, environ 10 minutes d\'exposé et 5 à 10 minutes d\'entretien',
+        '2 heures de préparation et 1 heure d\'exposé sans entretien',
+        'Aucune préparation et 2 minutes de lecture silencieuse',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La durée totale n\'excède pas 20 minutes d\'interrogation devant le jury après un court temps de préparation structurée.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel document unique est autorisé pendant le temps de préparation de l\'épreuve orale ?',
+      options: [
+        'L\'exemplaire de l\'œuvre étudiée vierge de tout commentaire rédigé',
+        'Tous les cahiers de cours et fiches résumées annotées',
+        'Un téléphone connecté à Internet',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Seul le texte nu de l\'œuvre figurant sur la liste signée est autorisé, sans notes ni manuels externes.',
+    ),
+    const QuizQuestion(
+      questionText: 'Qui choisit l\'exercice sur lequel le candidat est interrogé le jour de l\'oral ?',
+      options: [
+        'Les examinateurs du jury, à partir de la liste officielle signée',
+        'Le candidat décide seul en arrivant dans la salle',
+        'Un tirage au sort portant hors de la liste officielle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le jury désigne soit un extrait de 10 à 20 lignes d\'une œuvre inscrite, soit la question au choix.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment faut-il aborder la « Question au choix » lors de l\'exposé oral de 10 minutes ?',
+      options: [
+        'Comme une mini-dissertation vivante et structurée (introduction, argumentation dialectique et conclusion claire)',
+        'En lisant une fiche sans jamais regarder le jury',
+        'En donnant uniquement son opinion personnelle sans argument ni auteur',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La clarté orale, la problématisation et l\'écoute active pendant l\'entretien sont décisives pour réussir le second tour.',
+    ),
+  ],
+
+  'Les révisions générales': [
+    const QuizQuestion(
+      questionText: 'Quels sont les trois critères officiels d\'évaluation d\'une copie de philosophie selon l\'IPN / IGS ?',
+      options: [
+        'La conceptualisation, la problématisation et l\'argumentation',
+        'La longueur du devoir, la couleur de l\'encre et le nombre de dates',
+        'La récitation par cœur, le résumé neutre et l\'absence d\'exemples',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Toute copie est jugée comme un tout organique unissant rigueur des définitions, mise en tension critique et démonstration progressive.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle est la chaîne logique en quatre temps d\'un paragraphe argumentatif réussi ?',
+      options: [
+        'Énoncé de l\'argument, explication conceptuelle, justification rationnelle (approfondissement) et illustration probante (exemple ou citation expliquée)',
+        'Citation non expliquée, anecdote vague, répétition et point final',
+        'Question rhétorique, liste d\'auteurs, définition du dictionnaire et titre',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'approfondissement montre explicitement en quoi l\'argument prouve la thèse de la partie, sans se réduire à une liste de noms.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle durée officielle dure l\'épreuve écrite de philosophie au Baccalauréat ?',
+      options: [
+        '4 heures, durant lesquelles le candidat choisit un seul sujet parmi trois',
+        '1 heure 30 pour traiter obligatoirement les trois sujets',
+        '6 heures avec accès libre à tous les manuels',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Gérer les 4 heures (analyse des sujets, plan détaillé au brouillon, rédaction au propre et relecture de 15 minutes) évite la précipitation.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel piège majeur faut-il éviter dans les 20 premières minutes de l\'épreuve ?',
+      options: [
+        'Choisir trop vite un sujet sans analyser chaque mot-clé, au risque de tomber dans le hors-sujet',
+        'Lire attentivement les trois sujets proposés avant de choisir',
+        'Repérer le problème philosophique caché sous l\'énoncé',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Une lecture lente et analytique des trois énoncés au départ conditionne la pertinence de tout le devoir.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel est le rôle exact d\'une transition entre deux grandes parties du développement ?',
+      options: [
+        'Faire le bilan de la partie achevée, pointer la limite qui subsiste et poser la question qui ouvre la partie suivante',
+        'Répéter le titre du sujet sans aucun lien logique',
+        'Annoncer brutalement la fin définitive de la copie',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Une transition assure la continuité organique du raisonnement en montrant pourquoi la réflexion doit progresser.',
+    ),
+  ],
+
+  'Le beau': [
+    const QuizQuestion(
+      questionText: 'Dans Le Banquet (Texte 1), comment Platon caractérise-t-il la beauté véritable en elle-même ?',
+      options: [
+        'Comme une réalité éternelle, immuable et universelle qui ne dépend ni du lieu, ni du temps, ni des apparences corporelles',
+        'Comme une mode passagère variant selon les goûts de chaque semaine',
+        'Comme un simple plaisir alimentaire immédiat',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Platon élève l\'esprit des beaux corps particuliers jusqu\'à l\'Idée du Beau en soi, fondement objectif de toutes les beautés sensibles.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle distinction Emmanuel Kant établit-il dans la Critique de la faculté de juger (Texte 2) entre l\'agréable, le beau et le bon ?',
+      options: [
+        'L\'agréable procure un plaisir des sens, le bon obéit à une valeur morale ou utile, et seul le beau suscite une satisfaction libre et désintéressée',
+        'Le beau est strictement identique à ce qui rapporte de l\'argent',
+        'L\'agréable vaut uniquement pour les mathématiciens',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La satisfaction esthétique ne cherche ni à consommer l\'objet ni à le soumettre à un concept utilitaire : elle demeure libre et désintéressée.',
+    ),
+    const QuizQuestion(
+      questionText: 'Qu\'enseigne l\'histoire mondiale des masques sacrés du Gabon à propos des critères du beau ?',
+      options: [
+        'Que les canons esthétiques varient selon les cultures et qu\'aucun modèle unique ne détient le monopole de la beauté',
+        'Que l\'art africain est dépourvu de toute structure formelle',
+        'Que seule l\'imitation photographique réaliste peut être belle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Longtemps jugées étranges depuis des normes réalistes étrangères, les formes stylisées des masques gabonais ont profondément influencé l\'art moderne mondial.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi ne peut-on pas démontrer scientifiquement qu\'une musique doit plaire à tout le monde ?',
+      options: [
+        'Parce que le jugement de goût engage le sentiment intérieur libre du sujet plutôt qu\'une preuve mathématique',
+        'Parce que la musique n\'utilise aucun son ni aucun rythme',
+        'Parce que personne n\'éprouve jamais d\'émotion esthétique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'On ne force pas quelqu\'un à trouver une œuvre belle par un syllogisme : la beauté s\'éprouve dans une rencontre sensible.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment dépasser l\'opposition rigide entre objectivisme absolu et subjectivisme arbitraire du beau ?',
+      options: [
+        'En comprenant le beau comme la rencontre entre une forme sensible ordonnée et l\'attention libre et cultivée du regard',
+        'En interdisant tout débat critique sur les œuvres d\'art',
+        'En déclarant qu\'une œuvre n\'a aucune structure réelle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'émotion esthétique répond à un équilibre réel de l\'œuvre tout en s\'épanouissant grâce à la sensibilité éduquée et ouverte aux autres cultures.',
+    ),
+  ],
+
+  'Mathématiques et réalité': [
+    const QuizQuestion(
+      questionText: 'Selon Platon dans La République (Livre VII), pourquoi tout art et toute science doivent-ils recourir aux nombres et au calcul ?',
+      options: [
+        'Parce que le calcul détache l\'esprit des apparences changeantes et offre un socle rationnel commun pour ordonner le réel',
+        'Parce que les sens immédiats suffisent toujours à éviter toute erreur',
+        'Parce que les nombres ne servent qu\'aux jeux de hasard',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Les mathématiques préparent l\'esprit à saisir des rapports constants et universels au-delà de l\'instabilité sensible.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans L\'Essayeur (Texte 1), en quelle langue Galilée affirme-t-il que le grand livre de l\'univers est écrit ?',
+      options: [
+        'En langue mathématique, avec pour caractères des triangles, des cercles et d\'autres figures géométriques',
+        'En récits légendaires transmis oralement sans mesure',
+        'En impressions subjectives de chaud et de froid',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La mathématisation de la nature fonde la physique moderne en remplaçant les qualités vagues par des lois géométriques mesurables.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle conclusion Henri Poincaré tire-t-il des géométries non euclidiennes dans La Science et l\'Hypothèse (Texte 2) ?',
+      options: [
+        'Une géométrie ne peut être plus vraie qu\'une autre en soi : elle peut seulement être plus commode',
+        'Les axiomes géométriques sont copiés directement sur les objets matériels imparfaits',
+        'La géométrie euclidienne est la seule logiquement concevable',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Pour Poincaré, les axiomes géométriques sont des conventions logiques choisies pour leur simplicité et leur accord pratique avec nos mesures.',
+    ),
+    const QuizQuestion(
+      questionText: 'Que veut dire Gaston Bachelard lorsqu\'il écrit dans La Formation de l\'esprit scientifique que le « mathématisme est non plus descriptif mais formateur » ?',
+      options: [
+        'Que les mathématiques ne se bornent pas à recopier le réel visible : elles créent des modèles qui structurent et orientent la recherche',
+        'Que les mathématiques sont totalement inutiles à la physique contemporaine',
+        'Que les faits bruts suffisent à fonder une science sans aucune équation',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'abstraction mathématique invente des cadres conceptuels permettant de découvrir des lois invisibles à la simple observation naïve.',
+    ),
+    const QuizQuestion(
+      questionText: 'Pourquoi un modèle mathématique appliqué à la réalité (météo, finance, santé) doit-il toujours être confronté aux faits ?',
+      options: [
+        'Parce qu\'une équation cohérente sur le papier peut négliger un facteur concret que seule l\'expérience révèle',
+        'Parce que le calcul mathématique est toujours faux par nature',
+        'Parce que la vérification expérimentale empêche tout progrès scientifique',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La connaissance scientifique fiable unit la rigueur formelle du calcul et le contrôle permanent par les données de terrain.',
     ),
   ],
 

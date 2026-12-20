@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/models/student_level.dart';
 import '../../../core/providers/student_provider.dart';
 import '../../../screens/auth/mobile_money_payment_modal.dart';
+import '../../payments/payment_settings_service.dart';
 import '../teacher_contribution_model.dart';
 import '../teacher_contribution_service.dart';
 import 'teacher_contribution_editor_sheet.dart';
@@ -428,16 +430,21 @@ class _CourseTeacherContributionsSectionState
                     ),
                     const SizedBox(height: 8),
                     ElevatedButton.icon(
-                      onPressed: () {
+                      onPressed: () async {
                         final isAristote =
-                            item.tierAccess.dbValue == 'confort';
+                            item.tierAccess == SubscriptionTier.confort;
+                        final config =
+                            await PaymentSettingsService().fetchConfig();
+                        if (!context.mounted) return;
                         MobileMoneyPaymentModal.show(
                           context,
                           tierTitle: isAristote
                               ? 'Philo Pocket • Palier Aristote (Confort)'
                               : 'Philo Pocket • Palier Platon (Essentiel)',
                           tierKey: isAristote ? 'aristote' : 'platon',
-                          amountFcfa: isAristote ? 5000 : 2500,
+                          amountFcfa: isAristote
+                              ? config.aristotePriceFcfa
+                              : config.platonPriceFcfa,
                           onSuccess: () {
                             ref.read(studentProvider.notifier).loadStudentData();
                           },
