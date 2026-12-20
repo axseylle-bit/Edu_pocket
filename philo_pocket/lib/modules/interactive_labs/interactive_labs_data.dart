@@ -9,7 +9,6 @@ const List<LabClassFilter> kOrderedLabClasses = [
   LabClassFilter(classId: '2nde_s', officialLabel: 'Seconde S', sortOrder: 50),
   LabClassFilter(
       classId: '1ere_s', officialLabel: 'Première S & SI', sortOrder: 55),
-  LabClassFilter(classId: '1ere_d', officialLabel: 'Première D', sortOrder: 60),
   LabClassFilter(classId: 'tle_c', officialLabel: 'Terminale C', sortOrder: 70),
   LabClassFilter(classId: 'tle_d', officialLabel: 'Terminale D', sortOrder: 80),
 ];
@@ -23,7 +22,6 @@ const Map<String, Set<LabSubject>> kConfirmedIpnProgressions = {
   '3eme': {LabSubject.maths, LabSubject.physiqueChimie, LabSubject.svt},
   '2nde_s': {LabSubject.maths, LabSubject.physiqueChimie, LabSubject.svt},
   '1ere_s': {LabSubject.maths, LabSubject.physiqueChimie},
-  '1ere_d': {LabSubject.maths, LabSubject.physiqueChimie, LabSubject.svt},
   // Note : aucun fichier progression_tle_c/d.md n'est présent dans assets/ipn/maths/.
   'tle_c': {LabSubject.physiqueChimie},
   'tle_d': {LabSubject.physiqueChimie, LabSubject.svt},

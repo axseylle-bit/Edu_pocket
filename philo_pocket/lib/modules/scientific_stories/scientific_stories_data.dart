@@ -10,7 +10,7 @@ const List<ScientificStory> kScientificStoriesSeed = [
     scientist: 'Alexander Fleming',
     dateLabel: 'Septembre 1928',
     subject: ScientificSubject.svt,
-    ipnLevels: ['5ème', '3ème', '1ère D', 'Tle D'],
+    ipnLevels: ['5ème', '3ème', '1ère S', 'Tle D'],
     sceneType: ScientificSceneType.flemingPetri,
     anecdote:
         'En rentrant de vacances à l’hôpital Saint Mary de Londres, Alexander Fleming remarque qu’une boîte de Petri laissée près d’une fenêtre ouverte a été contaminée par une moisissure bleu-vert : le Penicillium notatum. Au lieu de la jeter, il observe un phénomène surprenant : tout autour de la moisissure, un cercle vide montre que les bactéries staphylocoques ont été détruites. Cette observation attentive a fait naître les antibiotiques et sauvé des millions de vies.',
@@ -57,7 +57,7 @@ const List<ScientificStory> kScientificStoriesSeed = [
     scientist: 'Gaspard Vieusseux & Anton Weichselbaum',
     dateLabel: '1805 – 1887 – XXe siècle',
     subject: ScientificSubject.svt,
-    ipnLevels: ['4ème', '3ème', '1ère D', 'Tle D'],
+    ipnLevels: ['4ème', '3ème', '1ère S', 'Tle D'],
     sceneType: ScientificSceneType.meningitisVaccine,
     anecdote:
         'En 1805, le médecin suisse Gaspard Vieusseux décrit pour la première fois une fièvre foudroyante frappant le cerveau et la moelle épinière. Mais ce n’est qu’en 1887 qu’Anton Weichselbaum identifie au microscope le principal coupable : une bactérie en forme de grain de café, le méningocoque. Au XXe siècle, les chercheurs comprennent comment stimuler nos défenses naturelles grâce aux vaccins conjugués, devenus vitaux dans la ceinture africaine de la méningite.',
@@ -104,7 +104,7 @@ const List<ScientificStory> kScientificStoriesSeed = [
     scientist: 'Marie Skłodowska-Curie & Pierre Curie',
     dateLabel: '1898',
     subject: ScientificSubject.physiqueChimie,
-    ipnLevels: ['3ème', '2nde S', '1ère D', 'Tle C', 'Tle D'],
+    ipnLevels: ['3ème', '2nde S', '1ère S', 'Tle C', 'Tle D'],
     sceneType: ScientificSceneType.curieRadium,
     anecdote:
         'Dans un hangar humide de Paris, Marie et Pierre Curie broient et traitent chimiquement des tonnes de pechblende, un minerai noir d’uranium. À force de persévérance, ils remarquent que le minerai émet davantage de rayonnement que l’uranium pur. En 1898, ils isolent deux nouveaux éléments chimiques : le polonium puis le radium, dont les fioles brillent faiblement dans l’obscurité. Marie Curie forge le mot « radioactivité » et reçoit deux prix Nobel en physique puis en chimie.',
@@ -151,7 +151,7 @@ const List<ScientificStory> kScientificStoriesSeed = [
     scientist: 'Isaac Newton',
     dateLabel: '1666 – 1687',
     subject: ScientificSubject.physiqueChimie,
-    ipnLevels: ['4ème', '3ème', '2nde S', '1ère D', 'Tle C', 'Tle D'],
+    ipnLevels: ['4ème', '3ème', '2nde S', '1ère S', 'Tle C', 'Tle D'],
     sceneType: ScientificSceneType.newtonGravity,
     anecdote:
         'En 1666, alors qu’il se réfugie dans la ferme familiale de Woolsthorpe pour fuir la peste, le jeune Isaac Newton observe une pomme tomber droit vers le sol. Il se pose alors une question géniale : pourquoi la pomme tombe-t-elle alors que la Lune semble rester suspendue dans le ciel ? Il comprend que la même force d’attraction universelle agit sur la pomme et sur la Lune, laquelle tombe en permanence autour de la Terre sans jamais la heurter.',
@@ -245,7 +245,7 @@ const List<ScientificStory> kScientificStoriesSeed = [
     scientist: 'Archimède de Syracuse',
     dateLabel: 'Vers 240 av. J.-C.',
     subject: ScientificSubject.maths,
-    ipnLevels: ['4ème', '3ème', '2nde S', '1ère D', 'Tle C', 'Tle D'],
+    ipnLevels: ['4ème', '3ème', '2nde S', '1ère S', 'Tle C', 'Tle D'],
     sceneType: ScientificSceneType.archimedesLever,
     anecdote:
         '« Donnez-moi un point d’appui et je soulèverai le monde ! » Cette phrase célèbre résume la découverte mathématique d’Archimède sur la loi des leviers et le centre de gravité des figures. Il démontre qu’un objet léger placé loin du pivot peut équilibrer exactement un objet lourd placé près du pivot. Le point précis qui réalise cet équilibre est la moyenne pondérée des positions : en mathématiques, c’est le barycentre.',
