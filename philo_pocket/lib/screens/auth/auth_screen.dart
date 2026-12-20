@@ -269,6 +269,14 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
+    if (role == 'teacher_guest' ||
+        role == 'teacher_pending' ||
+        role == 'teacher_partner' ||
+        role == 'certified_teacher') {
+      context.go('/hub?view=disciplines');
+      return;
+    }
+
     if (role == 'eleve') {
       final profile = await _supabase.getStudentProfile();
       if (!mounted) return;

@@ -7,6 +7,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/widgets/edupocket_brand_emblem.dart';
 import '../../modules/payments/payment_settings_service.dart';
+import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 
 class DisciplineSelectionScreen extends ConsumerStatefulWidget {
   final int? initialTab;
@@ -493,6 +494,19 @@ class _DisciplineSelectionScreenState
         ),
         ),
         ),
+        if (studentState.isUnvalidatedTeacher)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 880),
+                child: TeacherGuestStatusBanner(
+                  studentState: studentState,
+                  margin: EdgeInsets.zero,
+                ),
+              ),
+            ),
+          ),
         Expanded(
           child: Align(
             alignment: Alignment.topCenter,

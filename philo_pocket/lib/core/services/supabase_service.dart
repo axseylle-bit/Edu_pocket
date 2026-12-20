@@ -465,8 +465,8 @@ class SupabaseService {
     }
   }
 
-  /// Indique si l'utilisateur connecté est un Enseignant Partenaire certifié
-  /// (`is_validated_teacher = true` ou rôle serveur `certified_teacher`).
+  /// Indique si l'utilisateur connecté est un Enseignant Partenaire validé
+  /// (`is_validated_teacher = true` ou rôle serveur `teacher_partner` / `certified_teacher`).
   Future<bool> fetchIsValidatedTeacher() async {
     final user = currentUser;
     if (user == null) return false;
@@ -478,10 +478,106 @@ class SupabaseService {
           .maybeSingle();
       final role = (data?['role'] as String?)?.trim().toLowerCase() ?? '';
       return data?['is_validated_teacher'] == true ||
+          role == 'teacher_partner' ||
           role == 'certified_teacher';
     } catch (e) {
       debugPrint('Lecture Supabase is_validated_teacher indisponible: $e');
       return false;
+    }
+  }
+
+  /// Charge les métadonnées Enseignant / Carte Partenaire depuis `public.utilisateurs`.
+  Future<Map<String, dynamic>> fetchTeacherProfileMeta() async {
+    final user = currentUser;
+    if (user == null) return const {};
+    try {
+      final data = await client
+          .from('utilisateurs')
+          .select(
+            'role, is_validated_teacher, teacher_discipline, partner_card_code, partner_validated_at, partner_photo_path, nom',
+          )
+          .eq('id', user.id)
+          .maybeSingle();
+      if (data != null) {
+        return Map<String, dynamic>.from(data);
+      }
+    } catch (e) {
+      debugPrint('Lecture métadonnées enseignant (fallback colonnes de base): $e');
+      try {
+        final fallback = await client
+            .from('utilisateurs')
+            .select('role, is_validated_teacher, nom')
+            .eq('id', user.id)
+            .maybeSingle();
+        if (fallback != null) {
+          return Map<String, dynamic>.from(fallback);
+        }
+      } catch (_) {}
+    }
+    return const {};
+  }
+
+  /// Enregistre le profil visiteur enseignant (`teacher_guest`) avec identité et discipline.
+  Future<void> saveTeacherGuestProfile({
+    required String firstName,
+    required String lastName,
+    required String discipline,
+  }) async {
+    final user = currentUser;
+    if (user == null) return;
+    final fullName = '${firstName.trim()} ${lastName.trim()}'.trim();
+    final trimmedDiscipline = discipline.trim();
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_role_${user.id}', 'teacher_guest');
+      await prefs.setString('teacher_discipline_${user.id}', trimmedDiscipline);
+    } catch (_) {}
+
+    try {
+      await client.auth.updateUser(
+        UserAttributes(
+          data: {
+            'nom': fullName,
+            'first_name': firstName.trim(),
+            'last_name': lastName.trim(),
+            'teacher_discipline': trimmedDiscipline,
+            'role': 'teacher_guest',
+          },
+        ),
+      );
+    } catch (e) {
+      debugPrint('Mise à jour metadata teacher_guest différée: $e');
+    }
+
+    try {
+      String roleToPersist = 'teacher_guest';
+      final existing = await client
+          .from('utilisateurs')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+      final existingRole =
+          (existing?['role'] as String?)?.trim().toLowerCase() ?? '';
+      if (existingRole == 'admin' ||
+          existingRole == 'superadmin' ||
+          existingRole == 'concepteur' ||
+          existingRole == 'teacher_partner' ||
+          existingRole == 'certified_teacher' ||
+          existingRole == 'teacher_pending') {
+        roleToPersist = existing!['role'] as String;
+      }
+
+      await client.from('utilisateurs').upsert({
+        'id': user.id,
+        'email': user.email,
+        'nom': fullName.isNotEmpty ? fullName : 'Enseignant',
+        'role': roleToPersist,
+        'teacher_discipline': trimmedDiscipline,
+      });
+    } catch (e) {
+      debugPrint('Sauvegarde profil teacher_guest (fallback sans teacher_discipline): $e');
+      await saveUserRole('teacher_guest');
     }
   }
 

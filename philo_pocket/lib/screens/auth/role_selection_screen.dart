@@ -229,7 +229,7 @@ class RoleSelectionScreen extends StatelessWidget {
               context,
               title: 'Enseignant / Collègue',
               description:
-                  'Constituez votre dossier officiel (Matricule Fonctionnaire ou justificatifs Contractuel / Privé / Étranger) et signez la charte partenaire.',
+                  'Découvrez la vitrine EduPocket en mode visiteur (lecture seule), puis postulez comme Enseignant Partenaire pour obtenir votre Carte Partenaire EduPocket.',
               icon: Icons.workspace_premium_rounded,
               isFeatured: true,
               badgeText: 'ACCÈS OUVERT',
@@ -237,8 +237,8 @@ class RoleSelectionScreen extends StatelessWidget {
               isLocked: false,
               onTap: () async {
                 try {
-                  await supabase.saveUserRole('enseignant');
-                  if (context.mounted) context.go('/teacher-onboarding');
+                  await supabase.saveUserRole('teacher_guest');
+                  if (context.mounted) context.go('/teacher-guest-setup');
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(

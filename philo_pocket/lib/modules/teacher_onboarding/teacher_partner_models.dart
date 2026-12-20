@@ -171,25 +171,40 @@ enum TeacherVerificationStatus {
 }
 
 enum VerificationDocumentType {
+  appointmentDecree(
+    dbValue: 'APPOINTMENT_DECREE',
+    label: 'Arrêté de nomination / affectation',
+    hint: 'Document administratif officiel (PDF, JPG ou PNG)',
+  ),
+  presenceAttestation(
+    dbValue: 'PRESENCE_ATTESTATION',
+    label: 'Attestation de présence au poste',
+    hint: 'Attestation délivrée par votre établissement ou inspection',
+  ),
   diploma(
     dbValue: 'DIPLOMA',
     label: 'Diplôme académique / professionnel',
     hint: 'Licence, Master, CAPES, CAPCEG, Doctorat ou équivalence officielle',
   ),
+  vacationContract(
+    dbValue: 'VACATION_CONTRACT',
+    label: 'Contrat ou lettre de vacation',
+    hint: 'Contrat de travail ou lettre de vacation en cours',
+  ),
+  schoolAttestation(
+    dbValue: 'SCHOOL_ATTESTATION',
+    label: 'Attestation d\'établissement',
+    hint: 'Attestation signée par la direction de l\'établissement',
+  ),
   employmentProof(
     dbValue: 'EMPLOYMENT_PROOF',
     label: 'Justificatif d\'exercice ou de statut',
-    hint: 'Contrat de travail, attestation d\'emploi, vacation ou autorisation d\'enseigner',
+    hint: 'Contrat de travail, attestation d\'emploi ou lettre de vacation',
   ),
   idPassport(
     dbValue: 'ID_PASSPORT',
-    label: 'Pièce d\'identité / Passeport valide',
-    hint: 'Obligatoire pour les enseignants étrangers (stockage chiffré privé)',
-  ),
-  appointmentDecree(
-    dbValue: 'APPOINTMENT_DECREE',
-    label: 'Arrêté d\'affectation / Carte professionnelle',
-    hint: 'Facultatif — recommandé pour accélérer le contrôle administratif',
+    label: 'Pièce d\'identité / Passeport',
+    hint: 'Pièce d\'identité (stockage privé réservé à l\'admin)',
   );
 
   final String dbValue;
@@ -201,6 +216,18 @@ enum VerificationDocumentType {
     required this.label,
     required this.hint,
   });
+
+  static List<VerificationDocumentType> allowedForCivilServant() => const [
+        VerificationDocumentType.appointmentDecree,
+        VerificationDocumentType.presenceAttestation,
+        VerificationDocumentType.diploma,
+      ];
+
+  static List<VerificationDocumentType> allowedWithoutMatricule() => const [
+        VerificationDocumentType.diploma,
+        VerificationDocumentType.vacationContract,
+        VerificationDocumentType.schoolAttestation,
+      ];
 
   static VerificationDocumentType fromDbValue(String? raw) {
     final normalized = (raw ?? '').trim().toUpperCase();
@@ -326,6 +353,48 @@ class TeacherPartnerValidators {
   const TeacherPartnerValidators._();
 
   static const int maxFileSizeBytes = 10 * 1024 * 1024; // 10 Mo
+  static const int maxProfilePhotoBytes = 5 * 1024 * 1024; // 5 Mo
+
+  static TeacherFileValidationResult validateProfilePhoto({
+    required String fileName,
+    required int sizeBytes,
+  }) {
+    if (sizeBytes <= 0) {
+      return const TeacherFileValidationResult(
+        isValid: false,
+        errorMessage: 'L\'image sélectionnée est vide.',
+      );
+    }
+    if (sizeBytes > maxProfilePhotoBytes) {
+      return const TeacherFileValidationResult(
+        isValid: false,
+        errorMessage: 'La photo de profil ne doit pas dépasser 5 Mo.',
+      );
+    }
+    final lower = fileName.trim().toLowerCase();
+    if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) {
+      return const TeacherFileValidationResult(
+        isValid: true,
+        mimeType: 'image/jpeg',
+      );
+    }
+    if (lower.endsWith('.png')) {
+      return const TeacherFileValidationResult(
+        isValid: true,
+        mimeType: 'image/png',
+      );
+    }
+    if (lower.endsWith('.webp')) {
+      return const TeacherFileValidationResult(
+        isValid: true,
+        mimeType: 'image/webp',
+      );
+    }
+    return const TeacherFileValidationResult(
+      isValid: false,
+      errorMessage: 'Format photo non autorisé. Utilisez JPG, PNG ou WEBP.',
+    );
+  }
 
   static final RegExp _matriculePattern =
       RegExp(r'^[A-Z0-9][A-Z0-9\-/]{4,29}$');
@@ -502,9 +571,15 @@ class TeacherPartnerApplication {
   final String userId;
   final TeacherCategory teacherCategory;
   final String? matriculeNumber;
+  final bool withoutPublicMatricule;
+  final bool charterAccepted;
   final String ministryOrAcademy;
   final String institutionName;
+  final String firstName;
+  final String lastName;
   final String fullName;
+  final String profilePhotoPath;
+  final String? partnerCardCode;
   final DateTime? birthDate;
   final String nationality;
   final String country;
@@ -531,14 +606,20 @@ class TeacherPartnerApplication {
     required this.userId,
     required this.teacherCategory,
     this.matriculeNumber,
+    this.withoutPublicMatricule = false,
+    this.charterAccepted = false,
     this.ministryOrAcademy = '',
-    required this.institutionName,
+    this.institutionName = '',
+    this.firstName = '',
+    this.lastName = '',
     this.fullName = '',
+    this.profilePhotoPath = '',
+    this.partnerCardCode,
     this.birthDate,
     this.nationality = '',
-    required this.country,
-    required this.city,
-    required this.whatsappPhone,
+    this.country = 'Gabon',
+    this.city = '',
+    this.whatsappPhone = '',
     this.email = '',
     this.disciplines = const ['Philosophie'],
     this.levelsAndSeries = const [],
@@ -556,6 +637,16 @@ class TeacherPartnerApplication {
     this.latestSignature,
   });
 
+  String get displayFullName {
+    final combined = '${firstName.trim()} ${lastName.trim()}'.trim();
+    if (combined.isNotEmpty) return combined;
+    return fullName.trim();
+  }
+
+  bool get hasProfilePhoto => profilePhotoPath.trim().isNotEmpty;
+
+  bool get hasAnySupportingDocument => documents.isNotEmpty;
+
   bool hasDocumentType(VerificationDocumentType type) =>
       documents.any((d) => d.documentType == type);
 
@@ -565,22 +656,33 @@ class TeacherPartnerApplication {
           .toList();
 
   Map<String, dynamic> toUpsertMap() {
-    final normalizedMatricule = teacherCategory.isPublicCivilServant
+    final isCivilServantWithMatricule =
+        !withoutPublicMatricule && teacherCategory.isPublicCivilServant;
+    final normalizedMatricule = isCivilServantWithMatricule
         ? TeacherPartnerValidators.normalizeMatricule(matriculeNumber ?? '')
         : null;
+    final resolvedFullName = displayFullName;
     return {
       'user_id': userId,
-      'teacher_category': teacherCategory.dbValue,
+      'teacher_category': withoutPublicMatricule &&
+              teacherCategory.isPublicCivilServant
+          ? TeacherCategory.contractual.dbValue
+          : teacherCategory.dbValue,
+      'without_public_matricule': withoutPublicMatricule || !teacherCategory.isPublicCivilServant,
+      'charter_accepted': charterAccepted,
       'matricule_number':
           (normalizedMatricule != null && normalizedMatricule.isNotEmpty)
               ? normalizedMatricule
               : null,
       'ministry_or_academy': ministryOrAcademy.trim(),
       'institution_name': institutionName.trim(),
-      'full_name': fullName.trim(),
+      'first_name': firstName.trim(),
+      'last_name': lastName.trim(),
+      'full_name': resolvedFullName,
+      'profile_photo_path': profilePhotoPath.trim(),
       'birth_date': birthDate?.toIso8601String().split('T').first,
       'nationality': nationality.trim(),
-      'country': country.trim(),
+      'country': country.trim().isEmpty ? 'Gabon' : country.trim(),
       'city': city.trim(),
       'whatsapp_phone': whatsappPhone.trim(),
       'email': email.trim(),
@@ -610,15 +712,32 @@ class TeacherPartnerApplication {
       return const [];
     }
 
+    final category =
+        TeacherCategory.fromDbValue(map['teacher_category'] as String?);
+    final rawFullName = (map['full_name'] ?? '').toString().trim();
+    var parsedFirst = (map['first_name'] ?? '').toString().trim();
+    var parsedLast = (map['last_name'] ?? '').toString().trim();
+    if (parsedFirst.isEmpty && parsedLast.isEmpty && rawFullName.isNotEmpty) {
+      final parts = rawFullName.split(RegExp(r'\s+'));
+      parsedFirst = parts.first;
+      parsedLast = parts.length > 1 ? parts.sublist(1).join(' ') : '';
+    }
+
     return TeacherPartnerApplication(
       id: (map['id'] ?? '').toString(),
       userId: (map['user_id'] ?? '').toString(),
-      teacherCategory:
-          TeacherCategory.fromDbValue(map['teacher_category'] as String?),
+      teacherCategory: category,
       matriculeNumber: map['matricule_number'] as String?,
+      withoutPublicMatricule: map['without_public_matricule'] == true ||
+          !category.isPublicCivilServant,
+      charterAccepted: map['charter_accepted'] == true,
       ministryOrAcademy: (map['ministry_or_academy'] ?? '').toString(),
       institutionName: (map['institution_name'] ?? '').toString(),
-      fullName: (map['full_name'] ?? '').toString(),
+      firstName: parsedFirst,
+      lastName: parsedLast,
+      fullName: rawFullName,
+      profilePhotoPath: (map['profile_photo_path'] ?? '').toString(),
+      partnerCardCode: map['partner_card_code'] as String?,
       birthDate: DateTime.tryParse((map['birth_date'] ?? '').toString()),
       nationality: (map['nationality'] ?? '').toString(),
       country: (map['country'] ?? 'Gabon').toString(),

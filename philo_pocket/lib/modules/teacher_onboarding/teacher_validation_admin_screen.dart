@@ -136,7 +136,7 @@ class _TeacherValidationAdminScreenState
         SnackBar(
           content: Text(
             newStatus == TeacherVerificationStatus.approved
-                ? '${app.fullName} est maintenant Enseignant Certifié (CERTIFIED_TEACHER).'
+                ? '${app.displayFullName} est maintenant Enseignant Partenaire (teacher_partner) avec Carte EduPocket générée.'
                 : 'Statut mis à jour : ${newStatus.label}.',
           ),
           backgroundColor: TeacherOnboardingPalette.midnightBlue,
@@ -309,7 +309,9 @@ class _TeacherValidationAdminScreenState
             children: [
               Expanded(
                 child: Text(
-                  app.fullName.isEmpty ? 'Candidat sans nom' : app.fullName,
+                  app.displayFullName.isEmpty
+                      ? 'Candidat sans nom'
+                      : app.displayFullName,
                   style: TeacherOnboardingPalette.titleStyle(size: 15.5),
                 ),
               ),
@@ -333,12 +335,24 @@ class _TeacherValidationAdminScreenState
           ),
           const SizedBox(height: 6),
           Text(
-            '${app.teacherCategory.label} • ${app.institutionName} (${app.city}, ${app.country})',
+            '${app.teacherCategory.label}${app.institutionName.isNotEmpty ? ' • ${app.institutionName}' : ''}${app.withoutPublicMatricule ? ' • Sans matricule fonction publique' : ''}',
             style: TeacherOnboardingPalette.bodyStyle(
               size: 12.5,
               color: TeacherOnboardingPalette.mutedText,
             ),
           ),
+          if ((app.partnerCardCode ?? '').isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'Carte Partenaire : ${app.partnerCardCode}',
+                style: TeacherOnboardingPalette.bodyStyle(
+                  size: 12.5,
+                  weight: FontWeight.w700,
+                  color: const Color(0xFF15803D),
+                ),
+              ),
+            ),
           if (app.matriculeNumber != null && app.matriculeNumber!.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -415,7 +429,7 @@ class _TeacherValidationAdminScreenState
                     : () => _applyDecision(
                         app, TeacherVerificationStatus.approved),
                 icon: const Icon(Icons.verified_rounded, size: 16),
-                label: const Text('Approuver (CERTIFIED_TEACHER)'),
+                label: const Text('Approuver (teacher_partner)'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF15803D),
                   foregroundColor: Colors.white,

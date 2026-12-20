@@ -9,6 +9,7 @@ import 'teacher_partner_models.dart';
 /// `teacher-credentials-private`).
 class TeacherPartnerService {
   static const String privateCredentialsBucket = 'teacher-credentials-private';
+  static const String profilePhotosBucket = 'teacher-profile-photos';
   static const int signedUrlDurationSeconds = 900; // 15 minutes strictes
 
   final SupabaseService _supabaseService;
@@ -106,6 +107,53 @@ class TeacherPartnerService {
       documents: docs,
       latestSignature: signature,
     );
+  }
+
+  Future<String> uploadProfilePhoto({
+    required String fileName,
+    required Uint8List bytes,
+  }) async {
+    final user = currentUser;
+    if (user == null) {
+      throw Exception('Authentification requise pour téléverser votre photo.');
+    }
+
+    final validation = TeacherPartnerValidators.validateProfilePhoto(
+      fileName: fileName,
+      sizeBytes: bytes.length,
+    );
+    if (!validation.isValid || validation.mimeType == null) {
+      throw Exception(validation.errorMessage ?? 'Photo de profil invalide.');
+    }
+
+    final safeName = fileName
+        .replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_')
+        .replaceAll(RegExp(r'_+'), '_');
+    final timestamp = DateTime.now().toUtc().millisecondsSinceEpoch;
+    final storagePath = '${user.id}/avatar_${timestamp}_$safeName';
+
+    await _client.storage.from(profilePhotosBucket).uploadBinary(
+          storagePath,
+          bytes,
+          fileOptions: FileOptions(
+            contentType: validation.mimeType,
+            upsert: true,
+          ),
+        );
+
+    return storagePath;
+  }
+
+  /// Télécharge les octets de la photo de profil pour affichage et export de la carte.
+  Future<Uint8List?> downloadProfilePhotoBytes(String storagePath) async {
+    final trimmed = storagePath.trim();
+    if (trimmed.isEmpty) return null;
+    try {
+      return await _client.storage.from(profilePhotosBucket).download(trimmed);
+    } catch (e) {
+      debugPrint('Chargement photo de profil enseignant: $e');
+      return null;
+    }
   }
 
   Future<TeacherVerificationDocument> uploadVerificationDocument({

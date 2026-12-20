@@ -39,8 +39,10 @@ import '../../screens/resources/library_screen.dart';
 import '../../screens/onboarding/general_intro_screen.dart';
 import '../../screens/foyer/foyer_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
+import '../../modules/teacher_onboarding/teacher_guest_signup_screen.dart';
 import '../../modules/teacher_onboarding/teacher_onboarding_wizard_screen.dart';
 import '../../modules/teacher_onboarding/teacher_validation_admin_screen.dart';
+import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
 import '../../modules/bac_blanc/bac_blanc_hub_screen.dart';
@@ -87,8 +89,7 @@ const Set<String> _roleRestrictedRoutes = {
 };
 
 const Set<String> _teacherAuthorizedRoles = {
-  'enseignant',
-  'professeur',
+  'teacher_partner',
   'certified_teacher',
   'admin',
   'superadmin',
@@ -184,7 +185,10 @@ final GoRouter appRouter = GoRouter(
   routes: [
     GoRoute(
       path: '/bac-blanc',
-      builder: (context, state) => const BacBlancHubScreen(),
+      builder: (context, state) => const TeacherValidatedAccessGate(
+        featureTitle: 'Bac Blanc National',
+        child: BacBlancHubScreen(),
+      ),
     ),
     GoRoute(
       path: '/origines-inventions',
@@ -301,6 +305,10 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const TeacherPartnerScreen(),
     ),
     GoRoute(
+      path: '/teacher-guest-setup',
+      builder: (context, state) => const TeacherGuestSignupScreen(),
+    ),
+    GoRoute(
       path: '/teacher-onboarding',
       builder: (context, state) => const TeacherOnboardingWizardScreen(),
     ),
@@ -388,7 +396,10 @@ final GoRouter appRouter = GoRouter(
       path: '/course-detail',
       builder: (context, state) {
         final title = state.extra as String? ?? 'Cours';
-        return CourseDetailScreen(title: title);
+        return TeacherValidatedAccessGate(
+          featureTitle: title,
+          child: CourseDetailScreen(title: title),
+        );
       },
     ),
     GoRoute(
@@ -398,11 +409,14 @@ final GoRouter appRouter = GoRouter(
         final discipline = state.uri.queryParameters['discipline'];
         final niveau = state.uri.queryParameters['niveau'];
         final serie = state.uri.queryParameters['serie'];
-        return CourseViewerScreen(
-          notion: notion,
-          discipline: discipline,
-          niveau: niveau,
-          serie: serie,
+        return TeacherValidatedAccessGate(
+          featureTitle: 'Cours complet — $notion',
+          child: CourseViewerScreen(
+            notion: notion,
+            discipline: discipline,
+            niveau: niveau,
+            serie: serie,
+          ),
         );
       },
     ),
@@ -458,7 +472,10 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'];
         final discipline = state.uri.queryParameters['discipline'];
-        return QuizScreen(notion: notion, discipline: discipline);
+        return TeacherValidatedAccessGate(
+          featureTitle: 'Quiz élèves',
+          child: QuizScreen(notion: notion, discipline: discipline),
+        );
       },
     ),
     GoRoute(
@@ -466,32 +483,44 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'] ?? 'Philosophie';
         final niveau = state.uri.queryParameters['niveau'];
-        return FlashcardsScreen(notion: notion, niveau: niveau);
+        return TeacherValidatedAccessGate(
+          featureTitle: 'Flashcards',
+          child: FlashcardsScreen(notion: notion, niveau: niveau),
+        );
       },
     ),
     GoRoute(
       path: '/qcm-approfondi',
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'] ?? 'Philosophie';
-        return AdvancedQcmScreen(notion: notion);
+        return TeacherValidatedAccessGate(
+          featureTitle: 'QCM Approfondi',
+          child: AdvancedQcmScreen(notion: notion),
+        );
       },
     ),
     GoRoute(
       path: '/td',
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'];
-        return TierAccessGate(
-          minimumTier: SubscriptionTier.essentiel,
+        return TeacherValidatedAccessGate(
           featureTitle: 'Travaux Dirigés (TD)',
-          description:
-              'Les sujets de Travaux Dirigés résolus et l’accompagnement méthodologique sont accessibles dès la formule Platon (Essentiel).',
-          child: TdScreen(notion: notion),
+          child: TierAccessGate(
+            minimumTier: SubscriptionTier.essentiel,
+            featureTitle: 'Travaux Dirigés (TD)',
+            description:
+                'Les sujets de Travaux Dirigés résolus et l’accompagnement méthodologique sont accessibles dès la formule Platon (Essentiel).',
+            child: TdScreen(notion: notion),
+          ),
         );
       },
     ),
     GoRoute(
       path: '/tp',
-      builder: (context, state) => const TpScreen(),
+      builder: (context, state) => const TeacherValidatedAccessGate(
+        featureTitle: 'Travaux Pratiques (TP)',
+        child: TpScreen(),
+      ),
     ),
     GoRoute(
       path: '/citations',
@@ -538,8 +567,13 @@ final GoRouter appRouter = GoRouter(
         final category =
             state.extra as String? ?? state.uri.queryParameters['category'];
         final order = state.uri.queryParameters['order'];
-        return IpnResourcesScreen(
-            initialCategory: category, initialOrder: order);
+        return TeacherValidatedAccessGate(
+          featureTitle: 'Progressions IPN détaillées',
+          child: IpnResourcesScreen(
+            initialCategory: category,
+            initialOrder: order,
+          ),
+        );
       },
     ),
     GoRoute(

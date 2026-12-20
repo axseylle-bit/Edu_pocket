@@ -199,7 +199,10 @@ void main() {
           findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.text('Enseignant du Secteur Privé'));
+      final privateChip = find.text('Enseignant du Secteur Privé');
+      await tester.ensureVisible(privateChip);
+      await tester.pumpAndSettle();
+      await tester.tap(privateChip);
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.textContaining('Flux B — Coffre privé'), findsOneWidget);
@@ -251,7 +254,7 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Marie-Claire Ondo'), findsOneWidget);
-      expect(find.textContaining('Approuver (CERTIFIED_TEACHER)'), findsOneWidget);
+      expect(find.textContaining('Approuver (teacher_partner)'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

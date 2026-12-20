@@ -13,6 +13,11 @@ class StudentState {
   final List<String> activePalierKeys;
   final bool isAdmin;
   final bool isValidatedTeacher;
+  final String userRole;
+  final String teacherDiscipline;
+  final String partnerCardCode;
+  final DateTime? partnerValidatedAt;
+  final String partnerPhotoPath;
   final SubscriptionTier? adminPreviewTier;
   final double globalProgress; // 0.0 à 1.0
   final bool isLoading;
@@ -32,6 +37,11 @@ class StudentState {
     this.activePalierKeys = const [],
     this.isAdmin = false,
     this.isValidatedTeacher = false,
+    this.userRole = '',
+    this.teacherDiscipline = '',
+    this.partnerCardCode = '',
+    this.partnerValidatedAt,
+    this.partnerPhotoPath = '',
     this.adminPreviewTier,
     this.globalProgress = 0.0,
     this.isLoading = false,
@@ -86,7 +96,58 @@ class StudentState {
   bool get canAccessOfflineMode =>
       hasFullAccess || effectiveTier.canAccessOfflineMode;
   bool get hasUnlimitedAi => hasFullAccess;
-  bool get canContributeToCourse => hasFullAccess || isValidatedTeacher;
+
+  String get normalizedRole => userRole.trim().toLowerCase();
+
+  /// Enseignant visiteur (lecture seule stricte sur la vitrine).
+  bool get isTeacherGuest =>
+      !hasFullAccess && !isValidatedTeacher && normalizedRole == 'teacher_guest';
+
+  /// Enseignant ayant soumis sa candidature (en attente de validation admin).
+  bool get isTeacherPending =>
+      !hasFullAccess &&
+      !isValidatedTeacher &&
+      normalizedRole == 'teacher_pending';
+
+  /// Enseignant non encore validé (visiteur ou candidature en attente).
+  bool get isUnvalidatedTeacher => isTeacherGuest || isTeacherPending;
+
+  /// Enseignant Partenaire validé (`teacher_partner` ou `certified_teacher`).
+  bool get isTeacherPartner =>
+      !isPreviewingStudentTier &&
+      (hasFullAccess ||
+          isValidatedTeacher ||
+          normalizedRole == 'teacher_partner' ||
+          normalizedRole == 'certified_teacher');
+
+  /// Tout compte enseignant (visiteur, en attente ou validé).
+  bool get isAnyTeacherAccount =>
+      isTeacherGuest ||
+      isTeacherPending ||
+      isValidatedTeacher ||
+      normalizedRole == 'teacher_partner' ||
+      normalizedRole == 'certified_teacher' ||
+      normalizedRole == 'enseignant' ||
+      normalizedRole == 'professeur';
+
+  bool get canContributeToCourse => isTeacherPartner;
+
+  /// Indique si l'enseignant partenaire validé peut ouvrir les outils/progressions
+  /// liés à une discipline donnée.
+  bool canAccessDisciplineAsTeacher(String? discipline) {
+    if (hasFullAccess) return true;
+    if (!isTeacherPartner) return false;
+    final target = (discipline ?? '').trim().toLowerCase();
+    final mine = teacherDiscipline.trim().toLowerCase();
+    if (target.isEmpty || mine.isEmpty) return true;
+    return mine.contains(target) ||
+        target.contains(mine) ||
+        (mine.contains('philo') && target.contains('philo')) ||
+        (mine.contains('math') && target.contains('math')) ||
+        (mine.contains('fran') && target.contains('fran')) ||
+        (mine.contains('phys') && (target == 'pc' || target.contains('phys'))) ||
+        (mine.contains('svt') && target.contains('svt'));
+  }
 
   AcademicRank get academicRank => AcademicRank.fromNiveau(niveau);
   CampusPavilion get pavilion => campus.pavilion;
@@ -252,6 +313,11 @@ class StudentState {
     List<String>? activePalierKeys,
     bool? isAdmin,
     bool? isValidatedTeacher,
+    String? userRole,
+    String? teacherDiscipline,
+    String? partnerCardCode,
+    DateTime? partnerValidatedAt,
+    String? partnerPhotoPath,
     SubscriptionTier? adminPreviewTier,
     bool clearAdminPreviewTier = false,
     double? globalProgress,
@@ -272,6 +338,11 @@ class StudentState {
       activePalierKeys: activePalierKeys ?? this.activePalierKeys,
       isAdmin: isAdmin ?? this.isAdmin,
       isValidatedTeacher: isValidatedTeacher ?? this.isValidatedTeacher,
+      userRole: userRole ?? this.userRole,
+      teacherDiscipline: teacherDiscipline ?? this.teacherDiscipline,
+      partnerCardCode: partnerCardCode ?? this.partnerCardCode,
+      partnerValidatedAt: partnerValidatedAt ?? this.partnerValidatedAt,
+      partnerPhotoPath: partnerPhotoPath ?? this.partnerPhotoPath,
       adminPreviewTier: clearAdminPreviewTier
           ? null
           : (adminPreviewTier ?? this.adminPreviewTier),
@@ -319,7 +390,36 @@ class StudentNotifier extends StateNotifier<StudentState> {
       final String name = user?.userMetadata?['nom'] ?? 'Élève';
 
       final isAdmin = await supabase.fetchIsAdmin();
-      final isValidatedTeacher = await supabase.fetchIsValidatedTeacher();
+      final teacherMeta = await supabase.fetchTeacherProfileMeta();
+      final resolvedRole = ((teacherMeta['role'] as String?) ??
+              (await supabase.getCurrentUserRole()) ??
+              '')
+          .trim()
+          .toLowerCase();
+      final isValidatedTeacher =
+          teacherMeta['is_validated_teacher'] == true ||
+              resolvedRole == 'teacher_partner' ||
+              resolvedRole == 'certified_teacher' ||
+              await supabase.fetchIsValidatedTeacher();
+      final prefsForTeacher = await SharedPreferences.getInstance();
+      final teacherDiscipline = ((teacherMeta['teacher_discipline'] as String?)
+                  ?.trim()
+                  .isNotEmpty ==
+              true)
+          ? (teacherMeta['teacher_discipline'] as String).trim()
+          : (prefsForTeacher.getString('teacher_discipline_${user?.id ?? ''}') ??
+              (user?.userMetadata?['teacher_discipline']?.toString() ?? ''));
+      final partnerCardCode =
+          (teacherMeta['partner_card_code'] as String?)?.trim() ?? '';
+      final partnerValidatedAt = DateTime.tryParse(
+        (teacherMeta['partner_validated_at'] ?? '').toString(),
+      );
+      final partnerPhotoPath =
+          (teacherMeta['partner_photo_path'] as String?)?.trim() ?? '';
+      final resolvedUserName =
+          ((teacherMeta['nom'] as String?)?.trim().isNotEmpty == true)
+              ? (teacherMeta['nom'] as String).trim()
+              : name;
       final activeKeys = await supabase.getActiveStudentSubscriptions();
       SubscriptionTier resolvedTier = SubscriptionTier.gratuit;
       if (isAdmin) {
@@ -388,9 +488,14 @@ class StudentNotifier extends StateNotifier<StudentState> {
         activePalierKeys: activeKeys,
         isAdmin: isAdmin,
         isValidatedTeacher: isValidatedTeacher,
+        userRole: resolvedRole,
+        teacherDiscipline: teacherDiscipline,
+        partnerCardCode: partnerCardCode,
+        partnerValidatedAt: partnerValidatedAt,
+        partnerPhotoPath: partnerPhotoPath,
         clearAdminPreviewTier: !isAdmin,
         globalProgress: progress,
-        userName: name,
+        userName: resolvedUserName,
         niveau: niveau,
         serie: serie,
         creditsEva: creditsEva,

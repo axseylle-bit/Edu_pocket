@@ -10,6 +10,9 @@ import '../../core/models/academic_progression.dart';
 import '../../core/models/foyer_models.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
+import '../../modules/teacher_onboarding/teacher_partner_service.dart';
+import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
+import '../../modules/teacher_onboarding/widgets/teacher_partner_card.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 import '../dashboard/widgets/admin_mode_badge.dart';
 import '../dashboard/widgets/campus_status_widgets.dart';
@@ -32,6 +35,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   String? invitationCode;
   String? userRole;
   bool isLoadingCode = true;
+  Uint8List? _partnerPhotoBytes;
+  String? _loadedPhotoPath;
 
   @override
   void initState() {
@@ -60,13 +65,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
   }
 
+  Future<void> _loadPartnerPhotoIfNeeded(String photoPath) async {
+    final trimmed = photoPath.trim();
+    if (trimmed.isEmpty || trimmed == _loadedPhotoPath) return;
+    _loadedPhotoPath = trimmed;
+    final bytes = await TeacherPartnerService().downloadProfilePhotoBytes(trimmed);
+    if (mounted && bytes != null) {
+      setState(() => _partnerPhotoBytes = bytes);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final name = service.currentUser?.userMetadata?['nom'] ?? 'Élève';
+    final studentState = ref.watch(studentProvider);
+    final name = studentState.userName.isNotEmpty
+        ? studentState.userName
+        : (service.currentUser?.userMetadata?['nom'] ?? 'Élève');
     final email = SupabaseService.formatPublicIdentifier(
       service.currentUser?.email,
     );
-    final studentState = ref.watch(studentProvider);
+    if (studentState.isTeacherPartner &&
+        studentState.partnerPhotoPath.isNotEmpty) {
+      _loadPartnerPhotoIfNeeded(studentState.partnerPhotoPath);
+    }
     if (!_locationInitialized && !studentState.isLoading) {
       _locationInitialized = true;
       _selectedProvince =
@@ -120,18 +141,36 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             const SizedBox(height: 16),
           ],
 
+          if (studentState.isUnvalidatedTeacher) ...[
+            TeacherGuestStatusBanner(studentState: studentState),
+          ],
+
+          if (studentState.isTeacherPartner && !studentState.isAdmin) ...[
+            TeacherPartnerCard(
+              fullName: name,
+              discipline: studentState.teacherDiscipline,
+              partnerCardCode: studentState.partnerCardCode,
+              validatedAt: studentState.partnerValidatedAt,
+              institutionName: studentState.etablissementPrive,
+              photoBytes: _partnerPhotoBytes,
+            ),
+            const SizedBox(height: 16),
+          ],
+
           OutlinedButton.icon(
             onPressed: () => context.push('/teacher-onboarding'),
             icon: Icon(
-              studentState.isValidatedTeacher
+              studentState.isTeacherPartner
                   ? Icons.verified_rounded
                   : Icons.school_outlined,
               color: const Color(0xFF001B2A),
             ),
             label: Text(
-              studentState.isValidatedTeacher
-                  ? 'Mon espace Enseignant Certifié'
-                  : 'Devenir / Suivre mon dossier Enseignant Partenaire',
+              studentState.isTeacherPartner
+                  ? 'Ma Carte & Espace Enseignant Partenaire'
+                  : (studentState.isTeacherPending
+                      ? 'Suivre ma candidature Enseignant Partenaire'
+                      : 'Postuler comme Enseignant Partenaire'),
               style: const TextStyle(color: Color(0xFF001B2A)),
             ),
             style: OutlinedButton.styleFrom(
