@@ -721,53 +721,36 @@ final Map<String, List<TdSubject>> tdsByNotion = {
   ],
   'Le sujet-question': [
     const TdSubject(
-      type: 'Sujet Question',
+      type: 'Sujet Question (TD Type 1)',
       content: 'Peut-on échanger sans rien gagner ?',
       methodologyId: 'methodologie_dissertation.md',
       extraContext:
-          'Application directe du cours méthodologique : identifier la notion philosophique (échanger) et l\'expression vectrice (sans rien gagner), construire l\'amorce, le problème (thèse/antithèse sans dire "oui" ni "non" + préoccupation) et la problématique.',
-    ),
-    const TdSubject(
-      type: 'Sujet Citation',
-      content:
-          '« On peut avoir raison et ne pas être compris. » Expliquez et discutez cette affirmation.',
-      methodologyId: 'methodologie_dissertation.md',
-      extraContext:
-          'Application du sujet-citation : définir les mots-clés, mettre en contexte, citer littéralement l\'affirmation, l\'expliquer puis la discuter avant de formuler la préoccupation et la problématique.',
+          'Consigne Type 1 : 1) Identifier la notion philosophique et le mot vecteur ; 2) Rédiger l\'introduction complète (amorce, problème affirmatif sans oui/non, préoccupation, problématique) ; 3) Rédiger le 1er paragraphe de la thèse en 5 étapes (thèse, argument, explication, justification/approfondissement, illustration) puis la transition « en ceinture » vers l\'antithèse.',
     ),
     const TdSubject(
       type: 'Sujet Question (Exemple du cours)',
-      content:
-          'La dignité est-elle naturelle chez l\'homme ?',
+      content: 'La dignité est-elle naturelle chez l\'homme ?',
       methodologyId: 'methodologie_dissertation.md',
       extraContext:
-          'Rappel : Notion philosophique = la dignité ; Mot vecteur = naturelle. Le problème n\'est jamais une question mais une confrontation dialectique de thèses.',
+          'Rappel Type 1 : Notion philosophique = la dignité ; Mot vecteur = naturelle. Problème = suite d\'affirmations (jamais une question). Développement équilibré (5 temps par paragraphe + alinéa au 2e argument + transition en ceinture).',
     ),
   ],
   'Le sujet-citation': [
     const TdSubject(
-      type: 'Sujet Citation',
+      type: 'Sujet Citation (TD Type 2)',
       content:
           '« On peut avoir raison et ne pas être compris. » Expliquez et discutez cette affirmation.',
       methodologyId: 'methodologie_dissertation.md',
       extraContext:
-          'Application du sujet-citation : définir les mots-clés, mettre en contexte, reprendre littéralement la citation, l\'expliquer avec ses propres mots puis la discuter avant de formuler la préoccupation et la problématique.',
+          'Consigne Type 2 : 1) Rédiger l\'introduction complète (définition des mots-clés + mise en contexte, reprise littérale de la citation entre guillemets, explication, discussion, préoccupation, problématique) ; 2) Rédiger le § 1 du développement (explication argumentative de la citation), puis articuler le § 2 (méthode en 5 temps) et la transition « en ceinture ».',
     ),
     const TdSubject(
       type: 'Sujet Citation (Exemple du cours)',
       content:
-          '« La dignité est naturelle chez l\'homme. » Expliquer et discuter.',
+          '« La démocratie est le meilleur des régimes. » Expliquer et discuter.',
       methodologyId: 'methodologie_dissertation.md',
       extraContext:
-          'Rappel : Expliquer d\'abord le sens de l\'auteur (valeur innée dès la naissance), puis discuter en montrant que cette dignité demeure fragile et dépend aussi des conditions sociales.',
-    ),
-    const TdSubject(
-      type: 'Sujet Question comparé',
-      content:
-          'Peut-on échanger sans rien gagner ?',
-      methodologyId: 'methodologie_dissertation.md',
-      extraContext:
-          'Comparer la stratégie d\'introduction du sujet-question (type 1) et du sujet-citation (type 2).',
+          'Rappel Type 2 : La thèse est la citation elle-même (§ 1 = explication argumentative de la citation), puis retour à la structure en 5 temps dès le § 2 (alinéa) et dans la discussion critique après une transition « en ceinture ».',
     ),
   ],
   // --- PREMIÈRE A1-A2 : 10 NOUVELLES NOTIONS ---

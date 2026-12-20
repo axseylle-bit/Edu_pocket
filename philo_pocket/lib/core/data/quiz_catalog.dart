@@ -1493,6 +1493,16 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
 
   'Le sujet-question': [
     const QuizQuestion(
+      questionText: 'À quel signe distinctif reconnaît-on formellement un sujet-question (Type 1) ?',
+      options: [
+        'Il se présente sous la forme d\'une question ouverte terminée par un point d\'interrogation, n\'imposant ni « oui » ni « non » définitif',
+        'Il comporte obligatoirement une citation entre guillemets suivie de « Expliquer et discuter »',
+        'Il s\'agit d\'un extrait d\'œuvre philosophique de vingt lignes à commenter',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le sujet-question (Type 1) interroge directement le rapport entre deux notions et appelle une réflexion nuancée et progressive.',
+    ),
+    const QuizQuestion(
       questionText: 'Dans l\'amorce d\'un sujet-question (« La dignité est-elle naturelle chez l\'homme ? »), quelles sont les deux catégories de mots-clés à définir ?',
       options: [
         'La notion philosophique (ici : la dignité) et le mot vecteur ou expression vectrice (ici : naturelle)',
@@ -1500,7 +1510,7 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
         'La conclusion et la bibliographie',
       ],
       correctOptionIndex: 0,
-      explanation: 'L\'amorce opérationnelle définit la notion philosophique centrale et le mot vecteur qui oriente le sens de l\'interrogation, puis les met en relation.',
+      explanation: 'L\'amorce définit la notion philosophique centrale et le mot vecteur qui oriente le sens de la question, puis les met en relation.',
     ),
     const QuizQuestion(
       questionText: 'Quelle règle formelle s\'applique obligatoirement à la formulation du « problème philosophique » dans l\'introduction ?',
@@ -1510,100 +1520,140 @@ final Map<String, List<QuizQuestion>> quizzesByNotion = {
         'Il faut répondre par un "Oui" ou un "Non" catégorique dès la première ligne',
       ],
       correctOptionIndex: 0,
-      explanation: 'Le problème confronte dialectiquement deux thèses affirmatives (sans dire "oui" ni "non") et nomme la difficulté ou préoccupation centrale.',
+      explanation: 'Le problème confronte dialectiquement deux thèses affirmatives (sans dire "oui" ni "non") et nomme la préoccupation centrale.',
     ),
     const QuizQuestion(
       questionText: 'Pourquoi n\'annonce-t-on jamais explicitement le plan dans une dissertation philosophique ?',
       options: [
-        'Parce que la problématique, par sa suite de questions (« dans quelle mesure », « pourquoi », « comment »), fait office d\'annonce de plan implicite',
+        'Parce que la problématique, par sa suite de questions progressives (« pourquoi », « en quoi », « dans quelle mesure »), fait office d\'annonce de plan implicite',
         'Parce qu\'une dissertation philosophique n\'a aucun plan',
         'Parce qu\'il est interdit de poser des questions en philosophie',
       ],
       correctOptionIndex: 0,
-      explanation: 'La problématique traduit interrogativement les points de vue antithétiques du problème et constitue l\'annonce implicite du plan.',
+      explanation: 'La problématique traduit interrogativement la tension du problème et annonce implicitement l\'ordre des parties du développement.',
     ),
     const QuizQuestion(
-      questionText: 'Dans une dissertation en 3 parties (Thèse, Antithèse, Synthèse/Dépassement), que représente la synthèse ?',
+      questionText: 'Dans le développement d\'un sujet-question, quelles sont les 5 étapes rigoureuses d\'un paragraphe argumentatif ?',
       options: [
-        'Un compromis mou disant que "chacun a un peu raison"',
-        'Une élévation conceptuelle qui dépasse la contradiction initiale pour résoudre la préoccupation du sujet',
-        'Un simple résumé mécanique de la première partie',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'La véritable synthèse philosophique surmonte l\'opposition apparente en introduisant une perspective supérieure.',
-    ),
-    const QuizQuestion(
-      questionText: 'Comment doit être structuré chaque argument à l\'intérieur du développement d\'une dissertation ?',
-      options: [
-        'Une simple citation entre guillemets sans commentaire',
-        'Thèse, Argument, Explication, Approfondissement, Exemple précis et Citation expliquée',
-        'Une succession d\'anecdotes personnelles',
-      ],
-      correctOptionIndex: 1,
-      explanation: 'Un paragraphe argumentatif complet démontre une idée, l\'approfondit, l\'illustre par un exemple pertinent et l\'appuie sur une référence philosophique.',
-    ),
-    const QuizQuestion(
-      questionText: 'À quoi sert « la difficulté ou préoccupation » située à la fin du problème philosophique ?',
-      options: [
-        'À nommer ce que l\'on cherche véritablement à comprendre dans la confrontation des thèses : c\'est le cœur invisible du sujet',
-        'À donner la biographie complète d\'un auteur',
-        'À remplacer la conclusion',
+        'Thèse, Argument, Explication de l\'argument, Justification/approfondissement, Illustration (exemple et/ou citation)',
+        'Introduction, biographie de l\'auteur, paraphrase, anecdote, conclusion',
+        'Une simple citation entre guillemets suivie d\'un point final',
       ],
       correctOptionIndex: 0,
-      explanation: 'La préoccupation explicite l\'enjeu central qui émerge de la tension entre la thèse et l\'antithèse.',
+      explanation: 'Chaque paragraphe suit 5 temps précis : thèse (réponse à la question 1), argument, explication, justification/approfondissement et illustration.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quel est le rôle décisif de l\'étape 4 (« Justification / approfondissement ») dans un paragraphe argumentatif ?',
+      options: [
+        'Montrer explicitement en quoi l\'argument convoqué rend raison de la thèse (ou de l\'antithèse)',
+        'Répéter mot pour mot l\'intitulé du sujet sans rien démontrer',
+        'Annoncer directement la conclusion générale du devoir',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La justification ou approfondissement est le moment décisif où l\'on prouve rationnellement comment l\'argument fonde la thèse.',
+    ),
+    const QuizQuestion(
+      questionText: 'Comment se présente visuellement et logiquement la transition « en ceinture » entre la thèse et l\'antithèse ?',
+      options: [
+        'Encadrée par un saut d\'une ligne en amont et un saut d\'une ligne en aval, elle rappelle brièvement la thèse démontrée puis reprend la question 2 de la problématique sans empiéter sur l\'antithèse',
+        'Collée sans saut de ligne au paragraphe précédent, elle résume toute la deuxième partie',
+        'Elle se réduit à un titre souligné « II. Antithèse »',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Comme une ceinture, la transition sépare nettement les deux parties (saut de ligne avant et après) et assure l\'évolution logique des idées.',
+    ),
+    const QuizQuestion(
+      questionText: 'Quelle règle d\'équilibre régit le passage au second argument et la construction de l\'antithèse ?',
+      options: [
+        'On passe au second argument par un alinéa en reprenant les étapes, et on conserve le même nombre d\'arguments dans la thèse et dans l\'antithèse',
+        'La thèse doit contenir cinq arguments et l\'antithèse une seule phrase',
+        'L\'antithèse doit contredire radicalement la thèse sans aucun argument',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'L\'équilibre du devoir exige le même nombre d\'arguments dans la thèse et l\'antithèse, chaque nouvel argument étant introduit par un alinéa.',
     ),
   ],
 
   'Le sujet-citation': [
     const QuizQuestion(
-      questionText: 'Qu\'est-ce qui caractérise formellement un sujet-citation (type 2) ?',
+      questionText: 'Qu\'est-ce qui caractérise formellement un sujet-citation (Type 2) ?',
       options: [
-        'Une assertion encadrée par des guillemets et accompagnée d\'une consigne explicite telle que « Expliquer et discuter »',
-        'Une question directe sans guillemets',
-        'Un texte de vingt lignes à résumer',
+        'Une citation protégée par des guillemets (« … »), attribuée à un auteur connu ou anonyme, accompagnée de la consigne explicite « Expliquer et discuter »',
+        'Une question directe sans guillemets terminée par un point d\'interrogation',
+        'Un texte de vingt lignes à commenter ligne par ligne',
       ],
       correctOptionIndex: 0,
-      explanation: 'Le sujet-citation propose une thèse entre guillemets qu\'il faut d\'abord comprendre (expliquer) avant d\'en évaluer les limites (discuter).',
+      explanation: 'Le sujet-citation propose une affirmation entre guillemets qu\'il faut d\'abord comprendre (expliquer) avant d\'en évaluer la portée et les limites (discuter).',
     ),
     const QuizQuestion(
-      questionText: 'Quelle étape supplémentaire est requise dans l\'amorce d\'un sujet-citation après la définition des mots-clés ?',
+      questionText: 'Quelle étape supplémentaire est indispensable dans l\'amorce d\'un sujet-citation après la définition des mots-clés ?',
       options: [
         'La mise en contexte, qui prépare l\'arrivée de la citation en situant le lecteur dans l\'univers conceptuel du sujet',
         'La rédaction immédiate de la conclusion',
-        'Une liste de dates historiques',
+        'Une liste chronologique de dates historiques',
       ],
       correctOptionIndex: 0,
-      explanation: 'La mise en contexte permet d\'amener naturellement la citation au début du problème philosophique.',
+      explanation: 'Dans l\'amorce du Type 2, la mise en contexte amène naturellement l\'apparition de la citation au début du problème philosophique.',
     ),
     const QuizQuestion(
-      questionText: 'Dans le problème d\'un sujet-citation, quelles sont les trois opérations successives avant de formuler la préoccupation ?',
+      questionText: 'Dans le problème d\'un sujet-citation, quelles sont les trois opérations obligatoires avant de formuler la préoccupation ?',
       options: [
-        'Reprendre littéralement la citation, l\'expliquer (la reformuler pour dégager son sens), puis la discuter (apporter une nuance critique)',
-        'Ignorer la citation, parler d\'un autre sujet et conclure',
-        'Poser trois questions sans aucune affirmation',
+        'Reprendre littéralement la citation mot pour mot entre guillemets, l\'expliquer avec ses propres mots, puis la discuter par une nuance critique',
+        'Modifier les mots de la citation, ignorer l\'auteur et conclure aussitôt',
+        'Poser trois questions successives sans aucune affirmation',
       ],
       correctOptionIndex: 0,
-      explanation: 'Expliquer puis discuter la citation constitue la dialectique propre au problème du sujet-citation.',
+      explanation: 'La reprise littérale entre guillemets, l\'explication puis la discussion forment les trois temps obligatoires du problème en Type 2.',
     ),
     const QuizQuestion(
-      questionText: 'Pourquoi le problème philosophique ne doit-il jamais être formulé sous forme de question ?',
+      questionText: 'Quelle est la spécificité essentielle du paragraphe 1 de la première partie dans le développement d\'un sujet-citation ?',
       options: [
-        'Parce que le problème est une confrontation dialectique d\'affirmations (thèse / discussion) aboutissant à la préoccupation, tandis que la problématique est la suite de questions qui en découle',
-        'Parce qu\'il est interdit d\'utiliser des points d\'interrogation dans toute l\'introduction',
-        'Parce que le problème et la problématique sont identiques',
+        'La thèse étant la citation elle-même, le paragraphe 1 est entièrement consacré à l\'explication argumentative de la citation',
+        'On commence immédiatement par réfuter l\'auteur sans expliquer ses termes',
+        'On recopie l\'introduction mot pour mot dans le premier paragraphe',
       ],
       correctOptionIndex: 0,
-      explanation: 'Le problème expose affirmativement la tension conceptuelle ; la problématique la traduit ensuite en questions progressives.',
+      explanation: 'Dans le Type 2, la thèse est la citation elle-même : le § 1 éclaire ses termes clés et montre pourquoi l\'auteur soutient cette affirmation.',
     ),
     const QuizQuestion(
-      questionText: 'Dans le sujet d\'application « "On peut avoir raison et ne pas être compris." Expliquez et discutez », que doit faire la première partie du développement ?',
+      questionText: 'À quel moment retrouve-t-on la méthode en 5 temps du sujet-question dans le développement d\'un sujet-citation ?',
       options: [
-        'Expliquer et fonder la vérité de la citation en montrant pourquoi la rigueur rationnelle d\'une idée peut se heurter aux préjugés ou aux limites du langage d\'autrui',
-        'Réfuter immédiatement l\'auteur sans l\'expliquer',
-        'Raconter une histoire personnelle sans concept philosophique',
+        'À partir du second paragraphe (alinéa) de la première partie, puis dans chaque paragraphe de la deuxième partie (antithèse / discussion)',
+        'Jamais : le sujet-citation n\'utilise ni arguments ni justifications',
+        'Uniquement dans la conclusion finale',
       ],
       correctOptionIndex: 0,
-      explanation: 'Le sujet-citation exige une honnêteté herméneutique : comprendre et justifier d\'abord le sens plein de l\'affirmation avant de la discuter.',
+      explanation: 'Après l\'explication argumentative de la citation au § 1, on reprend dès le § 2 (alinéa) la structure en 5 temps : argument, explication, justification/approfondissement, illustration.',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans un sujet-citation, que doit contenir la transition « en ceinture » entre la première partie et la deuxième partie ?',
+      options: [
+        'Encadrée d\'un saut de ligne en amont et en aval, elle rappelle brièvement la thèse (ce que soutient la citation) puis reprend la question 2 de la problématique pour introduire la discussion',
+        'Elle critique violemment l\'auteur avant d\'avoir formulé la question 2',
+        'Elle supprime tout saut de ligne pour fondre les deux parties ensemble',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La transition « en ceinture » sépare nettement l\'explication de la citation (thèse) et sa discussion critique (antithèse) sans empiéter sur la suite.',
+    ),
+    const QuizQuestion(
+      questionText: 'Sur l\'exemple du cours « La démocratie est le meilleur des régimes. » Expliquer et discuter, quelle est la préoccupation centrale ?',
+      options: [
+        'Interroger la valeur réelle de la démocratie comme modèle de gouvernement politique face à ses dérives possibles (démagogie, tyrannie de la majorité)',
+        'Raconter l\'histoire de toutes les élections depuis l\'Antiquité',
+        'Affirmer sans discussion que la démocratie n\'a aucune limite',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'La problématisation articule la légitimité du pouvoir du peuple (explication) et ses fragilités pratiques (discussion critique).',
+    ),
+    const QuizQuestion(
+      questionText: 'Dans le sujet d\'application « "On peut avoir raison et ne pas être compris." Expliquez et discutez », que doit faire le premier paragraphe du développement ?',
+      options: [
+        'Proposer une explication argumentative de la citation en montrant pourquoi une idée vraie et rationnelle peut se heurter aux préjugés ou aux limites de compréhension d\'autrui',
+        'Réfuter immédiatement la citation dès la première ligne sans l\'expliquer',
+        'Écrire une simple anecdote personnelle sans analyse conceptuelle',
+      ],
+      correctOptionIndex: 0,
+      explanation: 'Le sujet-citation impose une rigueur herméneutique préalable : expliquer et fonder d\'abord le sens exact de la citation avant de la discuter.',
     ),
   ],
 

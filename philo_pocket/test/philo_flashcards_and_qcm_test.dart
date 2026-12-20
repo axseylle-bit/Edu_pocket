@@ -264,5 +264,67 @@ void main() {
       expect(find.byKey(const Key('qcm_grade_text')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    test('Le sujet-question et Le sujet-citation ont leurs propres quiz (5/7/9), flashcards (10) et QCM Bac dédiés', () {
+      for (final notion in ['Le sujet-question', 'Le sujet-citation']) {
+        final qSocrate = QuizModelService.getQuestionsForTier(
+          notion,
+          discipline: 'philo',
+          tier: SubscriptionTier.gratuit,
+        );
+        final qPlaton = QuizModelService.getQuestionsForTier(
+          notion,
+          discipline: 'philo',
+          tier: SubscriptionTier.essentiel,
+        );
+        final qAristote = QuizModelService.getQuestionsForTier(
+          notion,
+          discipline: 'philo',
+          tier: SubscriptionTier.confort,
+        );
+        expect(qSocrate.length, 5, reason: '$notion Socrate');
+        expect(qPlaton.length, 7, reason: '$notion Platon');
+        expect(qAristote.length, 9, reason: '$notion Aristote');
+        expect(qAristote.map((q) => q.questionText.trim()).toSet().length, 9);
+
+        final cards = PhiloFlashcardService.buildCardsFromCourseAndQuiz(
+          notion: notion,
+          markdownContent: '',
+          quizQuestions: qPlaton,
+        );
+        expect(cards.length, 10, reason: '$notion flashcards');
+        expect(cards.map((c) => c.front).toSet().length, 10);
+
+        final adv = PhiloAdvancedQcmService.getQuestionsForNotion(notion);
+        expect(adv.length, 9, reason: '$notion QCM Bac');
+        expect(adv.where((q) => q.isMultiSelect).length, 3);
+      }
+
+      final sqCards = PhiloFlashcardService.buildCardsFromCourseAndQuiz(
+        notion: 'Le sujet-question',
+        markdownContent: '',
+        quizQuestions: const [],
+      );
+      final scCards = PhiloFlashcardService.buildCardsFromCourseAndQuiz(
+        notion: 'Le sujet-citation',
+        markdownContent: '',
+        quizQuestions: const [],
+      );
+      expect(sqCards.any((c) => c.front.contains('5 étapes')), isTrue);
+      expect(sqCards.any((c) => c.front.contains('en ceinture')), isTrue);
+      expect(scCards.any((c) => c.front.contains('paragraphe 1')), isTrue);
+      expect(scCards.any((c) => c.back.contains('explication argumentative')), isTrue);
+
+      final sqAdv = PhiloAdvancedQcmService.getQuestionsForNotion('Le sujet-question');
+      final scAdv = PhiloAdvancedQcmService.getQuestionsForNotion('Le sujet-citation');
+      expect(
+        sqAdv.any((q) => q.category.contains('Type 1')),
+        isTrue,
+      );
+      expect(
+        scAdv.any((q) => q.category.contains('Type 2')),
+        isTrue,
+      );
+    });
   });
 }

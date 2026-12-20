@@ -505,10 +505,104 @@ class PhiloAdvancedQcmService {
     ],
   };
 
+  /// Questions multi-réponses dédiées à des notions méthodologiques précises.
+  static const Map<String, List<AdvancedQcmQuestion>> _multiSelectByNotion = {
+    'le sujet-question': [
+      AdvancedQcmQuestion(
+        questionText:
+            'Quelles règles s\'appliquent à l\'introduction d\'une dissertation sujet-question (Type 1) ? (Plusieurs réponses possibles)',
+        category: 'Méthodologie Type 1 · Multi-réponses',
+        options: [
+          'Définir la notion philosophique et le mot vecteur puis les mettre en relation dans l\'amorce',
+          'Formuler le problème par confrontation affirmative (thèse / antithèse sans dire oui ni non) suivie de la préoccupation',
+          'Traduire la tension en questions progressives (problématique) faisant office d\'annonce de plan implicite',
+          'Annoncer explicitement le plan (« Dans un premier temps… ») et répondre par un « oui » définitif',
+        ],
+        correctIndices: {0, 1, 2},
+        explanation:
+            'L\'introduction du sujet-question (Type 1) enchaîne amorce, problème affirmatif et problématique interrogative sans jamais annoncer le plan explicitement.',
+      ),
+      AdvancedQcmQuestion(
+        questionText:
+            'Quelles étapes composent un paragraphe argumentatif complet dans le développement d\'un sujet-question ? (Plusieurs réponses possibles)',
+        category: 'Méthodologie Type 1 · Multi-réponses',
+        options: [
+          'Énoncer la thèse (réponse à la question 1) puis l\'argument qui la soutient',
+          'Expliquer clairement l\'argument puis le justifier/approfondir en montrant en quoi il rend raison de la thèse',
+          'Appuyer la démonstration par une illustration (exemple, citation philosophique, ou les deux)',
+          'Empiler trois citations sans jamais les expliquer ni les relier à la thèse',
+        ],
+        correctIndices: {0, 1, 2},
+        explanation:
+            'Chaque paragraphe argumentatif obéit aux 5 temps : thèse, argument, explication, justification/approfondissement, puis illustration.',
+      ),
+      AdvancedQcmQuestion(
+        questionText:
+            'Quelles exigences caractérisent la transition « en ceinture » et l\'équilibre du devoir en Type 1 ? (Plusieurs réponses possibles)',
+        category: 'Méthodologie Type 1 · Multi-réponses',
+        options: [
+          'Encadrer la transition par un saut d\'une ligne en amont et un saut d\'une ligne en aval',
+          'Rappeler brièvement la thèse démontrée puis reprendre la question 2 de la problématique sans empiéter sur l\'antithèse',
+          'Passer au second argument par un alinéa et conserver le même nombre d\'arguments dans la thèse et l\'antithèse',
+          'Supprimer tout saut de ligne et rédiger un seul argument en antithèse contre quatre en thèse',
+        ],
+        correctIndices: {0, 1, 2},
+        explanation:
+            'La transition « en ceinture » sépare visuellement et logiquement les parties, tandis que l\'équilibre garantit la rigueur de la progression.',
+      ),
+    ],
+    'le sujet-citation': [
+      AdvancedQcmQuestion(
+        questionText:
+            'Quelles étapes sont obligatoires dans l\'introduction d\'un sujet-citation (Type 2) ? (Plusieurs réponses possibles)',
+        category: 'Méthodologie Type 2 · Multi-réponses',
+        options: [
+          'Définir les mots-clés puis effectuer une mise en contexte qui prépare l\'arrivée de la citation',
+          'Reprendre littéralement la citation mot pour mot entre guillemets dans le problème',
+          'Expliquer la citation avec ses propres mots puis la discuter avant de formuler la préoccupation et la problématique',
+          'Modifier librement les termes de la citation pour la résumer sans guillemets',
+        ],
+        correctIndices: {0, 1, 2},
+        explanation:
+            'Le sujet-citation exige une mise en contexte dans l\'amorce, suivie de la reprise littérale entre guillemets, de l\'explication et de la discussion dans le problème.',
+      ),
+      AdvancedQcmQuestion(
+        questionText:
+            'Qu\'est-ce qui distingue le développement du sujet-citation (Type 2) dès la première partie ? (Plusieurs réponses possibles)',
+        category: 'Méthodologie Type 2 · Multi-réponses',
+        options: [
+          'La thèse de la première partie est la citation elle-même (réponse à la question 1)',
+          'Le paragraphe 1 est entièrement consacré à l\'explication argumentative de la citation',
+          'C\'est à partir du paragraphe 2 (alinéa) et dans l\'antithèse que l\'on reprend la méthode en 5 temps du Type 1',
+          'On attaque et réfute la citation dès la première phrase de la première partie',
+        ],
+        correctIndices: {0, 1, 2},
+        explanation:
+            'En Type 2, le § 1 explique et fonde argumentativement la citation ; la méthode en 5 temps s\'applique dès le § 2 (alinéa) et dans la discussion.',
+      ),
+      AdvancedQcmQuestion(
+        questionText:
+            'Quelles règles s\'appliquent à la transition « en ceinture » et à la deuxième partie d\'un sujet-citation ? (Plusieurs réponses possibles)',
+        category: 'Méthodologie Type 2 · Multi-réponses',
+        options: [
+          'Encadrer la transition d\'un saut de ligne en amont et d\'un saut de ligne en aval',
+          'Rappeler brièvement ce que soutient la citation (la thèse) puis reprendre la question 2 pour introduire la discussion',
+          'Discuter les limites de la citation en antithèse avec le même nombre d\'arguments et la structure en 5 temps',
+          'Ignorer la question 2 de la problématique et conclure dès la fin de la première partie',
+        ],
+        correctIndices: {0, 1, 2},
+        explanation:
+            'La transition « en ceinture » articule l\'explication de la citation et sa discussion critique, en maintenant l\'équilibre argumentatif et l\'évolution des idées.',
+      ),
+    ],
+  };
+
   /// Génère 9 questions uniques et variées (6 de cours/textes + 3 multi-réponses).
   static List<AdvancedQcmQuestion> getQuestionsForNotion(String? notion) {
+    final normalizedNotion = (notion ?? '').trim().toLowerCase();
     final segment = resolvePhiloSegmentForNotion(notion);
-    final multiQuestions = _multiSelectBySegment[segment] ??
+    final multiQuestions = _multiSelectByNotion[normalizedNotion] ??
+        _multiSelectBySegment[segment] ??
         _multiSelectBySegment['mythe_et_philosophie']!;
 
     final baseSingle = QuizModelService.getQuestionsForTier(
