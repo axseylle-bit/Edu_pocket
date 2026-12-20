@@ -724,36 +724,47 @@ class SupabaseService {
   }
 
   // Le serveur est l'unique source de vérité pour les accès payants.
-  Future<String> getStudentSubscription() async {
+  /// Retourne toutes les clés d'abonnements actifs non expirés de l'élève
+  /// (permet de détenir plusieurs pôles/disciplines de façon 100 % autonome).
+  Future<List<String>> getActiveStudentSubscriptions() async {
     final user = currentUser;
-    if (user == null) return 'gratuit';
+    if (user == null) return const [];
     final isUserAdmin = await fetchIsAdmin();
     if (isUserAdmin) {
-      return _adminPreviewTierDbOverride ?? 'confort';
+      return [_adminPreviewTierDbOverride ?? 'confort'];
     }
 
     try {
-      final res = await client
+      final rows = await client
           .from('abonnements')
           .select('palier, statut, date_fin')
           .eq('utilisateur_id', user.id)
-          .eq('statut', 'actif')
-          .maybeSingle();
+          .eq('statut', 'actif');
 
-      if (res == null || res['palier'] == null) return 'gratuit';
-
-      final dateFinStr = res['date_fin'] as String?;
-      if (dateFinStr != null) {
-        final dateFin = DateTime.tryParse(dateFinStr);
-        if (dateFin == null || !DateTime.now().isBefore(dateFin)) {
-          return 'gratuit';
+      final now = DateTime.now();
+      final active = <String>[];
+      for (final raw in (rows as List)) {
+        final palier = (raw['palier'] ?? '').toString().trim();
+        if (palier.isEmpty) continue;
+        final dateFinStr = raw['date_fin'] as String?;
+        if (dateFinStr != null) {
+          final dateFin = DateTime.tryParse(dateFinStr);
+          if (dateFin == null || !now.isBefore(dateFin)) {
+            continue;
+          }
         }
+        active.add(palier);
       }
-
-      return res['palier'] as String;
+      return active;
     } catch (_) {
-      return 'gratuit';
+      return const [];
     }
+  }
+
+  Future<String> getStudentSubscription() async {
+    final active = await getActiveStudentSubscriptions();
+    if (active.isEmpty) return 'gratuit';
+    return active.first;
   }
 
   // Enregistrer une demande Mobile Money en attente. Ce n'est pas une preuve de paiement.

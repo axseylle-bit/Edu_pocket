@@ -47,28 +47,161 @@ enum SubscriptionTier {
 
   static SubscriptionTier fromDbValue(String? value) {
     final v = value?.toLowerCase().trim() ?? '';
-    if (v.contains('confort') ||
+    if (v.isEmpty || v == 'gratuit' || v == 'socrate' || v == 'heron') {
+      return SubscriptionTier.gratuit;
+    }
+
+    // 1. Marqueurs explicites de palier Essentiel (prioritaires sur _trimestre/_semestre/_annuel
+    //    afin qu'un Platon/Essentiel/Vinci 3, 6 ou 9 mois ne soit JAMAIS promu en Confort/Aristote).
+    final isExplicitConfort = v.contains('confort') ||
         v.contains('aristote') ||
         v.contains('eiffel') ||
+        v.contains('einstein') ||
         v.contains('expert') ||
-        v.contains('filiere') ||
-        v.contains('trimestre') ||
-        v.contains('annuel')) {
+        v.contains('filiere');
+    if (isExplicitConfort) {
       return SubscriptionTier.confort;
     }
-    if (v.contains('essentiel') ||
+
+    final isExplicitEssentiel = v.contains('essentiel') ||
         v.contains('platon') ||
         v.contains('archimede') ||
+        v.contains('galilee') ||
         v.contains('vinci') ||
         v.contains('solo') ||
         v.contains('premium') ||
-        v.contains('technique_essentiel') ||
-        v.contains('pack_pole_') ||
         v.contains('litteraire') ||
         v.contains('eco') ||
-        v.contains('arts_sport')) {
+        v.contains('arts_sport');
+    if (isExplicitEssentiel) {
       return SubscriptionTier.essentiel;
     }
+
+    // 2. Packs longue durée transversaux historiques (Confort)
+    if (v.contains('pack_general_') ||
+        v.contains('pack_technique_') ||
+        v.contains('trimestre') ||
+        v.contains('semestre') ||
+        v.contains('annuel')) {
+      return SubscriptionTier.confort;
+    }
+
+    if (v.contains('pack_pole_')) {
+      return SubscriptionTier.essentiel;
+    }
+
     return SubscriptionTier.gratuit;
+  }
+
+  /// Retourne le niveau effectif de l'élève pour une discipline donnée à partir
+  /// de ses clés d'abonnements actifs non expirés. Un abonnement d'un pôle
+  /// (ex. Philosophie) ne débloque JAMAIS une autre discipline (ex. Sciences).
+  static SubscriptionTier tierForDiscipline(
+    Iterable<String> activePalierKeys,
+    String? discipline,
+  ) {
+    final targetPole = SubscriptionPole.fromDiscipline(discipline);
+    SubscriptionTier best = SubscriptionTier.gratuit;
+    for (final rawKey in activePalierKeys) {
+      final pole = SubscriptionPole.fromPalierKey(rawKey);
+      if (!pole.covers(targetPole)) continue;
+      final tier = SubscriptionTier.fromDbValue(rawKey);
+      if (tier.level > best.level) {
+        best = tier;
+      }
+    }
+    return best;
+  }
+}
+
+/// Périmètre disciplinaire d'un abonnement afin de garantir l'étanchéité stricte
+/// entre disciplines (payer Platon ne débloque jamais Sciences ni Technique).
+enum SubscriptionPole {
+  philo,
+  sciences,
+  litterature,
+  economie,
+  technique,
+  allGeneral,
+  allTechnique;
+
+  bool covers(SubscriptionPole target) {
+    if (this == target) return true;
+    if (this == SubscriptionPole.allGeneral) {
+      return target == SubscriptionPole.philo ||
+          target == SubscriptionPole.sciences ||
+          target == SubscriptionPole.litterature ||
+          target == SubscriptionPole.economie;
+    }
+    if (this == SubscriptionPole.allTechnique) {
+      return target == SubscriptionPole.technique;
+    }
+    return false;
+  }
+
+  static SubscriptionPole fromPalierKey(String? palierKey) {
+    final v = palierKey?.toLowerCase().trim() ?? '';
+    if (v.contains('pack_general_')) {
+      return SubscriptionPole.allGeneral;
+    }
+    if (v.contains('pack_technique_') ||
+        v.contains('vinci') ||
+        v.contains('eiffel') ||
+        v.contains('technique')) {
+      return SubscriptionPole.technique;
+    }
+    if (v.contains('sciences') ||
+        v.contains('archimede') ||
+        v.contains('galilee') ||
+        v.contains('einstein') ||
+        v.contains('newton')) {
+      return SubscriptionPole.sciences;
+    }
+    if (v.contains('litteraire') ||
+        v.contains('montesquieu') ||
+        v.contains('langues')) {
+      return SubscriptionPole.litterature;
+    }
+    if (v.contains('eco') || v.contains('shs') || v.contains('economie')) {
+      return SubscriptionPole.economie;
+    }
+    return SubscriptionPole.philo;
+  }
+
+  static SubscriptionPole fromDiscipline(String? discipline) {
+    final d = discipline?.toLowerCase().trim() ?? '';
+    if (d.isEmpty || d.contains('philo')) {
+      return SubscriptionPole.philo;
+    }
+    if (d.contains('math') ||
+        d.contains('physique') ||
+        d.contains('chimie') ||
+        d.contains('svt') ||
+        d.contains('science de la vie') ||
+        d.contains('sciences de la vie') ||
+        d.contains('biologie') ||
+        d.contains('sciences')) {
+      return SubscriptionPole.sciences;
+    }
+    if (d.contains('fran') ||
+        d.contains('litt') ||
+        d.contains('anglais') ||
+        d.contains('espagnol') ||
+        d.contains('allemand') ||
+        d.contains('langue')) {
+      return SubscriptionPole.litterature;
+    }
+    if (d.contains('éco') ||
+        d.contains('eco') ||
+        d.contains('histoire') ||
+        d.contains('géo') ||
+        d.contains('geo') ||
+        d.contains('ses') ||
+        d.contains('droit') ||
+        d.contains('management') ||
+        d.contains('comptab')) {
+      return SubscriptionPole.economie;
+    }
+    return SubscriptionPole.technique;
   }
 }

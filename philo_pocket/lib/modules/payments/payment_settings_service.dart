@@ -50,14 +50,47 @@ class MobileMoneyPaymentConfig {
   static const int defaultPackTechTrimestrePriceFcfa = 15300; // 6 000 × 3 − 15 %
   static const int defaultPackTechAnnuelPriceFcfa = 45900; // 6 000 × 9 − 15 %
 
-  /// Calcule le prix remisé d'un pack longue durée (3, 6 ou 9 mois).
+  /// Calcule le prix remisé d'un pack longue durée (3, 6 ou 9 mois),
+  /// arrondi aux 50 FCFA près.
   static int discountedPackPrice(
     int monthlyPriceFcfa,
     int months, {
     int discountPercent = defaultPackDiscountPercent,
+    int roundToNearest = 50,
   }) {
+    if (months <= 1) return monthlyPriceFcfa;
     final normalTotal = monthlyPriceFcfa * months;
-    return ((normalTotal * (100 - discountPercent)) / 100).round();
+    final rawDiscounted = (normalTotal * (100 - discountPercent)) / 100.0;
+    if (roundToNearest <= 1) return rawDiscounted.round();
+    return (rawDiscounted / roundToNearest).round() * roundToNearest;
+  }
+
+  /// Suffixe canonique de durée ajouté à la clé de palier pour le serveur.
+  static String durationKeySuffix(int months) {
+    switch (months) {
+      case 3:
+        return '_trimestre';
+      case 6:
+        return '_semestre';
+      case 9:
+        return '_annuel';
+      default:
+        return '';
+    }
+  }
+
+  /// Libellé de période affiché sur une carte selon la durée choisie.
+  static String durationPeriodLabel(int months) {
+    switch (months) {
+      case 3:
+        return 'trimestre';
+      case 6:
+        return 'semestre';
+      case 9:
+        return 'an (9 mois)';
+      default:
+        return 'mois';
+    }
   }
 
   String get airtelRawDigits =>

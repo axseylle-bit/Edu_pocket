@@ -139,4 +139,81 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('Durées 1/3/6/9 mois (−15 % arrondi 50 F) & étanchéité stricte niveau/discipline', () {
+    test('calcule les tarifs −15 % arrondis aux 50 FCFA pour 3, 6 et 9 mois', () {
+      // Général Essentiel (2 500 F)
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(2500, 1), 2500);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(2500, 3), 6400);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(2500, 6), 12750);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(2500, 9), 19150);
+      // Général Confort (5 000 F)
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(5000, 3), 12750);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(5000, 6), 25500);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(5000, 9), 38250);
+      // Technique Essentiel (3 000 F)
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(3000, 3), 7650);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(3000, 6), 15300);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(3000, 9), 22950);
+      // Technique Confort (6 000 F)
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(6000, 3), 15300);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(6000, 6), 30600);
+      expect(MobileMoneyPaymentConfig.discountedPackPrice(6000, 9), 45900);
+    });
+
+    test('un paiement Essentiel (3/6/9 mois) ne débloque jamais Confort', () {
+      for (final key in [
+        'platon',
+        'platon_trimestre',
+        'platon_semestre',
+        'platon_annuel',
+        'pack_pole_sciences_essentiel_trimestre',
+        'pack_pole_sciences_essentiel_semestre',
+        'pack_pole_sciences_essentiel_annuel',
+        'pack_pole_litteraire_annuel',
+        'pack_pole_eco_semestre',
+        'leonard_de_vinci_annuel',
+      ]) {
+        expect(SubscriptionTier.fromDbValue(key), SubscriptionTier.essentiel,
+            reason: 'La clé $key doit rester strictement au palier Essentiel');
+      }
+    });
+
+    test('étanchéité stricte par discipline : payer une discipline ne débloque aucune autre', () {
+      // Élève ayant payé uniquement Platon 3 mois (Philosophie)
+      const philoOnly = ['platon_trimestre'];
+      expect(SubscriptionTier.tierForDiscipline(philoOnly, 'Philosophie'),
+          SubscriptionTier.essentiel);
+      expect(SubscriptionTier.tierForDiscipline(philoOnly, 'Mathématiques'),
+          SubscriptionTier.gratuit);
+      expect(SubscriptionTier.tierForDiscipline(philoOnly, 'Physique-Chimie'),
+          SubscriptionTier.gratuit);
+      expect(SubscriptionTier.tierForDiscipline(philoOnly, 'Français'),
+          SubscriptionTier.gratuit);
+      expect(SubscriptionTier.tierForDiscipline(philoOnly, 'Économie'),
+          SubscriptionTier.gratuit);
+      expect(SubscriptionTier.tierForDiscipline(philoOnly, 'Électrotechnique'),
+          SubscriptionTier.gratuit);
+
+      // Élève ayant payé Sciences Confort 6 mois (ne débloque ni Philo ni Technique)
+      const sciencesOnly = ['pack_pole_sciences_confort_semestre'];
+      expect(SubscriptionTier.tierForDiscipline(sciencesOnly, 'Mathématiques'),
+          SubscriptionTier.confort);
+      expect(SubscriptionTier.tierForDiscipline(sciencesOnly, 'SVT'),
+          SubscriptionTier.confort);
+      expect(SubscriptionTier.tierForDiscipline(sciencesOnly, 'Philosophie'),
+          SubscriptionTier.gratuit);
+      expect(SubscriptionTier.tierForDiscipline(sciencesOnly, 'Électrotechnique'),
+          SubscriptionTier.gratuit);
+
+      // Élève cumulant 2 formules indépendantes (Platon 3 mois + Sciences Confort 6 mois)
+      const both = ['platon_trimestre', 'pack_pole_sciences_confort_semestre'];
+      expect(SubscriptionTier.tierForDiscipline(both, 'Philosophie'),
+          SubscriptionTier.essentiel);
+      expect(SubscriptionTier.tierForDiscipline(both, 'Mathématiques'),
+          SubscriptionTier.confort);
+      expect(SubscriptionTier.tierForDiscipline(both, 'Français'),
+          SubscriptionTier.gratuit);
+    });
+  });
 }

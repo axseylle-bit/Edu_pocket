@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class StudentState {
   final SubscriptionTier tier;
+  final List<String> activePalierKeys;
   final bool isAdmin;
   final bool isValidatedTeacher;
   final SubscriptionTier? adminPreviewTier;
@@ -28,6 +29,7 @@ class StudentState {
 
   const StudentState({
     this.tier = SubscriptionTier.gratuit,
+    this.activePalierKeys = const [],
     this.isAdmin = false,
     this.isValidatedTeacher = false,
     this.adminPreviewTier,
@@ -54,6 +56,16 @@ class StudentState {
   /// Palier effectif appliqué à l'interface (Aristote pour Super Admin, ou palier prévisualisé).
   SubscriptionTier get effectiveTier =>
       hasFullAccess ? SubscriptionTier.confort : (adminPreviewTier ?? tier);
+
+  /// Palier effectif strictement scopé à une discipline/pôle précis :
+  /// un paiement sur une discipline (ex. Philo/Platon) ne débloque JAMAIS
+  /// un niveau supérieur ni une autre discipline (ex. Sciences, Technique).
+  SubscriptionTier effectiveTierForDiscipline(String? discipline) {
+    if (hasFullAccess) return SubscriptionTier.confort;
+    if (adminPreviewTier != null) return adminPreviewTier!;
+    if (activePalierKeys.isEmpty) return tier;
+    return SubscriptionTier.tierForDiscipline(activePalierKeys, discipline);
+  }
 
   bool get canAccessCitations => hasFullAccess || effectiveTier.canAccessCitations;
   bool get canAccessTD => hasFullAccess || effectiveTier.canAccessTD;
@@ -237,6 +249,7 @@ class StudentState {
 
   StudentState copyWith({
     SubscriptionTier? tier,
+    List<String>? activePalierKeys,
     bool? isAdmin,
     bool? isValidatedTeacher,
     SubscriptionTier? adminPreviewTier,
@@ -256,6 +269,7 @@ class StudentState {
   }) {
     return StudentState(
       tier: tier ?? this.tier,
+      activePalierKeys: activePalierKeys ?? this.activePalierKeys,
       isAdmin: isAdmin ?? this.isAdmin,
       isValidatedTeacher: isValidatedTeacher ?? this.isValidatedTeacher,
       adminPreviewTier: clearAdminPreviewTier
@@ -306,10 +320,18 @@ class StudentNotifier extends StateNotifier<StudentState> {
 
       final isAdmin = await supabase.fetchIsAdmin();
       final isValidatedTeacher = await supabase.fetchIsValidatedTeacher();
-      final palierString = await supabase.getStudentSubscription();
-      final resolvedTier = isAdmin
-          ? SubscriptionTier.confort
-          : SubscriptionTier.fromDbValue(palierString);
+      final activeKeys = await supabase.getActiveStudentSubscriptions();
+      SubscriptionTier resolvedTier = SubscriptionTier.gratuit;
+      if (isAdmin) {
+        resolvedTier = SubscriptionTier.confort;
+      } else {
+        for (final key in activeKeys) {
+          final parsed = SubscriptionTier.fromDbValue(key);
+          if (parsed.level > resolvedTier.level) {
+            resolvedTier = parsed;
+          }
+        }
+      }
 
       final profile = await supabase.getStudentProfile();
       final niveau = profile?['niveau'] as String? ?? '1ere';
@@ -363,6 +385,7 @@ class StudentNotifier extends StateNotifier<StudentState> {
 
       state = state.copyWith(
         tier: resolvedTier,
+        activePalierKeys: activeKeys,
         isAdmin: isAdmin,
         isValidatedTeacher: isValidatedTeacher,
         clearAdminPreviewTier: !isAdmin,

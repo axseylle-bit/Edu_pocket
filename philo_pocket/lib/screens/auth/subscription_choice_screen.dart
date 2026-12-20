@@ -40,6 +40,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
   int _selectedTab =
       0; // 0: Formules Mensuelles (Pionniers), 1: Packages & Bundles
   MobileMoneyPaymentConfig _config = PaymentSettingsService().currentConfig;
+  /// Durée choisie indépendamment pour chaque carte payante (1, 3, 6 ou 9 mois).
+  final Map<String, int> _selectedMonthsByCard = {};
 
   @override
   void initState() {
@@ -189,8 +191,34 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     bool isPopular = false,
     String? badgeText,
     bool isTechnique = false,
+    bool enableDurationPicker = false,
   }) {
     final effectiveBadge = badgeText ?? (isPopular ? 'LE PLUS CHOISI' : null);
+    final selectedMonths =
+        enableDurationPicker && amountFcfa > 0 ? (_selectedMonthsByCard[tierKey] ?? 1) : 1;
+    final effectiveAmount = enableDurationPicker && amountFcfa > 0
+        ? MobileMoneyPaymentConfig.discountedPackPrice(amountFcfa, selectedMonths)
+        : amountFcfa;
+    final normalTotal = amountFcfa * selectedMonths;
+    final computedSavings = normalTotal - effectiveAmount;
+    final effectiveOriginalPrice = enableDurationPicker && selectedMonths > 1 && computedSavings > 0
+        ? MobileMoneyPaymentConfig.formatFcfa(normalTotal)
+        : originalPrice;
+    final effectivePriceLabel = enableDurationPicker && amountFcfa > 0
+        ? '${MobileMoneyPaymentConfig.formatFcfa(effectiveAmount)} / ${MobileMoneyPaymentConfig.durationPeriodLabel(selectedMonths)}'
+        : price;
+    final effectiveDiscountBadge =
+        enableDurationPicker && selectedMonths > 1 && computedSavings > 0
+            ? '−${MobileMoneyPaymentConfig.defaultPackDiscountPercent} % · Économisez ${MobileMoneyPaymentConfig.formatFcfa(computedSavings)}'
+            : discountBadge;
+    final effectiveBillingPeriod = enableDurationPicker && selectedMonths > 1
+        ? 'Paiement unique pour $selectedMonths mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((effectiveAmount / selectedMonths).round())}/mois) · Accès limité à cette formule'
+        : billingPeriod;
+    final effectiveTierKey = enableDurationPicker && selectedMonths > 1
+        ? '$tierKey${MobileMoneyPaymentConfig.durationKeySuffix(selectedMonths)}'
+        : tierKey;
+    final effectiveTitle =
+        enableDurationPicker && selectedMonths > 1 ? '$title ($selectedMonths mois)' : title;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
@@ -218,9 +246,9 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
           onTap: _isLoading
               ? null
               : () => _onSelectPlan(
-                    tierKey: tierKey,
-                    tierTitle: title,
-                    amountFcfa: amountFcfa,
+                    tierKey: effectiveTierKey,
+                    tierTitle: effectiveTitle,
+                    amountFcfa: effectiveAmount,
                     isTechnique: isTechnique,
                   ),
           child: Padding(
@@ -290,9 +318,9 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                             spacing: 8,
                             runSpacing: 4,
                             children: [
-                              if (originalPrice != null)
+                              if (effectiveOriginalPrice != null)
                                 Text(
-                                  originalPrice,
+                                  effectiveOriginalPrice,
                                   style: const TextStyle(
                                     color: AppColors.textMuted,
                                     fontSize: 13,
@@ -303,7 +331,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                                   ),
                                 ),
                               Text(
-                                price,
+                                effectivePriceLabel,
                                 style: TextStyle(
                                   color: color,
                                   fontWeight: FontWeight.bold,
@@ -312,7 +340,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                               ),
                             ],
                           ),
-                          if (discountBadge != null) ...[
+                          if (effectiveDiscountBadge != null) ...[
                             const SizedBox(height: 6),
                             Container(
                               padding: const EdgeInsets.symmetric(
@@ -328,7 +356,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                                 ),
                               ),
                               child: Text(
-                                discountBadge,
+                                effectiveDiscountBadge,
                                 style: const TextStyle(
                                   color: Color(0xFF15803D),
                                   fontSize: 11,
@@ -337,10 +365,10 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                               ),
                             ),
                           ],
-                          if (billingPeriod != null) ...[
+                          if (effectiveBillingPeriod != null) ...[
                             const SizedBox(height: 3),
                             Text(
-                              billingPeriod,
+                              effectiveBillingPeriod,
                               style: const TextStyle(
                                 color: AppColors.textMuted,
                                 fontSize: 11,
@@ -360,6 +388,49 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                             color: AppColors.border),
                   ],
                 ),
+                if (enableDurationPicker && amountFcfa > 0) ...[
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: const [1, 3, 6, 9].map((months) {
+                      final isSelected = selectedMonths == months;
+                      final label = months == 1
+                          ? '1 mois'
+                          : '$months mois · −15%';
+                      return ChoiceChip(
+                        label: Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: isSelected
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: isSelected
+                                ? Colors.white
+                                : AppColors.textDark,
+                          ),
+                        ),
+                        selected: isSelected,
+                        showCheckmark: false,
+                        selectedColor: color,
+                        backgroundColor: color.withValues(alpha: 0.08),
+                        side: BorderSide(
+                          color: isSelected
+                              ? color
+                              : color.withValues(alpha: 0.28),
+                        ),
+                        visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        onSelected: (_) {
+                          setState(() {
+                            _selectedMonthsByCard[tierKey] = months;
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 const Divider(),
                 const SizedBox(height: 16),
@@ -391,19 +462,19 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     onPressed: _isLoading
                         ? null
                         : () => _onSelectPlan(
-                              tierKey: tierKey,
-                              tierTitle: title,
-                              amountFcfa: amountFcfa,
+                              tierKey: effectiveTierKey,
+                              tierTitle: effectiveTitle,
+                              amountFcfa: effectiveAmount,
                               isTechnique: isTechnique,
                             ),
                     icon: Icon(
-                      amountFcfa > 0
+                      effectiveAmount > 0
                           ? Icons.payment_rounded
                           : Icons.play_arrow_rounded,
                       size: 18,
                     ),
                     label: Text(
-                      amountFcfa > 0
+                      effectiveAmount > 0
                           ? 'Choisir & payer cette formule'
                           : 'Continuer gratuitement',
                       style: const TextStyle(fontWeight: FontWeight.bold),
@@ -1188,6 +1259,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 badgeText: tier2Badge,
                 tierKey: tier2Key,
                 amountFcfa: tier2Amount,
+                enableDurationPicker: true,
                 features: tier2Features,
               ),
               if (showTier3)
@@ -1202,6 +1274,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                   badgeText: tier3Badge,
                   tierKey: tier3Key,
                   amountFcfa: tier3Amount,
+                  enableDurationPicker: true,
                   features: tier3Features,
                 ),
             ],
@@ -1263,6 +1336,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.science_rounded,
                 tierKey: 'pack_pole_sciences_essentiel',
                 amountFcfa: cfg.platonPriceFcfa,
+                enableDurationPicker: true,
                 features: [
                   'Débloque les 3 matières phares du Bac scientifique (Maths, Physique-Chimie, SVT)',
                   'Formulaires complets & synthèses de cours conformes IPN',
@@ -1288,6 +1362,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.military_tech_rounded,
                 tierKey: 'pack_pole_sciences_confort',
                 amountFcfa: cfg.aristotePriceFcfa,
+                enableDurationPicker: true,
                 features: [
                   'Tout le contenu Essentiel Sciences',
                   'Annales officielles résolues du Baccalauréat C & D gabonais',
@@ -1325,6 +1400,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.menu_book_rounded,
                 tierKey: 'pack_pole_litteraire',
                 amountFcfa: cfg.poleUniquePriceFcfa,
+                enableDurationPicker: true,
                 features: [
                   'Synthèses intégrales des œuvres littéraires au programme IPN',
                   'Méthodologie guidée du commentaire composé & de la dissertation',
@@ -1363,6 +1439,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.trending_up_rounded,
                 tierKey: 'pack_pole_eco',
                 amountFcfa: cfg.poleUniquePriceFcfa,
+                enableDurationPicker: true,
                 features: [
                   'Définitions macroéconomiques & fiches IPN en sciences économiques',
                   'Repères historiques essentiels, frises chronologiques & cartes du Gabon',
@@ -1402,6 +1479,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.precision_manufacturing_rounded,
                 tierKey: 'leonard_de_vinci',
                 amountFcfa: cfg.techEssentielPriceFcfa,
+                isTechnique: true,
+                enableDurationPicker: true,
                 features: [
                   'Cours technologiques complets (STI, STL, STMG, CET dès la 4e de métier)',
                   'Schémas techniques industriels, cotations & plans normalisés',
@@ -1426,6 +1505,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.engineering_rounded,
                 tierKey: 'gustave_eiffel',
                 amountFcfa: cfg.techConfortPriceFcfa,
+                isTechnique: true,
+                enableDurationPicker: true,
                 features: [
                   'Tout le contenu Léonard de Vinci',
                   'Guides complets de Travaux Pratiques (TP) & protocoles d\'atelier',
@@ -1450,6 +1531,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 icon: Icons.account_tree_rounded,
                 tierKey: 'pack_technique_filiere',
                 amountFcfa: cfg.techConfortPriceFcfa,
+                isTechnique: true,
+                enableDurationPicker: true,
                 features: [
                   'Débloque 100% des matières de votre filière (STI, STL, STMG ou CET)',
                   'Matières technologiques ET matières générales (Maths appliquées, etc.)',

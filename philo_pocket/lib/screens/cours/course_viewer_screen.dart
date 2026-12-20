@@ -503,7 +503,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     _isSegmentIntroNotion(widget.notion, assetPath: assetPath);
 // Philo: trace écrite complète offerte à 100% sans restriction
 
-                final userTier = student.effectiveTier;
+                final userTier =
+                    student.effectiveTierForDiscipline(widget.discipline);
                 final hasFullAccess = student.hasFullAccess;
                 final isConfort = hasFullAccess || userTier == SubscriptionTier.confort;
                 final isEssentiel = !hasFullAccess && userTier == SubscriptionTier.essentiel;
@@ -895,7 +896,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           }
 
                           final studentState = ref.watch(studentProvider);
-                          final tier = studentState.effectiveTier;
+                          final tier = studentState
+                              .effectiveTierForDiscipline(widget.discipline);
                           final canAccessTP =
                               studentState.hasFullAccess || tier.canAccessTP;
                           final canAccessPhilosopherChat =
