@@ -31,7 +31,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       }
 
       if (supabase.isAuthenticated) {
-        final role = (await supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+        // Exécution en parallèle avec timeout court pour éviter de bloquer
+        // l'affichage sur une connexion mobile lente.
+        final results = await Future.wait<dynamic>([
+          supabase
+              .getCurrentUserRole()
+              .timeout(const Duration(seconds: 5), onTimeout: () => null),
+          supabase
+              .getStudentProfile()
+              .timeout(const Duration(seconds: 5), onTimeout: () => null),
+        ]);
+        final role = ((results[0] as String?) ?? '').trim().toLowerCase();
+        final profile = results[1] as Map<String, dynamic>?;
+
         if (role == 'parent') {
           if (mounted) context.go('/parent');
           return;
@@ -45,7 +57,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           if (mounted) context.go('/hub?view=disciplines');
           return;
         }
-        final profile = await supabase.getStudentProfile();
         if (mounted) {
           if (profile != null && profile['niveau'] != null) {
             context.go('/hub');

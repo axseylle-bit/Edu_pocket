@@ -28,4 +28,4 @@ if [ -n "${SUPABASE_ANON_KEY:-}" ]; then
   DART_DEFINES+=("--dart-define=SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}")
 fi
 
-flutter build web --release "${DART_DEFINES[@]}"
+flutter build web --release --pwa-strategy=none "${DART_DEFINES[@]}"

@@ -31,6 +31,8 @@
 
   <title>EduPocket — Le savoir en poche</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   
   <meta content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" name="viewport">
@@ -127,59 +129,103 @@
       <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
   </picture>
 
-  <script type="module" async>
-    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs';
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.worker.min.mjs';
-    window.pdfjsLib = pdfjsLib;
-  </script>
   <script>
-    (async function () {
-      try {
-        // 1. Nettoyage uniquement de l'ancien flutter_service_worker.js (remplacé par edupocket_sw.js)
-        //    et enregistrement du Service Worker PWA hors-ligne intelligent.
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          for (const reg of regs) {
-            const scriptUrl =
-              (reg.active && reg.active.scriptURL) ||
-              (reg.waiting && reg.waiting.scriptURL) ||
-              (reg.installing && reg.installing.scriptURL) ||
-              '';
-            if (scriptUrl.includes('flutter_service_worker.js')) {
-              await reg.unregister();
-            }
-          }
+    (function () {
+      let postStartupTriggered = false;
 
-          const swReg = await navigator.serviceWorker.register('./edupocket_sw.js', {
-            updateViaCache: 'none',
-          });
+      function runPostStartupTasks() {
+        if (postStartupTriggered) return;
+        postStartupTriggered = true;
 
-          // Déclenche le pré-cache silencieux des cours et livres PhiloPocket dès que le SW est prêt.
-          navigator.serviceWorker.ready.then((readyReg) => {
-            if (navigator.onLine && readyReg.active) {
+        // 1. Charge PDF.js uniquement après le premier affichage pour ne pas ralentir l'accueil.
+        setTimeout(function () {
+          if (window.pdfjsLib) return;
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.textContent =
+            "import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.min.mjs';" +
+            "pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.9.155/pdf.worker.min.mjs';" +
+            'window.pdfjsLib = pdfjsLib;';
+          document.head.appendChild(script);
+        }, 1500);
+
+        // 2. Déclenche le pré-cache silencieux des cours/livres uniquement après affichage + 4s.
+        setTimeout(function () {
+          if (!('serviceWorker' in navigator) || !navigator.onLine) return;
+          navigator.serviceWorker.ready.then(function (readyReg) {
+            if (readyReg.active) {
               readyReg.active.postMessage({ type: 'PRECACHE_COURSES' });
             }
-          });
+          }).catch(function () {});
+        }, 4000);
+      }
 
-          // 2. Vérification de mise à jour en ligne uniquement (sans jamais casser le hors-ligne).
-          if (navigator.onLine) {
-            const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
-            if (res.ok) {
-              const data = await res.json();
-              const remoteVersion = String(data.version || '') + '+' + String(data.build_number || '');
-              const localVersion = localStorage.getItem('edupocket_web_version');
-              localStorage.setItem('edupocket_web_version', remoteVersion);
-              if (localVersion && localVersion !== remoteVersion &&
-                  sessionStorage.getItem('edupocket_reloaded_for') !== remoteVersion) {
-                sessionStorage.setItem('edupocket_reloaded_for', remoteVersion);
-                await swReg.update();
-                window.location.reload();
-                return;
+      window.addEventListener('flutter-first-frame', runPostStartupTasks, { once: true });
+      // Filet de sécurité si l'événement n'est pas capté.
+      setTimeout(runPostStartupTasks, 12000);
+
+      function clearSwCodeCache(sw) {
+        return new Promise(function (resolve) {
+          if (!sw) {
+            resolve();
+            return;
+          }
+          const timer = setTimeout(resolve, 1500);
+          try {
+            const channel = new MessageChannel();
+            channel.port1.onmessage = function () {
+              clearTimeout(timer);
+              resolve();
+            };
+            sw.postMessage({ type: 'CLEAR_CODE_CACHE' }, [channel.port2]);
+          } catch (_) {
+            clearTimeout(timer);
+            resolve();
+          }
+        });
+      }
+
+      (async function () {
+        try {
+          // 1. Nettoyage de l'ancien flutter_service_worker.js et enregistrement de edupocket_sw.js.
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const reg of regs) {
+              const scriptUrl =
+                (reg.active && reg.active.scriptURL) ||
+                (reg.waiting && reg.waiting.scriptURL) ||
+                (reg.installing && reg.installing.scriptURL) ||
+                '';
+              if (scriptUrl.includes('flutter_service_worker.js')) {
+                await reg.unregister();
+              }
+            }
+
+            const swReg = await navigator.serviceWorker.register('./edupocket_sw.js', {
+              updateViaCache: 'none',
+            });
+
+            // 2. Vérification de mise à jour en ligne uniquement (sans jamais casser le hors-ligne).
+            if (navigator.onLine) {
+              const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+              if (res.ok) {
+                const data = await res.json();
+                const remoteVersion = String(data.version || '') + '+' + String(data.build_number || '');
+                const localVersion = localStorage.getItem('edupocket_web_version');
+                localStorage.setItem('edupocket_web_version', remoteVersion);
+                if (localVersion && localVersion !== remoteVersion &&
+                    sessionStorage.getItem('edupocket_reloaded_for') !== remoteVersion) {
+                  sessionStorage.setItem('edupocket_reloaded_for', remoteVersion);
+                  await clearSwCodeCache(swReg.active || swReg.waiting);
+                  await swReg.update();
+                  window.location.reload();
+                  return;
+                }
               }
             }
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      })();
     })();
   </script>
   <script src="flutter_bootstrap.js" async=""></script>

@@ -1,20 +1,24 @@
-// EduPocket / PhiloPocket — Service Worker PWA Hors-Ligne Intelligent
-// Stratégie :
-// - Navigations & fichiers critiques (index.html, flutter_bootstrap.js, main.dart.js) :
+// EduPocket / PhiloPocket — Service Worker PWA Hors-Ligne Intelligent (v2)
+// Stratégie optimisée pour mobile (3G/4G) :
+// - Fichiers de contrôle légers (index.html, flutter_bootstrap.js, version.json, manifest.json) :
 //   Network-First avec repli Cache (toujours à jour en ligne, 100 % accessible hors-ligne).
+// - Bundles JS compilés (main.dart.js et chunks différés *.part.js) :
+//   Cache-First pur (ouverture instantanée dès la 2e visite ; purgés proprement via CLEAR_CODE_CACHE
+//   dès que version.json détecte un nouveau déploiement).
 // - Assets statiques (cours .md, livres .md, polices, icônes, CanvasKit) :
-//   Cache-First / Stale-While-Revalidate (instantané et disponible sans connexion).
+//   Cache-First + mise à jour en arrière-plan (Stale-While-Revalidate).
 // - Requêtes API externes (Supabase, IA, etc.) ou non-GET : jamais interceptées.
 
-const CACHE_NAME = 'edupocket-offline-v1';
+const CACHE_NAME = 'edupocket-offline-v2';
 
+// Shell léger uniquement : on ne pré-charge PAS main.dart.js ici pour éviter un double
+// téléchargement pendant l'ouverture initiale de la page d'accueil.
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.json',
   './favicon.png',
   './flutter_bootstrap.js',
-  './main.dart.js',
   './icons/Icon-192.png',
   './icons/Icon-512.png',
 ];
@@ -22,7 +26,6 @@ const APP_SHELL_URLS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Pré-cache le shell sans faire échouer l'installation si un fichier optionnel manque.
       await Promise.allSettled(
         APP_SHELL_URLS.map(async (url) => {
           try {
@@ -58,10 +61,42 @@ self.addEventListener('message', (event) => {
     return;
   }
 
+  if (data.type === 'CLEAR_CODE_CACHE') {
+    event.waitUntil(
+      clearCompiledCodeCache().finally(() => {
+        if (event.ports && event.ports[0]) {
+          event.ports[0].postMessage({ cleared: true });
+        }
+      }),
+    );
+    return;
+  }
+
   if (data.type === 'PRECACHE_COURSES') {
     event.waitUntil(precachePhiloCoursesAndBooks());
   }
 });
+
+async function clearCompiledCodeCache() {
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    const requests = await cache.keys();
+    await Promise.all(
+      requests.map((req) => {
+        const pathname = new URL(req.url).pathname;
+        if (
+          isCodeBundleAsset(pathname) ||
+          pathname.endsWith('/flutter_bootstrap.js') ||
+          pathname.endsWith('/index.html') ||
+          pathname === '/'
+        ) {
+          return cache.delete(req);
+        }
+        return Promise.resolve(false);
+      }),
+    );
+  } catch (_) {}
+}
 
 async function precachePhiloCoursesAndBooks() {
   try {
@@ -81,8 +116,8 @@ async function precachePhiloCoursesAndBooks() {
         key.endsWith('FontManifest.json'),
     );
 
-    // Pré-chargement par petits lots pour ne pas saturer la connexion mobile.
-    const batchSize = 8;
+    // Pré-chargement doux par petits lots de 4 pour ne pas saturer une connexion mobile.
+    const batchSize = 4;
     for (let i = 0; i < assetKeys.length; i += batchSize) {
       const batch = assetKeys.slice(i, i + batchSize);
       await Promise.allSettled(
@@ -107,9 +142,16 @@ function isNetworkFirstAsset(pathname) {
     pathname === '/' ||
     pathname.endsWith('/index.html') ||
     pathname.endsWith('/flutter_bootstrap.js') ||
-    pathname.endsWith('/main.dart.js') ||
     pathname.endsWith('/version.json') ||
     pathname.endsWith('/manifest.json')
+  );
+}
+
+function isCodeBundleAsset(pathname) {
+  return (
+    pathname.endsWith('/main.dart.js') ||
+    /\/main\.dart\.js_\d+\.part\.js$/.test(pathname) ||
+    pathname.endsWith('.part.js')
   );
 }
 
@@ -149,7 +191,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Fichiers critiques de démarrage : Network-First puis repli Cache.
+  // 2. Petits fichiers de contrôle : Network-First puis repli Cache.
   if (isNetworkFirstAsset(url.pathname)) {
     event.respondWith(
       fetch(request)
@@ -168,7 +210,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Assets statiques (cours .md, livres, images, polices, canvaskit) :
+  // 3. Bundles JS compilés (main.dart.js et *.part.js) : Cache-First pur.
+  //    La mise à jour lors d'un nouveau déploiement est pilotée par version.json -> CLEAR_CODE_CACHE.
+  if (isCodeBundleAsset(url.pathname)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) {
+          return cached;
+        }
+        try {
+          const response = await fetch(request);
+          if (response && response.ok) {
+            cache.put(request, response.clone());
+          }
+          return response;
+        } catch (_) {
+          return Response.error();
+        }
+      }),
+    );
+    return;
+  }
+
+  // 4. Assets statiques (cours .md, livres, images, polices, canvaskit) :
   //    Cache-First + mise à jour en arrière-plan (Stale-While-Revalidate).
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
