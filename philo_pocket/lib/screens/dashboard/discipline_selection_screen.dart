@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/edupocket_brand_emblem.dart';
 import '../../modules/payments/payment_settings_service.dart';
 import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
@@ -105,6 +106,13 @@ class _DisciplineSelectionScreenState
   }
 
   void _openDoor(int streamIndex) {
+    if (streamIndex == 1 && _studentState.isStudentPhiloOnlyMode) {
+      _showComingSoonModal(
+        context,
+        title: 'Enseignement Technique & Pro',
+      );
+      return;
+    }
     if (widget.isOnboarding) {
       final streamParam = streamIndex == 1 ? 'tech' : 'general';
       final router = GoRouter.maybeOf(context);
@@ -117,6 +125,66 @@ class _DisciplineSelectionScreenState
       _selectedStreamIndex = streamIndex;
       _showingDoors = false;
     });
+  }
+
+  void _showComingSoonModal(BuildContext context, {required String title}) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.secondary.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.hourglass_top_rounded,
+                color: AppColors.primary,
+                size: 20,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                title,
+                style: GoogleFonts.playfairDisplay(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textDark,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Bientôt disponible ! Nos Enseignants Partenaires préparent activement cet espace. En attendant, PhiloPocket est déjà 100 % ouvert pour tes révisions de Philosophie.',
+          style: TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.textDark),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Fermer'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              _pushRoute('/philo-pocket');
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text('Ouvrir PhiloPocket'),
+          ),
+        ],
+      ),
+    );
   }
 
   void _pushRoute(String route) {
@@ -299,18 +367,30 @@ class _DisciplineSelectionScreenState
                             Expanded(
                               child: _ArchitecturalDoorCard(
                                 key: const Key('door_tech'),
-                                eyebrow: 'VOIE DE DROITE',
+                                eyebrow: studentState.isStudentPhiloOnlyMode
+                                    ? 'BIENTÔT'
+                                    : 'VOIE DE DROITE',
                                 title: 'Enseignement Technique & Pro',
-                                subtitle: 'CET dès la 4e · CAP\nSTI, STL, STMG',
-                                sealOverline: 'LTNOB · IFETP · Léconi · Nkok',
-                                sealTitle: '7 Secteurs · 45+ Filières',
-                                ctaLabel: 'Ouvrir →',
+                                subtitle: studentState.isStudentPhiloOnlyMode
+                                    ? 'En préparation avec nos\nEnseignants Partenaires'
+                                    : 'CET dès la 4e · CAP\nSTI, STL, STMG',
+                                sealOverline: studentState.isStudentPhiloOnlyMode
+                                    ? 'BIENTÔT'
+                                    : 'LTNOB · IFETP · Léconi · Nkok',
+                                sealTitle: studentState.isStudentPhiloOnlyMode
+                                    ? 'Ouverture prochaine'
+                                    : '7 Secteurs · 45+ Filières',
+                                ctaLabel: studentState.isStudentPhiloOnlyMode
+                                    ? 'Bientôt'
+                                    : 'Ouvrir →',
                                 gradient: AppColors.techDoorGradient,
                                 accentColor: AppColors.techCopperLight,
                                 borderColor:
                                     AppColors.techCopper.withValues(alpha: 0.65),
                                 showBlueprintGrid: true,
-                                icon: Icons.precision_manufacturing_rounded,
+                                icon: studentState.isStudentPhiloOnlyMode
+                                    ? Icons.hourglass_top_rounded
+                                    : Icons.precision_manufacturing_rounded,
                                 isRightAlignedCta: false,
                                 isCompact: isShortViewport,
                                 onTap: () => _openDoor(1),
@@ -356,7 +436,8 @@ class _DisciplineSelectionScreenState
   // ===========================================================================
   Widget _buildDisciplinesShell(
       BuildContext context, StudentState studentState) {
-    final isGeneral = _selectedStreamIndex == 0;
+    final isStudentPhiloOnly = studentState.isStudentPhiloOnlyMode;
+    final isGeneral = isStudentPhiloOnly ? true : _selectedStreamIndex == 0;
     final profileLabel = studentState.hasConfiguredProfile
         ? '${studentState.niveau} · ${studentState.serie}'
         : 'Configurer ma classe';
@@ -484,11 +565,39 @@ class _DisciplineSelectionScreenState
                       onTap: () => setState(() => _selectedStreamIndex = 0),
                     ),
                     _StreamPillButton(
-                      label: 'Enseignement Technique & Pro',
+                      label: isStudentPhiloOnly
+                          ? 'Technique & Pro · Bientôt'
+                          : 'Enseignement Technique & Pro',
                       isSelected: !isGeneral,
                       selectedColor: AppColors.techBlueprintDark,
                       selectedTextColor: AppColors.techCopperLight,
-                      onTap: () => setState(() => _selectedStreamIndex = 1),
+                      onTap: () {
+                        if (isStudentPhiloOnly) {
+                          _showComingSoonModal(
+                            context,
+                            title: 'Enseignement Technique & Pro',
+                          );
+                          return;
+                        }
+                        setState(() => _selectedStreamIndex = 1);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: EduBreadcrumbBar(
+                  items: [
+                    EduBreadcrumbItem(
+                      'Accueil',
+                      onTap: () => setState(() => _showingDoors = true),
+                    ),
+                    EduBreadcrumbItem(
+                      isGeneral
+                          ? 'Enseignement Général'
+                          : 'Enseignement Technique & Pro',
                     ),
                   ],
                 ),
@@ -661,6 +770,7 @@ class _DisciplineSelectionScreenState
                   context,
                   spec: pole,
                   isStudentSeries: pole.id == primaryPole,
+                  isComingSoon: studentState.isStudentPhiloOnlyMode,
                 );
               },
             );
@@ -827,113 +937,142 @@ class _DisciplineSelectionScreenState
     BuildContext context, {
     required _GeneralPoleSpec spec,
     required bool isStudentSeries,
+    bool isComingSoon = false,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isStudentSeries
-              ? spec.color.withValues(alpha: 0.7)
-              : AppColors.border,
-          width: isStudentSeries ? 1.6 : 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.textDark.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
+    return Opacity(
+      opacity: isComingSoon ? 0.72 : 1.0,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          onTap: () => _showDisciplineDetailsModal(
-            context,
-            title: '${spec.title} (${spec.filiere})',
-            filiere: spec.filiere,
-            description: spec.description,
-            etablissements: spec.etablissements,
-            targetDiscipline: spec.id,
-            isPole: true,
+          border: Border.all(
+            color: (!isComingSoon && isStudentSeries)
+                ? spec.color.withValues(alpha: 0.7)
+                : AppColors.border,
+            width: (!isComingSoon && isStudentSeries) ? 1.6 : 1,
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: spec.color.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(spec.icon, color: spec.color, size: 19),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.textDark.withValues(alpha: 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: isComingSoon
+                ? () => _showComingSoonModal(context, title: spec.title)
+                : () => _showDisciplineDetailsModal(
+                      context,
+                      title: '${spec.title} (${spec.filiere})',
+                      filiere: spec.filiere,
+                      description: spec.description,
+                      etablissements: spec.etablissements,
+                      targetDiscipline: spec.id,
+                      isPole: true,
                     ),
-                    if (isStudentSeries)
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: spec.color.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(999),
+                          color: (isComingSoon ? AppColors.textMuted : spec.color)
+                              .withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Text(
-                          'Ta série',
-                          style: TextStyle(
-                            color: spec.color,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.bold,
+                        child: Icon(
+                          spec.icon,
+                          color: isComingSoon ? AppColors.textMuted : spec.color,
+                          size: 19,
+                        ),
+                      ),
+                      if (isComingSoon)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: AppColors.backgroundLight,
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: const Text(
+                            'Bientôt',
+                            style: TextStyle(
+                              color: AppColors.textMuted,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        )
+                      else if (isStudentSeries)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: spec.color.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            'Ta série',
+                            style: TextStyle(
+                              color: spec.color,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      spec.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.playfairDisplay(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      spec.subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: AppColors.textMuted,
-                        height: 1.25,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  spec.badgeText,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: spec.color,
+                    ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 6),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        spec.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.playfairDisplay(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textDark,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        spec.subtitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textMuted,
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    isComingSoon ? 'Bientôt' : spec.badgeText,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      color: isComingSoon ? AppColors.textMuted : spec.color,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

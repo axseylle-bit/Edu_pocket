@@ -91,7 +91,8 @@ void main() {
         expect(find.text('Dès la 1ère · Découverte libre'), findsOneWidget);
         expect(find.text('Obligatoire'), findsNothing);
 
-        // 2. Profil Terminale A1 : mention 1ère & Terminale · Programme IPN, toujours 0 Obligatoire
+        // 2. Profil Terminale A1 (Élève) : mention 1ère & Terminale · Programme IPN,
+        //    PhiloPocket ouvert et autres pôles en « Bientôt »
         await tester.pumpWidget(
           const ProviderScope(
             child: MaterialApp(
@@ -109,19 +110,21 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('1ère & Terminale · Programme IPN'), findsOneWidget);
-        expect(find.text('Ta série'), findsOneWidget);
+        expect(find.text('Bientôt'), findsWidgets);
         expect(find.text('Obligatoire'), findsNothing);
       },
     );
 
     testWidgets(
-      'Porte Technique : ouvre directement les filières LTNOB / Léconi / Nkok',
+      'Porte Technique : Bientôt pour Élève, ouverte sur LTNOB / Léconi / Nkok pour Enseignant Partenaire',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(390, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
 
+        // 1. Élève : la porte Technique affiche Bientôt et ouvre le message Bientôt disponible
         await tester.pumpWidget(
           const ProviderScope(
+            key: ValueKey('door_tech_student'),
             child: MaterialApp(
               home: DisciplineSelectionScreen(
                 showDoorsFirst: true,
@@ -134,6 +137,30 @@ void main() {
         await tester.pump(const Duration(milliseconds: 350));
 
         await tester.tap(find.byKey(const Key('door_tech')));
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('Bientôt disponible'), findsOneWidget);
+        expect(find.text('Lycées Techniques & Professionnels'), findsNothing);
+
+        // 2. Enseignant Partenaire : arrive directement sur la vitrine et peut ouvrir la voie Technique & Pro
+        await tester.pumpWidget(
+          const ProviderScope(
+            key: ValueKey('door_tech_teacher'),
+            child: MaterialApp(
+              home: DisciplineSelectionScreen(
+                showDoorsFirst: true,
+                overrideStudentState: StudentState(
+                  userRole: 'teacher_partner',
+                  isValidatedTeacher: true,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+
+        await tester.tap(find.text('Enseignement Technique & Pro'));
         await tester.pumpAndSettle();
 
         expect(find.text('Lycées Techniques & Professionnels'), findsOneWidget);
@@ -254,7 +281,7 @@ void main() {
     });
 
     testWidgets(
-      'Cabinet du Philosophe affiche Quiz illimités, Bulletin parents, Bac blanc IA et Mode hors-ligne sans erreur',
+      'Cabinet du Philosophe affiche Flashcards, Bulletin parents, Bac blanc IA et Mode hors-ligne sans erreur',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(390, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -276,7 +303,8 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 700));
 
-        expect(find.text('Quiz illimités'), findsOneWidget);
+        expect(find.text('Flashcards'), findsOneWidget);
+        expect(find.text('7 Q / notion'), findsOneWidget);
         expect(find.text('Bulletin parents'), findsOneWidget);
         expect(find.text('Bac blanc IA'), findsOneWidget);
         expect(find.text('Mode hors-ligne'), findsOneWidget);
@@ -360,7 +388,10 @@ void main() {
               home: DisciplineSelectionScreen(
                 initialTab: 1,
                 showDoorsFirst: false,
-                overrideStudentState: StudentState(),
+                overrideStudentState: StudentState(
+                  userRole: 'teacher_partner',
+                  isValidatedTeacher: true,
+                ),
               ),
             ),
           ),
@@ -422,13 +453,16 @@ void main() {
         await tester.binding.setSurfaceSize(const Size(390, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
 
-        // 1. Accès direct avec initialTab: 1 et showDoorsFirst: null
+        // 1. Accès direct avec initialTab: 1 et showDoorsFirst: null (Enseignant Partenaire)
         await tester.pumpWidget(
           const ProviderScope(
             child: MaterialApp(
               home: DisciplineSelectionScreen(
                 initialTab: 1,
-                overrideStudentState: StudentState(),
+                overrideStudentState: StudentState(
+                  userRole: 'teacher_partner',
+                  isValidatedTeacher: true,
+                ),
               ),
             ),
           ),
@@ -446,7 +480,10 @@ void main() {
               home: DisciplineSelectionScreen(
                 initialTab: 0,
                 showDoorsFirst: false,
-                overrideStudentState: StudentState(),
+                overrideStudentState: StudentState(
+                  userRole: 'teacher_partner',
+                  isValidatedTeacher: true,
+                ),
               ),
             ),
           ),
@@ -459,7 +496,10 @@ void main() {
             child: MaterialApp(
               home: DisciplineSelectionScreen(
                 initialTab: 1,
-                overrideStudentState: StudentState(),
+                overrideStudentState: StudentState(
+                  userRole: 'teacher_partner',
+                  isValidatedTeacher: true,
+                ),
               ),
             ),
           ),
@@ -795,15 +835,44 @@ void main() {
     );
 
     testWidgets(
-      'DisciplineWorkspaceScreen affiche les états exacts pour Sciences, EPS et F3 à 390px',
+      'DisciplineWorkspaceScreen affiche Bientôt pour Élève et les états exacts pour Enseignant Partenaire (EPS et F3 à 390px)',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(390, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
 
-        // 1. EPS : pas de cours embarqué -> En préparation sur les 4 espaces
+        // 0. Élève sur discipline non-Philo -> écran Bientôt
         await tester.pumpWidget(
           const ProviderScope(
+            key: ValueKey('workspace_student_eps'),
             child: MaterialApp(
+              home: DisciplineWorkspaceScreen(
+                disciplineId: 'eps',
+                poleId: 'arts_sport',
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('EPS — Bientôt'), findsOneWidget);
+        expect(find.text('Ouvrir PhiloPocket'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // 1. Enseignant Partenaire sur EPS : pas de cours embarqué -> En préparation sur les 4 espaces
+        await tester.pumpWidget(
+          ProviderScope(
+            key: const ValueKey('workspace_teacher_eps'),
+            overrides: [
+              studentProvider.overrideWith(
+                (ref) => _FixedTestStudentNotifier(
+                  const StudentState(
+                    userRole: 'teacher_partner',
+                    isValidatedTeacher: true,
+                    isLoading: false,
+                  ),
+                ),
+              ),
+            ],
+            child: const MaterialApp(
               key: ValueKey('workspace_eps'),
               home: DisciplineWorkspaceScreen(
                 disciplineId: 'eps',
@@ -826,10 +895,22 @@ void main() {
         expect(find.text('En préparation'), findsWidgets);
         expect(tester.takeException(), isNull);
 
-        // 2. Filière technique F3 : Cours En préparation, Progression et Ressources Disponibles
+        // 2. Enseignant Partenaire sur filière technique F3 : Cours En préparation, Progression et Ressources Disponibles
         await tester.pumpWidget(
-          const ProviderScope(
-            child: MaterialApp(
+          ProviderScope(
+            key: const ValueKey('workspace_teacher_f3'),
+            overrides: [
+              studentProvider.overrideWith(
+                (ref) => _FixedTestStudentNotifier(
+                  const StudentState(
+                    userRole: 'teacher_partner',
+                    isValidatedTeacher: true,
+                    isLoading: false,
+                  ),
+                ),
+              ),
+            ],
+            child: const MaterialApp(
               key: ValueKey('workspace_f3'),
               home: DisciplineWorkspaceScreen(
                 disciplineId: 'f3',
@@ -1040,4 +1121,13 @@ void main() {
       },
     );
   });
+}
+
+class _FixedTestStudentNotifier extends StudentNotifier {
+  _FixedTestStudentNotifier(StudentState fixedState) {
+    state = fixedState;
+  }
+
+  @override
+  Future<void> loadStudentData() async {}
 }

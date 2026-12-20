@@ -66,6 +66,94 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
     final hasProgression = _hasProgression(discipline.id, isTechnique);
     final hasResources = isTechnique || discipline.id == 'philo';
 
+    if (student.isStudentPhiloOnlyMode && discipline.id != 'philo') {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF8F7F3),
+        appBar: EduAppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          foregroundColor: AppColors.textDark,
+          fallbackRoute: '/hub?view=disciplines',
+          title: Text(title),
+        ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary.withValues(alpha: 0.16),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.hourglass_top_rounded,
+                        color: AppColors.primary,
+                        size: 32,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      '$title — Bientôt',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Cet espace est en cours de préparation par nos Enseignants Partenaires. PhiloPocket est déjà entièrement ouvert pour tes révisions de Philosophie.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        color: AppColors.textMuted,
+                        height: 1.45,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () => context.go('/philo-pocket'),
+                        icon: const Icon(Icons.auto_stories_rounded, size: 18),
+                        label: const Text('Ouvrir PhiloPocket'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => context.go('/hub?view=disciplines'),
+                      child: const Text('Retour à mes disciplines'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
       appBar: EduAppBar(
@@ -96,12 +184,14 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
               _buildScienceAdminPreviewBar(context, ref, student),
               const SizedBox(height: 12),
             ],
-            _buildScientificInventionsCard(context, discipline.id),
+            _buildScientistsChatCard(context, discipline.id),
             const SizedBox(height: 12),
             _buildInteractiveLabsCard(context, discipline.id),
             const SizedBox(height: 18),
           ],
           if (const {'economie', 'histoire_geo'}.contains(discipline.id)) ...[
+            _buildScientistsChatCard(context, 'histoire_geo'),
+            const SizedBox(height: 12),
             _buildHistoryVoyagesCard(context),
             const SizedBox(height: 18),
           ],
@@ -358,32 +448,46 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildScientificInventionsCard(
+  Widget _buildScientistsChatCard(
     BuildContext context,
     String disciplineId,
   ) {
-    final subjectParam = switch (disciplineId) {
-      'maths' => '?subject=maths',
-      'pc' => '?subject=physique_chimie',
-      'svt' => '?subject=svt',
+    final isHistory = disciplineId == 'histoire_geo';
+    final routeParam = switch (disciplineId) {
+      'maths' => '?discipline=maths&lock=1',
+      'pc' => '?discipline=physique_chimie&lock=1',
+      'svt' => '?discipline=svt&lock=1',
+      'histoire_geo' => '?discipline=histoire&lock=1',
       _ => '',
     };
+    final gradientColors = isHistory
+        ? const [Color(0xFF9A3412), Color(0xFFB45309)]
+        : const [Color(0xFF1E56A0), Color(0xFF0F766E)];
+    final cardTitle = isHistory
+        ? 'Chat des Historiens & Pionniers'
+        : 'Chat des Scientifiques';
+    final cardSubtitle = isHistory
+        ? 'Dialogue APC, sources historiques & persévérance · Hérodote, Ibn Khaldoun, Cheikh Anta Diop…'
+        : 'Dialogue APC, progression IPN & persévérance · remplace les fiches statiques';
+
     return InkWell(
-      key: const Key('open_scientific_inventions_card'),
+      key: Key(isHistory
+          ? 'open_historians_chat_card'
+          : 'open_scientific_inventions_card'),
       borderRadius: BorderRadius.circular(20),
-      onTap: () => context.push('/origines-inventions$subjectParam'),
+      onTap: () => context.push('/chat-scientifiques$routeParam'),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF1E56A0), Color(0xFF0F766E)],
+            colors: gradientColors,
           ),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: AppColors.poleSciences.withValues(alpha: 0.22),
+              color: gradientColors.first.withValues(alpha: 0.22),
               blurRadius: 14,
               offset: const Offset(0, 6),
             ),
@@ -397,29 +501,29 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                 color: Colors.white.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Icon(
-                Icons.view_in_ar_rounded,
+              child: Icon(
+                isHistory ? Icons.history_edu_rounded : Icons.forum_rounded,
                 color: Colors.white,
                 size: 26,
               ),
             ),
             const SizedBox(width: 14),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Origine des grandes inventions',
-                    style: TextStyle(
+                    cardTitle,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  SizedBox(height: 3),
+                  const SizedBox(height: 3),
                   Text(
-                    '6 scènes 3D interactives · Maths, Physique-Chimie & SVT',
-                    style: TextStyle(
+                    cardSubtitle,
+                    style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 11.8,
                       height: 1.3,

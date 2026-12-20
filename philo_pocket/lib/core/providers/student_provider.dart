@@ -130,6 +130,11 @@ class StudentState {
       normalizedRole == 'enseignant' ||
       normalizedRole == 'professeur';
 
+  /// Vrai pour les comptes élèves/visiteurs pendant le lancement ciblé PhiloPocket :
+  /// seul PhiloPocket est ouvert, les autres pôles/filières affichent « Bientôt ».
+  /// Les Enseignants Partenaires et le Super Admin gardent l'accès ouvert à tout.
+  bool get isStudentPhiloOnlyMode => !isAdmin && !isAnyTeacherAccount;
+
   bool get canContributeToCourse => isTeacherPartner;
 
   /// Indique si l'enseignant partenaire validé peut ouvrir les outils/progressions

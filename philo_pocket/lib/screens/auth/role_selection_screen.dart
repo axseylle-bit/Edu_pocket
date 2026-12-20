@@ -197,7 +197,7 @@ class RoleSelectionScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(24.0),
           children: [
-            // Bandeau d'information Phase Pilote
+            // Bandeau d'information Lancement PhiloPocket
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -211,7 +211,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Phase Pilote active : Ouverture aux Enseignants Partenaires volontaires.',
+                      'Lancement PhiloPocket : accès ouvert aux Élèves (Philosophie 1ère & Terminale) et aux Enseignants Partenaires.',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -224,12 +224,29 @@ class RoleSelectionScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // 1. ENSEIGNANT PARTENAIRE (Mis en avant en haut - Ouvert)
+            // 1. ÉLÈVE / ÉTUDIANT (Ouvert pour le lancement PhiloPocket)
+            _buildRoleCard(
+              context,
+              title: 'Élève / Étudiant',
+              description:
+                  'Accédez dès maintenant à PhiloPocket (cours IPN, méthodologie, quiz, Mythes 3D). Les autres matières arrivent bientôt !',
+              icon: Icons.school_rounded,
+              isFeatured: true,
+              isLocked: false,
+              badgeText: 'OUVERT · PHILOPOCKET',
+              badgeColor: Colors.green.shade100,
+              onTap: () async {
+                await supabase.saveUserRole('eleve');
+                if (context.mounted) context.go('/hub');
+              },
+            ),
+
+            // 2. ENSEIGNANT PARTENAIRE (Ouvert pour toutes les disciplines)
             _buildRoleCard(
               context,
               title: 'Enseignant / Collègue',
               description:
-                  'Découvrez la vitrine EduPocket en mode visiteur (lecture seule), puis postulez comme Enseignant Partenaire pour obtenir votre Carte Partenaire EduPocket.',
+                  'Découvrez la vitrine EduPocket (toutes disciplines ouvertes aux partenaires) puis postulez pour obtenir votre Carte Partenaire EduPocket.',
               icon: Icons.workspace_premium_rounded,
               isFeatured: true,
               badgeText: 'ACCÈS OUVERT',
@@ -253,29 +270,14 @@ class RoleSelectionScreen extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 8),
 
-            // 2. ÉLÈVE (Déverrouillé pour le Concepteur / Testeur)
-            _buildRoleCard(
-              context,
-              title: 'Élève / Étudiant',
-              description: 'Apprendre, progresser et préparer les examens officiels du Gabon.',
-              icon: Icons.school_rounded,
-              isLocked: !supabase.isCreatorOrAdmin,
-              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'OUVERTURE PROCHAINE',
-              badgeColor: supabase.isCreatorOrAdmin ? Colors.green.shade100 : null,
-              onTap: () async {
-                await supabase.saveUserRole('eleve');
-                if (context.mounted) context.go('/hub');
-              },
-            ),
-
-            // 3. PARENT (Déverrouillé pour le Concepteur / Testeur)
+            // 3. PARENT (Bientôt pour le public, ouvert Concepteur)
             _buildRoleCard(
               context,
               title: 'Parent / Tuteur',
               description: 'Suivre la progression et les notes de votre enfant.',
               icon: Icons.family_restroom_rounded,
               isLocked: !supabase.isCreatorOrAdmin,
-              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'OUVERTURE PROCHAINE',
+              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'BIENTÔT',
               badgeColor: supabase.isCreatorOrAdmin ? Colors.green.shade100 : null,
               onTap: () async {
                 await supabase.saveUserRole('parent');
@@ -283,7 +285,7 @@ class RoleSelectionScreen extends StatelessWidget {
               },
             ),
 
-            // 4. CURIEUX (Déverrouillé pour le Concepteur / Testeur)
+            // 4. CURIEUX (Bientôt pour le public, ouvert Concepteur)
             _buildRoleCard(
               context,
               title: 'Curieux / Visiteur',
