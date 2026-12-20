@@ -280,7 +280,6 @@ INSERT INTO public.academic_classes (
 ('1ERE_A2', 'general', 'Lycée Général — Première', '1ère', 'A2', 'Première A2 (Lettres & Langues)', 'Primus', 62),
 ('1ERE_B',  'general', 'Lycée Général — Première', '1ère', 'B',  'Première B (Sciences Économiques & Sociales)', 'Primus', 63),
 ('1ERE_C',  'general', 'Lycée Général — Première', '1ère', 'C',  'Première C (Mathématiques & Physique-Chimie)', 'Primus', 64),
-('1ERE_D',  'general', 'Lycée Général — Première', '1ère', 'D',  'Première D (SVT & Physique-Chimie)', 'Primus', 65),
 
 -- Lycée Général — Terminale (70–79)
 ('TLE_A1', 'general', 'Lycée Général — Terminale', 'Tle', 'A1', 'Terminale A1 (Lettres, Philo & Maths)', 'Elitis', 71),
@@ -457,14 +456,6 @@ INSERT INTO public.academic_class_subjects (
 ('1ERE_C', 'histoire_geo', TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 60),
 ('1ERE_C', 'anglais',  TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 70),
 
-('1ERE_D', 'philo',    TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/philosophie/progression_premiere_generale.md', 10),
-('1ERE_D', 'francais', TRUE, FALSE, NULL, 3.0, 'ipn_disponible', 'assets/ipn/francais/progression_1ere.md', 20),
-('1ERE_D', 'maths',    TRUE, FALSE, NULL, 5.5, 'ipn_disponible', 'assets/ipn/maths/progression_1ere_s_si.md', 30),
-('1ERE_D', 'pc',       TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/physique_chimie/progression_1ere_s_si.md', 40),
-('1ERE_D', 'svt',      TRUE, FALSE, NULL, 4.5, 'ipn_disponible', 'assets/ipn/svt/progression_1ere_d.md', 50),
-('1ERE_D', 'histoire_geo', TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 60),
-('1ERE_D', 'anglais',  TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 70),
-
 -- Lycée Général : Terminale (A1, A2, B, C, D) — Inclut Maths en Tle A1/A2/B et Tle C !
 ('TLE_A1', 'philo',    TRUE, FALSE, 5, 8.0, 'ipn_disponible', 'assets/ipn/philosophie/progression_terminale_generale.md', 10),
 ('TLE_A1', 'francais', TRUE, FALSE, 5, 5.0, 'ipn_disponible', 'assets/ipn/francais/progression_tle.md', 20),
@@ -584,6 +575,10 @@ SET is_obligatoire = EXCLUDED.is_obligatoire,
     progression_status = EXCLUDED.progression_status,
     ipn_doc_path = EXCLUDED.ipn_doc_path,
     sort_order = EXCLUDED.sort_order;
+
+-- Nettoyage idempotent : il n'existe pas de Première D au Gabon
+-- (supprime la ligne si une version antérieure du script avait été exécutée).
+DELETE FROM public.academic_classes WHERE code = '1ERE_D';
 
 -- ------------------------------------------------------------------------------
 -- 7. `sort_order` canonique sur `mock_exam_series` & `education_documents`

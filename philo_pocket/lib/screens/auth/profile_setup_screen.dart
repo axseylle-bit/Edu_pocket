@@ -77,7 +77,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
       ];
     } else if (_selectedCycle == 'Lycée Général') {
       if (_selectedNiveau == '2nde') return ['LE', 'S'];
-      if (_selectedNiveau == '1ère') return ['A1', 'A2', 'B', 'C', 'D'];
+      if (_selectedNiveau == '1ère') return ['A1', 'A2', 'B', 'C'];
       if (_selectedNiveau == 'Tle') return ['A1', 'A2', 'B', 'C', 'D'];
     } else if (_selectedCycle == 'Lycée Technique & Professionnel') {
       if (_selectedNiveau == '2nde') {

@@ -58,7 +58,6 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
     {'id': '1ère A2', 'label': '1ère A2'},
     {'id': '1ère B', 'label': '1ère B'},
     {'id': '1ère C', 'label': '1ère C'},
-    {'id': '1ère D', 'label': '1ère D'},
     {'id': 'Tle A1', 'label': 'Tle A1 (Bac)'},
     {'id': 'Tle A2', 'label': 'Tle A2 (Bac)'},
     {'id': 'Tle B', 'label': 'Tle B (Bac)'},
@@ -1827,7 +1826,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                   ((normalizedNiveau == 'tle' || normalizedNiveau == 'terminale') &&
                       (normalizedId == 'tle' || normalizedId == 'tle d')) ||
                   ((normalizedNiveau == '1ère' || normalizedNiveau == '1ere') &&
-                      (normalizedId == '1ère' || normalizedId == '1ère d')) ||
+                      normalizedId == '1ère') ||
                   ((normalizedNiveau == '2nde' || normalizedNiveau == '2de') &&
                       (normalizedId == '2nde' || normalizedId == '2nde s'));
 

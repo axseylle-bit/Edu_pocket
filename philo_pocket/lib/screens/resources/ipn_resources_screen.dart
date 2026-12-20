@@ -452,13 +452,6 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
               'Biologie cellulaire, métabolisme, roches et écosystèmes gabonais',
         },
         {
-          'title': '1ère D — Progression Nationale 2026-2027',
-          'path': 'assets/ipn/svt/progression_1ere_d.md',
-          'type': 'md',
-          'desc':
-              'Lycée Scientifique (Communications nerveuse et hormonale, Magmatisme)',
-        },
-        {
           'title': 'Terminale D — Progression Nationale 2026-2027',
           'path': 'assets/ipn/svt/progression_tle_d.md',
           'type': 'md',
