@@ -430,6 +430,52 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                       );
                     }).toList(),
                   ),
+                  if (selectedMonths == 1) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF0FDF4),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color:
+                              const Color(0xFF16A34A).withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(top: 1),
+                            child: Icon(
+                              Icons.local_offer_rounded,
+                              size: 14,
+                              color: Color(0xFF15803D),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              '−${MobileMoneyPaymentConfig.defaultPackDiscountPercent} % longue durée : '
+                              '${MobileMoneyPaymentConfig.formatFcfaShort(MobileMoneyPaymentConfig.discountedPackPrice(amountFcfa, 3))} (3m) · '
+                              '${MobileMoneyPaymentConfig.formatFcfaShort(MobileMoneyPaymentConfig.discountedPackPrice(amountFcfa, 6))} (6m) · '
+                              '${MobileMoneyPaymentConfig.formatFcfaShort(MobileMoneyPaymentConfig.discountedPackPrice(amountFcfa, 9))} (9m)',
+                              style: const TextStyle(
+                                color: Color(0xFF166534),
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                height: 1.3,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
                 const SizedBox(height: 16),
                 const Divider(),
