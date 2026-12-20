@@ -11,6 +11,7 @@ import '../../core/services/myth_narrator_service.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/utils/math_text_formatter.dart';
+import '../../modules/payments/payment_settings_service.dart';
 import 'widgets/philosopher_avatar.dart';
 
 class PhilosopherChatScreen extends ConsumerStatefulWidget {
@@ -50,6 +51,8 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
   bool _isCheckingTier = false;
   SubscriptionTier? _fetchedTier;
   int? _speakingMessageIndex;
+  MobileMoneyPaymentConfig _paymentConfig =
+      PaymentSettingsService().currentConfig;
 
   @override
   void initState() {
@@ -61,8 +64,16 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
 
     if (widget.overrideTier == null) {
       _refreshTier();
+      _loadPaymentConfig();
     }
     _initSession();
+  }
+
+  Future<void> _loadPaymentConfig() async {
+    final cfg = await PaymentSettingsService().fetchConfig();
+    if (mounted) {
+      setState(() => _paymentConfig = cfg);
+    }
   }
 
   @override
@@ -410,7 +421,7 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Passe au Palier Aristote (5 000 FCFA / mois) pour dialoguer directement avec ${p.name} et les ${PhilosopherCatalogService.catalog.length - 1} autres grands auteurs du programme.',
+                  'Passe au Palier Aristote (${MobileMoneyPaymentConfig.formatFcfa(_paymentConfig.aristotePriceFcfa)} / mois) pour dialoguer directement avec ${p.name} et les ${PhilosopherCatalogService.catalog.length - 1} autres grands auteurs du programme.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 13.5,

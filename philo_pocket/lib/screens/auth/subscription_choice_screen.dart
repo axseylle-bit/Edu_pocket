@@ -830,17 +830,17 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                     color: const Color(0xFF1E3A8A).withValues(alpha: 0.25),
                   ),
                 ),
-                child: const Row(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.school_rounded,
+                    const Icon(Icons.school_rounded,
                         color: Color(0xFF1E3A8A), size: 24),
-                    SizedBox(width: 12),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             'Orientation Précoce & Réussite dans le Supérieur',
                             style: TextStyle(
                               fontSize: 13,
@@ -848,10 +848,10 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                               color: Color(0xFF1E3A8A),
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
-                            'EduPocket vulgarise l\'ensemble des offres de formation pour briser le piège du « tout-général ». Choisir le technique à temps permet de maîtriser l\'ingénierie et les ateliers dès le secondaire pour réussir le supérieur sans ambages face aux élèves du général. (Minimum strict de 3 000 FCFA respecté par formule technique).',
-                            style: TextStyle(
+                            'EduPocket vulgarise l\'ensemble des offres de formation pour briser le piège du « tout-général ». Choisir le technique à temps permet de maîtriser l\'ingénierie et les ateliers dès le secondaire pour réussir le supérieur sans ambages face aux élèves du général. (Minimum strict de ${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)} respecté par formule technique).',
+                            style: const TextStyle(
                               fontSize: 11.5,
                               color: Color(0xFF1E3A8A),
                               height: 1.35,
@@ -1253,7 +1253,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               _buildSectionHeader(
                 title: '📚 PÔLE LITTÉRATURE ET LANGUES',
                 subtitle:
-                    'Français, Anglais, Espagnol, Allemand, Chinois, Arabe + Fang, Punu, Myènè (2 500 FCFA/mois)',
+                    'Français, Anglais, Espagnol, Allemand, Chinois, Arabe + Fang, Punu, Myènè (${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)}/mois)',
                 icon: Icons.menu_book_rounded,
                 color: const Color(0xFFE65100),
               ),
@@ -1292,7 +1292,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               _buildSectionHeader(
                 title: '📈 PÔLE ÉCONOMIQUE & SCIENCES HUMAINES (SÉRIE B)',
                 subtitle:
-                    'Histoire-Géographie + Économie (S.E.S) (Palier Unique : 2 500 FCFA/mois)',
+                    'Histoire-Géographie + Économie (S.E.S) (Palier Unique : ${MobileMoneyPaymentConfig.formatFcfa(cfg.poleUniquePriceFcfa)}/mois)',
                 icon: Icons.trending_up_rounded,
                 color: const Color(0xFF2E7D32),
               ),
@@ -1341,7 +1341,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 title:
                     'Filières Tech · Palier Léonard de Vinci (Essentiel Pro)',
                 subtitle:
-                    'Cours théoriques & technologiques de filière (Minimum strict 3 000 F)',
+                    'Cours théoriques & technologiques de filière (Minimum strict ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)})',
                 price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)} / mois',
                 billingPeriod:
                     'Mensuel · Minimum strict de ${MobileMoneyPaymentConfig.formatFcfa(cfg.techEssentielPriceFcfa)} respecté',

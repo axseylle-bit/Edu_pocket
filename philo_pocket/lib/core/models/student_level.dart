@@ -58,6 +58,7 @@ enum SubscriptionTier {
     }
     if (v.contains('essentiel') ||
         v.contains('platon') ||
+        v.contains('archimede') ||
         v.contains('vinci') ||
         v.contains('solo') ||
         v.contains('premium') ||

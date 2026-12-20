@@ -8,6 +8,7 @@ import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/supabase_service.dart';
+import '../../modules/payments/payment_settings_service.dart';
 import 'widgets/philosopher_avatar.dart';
 
 class PhilosophersHubScreen extends ConsumerStatefulWidget {
@@ -40,6 +41,8 @@ class _PhilosophersHubScreenState extends ConsumerState<PhilosophersHubScreen> {
   String _searchQuery = '';
   SubscriptionTier? _fetchedTier;
   bool _isCheckingTier = false;
+  MobileMoneyPaymentConfig _paymentConfig =
+      PaymentSettingsService().currentConfig;
 
   @override
   void initState() {
@@ -52,6 +55,14 @@ class _PhilosophersHubScreenState extends ConsumerState<PhilosophersHubScreen> {
         : null;
     if (widget.overrideTier == null) {
       _refreshTier();
+      _loadPaymentConfig();
+    }
+  }
+
+  Future<void> _loadPaymentConfig() async {
+    final cfg = await PaymentSettingsService().fetchConfig();
+    if (mounted) {
+      setState(() => _paymentConfig = cfg);
     }
   }
 
@@ -244,9 +255,9 @@ class _PhilosophersHubScreenState extends ConsumerState<PhilosophersHubScreen> {
               ),
             ),
             icon: const Icon(Icons.rocket_launch_rounded),
-            label: const Text(
-              'Débloquer le Palier Aristote (5 000 FCFA / mois)',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5),
+            label: Text(
+              'Débloquer le Palier Aristote (${MobileMoneyPaymentConfig.formatFcfa(_paymentConfig.aristotePriceFcfa)} / mois)',
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5),
             ),
           ),
         ),
