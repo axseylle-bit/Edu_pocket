@@ -250,8 +250,8 @@ class PhiloPocketScreen extends ConsumerWidget {
               flex: 2,
               child: _buildBentoCard(
                 context,
-                title: 'TD & Bac',
-                subtitle: 'Sujets guidés',
+                title: 'TD guidés',
+                subtitle: 'Entraînement & méthode',
                 icon: Icons.school_rounded,
                 color: AppColors.slateWarm,
                 borderColor: AppColors.secondary.withValues(alpha: 0.35),
