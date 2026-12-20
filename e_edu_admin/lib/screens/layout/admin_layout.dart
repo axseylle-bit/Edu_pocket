@@ -15,6 +15,8 @@ class AdminLayout extends StatelessWidget {
     {'icon': Icons.menu_book_rounded, 'label': 'Cours & Modération', 'route': '/cours'},
     {'icon': Icons.folder_copy_rounded, 'label': 'Documents pédagogiques', 'route': '/documents'},
     {'icon': Icons.people_alt_rounded, 'label': 'Utilisateurs & Formules', 'route': '/users'},
+    {'icon': Icons.assignment_turned_in_rounded, 'label': 'Bac Blanc', 'route': '/bac-blanc'},
+    {'icon': Icons.forum_rounded, 'label': 'Modération Foyer', 'route': '/foyer'},
     {'icon': Icons.tune_rounded, 'label': 'Tarifs & Paramètres', 'route': '/settings'},
   ];
 

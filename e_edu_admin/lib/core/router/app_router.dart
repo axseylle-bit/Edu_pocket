@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../screens/auth/login_screen.dart';
+import '../../screens/bac_blanc/admin_bac_blanc_screen.dart';
 import '../../screens/courses/admin_courses_screen.dart';
 import '../../screens/courses/admin_documents_screen.dart';
 import '../../screens/dashboard/admin_dashboard_screen.dart';
+import '../../screens/foyer/admin_foyer_screen.dart';
 import '../../screens/layout/admin_layout.dart';
 import '../../screens/payments/admin_payments_screen.dart';
 import '../../screens/settings/admin_settings_screen.dart';
@@ -137,6 +139,14 @@ final appRouter = GoRouter(
         GoRoute(
           path: '/users',
           builder: (context, state) => const AdminUsersScreen(),
+        ),
+        GoRoute(
+          path: '/bac-blanc',
+          builder: (context, state) => const AdminBacBlancScreen(),
+        ),
+        GoRoute(
+          path: '/foyer',
+          builder: (context, state) => const AdminFoyerScreen(),
         ),
         GoRoute(
           path: '/settings',
