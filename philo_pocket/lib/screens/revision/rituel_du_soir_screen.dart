@@ -93,7 +93,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   List<String> _matieresDemain = [];
   String _syntheseCahierFinale = '';
 
-  final List<String> _commonSubjects = const [
+  static const List<String> _allKnownSubjects = [
     'Philosophie',
     'Maths',
     'Physique-Chimie',
@@ -103,7 +103,84 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     'Anglais',
     'SES',
     'Espagnol',
+    'Allemand',
+    'Chinois',
+    'Arabe',
+    'Fang',
+    'Punu',
+    'Myènè',
+    'EPS',
+    'Arts plastiques',
+    'Musique',
+    'Informatique',
+    'Comptabilité',
+    'Électrotechnique',
+    'Mécanique',
   ];
+
+  List<String> _subjectsForStudent(StudentState student) {
+    final serie = student.serie.trim().toUpperCase();
+    final isPremOrTle =
+        student.niveau.trim().isEmpty || student.hasPhilosophyInClass;
+    final hasSes = serie == 'B' ||
+        serie.contains('ECO') ||
+        serie.contains('ÉCO') ||
+        serie.contains('SES') ||
+        serie.contains('STMG') ||
+        serie == 'G1' ||
+        serie == 'G2' ||
+        serie == 'G3';
+
+    final list = <String>[
+      if (isPremOrTle) 'Philosophie',
+      if (hasSes) 'SES',
+      'Maths',
+      if (serie.isEmpty ||
+          serie == 'C' ||
+          serie == 'D' ||
+          serie == 'S' ||
+          !student.hasPhilosophyInClass)
+        'Physique-Chimie',
+      'SVT',
+      'Français',
+      'Histoire-Géo',
+      'Anglais',
+      if (serie.isEmpty ||
+          serie.startsWith('A') ||
+          hasSes ||
+          !student.hasPhilosophyInClass)
+        'Espagnol',
+    ];
+    return list;
+  }
+
+  bool _isKnownSubject(String raw) {
+    final canon = _canonicalSubject(raw);
+    return _allKnownSubjects.any(
+      (s) => s.toLowerCase() == canon.toLowerCase(),
+    );
+  }
+
+  bool _isGreetingOrSmallTalk(String text) {
+    final cleaned = text
+        .trim()
+        .toLowerCase()
+        .replaceAll(RegExp(r"[!.,;:?\u2019']"), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    if (cleaned.isEmpty) return false;
+    return RegExp(
+      r'^(cc|coucou|salut|slt|bjr|bonjour|bsr|bonsoir|hello|hey|hi|yo|wesh|ca va|ça va|cv|merci|ok|d accord|daccord|test|allo|allô)(\s+(aleckse|toi|ca va|ça va|cv|merci))?$',
+    ).hasMatch(cleaned);
+  }
+
+  bool _isQuestionText(String text) {
+    final low = text.trim().toLowerCase();
+    if (low.endsWith('?')) return true;
+    return RegExp(
+      r'^(est ce|est-ce|estce|es ce|es-ce|pourquoi|pkoi|pk|comment|c est quoi|cest quoi|qu est|quelle|quelles|quel|quels|on voit|voit on|ai je|ai-je)\b',
+    ).hasMatch(low.replaceAll("'", ' '));
+  }
 
   final Set<String> _selectedChips = {};
   final Set<String> _tomorrowSelectedChips = {};
@@ -180,7 +257,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
               if (day != null && day >= 1 && day <= 6 && entry.value is List) {
                 final list = (entry.value as List)
                     .map((e) => _canonicalSubject(e.toString()))
-                    .where((s) => s.isNotEmpty)
+                    .where((s) => s.isNotEmpty && _isKnownSubject(s))
                     .toSet()
                     .toList();
                 if (list.isNotEmpty) {
@@ -360,6 +437,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     if (low.contains('fang')) return 'Fang';
     if (low.contains('punu')) return 'Punu';
     if (low.contains('myen') || low.contains('myèn')) return 'Myènè';
+    if (low.contains('eps') || low.contains('sport')) return 'EPS';
+    if (low.contains('info')) return 'Informatique';
+    if (low.contains('compta')) return 'Comptabilité';
+    if (low.contains('électro') || low.contains('electro')) {
+      return 'Électrotechnique';
+    }
+    if (low.contains('méca') || low.contains('meca')) return 'Mécanique';
     return trimmed[0].toUpperCase() + trimmed.substring(1);
   }
 
@@ -379,32 +463,30 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
     final detected = <String>{};
     for (final chip in activeChips) {
-      detected.add(_canonicalSubject(chip));
+      final canon = _canonicalSubject(chip);
+      if (_isKnownSubject(canon)) {
+        detected.add(canon);
+      }
     }
 
-    // Si l'élève a tapé explicitement d'autres matières dans le champ texte
+    // Si l'élève a tapé explicitement d'autres matières connues dans le champ texte
     final textMatches = <String>{};
-    for (final s in const [
-      'Philosophie',
-      'Maths',
-      'Physique-Chimie',
-      'SVT',
-      'Français',
-      'Histoire-Géo',
-      'Anglais',
-      'SES',
-      'Espagnol',
-      'Allemand',
-      'Chinois',
-      'Arabe',
-      'Fang',
-      'Punu',
-      'Myènè',
-    ]) {
-      final probe = s.toLowerCase().substring(0, s.length >= 4 ? 4 : s.length);
-      if (lower.contains(probe)) {
+    for (final s in _allKnownSubjects) {
+      final lowS = s.toLowerCase();
+      final probe = lowS.length >= 4 ? lowS.substring(0, 4) : lowS;
+      if (lowS.length <= 3) {
+        if (RegExp('\\b${RegExp.escape(lowS)}\\b').hasMatch(lower)) {
+          textMatches.add(s);
+        }
+      } else if (lower.contains(probe)) {
         textMatches.add(s);
       }
+    }
+    if (RegExp(r'\bpc\b').hasMatch(lower)) {
+      textMatches.add('Physique-Chimie');
+    }
+    if (RegExp(r'\bhg\b').hasMatch(lower)) {
+      textMatches.add('Histoire-Géo');
     }
 
     if (textMatches.isNotEmpty && activeChips.isEmpty) {
@@ -420,21 +502,8 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
         ..addAll(textMatches);
     }
 
-    if (detected.isEmpty) {
-      final parts = userText
-          .replaceAll(' et ', ',')
-          .split(RegExp(r'[,;/]'))
-          .map(_canonicalSubject)
-          .where((e) => e.isNotEmpty && e.length <= 32)
-          .toList();
-      detected.addAll(parts);
-    }
-
-    if (detected.isEmpty && fallbackList.isNotEmpty) {
+    if (detected.isEmpty && fallbackList.isNotEmpty && isConfirmationOnly) {
       return List<String>.from(fallbackList);
-    }
-    if (detected.isEmpty) {
-      return ['Philosophie', 'Français'];
     }
     return detected.toList();
   }
@@ -745,11 +814,57 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   Future<void> _processStep0ValidateToday(String userText) async {
     final student = ref.read(studentProvider);
     final previousMemorized = _weeklySchedule[_todaySchoolDay] ?? const [];
+
+    // 1. Si l'élève salue simplement (ex: "cc", "bonjour", "salut") sans sélectionner de matière
+    if (_selectedChips.isEmpty && _isGreetingOrSmallTalk(userText)) {
+      final suggested = _subjectsForStudent(student).take(4).join(', ');
+      _messages.add({
+        'isMe': false,
+        'text':
+            "Coucou ! 😊 Ravie de te retrouver pour ce petit point du soir.\n\n"
+            "👉 Pour démarrer, **touche ci-dessous les matières que tu as vues aujourd'hui** (ou écris-les, par exemple : *$suggested*).",
+      });
+      return;
+    }
+
+    // 2. Si l'élève pose une vraie question à l'étape 0 (ex: "est-ce qu'on voit SES dans ma filière ?")
+    if (_selectedChips.isEmpty && _isQuestionText(userText)) {
+      String? aiReply;
+      try {
+        aiReply = await _askAleckse(
+          "L'élève (${student.niveau}, série ${student.serie}) démarre son Rituel du Soir et te pose cette question avant de choisir ses matières du jour : « $userText ».\n"
+          "Réponds-lui directement, clairement et chaleureusement en 2 à 3 phrases maximum (en tenant compte de sa classe et sa série au Gabon), puis invite-le simplement à sélectionner les matières vues aujourd'hui.",
+        );
+      } catch (_) {
+        aiReply = null;
+      }
+      _messages.add({
+        'isMe': false,
+        'text': (aiReply != null && aiReply.trim().isNotEmpty)
+            ? aiReply.trim()
+            : "Bonne question ! En **${student.niveau} ${student.serie}**, les matières principales proposées ci-dessous correspondent à ton parcours.\n\n"
+                "👉 Touche les matières que tu as vues aujourd'hui (ou écris-les) pour qu'on commence ton bilan.",
+      });
+      return;
+    }
+
     final confirmedSubjects = _parseSubjectsFromInput(
       userText,
       activeChips: _selectedChips,
       fallbackList: previousMemorized,
     );
+
+    // 3. Si aucune matière scolaire valide n'a été reconnue, ne jamais mémoriser un mot aléatoire
+    if (confirmedSubjects.isEmpty) {
+      final suggested = _subjectsForStudent(student).take(4).join(', ');
+      _messages.add({
+        'isMe': false,
+        'text':
+            "Je n'ai pas reconnu de matière scolaire dans « *$userText* » 🙂\n\n"
+            "👉 Sélectionne les matières vues aujourd'hui dans la liste ci-dessous ou écris leur nom (ex. **$suggested**).",
+      });
+      return;
+    }
 
     _matieresAujourdhui = confirmedSubjects;
     _selectedChips
@@ -935,6 +1050,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
         "Repère de progression : $expectedText | Suite prévue : $nextNotion.\n"
         "Message exact de l'élève : « $eleveResponse »\n\n"
         "Réponds directement à ce que l'élève vient d'écrire (2 à 3 phrases maximum, ton humain, naturel et bienveillant, sans réponse toute faite) :\n"
+        "- Si l'élève pose une question sur sa filière ou demande si cette matière fait partie de sa série (${student.niveau} ${student.serie} au Gabon, ex: SES uniquement en série B / STMG), réponds d'abord directement et honnêtement à sa question ; si la matière n'est pas dans sa série, termine par [STATUT:ABSENT] pour passer à la suite.\n"
         "- Si l'élève explique qu'il n'y a pas eu cours (professeur absent, cours annulé, élève absent), reconnais-le simplement sans lui demander de résumé.\n"
         "- S'il donne un vrai résumé ou une idée clé du cours, réagis précisément à ce qu'il a dit (valide ce qui est juste, clarifie brièvement si besoin) sans rédiger la synthèse finale.\n"
         "- S'il reste vague ou sans contenu sur le cours, réponds à sa remarque et pose une question courte pour l'aider à formuler en 1 ou 2 phrases ce qu'il a retenu.\n\n"
@@ -1614,7 +1730,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
                     child: Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: _commonSubjects.map((subj) {
+                      children: _subjectsForStudent(ref.read(studentProvider)).map((subj) {
                         final checked = currentDaySet.contains(subj);
                         return FilterChip(
                           label: Text(subj),
@@ -1962,9 +2078,14 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ActionChip(
-                    label: Text(
-                      notion,
-                      style: const TextStyle(color: Colors.white, fontSize: 11.5),
+                    label: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 260),
+                      child: Text(
+                        notion,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: Colors.white, fontSize: 11.5),
+                      ),
                     ),
                     backgroundColor: const Color(0xFF0F172A),
                     side: const BorderSide(color: Colors.white24),
@@ -1990,6 +2111,8 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   }
 
   Widget _buildSubjectSelectionPanel({required bool isTomorrow}) {
+    final student = ref.watch(studentProvider);
+    final subjects = _subjectsForStudent(student);
     final activeSet = isTomorrow ? _tomorrowSelectedChips : _selectedChips;
     final dayLabel = isTomorrow ? _tomorrowDayLabel : _todayDayLabel;
     final hadMemorizedToday =
@@ -2018,7 +2141,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
               child: Wrap(
                 spacing: 6,
                 runSpacing: 6,
-                children: _commonSubjects.map((subject) {
+                children: subjects.map((subject) {
                   final canon = _canonicalSubject(subject);
                   final isSelected = activeSet.contains(canon) ||
                       activeSet.contains(subject);
