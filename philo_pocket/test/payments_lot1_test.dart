@@ -138,6 +138,47 @@ void main() {
       expect(find.text('Plus tard'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('MobileMoneyPaymentModal reste scrollable avec clavier ouvert sur 390×780',
+        (tester) async {
+      tester.view.physicalSize = const Size(390, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(390, 780),
+              viewInsets: EdgeInsets.only(bottom: 300),
+            ),
+            child: Scaffold(
+              body: Align(
+                alignment: Alignment.bottomCenter,
+                child: MobileMoneyPaymentModal(
+                  tierTitle: 'Platon',
+                  tierKey: 'platon',
+                  amountFcfa: 2500,
+                  onSuccess: () {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Mobile Money (Gabon)'), findsOneWidget);
+      expect(find.text('Votre numéro Airtel Money'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Envoyer ma preuve de dépôt'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Envoyer ma preuve de dépôt'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('Durées 1/3/6/9 mois (−15 % arrondi 50 F) & étanchéité stricte niveau/discipline', () {

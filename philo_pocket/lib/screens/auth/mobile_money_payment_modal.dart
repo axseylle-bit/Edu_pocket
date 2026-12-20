@@ -76,6 +76,7 @@ class MobileMoneyPaymentModal extends StatefulWidget {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => MobileMoneyPaymentModal(
         tierTitle: tierTitle,
@@ -181,53 +182,80 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
+    final mediaQuery = MediaQuery.of(context);
+    final keyboardInset = mediaQuery.viewInsets.bottom;
+    final availableHeight = mediaQuery.size.height - mediaQuery.padding.top;
+    final maxSheetHeight = (availableHeight * 0.92).clamp(320.0, double.infinity);
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxSheetHeight),
       child: Container(
-        padding: const EdgeInsets.all(24.0),
         decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
-        child: SingleChildScrollView(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 12, 4),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      'Mobile Money (Gabon)',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textDark,
-                          ),
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded),
-                      onPressed: _isSubmitting
-                          ? null
-                          : () => Navigator.of(context).pop(),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Mobile Money (Gabon)',
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.textDark,
+                                ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: _isSubmitting
+                              ? null
+                              : () => Navigator.of(context).pop(),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    4,
+                    20,
+                    24 + keyboardInset,
+                  ),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
@@ -291,45 +319,57 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                 Row(
                   children: [
                     Expanded(
-                      child: ChoiceChip(
-                        label: const Center(child: Text('Airtel Money')),
-                        selected: _operateur == 'airtel',
-                        onSelected: _isSubmitting
-                            ? null
-                            : (_) {
-                                setState(() => _operateur = 'airtel');
-                                if (_phoneController.text.isNotEmpty) {
-                                  _formKey.currentState?.validate();
-                                }
-                              },
-                        selectedColor: Colors.red.shade50,
-                        labelStyle: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: _operateur == 'airtel'
-                              ? Colors.red.shade800
-                              : AppColors.textDark,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ChoiceChip(
+                          label: const Text(
+                            'Airtel Money',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          selected: _operateur == 'airtel',
+                          onSelected: _isSubmitting
+                              ? null
+                              : (_) {
+                                  setState(() => _operateur = 'airtel');
+                                  if (_phoneController.text.isNotEmpty) {
+                                    _formKey.currentState?.validate();
+                                  }
+                                },
+                          selectedColor: Colors.red.shade50,
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: _operateur == 'airtel'
+                                ? Colors.red.shade800
+                                : AppColors.textDark,
+                          ),
                         ),
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: ChoiceChip(
-                        label: const Center(child: Text('Moov Money')),
-                        selected: _operateur == 'moov',
-                        onSelected: _isSubmitting
-                            ? null
-                            : (_) {
-                                setState(() => _operateur = 'moov');
-                                if (_phoneController.text.isNotEmpty) {
-                                  _formKey.currentState?.validate();
-                                }
-                              },
-                        selectedColor: Colors.blue.shade50,
-                        labelStyle: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: _operateur == 'moov'
-                              ? Colors.blue.shade800
-                              : AppColors.textDark,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ChoiceChip(
+                          label: const Text(
+                            'Moov Money',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          selected: _operateur == 'moov',
+                          onSelected: _isSubmitting
+                              ? null
+                              : (_) {
+                                  setState(() => _operateur = 'moov');
+                                  if (_phoneController.text.isNotEmpty) {
+                                    _formKey.currentState?.validate();
+                                  }
+                                },
+                          selectedColor: Colors.blue.shade50,
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: _operateur == 'moov'
+                                ? Colors.blue.shade800
+                                : AppColors.textDark,
+                          ),
                         ),
                       ),
                     ),
@@ -340,6 +380,8 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   controller: _phoneController,
                   enabled: !_isSubmitting,
                   keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  scrollPadding: const EdgeInsets.only(bottom: 120),
                   decoration: InputDecoration(
                     labelText: _operateur == 'moov'
                         ? 'Votre numéro Moov Money'
@@ -363,6 +405,8 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   controller: _referenceController,
                   enabled: !_isSubmitting,
                   textCapitalization: TextCapitalization.characters,
+                  textInputAction: TextInputAction.done,
+                  scrollPadding: const EdgeInsets.only(bottom: 140),
                   decoration: InputDecoration(
                     labelText: 'Référence du SMS de transfert',
                     hintText: 'Ex : MP261219.1422.A12345',
@@ -450,8 +494,12 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   child: const Text('Plus tard'),
                 ),
                 const SizedBox(height: 8),
-              ],
-            ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
