@@ -53,62 +53,193 @@ class ParentDashboardScreen extends ConsumerWidget {
         ],
       ),
       body: SafeArea(
-        child: parentState.isLoading 
-          ? const Center(child: CircularProgressIndicator())
-          : parentState.children.isEmpty 
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Aucun enfant lié à ce compte.",
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 24),
-                      ElevatedButton.icon(
-                        onPressed: () => _showAddChildDialog(context, ref),
-                        icon: const Icon(Icons.person_add_rounded),
-                        label: const Text("Lier le compte de mon enfant"),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      OutlinedButton.icon(
-                        onPressed: () async {
-                          await SupabaseService().saveUserRole('eleve');
-                          if (context.mounted) context.go('/hub');
-                        },
-                        icon: const Icon(Icons.school_rounded),
-                        label: const Text("Basculer vers l'Espace Élève & Cours"),
-                      ),
-                      const SizedBox(height: 8),
-                      TextButton.icon(
-                        onPressed: () => context.go('/role-selection'),
-                        icon: const Icon(Icons.swap_horiz_rounded),
-                        label: const Text("Changer de profil (Élève / Enseignant / Parent)"),
-                      ),
-                    ],
-                  ),
-                ),
-              )
+        child: parentState.isLoading
+            ? const Center(child: CircularProgressIndicator())
             : ListView(
                 padding: const EdgeInsets.all(24.0),
                 children: [
-                  Text(
-                    'Suivi de vos enfants',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
+                  _buildPhiloSubscriptionCard(context),
                   const SizedBox(height: 24),
-
-                  ...parentState.children.map((child) => _buildChildCard(context, child)),
+                  if (parentState.children.isEmpty) ...[
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: AppColors.backgroundLight,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        children: [
+                          const Icon(
+                            Icons.family_restroom_rounded,
+                            size: 40,
+                            color: AppColors.primary,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Aucun enfant lié à ce compte',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Demandez le code d\'invitation depuis le profil de votre enfant pour suivre sa couverture du programme, son temps d\'étude et ses scores aux quiz.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.grey.shade700,
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: () => _showAddChildDialog(context, ref),
+                              icon: const Icon(Icons.person_add_rounded),
+                              label: const Text('Lier le compte de mon enfant'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        await SupabaseService().saveUserRole('eleve');
+                        if (context.mounted) context.go('/hub');
+                      },
+                      icon: const Icon(Icons.school_rounded),
+                      label: const Text('Découvrir PhiloPocket (Espace Élève)'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton.icon(
+                      onPressed: () => context.go('/role-selection'),
+                      icon: const Icon(Icons.swap_horiz_rounded),
+                      label: const Text('Changer de profil (Élève / Enseignant / Parent)'),
+                    ),
+                  ] else ...[
+                    Text(
+                      'Suivi de vos enfants',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    ...parentState.children
+                        .map((child) => _buildChildCard(context, child)),
+                  ],
                 ],
               ),
+      ),
+    );
+  }
+
+  Widget _buildPhiloSubscriptionCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: AppColors.flagshipGradient,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.secondary.withValues(alpha: 0.75),
+          width: 1.3,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.flagshipMid.withValues(alpha: 0.22),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.secondary.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.payments_rounded,
+                  color: AppColors.goldSoft,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Abonner mon enfant à PhiloPocket',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      'Airtel Money · Moov Money (1ère & Terminale)',
+                      style: TextStyle(
+                        color: AppColors.goldSoft,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Consultez les formules Socrate (gratuit), Platon et Aristote et activez l\'accès complet de votre enfant directement par Mobile Money.',
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 12.5,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              key: const Key('parent_subscribe_philo_button'),
+              onPressed: () => context.push('/subscription?discipline=philo'),
+              icon: const Icon(Icons.workspace_premium_rounded, size: 18),
+              label: const Text('Voir les formules & Payer PhiloPocket'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.secondary,
+                foregroundColor: AppColors.flagshipDark,
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

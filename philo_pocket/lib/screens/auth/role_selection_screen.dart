@@ -211,7 +211,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Lancement PhiloPocket : accès ouvert aux Élèves (Philosophie 1ère & Terminale) et aux Enseignants Partenaires.',
+                      'Lancement PhiloPocket : accès ouvert aux Élèves (1ère & Terminale), aux Parents / Tuteurs et aux Enseignants Partenaires.',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -266,24 +266,26 @@ class RoleSelectionScreen extends StatelessWidget {
               },
             ),
 
-            const SizedBox(height: 8),
-            const Divider(),
-            const SizedBox(height: 8),
-
-            // 3. PARENT (Bientôt pour le public, ouvert Concepteur)
+            // 3. PARENT / TUTEUR (Ouvert pour suivi et abonnement PhiloPocket)
             _buildRoleCard(
               context,
               title: 'Parent / Tuteur',
-              description: 'Suivre la progression et les notes de votre enfant.',
+              description:
+                  'Suivez la progression de votre enfant et activez son abonnement PhiloPocket par Airtel Money ou Moov Money.',
               icon: Icons.family_restroom_rounded,
-              isLocked: !supabase.isCreatorOrAdmin,
-              badgeText: supabase.isCreatorOrAdmin ? 'CONCEPTEUR • OUVERT' : 'BIENTÔT',
-              badgeColor: supabase.isCreatorOrAdmin ? Colors.green.shade100 : null,
+              isFeatured: true,
+              isLocked: false,
+              badgeText: 'OUVERT · SUIVI & PAIEMENT',
+              badgeColor: Colors.green.shade100,
               onTap: () async {
                 await supabase.saveUserRole('parent');
                 if (context.mounted) context.go('/parent');
               },
             ),
+
+            const SizedBox(height: 8),
+            const Divider(),
+            const SizedBox(height: 8),
 
             // 4. CURIEUX (Bientôt pour le public, ouvert Concepteur)
             _buildRoleCard(
