@@ -7,6 +7,7 @@ import '../../core/models/academic_progression.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/services/aleckse_audio_service.dart';
 import '../../modules/payments/progressive_upgrade_modal.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/constants/notion_prompts.dart';
@@ -14,6 +15,7 @@ import '../../core/models/quiz_model.dart';
 import '../../core/utils/math_text_formatter.dart';
 import '../legal/legal_document_viewer_screen.dart';
 import 'widgets/aleckse_avatar_widget.dart';
+import 'widgets/aleckse_voice_button.dart';
 
 class AleckseChatScreen extends StatefulWidget {
   final String? mode;
@@ -22,6 +24,7 @@ class AleckseChatScreen extends StatefulWidget {
   final String? type;
   final String? methodologyId;
   final MythNarratorService? narratorService;
+  final AleckseAudioService? audioService;
 
   const AleckseChatScreen({
     super.key,
@@ -31,6 +34,7 @@ class AleckseChatScreen extends StatefulWidget {
     this.type,
     this.methodologyId,
     this.narratorService,
+    this.audioService,
   });
 
   @override
@@ -44,6 +48,8 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   final AiService _aiService = AiService();
   late final MythNarratorService _voice;
   late final bool _ownsVoice;
+  late final AleckseAudioService _audioService;
+  late final bool _ownsAudioService;
   bool _isLoading = false;
   bool _autoSpeakReplies = false;
   bool _showAvatarBanner = true;
@@ -60,6 +66,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     _ownsVoice = widget.narratorService == null;
     _voice = widget.narratorService ?? MythNarratorService();
     _voice.isSpeaking.addListener(_onVoiceStateChanged);
+    _ownsAudioService = false;
+    _audioService = widget.audioService ?? AleckseAudioService.shared;
+    _audioService.state.addListener(_onAudioStateChanged);
     final initialMsg = _initChat();
     _initAi(initialMsg);
     _refreshQuota();
@@ -89,9 +98,20 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     }
   }
 
+  void _onAudioStateChanged() {
+    if (!mounted) return;
+    setState(() {});
+  }
+
   @override
   void dispose() {
     _voice.isSpeaking.removeListener(_onVoiceStateChanged);
+    _audioService.state.removeListener(_onAudioStateChanged);
+    if (_ownsAudioService) {
+      _audioService.dispose();
+    } else {
+      _audioService.stop();
+    }
     if (_ownsVoice) {
       _voice.dispose();
     } else {
@@ -102,12 +122,39 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     super.dispose();
   }
 
+  Future<void> _stopAllAudio() async {
+    await _audioService.stop();
+    await _voice.stop();
+  }
+
   Future<void> _speakMessageAt(int index) async {
     if (index < 0 || index >= _messages.length) return;
+    final audioFileName = _messages[index]['audioFileName'] as String?;
+    if (audioFileName != null && audioFileName.trim().isNotEmpty) {
+      await _voice.stop();
+      await _audioService.togglePlay(
+        audioFileName,
+        onError: (msg) {
+          if (!mounted) return;
+          ScaffoldMessenger.maybeOf(context)
+            ?..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(msg, style: const TextStyle(fontSize: 13)),
+                behavior: SnackBarBehavior.floating,
+                duration: const Duration(seconds: 3),
+              ),
+            );
+        },
+      );
+      return;
+    }
+
     if (_voice.isSpeaking.value && _speakingMessageIndex == index) {
       await _voice.stop();
       return;
     }
+    await _audioService.stop();
     final text = MathTextFormatter.toSpeechText(_messages[index]['text'] as String);
     setState(() {
       _speakingMessageIndex = index;
@@ -199,6 +246,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
   String _initChat() {
     String firstMessage;
+    String? welcomeAudioFileName;
     if (widget.mode == 'library' && widget.notion != null) {
       firstMessage =
           "Bonjour ! Je suis Aleckse, ta tutrice virtuelle EduPocket. Tu consultes actuellement la ressource :\n\n📚 \"${widget.notion}\" (${widget.subject ?? 'Discipline'})\n\nQuelle définition ou quel concept souhaites-tu que je t'explique ?";
@@ -217,14 +265,17 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     } else if (widget.notion != null && widget.notion!.isNotEmpty) {
       firstMessage =
           'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
+      welcomeAudioFileName = AleckseVoiceClips.bonjourAleckse;
     } else {
       firstMessage =
           'Bonjour ! Je suis Aleckse, ton assistante IA pédagogique sur EduPocket Gabon. Sur quel cours, quelle notion ou quelle méthode souhaites-tu travailler aujourd\'hui ?';
+      welcomeAudioFileName = AleckseVoiceClips.bonjourAleckse;
     }
 
     _messages.add({
       'isMe': false,
       'text': firstMessage,
+      if (welcomeAudioFileName != null) 'audioFileName': welcomeAudioFileName,
     });
 
     return firstMessage;
@@ -305,7 +356,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isSpeaking = _voice.isSpeaking.value;
+    final audioState = _audioService.state.value;
+    final isSpeaking = _voice.isSpeaking.value || audioState.isPlaying;
+    final isAudioLoading = audioState.isLoading;
 
     return Scaffold(
       appBar: EduAppBar(
@@ -358,7 +411,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                 _autoSpeakReplies = !_autoSpeakReplies;
               });
               if (!_autoSpeakReplies && isSpeaking) {
-                _voice.stop();
+                _stopAllAudio();
               }
             },
           ),
@@ -481,8 +534,8 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                           children: [
                             InkWell(
                               onTap: () {
-                                if (isSpeaking) {
-                                  _voice.stop();
+                                if (isSpeaking || isAudioLoading) {
+                                  _stopAllAudio();
                                 } else {
                                   final lastIdx = _lastAleckseMessageIndex();
                                   if (lastIdx != null) {
@@ -503,16 +556,32 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(
-                                      isSpeaking
-                                          ? Icons.stop_rounded
-                                          : Icons.volume_up_rounded,
-                                      size: 14,
-                                      color: Colors.white,
-                                    ),
+                                    if (isAudioLoading)
+                                      const SizedBox(
+                                        width: 13,
+                                        height: 13,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                  Colors.white),
+                                        ),
+                                      )
+                                    else
+                                      Icon(
+                                        isSpeaking
+                                            ? Icons.stop_rounded
+                                            : Icons.volume_up_rounded,
+                                        size: 14,
+                                        color: Colors.white,
+                                      ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      isSpeaking ? 'Arrêter' : 'Écouter Aleckse',
+                                      isAudioLoading
+                                          ? 'Chargement…'
+                                          : (isSpeaking
+                                              ? 'Arrêter'
+                                              : 'Écouter Aleckse'),
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 11.5,
@@ -558,8 +627,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
                 final message = _messages[index];
                 final isMe = message['isMe'] as bool;
+                final audioFileName = message['audioFileName'] as String?;
                 final isThisSpeaking =
-                    isSpeaking && _speakingMessageIndex == index;
+                    _voice.isSpeaking.value && _speakingMessageIndex == index;
                 return Align(
                   alignment:
                       isMe ? Alignment.centerRight : Alignment.centerLeft,
@@ -617,36 +687,43 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                           const SizedBox(height: 6),
                           Align(
                             alignment: Alignment.centerRight,
-                            child: InkWell(
-                              onTap: () => _speakMessageAt(index),
-                              borderRadius: BorderRadius.circular(10),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 6, vertical: 2),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      isThisSpeaking
-                                          ? Icons.stop_circle_rounded
-                                          : Icons.volume_up_rounded,
-                                      size: 15,
-                                      color: isThisSpeaking
-                                          ? Colors.redAccent
-                                          : AppColors.primary,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      isThisSpeaking ? 'Arrêter' : 'Écouter',
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w600,
+                            child: AleckseVoiceButton.optional(
+                              audioFileName: audioFileName,
+                              audioService: _audioService,
+                              onBeforePlay: () {
+                                _voice.stop();
+                              },
+                              fallback: InkWell(
+                                onTap: () => _speakMessageAt(index),
+                                borderRadius: BorderRadius.circular(10),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        isThisSpeaking
+                                            ? Icons.stop_circle_rounded
+                                            : Icons.volume_up_rounded,
+                                        size: 15,
                                         color: isThisSpeaking
                                             ? Colors.redAccent
                                             : AppColors.primary,
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        isThisSpeaking ? 'Arrêter' : 'Écouter',
+                                        style: TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: isThisSpeaking
+                                              ? Colors.redAccent
+                                              : AppColors.primary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

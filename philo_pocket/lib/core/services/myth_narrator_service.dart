@@ -185,6 +185,7 @@ class MythNarratorService {
 
   static String _normalizeForSpeech(String text) {
     return text
+        .replaceAll(RegExp(r'\baleckse\b', caseSensitive: false), 'Alexe')
         .replaceAll(RegExp(r'[*_#`]+'), '')
         .replaceAll('·', ', ')
         .replaceAll('—', ', ')

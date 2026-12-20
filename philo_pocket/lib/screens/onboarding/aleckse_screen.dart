@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/services/aleckse_audio_service.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
+import '../chat/widgets/aleckse_voice_button.dart';
 
 class AleckseScreen extends StatelessWidget {
   const AleckseScreen({super.key});
@@ -88,9 +90,17 @@ class AleckseScreen extends StatelessWidget {
                             final avatarSize = constraints.maxWidth
                                 .clamp(110.0, 260.0)
                                 .toDouble();
-                            return AleckseAvatarWidget(
-                              size: avatarSize,
-                              borderRadius: BorderRadius.circular(24),
+                            return ValueListenableBuilder<AleckseAudioState>(
+                              valueListenable: AleckseAudioService.shared.state,
+                              builder: (context, audioState, _) {
+                                return AleckseAvatarWidget(
+                                  size: avatarSize,
+                                  isSpeaking: audioState.isPlayingFor(
+                                    AleckseVoiceClips.bonjourAleckse,
+                                  ),
+                                  borderRadius: BorderRadius.circular(24),
+                                );
+                              },
                             );
                           },
                         ),
@@ -149,11 +159,31 @@ class AleckseScreen extends StatelessWidget {
                 ),
               ),
 
+              const SizedBox(height: 8),
+
+              Center(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFDF8EC),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: const Color(0xFFC89B3C).withValues(alpha: 0.7),
+                    ),
+                  ),
+                  child: const AleckseVoiceButton(
+                    audioFileName: AleckseVoiceClips.bonjourAleckse,
+                    idleLabel: 'Écouter la présentation d’Aleckse',
+                    playingLabel: 'Arrêter la voix',
+                  ),
+                ),
+              ),
+
               const SizedBox(height: 14),
 
               // Bouton Continuer
               ElevatedButton(
                 onPressed: () {
+                  AleckseAudioService.shared.stop();
                   context.go('/auth');
                 },
                 style: ElevatedButton.styleFrom(
