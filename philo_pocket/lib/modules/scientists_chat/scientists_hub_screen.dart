@@ -100,6 +100,9 @@ class _ScientistsHubScreenState extends ConsumerState<ScientistsHubScreen> {
     final classLabel =
         ScientistProgressionService.formatStudentClassLabel(niveau, serie);
     final disciplineColor = _selectedDiscipline.color;
+    final isHistoryMode = _selectedDiscipline == ScientistDiscipline.histoire;
+    final screenTitle =
+        isHistoryMode ? 'Chat des Historiens' : 'Chat des Scientifiques';
 
     return Scaffold(
       backgroundColor: const Color(0xFFF6F7FB),
@@ -110,7 +113,7 @@ class _ScientistsHubScreenState extends ConsumerState<ScientistsHubScreen> {
         breadcrumbDark: true,
         fallbackRoute: '/hub?view=disciplines',
         title: Text(
-          'Chat des Scientifiques',
+          screenTitle,
           style: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold,
             color: Colors.white,
@@ -131,7 +134,7 @@ class _ScientistsHubScreenState extends ConsumerState<ScientistsHubScreen> {
               totalCount: filtered.length,
             ),
           ),
-          if (!widget.lockDiscipline)
+          if (!widget.lockDiscipline && !isHistoryMode)
             SliverToBoxAdapter(
               child: _buildDisciplineSelector(),
             ),
@@ -259,7 +262,9 @@ class _ScientistsHubScreenState extends ConsumerState<ScientistsHubScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Discute avec les pionniers, découvre l’utilité concrète des formules et apprends de leurs échecs.',
+                      discipline == ScientistDiscipline.histoire
+                          ? 'Discute avec les grands historiens, explore les sources primaires et comprends les grands tournants historiques.'
+                          : 'Discute avec les pionniers, découvre l’utilité concrète des formules et apprends de leurs échecs.',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.88),
                         fontSize: 12,
@@ -314,7 +319,11 @@ class _ScientistsHubScreenState extends ConsumerState<ScientistsHubScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: ScientistDiscipline.values.map((d) {
+              children: const [
+                ScientistDiscipline.maths,
+                ScientistDiscipline.physiqueChimie,
+                ScientistDiscipline.svt,
+              ].map((d) {
                 final selected = d == _selectedDiscipline;
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),

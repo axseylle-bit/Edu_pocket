@@ -448,7 +448,9 @@ class _ScientistChatScreenState extends ConsumerState<ScientistChatScreen> {
         foregroundColor: Colors.white,
         elevation: 0,
         breadcrumbDark: true,
-        fallbackRoute: '/chat-scientifiques?discipline=${s.discipline.dbKey}',
+        fallbackRoute: s.discipline == ScientistDiscipline.histoire
+            ? '/chat-scientifiques?discipline=histoire&lock=1'
+            : '/chat-scientifiques?discipline=${s.discipline.dbKey}',
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -473,7 +475,9 @@ class _ScientistChatScreenState extends ConsumerState<ScientistChatScreen> {
           const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
           EduBreadcrumbItem(
             s.discipline.shortLabel,
-            route: '/chat-scientifiques?discipline=${s.discipline.dbKey}',
+            route: s.discipline == ScientistDiscipline.histoire
+                ? '/chat-scientifiques?discipline=histoire&lock=1'
+                : '/chat-scientifiques?discipline=${s.discipline.dbKey}',
           ),
           EduBreadcrumbItem(s.name),
         ],

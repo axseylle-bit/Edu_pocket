@@ -128,6 +128,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Pythagore de Samos'), findsOneWidget);
+      // L'onglet Histoire ne doit jamais apparaître dans le Pôle Sciences
+      expect(find.byKey(const Key('scientist_discipline_tab_histoire')),
+          findsNothing);
+      expect(find.byKey(const Key('scientist_discipline_tab_maths')),
+          findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Al-Khwarizmi'),
         200,
@@ -136,6 +141,28 @@ void main() {
       expect(find.text('Al-Khwarizmi'), findsOneWidget);
       // Ne doit jamais mélanger un scientifique de SVT dans Maths
       expect(find.text('Rosalind Franklin'), findsNothing);
+    });
+
+    testWidgets('Mode Histoire affiche Chat des Historiens sans onglets Sciences',
+        (tester) async {
+      await tester.pumpWidget(
+        const ProviderScope(
+          key: ValueKey('history_chat_hub'),
+          child: MaterialApp(
+            home: ScientistsHubScreen(
+              initialDiscipline: ScientistDiscipline.histoire,
+              lockDiscipline: true,
+              overrideNiveau: 'Tle',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Chat des Historiens'), findsOneWidget);
+      expect(find.text('Chat des Scientifiques'), findsNothing);
+      expect(find.byKey(const Key('scientist_discipline_tab_maths')),
+          findsNothing);
     });
 
     testWidgets('ScientistChatScreen affiche les 4 boutons d’actions rapides et répond',
