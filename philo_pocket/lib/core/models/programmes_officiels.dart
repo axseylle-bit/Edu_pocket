@@ -879,13 +879,13 @@ class ProgrammeOfficiel {
             "Le circuit nerveux du réflexe myotatique (récepteur, centre, effecteur)",
             "Genèse et conduction du potentiel d'action le long de l'axone",
             "La transmission synaptique neuro-neuronale et neuromusculaire",
-            "Palier 1 SVT 1ère D : intégration et remédiation",
+            "Palier 1 SVT 1ère : intégration et remédiation",
           ],
           "SVT : Régulation de la Glycémie (Palier 2)": [
             "La glycémie : une constante physiologique régulée",
             "Le pancréas endocrine : cellules alpha (glucagon) et bêta (insuline)",
             "Boucle réflexe de régulation glycémique et diabètes",
-            "Palier 2 SVT 1ère D : intégration et remédiation",
+            "Palier 2 SVT 1ère : intégration et remédiation",
           ],
         };
       case 2:
@@ -893,12 +893,12 @@ class ProgrammeOfficiel {
           "SVT : Régulation Neurohormonale de la Reproduction (Palier 3)": [
             "Fonctionnement de l'appareil génital mâle et contrôle hormonal",
             "Cycles ovarien et utérin chez la femme et rétrocontrôles",
-            "Palier 3 SVT 1ère D : intégration et remédiation",
+            "Palier 3 SVT 1ère : intégration et remédiation",
           ],
           "SVT : Maîtrise de la Procréation et Santé (Palier 4)": [
             "Contraception hormonale, pilule du lendemain et PMA",
             "Infertilité et santé reproductive",
-            "Palier 4 SVT 1ère D : intégration et remédiation",
+            "Palier 4 SVT 1ère : intégration et remédiation",
           ],
         };
       case 3:
@@ -907,7 +907,7 @@ class ProgrammeOfficiel {
             "Contexte géodynamique des zones de subduction",
             "Genèse des magmas calco-alcalins et métamorphisme de haute pression",
             "Formation des chaînes de montagnes de collision",
-            "Palier 5 SVT 1ère D : intégration et bilan annuel",
+            "Palier 5 SVT 1ère : intégration et bilan annuel",
           ],
         };
       default:
