@@ -189,6 +189,20 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
   int get _currentTrimester => CampusProgressionState.trimesterForDate(_now);
 
+  int get _currentPhiloMois => ProgrammeOfficiel.getPhilosophieMoisForDate(_now);
+
+  String get _currentPhiloMoisLabel =>
+      ProgrammeOfficiel.formatPhiloMois(_currentPhiloMois);
+
+  bool _studentHasPhilo(StudentState student) {
+    final n = student.niveau.trim().toLowerCase();
+    return n.isEmpty ||
+        n.contains('1') ||
+        n.contains('prem') ||
+        n.contains('tle') ||
+        n.contains('term');
+  }
+
   int get _calibrationWeekNumber {
     final start = _calibrationStartDate ?? _now;
     final diffDays = _now.difference(DateTime(start.year, start.month, start.day)).inDays;
@@ -398,6 +412,16 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       ..writeln(
           'Classe : ${student.niveau} | Série/Filière : ${student.serie} | Trimestre en cours : Trimestre $_currentTrimester')
       ..writeln('Jour du bilan : $_todayDayLabel | Prochain jour de cours : $_tomorrowDayLabel');
+    if (_studentHasPhilo(student)) {
+      buffer.writeln(
+        ProgrammeOfficiel.buildPhilosophiePositionSummary(
+          niveau: student.niveau,
+          serie: student.serie,
+          referenceDate: _now,
+          lastSeenNotion: _lastNotionBySubject['Philosophie'],
+        ),
+      );
+    }
     if (_weeklySchedule.isNotEmpty) {
       buffer.writeln('Emploi du temps mémorisé :');
       for (final day in _weekdayLabels.keys) {
@@ -598,6 +622,14 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
     final refNotion = afterNotion ?? _lastNotionBySubject[canon];
     if (refNotion == null || refNotion.trim().isEmpty) {
+      if (canon == 'Philosophie' && _studentHasPhilo(student)) {
+        final monthNotions = ProgrammeOfficiel.getPhilosophieNotionsForMois(
+          niveau: student.niveau,
+          serie: student.serie,
+          mois: _currentPhiloMois,
+        );
+        if (monthNotions.isNotEmpty) return monthNotions.first;
+      }
       return notions.first;
     }
 
@@ -882,8 +914,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
     final firstSubject = _matieresAujourdhui.first;
     final expectedNotion = _nextExpectedNotionForSubject(firstSubject, student);
+    final philoMonthSuffix = firstSubject == 'Philosophie' &&
+            expectedNotion != null &&
+            _studentHasPhilo(student)
+        ? ' (${ProgrammeOfficiel.getPhilosophieMoisLabelForNotion(niveau: student.niveau, serie: student.serie, notion: expectedNotion) ?? _currentPhiloMoisLabel} IPN)'
+        : '';
     final hintLine = expectedNotion != null
-        ? "\n*(Repère de progression Trimestre $_currentTrimester : **$expectedNotion** — dis-moi si vous avez vu ce chapitre ou un autre en cas de décalage.)*"
+        ? "\n*(Repère de progression Trimestre $_currentTrimester$philoMonthSuffix : **$expectedNotion** — dis-moi si vous avez vu ce chapitre ou un autre en cas de décalage.)*"
         : '';
 
     final savedNote = (_persistScheduleAdjustmentToday || previousMemorized.isEmpty)
@@ -1046,8 +1083,11 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     required StudentState student,
   }) {
     final expectedText = expectedNotion ?? 'progression du Trimestre $_currentTrimester';
+    final philoSituation = matiere == 'Philosophie' && _studentHasPhilo(student)
+        ? '\nPosition IPN Philosophie : ${ProgrammeOfficiel.buildPhilosophiePositionSummary(niveau: student.niveau, serie: student.serie, referenceDate: _now, lastSeenNotion: _lastNotionBySubject['Philosophie'])}'
+        : '';
     return "DÉBRIEFING EN COURS — Matière : $matiere (${student.niveau}, ${student.serie}, Trimestre $_currentTrimester).\n"
-        "Repère de progression : $expectedText | Suite prévue : $nextNotion.\n"
+        "Repère de progression : $expectedText | Suite prévue : $nextNotion.$philoSituation\n"
         "Message exact de l'élève : « $eleveResponse »\n\n"
         "Réponds directement à ce que l'élève vient d'écrire (2 à 3 phrases maximum, ton humain, naturel et bienveillant, sans réponse toute faite) :\n"
         "- Si l'élève pose une question sur sa filière ou demande si cette matière fait partie de sa série (${student.niveau} ${student.serie} au Gabon, ex: SES uniquement en série B / STMG), réponds d'abord directement et honnêtement à sa question ; si la matière n'est pas dans sa série, termine par [STATUT:ABSENT] pour passer à la suite.\n"
@@ -1213,8 +1253,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     if (memorizedTomorrow.isNotEmpty) {
       final details = memorizedTomorrow.map((subj) {
         final next = _nextExpectedNotionForSubject(subj, student);
+        final monthTag = subj == 'Philosophie' &&
+                next != null &&
+                _studentHasPhilo(student)
+            ? ' (${ProgrammeOfficiel.getPhilosophieMoisLabelForNotion(niveau: student.niveau, serie: student.serie, notion: next) ?? _currentPhiloMoisLabel})'
+            : '';
         return next != null
-            ? "• **$subj** → prochaine notion prévue au Trimestre $_currentTrimester : *$next*"
+            ? "• **$subj** → prochaine notion prévue au Trimestre $_currentTrimester$monthTag : *$next*"
             : "• **$subj** → suite de la progression en cours";
       }).join('\n');
 
@@ -1336,7 +1381,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
     for (final e in _echangesDuJour) {
       final philoGuide = e.matiere == 'Philosophie'
-          ? ' | Repère didactique IPN : ${NotionPrompts.getPromptForNotion(e.resolvedNotion)}'
+          ? ' | Mois IPN officiel : ${ProgrammeOfficiel.getPhilosophieMoisLabelForNotion(niveau: student.niveau, serie: student.serie, notion: e.resolvedNotion) ?? _currentPhiloMoisLabel} | Repère didactique IPN : ${NotionPrompts.getPromptForNotion(e.resolvedNotion)}'
           : '';
       buffer.writeln(
         '- Matière : ${e.matiere} | Notion identifiée dans la progression : "${e.resolvedNotion}" | '

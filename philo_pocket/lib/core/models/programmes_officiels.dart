@@ -393,9 +393,9 @@ class ProgrammeOfficiel {
           ],
           'Méthodologie ': [
             'Le sujet-citation',
-            'Étude intégrale d\'une œuvre',
           ],
           'Culture et Civilisation (Partie 1) ': [
+            'Étude intégrale d\'une œuvre',
             'L\'art et la technique',
             'La religion',
           ],
@@ -769,6 +769,749 @@ class ProgrammeOfficiel {
       return getPhilosophiePremiereNotions(trimestre, serie: serie);
     }
     return getPhilosophieTerminaleNotions(trimestre, serie: serie);
+  }
+
+  /// Calendrier mensuel officiel IPN (1er mois à 9e mois) — Philosophie uniquement.
+  /// Aligné sur les trimestres scolaires EduPocket (T1 : Sept-Déc, T2 : Jan-Mar, T3 : Avr-Août).
+  static int getPhilosophieMoisForDate(DateTime date) {
+    switch (date.month) {
+      case 9:
+      case 10:
+        return 1;
+      case 11:
+        return 2;
+      case 12:
+        return 3;
+      case 1:
+        return 4;
+      case 2:
+        return 5;
+      case 3:
+        return 6;
+      case 4:
+        return 7;
+      case 5:
+        return 8;
+      default:
+        return 9;
+    }
+  }
+
+  static String formatPhiloMois(int mois) {
+    final clamped = mois.clamp(1, 9);
+    return clamped == 1 ? '1er mois' : '${clamped}e mois';
+  }
+
+  static String _normalizePhiloNotionKey(String text) {
+    return text
+        .trim()
+        .toLowerCase()
+        .replaceAll('’', '\'')
+        .replaceAll('œ', 'oe')
+        .replaceAll('æ', 'ae')
+        .replaceAll(RegExp(r'\s+'), ' ');
+  }
+
+  static Map<int, List<String>> _getPhiloMoisTable({
+    required String niveau,
+    String? serie,
+  }) {
+    final n = niveau.trim().toLowerCase();
+    final isPrem = n.contains('1') || n.contains('prem');
+    final normSerie = _normalizePhiloSerie(serie);
+
+    if (isPrem) {
+      switch (normSerie) {
+        case 'B':
+          return const {
+            1: [
+              'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+              'Introduction au segment : Mythe et Philosophie',
+              'Genèse de la philosophie : du mythe à la rationalité',
+              'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
+              'Le sujet-question',
+            ],
+            2: [
+              'Introduction au segment : Croyance et Savoir',
+              'La sorcellerie et le fétiche',
+              'Le rêve et la réalité',
+            ],
+            3: [
+              'Introduction au segment : Être et Pensée',
+              'La nature et l\'écologie',
+              'L\'homme : l\'âme et le corps',
+            ],
+            4: [
+              'Étude de l\'œuvre et contrôle de lecture',
+              'Le sujet-citation',
+            ],
+            5: [
+              'Introduction au segment : Le Monde et les Valeurs',
+              'La conscience et la dignité',
+              'Le sujet-texte',
+            ],
+            6: [
+              'La coutume',
+              'La démocratie',
+            ],
+            7: [
+              'Introduction au segment : Science et Vérité',
+              'La théorie',
+              'L\'expérimentation',
+              'La logique',
+            ],
+            8: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+            9: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+          };
+        case 'CD':
+        case 'SI':
+          return const {
+            1: [
+              'Introduction générale : Pourquoi philosopher aujourd\'hui ? (Séries Scientifiques)',
+              'Introduction au segment : Mythe et Philosophie',
+              'Genèse de la philosophie : du mythe à la rationalité',
+              'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
+            ],
+            2: [
+              'Introduction au segment : Croyance et Savoir',
+              'La sorcellerie',
+              'Le rêve et la réalité',
+              'Le sujet-question',
+            ],
+            3: [
+              'Introduction au segment : Être et Pensée',
+              'La nature et l\'écologie',
+              'L\'homme : l\'âme et le corps',
+            ],
+            4: [
+              'Étude de l\'œuvre et contrôle de lecture',
+              'Le sujet-citation',
+            ],
+            5: [
+              'Introduction au segment : Le Monde et les Valeurs',
+              'La conscience et la dignité',
+              'La démocratie',
+            ],
+            6: [
+              'Le sujet-texte',
+              'Introduction au segment : Science et Vérité',
+              'La théorie',
+            ],
+            7: [
+              'L\'expérimentation',
+              'La logique',
+            ],
+            8: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+            9: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+          };
+        case 'STMG':
+          return const {
+            1: [
+              'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+              'Introduction au segment : Philosophie',
+              'Genèse de la philosophie : du mythe à la rationalité',
+            ],
+            2: [
+              'Introduction au segment : Croyance et Savoir',
+              'La sorcellerie',
+              'La foi et la raison',
+              'Le sacré',
+              'Le sujet-question',
+            ],
+            3: [
+              'Introduction au segment : Être et Pensée',
+              'La nature',
+              'L\'homme',
+              'L\'écologie',
+            ],
+            4: [
+              'Étude partielle de l\'œuvre et contrôle de lecture',
+              'Le sujet-citation',
+            ],
+            5: [
+              'Introduction au segment : Le Monde et les Valeurs',
+              'La démocratie',
+              'La dignité',
+              'Le beau',
+            ],
+            6: [
+              'Le sujet-texte',
+            ],
+            7: [
+              'Introduction au segment : Science et Vérité',
+              'La théorie',
+              'L\'expérimentation',
+              'La logique',
+            ],
+            8: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+            9: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+          };
+        case 'PRO':
+          return const {
+            1: [
+              'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+              'Introduction au segment : Mythe et Philosophie',
+              'Genèse de la philosophie : du mythe à la rationalité',
+              'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
+            ],
+            2: [
+              'Introduction au segment : Croyance et Savoir',
+              'La sorcellerie',
+              'La foi et la raison',
+              'Le sujet-question',
+            ],
+            3: [
+              'Introduction au segment : Être et Pensée',
+              'La nature',
+              'L\'homme',
+            ],
+            4: [
+              'Étude de l\'œuvre et contrôle de lecture',
+              'Le sujet-citation',
+            ],
+            5: [
+              'Introduction au segment : Le Monde et les Valeurs',
+              'La conscience et la dignité',
+              'La démocratie',
+            ],
+            6: [
+              'Le sujet-texte',
+            ],
+            7: [
+              'Introduction au segment : Science et Vérité',
+              'La théorie',
+              'L\'expérimentation',
+            ],
+            8: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+            9: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+          };
+        default: // A1-A2
+          return const {
+            1: [
+              'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+              'Introduction au segment : Mythe et Philosophie',
+              'Genèse de la philosophie : du mythe à la rationalité',
+              'Le matérialisme, l\'idéalisme, l\'empirisme et le rationalisme',
+              'Le sujet-question',
+            ],
+            2: [
+              'Introduction au segment : Croyance et Savoir',
+              'La sorcellerie et le fétiche',
+              'Le rêve et la réalité',
+              'La foi et la raison',
+            ],
+            3: [
+              'Introduction au segment : Être et Pensée',
+              'La nature et l\'écologie',
+              'L\'homme : l\'âme et le corps',
+            ],
+            4: [
+              'Étude de l\'œuvre et contrôle de lecture',
+              'Le sujet-citation',
+            ],
+            5: [
+              'Introduction au segment : Le Monde et les Valeurs',
+              'La conscience et la dignité',
+              'Le bien',
+              'Le sujet-texte',
+            ],
+            6: [
+              'La coutume et le sacré',
+              'La démocratie',
+            ],
+            7: [
+              'Introduction au segment : Science et Vérité',
+              'La théorie',
+              'L\'expérimentation',
+              'La logique',
+            ],
+            8: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+            9: [
+              'Renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)',
+              'Évaluation type bac',
+            ],
+          };
+      }
+    }
+
+    // Terminale (1er au 9e mois — documents officiels IPN du 25 août 2025)
+    switch (normSerie) {
+      case 'B':
+        return const {
+          1: [
+            'Introduction générale : Penser la condition humaine',
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Les passions',
+            'Autrui',
+            'L\'ethnie et la nation',
+            'Le sujet-question',
+          ],
+          2: [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Les médias',
+            'Le travail et les échanges',
+            'Le sujet-citation',
+          ],
+          3: [
+            'La technique',
+            'La religion',
+            'La tradition',
+            'Le sujet-texte',
+          ],
+          4: [
+            'Le développement et le progrès',
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'existence et la mort',
+            'L\'histoire',
+          ],
+          5: [
+            'Étude d\'une œuvre en partie',
+            'Introduction au segment : La Raison et le Réel',
+            'La démonstration',
+            'Les sciences du vivant',
+          ],
+          6: [
+            'La vérité',
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État',
+            'La justice',
+            'La citoyenneté',
+          ],
+          7: [
+            'La violence',
+            'La liberté',
+            'Le bonheur',
+            'La question au choix',
+            'L\'épreuve orale au baccalauréat',
+          ],
+          8: [
+            'Les récapitulatifs de la préparation à l\'oral du bac',
+            'Les révisions générales',
+          ],
+          9: [
+            'Les récapitulatifs de la préparation à l\'oral du bac',
+            'Les révisions générales',
+          ],
+        };
+      case 'CD':
+        return const {
+          1: [
+            'Introduction générale : Penser la condition humaine (Séries C & D)',
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Les passions',
+            'Le sujet-question',
+          ],
+          2: [
+            'Autrui',
+            'L\'ethnie et la nation',
+            'Le sujet-citation',
+          ],
+          3: [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Le travail',
+            'Le sujet-texte',
+          ],
+          4: [
+            'La technique',
+            'La religion',
+            'La tradition',
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'existence et la mort',
+            'Le temps et la mémoire',
+          ],
+          5: [
+            'Étude d\'une œuvre en partie',
+            'Introduction au segment : La Raison et le Réel',
+            'La démonstration',
+            'Les sciences de la matière',
+          ],
+          6: [
+            'Les sciences du vivant',
+            'La vérité',
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État',
+          ],
+          7: [
+            'La justice',
+            'La citoyenneté',
+            'La liberté',
+            'La question au choix',
+            'L\'épreuve orale au baccalauréat',
+          ],
+          8: [
+            'Les récapitulatifs de la préparation à l\'oral du bac',
+            'Les révisions générales',
+          ],
+          9: [
+            'Les récapitulatifs de la préparation à l\'oral du bac',
+            'Les révisions générales',
+          ],
+        };
+      case 'SI':
+        return const {
+          1: [
+            'Introduction générale : Penser la condition humaine (Séries C & D)',
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Les passions',
+            'Le sujet-question',
+          ],
+          2: [
+            'Autrui',
+            'L\'ethnie et la nation',
+            'Le sujet-citation',
+          ],
+          3: [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Le travail',
+            'Le sujet-texte',
+          ],
+          4: [
+            'La technique',
+            'La religion',
+            'La tradition',
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'existence et la mort',
+            'Le temps et la mémoire',
+          ],
+          5: [
+            'Étude d\'une œuvre en partie',
+            'Introduction au segment : La Raison et le Réel',
+            'La démonstration',
+            'Les sciences de la matière',
+          ],
+          6: [
+            'Les sciences du vivant',
+            'La vérité',
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État',
+          ],
+          7: [
+            'La justice',
+            'La citoyenneté',
+            'La liberté',
+            'La question au choix',
+            'L\'épreuve orale au baccalauréat',
+          ],
+          8: [
+            'Les révisions générales',
+          ],
+          9: [
+            'Les révisions générales',
+          ],
+        };
+      case 'STMG':
+        return const {
+          1: [
+            'Introduction générale : Penser la condition humaine',
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience',
+            'Autrui',
+            'Le sujet-question',
+          ],
+          2: [
+            'L\'ethnie',
+            'La nation',
+            'Le sujet-citation',
+          ],
+          3: [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'L\'art',
+            'Le travail',
+            'Les médias',
+            'Le sujet-texte',
+          ],
+          4: [
+            'Les échanges',
+            'La technique',
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'histoire',
+            'Étude partielle d\'une œuvre et contrôle de lecture',
+          ],
+          5: [
+            'Introduction au segment : La Raison et le Réel',
+            'Mathématiques et réalité',
+            'La vérité',
+          ],
+          6: [
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État et le droit',
+          ],
+          7: [
+            'La citoyenneté',
+            'La liberté',
+          ],
+          8: [
+            'Les révisions générales',
+          ],
+          9: [
+            'Les révisions générales',
+          ],
+        };
+      case 'PRO':
+        return const {
+          1: [
+            'Introduction générale : Penser la condition humaine',
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Autrui',
+            'Le sujet-question',
+          ],
+          2: [
+            'L\'ethnie',
+            'La nation',
+            'Le sujet-citation',
+          ],
+          3: [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Les médias',
+            'Le sujet-texte',
+          ],
+          4: [
+            'La technique',
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'Le temps',
+            'La mémoire',
+          ],
+          5: [
+            'Introduction au segment : La Raison et le Réel',
+            'Mathématiques et réalité',
+            'La vérité',
+          ],
+          6: [
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État et le droit',
+          ],
+          7: [
+            'La citoyenneté',
+            'La liberté',
+          ],
+          8: [
+            'Les révisions générales',
+          ],
+          9: [
+            'Les révisions générales',
+          ],
+        };
+      default: // A1-A2
+        return const {
+          1: [
+            'Introduction générale : Penser la condition humaine',
+            'Introduction au segment : L\'Individu et la Société',
+            'La conscience et l\'inconscient',
+            'Les passions',
+            'Autrui',
+            'L\'ethnie et la nation',
+            'Le sujet-question',
+          ],
+          2: [
+            'Introduction au segment : Culture et Civilisation',
+            'Le langage',
+            'Les médias',
+            'Le travail et les échanges',
+            'Le sujet-citation',
+          ],
+          3: [
+            'Étude intégrale d\'une œuvre',
+            'L\'art et la technique',
+            'La religion',
+            'Le sujet-texte',
+          ],
+          4: [
+            'La tradition',
+            'Le développement et le progrès',
+            'Introduction au segment : Le Relatif et l\'Absolu',
+            'L\'existence et la mort',
+            'Le temps et la mémoire',
+            'L\'histoire',
+          ],
+          5: [
+            'Étude d\'une œuvre en partie',
+            'Introduction au segment : La Raison et le Réel',
+            'La démonstration',
+            'Les sciences de la matière',
+            'Les sciences du vivant',
+            'La vérité',
+          ],
+          6: [
+            'Introduction au segment : La Politique et la Morale',
+            'L\'État et le droit',
+            'La justice',
+            'La citoyenneté',
+          ],
+          7: [
+            'La violence',
+            'La liberté',
+            'Le bonheur',
+            'La question au choix',
+            'L\'épreuve orale au baccalauréat',
+          ],
+          8: [
+            'Les récapitulatifs de la préparation à l\'oral du bac',
+            'Les révisions générales',
+          ],
+          9: [
+            'Les révisions générales',
+          ],
+        };
+    }
+  }
+
+  /// Retourne la plage de mois IPN (`start..end`, valeurs 1..9) associée à une notion de philosophie.
+  static ({int start, int end})? getPhilosophieMoisRangeForNotion({
+    required String niveau,
+    String? serie,
+    required String notion,
+  }) {
+    final target = _normalizePhiloNotionKey(notion);
+    if (target.isEmpty) return null;
+    final table = _getPhiloMoisTable(niveau: niveau, serie: serie);
+    final matches = <int>[];
+    for (final entry in table.entries) {
+      if (entry.value.any((item) => _normalizePhiloNotionKey(item) == target)) {
+        matches.add(entry.key);
+      }
+    }
+    if (matches.isEmpty) return null;
+    matches.sort();
+    return (start: matches.first, end: matches.last);
+  }
+
+  /// Libellé officiel IPN du mois pour une notion de philosophie (ex. `1er mois`, `8e–9e mois`).
+  static String? getPhilosophieMoisLabelForNotion({
+    required String niveau,
+    String? serie,
+    required String notion,
+  }) {
+    final range = getPhilosophieMoisRangeForNotion(
+      niveau: niveau,
+      serie: serie,
+      notion: notion,
+    );
+    if (range == null) return null;
+    if (range.start == range.end) return formatPhiloMois(range.start);
+    return '${range.start}e–${range.end}e mois';
+  }
+
+  /// Libellé agrégé de mois IPN pour un segment de philosophie (ex. `1er mois`, `4e–5e mois`).
+  static String? getPhilosophieMoisLabelForNotions({
+    required String niveau,
+    String? serie,
+    required List<String> notions,
+  }) {
+    int? minM;
+    int? maxM;
+    for (final notion in notions) {
+      final range = getPhilosophieMoisRangeForNotion(
+        niveau: niveau,
+        serie: serie,
+        notion: notion,
+      );
+      if (range == null) continue;
+      if (minM == null || range.start < minM) minM = range.start;
+      if (maxM == null || range.end > maxM) maxM = range.end;
+    }
+    if (minM == null || maxM == null) return null;
+    if (minM == maxM) return formatPhiloMois(minM);
+    final startLabel = minM == 1 ? '1er' : '${minM}e';
+    return '$startLabel–${maxM}e mois';
+  }
+
+  /// Liste ordonnée des notions officielles de philosophie prévues pour un mois IPN (`1..9`).
+  static List<String> getPhilosophieNotionsForMois({
+    required String niveau,
+    String? serie,
+    required int mois,
+    bool includeSegmentIntros = false,
+  }) {
+    final clamped = mois.clamp(1, 9);
+    final table = _getPhiloMoisTable(niveau: niveau, serie: serie);
+    final items = table[clamped] ?? const [];
+    if (includeSegmentIntros) return List<String>.from(items);
+    return items
+        .where((item) =>
+            !item.toLowerCase().startsWith('introduction au segment') &&
+            !item.toLowerCase().startsWith('introduction générale'))
+        .toList();
+  }
+
+  /// Synthèse concise de la position officielle IPN d'un élève en Philosophie (pour Aleckse Rituel du Soir).
+  static String buildPhilosophiePositionSummary({
+    required String niveau,
+    String? serie,
+    required DateTime referenceDate,
+    String? lastSeenNotion,
+  }) {
+    final currentMois = getPhilosophieMoisForDate(referenceDate);
+    final currentLabel = formatPhiloMois(currentMois);
+    final expectedNow = getPhilosophieNotionsForMois(
+      niveau: niveau,
+      serie: serie,
+      mois: currentMois,
+    );
+    final buffer = StringBuffer(
+      'Calendrier IPN Philosophie : $currentLabel (${expectedNow.isEmpty ? "révisions" : expectedNow.join(", ")}).',
+    );
+    if (lastSeenNotion != null && lastSeenNotion.trim().isNotEmpty) {
+      final seenRange = getPhilosophieMoisRangeForNotion(
+        niveau: niveau,
+        serie: serie,
+        notion: lastSeenNotion,
+      );
+      if (seenRange != null) {
+        final seenLabel = seenRange.start == seenRange.end
+            ? formatPhiloMois(seenRange.start)
+            : '${seenRange.start}e–${seenRange.end}e mois';
+        final String pacing;
+        if (currentMois < seenRange.start) {
+          final delta = seenRange.start - currentMois;
+          pacing = 'en avance de $delta mois par rapport au calendrier IPN';
+        } else if (currentMois > seenRange.end) {
+          final delta = currentMois - seenRange.end;
+          pacing = 'en décalage / retard de $delta mois par rapport au calendrier IPN';
+        } else {
+          pacing = 'dans les temps du calendrier IPN';
+        }
+        buffer.write(
+          ' Dernière notion vue : "$lastSeenNotion" ($seenLabel — $pacing).',
+        );
+      }
+    }
+    return buffer.toString();
   }
 
   static Map<String, List<String>> getMathematiquesNotions(String niveau, int trimestre) {

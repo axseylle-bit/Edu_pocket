@@ -1937,6 +1937,13 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
         ...segmentsMap.entries.map((entry) {
           final segment = entry.key;
           final notions = entry.value;
+          final segmentMonthLabel = _discipline == 'philo'
+              ? ProgrammeOfficiel.getPhilosophieMoisLabelForNotions(
+                  niveau: _niveauPhilo,
+                  serie: _seriePhilo,
+                  notions: notions,
+                )
+              : null;
 
           return Card(
             elevation: 1,
@@ -1970,7 +1977,9 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               ),
               subtitle: Text(
                 _discipline == 'philo'
-                    ? 'Segment de connaissance officiel IPN'
+                    ? (segmentMonthLabel != null
+                        ? 'Segment de connaissance officiel IPN · $segmentMonthLabel'
+                        : 'Segment de connaissance officiel IPN')
                     : '${notions.length} séquence${notions.length > 1 ? 's' : ''}',
                 style:
                     const TextStyle(fontSize: 11.5, color: AppColors.textMuted),
@@ -1982,6 +1991,13 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                     lowerNotion.startsWith('introduction au segment') ||
                     lowerNotion.startsWith('introduction générale') ||
                     lowerNotion.startsWith('introduction generale');
+                final notionMonthLabel = _discipline == 'philo'
+                    ? ProgrammeOfficiel.getPhilosophieMoisLabelForNotion(
+                        niveau: _niveauPhilo,
+                        serie: _seriePhilo,
+                        notion: notion,
+                      )
+                    : null;
                 return InkWell(
                   onTap: () async {
                     await context
@@ -2013,18 +2029,45 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text(
-                            notion,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight
-                                  .normal, // NOTIONS PAS EN GRAS, AU NORMAL
-                              fontStyle: isSegmentIntro
-                                  ? FontStyle.italic
-                                  : FontStyle.normal,
-                              color:
-                                  isRead ? Colors.black87 : AppColors.textDark,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                notion,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight
+                                      .normal, // NOTIONS PAS EN GRAS, AU NORMAL
+                                  fontStyle: isSegmentIntro
+                                      ? FontStyle.italic
+                                      : FontStyle.normal,
+                                  color: isRead
+                                      ? Colors.black87
+                                      : AppColors.textDark,
+                                ),
+                              ),
+                              if (notionMonthLabel != null) ...[
+                                const SizedBox(height: 4),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: badgeColor.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    'IPN · $notionMonthLabel',
+                                    style: TextStyle(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: badgeColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                         Icon(Icons.chevron_right_rounded,
