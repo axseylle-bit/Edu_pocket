@@ -11,13 +11,13 @@
 -- Idempotent (CREATE OR REPLACE).
 -- ==============================================================================
 
-CREATE OR REPLACE FUNCTION public.edupocket_palier_pole(p_palier TEXT)
+CREATE OR REPLACE FUNCTION public.edupocket_palier_pole(p_palier_key TEXT)
 RETURNS TEXT
 LANGUAGE plpgsql
 IMMUTABLE
 AS $$
 DECLARE
-    v TEXT := lower(trim(coalesce(p_palier, '')));
+    v TEXT := lower(trim(coalesce(p_palier_key, '')));
 BEGIN
     IF v LIKE '%pack_general_%' THEN
         RETURN 'all_general';
