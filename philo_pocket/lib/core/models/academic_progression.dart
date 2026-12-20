@@ -55,8 +55,8 @@ enum AcademicRank {
     label: 'Elitis',
     niveauLabel: 'Terminale',
     statut: 'Sommet du cursus secondaire',
-    philoBonusLabel: '+ Travaux Pratiques (TP)',
-    hasPhilo3DAnimations: false,
+    philoBonusLabel: '+ Mythes 3D & TP',
+    hasPhilo3DAnimations: true,
     hasPhiloPracticalWork: true,
   );
 
@@ -65,7 +65,7 @@ enum AcademicRank {
   final String statut;
   final String philoBonusLabel;
 
-  /// Réservé à PhiloPocket : Animations 3D pour le rang Primus (Première).
+  /// Réservé à PhiloPocket : Animations 3D pour les rangs Primus (Première) et Elitis (Terminale).
   final bool hasPhilo3DAnimations;
 
   /// Réservé à PhiloPocket : Travaux Pratiques (TP) pour le rang Elitis (Terminale).

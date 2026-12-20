@@ -690,7 +690,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     List<String> tier3Features = [
       'Tout le contenu Platon',
       'Quiz complets (9 questions/notion) & QCM approfondis chronométrés type Bac',
-      'Mythes philosophiques en 3D (1ère)',
+      'Mythes philosophiques en 3D (1ère & Tle)',
       'TP & Labo Philo-Sciences (Tle)',
       'Chat des Philosophes · L’Agora des 58 auteurs',
       'ALECKSE avancé (150 requêtes / jour)',

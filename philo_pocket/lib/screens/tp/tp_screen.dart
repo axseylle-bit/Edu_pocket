@@ -79,8 +79,10 @@ class _TpScreenState extends ConsumerState<TpScreen> {
   Widget _buildPremiumState() {
     final studentState = ref.watch(studentProvider);
     final rank = studentState.academicRank;
-    final bool canOpen3D = rank.hasPhilo3DAnimations;
-    final bool canOpenTP = rank.hasPhiloPracticalWork;
+    final bool canOpen3D =
+        studentState.hasFullAccess || rank.hasPhilo3DAnimations;
+    final bool canOpenTP =
+        studentState.hasFullAccess || rank.hasPhiloPracticalWork;
 
     return ListView(
       padding: const EdgeInsets.all(24.0),
@@ -109,7 +111,7 @@ class _TpScreenState extends ConsumerState<TpScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Rang ${rank.label} (${rank.niveauLabel}) : en philosophie, les Animations 3D sont réservées aux Premières (Primus) et les Travaux Pratiques (TP) aux Terminales (Elitis).',
+                  'Rang ${rank.label} (${rank.niveauLabel}) : en philosophie, les Mythes 3D sont accessibles en Première (Primus) et en Terminale (Elitis), et les Travaux Pratiques (TP) en Terminale (Elitis).',
                   style: const TextStyle(
                     fontSize: 12.5,
                     color: AppColors.textDark,
@@ -127,7 +129,7 @@ class _TpScreenState extends ConsumerState<TpScreen> {
               'Platon, Mvett, Maât, Anansi, Camus… Explore ${PhiloMythService.catalog.length} grands mythes en 3D interactive étape par étape.',
           icon: Icons.view_in_ar_rounded,
           color: AppColors.aristoteViolet,
-          badgeText: canOpen3D ? 'Actif · Primus (1ère)' : 'Dédié Primus (1ère)',
+          badgeText: canOpen3D ? 'Actif · 1ère & Tle' : 'Dédié 1ère & Tle',
           muted: !canOpen3D,
           onTap: () {
             if (canOpen3D) {
@@ -136,7 +138,7 @@ class _TpScreenState extends ConsumerState<TpScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text(
-                    'En philosophie, le Théâtre des Mythes 3D est dédié au rang Primus (Première).',
+                    'En philosophie, le Théâtre des Mythes 3D est accessible dès la Première (Primus) et en Terminale (Elitis).',
                   ),
                 ),
               );

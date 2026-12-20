@@ -23,11 +23,11 @@ void main() {
       expect(AcademicRank.fromNiveau('Tle'), AcademicRank.elitis);
     });
 
-    test('PhiloPocket réserve 3D à Primus (1ère) et TP à Elitis (Terminale)', () {
+    test('PhiloPocket ouvre Mythes 3D à Primus (1ère) et Elitis (Terminale), et TP à Elitis (Terminale)', () {
       expect(AcademicRank.primus.hasPhilo3DAnimations, isTrue);
       expect(AcademicRank.primus.hasPhiloPracticalWork, isFalse);
 
-      expect(AcademicRank.elitis.hasPhilo3DAnimations, isFalse);
+      expect(AcademicRank.elitis.hasPhilo3DAnimations, isTrue);
       expect(AcademicRank.elitis.hasPhiloPracticalWork, isTrue);
 
       expect(AcademicRank.survivor.hasPhilo3DAnimations, isFalse);

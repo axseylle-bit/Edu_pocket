@@ -118,24 +118,6 @@ class PhiloPocketScreen extends ConsumerWidget {
     final nivLower = studentState.niveau.toLowerCase();
     final philoNiveau =
         (nivLower.contains('1') || nivLower.contains('prem')) ? '1ère' : 'Tle';
-    final rank = studentState.academicRank;
-    final String ateliersTitle = rank.hasPhilo3DAnimations
-        ? 'Mythes 3D (Primus)'
-        : (rank.hasPhiloPracticalWork
-            ? 'TP & Labo (Elitis)'
-            : 'Ateliers Philo');
-    final String ateliersSubtitle = rank.hasPhilo3DAnimations
-        ? 'Animations 3D · 1ère'
-        : (rank.hasPhiloPracticalWork
-            ? 'Travaux Pratiques · Tle'
-            : '3D (1ère) · TP (Tle)');
-    final IconData ateliersIcon = rank.hasPhilo3DAnimations
-        ? Icons.view_in_ar_rounded
-        : (rank.hasPhiloPracticalWork
-            ? Icons.biotech_rounded
-            : Icons.construction_rounded);
-    final String ateliersRoute =
-        rank.hasPhilo3DAnimations ? '/myths-3d' : '/tp';
 
     final String aleckseSubtitle = switch (tier) {
       SubscriptionTier.confort => 'Professeure IA · Accès avancé (150 req/j)',
@@ -327,25 +309,50 @@ class PhiloPocketScreen extends ConsumerWidget {
           AppColors.aristoteViolet,
         ),
         const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          child: _buildBentoCard(
-            context,
-            title: ateliersTitle,
-            subtitle: '$ateliersSubtitle · Ateliers immersifs Aristote',
-            icon: ateliersIcon,
-            color: AppColors.tealNight,
-            gradient: const LinearGradient(
-              colors: [AppColors.tealNight, AppColors.tealNightDark],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+        Row(
+          children: [
+            Expanded(
+              child: _buildBentoCard(
+                context,
+                title: 'Mythes 3D',
+                titleFontSize: 14.5,
+                subtitle: 'Animations 3D · 1ère & Tle',
+                icon: Icons.view_in_ar_rounded,
+                color: AppColors.aristoteViolet,
+                gradient: const LinearGradient(
+                  colors: [AppColors.aristoteViolet, AppColors.sapphireNight],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderColor: AppColors.secondary.withValues(alpha: 0.45),
+                topBadge: 'Aristote',
+                height: 144,
+                isLocked: !tier.canAccessTP,
+                onTap: () => context.push('/myths-3d'),
+              ),
             ),
-            borderColor: const Color(0xFF5EEAD4).withValues(alpha: 0.35),
-            topBadge: 'Aristote',
-            height: 140,
-            isLocked: !tier.canAccessTP,
-            onTap: () => context.push(ateliersRoute),
-          ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _buildBentoCard(
+                context,
+                title: 'TP & Labo',
+                titleFontSize: 14.5,
+                subtitle: 'Travaux Pratiques · Tle',
+                icon: Icons.biotech_rounded,
+                color: AppColors.tealNight,
+                gradient: const LinearGradient(
+                  colors: [AppColors.tealNight, AppColors.tealNightDark],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderColor: const Color(0xFF5EEAD4).withValues(alpha: 0.35),
+                topBadge: 'Aristote',
+                height: 144,
+                isLocked: !tier.canAccessTP,
+                onTap: () => context.push('/tp'),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         _buildAgoraFeaturedBanner(context, tier),
