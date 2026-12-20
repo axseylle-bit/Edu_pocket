@@ -43,10 +43,22 @@ class MobileMoneyPaymentConfig {
   static const int defaultPoleUniquePriceFcfa = 2500;
   static const int defaultTechEssentielPriceFcfa = 3000;
   static const int defaultTechConfortPriceFcfa = 6000;
-  static const int defaultPackGeneralTrimestrePriceFcfa = 6500;
-  static const int defaultPackGeneralAnnuelPriceFcfa = 19000;
-  static const int defaultPackTechTrimestrePriceFcfa = 8000;
-  static const int defaultPackTechAnnuelPriceFcfa = 24000;
+  // Packs longue durée : tarif mensuel Confort × durée (3, 6 ou 9 mois) avec −15 %
+  static const int defaultPackDiscountPercent = 15;
+  static const int defaultPackGeneralTrimestrePriceFcfa = 12750; // 5 000 × 3 − 15 %
+  static const int defaultPackGeneralAnnuelPriceFcfa = 38250; // 5 000 × 9 − 15 %
+  static const int defaultPackTechTrimestrePriceFcfa = 15300; // 6 000 × 3 − 15 %
+  static const int defaultPackTechAnnuelPriceFcfa = 45900; // 6 000 × 9 − 15 %
+
+  /// Calcule le prix remisé d'un pack longue durée (3, 6 ou 9 mois).
+  static int discountedPackPrice(
+    int monthlyPriceFcfa,
+    int months, {
+    int discountPercent = defaultPackDiscountPercent,
+  }) {
+    final normalTotal = monthlyPriceFcfa * months;
+    return ((normalTotal * (100 - discountPercent)) / 100).round();
+  }
 
   String get airtelRawDigits =>
       airtelMoneyNumber.replaceAll(RegExp(r'\s+'), '');

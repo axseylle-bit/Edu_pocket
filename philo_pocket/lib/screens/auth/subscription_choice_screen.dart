@@ -178,6 +178,8 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     required String title,
     String? subtitle,
     required String price,
+    String? originalPrice,
+    String? discountBadge,
     String? billingPeriod,
     required List<String> features,
     required Color color,
@@ -283,15 +285,60 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                             ),
                           ],
                           const SizedBox(height: 4),
-                          Text(
-                            price,
-                            style: TextStyle(
-                              color: color,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 8,
+                            runSpacing: 4,
+                            children: [
+                              if (originalPrice != null)
+                                Text(
+                                  originalPrice,
+                                  style: const TextStyle(
+                                    color: AppColors.textMuted,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    decoration: TextDecoration.lineThrough,
+                                    decorationColor: AppColors.textMuted,
+                                    decorationThickness: 1.8,
+                                  ),
+                                ),
+                              Text(
+                                price,
+                                style: TextStyle(
+                                  color: color,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ],
                           ),
-                          if (billingPeriod != null)
+                          if (discountBadge != null) ...[
+                            const SizedBox(height: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFDCFCE7),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: const Color(0xFF16A34A)
+                                      .withValues(alpha: 0.45),
+                                ),
+                              ),
+                              child: Text(
+                                discountBadge,
+                                style: const TextStyle(
+                                  color: Color(0xFF15803D),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                          if (billingPeriod != null) ...[
+                            const SizedBox(height: 3),
                             Text(
                               billingPeriod,
                               style: const TextStyle(
@@ -299,6 +346,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                                 fontSize: 11,
                               ),
                             ),
+                          ],
                         ],
                       ),
                     ),
@@ -1412,52 +1460,81 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                 ],
               ),
 
-              // Pack Trimestre Réussite Tech (8 000 FCFA / 3 mois)
-              _buildSubscriptionCard(
-                context,
-                title: 'Pack Trimestre Réussite Tech (3 Mois)',
-                subtitle:
-                    'Forfait 90 jours pour sécuriser tout le trimestre en lycée technique',
-                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packTechTrimestrePriceFcfa)} / trimestre',
-                billingPeriod:
-                    'Paiement unique pour 3 mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((cfg.packTechTrimestrePriceFcfa / 3).round())}/mois)',
-                badgeText: 'FORFAIT 90 JOURS · TECHNIQUE',
-                color: const Color(0xFF059669),
-                icon: Icons.date_range_rounded,
-                tierKey: 'pack_technique_trimestre',
-                amountFcfa: cfg.packTechTrimestrePriceFcfa,
-                features: [
-                  'Accès ininterrompu pendant 3 mois consécutifs (90 jours)',
-                  'Toutes les matières de la filière incluses sans restriction',
-                  'Préparation ciblée aux devoirs surveillés & compositions trimestrielles',
-                  'Sujets types et protocoles de validation des compétences d\'atelier',
-                  'Mode hors-ligne pour réviser à l\'atelier sans data',
-                  'Académie EVA : Statut Élite Trimestriel & 500 Crédits EVA bonus',
-                ],
-              ),
+              // Pack Trimestre Réussite Tech (6 000 × 3 = 18 000 − 15 % = 15 300 FCFA)
+              Builder(builder: (context) {
+                final normalTotal = cfg.techConfortPriceFcfa * 3;
+                final savings = normalTotal - cfg.packTechTrimestrePriceFcfa;
+                final pct = normalTotal > 0 && savings > 0
+                    ? ((savings * 100) / normalTotal).round()
+                    : 0;
+                return _buildSubscriptionCard(
+                  context,
+                  title: 'Pack Trimestre Réussite Tech (3 Mois)',
+                  subtitle:
+                      'Forfait 90 jours pour sécuriser tout le trimestre en lycée technique',
+                  originalPrice: savings > 0
+                      ? MobileMoneyPaymentConfig.formatFcfa(normalTotal)
+                      : null,
+                  price:
+                      '${MobileMoneyPaymentConfig.formatFcfa(cfg.packTechTrimestrePriceFcfa)} / trimestre',
+                  discountBadge: savings > 0
+                      ? '−$pct % · Économisez ${MobileMoneyPaymentConfig.formatFcfa(savings)}'
+                      : null,
+                  billingPeriod:
+                      'Paiement unique pour 3 mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((cfg.packTechTrimestrePriceFcfa / 3).round())}/mois)',
+                  badgeText: 'FORFAIT 90 JOURS · −15 %',
+                  color: const Color(0xFF059669),
+                  icon: Icons.date_range_rounded,
+                  tierKey: 'pack_technique_trimestre',
+                  amountFcfa: cfg.packTechTrimestrePriceFcfa,
+                  features: [
+                    'Accès ininterrompu pendant 3 mois consécutifs (90 jours)',
+                    'Toutes les matières de la filière incluses sans restriction',
+                    'Préparation ciblée aux devoirs surveillés & compositions trimestrielles',
+                    'Sujets types et protocoles de validation des compétences d\'atelier',
+                    'Mode hors-ligne pour réviser à l\'atelier sans data',
+                    'Académie EVA : Statut Élite Trimestriel & 500 Crédits EVA bonus',
+                  ],
+                );
+              }),
 
-              // Pack Annuel Examen d'État Tech (24 000 FCFA / 9 mois)
-              _buildSubscriptionCard(
-                context,
-                title: 'Pack Annuel Examen d\'État Tech (Bac Tech / CAP)',
-                subtitle:
-                    'Abonnement annuel intégral jusqu\'aux épreuves pratiques et écrites du Bac ou CAP',
-                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packTechAnnuelPriceFcfa)} / an',
-                billingPeriod: 'Paiement unique pour 9 mois d\'année scolaire',
-                badgeText: 'PACK ANNUEL TECH · 9 MOIS',
-                color: const Color(0xFF1E3A8A),
-                icon: Icons.workspace_premium_rounded,
-                tierKey: 'pack_technique_annuel',
-                amountFcfa: cfg.packTechAnnuelPriceFcfa,
-                features: [
-                  'Accès garanti 9 mois (octobre à juillet, jusqu\'aux délibérations)',
-                  'Toutes les annales officielles du CGBT & CAP avec corrigés ministériels',
-                  'Coaching intensif aux épreuves pratiques (LTNOB, Léconi, Bikélé, Nkok)',
-                  'Mode hors-ligne illimité et téléchargement de tous les cours',
-                  'Assistance prioritaire ALECKSE IA 24h/24 jusqu\'au jour J',
-                  'Académie EVA : Statut Major de Promotion Tech & Trophée Annuel d\'Or',
-                ],
-              ),
+              // Pack Annuel Examen d'État Tech (6 000 × 9 = 54 000 − 15 % = 45 900 FCFA)
+              Builder(builder: (context) {
+                final normalTotal = cfg.techConfortPriceFcfa * 9;
+                final savings = normalTotal - cfg.packTechAnnuelPriceFcfa;
+                final pct = normalTotal > 0 && savings > 0
+                    ? ((savings * 100) / normalTotal).round()
+                    : 0;
+                return _buildSubscriptionCard(
+                  context,
+                  title: 'Pack Annuel Examen d\'État Tech (Bac Tech / CAP)',
+                  subtitle:
+                      'Abonnement annuel intégral jusqu\'aux épreuves pratiques et écrites du Bac ou CAP',
+                  originalPrice: savings > 0
+                      ? MobileMoneyPaymentConfig.formatFcfa(normalTotal)
+                      : null,
+                  price:
+                      '${MobileMoneyPaymentConfig.formatFcfa(cfg.packTechAnnuelPriceFcfa)} / an',
+                  discountBadge: savings > 0
+                      ? '−$pct % · Économisez ${MobileMoneyPaymentConfig.formatFcfa(savings)}'
+                      : null,
+                  billingPeriod:
+                      'Paiement unique pour 9 mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((cfg.packTechAnnuelPriceFcfa / 9).round())}/mois)',
+                  badgeText: 'PACK ANNUEL TECH · 9 MOIS · −15 %',
+                  color: const Color(0xFF1E3A8A),
+                  icon: Icons.workspace_premium_rounded,
+                  tierKey: 'pack_technique_annuel',
+                  amountFcfa: cfg.packTechAnnuelPriceFcfa,
+                  features: [
+                    'Accès garanti 9 mois (octobre à juillet, jusqu\'aux délibérations)',
+                    'Toutes les annales officielles du CGBT & CAP avec corrigés ministériels',
+                    'Coaching intensif aux épreuves pratiques (LTNOB, Léconi, Bikélé, Nkok)',
+                    'Mode hors-ligne illimité et téléchargement de tous les cours',
+                    'Assistance prioritaire ALECKSE IA 24h/24 jusqu\'au jour J',
+                    'Académie EVA : Statut Major de Promotion Tech & Trophée Annuel d\'Or',
+                  ],
+                );
+              }),
 
               // ===============================================================
               // 5. PACKS ANNUELS & MULTI-TRIMESTRES (ENSEIGNEMENT GÉNÉRAL)
@@ -1465,54 +1542,84 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               _buildSectionHeader(
                 title: '🎓 PACKS ANNUELS & TRIMESTRES (ENSEIGNEMENT GÉNÉRAL)',
                 subtitle:
-                    'Forfaits longue durée couvrant tous les pôles généraux',
+                    'Forfaits longue durée Confort (−15 % sur le montant global)',
                 icon: Icons.school_rounded,
                 color: AppColors.primary,
               ),
 
-              // Pack Trimestre Réussite Général (6 500 FCFA / 3 mois)
-              _buildSubscriptionCard(
-                context,
-                title: 'Pack Trimestre Réussite Général (3 Mois)',
-                subtitle:
-                    'Couvre l\'intégralité d\'un trimestre scolaire pour tous les pôles',
-                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packGeneralTrimestrePriceFcfa)} / trimestre',
-                billingPeriod: 'Paiement unique pour 3 mois (90 jours)',
-                badgeText: 'FORFAIT 90 JOURS · GÉNÉRAL',
-                color: AppColors.socrateGreen,
-                icon: Icons.date_range_rounded,
-                tierKey: 'pack_general_trimestre',
-                amountFcfa: cfg.packGeneralTrimestrePriceFcfa,
-                features: [
-                  'Accès ininterrompu pendant 90 jours consécutifs',
-                  'Devoirs surveillés types & compositions trimestrielles corrigées',
-                  'ALECKSE IA Correcteur de copies et coaching méthodique',
-                  'Relevé de notes et synthèse des compétences pour la famille',
-                  'Académie EVA : Statut Élite Trimestriel & 500 Crédits EVA bonus',
-                ],
-              ),
+              // Pack Trimestre Réussite Général (5 000 × 3 = 15 000 − 15 % = 12 750 FCFA)
+              Builder(builder: (context) {
+                final normalTotal = cfg.aristotePriceFcfa * 3;
+                final savings = normalTotal - cfg.packGeneralTrimestrePriceFcfa;
+                final pct = normalTotal > 0 && savings > 0
+                    ? ((savings * 100) / normalTotal).round()
+                    : 0;
+                return _buildSubscriptionCard(
+                  context,
+                  title: 'Pack Trimestre Réussite Général (3 Mois)',
+                  subtitle:
+                      'Couvre l\'intégralité d\'un trimestre scolaire en formule Confort',
+                  originalPrice: savings > 0
+                      ? MobileMoneyPaymentConfig.formatFcfa(normalTotal)
+                      : null,
+                  price:
+                      '${MobileMoneyPaymentConfig.formatFcfa(cfg.packGeneralTrimestrePriceFcfa)} / trimestre',
+                  discountBadge: savings > 0
+                      ? '−$pct % · Économisez ${MobileMoneyPaymentConfig.formatFcfa(savings)}'
+                      : null,
+                  billingPeriod:
+                      'Paiement unique pour 3 mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((cfg.packGeneralTrimestrePriceFcfa / 3).round())}/mois)',
+                  badgeText: 'FORFAIT 90 JOURS · −15 %',
+                  color: AppColors.socrateGreen,
+                  icon: Icons.date_range_rounded,
+                  tierKey: 'pack_general_trimestre',
+                  amountFcfa: cfg.packGeneralTrimestrePriceFcfa,
+                  features: [
+                    'Accès ininterrompu pendant 90 jours consécutifs',
+                    'Devoirs surveillés types & compositions trimestrielles corrigées',
+                    'ALECKSE IA Correcteur de copies et coaching méthodique',
+                    'Relevé de notes et synthèse des compétences pour la famille',
+                    'Académie EVA : Statut Élite Trimestriel & 500 Crédits EVA bonus',
+                  ],
+                );
+              }),
 
-              // Pack Annuel Examen d'État Bac Général (19 000 FCFA / 9 mois)
-              _buildSubscriptionCard(
-                context,
-                title: 'Pack Annuel Examen d\'État (Bac Général - 9 Mois)',
-                subtitle:
-                    'Abonnement annuel complet pour toute l\'année scolaire (9 mois)',
-                price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.packGeneralAnnuelPriceFcfa)} / an',
-                billingPeriod: 'Paiement unique pour 9 mois d\'année scolaire',
-                badgeText: 'PACK ANNUEL · 9 MOIS',
-                color: AppColors.aristoteViolet,
-                icon: Icons.military_tech_rounded,
-                tierKey: 'pack_general_annuel',
-                amountFcfa: cfg.packGeneralAnnuelPriceFcfa,
-                features: [
-                  'Accès garanti pendant 9 mois jusqu\'aux délibérations du Bac',
-                  'Toutes les annales officielles du Bac gabonais corrigées pas-à-pas',
-                  'Mode hors-ligne complet et fiches imprimables',
-                  'ALECKSE IA Grand Confort (150 requêtes / jour) pour réviser sans stress',
-                  'Académie EVA : Statut Major de Promotion & Trophée Annuel d\'Or',
-                ],
-              ),
+              // Pack Annuel Examen d'État Bac Général (5 000 × 9 = 45 000 − 15 % = 38 250 FCFA)
+              Builder(builder: (context) {
+                final normalTotal = cfg.aristotePriceFcfa * 9;
+                final savings = normalTotal - cfg.packGeneralAnnuelPriceFcfa;
+                final pct = normalTotal > 0 && savings > 0
+                    ? ((savings * 100) / normalTotal).round()
+                    : 0;
+                return _buildSubscriptionCard(
+                  context,
+                  title: 'Pack Annuel Examen d\'État (Bac Général - 9 Mois)',
+                  subtitle:
+                      'Abonnement annuel complet Confort pour toute l\'année scolaire (9 mois)',
+                  originalPrice: savings > 0
+                      ? MobileMoneyPaymentConfig.formatFcfa(normalTotal)
+                      : null,
+                  price:
+                      '${MobileMoneyPaymentConfig.formatFcfa(cfg.packGeneralAnnuelPriceFcfa)} / an',
+                  discountBadge: savings > 0
+                      ? '−$pct % · Économisez ${MobileMoneyPaymentConfig.formatFcfa(savings)}'
+                      : null,
+                  billingPeriod:
+                      'Paiement unique pour 9 mois (Soit ${MobileMoneyPaymentConfig.formatFcfaShort((cfg.packGeneralAnnuelPriceFcfa / 9).round())}/mois)',
+                  badgeText: 'PACK ANNUEL · 9 MOIS · −15 %',
+                  color: AppColors.aristoteViolet,
+                  icon: Icons.military_tech_rounded,
+                  tierKey: 'pack_general_annuel',
+                  amountFcfa: cfg.packGeneralAnnuelPriceFcfa,
+                  features: [
+                    'Accès garanti pendant 9 mois jusqu\'aux délibérations du Bac',
+                    'Toutes les annales officielles du Bac gabonais corrigées pas-à-pas',
+                    'Mode hors-ligne complet et fiches imprimables',
+                    'ALECKSE IA Grand Confort (150 requêtes / jour) pour réviser sans stress',
+                    'Académie EVA : Statut Major de Promotion & Trophée Annuel d\'Or',
+                  ],
+                );
+              }),
             ],
             const SizedBox(height: 12),
             const LegalIndependenceFooter(),
