@@ -184,6 +184,14 @@ void main() {
         expect(find.text('Lycée Général'), findsOneWidget);
         expect(find.text('Collège Technique (CET / CAP)'), findsNothing);
 
+        await tester.tap(find.text('Lycée Général'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('1ère'));
+        await tester.pumpAndSettle();
+        expect(find.text('S'), findsOneWidget);
+        expect(find.text('C'), findsNothing);
+        expect(find.text('D'), findsNothing);
+
         await tester.pumpWidget(
           const ProviderScope(
             child: MaterialApp(
