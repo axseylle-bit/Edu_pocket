@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
-import '../../core/services/aleckse_audio_service.dart';
+import '../../core/services/tts_service.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 import '../chat/widgets/aleckse_voice_button.dart';
 
 class AleckseScreen extends StatelessWidget {
+  static const String presentationText =
+      'Bonjour ! Je suis Aleckse, votre professeure virtuelle sur PhiloPocket. '
+      'J’explique clairement et simplement, je réponds à vos questions de cours, '
+      'je guide votre progression, je motive en toute bienveillance et j’inspire '
+      'votre réflexion. Ensemble, cultivons la pensée !';
+
   const AleckseScreen({super.key});
 
   @override
@@ -90,13 +96,13 @@ class AleckseScreen extends StatelessWidget {
                             final avatarSize = constraints.maxWidth
                                 .clamp(110.0, 260.0)
                                 .toDouble();
-                            return ValueListenableBuilder<AleckseAudioState>(
-                              valueListenable: AleckseAudioService.shared.state,
-                              builder: (context, audioState, _) {
+                            return ValueListenableBuilder<TtsState>(
+                              valueListenable: TtsService.shared.state,
+                              builder: (context, ttsState, _) {
                                 return AleckseAvatarWidget(
                                   size: avatarSize,
-                                  isSpeaking: audioState.isPlayingFor(
-                                    AleckseVoiceClips.bonjourAleckse,
+                                  isSpeaking: ttsState.isPlayingForText(
+                                    AleckseScreen.presentationText,
                                   ),
                                   borderRadius: BorderRadius.circular(24),
                                 );
@@ -171,7 +177,7 @@ class AleckseScreen extends StatelessWidget {
                     ),
                   ),
                   child: const AleckseVoiceButton(
-                    audioFileName: AleckseVoiceClips.bonjourAleckse,
+                    text: AleckseScreen.presentationText,
                     idleLabel: 'Écouter la présentation d’Aleckse',
                     playingLabel: 'Arrêter la voix',
                   ),
@@ -183,7 +189,7 @@ class AleckseScreen extends StatelessWidget {
               // Bouton Continuer
               ElevatedButton(
                 onPressed: () {
-                  AleckseAudioService.shared.stop();
+                  TtsService.shared.stop();
                   context.go('/auth');
                 },
                 style: ElevatedButton.styleFrom(

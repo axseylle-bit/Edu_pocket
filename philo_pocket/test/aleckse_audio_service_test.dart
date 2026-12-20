@@ -1,41 +1,40 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:philo_pocket/core/services/aleckse_audio_service.dart';
 import 'package:philo_pocket/core/services/myth_narrator_service.dart';
+import 'package:philo_pocket/core/services/tts_service.dart';
 import 'package:philo_pocket/screens/chat/widgets/aleckse_voice_button.dart';
 
-class _FakeAudioBackend implements AleckseAudioBackend {
+class _FakeTtsPlayerBackend implements TtsAudioPlayerBackend {
   final StreamController<void> _completeController =
       StreamController<void>.broadcast();
   final List<String> playedUrls = [];
+  final List<Uint8List> playedBytes = [];
   int stopCalls = 0;
   int disposeCalls = 0;
-  Completer<void>? playBlocker;
-  Object? errorToThrow;
 
   @override
   Stream<void> get onPlayerComplete => _completeController.stream;
 
   @override
   Future<void> playUrl(String url) async {
-    if (errorToThrow != null) {
-      throw errorToThrow!;
-    }
-    if (playBlocker != null) {
-      await playBlocker!.future;
-    }
     playedUrls.add(url);
   }
 
-  void emitComplete() {
-    _completeController.add(null);
+  @override
+  Future<void> playBytes(Uint8List bytes) async {
+    playedBytes.add(bytes);
   }
 
   @override
   Future<void> stop() async {
     stopCalls++;
+  }
+
+  void emitComplete() {
+    _completeController.add(null);
   }
 
   @override
@@ -85,107 +84,127 @@ class _FakeTtsEngine implements MythTtsEngine {
 }
 
 void main() {
-  group('AleckseAudioService', () {
-    test('joue un seul audio à la fois et gère les états idle/loading/playing',
+  group('TtsService (ElevenLabs dynamique + cache SHA-256)', () {
+    test('génère des hash et URLs distincts pour deux textes différents et met en cache',
         () async {
-      final backend = _FakeAudioBackend();
-      final service = AleckseAudioService(
+      final backend = _FakeTtsPlayerBackend();
+      final synthesizedTexts = <String>[];
+
+      final service = TtsService(
         backend: backend,
-        urlResolver: (bucket, file,
-                {required useSignedUrl, required signedUrlDuration}) async =>
-            'https://example.supabase.co/storage/v1/object/public/$bucket/$file',
+        synthesizer: (normalizedText) async {
+          synthesizedTexts.add(normalizedText);
+          final hash = TtsService.computeTextHash(normalizedText);
+          return TtsAudioPayload(
+            audioUrl:
+                'https://example.supabase.co/storage/v1/object/public/aleckse-tts-cache/tts/$hash.mp3',
+            remoteHash: hash,
+          );
+        },
       );
 
-      expect(service.state.value.status, AleckseAudioStatus.idle);
+      const text1 = 'Bonjour ! Je suis Aleckse, ta professeure de philosophie.';
+      const text2 = 'Qu’est-ce que la conscience selon René Descartes ?';
 
-      final blocker = Completer<void>();
-      backend.playBlocker = blocker;
-
-      final playFuture = service.play(AleckseVoiceClips.bonjourAleckse);
-      await Future<void>.delayed(Duration.zero);
-
-      expect(service.state.value.status, AleckseAudioStatus.loading);
       expect(
-        service.state.value.activeFileName,
-        AleckseVoiceClips.bonjourAleckse,
+        TtsService.computeTextHash(text1),
+        isNot(equals(TtsService.computeTextHash(text2))),
       );
 
-      blocker.complete();
-      final ok = await playFuture;
-      expect(ok, isTrue);
-      expect(service.state.value.status, AleckseAudioStatus.playing);
-      expect(backend.playedUrls.length, 1);
+      // 1er texte : appelle le synthétiseur backend et ne touche jamais aleckse-voices
+      final ok1 = await service.speak(text1);
+      expect(ok1, isTrue);
+      expect(synthesizedTexts, hasLength(1));
+      expect(synthesizedTexts.first, contains('Alexe'));
+      expect(backend.playedUrls.first, contains('aleckse-tts-cache/tts/'));
+      expect(backend.playedUrls.first, isNot(contains('aleckse-voices')));
+      expect(service.state.value.status, TtsStatus.playing);
 
-      // Lancer un second audio doit arrêter le premier avant de jouer le second.
-      backend.playBlocker = null;
-      final stopsBefore = backend.stopCalls;
-      final okSecond = await service.play(AleckseVoiceClips.introPhilo);
-      expect(okSecond, isTrue);
-      expect(backend.stopCalls, greaterThan(stopsBefore));
-      expect(service.state.value.activeFileName, AleckseVoiceClips.introPhilo);
+      // Même texte rejoué : servi depuis le cache mémoire (0 nouvel appel backend)
+      await service.stop();
+      final ok1Cached = await service.speak(text1);
+      expect(ok1Cached, isTrue);
+      expect(synthesizedTexts, hasLength(1));
+      expect(service.cachedEntryCount, 1);
 
-      // Fin de lecture -> retour à idle.
+      // 2e texte différent : appelle le backend et joue un audio différent
+      final ok2 = await service.speak(text2);
+      expect(ok2, isTrue);
+      expect(synthesizedTexts, hasLength(2));
+      expect(service.cachedEntryCount, 2);
+      expect(backend.playedUrls.last, isNot(equals(backend.playedUrls.first)));
+
+      // Fin de lecture -> retour à idle
       backend.emitComplete();
       await Future<void>.delayed(Duration.zero);
-      expect(service.state.value.status, AleckseAudioStatus.idle);
+      expect(service.state.value.status, TtsStatus.idle);
 
       await service.dispose();
       expect(backend.disposeCalls, 1);
     });
 
-    test('gère proprement un fichier manquant sans crasher', () async {
-      final backend = _FakeAudioBackend()
-        ..errorToThrow = Exception('404 Object not found');
-      final service = AleckseAudioService(
+    test('bascule proprement sur le fallback TTS appareil si le backend échoue',
+        () async {
+      final backend = _FakeTtsPlayerBackend();
+      final service = TtsService(
         backend: backend,
-        urlResolver: (bucket, file,
-                {required useSignedUrl, required signedUrlDuration}) async =>
-            'https://example.supabase.co/storage/v1/object/public/$bucket/$file',
+        synthesizer: (_) async => throw const TtsServiceException(
+          'tts-aleckse non configurée',
+          reason: 'tts_not_configured',
+        ),
       );
 
-      String? capturedError;
-      final ok = await service.play(
-        'fichier_absent.mp3',
-        onError: (msg) => capturedError = msg,
+      String? fallbackSpoken;
+      final ok = await service.speak(
+        'La liberté commence où l’ignorance finit.',
+        onFallbackToDeviceTts: (text) async {
+          fallbackSpoken = text;
+        },
       );
 
       expect(ok, isFalse);
-      expect(service.state.value.status, AleckseAudioStatus.idle);
-      expect(capturedError, isNotNull);
-      expect(capturedError!.toLowerCase(), contains('disponible'));
+      expect(service.state.value.status, TtsStatus.idle);
+      expect(fallbackSpoken, 'La liberté commence où l’ignorance finit.');
 
       await service.dispose();
     });
   });
 
-  group('AleckseVoiceButton', () {
-    testWidgets('optional retourne SizedBox.shrink si audioFileName est null',
+  group('AleckseVoiceButton dynamique', () {
+    testWidgets('optional retourne SizedBox.shrink si text est null ou vide',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: AleckseVoiceButton.optional(audioFileName: null),
+            body: AleckseVoiceButton.optional(text: '   '),
           ),
         ),
       );
       expect(find.byType(AleckseVoiceButton), findsNothing);
     });
 
-    testWidgets('bascule entre volume_up, loading et stop', (tester) async {
-      final backend = _FakeAudioBackend();
-      final service = AleckseAudioService(
+    testWidgets('envoie le texte affiché à TtsService et bascule entre play et stop',
+        (tester) async {
+      final backend = _FakeTtsPlayerBackend();
+      final received = <String>[];
+      final service = TtsService(
         backend: backend,
-        urlResolver: (bucket, file,
-                {required useSignedUrl, required signedUrlDuration}) async =>
-            'https://example.supabase.co/storage/v1/object/public/$bucket/$file',
+        synthesizer: (normalizedText) async {
+          received.add(normalizedText);
+          final hash = TtsService.computeTextHash(normalizedText);
+          return TtsAudioPayload(
+            audioUrl:
+                'https://example.supabase.co/storage/v1/object/public/aleckse-tts-cache/tts/$hash.mp3',
+          );
+        },
       );
 
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: AleckseVoiceButton(
-              audioFileName: AleckseVoiceClips.bonjourAleckse,
-              audioService: service,
+              text: 'Bonjour ! Je suis Aleckse.',
+              ttsService: service,
             ),
           ),
         ),
@@ -197,6 +216,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
+      expect(received, ['Bonjour ! Je suis Alexe.']);
       expect(find.byIcon(Icons.stop_circle_rounded), findsOneWidget);
 
       await tester.tap(find.byType(AleckseVoiceButton));

@@ -7,7 +7,7 @@ import '../../core/models/academic_progression.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
-import '../../core/services/aleckse_audio_service.dart';
+import '../../core/services/tts_service.dart';
 import '../../modules/payments/progressive_upgrade_modal.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/constants/notion_prompts.dart';
@@ -24,7 +24,7 @@ class AleckseChatScreen extends StatefulWidget {
   final String? type;
   final String? methodologyId;
   final MythNarratorService? narratorService;
-  final AleckseAudioService? audioService;
+  final TtsService? ttsService;
 
   const AleckseChatScreen({
     super.key,
@@ -34,7 +34,7 @@ class AleckseChatScreen extends StatefulWidget {
     this.type,
     this.methodologyId,
     this.narratorService,
-    this.audioService,
+    this.ttsService,
   });
 
   @override
@@ -48,8 +48,8 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   final AiService _aiService = AiService();
   late final MythNarratorService _voice;
   late final bool _ownsVoice;
-  late final AleckseAudioService _audioService;
-  late final bool _ownsAudioService;
+  late final TtsService _ttsService;
+  late final bool _ownsTtsService;
   bool _isLoading = false;
   bool _autoSpeakReplies = false;
   bool _showAvatarBanner = true;
@@ -66,9 +66,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     _ownsVoice = widget.narratorService == null;
     _voice = widget.narratorService ?? MythNarratorService();
     _voice.isSpeaking.addListener(_onVoiceStateChanged);
-    _ownsAudioService = false;
-    _audioService = widget.audioService ?? AleckseAudioService.shared;
-    _audioService.state.addListener(_onAudioStateChanged);
+    _ownsTtsService = false;
+    _ttsService = widget.ttsService ?? TtsService.shared;
+    _ttsService.state.addListener(_onAudioStateChanged);
     final initialMsg = _initChat();
     _initAi(initialMsg);
     _refreshQuota();
@@ -106,11 +106,11 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   @override
   void dispose() {
     _voice.isSpeaking.removeListener(_onVoiceStateChanged);
-    _audioService.state.removeListener(_onAudioStateChanged);
-    if (_ownsAudioService) {
-      _audioService.dispose();
+    _ttsService.state.removeListener(_onAudioStateChanged);
+    if (_ownsTtsService) {
+      _ttsService.dispose();
     } else {
-      _audioService.stop();
+      _ttsService.stop();
     }
     if (_ownsVoice) {
       _voice.dispose();
@@ -123,49 +123,55 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
   }
 
   Future<void> _stopAllAudio() async {
-    await _audioService.stop();
+    await _ttsService.stop();
     await _voice.stop();
   }
 
   Future<void> _speakMessageAt(int index) async {
     if (index < 0 || index >= _messages.length) return;
-    final audioFileName = _messages[index]['audioFileName'] as String?;
-    if (audioFileName != null && audioFileName.trim().isNotEmpty) {
-      await _voice.stop();
-      await _audioService.togglePlay(
-        audioFileName,
-        onError: (msg) {
-          if (!mounted) return;
-          ScaffoldMessenger.maybeOf(context)
-            ?..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(msg, style: const TextStyle(fontSize: 13)),
-                behavior: SnackBarBehavior.floating,
-                duration: const Duration(seconds: 3),
-              ),
-            );
-        },
-      );
-      return;
-    }
+    final rawText = _messages[index]['text'] as String? ?? '';
+    final speechText = MathTextFormatter.toSpeechText(rawText);
+    if (speechText.trim().isEmpty) return;
 
     if (_voice.isSpeaking.value && _speakingMessageIndex == index) {
       await _voice.stop();
       return;
     }
-    await _audioService.stop();
-    final text = MathTextFormatter.toSpeechText(_messages[index]['text'] as String);
+
+    await _voice.stop();
+    if (!mounted) return;
     setState(() {
       _speakingMessageIndex = index;
     });
-    await _voice.speakText(text, onCompleted: () {
-      if (mounted) {
+
+    await _ttsService.toggleSpeak(
+      speechText,
+      onFallbackToDeviceTts: (normalizedText) async {
+        if (!mounted) return;
         setState(() {
-          _speakingMessageIndex = null;
+          _speakingMessageIndex = index;
         });
-      }
-    });
+        await _voice.speakText(normalizedText, onCompleted: () {
+          if (mounted) {
+            setState(() {
+              _speakingMessageIndex = null;
+            });
+          }
+        });
+      },
+      onError: (msg) {
+        if (!mounted) return;
+        ScaffoldMessenger.maybeOf(context)
+          ?..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(msg, style: const TextStyle(fontSize: 13)),
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 3),
+            ),
+          );
+      },
+    );
   }
 
   int? _lastAleckseMessageIndex() {
@@ -246,7 +252,6 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
   String _initChat() {
     String firstMessage;
-    String? welcomeAudioFileName;
     if (widget.mode == 'library' && widget.notion != null) {
       firstMessage =
           "Bonjour ! Je suis Aleckse, ta tutrice virtuelle EduPocket. Tu consultes actuellement la ressource :\n\n📚 \"${widget.notion}\" (${widget.subject ?? 'Discipline'})\n\nQuelle définition ou quel concept souhaites-tu que je t'explique ?";
@@ -265,17 +270,14 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     } else if (widget.notion != null && widget.notion!.isNotEmpty) {
       firstMessage =
           'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
-      welcomeAudioFileName = AleckseVoiceClips.bonjourAleckse;
     } else {
       firstMessage =
           'Bonjour ! Je suis Aleckse, ton assistante IA pédagogique sur EduPocket Gabon. Sur quel cours, quelle notion ou quelle méthode souhaites-tu travailler aujourd\'hui ?';
-      welcomeAudioFileName = AleckseVoiceClips.bonjourAleckse;
     }
 
     _messages.add({
       'isMe': false,
       'text': firstMessage,
-      if (welcomeAudioFileName != null) 'audioFileName': welcomeAudioFileName,
     });
 
     return firstMessage;
@@ -356,9 +358,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final audioState = _audioService.state.value;
-    final isSpeaking = _voice.isSpeaking.value || audioState.isPlaying;
-    final isAudioLoading = audioState.isLoading;
+    final ttsState = _ttsService.state.value;
+    final isSpeaking = _voice.isSpeaking.value || ttsState.isPlaying;
+    final isAudioLoading = ttsState.isLoading;
 
     return Scaffold(
       appBar: EduAppBar(
@@ -627,8 +629,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
                 final message = _messages[index];
                 final isMe = message['isMe'] as bool;
-                final audioFileName = message['audioFileName'] as String?;
-                final isThisSpeaking =
+                final messageText = message['text'] as String? ?? '';
+                final speechText = MathTextFormatter.toSpeechText(messageText);
+                final isThisDeviceSpeaking =
                     _voice.isSpeaking.value && _speakingMessageIndex == index;
                 return Align(
                   alignment:
@@ -687,46 +690,57 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                           const SizedBox(height: 6),
                           Align(
                             alignment: Alignment.centerRight,
-                            child: AleckseVoiceButton.optional(
-                              audioFileName: audioFileName,
-                              audioService: _audioService,
-                              onBeforePlay: () {
-                                _voice.stop();
-                              },
-                              fallback: InkWell(
-                                onTap: () => _speakMessageAt(index),
-                                borderRadius: BorderRadius.circular(10),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 6, vertical: 2),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        isThisSpeaking
-                                            ? Icons.stop_circle_rounded
-                                            : Icons.volume_up_rounded,
-                                        size: 15,
-                                        color: isThisSpeaking
-                                            ? Colors.redAccent
-                                            : AppColors.primary,
+                            child: isThisDeviceSpeaking
+                                ? InkWell(
+                                    onTap: () => _speakMessageAt(index),
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: const Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 2),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.stop_circle_rounded,
+                                            size: 15,
+                                            color: Colors.redAccent,
+                                          ),
+                                          SizedBox(width: 4),
+                                          Text(
+                                            'Arrêter',
+                                            style: TextStyle(
+                                              fontSize: 11.5,
+                                              fontWeight: FontWeight.w600,
+                                              color: Colors.redAccent,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        isThisSpeaking ? 'Arrêter' : 'Écouter',
-                                        style: TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w600,
-                                          color: isThisSpeaking
-                                              ? Colors.redAccent
-                                              : AppColors.primary,
-                                        ),
-                                      ),
-                                    ],
+                                    ),
+                                  )
+                                : AleckseVoiceButton.optional(
+                                    text: speechText,
+                                    ttsService: _ttsService,
+                                    onBeforePlay: () {
+                                      _voice.stop();
+                                    },
+                                    onFallbackToDeviceTts: (normalized) async {
+                                      if (!mounted) return;
+                                      setState(() {
+                                        _speakingMessageIndex = index;
+                                      });
+                                      await _voice.speakText(
+                                        normalized,
+                                        onCompleted: () {
+                                          if (mounted) {
+                                            setState(() {
+                                              _speakingMessageIndex = null;
+                                            });
+                                          }
+                                        },
+                                      );
+                                    },
                                   ),
-                                ),
-                              ),
-                            ),
                           ),
                         ],
                       ],
