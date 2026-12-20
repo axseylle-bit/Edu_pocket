@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/services/external_link.dart';
+
+const String _edupocketAppUrl = String.fromEnvironment(
+  'EDUPOCKET_APP_URL',
+  defaultValue: 'https://edupocket-philopocket.onrender.com',
+);
 
 class AdminLayout extends StatelessWidget {
   final Widget child;
@@ -42,6 +48,13 @@ class AdminLayout extends StatelessWidget {
                 _menuItems[selectedIndex]['label'] as String,
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
               ),
+              actions: [
+                IconButton(
+                  tooltip: 'Ouvrir l’appli EduPocket',
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  onPressed: () => openExternalUrl(_edupocketAppUrl),
+                ),
+              ],
             ),
       drawer: isDesktop ? null : _buildDrawer(context, selectedIndex),
       body: Row(
@@ -142,9 +155,18 @@ class AdminLayout extends StatelessWidget {
         ),
         const Divider(color: Colors.white24, height: 1),
         ListTile(
+          leading: const Icon(Icons.open_in_new_rounded, color: AppColors.accent),
+          title: const Text(
+            'Ouvrir EduPocket',
+            style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold),
+          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
+          onTap: () => openExternalUrl(_edupocketAppUrl),
+        ),
+        ListTile(
           leading: const Icon(Icons.logout_rounded, color: AppColors.secondary),
           title: const Text('Déconnexion', style: TextStyle(color: AppColors.secondary)),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
           onTap: () async {
             await Supabase.instance.client.auth.signOut();
             if (context.mounted) {
