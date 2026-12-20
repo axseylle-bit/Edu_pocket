@@ -31,13 +31,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       }
 
       if (supabase.isAuthenticated) {
-        final role = await supabase.getCurrentUserRole();
+        final role = (await supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
         if (role == 'parent') {
           if (mounted) context.go('/parent');
           return;
         }
-        if (role == 'enseignant') {
-          if (mounted) context.go('/teacher-partner');
+        if (role == 'enseignant' ||
+            role == 'professeur' ||
+            role == 'teacher_guest' ||
+            role == 'teacher_pending' ||
+            role == 'teacher_partner' ||
+            role == 'certified_teacher') {
+          if (mounted) context.go('/hub?view=disciplines');
           return;
         }
         final profile = await supabase.getStudentProfile();

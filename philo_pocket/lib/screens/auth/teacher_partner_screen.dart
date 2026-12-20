@@ -435,12 +435,46 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
 
                     const SizedBox(height: 8),
                     ElevatedButton.icon(
+                      onPressed: () {
+                        if (isConnected) {
+                          context.go('/hub?view=disciplines');
+                        } else {
+                          context.go(
+                            '/auth?redirect=%2Fteacher-guest-setup&mode=signup',
+                          );
+                        }
+                      },
+                      icon: const Icon(Icons.explore_rounded, size: 19),
+                      label: Text(
+                        isConnected
+                            ? 'Accéder à la vitrine de l\'application'
+                            : 'Découvrir l\'application (Mode Visiteur Enseignant)',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: const Color(0xFF001B2A),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 14,
+                          horizontal: 14,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton.icon(
                       onPressed: () => _openOfficialOnboardingWizard(context),
                       icon: const Icon(Icons.rocket_launch_rounded, size: 19),
                       label: Text(
                         isConnected
-                            ? 'Ouvrir mon Dossier d\'Habilitation (Matricule / Pièces)'
-                            : 'Se connecter & Constituer mon Dossier Officiel',
+                            ? 'Postuler comme Enseignant Partenaire'
+                            : 'Se connecter & Postuler comme Enseignant Partenaire',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
@@ -463,7 +497,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                       const SizedBox(height: 8),
                       TextButton(
                         onPressed: () => context.go(
-                          '/auth?redirect=%2Fteacher-onboarding&mode=signup',
+                          '/auth?redirect=%2Fteacher-guest-setup&mode=signup',
                         ),
                         child: const Text(
                           'Nouveau sur EduPocket ? Créer mon compte enseignant →',
@@ -1090,7 +1124,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
               OutlinedButton.icon(
                 onPressed: () {
                   if (SupabaseService().isAuthenticated) {
-                    context.go('/main');
+                    context.go('/hub?view=disciplines');
                   } else {
                     context.go('/auth');
                   }

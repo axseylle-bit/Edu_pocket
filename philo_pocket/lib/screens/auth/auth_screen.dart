@@ -238,10 +238,11 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (targetRedirect != null) {
       if (!_supabase.isCreatorOrAdmin &&
-          targetRedirect == '/teacher-onboarding') {
+          (targetRedirect == '/teacher-onboarding' ||
+              targetRedirect == '/teacher-guest-setup')) {
         final existingRole = await _supabase.getCurrentUserRole();
         if (existingRole == null || existingRole.trim().isEmpty) {
-          await _supabase.saveUserRole('enseignant');
+          await _supabase.saveUserRole('teacher_guest');
         }
       }
       if (!mounted) return;
@@ -264,12 +265,9 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
-    if (role == 'enseignant') {
-      context.go('/teacher-onboarding');
-      return;
-    }
-
-    if (role == 'teacher_guest' ||
+    if (role == 'enseignant' ||
+        role == 'professeur' ||
+        role == 'teacher_guest' ||
         role == 'teacher_pending' ||
         role == 'teacher_partner' ||
         role == 'certified_teacher') {

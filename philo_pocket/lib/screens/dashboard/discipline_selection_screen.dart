@@ -92,6 +92,10 @@ class _DisciplineSelectionScreenState
     if (state.isTechnicalStream) {
       _selectedTechSector = state.recommendedTechSector;
     }
+    if (state.isAnyTeacherAccount) {
+      _showingDoors = false;
+      return;
+    }
     if (widget.showDoorsFirst == null &&
         widget.initialTab == null &&
         !widget.isOnboarding &&

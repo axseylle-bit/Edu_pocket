@@ -166,6 +166,9 @@ final GoRouter appRouter = GoRouter(
       if (location == '/teacher-onboarding') {
         return '/auth?redirect=%2Fteacher-onboarding';
       }
+      if (location == '/teacher-guest-setup') {
+        return '/auth?redirect=%2Fteacher-guest-setup&mode=signup';
+      }
       return '/auth';
     }
 
