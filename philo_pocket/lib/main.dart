@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -45,8 +46,168 @@ class _AppScrollBehavior extends MaterialScrollBehavior {
       };
 }
 
-class PhiloPocketApp extends StatelessWidget {
+class PhiloPocketApp extends StatefulWidget {
   const PhiloPocketApp({super.key});
+
+  @override
+  State<PhiloPocketApp> createState() => _PhiloPocketAppState();
+}
+
+class _PhiloPocketAppState extends State<PhiloPocketApp> {
+  StreamSubscription<AuthState>? _authSubscription;
+  bool _isShowingRecoveryDialog = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _listenToPasswordRecovery();
+  }
+
+  void _listenToPasswordRecovery() {
+    try {
+      _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen(
+        (data) {
+          if (data.event == AuthChangeEvent.passwordRecovery) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              _showNewPasswordDialog();
+            });
+          }
+        },
+      );
+    } catch (_) {
+      // Ignore si Supabase n'est pas initialisé (ex: tests unitaires).
+    }
+  }
+
+  Future<void> _showNewPasswordDialog() async {
+    if (_isShowingRecoveryDialog || !mounted) return;
+    final dialogContext = appRouter.routerDelegate.navigatorKey.currentContext;
+    if (dialogContext == null || !dialogContext.mounted) return;
+
+    _isShowingRecoveryDialog = true;
+    final passwordController = TextEditingController();
+    final confirmController = TextEditingController();
+    String? errorText;
+    bool isSaving = false;
+
+    try {
+      await showDialog<void>(
+        context: dialogContext,
+        barrierDismissible: false,
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setDialogState) => AlertDialog(
+            title: const Text('Nouveau mot de passe'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Choisissez votre nouveau mot de passe (6 caractères minimum) :',
+                  style: TextStyle(fontSize: 13),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Nouveau mot de passe',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: confirmController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Confirmer le mot de passe',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                if (errorText != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    errorText!,
+                    style: const TextStyle(color: Colors.red, fontSize: 12),
+                  ),
+                ],
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: isSaving ? null : () => Navigator.of(ctx).pop(),
+                child: const Text('Annuler'),
+              ),
+              ElevatedButton(
+                onPressed: isSaving
+                    ? null
+                    : () async {
+                        final pwd = passwordController.text;
+                        final confirm = confirmController.text;
+                        if (pwd.length < 6) {
+                          setDialogState(() {
+                            errorText =
+                                'Le mot de passe doit contenir au moins 6 caractères.';
+                          });
+                          return;
+                        }
+                        if (pwd != confirm) {
+                          setDialogState(() {
+                            errorText =
+                                'Les deux mots de passe ne correspondent pas.';
+                          });
+                          return;
+                        }
+                        setDialogState(() {
+                          isSaving = true;
+                          errorText = null;
+                        });
+                        try {
+                          await Supabase.instance.client.auth.updateUser(
+                            UserAttributes(password: pwd),
+                          );
+                          if (ctx.mounted) {
+                            Navigator.of(ctx).pop();
+                            ScaffoldMessenger.of(dialogContext).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Mot de passe mis à jour ! Vous pouvez continuer.',
+                                ),
+                                backgroundColor: Colors.green,
+                              ),
+                            );
+                          }
+                        } catch (e) {
+                          setDialogState(() {
+                            isSaving = false;
+                            errorText =
+                                'Impossible de mettre à jour le mot de passe. Réessayez.';
+                          });
+                        }
+                      },
+                child: isSaving
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Enregistrer'),
+              ),
+            ],
+          ),
+        ),
+      );
+    } finally {
+      passwordController.dispose();
+      confirmController.dispose();
+      _isShowingRecoveryDialog = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

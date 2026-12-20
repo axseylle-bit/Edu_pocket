@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
@@ -355,7 +356,10 @@ class _AuthScreenState extends State<AuthScreen> {
               }
               Navigator.of(ctx).pop();
               try {
-                await _supabase.client.auth.resetPasswordForEmail(email);
+                await _supabase.client.auth.resetPasswordForEmail(
+                  email,
+                  redirectTo: kIsWeb ? Uri.base.origin : null,
+                );
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
