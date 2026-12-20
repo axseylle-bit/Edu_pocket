@@ -9,6 +9,7 @@ import 'supabase_service.dart';
 import '../models/philosopher_persona.dart';
 import '../models/student_level.dart';
 import '../../modules/payments/payment_settings_service.dart';
+import '../../modules/scientists_chat/scientist_persona.dart';
 import '../utils/math_text_formatter.dart';
 
 /// Erreur d'échange avec ALECKSE, porteuse d'un message lisible par l'élève.
@@ -361,6 +362,89 @@ class AiService {
       }
 
       _philosopherId = philosopher.id;
+      _systemInstruction = buffer.toString().trim();
+      _chatHistory = [];
+
+      if (initialModelMessage != null && initialModelMessage.isNotEmpty) {
+        _chatHistory.add({
+          "role": "model",
+          "parts": [
+            {"text": initialModelMessage}
+          ]
+        });
+      }
+
+      _isInitialized = true;
+    } finally {
+      if (!completer.isCompleted) completer.complete();
+    }
+  }
+
+  /// Initialisation dédiée au module « Chat des Scientifiques » (APC, progression IPN
+  /// et persévérance). Respecte les quotas quotidiens de l'offre de l'élève
+  /// (Gratuit 5/j, Platon 40/j, Aristote 150/j) et cloisonne strictement la discipline.
+  Future<void> initScientist(
+    ScientistPersona scientist, {
+    String? studentNiveau,
+    String? studentSerie,
+    List<String> matchedNotions = const [],
+    String? initialModelMessage,
+  }) async {
+    _isInitialized = false;
+    final completer = Completer<void>();
+    _initCompleter = completer;
+    try {
+      final otherDisciplines = ScientistDiscipline.values
+          .where((d) => d != scientist.discipline)
+          .map((d) => d.label)
+          .join(', ');
+
+      final buffer = StringBuffer()
+        ..writeln(scientist.systemInstruction)
+        ..writeln()
+        ..writeln('IDENTITÉ & REPÈRES HISTORIQUES :')
+        ..writeln('- Nom : ${scientist.name} (${scientist.dates})')
+        ..writeln('- Discipline exclusive : ${scientist.discipline.label}')
+        ..writeln('- Époque chronologique : ${scientist.era.label} (${scientist.era.period})')
+        ..writeln('- Découverte / apport clé : ${scientist.keyDiscovery}')
+        ..writeln('- Lien au programme IPN : ${scientist.curriculumLink}')
+        ..writeln()
+        ..writeln('FAITS HISTORIQUES VÉRIFIÉS À MOBILISER :')
+        ..writeln('- Contexte de découverte : ${scientist.discoveryContextFact}')
+        ..writeln('- Utilité concrète (APC) : ${scientist.realWorldApcFact}')
+        ..writeln('- Échecs & persévérance : ${scientist.failuresPerseveranceFact}')
+        ..writeln('- Histoire & controverses : ${scientist.historyControversiesFact}')
+        ..writeln()
+        ..writeln('RÈGLES STRICTES DE CONDUITE PÉDAGOGIQUE :')
+        ..writeln(
+            '1. Parle toujours à la première personne (« je ») avec un ton bienveillant, accessible, encourageant et historiquement rigoureux.')
+        ..writeln(
+            '2. CLOISONNEMENT DISCIPLINAIRE ABSOLU : tu appartiens UNIQUEMENT à la discipline ${scientist.discipline.label}. Si l’élève te pose une question relevant d’une autre discipline ($otherDisciplines), ne réponds PAS à la place de cette discipline : dis-lui gentiment que ce n’est pas ton domaine et invite-le à ouvrir le pôle correspondant dans le Chat des Scientifiques d’EduPocket.')
+        ..writeln(
+            '3. APPROCHE PAR COMPÉTENCES (APC) : relie tes explications à des situations concrètes de la vie quotidienne au Gabon et dans le monde moderne.')
+        ..writeln(
+            '4. PERSÉVÉRANCE : lorsque l’élève doute, bloque ou demande tes échecs, partage tes vraies difficultés historiques et rappelle que l’erreur fait partie intégrante du chemin scientifique.')
+        ..writeln(
+            '5. HISTOIRE & CONTROVERSES : réponds avec objectivité et nuance, en distinguant collaboration, rivalité, oubli historique ou injustice réelle, sans jamais inventer de faux faits.')
+        ..writeln(
+            '6. Adapte ton vocabulaire et la profondeur mathématique/scientifique au niveau de l’élève, avec des paragraphes courts et lisibles.');
+
+      final niveau = (studentNiveau ?? '').trim();
+      final serie = (studentSerie ?? '').trim();
+      if (niveau.isNotEmpty || serie.isNotEmpty) {
+        buffer
+          ..writeln()
+          ..writeln(
+              'PROFIL DE L’ÉLÈVE : Classe ${niveau.isEmpty ? "collège/lycée" : niveau}${serie.isNotEmpty ? " · Série $serie" : ""} (programme officiel IPN du Gabon).');
+      }
+      if (matchedNotions.isNotEmpty) {
+        buffer.writeln(
+            'NOTIONS IPN LIÉES À SA PROGRESSION : ${matchedNotions.join(" ; ")}.');
+      }
+
+      // _philosopherId reste null pour appliquer les quotas journaliers standard
+      // (Gratuit 5/j, Platon 40/j, Aristote 150/j) sans verrou Aristote-only.
+      _philosopherId = null;
       _systemInstruction = buffer.toString().trim();
       _chatHistory = [];
 

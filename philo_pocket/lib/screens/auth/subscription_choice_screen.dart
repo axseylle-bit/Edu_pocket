@@ -682,7 +682,6 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       'Quiz enrichis (7 questions/notion) & Flashcards recto/verso',
       'Anthologie de citations choisies',
       'Travaux Dirigés (TD) & exercices guidés',
-      'Quiz illimités pour s\'entraîner',
       'ALECKSE accès élargi (40 requêtes / jour)',
       'Suivi détaillé & bulletin hebdomadaire pour les parents',
       'Académie EVA : Statut Disciple & Crédits EVA x2',
@@ -784,7 +783,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       tier2Features = [
         'Tout le contenu gratuit',
         'TD dirigés & résolutions pas-à-pas',
-        'Quiz illimités pour s\'entraîner',
+        'Quiz d\'entraînement enrichis par notion',
         'Bulletin hebdomadaire pour les parents',
         'Académie EVA : Statut Disciple Scientifique & Crédits x2',
       ];

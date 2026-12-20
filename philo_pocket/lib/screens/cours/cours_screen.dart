@@ -952,10 +952,11 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   }
 
   Widget _buildScientificInventionsBanner(BuildContext context) {
-    final subjectParam = switch (_discipline) {
-      'maths' => '?subject=maths',
-      'pc' => '?subject=physique_chimie',
-      'svt' => '?subject=svt',
+    final routeParam = switch (_discipline) {
+      'maths' => '?discipline=maths&lock=1',
+      'pc' => '?discipline=physique_chimie&lock=1',
+      'svt' => '?discipline=svt&lock=1',
+      'histoire_geo' => '?discipline=histoire&lock=1',
       _ => '',
     };
     return Material(
@@ -963,7 +964,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
       child: InkWell(
         key: const Key('cours_scientific_inventions_banner'),
         borderRadius: BorderRadius.circular(18),
-        onTap: () => context.push('/origines-inventions$subjectParam'),
+        onTap: () => context.push('/chat-scientifiques$routeParam'),
         child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
@@ -974,14 +975,14 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
           ),
           child: const Row(
             children: [
-              Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 22),
+              Icon(Icons.forum_rounded, color: Colors.white, size: 22),
               SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Origine des grandes inventions · 3D',
+                      'Chat des Scientifiques · APC & Persévérance',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 13.5,
@@ -989,7 +990,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                       ),
                     ),
                     Text(
-                      'Fleming, Curie, Newton, Archimède & méningite',
+                      'Dialogue avec les pionniers de ta progression IPN',
                       style: TextStyle(color: Colors.white70, fontSize: 11),
                     ),
                   ],
@@ -2156,7 +2157,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                         const SizedBox(height: 8),
                         if (isPhilo) ...[
                           const Text(
-                              '• 🏛️ Tout le contenu Platon (cours 100% gratuit, TD résolus, quiz illimités)',
+                              '• 🏛️ Tout le contenu Platon (cours 100% gratuit, TD guidés, Flashcards, quiz 7 Q/notion)',
                               style: TextStyle(fontSize: 12)),
                           const Text(
                               '• 🌌 Mythes philosophiques immersifs en 3D (Allégorie de la caverne...)',

@@ -46,9 +46,10 @@ import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
 import '../../modules/bac_blanc/bac_blanc_hub_screen.dart';
-import '../../modules/scientific_stories/scientific_stories_hub_screen.dart';
-import '../../modules/scientific_stories/scientific_story_detail_screen.dart';
-import '../../modules/scientific_stories/scientific_story_model.dart';
+import '../../modules/scientists_chat/scientist_chat_screen.dart';
+import '../../modules/scientists_chat/scientist_persona.dart';
+import '../../modules/scientists_chat/scientists_catalog.dart';
+import '../../modules/scientists_chat/scientists_hub_screen.dart';
 import '../../modules/history_stories/history_stories_hub_screen.dart';
 import '../../modules/history_stories/history_story_detail_screen.dart';
 import '../../modules/history_stories/history_story_model.dart';
@@ -194,20 +195,49 @@ final GoRouter appRouter = GoRouter(
       ),
     ),
     GoRoute(
+      path: '/chat-scientifiques',
+      builder: (context, state) {
+        final rawDiscipline = state.uri.queryParameters['discipline'] ??
+            state.uri.queryParameters['subject'];
+        final discipline = ScientistDiscipline.tryFromDbKey(rawDiscipline);
+        final lock = state.uri.queryParameters['lock'] == '1';
+        return ScientistsHubScreen(
+          initialDiscipline: discipline,
+          lockDiscipline: lock && discipline != null,
+        );
+      },
+    ),
+    GoRoute(
+      path: '/chat-scientifiques/:id',
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        final legacySlug = state.uri.queryParameters['legacySlug'];
+        return ScientistChatScreen(
+          scientistId: id,
+          initialLegacySlug: legacySlug,
+        );
+      },
+    ),
+    GoRoute(
       path: '/origines-inventions',
       builder: (context, state) {
         final rawSubject = state.uri.queryParameters['subject'];
-        final subject = (rawSubject != null && rawSubject.trim().isNotEmpty)
-            ? ScientificSubject.fromDbKey(rawSubject)
-            : null;
-        return ScientificStoriesHubScreen(initialSubject: subject);
+        final discipline = ScientistDiscipline.tryFromDbKey(rawSubject);
+        return ScientistsHubScreen(
+          initialDiscipline: discipline,
+          lockDiscipline: discipline != null,
+        );
       },
     ),
     GoRoute(
       path: '/origines-inventions/:slug',
       builder: (context, state) {
         final slug = state.pathParameters['slug'] ?? '';
-        return ScientificStoryDetailScreen(slug: slug);
+        final scientist = ScientistsCatalog.getByLegacySlug(slug);
+        return ScientistChatScreen(
+          scientistId: scientist?.id ?? 'archimede',
+          initialLegacySlug: slug,
+        );
       },
     ),
     GoRoute(
