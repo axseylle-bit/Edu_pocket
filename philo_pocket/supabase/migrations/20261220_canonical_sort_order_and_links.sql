@@ -279,7 +279,7 @@ INSERT INTO public.academic_classes (
 ('1ERE_A1', 'general', 'Lycée Général — Première', '1ère', 'A1', 'Première A1 (Lettres & Mathématiques)', 'Primus', 61),
 ('1ERE_A2', 'general', 'Lycée Général — Première', '1ère', 'A2', 'Première A2 (Lettres & Langues)', 'Primus', 62),
 ('1ERE_B',  'general', 'Lycée Général — Première', '1ère', 'B',  'Première B (Sciences Économiques & Sociales)', 'Primus', 63),
-('1ERE_C',  'general', 'Lycée Général — Première', '1ère', 'C',  'Première C (Mathématiques & Physique-Chimie)', 'Primus', 64),
+('1ERE_S',  'general', 'Lycée Général — Première', '1ère', 'S',  'Première S (Scientifique)', 'Primus', 64),
 
 -- Lycée Général — Terminale (70–79)
 ('TLE_A1', 'general', 'Lycée Général — Terminale', 'Tle', 'A1', 'Terminale A1 (Lettres, Philo & Maths)', 'Elitis', 71),
@@ -428,7 +428,7 @@ INSERT INTO public.academic_class_subjects (
 ('2NDE_S', 'histoire_geo', TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 50),
 ('2NDE_S', 'anglais',  TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 60),
 
--- Lycée Général : Première (A1, A2, B, C, D)
+-- Lycée Général : Première (A1, A2, B, S)
 ('1ERE_A1', 'philo',    TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/philosophie/progression_premiere_generale.md', 10),
 ('1ERE_A1', 'francais', TRUE, FALSE, NULL, 5.0, 'ipn_disponible', 'assets/ipn/francais/progression_1ere.md', 20),
 ('1ERE_A1', 'maths',    TRUE, FALSE, NULL, 4.0, 'ipn_disponible', 'assets/ipn/maths/progression_1ere_a1_b.md', 30),
@@ -448,13 +448,13 @@ INSERT INTO public.academic_class_subjects (
 ('1ERE_B', 'histoire_geo', TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 50),
 ('1ERE_B', 'anglais',  TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 60),
 
-('1ERE_C', 'philo',    TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/philosophie/progression_premiere_generale.md', 10),
-('1ERE_C', 'francais', TRUE, FALSE, NULL, 3.0, 'ipn_disponible', 'assets/ipn/francais/progression_1ere.md', 20),
-('1ERE_C', 'maths',    TRUE, FALSE, NULL, 7.0, 'ipn_disponible', 'assets/ipn/maths/progression_1ere_s_si.md', 30),
-('1ERE_C', 'pc',       TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/physique_chimie/progression_1ere_s_si.md', 40),
-('1ERE_C', 'svt',      TRUE, FALSE, NULL, 3.5, 'cadre_horaire', 'assets/ipn/svt/progressions_paliers_horaires_officiels.md', 50),
-('1ERE_C', 'histoire_geo', TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 60),
-('1ERE_C', 'anglais',  TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 70),
+('1ERE_S', 'philo',    TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/philosophie/progression_premiere_generale.md', 10),
+('1ERE_S', 'francais', TRUE, FALSE, NULL, 3.0, 'ipn_disponible', 'assets/ipn/francais/progression_1ere.md', 20),
+('1ERE_S', 'maths',    TRUE, FALSE, NULL, 7.0, 'ipn_disponible', 'assets/ipn/maths/progression_1ere_s_si.md', 30),
+('1ERE_S', 'pc',       TRUE, FALSE, NULL, NULL, 'ipn_disponible', 'assets/ipn/physique_chimie/progression_1ere_s_si.md', 40),
+('1ERE_S', 'svt',      TRUE, FALSE, NULL, 3.5, 'cadre_horaire', 'assets/ipn/svt/progressions_paliers_horaires_officiels.md', 50),
+('1ERE_S', 'histoire_geo', TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 60),
+('1ERE_S', 'anglais',  TRUE, FALSE, NULL, NULL, 'absence_de_progression', NULL, 70),
 
 -- Lycée Général : Terminale (A1, A2, B, C, D) — Inclut Maths en Tle A1/A2/B et Tle C !
 ('TLE_A1', 'philo',    TRUE, FALSE, 5, 8.0, 'ipn_disponible', 'assets/ipn/philosophie/progression_terminale_generale.md', 10),
@@ -576,9 +576,9 @@ SET is_obligatoire = EXCLUDED.is_obligatoire,
     ipn_doc_path = EXCLUDED.ipn_doc_path,
     sort_order = EXCLUDED.sort_order;
 
--- Nettoyage idempotent : il n'existe pas de Première D au Gabon
--- (supprime la ligne si une version antérieure du script avait été exécutée).
-DELETE FROM public.academic_classes WHERE code = '1ERE_D';
+-- Nettoyage idempotent : il n'existe pas de Première C ni de Première D au Gabon
+-- (en Première, la filière scientifique unique est la 1ère S ; la séparation C/D se fait en Terminale).
+DELETE FROM public.academic_classes WHERE code IN ('1ERE_C', '1ERE_D');
 
 -- ------------------------------------------------------------------------------
 -- 7. `sort_order` canonique sur `mock_exam_series` & `education_documents`

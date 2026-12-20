@@ -14,7 +14,7 @@
 | **Second Cycle (Lycée)** | **2nde L & 2nde S** | 3h (2nde L) / 6h (2nde S) | Passage | Orientation vers les filières littéraires (A1, A2, B) ou scientifiques (C, D, SI). |
 | | **1ère A1, A2, B & Tle A1, A2, B** | 3h (A2) / 4h (A1) / 5h (B) | **Coeff 2 (A2) / 4 (A1, B)** | Statistiques descriptives, suites, fonctions polynômes, logarithmes et probabilités. |
 | | **1ère S & Terminale D** | 5 à 6 heures / semaine | **Coeff 4 ou 5 (Bac D)** | Analyse approfondie (limites, dérivées, intégrales, $\ln$, $e^x$), probabilités et statistiques. |
-| | **1ère C & Terminale C** | 7 à 8 heures / semaine | **Coeff 7 (Bac C)** | Arithmétique avancée, espaces vectoriels, similitudes planes, analyse et intégration rigoureuse. |
+| | **1ère S & Terminale C** | 7 à 8 heures / semaine | **Coeff 7 (Bac C)** | Arithmétique avancée, espaces vectoriels, similitudes planes, analyse et intégration rigoureuse. |
 
 ---
 

@@ -11,8 +11,8 @@
 | **Premier Cycle (Collège)** | 6ème & 5ème | 2 heures / semaine | Coefficient de passage | Écosystèmes gabonais, respiration, nutrition végétale et animale, géologie externe. |
 | | 4ème & 3ème | 2 à 3 heures / semaine | Coeff 2 à 3 (BEPC) | Reproduction humaine, génétique élémentaire, géodynamique interne (séismes, volcanisme, tectonique des plaques). |
 | **Second Cycle (Lycée)** | 2nde L & 2nde S | 2h (2nde L) / 4h (2nde S) | Coefficient de passage | Biologie cellulaire, métabolisme, géologie et orientation vers les filières scientifiques. |
-| | 1ère C & Tle C | 3 à 4 heures / semaine | Coeff 3 (Baccalauréat C) | Génétique mendélienne, neurobiologie, immunologie et tectonique des plaques. |
-| | 1ère S / D | 4 à 5 heures / semaine | Passage en Tle | Communication hormonale et nerveuse, reproduction, magmatisme et sédimentation. |
+| | 1ère S & Tle C | 3 à 4 heures / semaine | Coeff 3 (Baccalauréat C) | Génétique mendélienne, neurobiologie, immunologie et tectonique des plaques. |
+| | 1ère S | 4 à 5 heures / semaine | Passage en Tle | Communication hormonale et nerveuse, reproduction, magmatisme et sédimentation. |
 | | Terminale D | 6 heures / semaine | **Coeff 5 (Majeure Bac D)** | Maîtrise complète : génétique moléculaire, immunologie, neurobiologie, régulations et géodynamique. |
 
 ---
@@ -29,7 +29,7 @@
 * **Trimestre 2 (Paliers 3 & 4) :** Reproduction chez l'Homme : puberté, appareils génitaux, fécondation, développement embryonnaire, contraception et ESSR.
 * **Trimestre 3 (Palier 5 & Bilan) :** Génétique et diversité des individus : chromosomes, caryotype, transmission des caractères, hygiène et IST.
 
-#### Classes de 2nde S et 1ère D (Lycée)
+#### Classes de 2nde S et 1ère S (Lycée)
 * **Trimestre 1 (Paliers 1 & 2) :** Organisation cellulaire, biomolécules, respiration cellulaire, fermentation et photosynthèse.
 * **Trimestre 2 (Paliers 3 & 4) :** Communication nerveuse (réflexe myotatique) et communication hormonale (régulation de la glycémie).
 * **Trimestre 3 (Palier 5 & Bilan) :** Géologie : magmatisme de subduction et de collision, métamorphisme, ouverture océanique.

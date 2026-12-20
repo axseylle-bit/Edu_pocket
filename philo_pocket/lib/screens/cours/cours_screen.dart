@@ -60,7 +60,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
     {'id': '1ère A1', 'label': '1ère A1'},
     {'id': '1ère A2', 'label': '1ère A2'},
     {'id': '1ère B', 'label': '1ère B'},
-    {'id': '1ère C', 'label': '1ère C'},
+    {'id': '1ère S', 'label': '1ère S'},
     {'id': 'Tle A1', 'label': 'Tle A1 (Bac)'},
     {'id': 'Tle A2', 'label': 'Tle A2 (Bac)'},
     {'id': 'Tle B', 'label': 'Tle B (Bac)'},
