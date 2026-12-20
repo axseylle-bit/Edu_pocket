@@ -1,226 +1,378 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../core/constants/app_colors.dart';
 
-class AdminDashboardScreen extends StatelessWidget {
-  const AdminDashboardScreen({Key? key}) : super(key: key);
+class AdminDashboardScreen extends StatefulWidget {
+  const AdminDashboardScreen({super.key});
+
+  @override
+  State<AdminDashboardScreen> createState() => _AdminDashboardScreenState();
+}
+
+class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
+  final _client = Supabase.instance.client;
+  bool _isLoading = true;
+  int _totalUsers = 0;
+  int _pendingPayments = 0;
+  int _pendingTeachers = 0;
+  int _activeSubs = 0;
+  List<Map<String, dynamic>> _recentPayments = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMetrics();
+  }
+
+  Future<void> _loadMetrics() async {
+    setState(() => _isLoading = true);
+
+    var usersCount = 0;
+    var pendingPayCount = 0;
+    var pendingTeachCount = 0;
+    var activeSubsCount = 0;
+    var recentPay = <Map<String, dynamic>>[];
+
+    try {
+      final users = await _client.from('utilisateurs').select('id');
+      usersCount = (users as List).length;
+    } catch (_) {}
+
+    try {
+      final pays = await _client
+          .from('paiements_mobile_money')
+          .select('id, reference_transaction, operateur, montant, palier_key, statut, cree_le')
+          .order('cree_le', ascending: false)
+          .limit(50);
+      final list = List<Map<String, dynamic>>.from(pays as List);
+      pendingPayCount =
+          list.where((p) => p['statut']?.toString() == 'en_attente').length;
+      recentPay = list.take(6).toList();
+    } catch (_) {}
+
+    try {
+      final teachers = await _client
+          .from('teacher_partner_applications')
+          .select('id, verification_status')
+          .eq('verification_status', 'PENDING_REVIEW');
+      pendingTeachCount = (teachers as List).length;
+    } catch (_) {}
+
+    try {
+      final subs = await _client
+          .from('abonnements')
+          .select('id')
+          .eq('statut', 'actif');
+      activeSubsCount = (subs as List).length;
+    } catch (_) {}
+
+    if (!mounted) return;
+    setState(() {
+      _totalUsers = usersCount;
+      _pendingPayments = pendingPayCount;
+      _pendingTeachers = pendingTeachCount;
+      _activeSubs = activeSubsCount;
+      _recentPayments = recentPay;
+      _isLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(32.0),
+      padding: const EdgeInsets.all(24.0),
       children: [
-        // En-tête de bienvenue
-        const Text(
-          'Vue Générale',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textDark,
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Voici les performances globales de e-eduPocket aujourd\'hui.',
-          style: TextStyle(color: AppColors.textMuted, fontSize: 16),
-        ),
-        const SizedBox(height: 32),
-
-        // Ligne des KPIs (Statistiques clés)
-        Wrap(
-          spacing: 24,
-          runSpacing: 24,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildKpiCard('Élèves Actifs', '1,248', '+12%', Icons.school_rounded, AppColors.primary),
-            _buildKpiCard('Parents Connectés', '432', '+5%', Icons.family_restroom_rounded, Colors.blue.shade700),
-            _buildKpiCard('Taux de Réussite', '68%', '+2.4%', Icons.auto_graph_rounded, AppColors.accent),
-            _buildKpiCard('Abonnements Premium', '156', '+8%', Icons.workspace_premium_rounded, Colors.purple.shade600),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Vue Générale',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'Données en direct depuis Supabase (EduPocket / PhiloPocket).',
+                    style: TextStyle(color: AppColors.textMuted, fontSize: 15),
+                  ),
+                ],
+              ),
+            ),
+            FilledButton.icon(
+              onPressed: _isLoading ? null : _loadMetrics,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Actualiser'),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+            ),
           ],
         ),
-        const SizedBox(height: 40),
-
-        // Contenu Principal (Graphiques & Activités)
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final isDesktop = constraints.maxWidth > 900;
-            return Flex(
-              direction: isDesktop ? Axis.horizontal : Axis.vertical,
+        const SizedBox(height: 24),
+        if (_isLoading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 48),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else ...[
+          Wrap(
+            spacing: 20,
+            runSpacing: 20,
+            children: [
+              _buildKpiCard(
+                'Paiements en attente',
+                '$_pendingPayments',
+                'À valider',
+                Icons.payments_rounded,
+                Colors.orange.shade800,
+                onTap: () => context.go('/payments'),
+              ),
+              _buildKpiCard(
+                'Dossiers enseignants',
+                '$_pendingTeachers',
+                'En attente',
+                Icons.verified_user_rounded,
+                Colors.blue.shade700,
+                onTap: () => context.go('/teachers'),
+              ),
+              _buildKpiCard(
+                'Utilisateurs inscrits',
+                '$_totalUsers',
+                'Total base',
+                Icons.people_alt_rounded,
+                AppColors.primary,
+                onTap: () => context.go('/users'),
+              ),
+              _buildKpiCard(
+                'Abonnements actifs',
+                '$_activeSubs',
+                'Platon & Aristote',
+                Icons.workspace_premium_rounded,
+                Colors.purple.shade600,
+                onTap: () => context.go('/users'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 32),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Zone principale (Graphique ou raccourcis)
-                Expanded(
-                  flex: isDesktop ? 2 : 0,
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 10, offset: const Offset(0, 4)),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Actions Rapides',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textDark),
-                        ),
-                        const SizedBox(height: 24),
-                        Row(
-                          children: [
-                            Expanded(child: _buildActionButton('Gérer les documents', Icons.folder_copy_rounded, AppColors.primary, () => context.go('/documents'))),
-                            const SizedBox(width: 16),
-                            Expanded(child: _buildActionButton('Quiz bientôt disponible', Icons.quiz_rounded, AppColors.accent, null)),
-                            const SizedBox(width: 16),
-                            Expanded(child: _buildActionButton('Annonces bientôt disponibles', Icons.campaign_rounded, AppColors.secondary, null)),
-                          ],
-                        ),
-                        const SizedBox(height: 32),
-                        Container(
-                          height: 200,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.backgroundLight,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: const Center(
-                            child: Text(
-                              '📊 Graphique d\'engagement des élèves (À venir avec les données réelles)',
-                              style: TextStyle(color: AppColors.textMuted),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                const Text(
+                  'Actions Rapides',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
                   ),
                 ),
-                
-                SizedBox(height: isDesktop ? 0 : 24, width: isDesktop ? 24 : 0),
-
-                // Colonne latérale (Activités récentes)
-                Expanded(
-                  flex: isDesktop ? 1 : 0,
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 10, offset: const Offset(0, 4)),
-                      ],
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    _buildActionButton(
+                      'Valider les paiements',
+                      Icons.payments_rounded,
+                      Colors.orange.shade800,
+                      () => context.go('/payments'),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Activité Récente',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textDark),
-                        ),
-                        const SizedBox(height: 24),
-                        _buildActivityItem('Prof. Diallo a publié "La Conscience".', 'Il y a 2 heures', Icons.menu_book_rounded, Colors.blue),
-                        _buildActivityItem('Nouvel abonnement Confort souscrit.', 'Il y a 4 heures', Icons.star_rounded, AppColors.accent),
-                        _buildActivityItem('Signale d\'erreur sur le Quiz #4.', 'Hier', Icons.warning_rounded, AppColors.error),
-                        _buildActivityItem('Mise à jour des Progressions IPN.', 'Hier', Icons.picture_as_pdf_rounded, AppColors.primary),
-                      ],
+                    _buildActionButton(
+                      'Valider les enseignants',
+                      Icons.verified_user_rounded,
+                      Colors.blue.shade700,
+                      () => context.go('/teachers'),
                     ),
-                  ),
+                    _buildActionButton(
+                      'Modérer les cours',
+                      Icons.menu_book_rounded,
+                      AppColors.primary,
+                      () => context.go('/cours'),
+                    ),
+                    _buildActionButton(
+                      'Documents IPN',
+                      Icons.folder_copy_rounded,
+                      Colors.teal.shade700,
+                      () => context.go('/documents'),
+                    ),
+                    _buildActionButton(
+                      'Tarifs & Numéros',
+                      Icons.tune_rounded,
+                      Colors.purple.shade700,
+                      () => context.go('/settings'),
+                    ),
+                  ],
                 ),
               ],
-            );
-          }
-        ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Derniers paiements Mobile Money',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => context.go('/payments'),
+                      child: const Text('Voir tout'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (_recentPayments.isEmpty)
+                  const Text(
+                    'Aucun paiement enregistré pour le moment.',
+                    style: TextStyle(color: AppColors.textMuted),
+                  )
+                else
+                  ..._recentPayments.map((p) {
+                    final statut = p['statut']?.toString() ?? 'en_attente';
+                    final isPending = statut == 'en_attente';
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: CircleAvatar(
+                        backgroundColor: (isPending ? Colors.orange : AppColors.success)
+                            .withValues(alpha: 0.12),
+                        child: Icon(
+                          isPending ? Icons.hourglass_top_rounded : Icons.check_rounded,
+                          color: isPending ? Colors.orange.shade800 : AppColors.success,
+                          size: 18,
+                        ),
+                      ),
+                      title: Text(
+                        '${(p['operateur'] ?? '').toString().toUpperCase()} · ${p['montant'] ?? 0} FCFA · ${p['palier_key'] ?? '-'}',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      subtitle: Text('Réf. ${p['reference_transaction'] ?? '-'}'),
+                      trailing: Text(
+                        statut,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: isPending ? Colors.orange.shade800 : AppColors.success,
+                        ),
+                      ),
+                      onTap: () => context.go('/payments'),
+                    );
+                  }),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }
 
-  Widget _buildKpiCard(String title, String value, String growth, IconData icon, Color color) {
-    return Container(
-      width: 250,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 10, offset: const Offset(0, 4)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(title, style: const TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.w600)),
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
+  Widget _buildKpiCard(
+    String title,
+    String value,
+    String subtitle,
+    IconData icon,
+    Color color, {
+    VoidCallback? onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: 240,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      color: AppColors.textMuted,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13.5,
+                    ),
+                  ),
                 ),
-                child: Icon(icon, color: color, size: 20),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(icon, color: color, size: 20),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textDark,
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(value, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textDark)),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Icon(Icons.trending_up_rounded, color: AppColors.success, size: 16),
-              const SizedBox(width: 4),
-              Text(growth, style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.bold)),
-              const Text(' ce mois-ci', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
-            ],
-          ),
-        ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildActionButton(String label, IconData icon, Color color, VoidCallback? onPressed) {
+  Widget _buildActionButton(
+    String label,
+    IconData icon,
+    Color color,
+    VoidCallback onPressed,
+  ) {
     return ElevatedButton.icon(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: color.withOpacity(0.1),
+        backgroundColor: color.withValues(alpha: 0.1),
         foregroundColor: color,
         elevation: 0,
-        padding: const EdgeInsets.symmetric(vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      icon: Icon(icon),
+      icon: Icon(icon, size: 18),
       label: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
-    );
-  }
-
-  Widget _buildActivityItem(String text, String time, IconData icon, Color iconColor) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: iconColor.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: iconColor, size: 16),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(text, style: const TextStyle(fontWeight: FontWeight.w500, color: AppColors.textDark)),
-                const SizedBox(height: 4),
-                Text(time, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../screens/auth/login_screen.dart';
-import '../../screens/dashboard/admin_dashboard_screen.dart';
-import '../../screens/layout/admin_layout.dart';
 import '../../screens/courses/admin_courses_screen.dart';
 import '../../screens/courses/admin_documents_screen.dart';
+import '../../screens/dashboard/admin_dashboard_screen.dart';
+import '../../screens/layout/admin_layout.dart';
+import '../../screens/payments/admin_payments_screen.dart';
+import '../../screens/settings/admin_settings_screen.dart';
+import '../../screens/teachers/admin_teachers_screen.dart';
+import '../../screens/users/admin_users_screen.dart';
+
+const _privilegedRoles = {'admin', 'superadmin', 'coordinator', 'concepteur'};
 
 final appRouter = GoRouter(
   initialLocation: '/dashboard',
@@ -21,16 +28,38 @@ final appRouter = GoRouter(
     }
 
     var isAdministrator = false;
-    try {
-      final profile = await client
-          .from('utilisateurs')
-          .select('role')
-          .eq('id', session.user.id)
-          .maybeSingle();
-      isAdministrator = const {'admin', 'superadmin', 'coordinator'}
-          .contains(profile?['role']);
-    } catch (_) {
-      // Fail closed if the role cannot be verified.
+    final appRole =
+        (session.user.appMetadata['role']?.toString() ?? '').trim().toLowerCase();
+    if (_privilegedRoles.contains(appRole)) {
+      isAdministrator = true;
+    }
+
+    if (!isAdministrator) {
+      try {
+        final profile = await client
+            .from('utilisateurs')
+            .select('role, is_admin')
+            .eq('id', session.user.id)
+            .maybeSingle();
+        final dbRole =
+            (profile?['role']?.toString() ?? '').trim().toLowerCase();
+        isAdministrator =
+            profile?['is_admin'] == true || _privilegedRoles.contains(dbRole);
+      } catch (_) {
+        // Repli si la colonne is_admin n'existait pas sur un environnement ancien.
+        try {
+          final profile = await client
+              .from('utilisateurs')
+              .select('role')
+              .eq('id', session.user.id)
+              .maybeSingle();
+          final dbRole =
+              (profile?['role']?.toString() ?? '').trim().toLowerCase();
+          isAdministrator = _privilegedRoles.contains(dbRole);
+        } catch (_) {
+          // Fail closed if the role cannot be verified.
+        }
+      }
     }
 
     if (!isAdministrator) {
@@ -47,8 +76,37 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/unauthorized',
-      builder: (context, state) => const Scaffold(
-        body: Center(child: Text('Accès réservé à l’équipe d’administration.')),
+      builder: (context, state) => Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.lock_outline_rounded, size: 56, color: Colors.redAccent),
+                const SizedBox(height: 16),
+                const Text(
+                  'Accès réservé à l’équipe d’administration EduPocket.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Vérifiez que votre compte dispose de is_admin = true ou du rôle admin/superadmin dans Supabase.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () async {
+                    await Supabase.instance.client.auth.signOut();
+                    if (context.mounted) context.go('/login');
+                  },
+                  child: const Text('Se déconnecter'),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     ),
     ShellRoute(
@@ -60,7 +118,14 @@ final appRouter = GoRouter(
           path: '/dashboard',
           builder: (context, state) => const AdminDashboardScreen(),
         ),
-        // Other routes like /cours, /users, etc. will go here
+        GoRoute(
+          path: '/payments',
+          builder: (context, state) => const AdminPaymentsScreen(),
+        ),
+        GoRoute(
+          path: '/teachers',
+          builder: (context, state) => const AdminTeachersScreen(),
+        ),
         GoRoute(
           path: '/cours',
           builder: (context, state) => const AdminCoursesScreen(),
@@ -71,15 +136,11 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/users',
-          builder: (context, state) => const Center(child: Text('Gestion des utilisateurs (À venir)')),
+          builder: (context, state) => const AdminUsersScreen(),
         ),
         GoRoute(
-          path: '/disciplines',
-          builder: (context, state) => const Center(child: Text('Gestion des disciplines (À venir)')),
-        ),
-        GoRoute(
-          path: '/modules',
-          builder: (context, state) => const Center(child: Text('Modules Futurs (À venir)')),
+          path: '/settings',
+          builder: (context, state) => const AdminSettingsScreen(),
         ),
       ],
     ),
