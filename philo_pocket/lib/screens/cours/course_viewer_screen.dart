@@ -98,11 +98,26 @@ class CourseViewerScreen extends ConsumerStatefulWidget {
   final String notion;
   final String? discipline;
   final String? niveau;
+  final String? serie;
 
-  const CourseViewerScreen({super.key, required this.notion, this.discipline, this.niveau});
+  const CourseViewerScreen({
+    super.key,
+    required this.notion,
+    this.discipline,
+    this.niveau,
+    this.serie,
+  });
 
-  static String getAssetPathForNotion(String notion, {String niveau = ''}) {
-    return CourseAssetRegistry.resolveAssetPath(notion, niveau: niveau);
+  static String getAssetPathForNotion(
+    String notion, {
+    String niveau = '',
+    String? serie,
+  }) {
+    return CourseAssetRegistry.resolveAssetPath(
+      notion,
+      niveau: niveau,
+      serie: serie,
+    );
   }
 
   @override
@@ -269,12 +284,96 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     // Disambiguation prioritaire selon le niveau de l'élève (ex: 5ème vs 6ème)
     final student = ref.watch(studentProvider);
     final niveau = (widget.niveau ?? student.niveau).toLowerCase();
+    final effectiveSerie = (widget.serie?.trim().isNotEmpty == true)
+        ? widget.serie!.trim()
+        : student.serie.trim();
+    final normalizedExplicitDisc =
+        widget.discipline?.trim().toLowerCase() ?? '';
+    final isPhiloRequest = normalizedExplicitDisc.contains('philo') ||
+        (normalizedExplicitDisc.isEmpty &&
+            QuizModelService.inferDiscipline(widget.notion) == 'philo');
+    final isPhiloToDraft = isPhiloRequest &&
+        CourseAssetRegistry.isPhiloToDraft(
+          widget.notion,
+          niveau: niveau,
+          serie: effectiveSerie,
+        );
 
     final assetPath = CourseAssetRegistry.resolveAssetPath(
       widget.notion,
       niveau: niveau,
       discipline: widget.discipline,
+      serie: effectiveSerie,
     );
+
+    if (isPhiloToDraft) {
+      final isIntro = _isSegmentIntroNotion(widget.notion);
+      final serieLabel = effectiveSerie.isNotEmpty
+          ? ' · Série $effectiveSerie'
+          : '';
+      return Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.pop(),
+          ),
+          title: Text(
+            widget.notion,
+            style: const TextStyle(fontSize: 16),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.amber.shade50,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.amber.shade300),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.edit_note_rounded,
+                      size: 36,
+                      color: Colors.amber.shade900,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Contenu à rédiger',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.amber.shade900,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      isIntro
+                          ? 'Cette introduction de segment$serieLabel est en cours de rédaction afin de correspondre exactement aux notions du programme officiel IPN de ta série.'
+                          : 'Cette notion$serieLabel est inscrite au programme officiel IPN et sa fiche dédiée est en cours de rédaction.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: Colors.grey.shade800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
 
     // Filigrane dynamique anti-fuite / traçabilité
     String userEmail = '';

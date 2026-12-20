@@ -74,6 +74,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+          ],
           'Mythe et Philosophie': [
             'Introduction au segment : Mythe et Philosophie',
             'Genèse de la philosophie : du mythe à la rationalité',
@@ -133,6 +136,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+          ],
           'Mythe et Philosophie': [
             'Introduction au segment : Mythe et Philosophie',
             'Genèse de la philosophie : du mythe à la rationalité',
@@ -190,6 +196,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Pourquoi philosopher aujourd\'hui ? (Séries Scientifiques)',
+          ],
           'Mythe et Philosophie': [
             'Introduction au segment : Mythe et Philosophie',
             'Genèse de la philosophie : du mythe à la rationalité',
@@ -251,8 +260,11 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
-          'Mythe et Philosophie': [
-            'Introduction au segment : Mythe et Philosophie',
+          'Introduction Générale': [
+            'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+          ],
+          'Philosophie': [
+            'Introduction au segment : Philosophie',
             'Genèse de la philosophie : du mythe à la rationalité',
           ],
           'Croyance et Savoir': [
@@ -264,8 +276,9 @@ class ProgrammeOfficiel {
           'Méthodologie': ['Le sujet-question'],
           'Être et Pensée': [
             'Introduction au segment : Être et Pensée',
-            'La nature et l\'écologie',
-            'L\'homme : l\'âme et le corps',
+            'La nature',
+            'L\'homme',
+            'L\'écologie',
           ],
         };
       case 2:
@@ -277,7 +290,7 @@ class ProgrammeOfficiel {
           'Le Monde et les Valeurs': [
             'Introduction au segment : Le Monde et les Valeurs',
             'La démocratie',
-            'La conscience et la dignité',
+            'La dignité',
             'Le beau',
           ],
           'Méthodologie ': ['Le sujet-texte'],
@@ -305,6 +318,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Pourquoi philosopher aujourd\'hui ?',
+          ],
           'Mythe et Philosophie': [
             'Introduction au segment : Mythe et Philosophie',
             'Genèse de la philosophie : du mythe à la rationalité',
@@ -318,8 +334,8 @@ class ProgrammeOfficiel {
           'Méthodologie': ['Le sujet-question'],
           'Être et Pensée': [
             'Introduction au segment : Être et Pensée',
-            'La nature et l\'écologie',
-            'L\'homme : l\'âme et le corps',
+            'La nature',
+            'L\'homme',
           ],
         };
       case 2:
@@ -358,6 +374,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Penser la condition humaine',
+          ],
           'L\'Individu et la Société': [
             'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
@@ -432,6 +451,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Penser la condition humaine',
+          ],
           'L\'Individu et la Société': [
             'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
@@ -501,6 +523,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Penser la condition humaine (Séries C & D)',
+          ],
           'L\'Individu et la Société': [
             'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
@@ -584,20 +609,24 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Penser la condition humaine',
+          ],
           'L\'Individu et la Société': [
             'Introduction au segment : L\'Individu et la Société',
-            'La conscience et l\'inconscient',
+            'La conscience',
             'Autrui',
           ],
           'Méthodologie': ['Le sujet-question'],
           'L\'Individu et la Société (suite et fin)': [
-            'L\'ethnie et la nation',
+            'L\'ethnie',
+            'La nation',
           ],
           'Méthodologie ': ['Le sujet-citation'],
           'Culture et Civilisation (Partie 1)': [
             'Introduction au segment : Culture et Civilisation',
             'Le langage',
-            'L\'art et la technique',
+            'L\'art',
             'Le travail',
             'Les médias',
           ],
@@ -606,7 +635,7 @@ class ProgrammeOfficiel {
       case 2:
         return {
           'Culture et Civilisation (Partie 2)': [
-            'Le travail et les échanges',
+            'Les échanges',
             'La technique',
           ],
           'Le Relatif et L\'Absolu': [
@@ -644,6 +673,9 @@ class ProgrammeOfficiel {
     switch (trimestre) {
       case 1:
         return {
+          'Introduction Générale': [
+            'Introduction générale : Penser la condition humaine',
+          ],
           'L\'Individu et la Société': [
             'Introduction au segment : L\'Individu et la Société',
             'La conscience et l\'inconscient',
@@ -651,7 +683,8 @@ class ProgrammeOfficiel {
           ],
           'Méthodologie': ['Le sujet-question'],
           'L\'Individu et la Société (suite et fin)': [
-            'L\'ethnie et la nation',
+            'L\'ethnie',
+            'La nation',
           ],
           'Méthodologie ': ['Le sujet-citation'],
           'Culture et Civilisation (Partie 1)': [
@@ -666,7 +699,8 @@ class ProgrammeOfficiel {
           'Culture et Civilisation (Partie 2)': ['La technique'],
           'Le Relatif et L\'Absolu': [
             'Introduction au segment : Le Relatif et l\'Absolu',
-            'Le temps et la mémoire',
+            'Le temps',
+            'La mémoire',
           ],
           'La Raison et le Réel': [
             'Introduction au segment : La Raison et le Réel',

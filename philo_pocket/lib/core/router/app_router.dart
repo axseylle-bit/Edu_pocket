@@ -397,8 +397,13 @@ final GoRouter appRouter = GoRouter(
         final notion = state.uri.queryParameters['notion'] ?? 'Notion';
         final discipline = state.uri.queryParameters['discipline'];
         final niveau = state.uri.queryParameters['niveau'];
+        final serie = state.uri.queryParameters['serie'];
         return CourseViewerScreen(
-            notion: notion, discipline: discipline, niveau: niveau);
+          notion: notion,
+          discipline: discipline,
+          niveau: niveau,
+          serie: serie,
+        );
       },
     ),
     GoRoute(

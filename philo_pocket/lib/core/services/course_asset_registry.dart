@@ -41,6 +41,12 @@ class CourseAssetRegistry {
         'assets/courses/science_et_verite.md',
     'introduction générale : penser la condition humaine':
         'assets/courses/introduction_generale_a.md',
+    'introduction générale : penser la condition humaine (séries c & d)':
+        'assets/courses/introduction_generale_cd.md',
+    'introduction générale : pourquoi philosopher aujourd\'hui ?':
+        'assets/courses/introduction_generale.md',
+    'introduction générale : pourquoi philosopher aujourd\'hui ? (séries scientifiques)':
+        'assets/courses/introduction_generale_s.md',
     'introduction au segment : l\'individu et la société':
         'assets/courses/individu_et_societe.md',
     'autrui et les passions':
@@ -51,8 +57,6 @@ class CourseAssetRegistry {
         'assets/courses/relatif_et_absolu.md',
     'l\'histoire et le temps':
         'assets/courses/l_histoire.md',
-    'la mémoire':
-        'assets/courses/temps_et_memoire.md',
     'l\'existence et la mort':
         'assets/courses/existence_et_mort.md',
     'l\'histoire':
@@ -151,6 +155,35 @@ class CourseAssetRegistry {
         'assets/courses/le_sujet_question.md',
     'le sujet-texte':
         'assets/methodologie/sujet_texte.md',
+    // --- MÉTHODOLOGIE & PRÉPARATION AU BAC (fiches assets/methodologie/) ---
+    'étude de l\'œuvre et contrôle de lecture':
+        'assets/methodologie/etude_oeuvre_philosophique.md',
+    'étude d\'une œuvre en partie':
+        'assets/methodologie/etude_oeuvre_philosophique.md',
+    'étude intégrale d\'une œuvre':
+        'assets/methodologie/etude_oeuvre_philosophique.md',
+    'étude partielle d\'une œuvre et contrôle de lecture':
+        'assets/methodologie/etude_oeuvre_philosophique.md',
+    'étude partielle de l\'œuvre et contrôle de lecture':
+        'assets/methodologie/etude_oeuvre_philosophique.md',
+    'l\'épreuve orale au baccalauréat':
+        'assets/methodologie/epreuve_orale_et_question_au_choix.md',
+    'la question au choix':
+        'assets/methodologie/epreuve_orale_et_question_au_choix.md',
+    'les récapitulatifs de la préparation à l\'oral du bac':
+        'assets/methodologie/epreuve_orale_et_question_au_choix.md',
+    'renforcement des acquis méthodologiques (sujet-question, sujet-citation et sujet-texte)':
+        'assets/methodologie/synthese_methodologique_et_revisions_bac.md',
+    'les révisions générales':
+        'assets/methodologie/synthese_methodologique_et_revisions_bac.md',
+    'évaluation type bac':
+        'assets/methodologie/synthese_methodologique_et_revisions_bac.md',
+    'le beau':
+        'assets/courses/le_beau.md',
+    'mathématiques et réalité':
+        'assets/courses/mathematiques_et_realite.md',
+    'mathematiques et realite':
+        'assets/courses/mathematiques_et_realite.md',
     'être et pensée : la nature, l\'écologie, l\'homme et l\'âme':
         'assets/courses/etre_et_pensee.md',
     'la nature et l\'écologie':
@@ -188,8 +221,6 @@ class CourseAssetRegistry {
     'la coutume et le sacré':
         'assets/courses/la_coutume_et_le_sacre.md',
     'la coutume. le sacré':
-        'assets/courses/la_coutume_et_le_sacre.md',
-    'la coutume':
         'assets/courses/la_coutume_et_le_sacre.md',
     'science et vérité : la théorie, l\'expérimentation et la logique':
         'assets/courses/science_et_verite.md',
@@ -1921,8 +1952,149 @@ class CourseAssetRegistry {
     return false;
   }
 
+  /// Notions autonomes spécifiques à certaines séries (B, S, SI–STI–STL, STMG, PRO)
+  /// dont la fiche rédigée n'existe pas encore : ne JAMAIS les résoudre par
+  /// inclusion partielle vers un cours fusionné de la série A.
+  static const Set<String> philoToDraftStandaloneNotions = {
+    'la sorcellerie',
+    'la coutume',
+    'le sacré',
+    'le sacre',
+    'la dignité',
+    'la dignite',
+    'la nature',
+    'l\'écologie',
+    'l\'ecologie',
+    'l\'homme',
+    'la conscience',
+    'l\'art',
+    'les échanges',
+    'les echanges',
+    'l\'ethnie',
+    'la nation',
+    'le temps',
+    'la mémoire',
+    'la memoire',
+    'introduction au segment : philosophie',
+  };
+
+  static String _normalizePhiloSerieKey(String? serie) {
+    final s = (serie ?? '').trim().toUpperCase();
+    if (s.isEmpty || s.startsWith('A')) return 'A';
+    if (s == 'B' || s.startsWith('B ') || s == 'SES') return 'B';
+    if (s.contains('STMG') ||
+        s.contains('CFE') ||
+        s.contains('CGRH') ||
+        s.contains('GSI') ||
+        s.contains('MERCATIQUE') ||
+        RegExp(r'^G[1-3]\b').hasMatch(s)) {
+      return 'STMG';
+    }
+    if (s.contains('PRO') ||
+        s.contains('TCG') ||
+        s.contains('TGA') ||
+        s.contains('STG') ||
+        s.contains('CET')) {
+      return 'PRO';
+    }
+    if (s.contains('SI') ||
+        s.contains('STI') ||
+        s.contains('STL') ||
+        s.contains('BIOTECH') ||
+        s.contains('SPCL') ||
+        s == 'TI' ||
+        RegExp(r'^F[1-4]\b').hasMatch(s)) {
+      return 'SI';
+    }
+    if (s.startsWith('C') || s.startsWith('D') || s.startsWith('S')) {
+      return 'CD';
+    }
+    return 'A';
+  }
+
+  /// Indique si une introduction de segment ou générale de philosophie est
+  /// strictement conforme au périmètre IPN de la série cible.
+  /// Si false, l'application doit afficher l'état vide `to_draft` sans
+  /// dupliquer le texte d'une série A.
+  static bool isPhiloIntroConformingForSerie({
+    required String notion,
+    required String niveau,
+    required String serie,
+  }) {
+    final n = notion.trim().toLowerCase();
+    final isIntro = n.startsWith('introduction au segment') ||
+        n.startsWith('introduction générale') ||
+        n.startsWith('introduction generale');
+    if (!isIntro) return true;
+
+    final lvl = niveau.trim().toLowerCase();
+    final isPremiere = lvl.contains('1') || lvl.contains('prem');
+    final s = _normalizePhiloSerieKey(serie);
+
+    // Série A1–A2 : référence validée initiale.
+    if (s == 'A') return true;
+
+    if (isPremiere) {
+      if (n.startsWith('introduction générale') ||
+          n.startsWith('introduction generale')) {
+        // `introduction_generale_s.md` est conforme pour 1ère S / SI-STI-STL uniquement.
+        return s == 'CD' || s == 'SI';
+      }
+      if (n.contains('mythe et philosophie')) {
+        return s == 'B' || s == 'CD' || s == 'SI' || s == 'PRO';
+      }
+      if (n.contains('être et pensée') || n.contains('etre et pensee')) {
+        return s == 'B' || s == 'CD' || s == 'SI';
+      }
+      if (n.contains('science et vérité') || n.contains('science et verite')) {
+        return s == 'B' || s == 'CD' || s == 'SI' || s == 'STMG';
+      }
+      // Philosophie (STMG), Croyance et Savoir (hors A), Le Monde et les Valeurs (hors A)
+      return false;
+    }
+
+    // Terminale
+    if (n.startsWith('introduction générale') ||
+        n.startsWith('introduction generale')) {
+      // `introduction_generale_cd.md` est conforme pour Tle C & D uniquement.
+      return s == 'CD';
+    }
+    if (n.contains('individu et la société') ||
+        n.contains('individu et la societe')) {
+      return s == 'B' || s == 'CD' || s == 'SI';
+    }
+    // Culture et Civilisation, Le Relatif et l'Absolu, La Raison et le Réel,
+    // La Politique et la Morale diffèrent de Tle A (ou incluent une incise hors série).
+    return false;
+  }
+
+  /// Indique si une notion/introduction de philosophie est marquée `to_draft`
+  /// (contenu à rédiger ultérieurement, sans héritage d'une autre série).
+  static bool isPhiloToDraft(
+    String notion, {
+    String niveau = '',
+    String? serie,
+  }) {
+    final normalized = notion.trim().toLowerCase();
+    if (philoToDraftStandaloneNotions.contains(normalized)) return true;
+    final cleanSerie = (serie ?? '').trim();
+    if (cleanSerie.isNotEmpty) {
+      return !isPhiloIntroConformingForSerie(
+        notion: notion,
+        niveau: niveau,
+        serie: cleanSerie,
+      );
+    }
+    return false;
+  }
+
   /// Résolution intelligente et tolérante du chemin d'accès au cours
-  static String resolveAssetPath(String notion, {String niveau = '', String? discipline}) {
+  static String resolveAssetPath(
+    String notion, {
+    String niveau = '',
+    String? discipline,
+    String? serie,
+  }) {
     final normalized = notion.trim().toLowerCase();
     final lvl = niveau.trim().toLowerCase();
     final normalizedDisc = discipline?.trim().toLowerCase() ?? '';
@@ -1976,6 +2148,14 @@ class CourseAssetRegistry {
                 lvl.contains('terminale') ||
                 lvl.contains('première') ||
                 lvl.contains('premiere')));
+
+    // Garde stricte de conformité IPN par série (Zéro héritage trompeur de la série A) :
+    // - notions autonomes sans fiche dédiée -> placeholder (`to_draft`)
+    // - introductions de segment non conformes à la série cible -> placeholder (`to_draft`)
+    if (isPhiloRequest &&
+        isPhiloToDraft(notion, niveau: niveau, serie: serie)) {
+      return placeholder;
+    }
 
     // Désambiguïsations prioritaires de niveau (ex: Collège 3ème vs 4ème vs 5ème)
     if (normalizedDisc.isEmpty || normalizedDisc == 'maths') {
