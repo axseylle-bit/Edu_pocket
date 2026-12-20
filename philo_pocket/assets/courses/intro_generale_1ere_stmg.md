@@ -1,0 +1,7 @@
+# Introduction Générale : Pourquoi philosopher aujourd'hui ?
+
+En Première STMG, tournée vers le management, la gestion, la communication et les organisations, la philosophie pourrait sembler éloignée des réalités de l'entreprise. C'est tout le contraire : prendre des décisions responsables, comprendre autrui, argumenter avec justesse et garder un regard critique sur l'information exigent exactement la rigueur que cultive cette discipline. Philosopher, ce n'est pas accumuler des formules lointaines, mais apprendre à penser par soi-même dans un monde en constante transformation.
+
+Votre année s'organise autour de cinq grands segments. Le premier, intitulé **Philosophie**, retrace la genèse de la discipline, ce moment décisif où l'esprit humain a quitté les récits mythiques pour rechercher des explications rationnelles. Vous aborderez ensuite **Croyance et Savoir** à travers trois notions majeures : la sorcellerie, la foi et la raison, et le sacré. Le segment **Être et Pensée** vous invitera à réfléchir successivement sur la nature, sur l'homme et sur l'écologie.
+
+Au deuxième trimestre, **Le Monde et les Valeurs** mettra en lumière trois exigences essentielles de la vie commune et du jugement : la démocratie, la dignité et le beau. L'année s'achèvera avec **Science et Vérité**, en examinant comment la théorie, l'expérimentation et la logique construisent une connaissance fiable. Par la pratique guidée de la dissertation et du commentaire de texte, vous gagnerez en clarté d'expression, en esprit de synthèse et en maturité citoyenne.

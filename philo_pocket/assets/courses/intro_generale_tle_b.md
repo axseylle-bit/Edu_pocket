@@ -1,0 +1,7 @@
+# Introduction Générale : Penser la condition humaine
+
+En Terminale série B, au croisement des sciences économiques, sociales et historiques, la philosophie vous donne le recul indispensable pour comprendre en profondeur le monde que vous étudiez déjà par les statistiques, les marchés et les institutions. Derrière chaque chiffre, chaque échange et chaque crise sociale, il y a des choix humains, des valeurs et des conflits d'interprétation que la réflexion critique permet d'éclairer avec justesse.
+
+Votre parcours s'ouvre sur **L'Individu et la Société**, en interrogeant la conscience et l'inconscient, les passions, autrui, ainsi que l'ethnie et la nation. Vous découvrirez ensuite dans **Culture et Civilisation** comment l'humanité transforme sa condition par le langage, les médias, le travail et les échanges, la technique, la religion, la tradition, puis le développement et le progrès.
+
+Au cœur de l'année, **Le Relatif et l'Absolu** vous confrontera à notre finitude et à notre devenir à travers l'existence et la mort puis l'histoire. **La Raison et le Réel** analysera les exigences de la preuve scientifique par la démonstration, les sciences du vivant et la vérité. Enfin, **La Politique et la Morale** réunira l'État, la justice, la citoyenneté, la violence, la liberté et le bonheur. Par la dissertation, le commentaire et la préparation de l'oral du baccalauréat, ce programme forge un jugement autonome, rigoureux et responsable.

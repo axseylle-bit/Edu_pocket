@@ -1,0 +1,7 @@
+# Introduction Générale : Pourquoi philosopher aujourd'hui ?
+
+En Première professionnelle, centrée sur les métiers du commerce, de la gestion et des services, la philosophie n'est ni un luxe théorique ni une matière étrangère à votre avenir. Tout professionnel responsable doit savoir analyser un problème, distinguer un fait vérifié d'une simple rumeur, respecter la dignité des personnes et justifier ses décisions avec clarté. La philosophie vous offre précisément cette boîte à outils de lucidité et de rigueur.
+
+Votre programme suit un itinéraire progressif en cinq segments. Il débute par **Mythe et Philosophie**, qui présente la naissance de la rationalité critique face au mythe ainsi que les grands courants philosophiques : matérialisme, idéalisme, empirisme et rationalisme. Vous explorerez ensuite **Croyance et Savoir** à travers la sorcellerie et le dialogue entre la foi et la raison. Le segment **Être et Pensée** interrogera deux réalités fondamentales : la nature et l'homme.
+
+Dans la suite de l'année, **Le Monde et les Valeurs** éclairera les fondements de la vie collective par la conscience et la dignité puis par la démocratie. Enfin, **Science et Vérité** vous initiera à la méthode scientifique en confrontant la théorie et l'expérimentation. Grâce à l'entraînement régulier au sujet-question, au sujet-citation et au sujet-texte, vous acquerrez une pensée autonome, claire et solidement structurée.

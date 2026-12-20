@@ -33,6 +33,8 @@ class CourseAssetRegistry {
         'assets/courses/genese_de_la_philosophie.md',
     'introduction au segment : croyance et savoir':
         'assets/courses/croyance_et_savoir.md',
+    'introduction au segment : philosophie':
+        'assets/courses/philosophie_1ere_stmg.md',
     'introduction au segment : être et pensée':
         'assets/courses/etre_et_pensee.md',
     'introduction au segment : le monde et les valeurs':
@@ -65,6 +67,12 @@ class CourseAssetRegistry {
         'assets/courses/temps_et_memoire.md',
     'le temps et la memoire':
         'assets/courses/temps_et_memoire.md',
+    'le temps':
+        'assets/courses/le_temps.md',
+    'la mémoire':
+        'assets/courses/la_memoire.md',
+    'la memoire':
+        'assets/courses/la_memoire.md',
     'introduction au segment : la raison et le réel':
         'assets/courses/raison_et_reel.md',
     'la vérité et la démonstration':
@@ -135,6 +143,8 @@ class CourseAssetRegistry {
         'assets/courses/sorcellerie_fetiche.md',
     'sorcellerie et fétiche':
         'assets/courses/sorcellerie_fetiche.md',
+    'la sorcellerie':
+        'assets/courses/la_sorcellerie.md',
     'le rêve et la réalité':
         'assets/courses/reve_et_realite.md',
     'le reve et la realite':
@@ -190,12 +200,22 @@ class CourseAssetRegistry {
         'assets/courses/la_nature_et_ecologie.md',
     'la nature. l\'écologie':
         'assets/courses/la_nature_et_ecologie.md',
+    'la nature':
+        'assets/courses/la_nature.md',
+    'l\'écologie':
+        'assets/courses/l_ecologie.md',
+    'l\'ecologie':
+        'assets/courses/l_ecologie.md',
     'l\'homme : l\'âme et le corps':
         'assets/courses/l_homme_corps_et_ame.md',
     'l\'homme : le corps et l\'âme':
         'assets/courses/l_homme_corps_et_ame.md',
+    'l\'homme':
+        'assets/courses/l_homme.md',
     'la conscience et l\'inconscient':
         'assets/courses/conscience_et_inconscient.md',
+    'la conscience':
+        'assets/courses/la_conscience.md',
     'l\'individu et la société : autrui et les passions':
         'assets/courses/individu_et_societe.md',
     'l\'individu et la société':
@@ -208,12 +228,20 @@ class CourseAssetRegistry {
         'assets/courses/les_passions.md',
     'l\'ethnie et la nation':
         'assets/courses/ethnie_et_nation.md',
+    'l\'ethnie':
+        'assets/courses/l_ethnie.md',
+    'la nation':
+        'assets/courses/la_nation.md',
     'le monde et les valeurs : la conscience, le bien et la démocratie':
         'assets/courses/le_monde_et_les_valeurs.md',
     'la conscience et la dignité':
         'assets/courses/la_conscience_et_la_dignite.md',
     'la conscience. la dignité':
         'assets/courses/la_conscience_et_la_dignite.md',
+    'la dignité':
+        'assets/courses/la_dignite.md',
+    'la dignite':
+        'assets/courses/la_dignite.md',
     'le bien':
         'assets/courses/le_bien.md',
     'la démocratie':
@@ -222,6 +250,12 @@ class CourseAssetRegistry {
         'assets/courses/la_coutume_et_le_sacre.md',
     'la coutume. le sacré':
         'assets/courses/la_coutume_et_le_sacre.md',
+    'la coutume':
+        'assets/courses/la_coutume.md',
+    'le sacré':
+        'assets/courses/le_sacre.md',
+    'le sacre':
+        'assets/courses/le_sacre.md',
     'science et vérité : la théorie, l\'expérimentation et la logique':
         'assets/courses/science_et_verite.md',
     'la théorie':
@@ -242,8 +276,14 @@ class CourseAssetRegistry {
         'assets/courses/travail_echange.md',
     'le travail':
         'assets/courses/le_travail.md',
+    'les échanges':
+        'assets/courses/les_echanges.md',
+    'les echanges':
+        'assets/courses/les_echanges.md',
     'l\'art et la technique':
         'assets/courses/art_et_technique.md',
+    'l\'art':
+        'assets/courses/l_art.md',
     'la technique':
         'assets/courses/la_technique.md',
     'la religion':
@@ -1952,31 +1992,9 @@ class CourseAssetRegistry {
     return false;
   }
 
-  /// Notions autonomes spécifiques à certaines séries (B, S, SI–STI–STL, STMG, PRO)
-  /// dont la fiche rédigée n'existe pas encore : ne JAMAIS les résoudre par
-  /// inclusion partielle vers un cours fusionné de la série A.
-  static const Set<String> philoToDraftStandaloneNotions = {
-    'la sorcellerie',
-    'la coutume',
-    'le sacré',
-    'le sacre',
-    'la dignité',
-    'la dignite',
-    'la nature',
-    'l\'écologie',
-    'l\'ecologie',
-    'l\'homme',
-    'la conscience',
-    'l\'art',
-    'les échanges',
-    'les echanges',
-    'l\'ethnie',
-    'la nation',
-    'le temps',
-    'la mémoire',
-    'la memoire',
-    'introduction au segment : philosophie',
-  };
+  /// Notions autonomes restant à rédiger (`to_draft`).
+  /// Vide depuis la rédaction complète des 14 notions autonomes IPN.
+  static const Set<String> philoToDraftStandaloneNotions = {};
 
   static String _normalizePhiloSerieKey(String? serie) {
     final s = (serie ?? '').trim().toUpperCase();
@@ -2012,61 +2030,194 @@ class CourseAssetRegistry {
     return 'A';
   }
 
-  /// Indique si une introduction de segment ou générale de philosophie est
-  /// strictement conforme au périmètre IPN de la série cible.
-  /// Si false, l'application doit afficher l'état vide `to_draft` sans
-  /// dupliquer le texte d'une série A.
-  static bool isPhiloIntroConformingForSerie({
+  /// Résout l'introduction de segment ou générale strictement conforme au
+  /// programme officiel IPN de la paire `(niveau, serie)`.
+  static String? resolvePhiloIntroAssetPath({
     required String notion,
     required String niveau,
-    required String serie,
+    required String? serie,
   }) {
     final n = notion.trim().toLowerCase();
     final isIntro = n.startsWith('introduction au segment') ||
         n.startsWith('introduction générale') ||
         n.startsWith('introduction generale');
-    if (!isIntro) return true;
+    if (!isIntro) return null;
 
     final lvl = niveau.trim().toLowerCase();
     final isPremiere = lvl.contains('1') || lvl.contains('prem');
     final s = _normalizePhiloSerieKey(serie);
 
-    // Série A1–A2 : référence validée initiale.
-    if (s == 'A') return true;
-
     if (isPremiere) {
       if (n.startsWith('introduction générale') ||
           n.startsWith('introduction generale')) {
-        // `introduction_generale_s.md` est conforme pour 1ère S / SI-STI-STL uniquement.
-        return s == 'CD' || s == 'SI';
+        switch (s) {
+          case 'B':
+            return 'assets/courses/intro_generale_1ere_b.md';
+          case 'CD':
+          case 'SI':
+            return 'assets/courses/introduction_generale_s.md';
+          case 'STMG':
+            return 'assets/courses/intro_generale_1ere_stmg.md';
+          case 'PRO':
+            return 'assets/courses/intro_generale_1ere_pro.md';
+          default:
+            return 'assets/courses/introduction_generale.md';
+        }
+      }
+      if (n.contains('philosophie') && !n.contains('mythe')) {
+        return 'assets/courses/philosophie_1ere_stmg.md';
       }
       if (n.contains('mythe et philosophie')) {
-        return s == 'B' || s == 'CD' || s == 'SI' || s == 'PRO';
+        return s == 'STMG'
+            ? 'assets/courses/philosophie_1ere_stmg.md'
+            : 'assets/courses/mythe_et_philosophie.md';
+      }
+      if (n.contains('croyance et savoir')) {
+        switch (s) {
+          case 'B':
+            return 'assets/courses/croyance_et_savoir_1ere_b.md';
+          case 'CD':
+          case 'SI':
+            return 'assets/courses/croyance_et_savoir_1ere_s.md';
+          case 'STMG':
+            return 'assets/courses/croyance_et_savoir_1ere_stmg.md';
+          case 'PRO':
+            return 'assets/courses/croyance_et_savoir_1ere_pro.md';
+          default:
+            return 'assets/courses/croyance_et_savoir.md';
+        }
       }
       if (n.contains('être et pensée') || n.contains('etre et pensee')) {
-        return s == 'B' || s == 'CD' || s == 'SI';
+        switch (s) {
+          case 'STMG':
+            return 'assets/courses/etre_et_pensee_1ere_stmg.md';
+          case 'PRO':
+            return 'assets/courses/etre_et_pensee_1ere_pro.md';
+          default:
+            return 'assets/courses/etre_et_pensee.md';
+        }
+      }
+      if (n.contains('le monde et les valeurs')) {
+        switch (s) {
+          case 'B':
+            return 'assets/courses/le_monde_et_les_valeurs_1ere_b.md';
+          case 'CD':
+          case 'SI':
+          case 'PRO':
+            return 'assets/courses/le_monde_et_les_valeurs_1ere_s_pro.md';
+          case 'STMG':
+            return 'assets/courses/le_monde_et_les_valeurs_1ere_stmg.md';
+          default:
+            return 'assets/courses/le_monde_et_les_valeurs.md';
+        }
       }
       if (n.contains('science et vérité') || n.contains('science et verite')) {
-        return s == 'B' || s == 'CD' || s == 'SI' || s == 'STMG';
+        return s == 'PRO'
+            ? 'assets/courses/science_et_verite_1ere_pro.md'
+            : 'assets/courses/science_et_verite.md';
       }
-      // Philosophie (STMG), Croyance et Savoir (hors A), Le Monde et les Valeurs (hors A)
-      return false;
+      return null;
     }
 
     // Terminale
     if (n.startsWith('introduction générale') ||
         n.startsWith('introduction generale')) {
-      // `introduction_generale_cd.md` est conforme pour Tle C & D uniquement.
-      return s == 'CD';
+      switch (s) {
+        case 'B':
+          return 'assets/courses/intro_generale_tle_b.md';
+        case 'CD':
+          return 'assets/courses/introduction_generale_cd.md';
+        case 'SI':
+          return 'assets/courses/intro_generale_tle_si.md';
+        case 'STMG':
+          return 'assets/courses/intro_generale_tle_stmg.md';
+        case 'PRO':
+          return 'assets/courses/intro_generale_tle_pro.md';
+        default:
+          return 'assets/courses/introduction_generale_a.md';
+      }
     }
     if (n.contains('individu et la société') ||
         n.contains('individu et la societe')) {
-      return s == 'B' || s == 'CD' || s == 'SI';
+      switch (s) {
+        case 'STMG':
+          return 'assets/courses/individu_et_societe_tle_stmg.md';
+        case 'PRO':
+          return 'assets/courses/individu_et_societe_tle_pro.md';
+        default:
+          return 'assets/courses/individu_et_societe.md';
+      }
     }
-    // Culture et Civilisation, Le Relatif et l'Absolu, La Raison et le Réel,
-    // La Politique et la Morale diffèrent de Tle A (ou incluent une incise hors série).
-    return false;
+    if (n.contains('culture et civilisation')) {
+      switch (s) {
+        case 'B':
+          return 'assets/courses/culture_et_civilisation_tle_b.md';
+        case 'CD':
+        case 'SI':
+          return 'assets/courses/culture_et_civilisation_tle_cd_si.md';
+        case 'STMG':
+          return 'assets/courses/culture_et_civilisation_tle_stmg.md';
+        case 'PRO':
+          return 'assets/courses/culture_et_civilisation_tle_pro.md';
+        default:
+          return 'assets/courses/culture_et_civilisation.md';
+      }
+    }
+    if (n.contains('relatif et l\'absolu') ||
+        n.contains('relatif et l absolu')) {
+      switch (s) {
+        case 'B':
+          return 'assets/courses/relatif_et_absolu_tle_b.md';
+        case 'CD':
+        case 'SI':
+          return 'assets/courses/relatif_et_absolu_tle_cd_si.md';
+        case 'STMG':
+          return 'assets/courses/relatif_et_absolu_tle_stmg.md';
+        case 'PRO':
+          return 'assets/courses/relatif_et_absolu_tle_pro.md';
+        default:
+          return 'assets/courses/relatif_et_absolu.md';
+      }
+    }
+    if (n.contains('raison et le réel') || n.contains('raison et le reel')) {
+      switch (s) {
+        case 'B':
+          return 'assets/courses/raison_et_reel_tle_b.md';
+        case 'CD':
+        case 'SI':
+          return 'assets/courses/raison_et_reel_tle_cd_si.md';
+        case 'STMG':
+        case 'PRO':
+          return 'assets/courses/raison_et_reel_tle_stmg_pro.md';
+        default:
+          return 'assets/courses/raison_et_reel.md';
+      }
+    }
+    if (n.contains('politique et la morale')) {
+      switch (s) {
+        case 'B':
+          return 'assets/courses/politique_et_morale_tle_b.md';
+        case 'CD':
+        case 'SI':
+          return 'assets/courses/politique_et_morale_tle_cd_si.md';
+        case 'STMG':
+        case 'PRO':
+          return 'assets/courses/politique_et_morale_tle_stmg_pro.md';
+        default:
+          return 'assets/courses/politique_et_morale.md';
+      }
+    }
+    return null;
   }
+
+  /// Toutes les introductions de segment/générales disposent désormais d'un
+  /// texte strictement aligné sur le programme officiel IPN de chaque série.
+  static bool isPhiloIntroConformingForSerie({
+    required String notion,
+    required String niveau,
+    required String serie,
+  }) =>
+      true;
 
   /// Indique si une notion/introduction de philosophie est marquée `to_draft`
   /// (contenu à rédiger ultérieurement, sans héritage d'une autre série).
@@ -2076,16 +2227,7 @@ class CourseAssetRegistry {
     String? serie,
   }) {
     final normalized = notion.trim().toLowerCase();
-    if (philoToDraftStandaloneNotions.contains(normalized)) return true;
-    final cleanSerie = (serie ?? '').trim();
-    if (cleanSerie.isNotEmpty) {
-      return !isPhiloIntroConformingForSerie(
-        notion: notion,
-        niveau: niveau,
-        serie: cleanSerie,
-      );
-    }
-    return false;
+    return philoToDraftStandaloneNotions.contains(normalized);
   }
 
   /// Résolution intelligente et tolérante du chemin d'accès au cours
@@ -2149,9 +2291,19 @@ class CourseAssetRegistry {
                 lvl.contains('première') ||
                 lvl.contains('premiere')));
 
-    // Garde stricte de conformité IPN par série (Zéro héritage trompeur de la série A) :
-    // - notions autonomes sans fiche dédiée -> placeholder (`to_draft`)
-    // - introductions de segment non conformes à la série cible -> placeholder (`to_draft`)
+    // Résolution prioritaire des introductions de segment / générales par (niveau, série)
+    if (isPhiloRequest) {
+      final introAsset = resolvePhiloIntroAssetPath(
+        notion: notion,
+        niveau: niveau,
+        serie: serie,
+      );
+      if (introAsset != null) {
+        return introAsset;
+      }
+    }
+
+    // Garde stricte de conformité IPN par série (Zéro héritage trompeur de la série A)
     if (isPhiloRequest &&
         isPhiloToDraft(notion, niveau: niveau, serie: serie)) {
       return placeholder;

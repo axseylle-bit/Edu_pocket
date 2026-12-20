@@ -19,6 +19,7 @@ import 'course_content_filter.dart';
 import '../../core/services/course_cache_service.dart';
 import '../../core/services/orientation_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/course_certification_card.dart';
 import '../../modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
 import '../../core/services/security_service.dart';
@@ -164,16 +165,50 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     'assets/courses/introduction_generale_a.md',
     'assets/courses/introduction_generale_cd.md',
     'assets/courses/introduction_generale_s.md',
+    'assets/courses/intro_generale_1ere_b.md',
+    'assets/courses/intro_generale_1ere_stmg.md',
+    'assets/courses/intro_generale_1ere_pro.md',
+    'assets/courses/intro_generale_tle_b.md',
+    'assets/courses/intro_generale_tle_si.md',
+    'assets/courses/intro_generale_tle_stmg.md',
+    'assets/courses/intro_generale_tle_pro.md',
     'assets/courses/mythe_et_philosophie.md',
+    'assets/courses/philosophie_1ere_stmg.md',
     'assets/courses/croyance_et_savoir.md',
+    'assets/courses/croyance_et_savoir_1ere_b.md',
+    'assets/courses/croyance_et_savoir_1ere_s.md',
+    'assets/courses/croyance_et_savoir_1ere_stmg.md',
+    'assets/courses/croyance_et_savoir_1ere_pro.md',
     'assets/courses/etre_et_pensee.md',
+    'assets/courses/etre_et_pensee_1ere_stmg.md',
+    'assets/courses/etre_et_pensee_1ere_pro.md',
     'assets/courses/le_monde_et_les_valeurs.md',
+    'assets/courses/le_monde_et_les_valeurs_1ere_b.md',
+    'assets/courses/le_monde_et_les_valeurs_1ere_s_pro.md',
+    'assets/courses/le_monde_et_les_valeurs_1ere_stmg.md',
     'assets/courses/science_et_verite.md',
+    'assets/courses/science_et_verite_1ere_pro.md',
     'assets/courses/individu_et_societe.md',
+    'assets/courses/individu_et_societe_tle_stmg.md',
+    'assets/courses/individu_et_societe_tle_pro.md',
     'assets/courses/culture_et_civilisation.md',
+    'assets/courses/culture_et_civilisation_tle_b.md',
+    'assets/courses/culture_et_civilisation_tle_cd_si.md',
+    'assets/courses/culture_et_civilisation_tle_stmg.md',
+    'assets/courses/culture_et_civilisation_tle_pro.md',
     'assets/courses/relatif_et_absolu.md',
+    'assets/courses/relatif_et_absolu_tle_b.md',
+    'assets/courses/relatif_et_absolu_tle_cd_si.md',
+    'assets/courses/relatif_et_absolu_tle_stmg.md',
+    'assets/courses/relatif_et_absolu_tle_pro.md',
     'assets/courses/raison_et_reel.md',
+    'assets/courses/raison_et_reel_tle_b.md',
+    'assets/courses/raison_et_reel_tle_cd_si.md',
+    'assets/courses/raison_et_reel_tle_stmg_pro.md',
     'assets/courses/politique_et_morale.md',
+    'assets/courses/politique_et_morale_tle_b.md',
+    'assets/courses/politique_et_morale_tle_cd_si.md',
+    'assets/courses/politique_et_morale_tle_stmg_pro.md',
   };
 
   bool _isSegmentIntroNotion(String notion, {String? assetPath}) {
@@ -306,25 +341,47 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       serie: effectiveSerie,
     );
 
+    final effectiveDiscKey =
+        (widget.discipline ?? 'philo').trim().toLowerCase();
+    final discLabel = effectiveDiscKey == 'maths'
+        ? 'Mathématiques'
+        : effectiveDiscKey == 'pc'
+            ? 'Physique-Chimie'
+            : effectiveDiscKey == 'svt'
+                ? 'S.V.T.'
+                : effectiveDiscKey == 'francais'
+                    ? 'Français'
+                    : 'Philosophie';
+    final discFallback = effectiveDiscKey == 'philo'
+        ? '/cours?discipline=philo'
+        : '/cours?discipline=$effectiveDiscKey';
+    final discHomeRoute = effectiveDiscKey == 'philo'
+        ? '/philo-pocket'
+        : '/discipline-space?discipline=$effectiveDiscKey';
+    final viewerBreadcrumbs = <EduBreadcrumbItem>[
+      const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+      EduBreadcrumbItem(discLabel, route: discHomeRoute),
+      EduBreadcrumbItem(widget.notion),
+    ];
+
     if (isPhiloToDraft) {
       final isIntro = _isSegmentIntroNotion(widget.notion);
       final serieLabel = effectiveSerie.isNotEmpty
           ? ' · Série $effectiveSerie'
           : '';
       return Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.pop(),
-          ),
+        appBar: EduAppBar(
+          fallbackRoute: discFallback,
           title: Text(
             widget.notion,
-            style: const TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 16, color: Colors.white),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
+          breadcrumbDark: true,
+          breadcrumbs: viewerBreadcrumbs,
         ),
         body: Center(
           child: Padding(
@@ -393,19 +450,18 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
         : 'EDUPOCKET • $studentName • ${student.niveau.toUpperCase()}';
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
+      appBar: EduAppBar(
+        fallbackRoute: discFallback,
         title: Text(
           widget.notion,
-          style: const TextStyle(fontSize: 16),
+          style: const TextStyle(fontSize: 16, color: Colors.white),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        breadcrumbs: viewerBreadcrumbs,
       ),
       body: WatermarkOverlay(
         text: watermarkText,
