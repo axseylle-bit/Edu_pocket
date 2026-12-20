@@ -1052,7 +1052,8 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
         "Réponds directement à ce que l'élève vient d'écrire (2 à 3 phrases maximum, ton humain, naturel et bienveillant, sans réponse toute faite) :\n"
         "- Si l'élève pose une question sur sa filière ou demande si cette matière fait partie de sa série (${student.niveau} ${student.serie} au Gabon, ex: SES uniquement en série B / STMG), réponds d'abord directement et honnêtement à sa question ; si la matière n'est pas dans sa série, termine par [STATUT:ABSENT] pour passer à la suite.\n"
         "- Si l'élève explique qu'il n'y a pas eu cours (professeur absent, cours annulé, élève absent), reconnais-le simplement sans lui demander de résumé.\n"
-        "- S'il donne un vrai résumé ou une idée clé du cours, réagis précisément à ce qu'il a dit (valide ce qui est juste, clarifie brièvement si besoin) sans rédiger la synthèse finale.\n"
+        "- IMPORTANT : Si l'élève donne SEULEMENT le nom de la matière ou le titre d'un chapitre sans expliquer en au moins une phrase ce qu'il a compris ou retenu (une idée clé, une définition, un auteur, un exemple), NE VALIDE JAMAIS : encourage-le et demande-lui de formuler en 1 ou 2 phrases ce qu'il a retenu, puis termine par [STATUT:RELANCE].\n"
+        "- S'il donne un vrai résumé ou une idée clé du cours (avec ses propres mots), réagis précisément à ce qu'il a dit (valide ce qui est juste, clarifie brièvement si besoin) sans rédiger la synthèse finale, puis termine par [STATUT:VALIDE].\n"
         "- S'il reste vague ou sans contenu sur le cours, réponds à sa remarque et pose une question courte pour l'aider à formuler en 1 ou 2 phrases ce qu'il a retenu.\n\n"
         "Termine impérativement ta réponse sur une nouvelle ligne par EXACTEMENT l'une de ces 3 balises :\n"
         "[STATUT:ABSENT]\n"
@@ -1078,7 +1079,11 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     if (raw.contains('[STATUT:ABSENT]')) {
       status = _Step1Status.absent;
     } else if (raw.contains('[STATUT:VALIDE]')) {
-      status = _Step1Status.valide;
+      // Verrou pédagogique : ne jamais valider si l'élève n'a donné que le nom
+      // de la matière ou le titre du chapitre sans dire ce qu'il en a retenu.
+      status = _hasRealStudentExplanation(matiere, eleveResponse, student)
+          ? _Step1Status.valide
+          : _Step1Status.relance;
     } else if (raw.contains('[STATUT:RELANCE]')) {
       status = _Step1Status.relance;
     } else if (_isAbsenceMessage(eleveResponse)) {
@@ -1095,7 +1100,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
         .replaceAll('[STATUT:RELANCE]', '')
         .trim();
 
-    if (cleanText.isEmpty || isCahierMock || !hasExplicitTag && status == _Step1Status.absent) {
+    final forcedRelanceOnShortTitle =
+        raw.contains('[STATUT:VALIDE]') && status == _Step1Status.relance;
+
+    if (cleanText.isEmpty ||
+        isCahierMock ||
+        forcedRelanceOnShortTitle ||
+        (!hasExplicitTag && status == _Step1Status.absent)) {
       if (status == _Step1Status.absent) {
         cleanText =
             "C'est noté pour **$matiere** : pas de cours aujourd'hui. Aucune synthèse ne sera inventée sur cette matière.";
@@ -1107,9 +1118,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
           nextNotion: nextNotion,
         );
       } else {
-        cleanText =
-            "Je n'ai pas encore de résumé de ton cours de **$matiere** 🙂\n"
-            "Dis-moi en une ou deux phrases ce que tu en as retenu (une définition, une idée, un exemple), ou touche une notion ci-dessous pour l'insérer et la compléter.";
+        final trimmed = eleveResponse.trim();
+        final looksLikeJustSubjectOrTitle =
+            trimmed.isNotEmpty && trimmed.split(RegExp(r'\s+')).length <= 6;
+        cleanText = looksLikeJustSubjectOrTitle
+            ? "Bien noté pour **$matiere** ! Avant de valider ta révision et de passer à la suite, dis-moi avec tes propres mots **en 1 ou 2 phrases** ce que tu as retenu de ce cours (une définition, une idée clé, un auteur ou un exemple vu en classe) 🙂"
+            : "Je n'ai pas encore de résumé de ton cours de **$matiere** 🙂\n"
+                "Dis-moi en une ou deux phrases ce que tu en as retenu (une définition, une idée, un exemple), ou touche une notion ci-dessous pour l'insérer et la compléter.";
       }
     }
 
@@ -1129,35 +1144,60 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
         low.contains('pas fait cours');
   }
 
-  /// Une réponse est « substantielle » si elle cite une notion du programme ou
-  /// contient au moins 4 mots porteurs de sens (hors formules creuses).
-  bool _isSubstantiveRecall(
+  /// Vérifie que l'élève a réellement formulé une explication ou une idée retenue
+  /// (et non simplement répété le nom de la matière ou le titre brut d'un chapitre).
+  bool _hasRealStudentExplanation(
     String subject,
     String text,
     StudentState student,
   ) {
-    final low = text.toLowerCase();
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+    final allTokens = trimmed
+        .toLowerCase()
+        .split(RegExp(r'[^a-zàâçéèêëîïôûùüÿœæ0-9]+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
+    // Une vraie phrase retenue comporte au moins 6 mots (ex: "j'ai retenu que...")
+    if (allTokens.length < 6) return false;
+
+    final low = trimmed.toLowerCase();
+    final subjectLow = subject.toLowerCase();
+    final subjectCanonLow = _canonicalSubject(subject).toLowerCase();
+    if (low == subjectLow || low == subjectCanonLow) return false;
+
+    // Si le texte est identique à un titre de notion du programme (clic puce sans phrase), refuser.
     final notions = _getTrimesterNotionsForSubject(subject, student);
     for (final n in notions) {
-      final nLow = n.toLowerCase();
-      if (low.contains(nLow)) return true;
-      final keywords = nLow
-          .split(RegExp(r'[^a-zàâçéèêëîïôûùüÿœæ0-9]+'))
-          .where((w) => w.length >= 6);
-      if (keywords.any((kw) => low.contains(kw))) return true;
+      if (low == n.trim().toLowerCase()) return false;
     }
+
     const filler = {
       'cours', 'vu', 'vue', 'vus', 'aujourd', 'hui', 'aujourd\'hui', 'chapitre',
       'notion', 'avons', 'avait', 'cest', 'quon', 'dans', 'pour', 'avec',
       'nous', 'fait', 'etait', 'était', 'rien', 'tout', 'dit', 'parle', 'parlé',
       'madame', 'monsieur', 'prof', 'professeur', 'oui', 'non', 'bien', 'cela',
-      'cette', 'comme', 'mais', 'donc',
+      'cette', 'comme', 'mais', 'donc', 'sur', 'les', 'des', 'une', 'que',
+      'qui', 'est', 'sont', 'ont', 'mon', 'ton', 'son', 'notre',
     };
-    final words = low
-        .split(RegExp(r'[^a-zàâçéèêëîïôûùüÿœæ0-9]+'))
-        .where((w) => w.length >= 4 && !filler.contains(w))
+    final meaningful = allTokens
+        .where((w) =>
+            w.length >= 4 &&
+            !filler.contains(w) &&
+            w != subjectLow &&
+            w != subjectCanonLow)
         .toSet();
-    return words.length >= 4;
+    return meaningful.length >= 3;
+  }
+
+  /// Une réponse est « substantielle » si elle contient une vraie phrase
+  /// d'explication (et pas seulement le nom de la matière ou le titre brut).
+  bool _isSubstantiveRecall(
+    String subject,
+    String text,
+    StudentState student,
+  ) {
+    return _hasRealStudentExplanation(subject, text, student);
   }
 
   void _advanceToTomorrowStep(StudentState student, String feedbackLine) {

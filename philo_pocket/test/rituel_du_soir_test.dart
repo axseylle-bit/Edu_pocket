@@ -279,5 +279,44 @@ void main() {
       expect(find.textContaining('2. Retenu (0/1)', findRichText: true),
           findsOneWidget);
     });
+
+    testWidgets(
+        'ALECKSE refuse de valider si l’élève donne seulement le nom du cours sans phrase retenue',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: RituelDuSoirScreen(
+              referenceDate: DateTime(2026, 10, 9, 20, 0),
+              // Même si l'IA répond trop vite [STATUT:VALIDE], le verrou pédagogique doit relancer
+              aiSendOverride: (prompt) async => 'Super !\n[STATUT:VALIDE]',
+            ),
+          ),
+        ),
+      );
+      await pumpChatTransition(tester);
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Philosophie'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.textContaining('Valider mes cours du jour'));
+      await pumpChatTransition(tester);
+
+      await tester.enterText(find.byType(TextField), 'La conscience');
+      await tester.tap(find.byIcon(Icons.send));
+      await pumpChatTransition(tester);
+
+      expect(
+        find.textContaining('en 1 ou 2 phrases', findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Anticipons ta journée de demain',
+            findRichText: true),
+        findsNothing,
+      );
+      expect(find.textContaining('2. Retenu (0/1)', findRichText: true),
+          findsOneWidget);
+    });
   });
 }
