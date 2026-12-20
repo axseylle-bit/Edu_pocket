@@ -17,7 +17,7 @@
 
 ### Introduction
 **[Amorce]**
-En philosophie, la **justice** désigne à la fois la vertu morale consistant à rendre à chacun son dû et l'institution chargée de trancher les différends. Elle est traditionnellement représentée par une femme aux yeux bandés tenant une balance, symbole de l'**impartialité**, c'est-à-dire l'attitude qui consiste à juger et à répartir sans favoritisme ni parti pris. Pourtant, traiter deux personnes de façon strictement identique alors que leurs situations sont profondément inégales peut-il encore être appelé juste ?
+En philosophie, la **justice** désigne à la fois la vertu morale consistant à rendre à chacun son dû et l'institution chargée de trancher les différends. Elle est traditionnellement représentée par une femme aux yeux bandés tenant une balance, symbole de l'**impartialité**, c'est-à-dire l'attitude qui consiste à juger et à répartir sans favoritisme ni parti pris. Pourtant, traiter de façon strictement identique des personnes placées dans des situations profondément inégales suscite souvent un vif sentiment d'injustice.
 
 **[Problème]**
 Si l'on renonce à l'impartialité, le jugement bascule dans la préférence personnelle, le privilège et l'arbitraire. Mais une impartialité aveugle, qui applique mécaniquement la même règle à tous sans voir les vulnérabilités ou les torts réels, risque de consacrer l'injustice qu'elle prétend combattre. *La difficulté est donc de savoir si être juste exige toujours une stricte impartialité ou s'il faut parfois dépasser la neutralité uniforme au nom de l'équité.*
