@@ -1,112 +1,117 @@
-# Les dissertations philosophiques : du sujet-question au sujet-citation
+# Méthodologie de la dissertation philosophique — Le sujet-question (Type 1)
+
+*Identifier la forme du sujet et rédiger : introduction, développement et conclusion*
 
 ## Introduction générale
-En philosophie, l'exercice de la dissertation constitue l'art de penser par soi-même, de manière structurée et argumentée. Cette pratique intellectuelle repose sur trois types de sujets distincts, chacun exigeant une approche méthodologique spécifique : le **sujet-question (type 1)**, le **sujet-citation (type 2)** et le **commentaire de texte (type 3)**. Notre analyse se concentrera ici sur les deux premiers types, en démontrant que, malgré leurs spécificités formelles, ils partagent une architecture argumentative commune tout en requérant des stratégies d'introduction différenciées.
+
+En philosophie, la dissertation est l'art de penser par soi-même, de manière structurée et argumentée. Elle repose sur trois types de sujets distincts, chacun exigeant une méthode précise : le **sujet-question (type 1)**, le **sujet-citation (type 2)** et le **commentaire de texte (type 3)**. Ce cours est consacré au **sujet-question (type 1)**.
 
 ---
 
-## I. Les fondements communs : une architecture argumentative partagée
+## I. Reconnaître la forme du sujet
 
-Qu'il s'agisse d'un sujet-question ou d'un sujet-citation, la dissertation philosophique obéit à une structure tripartite rigoureuse qui constitue le squelette de toute réflexion philosophique aboutie :
+Avant toute rédaction, il faut identifier la nature exacte du sujet posé. À quoi reconnaît-on un sujet-question (type 1) ?
 
-### 1. L'introduction : la porte d'entrée du raisonnement
-L'introduction ne se contente pas d'annoncer le sujet ; elle en pose les jalons conceptuels et problématiques. Elle se décompose en trois moments essentiels :
-- **L'amorce** : elle constitue une entrée en matière progressive, destinée à situer le lecteur dans le champ conceptuel du sujet. Elle peut prendre la forme d'un constat général sur la condition humaine, d'une citation d'un philosophe éclairant la problématique, ou, plus fréquemment, d'une définition rigoureuse des notions-clés (**la notion philosophique** et **le mot vecteur** ou **l'expression vectrice**).
-- **Le problème philosophique** : il s'agit de dégager la tension conceptuelle inhérente au sujet. Ce moment consiste à confronter deux thèses qui ne s'opposent pas frontalement mais qui nuancent, limitent ou dépassent l'une l'autre. La thèse affirme une position ; l'antithèse la complexifie sans la contredire radicalement. De cette confrontation émerge la **préoccupation philosophique** — c'est-à-dire ce que l'on cherche véritablement à comprendre. *À noter que le problème n'est jamais une question mais une suite d'affirmations aboutissant à la problématique, qui elle est une suite de questions.*
-- **La problématique** : elle transforme la confrontation des thèses en questions philosophiques précises. Contrairement à une erreur fréquente, la problématique ne se contente pas de répéter la question du sujet. Pour plus de pertinence, on utilise des opérateurs interrogatifs tels que *« dans quelle mesure »*, *« pourquoi »*, *« en quoi »*, *« comment »*, puis on reformule le mot vecteur ou l'expression vectrice pour être sûr qu'on l'a bien cerné. **En philosophie, la problématique fait office d'annonce de plan implicite : on n'annonce donc jamais explicitement le plan dans une dissertation philosophique.**
-
-### 2. Le développement : l'édification du raisonnement
-Le corps de la dissertation articule des thèses, des arguments, des approfondissements argumentatifs et des illustrations tirées de l'histoire de la philosophie, de la littérature ou de l'expérience commune. Chaque partie doit construire une étape du raisonnement, en allant du plus évident au plus complexe, ou en procédant par dialectique.
-
-### 3. La conclusion : la synthèse critique
-La conclusion ne se résume pas à un résumé mécanique. Elle doit rappeler la difficulté centrale du sujet, dresser un bilan des acquis de la réflexion, et formuler une prise de position personnelle ou une ouverture vers d'autres questions. C'est le moment où le philosophe en herbe démontre sa capacité à dépasser le simple exposé pour accéder à la réflexion critique.
+> **Signe distinctif du sujet-question (Type 1)**
+> - **Forme** : il se présente sous la forme d'une question ouverte (phrase interrogative terminée par un point d'interrogation).
+> - **Ce qu'elle exige** : elle n'impose aucune réponse préétablie ; elle ne suppose ni « oui » ni « non » définitif, mais appelle une réflexion nuancée et progressive.
+> - **Exemple typique** : *« La dignité est-elle naturelle chez l'homme ? »* — Cette question interroge directement le rapport entre deux notions (la dignité et le caractère naturel).
 
 ---
 
-## II. Les spécificités formelles : distinguer le sujet-question du sujet-citation
+## II. Comment rédiger une dissertation sujet-question ?
 
-### A. La formulation du sujet : deux modalités d'interrogation
+La dissertation philosophique suit une architecture tripartite rigoureuse : **l'introduction**, **le développement** et **la conclusion**. Tout au long de la rédaction, l'exigence centrale est de respecter l'évolution logique des idées.
 
-#### 1. Le sujet-question (Type 1)
-Le sujet-question se présente sous la forme d'une interrogation ouverte, invitant le candidat à déployer une réflexion sans lui imposer de réponse préétablie. La question philosophique est par essence ouverte : elle ne suppose ni oui ni non définitif, mais appelle une argumentation nuancée.
-- **Exemple typique** : *« La démocratie est-elle le meilleur des régimes ? »*
-Cette formulation interroge directement le rapport entre deux concepts — ici, la démocratie et l'idéal politique — et invite à évaluer cette relation sans présupposé.
+### A. L'introduction : poser les jalons de la réflexion
 
-#### 2. Le sujet-citation (Type 2)
-Le sujet-citation se caractérise par la présence d'une assertion attribuée à un auteur (connu ou anonyme), encadrée par des guillemets et accompagnée d'une consigne explicite : *« Expliquer et discuter »*. La citation constitue un point de départ problématique qu'il ne faut ni accepter passivement ni rejeter sans examen.
-- **Exemple typique** : *« La démocratie est le meilleur des régimes. » Expliquer et discuter.*
-Ici, le travail du philosophe consiste d'abord à comprendre ce que l'auteur entend par ses mots, puis à évaluer la pertinence et les limites de cette assertion.
+**Sujet d'illustration** : *« La dignité est-elle naturelle chez l'homme ? »*
 
----
+L'introduction comporte trois moments essentiels qui s'enchaînent sans jamais annoncer le plan explicitement :
 
-### B. L'introduction : deux méthodologies convergentes mais distinctes
+#### 1. L'amorce : définir les notions-clés
+L'amorce situe le lecteur dans le champ conceptuel du sujet. La méthode la plus efficace consiste à définir les deux catégories de mots-clés, puis à les mettre en relation :
+- **La notion philosophique** : le concept central autour duquel gravite la réflexion (ici : *la dignité* — la valeur intrinsèque de l'être humain, ce qui fait de lui un sujet de respect inconditionnel).
+- **Le mot vecteur (ou expression vectrice)** : le terme qui oriente le sens de la question (ici : *naturelle* — ce qui appartient à l'essence même d'une chose, ce qui existe dès l'origine, de manière innée).
 
-#### 1. L'introduction du sujet-question
-Prenons l'exemple concret : **« La dignité est-elle naturelle chez l'homme ? »**
+**Mise en relation** : *« Ainsi, la dignité semble liée à la nature même de l'être humain, comme si le respect dû à chaque individu découlait de son appartenance à l'espèce humaine. »*
 
-##### a) L'amorce : définir pour éclairer
-La méthode la plus opérationnelle consiste à définir les mots-clés du sujet. Ces derniers se divisent en deux catégories :
-- **La notion philosophique** : le concept central autour duquel gravite la réflexion. Ici : *la dignité*.
-- **Le mot vecteur (ou expression vectrice)** : le terme qui oriente le sens de l'interrogation, qui donne sa direction au sujet. Ici : *naturelle*.
-
-**Définitions illustratives :**
-- *La dignité* renvoie à la valeur intrinsèque de l'être humain, à ce qui fait de lui un sujet de respect inconditionnel.
-- *Ce qui est naturel* désigne ce qui appartient à l'essence même d'une chose, ce qui existe dès l'origine, de manière innée et non acquise.
-- **Mise en relation des notions** : *« Ainsi, la dignité semble être liée à la nature même de l'être humain, comme si le respect dû à chaque individu découlait de son appartenance à l'espèce humaine. »*
-
-##### b) Le problème philosophique : la dialectique des thèses
-Le problème se construit en deux temps :
-- **La thèse** : elle affirme la question du sujet (*toutefois il est interdit de répondre par « oui » explicitement*).
+#### 2. Le problème philosophique : confronter deux thèses
+Le problème n'est jamais une question : c'est une suite d'affirmations qui confrontent deux thèses (sans répondre explicitement par « oui » ni par « non ») pour faire émerger la préoccupation philosophique :
+- **La thèse** : elle affirme la question du sujet.
   - *Exemple* : *« La dignité est naturelle chez l'homme dans la mesure où tout être humain mérite le respect dès sa naissance, indépendamment de ses actions ou de son statut social. »*
-- **L'antithèse** : elle ne contredit pas la thèse mais la nuance, la limite ou la dépasse (*toutefois il est interdit de répondre par « non » explicitement*).
+- **L'antithèse** : elle nuance, limite ou dépasse la thèse sans la contredire radicalement.
   - *Exemple* : *« Cependant, la conservation de la dignité peut aussi dépendre du comportement humain et de certaines conditions sociales ; une société qui nie les droits fondamentaux peut aliéner la dignité de ses membres. »*
-- **La préoccupation du sujet** : *« Il est donc question d'interroger l'origine véritable de la dignité humaine. »*
+- **Préoccupation du sujet** : *« Il est donc question d'interroger l'origine véritable de la dignité humaine. »*
 
-##### c) La problématique : transformer la tension en questions
-La problématique interroge chaque thèse pour en dégager les enjeux philosophiques :
-- *« Dans quelle mesure la dignité appartient-elle naturellement à l'homme ? »*
-- *« Pourquoi considère-t-on la dignité comme une valeur innée ? »*
-- *« Comment l'homme peut-il conserver sa dignité face aux déterminations sociales ? »*
+#### 3. La problématique : traduire la tension en questions
+La problématique transforme les thèses du problème en questions précises et progressives, à l'aide d'opérateurs interrogatifs (*« dans quelle mesure »*, *« pourquoi »*, *« en quoi »*, *« comment »*) et en reformulant le mot vecteur. Elle fait office d'annonce de plan implicite :
+- **Question 1** : *« Pourquoi considère-t-on la dignité comme une valeur innée ? »*
+- **Question 2** : *« En quoi la dignité humaine dépend-elle aussi des conditions sociales ? »*
+- **Question 3 (si synthèse)** : *« Dans quelle mesure la dignité humaine repose-t-elle à la fois sur la nature et sur la reconnaissance sociale ? »*
 
 ---
 
-#### 2. L'introduction du sujet-citation
-Prenons le même sujet transposé : **« La dignité est naturelle chez l'homme. » Expliquer et discuter.**
+### B. Le développement : édifier le raisonnement pas à pas
 
-##### a) L'amorce : contextualiser avant de citer
-Comme pour le type 1, on commence par définir les mots-clés (*la dignité*, *le caractère naturel*). Cependant, une étape supplémentaire est requise : **la mise en contexte**. Il s'agit de préparer l'arrivée de la citation en situant le lecteur dans l'univers conceptuel du sujet.
-- *Exemple* : *« Dans la vie quotidienne comme dans la tradition philosophique, la dignité apparaît souvent comme une valeur propre à tout être humain, indépendamment de ses mérites particuliers. »*
+Le développement est le cœur de la dissertation. Il doit respecter strictement l'ordre de la problématique et faire progresser les idées de façon cohérente.
 
-##### b) Le problème : expliquer puis discuter
-- **Reprendre la citation** : il faut citer littéralement l'intitulé du sujet.
-  - *Exemple* : *« C'est dans cette optique qu'un auteur affirme : "La dignité est naturelle chez l'homme." »*
-- **Expliquer la citation** : la reformuler avec ses propres mots pour en dégager le sens.
-  - *Exemple* : *« Autrement dit, tout être humain possède une valeur qui lui appartient dès sa naissance, antérieurement à toute action ou reconnaissance sociale. »*
-- **Discuter la citation** : apporter une nuance critique.
-  - *Exemple* : *« Toutefois, si la dignité est innée, elle n'en demeure pas moins fragile : elle doit être entretenue, défendue et reconnue par autrui, sous peine de voir sa valeur effectivement réduite dans les rapports sociaux. »*
-- **La préoccupation** : *« Il s'agit donc de déterminer si l'origine de la dignité relève d'une essence immuable ou d'une pratique sociale à réinventer sans cesse. »*
+#### 1. Première partie : la thèse (réponse à la question 1)
+Dès l'entame du corps du développement, il faut énoncer clairement la thèse. En général, cette thèse constitue la réponse directe à la question 1 de la problématique. Chaque paragraphe argumentatif obéit ensuite à une construction rigoureuse en cinq étapes :
 
-##### c) La problématique
-- *« Pourquoi considère-t-on la dignité comme naturelle ? »*
-- *« Comment cette dignité, supposée innée, peut-elle être préservée dans un monde marqué par l'inégalité et l'indignité ? »*
+| Étape du paragraphe | Rôle et contenu attendu |
+| :--- | :--- |
+| **1. Thèse** | Idée directrice de la partie, énoncée dès l'entame du développement (réponse à la question 1). |
+| **2. Argument** | Preuve ou raison principale avancée pour soutenir cette thèse. |
+| **3. Explication de l'argument** | Développement clair de l'argument pour le rendre compréhensible et précis. |
+| **4. Justification / approfondissement** | Moment décisif : c'est ici que l'on doit montrer explicitement en quoi cet argument rend raison de la thèse. |
+| **5. Illustration** | Appui concret venant confirmer la démonstration : un exemple, une citation philosophique, ou parfois même les deux. |
+
+**Second paragraphe (alinéa)** : On passe au second argument en allant à la ligne avec un alinéa, et on recommence exactement le même exercice : second argument → explication de l'argument → justification ou approfondissement (montrer en quoi il rend raison de la thèse) → illustration (exemple et/ou citation).
+
+> ↕ *Saut d'une ligne en amont*
+>
+> **LA TRANSITION (comme une ceinture entre deux parties)**
+> - **Rôle** : elle sépare nettement la thèse et l'antithèse et assure l'évolution logique des idées. Visuellement, elle est encadrée par un saut d'une ligne en amont et un saut d'une ligne en aval, comme une ceinture.
+> - **Contenu obligatoire** : 1) rappeler brièvement la thèse qui vient d'être démontrée ; 2) reprendre la question 2 de la problématique afin de préparer l'antithèse sans empiéter sur son développement.
+>
+> ↕ *Saut d'une ligne en aval*
+
+#### 2. Deuxième partie : l'antithèse (réponse à la question 2)
+Après la transition, on énonce l'antithèse, qui constitue la réponse directe à la question 2 de la problématique. Elle nuance, limite ou dépasse la thèse. On applique exactement le même exercice et le même nombre d'arguments que dans la première partie afin de garantir l'équilibre du devoir :
+- **Paragraphe 1 (alinéa)** : antithèse + argument 1 + explication + justification/approfondissement (montrer en quoi il rend raison de l'antithèse) + illustration (exemple et/ou citation).
+- **Paragraphe 2 (alinéa)** : argument 2 + explication + justification/approfondissement (montrer en quoi il rend raison de l'antithèse) + illustration (exemple et/ou citation).
+
+#### 3. Troisième partie (selon le sujet) : la synthèse
+Lorsque le raisonnement appelle un dépassement, une troisième partie — la synthèse — permet de répondre à la question 3 de la problématique en articulant la part de vérité de la thèse et celle de l'antithèse. Elle est précédée d'une transition « en ceinture » (saut de ligne avant et après) et respecte l'évolution logique des idées.
+
+---
+
+### C. La conclusion : la synthèse critique
+
+La conclusion ne se réduit pas à un résumé mécanique. Elle rappelle la difficulté centrale du sujet, dresse le bilan des acquis de la réflexion et formule une prise de position personnelle ou une ouverture pertinente vers une autre question.
 
 ---
 
 ## III. Synthèse méthodologique : ce qu'il faut retenir
 
-1. **Le problème n'est jamais une question** : c'est une confrontation dialectique de thèses aboutissant à une préoccupation conceptuelle.
-2. **La problématique est une suite de questions** conséquentes aux points de vue antithétiques du problème. Elle en constitue la traduction interrogative.
-3. **La difficulté ou préoccupation** sert à nommer ce que l'on cherche dans cette confrontation des thèses : c'est le cœur invisible du sujet.
-4. **En philosophie, on n'annonce pas le plan explicitement** : la problématique, par sa structure même, en fait office d'annonce implicite.
+### Les règles d'or du sujet-question (Type 1)
+1. **Forme du sujet** : on reconnaît le sujet-question à sa question ouverte (sans « oui » ni « non » définitif).
+2. **Problème ≠ problématique** : le problème est une suite d'affirmations confrontant deux thèses ; la problématique est la suite de questions qui en découle (annonce implicite du plan).
+3. **Développement rigoureux** : énoncer la thèse (réponse à la question 1) dès l'entame, puis bâtir chaque paragraphe sur 5 temps : thèse, argument, explication, justification/approfondissement, illustration.
+4. **Transition en ceinture** : un saut de ligne avant, un saut de ligne après ; rappel de la thèse puis reprise de la question 2.
+5. **Équilibre et progression** : même nombre d'arguments dans la thèse et l'antithèse, avec le souci constant de l'évolution des idées.
 
 ---
 
-## Conclusion et sujets d'entraînement
+## Sujet d'application — Type 1
 
-La maîtrise de ces deux types de sujets constitue une étape fondamentale dans l'apprentissage de la dissertation philosophique. Si le sujet-question invite à une exploration libre de l'interrogation, le sujet-citation impose une rigueur herméneutique préalable — comprendre avant de juger. Dans les deux cas, l'essentiel réside dans la capacité à transformer une formulation en problème vivant, en tension conceptuelle féconde, en quête de vérité.
+### Travail dirigé : sujet-question
+**« Peut-on échanger sans rien gagner ? »**
+
+**Consigne** :
+1. Identifiez la notion philosophique et le mot vecteur.
+2. Rédigez l'introduction complète (amorce, problème, préoccupation, problématique).
+3. Rédigez le premier paragraphe de la thèse en respectant les cinq étapes, puis la transition « en ceinture » vers l'antithèse.
 
 > *« La méthode philosophique n'est pas une contrainte qui étouffe la pensée, mais un cadre qui lui permet de s'élever. »*
-
-### Sujets d'application pratique :
-- **Sujet 1 (Sujet-question)** : *Peut-on échanger sans rien gagner ?*
-- **Sujet 2 (Sujet-citation)** : *« On peut avoir raison et ne pas être compris. » Expliquez et discutez cette affirmation.*

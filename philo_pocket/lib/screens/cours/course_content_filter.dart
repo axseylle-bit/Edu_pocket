@@ -61,6 +61,7 @@ class CourseContentFilter {
         lowerNotion.contains('fétiche') ||
         lowerNotion.contains('fetiche') ||
         lowerNotion.contains('sujet-question') ||
+        lowerNotion.contains('sujet-citation') ||
         lowerNotion.contains('conscience') ||
         lowerNotion.contains('inconscient') ||
         lowerNotion.contains('autrui') ||

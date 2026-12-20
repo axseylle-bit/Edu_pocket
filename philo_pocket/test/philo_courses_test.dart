@@ -142,6 +142,49 @@ void main() {
         discipline: 'philo',
       );
       expect(foiPath.contains('physique_chimie'), isFalse);
+
+      // Dissertation Type 1 (sujet-question) et Type 2 (sujet-citation) : cours dédiés et présents dans toutes les séries
+      final sqPath = CourseAssetRegistry.resolveAssetPath(
+        'Le sujet-question',
+        discipline: 'philo',
+      );
+      final scPath = CourseAssetRegistry.resolveAssetPath(
+        'Le sujet-citation',
+        discipline: 'philo',
+      );
+      expect(sqPath, equals('assets/courses/le_sujet_question.md'));
+      expect(scPath, equals('assets/courses/le_sujet_citation.md'));
+
+      final sqContent = File(sqPath).readAsStringSync();
+      final scContent = File(scPath).readAsStringSync();
+      expect(sqContent, contains('Le sujet-question (Type 1)'));
+      expect(sqContent, contains('LA TRANSITION (comme une ceinture entre deux parties)'));
+      expect(scContent, contains('Le sujet-citation (Type 2)'));
+      expect(scContent, contains('Explication argumentative de la citation'));
+      expect(sqContent, isNot(equals(scContent)));
+
+      for (final serie in ['A', 'B', 'CD', 'SI', 'STMG', 'PRO']) {
+        final premT1 = ProgrammeOfficiel.getPhilosophiePremiereNotions(1, serie: serie)
+            .values
+            .expand((e) => e)
+            .toList();
+        final premT2 = ProgrammeOfficiel.getPhilosophiePremiereNotions(2, serie: serie)
+            .values
+            .expand((e) => e)
+            .toList();
+        final tleT1 = ProgrammeOfficiel.getPhilosophieTerminaleNotions(1, serie: serie)
+            .values
+            .expand((e) => e)
+            .toList();
+        expect(premT1, contains('Le sujet-question'),
+            reason: 'Première $serie T1 doit contenir Le sujet-question');
+        expect(premT2, contains('Le sujet-citation'),
+            reason: 'Première $serie T2 doit contenir Le sujet-citation');
+        expect(tleT1, contains('Le sujet-question'),
+            reason: 'Terminale $serie T1 doit contenir Le sujet-question');
+        expect(tleT1, contains('Le sujet-citation'),
+            reason: 'Terminale $serie T1 doit contenir Le sujet-citation');
+      }
     });
 
     test('ProgrammeOfficiel returns philosophy notions for Terminale and Premiere', () {
