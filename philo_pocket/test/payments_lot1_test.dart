@@ -4,6 +4,7 @@ import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/modules/payments/mobile_money_numbers_card.dart';
 import 'package:philo_pocket/modules/payments/payment_settings_service.dart';
 import 'package:philo_pocket/modules/payments/progressive_upgrade_modal.dart';
+import 'package:philo_pocket/screens/auth/mobile_money_payment_modal.dart';
 
 void main() {
   group('Lot 1 — Configuration Mobile Money & Recommandation progressive', () {
@@ -47,6 +48,25 @@ void main() {
         hasFullAccess: true,
       );
       expect(forAdmin, isNull);
+    });
+
+    test('validation stricte des préfixes Airtel (074/076/077) et Moov (060/062/065/066)', () {
+      // Numéros Airtel valides avec Airtel
+      for (final n in ['074288193', '076 12 34 56', '077-14-19-12', '+24174288193']) {
+        expect(MobileMoneyPaymentModal.validatePhoneForOperator(n, 'airtel'), isNull);
+      }
+      // Numéros Moov valides avec Moov
+      for (final n in ['060123456', '062 12 34 56', '065123456', '066 61 53 99', '+24166615399']) {
+        expect(MobileMoneyPaymentModal.validatePhoneForOperator(n, 'moov'), isNull);
+      }
+      // Rejets croisés (cas réel constaté : 074 avec Moov)
+      expect(MobileMoneyPaymentModal.validatePhoneForOperator('074288193', 'moov'), isNotNull);
+      expect(MobileMoneyPaymentModal.validatePhoneForOperator('077141912', 'moov'), isNotNull);
+      expect(MobileMoneyPaymentModal.validatePhoneForOperator('066615399', 'airtel'), isNotNull);
+      expect(MobileMoneyPaymentModal.validatePhoneForOperator('062123456', 'airtel'), isNotNull);
+      // Numéros invalides
+      expect(MobileMoneyPaymentModal.validatePhoneForOperator('', 'airtel'), isNotNull);
+      expect(MobileMoneyPaymentModal.validatePhoneForOperator('011123456', 'moov'), isNotNull);
     });
   });
 

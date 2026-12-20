@@ -6,6 +6,34 @@ import '../../modules/payments/mobile_money_numbers_card.dart';
 import '../../modules/payments/payment_settings_service.dart';
 
 class MobileMoneyPaymentModal extends StatefulWidget {
+  static final RegExp airtelPhoneRegex =
+      RegExp(r'^(241)?0?(74|76|77)[0-9]{6}$');
+  static final RegExp moovPhoneRegex =
+      RegExp(r'^(241)?0?(60|62|65|66)[0-9]{6}$');
+  static final RegExp gabonPhoneRegex =
+      RegExp(r'^(241)?0?(60|62|65|66|74|76|77)[0-9]{6}$');
+
+  /// Valide que le numéro gabonais saisi appartient bien à l'opérateur choisi
+  /// (ARCEP Gabon : Airtel 074/076/077, Moov 060/062/065/066).
+  static String? validatePhoneForOperator(String? value, String operateur) {
+    final digits = (value ?? '').replaceAll(RegExp(r'[\s\-\+]'), '');
+    if (digits.isEmpty) {
+      return 'Veuillez saisir le numéro ayant effectué le dépôt.';
+    }
+    if (!gabonPhoneRegex.hasMatch(digits)) {
+      return operateur == 'moov'
+          ? 'Numéro Moov invalide (ex : 066 12 34 56).'
+          : 'Numéro Airtel invalide (ex : 077 12 34 56).';
+    }
+    if (operateur == 'airtel' && !airtelPhoneRegex.hasMatch(digits)) {
+      return 'Pour Airtel Money, saisissez un numéro Airtel (074, 076 ou 077).';
+    }
+    if (operateur == 'moov' && !moovPhoneRegex.hasMatch(digits)) {
+      return 'Pour Moov Money, saisissez un numéro Moov (060, 062, 065 ou 066).';
+    }
+    return null;
+  }
+
   final String tierTitle;
   final String tierKey;
   final int amountFcfa;
@@ -66,9 +94,6 @@ class MobileMoneyPaymentModal extends StatefulWidget {
 }
 
 class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
-  static final RegExp _gabonPhoneRegex =
-      RegExp(r'^(241)?0?(60|62|65|66|74|76|77)[0-9]{6}$');
-
   final _formKey = GlobalKey<FormState>();
   final _phoneController = TextEditingController();
   final _referenceController = TextEditingController();
@@ -271,7 +296,12 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                         selected: _operateur == 'airtel',
                         onSelected: _isSubmitting
                             ? null
-                            : (_) => setState(() => _operateur = 'airtel'),
+                            : (_) {
+                                setState(() => _operateur = 'airtel');
+                                if (_phoneController.text.isNotEmpty) {
+                                  _formKey.currentState?.validate();
+                                }
+                              },
                         selectedColor: Colors.red.shade50,
                         labelStyle: TextStyle(
                           fontWeight: FontWeight.w700,
@@ -288,7 +318,12 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                         selected: _operateur == 'moov',
                         onSelected: _isSubmitting
                             ? null
-                            : (_) => setState(() => _operateur = 'moov'),
+                            : (_) {
+                                setState(() => _operateur = 'moov');
+                                if (_phoneController.text.isNotEmpty) {
+                                  _formKey.currentState?.validate();
+                                }
+                              },
                         selectedColor: Colors.blue.shade50,
                         labelStyle: TextStyle(
                           fontWeight: FontWeight.w700,
@@ -306,24 +341,22 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   enabled: !_isSubmitting,
                   keyboardType: TextInputType.phone,
                   decoration: InputDecoration(
-                    labelText: 'Votre numéro Mobile Money',
-                    hintText: 'Ex : 077 12 34 56',
+                    labelText: _operateur == 'moov'
+                        ? 'Votre numéro Moov Money'
+                        : 'Votre numéro Airtel Money',
+                    hintText: _operateur == 'moov'
+                        ? 'Ex : 066 12 34 56 (060, 062, 065, 066)'
+                        : 'Ex : 077 12 34 56 (074, 076, 077)',
                     prefixIcon: const Icon(Icons.phone_android_rounded),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  validator: (value) {
-                    final digits =
-                        (value ?? '').replaceAll(RegExp(r'[\s\-\+]'), '');
-                    if (digits.isEmpty) {
-                      return 'Veuillez saisir le numéro ayant effectué le dépôt.';
-                    }
-                    if (!_gabonPhoneRegex.hasMatch(digits)) {
-                      return 'Numéro gabonais invalide (ex : 077 12 34 56 ou 066 12 34 56).';
-                    }
-                    return null;
-                  },
+                  validator: (value) =>
+                      MobileMoneyPaymentModal.validatePhoneForOperator(
+                    value,
+                    _operateur,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
