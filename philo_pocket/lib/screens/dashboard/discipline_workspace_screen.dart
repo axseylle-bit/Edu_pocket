@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 
 class DisciplineWorkspaceScreen extends ConsumerWidget {
@@ -77,6 +78,10 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
           _buildHeader(discipline),
           const SizedBox(height: 20),
           if (const {'science', 'maths', 'pc', 'svt'}.contains(discipline.id)) ...[
+            if (student.isAdmin) ...[
+              _buildScienceAdminPreviewBar(context, ref, student),
+              const SizedBox(height: 12),
+            ],
             _buildScientificInventionsCard(context, discipline.id),
             const SizedBox(height: 12),
             _buildInteractiveLabsCard(context, discipline.id),
@@ -201,6 +206,92 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildScienceAdminPreviewBar(
+    BuildContext context,
+    WidgetRef ref,
+    StudentState student,
+  ) {
+    final notifier = ref.read(studentProvider.notifier);
+    final preview = student.adminPreviewTier;
+    final options = <(String, SubscriptionTier?)>[
+      ('Admin', null),
+      ('Gratuit', SubscriptionTier.gratuit),
+      ('Essentiel', SubscriptionTier.essentiel),
+      ('Confort', SubscriptionTier.confort),
+    ];
+
+    return Container(
+      key: const Key('science_admin_preview_bar'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.poleSciences.withValues(alpha: 0.35),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.visibility_outlined,
+                  size: 16, color: AppColors.poleSciences),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  preview == null
+                      ? 'Aperçu formules · Mode Admin (tout débloqué)'
+                      : 'Aperçu actif : ${preview.name}',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.poleSciences,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () => context.push('/subscription?discipline=science'),
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+                child: const Text(
+                  'Formules',
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: options.map((opt) {
+              final selected = preview == opt.$2;
+              return ChoiceChip(
+                key: Key('science_preview_chip_${opt.$1.toLowerCase()}'),
+                label: Text(
+                  opt.$1,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? Colors.white : AppColors.textDark,
+                  ),
+                ),
+                selected: selected,
+                selectedColor: AppColors.poleSciences,
+                backgroundColor: const Color(0xFFF1F5F9),
+                visualDensity: VisualDensity.compact,
+                onSelected: (_) => notifier.setAdminPreviewTier(opt.$2),
+              );
+            }).toList(),
           ),
         ],
       ),

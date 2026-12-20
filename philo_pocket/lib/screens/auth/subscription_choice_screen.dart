@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/legal_transparency_notice.dart';
@@ -52,39 +53,94 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     }
   }
 
+  bool _isAdminUser(BuildContext context) {
+    try {
+      return ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider)
+          .isAdmin;
+    } catch (_) {
+      return SupabaseService().isAdmin;
+    }
+  }
+
+  void _setAdminPreviewTierIfPossible(
+    BuildContext context,
+    SubscriptionTier? previewTier,
+  ) {
+    try {
+      ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider.notifier)
+          .setAdminPreviewTier(previewTier);
+    } catch (_) {
+      SupabaseService().setAdminPreviewTierDbOverride(previewTier?.dbValue);
+    }
+  }
+
+  SubscriptionTier _tierFromPlanKey(String tierKey, int amountFcfa) {
+    if (amountFcfa == 0 ||
+        tierKey == 'gratuit' ||
+        tierKey == 'socrate' ||
+        tierKey == 'heron') {
+      return SubscriptionTier.gratuit;
+    }
+    return SubscriptionTier.fromDbValue(tierKey);
+  }
+
+  void _navigateAfterPlanSelection({
+    required bool isTechnique,
+    required bool isScience,
+  }) {
+    if (!widget.fromOnboarding && isScience) {
+      context.go('/discipline-space?discipline=science&pole=science');
+      return;
+    }
+    context.go('/hub?view=disciplines&tab=${isTechnique ? 1 : 0}');
+  }
+
   void _onSelectPlan({
     required String tierKey,
     required String tierTitle,
     required int amountFcfa,
     required bool isTechnique,
   }) {
-    final routeIsTech = isTechnique ||
-        tierKey.contains('technique') ||
-        tierKey == 'heron' ||
-        tierKey == 'archimede' ||
-        tierKey == 'leonard_de_vinci' ||
-        tierKey == 'gustave_eiffel';
-    if (amountFcfa == 0 ||
+    final isScienceTarget =
+        widget.targetDiscipline.toLowerCase().trim() == 'science';
+    final routeIsTech = !isScienceTarget &&
+        (isTechnique ||
+            tierKey.contains('technique') ||
+            tierKey == 'heron' ||
+            tierKey == 'leonard_de_vinci' ||
+            tierKey == 'gustave_eiffel');
+    final isFreePlan = amountFcfa == 0 ||
         tierKey == 'gratuit' ||
         tierKey == 'socrate' ||
-        tierKey == 'heron' ||
-        tierKey == 'archimede') {
-      _activateFreeSubscription(isTechnique: routeIsTech);
-      return;
-    }
+        tierKey == 'heron';
 
-    if (_hasFullAdminAccess(context)) {
+    if (_isAdminUser(context)) {
+      final selectedTier = _tierFromPlanKey(tierKey, amountFcfa);
+      _setAdminPreviewTierIfPossible(context, selectedTier);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Mode Super Admin actif : $tierTitle est déjà débloqué sans paiement. '
-            'Pour tester le formulaire élève, passez en aperçu Socrate/Platon ou utilisez un compte élève.',
+            'Aperçu actif : $tierTitle (${selectedTier.name}). '
+            'Tu peux maintenant vérifier cet espace dans cette formule.',
           ),
           backgroundColor: AppColors.primary,
-          duration: const Duration(seconds: 5),
+          duration: const Duration(seconds: 4),
         ),
       );
-      _activateFreeSubscription(isTechnique: routeIsTech);
+      _navigateAfterPlanSelection(
+        isTechnique: routeIsTech,
+        isScience: isScienceTarget,
+      );
+      return;
+    }
+
+    if (isFreePlan) {
+      _activateFreeSubscription(
+        isTechnique: routeIsTech,
+        isScience: isScienceTarget,
+      );
       return;
     }
 
@@ -95,16 +151,25 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       amountFcfa: amountFcfa,
       onSuccess: () {
         if (mounted) {
-          context.go('/hub?view=disciplines&tab=${routeIsTech ? 1 : 0}');
+          _navigateAfterPlanSelection(
+            isTechnique: routeIsTech,
+            isScience: isScienceTarget,
+          );
         }
       },
     );
   }
 
-  void _activateFreeSubscription({bool isTechnique = false}) {
+  void _activateFreeSubscription({
+    bool isTechnique = false,
+    bool isScience = false,
+  }) {
     // Le palier gratuit est le comportement par défaut côté serveur.
     // Le client ne crée ni ne modifie aucune ligne d'abonnement.
-    context.go('/hub?view=disciplines&tab=${isTechnique ? 1 : 0}');
+    _navigateAfterPlanSelection(
+      isTechnique: isTechnique,
+      isScience: isScience,
+    );
   }
 
   Widget _buildSubscriptionCard(
@@ -1035,7 +1100,9 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                       child: Text(
                         isTechnique
                             ? 'Filières Techniques & Professionnelles (LTNOB, Léconi, Bikélé, CET dès la 4e) : Paliers Héron (Gratuit), Léonard de Vinci (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)}/mois) et Gustave Eiffel (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techConfortPriceFcfa)}/mois). Minimum légal de ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)} respecté pour les paliers payants.'
-                            : 'Philo Pocket est le vaisseau amiral 100% indépendant : la Philosophie ne se mélange à aucune autre matière et fonctionne en solo avec ses 3 paliers d\'excellence (Socrate gratuit, Platon ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}, Aristote ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}). Retrouvez les autres matières réunies par pôles dans l\'onglet Packages ci-contre.',
+                            : (normalizedDiscipline == 'science'
+                                ? 'Pôle Sciences (Maths, Physique-Chimie & SVT) : choisis une formule pour ouvrir directement l’espace scientifique et vérifier son contenu (Thalès & Pythagore gratuit, Archimède ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}, Isaac Newton ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}).'
+                                : 'Philo Pocket est le vaisseau amiral 100% indépendant : la Philosophie ne se mélange à aucune autre matière et fonctionne en solo avec ses 3 paliers d\'excellence (Socrate gratuit, Platon ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}, Aristote ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}). Retrouvez les autres matières réunies par pôles dans l\'onglet Packages ci-contre.'),
                         style: const TextStyle(
                             fontSize: 11.5,
                             color: AppColors.textDark,

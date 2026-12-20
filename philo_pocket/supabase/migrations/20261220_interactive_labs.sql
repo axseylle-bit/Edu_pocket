@@ -36,6 +36,22 @@ CREATE TABLE IF NOT EXISTS public.interactive_labs (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
 );
 
+-- Met à jour la contrainte si la table existait déjà avec les 3 premiers types
+ALTER TABLE public.interactive_labs
+    DROP CONSTRAINT IF EXISTS interactive_labs_simulation_type_check;
+ALTER TABLE public.interactive_labs
+    ADD CONSTRAINT interactive_labs_simulation_type_check CHECK (
+        simulation_type IN (
+            'ohms_law_circuit',
+            'affine_function_graph',
+            'svt_virtual_microscope',
+            'converging_lens_optics',
+            'ph_titration_curve',
+            'quadratic_parabola_graph',
+            'svt_action_potential'
+        )
+    );
+
 COMMENT ON TABLE public.interactive_labs IS
     'TP interactifs du pôle scientifique (Physique-Chimie, Maths, SVT) pilotés par simulation_type et config_json, alignés IPN Gabon.';
 
