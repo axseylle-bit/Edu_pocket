@@ -799,7 +799,7 @@ class ProgrammeOfficiel {
     if (n.contains('tle') || n.contains('term')) {
       return _terminaleDSvt(trimestre);
     } else if (n.contains('1') || n.contains('prem')) {
-      return _premiereDSvt(trimestre);
+      return _premiereSSvt(trimestre);
     } else if (n.contains('2') || n.contains('sec')) {
       return _secondeSvt(trimestre);
     }
@@ -871,7 +871,7 @@ class ProgrammeOfficiel {
     }
   }
 
-  static Map<String, List<String>> _premiereDSvt(int trimestre) {
+  static Map<String, List<String>> _premiereSSvt(int trimestre) {
     switch (trimestre) {
       case 1:
         return {
