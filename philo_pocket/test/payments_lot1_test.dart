@@ -214,6 +214,20 @@ void main() {
           SubscriptionTier.confort);
       expect(SubscriptionTier.tierForDiscipline(both, 'Français'),
           SubscriptionTier.gratuit);
+
+      // Payer Arts & Sport ne débloque que Arts & Sport (jamais Philo ni Sciences)
+      expect(
+        SubscriptionTier.tierForDiscipline(['pack_arts_sport_trimestre'], 'arts_sport'),
+        SubscriptionTier.essentiel,
+      );
+      expect(
+        SubscriptionTier.tierForDiscipline(['pack_arts_sport_trimestre'], 'Philosophie'),
+        SubscriptionTier.gratuit,
+      );
+      expect(
+        SubscriptionTier.tierForDiscipline(['pack_arts_sport_trimestre'], 'Mathématiques'),
+        SubscriptionTier.gratuit,
+      );
     });
   });
 }

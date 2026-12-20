@@ -1,13 +1,13 @@
 enum SubscriptionTier {
   gratuit(
     name: 'Socrate (Gratuit)',
-    description: 'Programme officiel & Quiz limités',
+    description: 'Programme officiel & Quiz (5 Q/notion)',
     level: 1,
     dbValue: 'socrate',
   ),
   essentiel(
     name: 'Platon (Essentiel)',
-    description: 'Citations, TD, Quiz illimités & ALECKSE élargi',
+    description: 'Citations, TD, Flashcards & Quiz (7 Q/notion)',
     level: 2,
     dbValue: 'platon',
   ),
@@ -121,6 +121,7 @@ enum SubscriptionPole {
   sciences,
   litterature,
   economie,
+  artsSport,
   technique,
   allGeneral,
   allTechnique;
@@ -131,7 +132,8 @@ enum SubscriptionPole {
       return target == SubscriptionPole.philo ||
           target == SubscriptionPole.sciences ||
           target == SubscriptionPole.litterature ||
-          target == SubscriptionPole.economie;
+          target == SubscriptionPole.economie ||
+          target == SubscriptionPole.artsSport;
     }
     if (this == SubscriptionPole.allTechnique) {
       return target == SubscriptionPole.technique;
@@ -164,6 +166,9 @@ enum SubscriptionPole {
     }
     if (v.contains('eco') || v.contains('shs') || v.contains('economie')) {
       return SubscriptionPole.economie;
+    }
+    if (v.contains('arts_sport') || v.contains('arts') || v.contains('sport')) {
+      return SubscriptionPole.artsSport;
     }
     return SubscriptionPole.philo;
   }
@@ -201,6 +206,13 @@ enum SubscriptionPole {
         d.contains('management') ||
         d.contains('comptab')) {
       return SubscriptionPole.economie;
+    }
+    if (d.contains('arts_sport') ||
+        d.contains('arts') ||
+        d.contains('eps') ||
+        d.contains('sport') ||
+        d.contains('musique')) {
+      return SubscriptionPole.artsSport;
     }
     return SubscriptionPole.technique;
   }

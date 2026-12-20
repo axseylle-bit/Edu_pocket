@@ -6,7 +6,8 @@
 > - Préfixes Mobile Money **Airtel** (`074, 076, 077`) et **Moov** (`060, 062, 065, 066`) verrouillés côté Flutter et RLS Supabase (`regle_prefixes_active = true`).
 > - Pass Bac Blanc / Pass BEPC Blanc séparés des formules ; `TD & Bac` renommé `TD guidés` sous Platon ; palier gratuit Technique renommé `Héron`.
 > - Choix de durée autonome `1 / 3 / 6 / 9 mois (−15 % arrondi aux 50 FCFA)` sur chaque carte payante (prix barré + pastille verte visible) : Général Essentiel `6 400 / 12 750 / 19 150 F`, Général Confort `12 750 / 25 500 / 38 250 F`, Tech Essentiel `7 650 / 15 300 / 22 950 F`, Tech Confort `15 300 / 30 600 / 45 900 F`.
-> - Étanchéité stricte par niveau (`Essentiel` ne débloque jamais `Confort`) et par discipline/pôle (`public.edupocket_palier_pole` + `effectiveTierForDiscipline`), avec durées serveur exactes (`30 / 90 / 180 / 270` jours).
+> - Étanchéité stricte par niveau (`Essentiel` ne débloque jamais `Confort`) et par discipline/pôle (`public.edupocket_palier_pole` + `effectiveTierForDiscipline`, incluant le 5ᵉ pôle `arts_sport`), avec durées serveur exactes (`30 / 90 / 180 / 270` jours).
+- Points secondaires audités et clôturés (20/12/2026) : `ai_service.dart` et `bac_blanc_service.dart` 100 % branchés sur `app_settings` (0 prix en dur), `ParentDashboardScreen` vérifié, et migration SQL `20261220_ai_quota_and_arts_pole_alignment.sql` alignant `consume_daily_ai_quota()` (`5 / 40 / 150` strict sur tous les pôles et durées) et `edupocket_palier_pole` (`arts_sport`).
 
 ---
 
