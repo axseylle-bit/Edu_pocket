@@ -6,10 +6,10 @@
 | :--- | :--- |
 | **Niveau / Classe** | Terminale |
 | **Notion** | La justice |
-| **Objectif Général** | Distinguer la légalité positive de la légitimité morale afin de penser ce qui rend une loi ou une institution véritablement juste. |
-| **Objectifs Spécifiques** | 1. Comprendre pourquoi le respect des lois communes constitue un premier fondement indispensable de la justice civile.<br>2. Montrer que le droit positif peut entrer en conflit avec la justice morale et l'équité.<br>3. Penser la justice comme l'alliance entre des lois légitimes, la dignité humaine et la correction des inégalités injustifiées. |
+| **Objectif Général** | Interroger le rapport entre l'impartialité, l'égalité de traitement et l'équité afin de déterminer ce qui rend un jugement ou un partage véritablement juste. |
+| **Objectifs Spécifiques** | 1. Montrer pourquoi l'impartialité constitue une exigence fondamentale de la justice en excluant tout favoritisme.<br>2. Analyser les situations où une impartialité rigide ou indifférente produit une injustice faute d'équité.<br>3. Penser la justice véritable comme l'alliance entre des principes impartiaux et la correction équitable des inégalités réelles. |
 | **Méthodologie intégrée** | Sujet-question (Type 1) : Amorce conceptuelle, Problème philosophique, Problématique, Développement dialectique. |
-| **Question directrice** | La justice se réduit-elle à l'obéissance aux lois ? |
+| **Question directrice** | Être juste consiste-t-il toujours à être impartial ? |
 
 ---
 
@@ -17,92 +17,90 @@
 
 ### Introduction
 **[Amorce]**
-En philosophie, la **justice** désigne à la fois la vertu morale consistant à rendre à chacun son dû et l'institution chargée d'appliquer les lois. Spontanément, est jugé juste celui qui respecte la **légalité**, c'est-à-dire la conformité aux lois en vigueur. Pourtant, la conscience morale proteste face à certaines lois oppressives qui, bien que légales, paraissent profondément injustes.
+En philosophie, la **justice** désigne à la fois la vertu morale consistant à rendre à chacun son dû et l'institution chargée de trancher les différends. Elle est traditionnellement représentée par une femme aux yeux bandés tenant une balance, symbole de l'**impartialité**, c'est-à-dire l'attitude qui consiste à juger et à répartir sans favoritisme ni parti pris. Pourtant, traiter deux personnes de façon strictement identique alors que leurs situations sont profondément inégales peut-il encore être appelé juste ?
 
 **[Problème]**
-Si chacun rejetait les lois au nom de son sentiment personnel, toute vie commune s'effondrerait dans l'arbitraire. Mais identifier le juste au légal empêcherait de critiquer les lois discriminatoires et réduirait la justice à la volonté du plus fort. *La difficulté est donc de savoir si la justice consiste uniquement à obéir aux lois ou si elle suppose une norme morale supérieure permettant de les juger.*
+Si l'on renonce à l'impartialité, le jugement bascule dans la préférence personnelle, le privilège et l'arbitraire. Mais une impartialité aveugle, qui applique mécaniquement la même règle à tous sans voir les vulnérabilités ou les torts réels, risque de consacrer l'injustice qu'elle prétend combattre. *La difficulté est donc de savoir si être juste exige toujours une stricte impartialité ou s'il faut parfois dépasser la neutralité uniforme au nom de l'équité.*
 
 **[Problématique]**
-Pourquoi l'obéissance aux lois fonde-t-elle d'abord la justice civile ? Pourquoi la légalité positive ne suffit-elle pas à définir le juste ? Comment articuler dès lors le respect de la loi avec l'exigence morale d'équité et de dignité ?
+Pourquoi l'impartialité apparaît-elle d'abord comme la condition indispensable de la justice ? En quoi une impartialité rigide ou indifférente peut-elle pourtant se révéler injuste ? Comment articuler dès lors impartialité des principes et équité attentive aux situations réelles ?
 
 ---
 
 ### Développement
 
-#### I. Thèse : La justice repose d'abord sur le respect des lois communes
+#### I. Thèse : Être juste exige d'abord l'impartialité et l'égalité de traitement
 
-**[Argument 1]** L'obéissance aux lois garantit l'égalité de traitement et la stabilité de la cité.
-**[Explication]** Une règle écrite, publique et identique pour tous empêche chacun de se faire justice soi-même selon sa colère ou sa puissance ; elle protège l'ensemble des citoyens qui bénéficient de la vie en commun.
-**[Approfondissement]** Dès qu'un individu viole les jugements rendus par la cité parce qu'ils le desservent, il détruit le cadre juridique dont il a profité toute sa vie. L'obéissance à la loi apparaît ainsi comme le premier devoir de justice civique.
-**[Citation]** « Voyons, qu'as-tu à reprocher à nous et à l'État pour entreprendre de nous détruire ? » — Platon, *Criton*, XII, trad. Émile Chambry. En refusant de s'évader, Socrate montre que violer les lois de la cité ruinerait le fondement même de la justice commune.
+**[Argument 1]** La justice exclut tout favoritisme en jugeant les actes indépendamment du statut social des personnes.
+**[Explication]** Être juste implique de mettre de côté les sympathies personnelles, la richesse, le rang social ou les liens familiaux afin que chacun soit traité selon la même règle commune.
+**[Approfondissement]** Dès qu'un partage ou un verdict varie selon la puissance ou la notoriété des individus, la balance se fausse et laisse place au privilège. L'impartialité constitue donc le premier rempart contre l'arbitraire et fonde l'égalité devant la règle.
+**[Citation]** « [...] la loi ne regarde qu'à la différence des délits ; et elle traite les personnes comme tout à fait égales. » — Aristote, *Éthique à Nicomaque*, Livre V, Chapitre IV, § 3, trad. Jules Barthélemy Saint-Hilaire. La justice corrective mesure ainsi le tort commis sans jamais accorder d'avantage au rang ou à la fortune des individus.
 
-**[Argument 2]** Une justice sans force légale reste impuissante face aux transgressions.
-**[Explication]** Les idéaux moraux demeurent abstraits s'ils ne sont pas traduits en règles précises et soutenus par des tribunaux capables d'appliquer des sanctions effectives.
-**[Approfondissement]** Sans le bras armé de la loi positive, les méchants contrediraient impunément le juste et les faibles resteraient sans recours. La légalité appuyée sur la force publique donne donc à la justice sa réalité concrète.
-**[Citation]** « La justice sans la force est impuissante ; la force sans la justice est tyrannique. » — Blaise Pascal, *Pensées*, fragment 298, édition Brunschvicg, 1670. Pour être effective dans la société, la justice a donc besoin de la puissance organisée de la loi.
+**[Argument 2]** L'impartialité d'un tiers neutre rend possible le règlement pacifique des conflits.
+**[Explication]** Lorsque deux parties s'opposent, chacune tend à juger sa propre cause avec passion et intérêt ; seul un arbitre extérieur, détaché des intérêts en jeu, peut tenir le milieu entre les adversaires.
+**[Approfondissement]** Sans cette distance impartiale, le perdant percevrait toute décision comme une vengeance déguisée et refuserait de s'y soumettre. L'impartialité garantit donc la crédibilité morale de la décision juste.
+**[Exemple]** Dans un tribunal, un magistrat ayant un lien familial ou financier avec l'un des plaideurs doit se récuser afin de garantir que son jugement ne soit influencé par aucun intérêt privé.
 
-**[Transition]** Faut-il en conclure que toute loi dotée de la force publique est par cela même juste ?
-
----
-
-#### II. Antithèse : La légalité positive ne suffit pas à définir la justice véritable
-
-**[Argument 1]** Les lois humaines peuvent consacrer des rapports de force et des privilèges injustes.
-**[Explication]** Fabriquées par des hommes dans une histoire donnée, les lois reflètent parfois les intérêts d'un groupe dominant ou des préjugés d'époque plutôt que le bien commun.
-**[Approfondissement]** Si la loi positive peut être partiale ou oppressive, la conformité au texte légal ne saurait être le critère ultime du juste. Le légal ne se confond donc pas avec le légitime.
-**[Exemple]** Les lois de l'apartheid en Afrique du Sud ou le Code noir légalisant l'esclavage étaient conformes au droit positif de leur temps tout en constituant des injustices flagrantes.
-
-**[Argument 2]** L'application mécanique de la loi peut blesser l'équité face aux situations singulières.
-**[Explication]** Formulée en termes généraux, une loi ne prévoit pas tous les cas particuliers ; appliquée sans discernement, une règle uniforme produit parfois une injustice concrète.
-**[Approfondissement]** Corriger la rigidité légale par l'**équité**, ajustement raisonné de la règle à la singularité humaine, prouve que le sens du juste dépasse la simple lettre des textes.
-**[Exemple]** Un juge tenant compte de circonstances atténuantes ou de l'état de nécessité applique l'esprit de la justice plutôt que la lettre mécanique d'une sanction uniforme.
-
-**[Transition]** Selon quel principe rationnel peut-on alors évaluer et réformer les lois pour qu'elles soient justes ?
+**[Transition]** Cependant, appliquer uniformément la même règle sans regarder les différences de situation suffit-il toujours à rendre justice ?
 
 ---
 
-#### III. Synthèse : La justice unit le respect de la loi à l'exigence universelle de dignité et d'équité
+#### II. Antithèse : Une impartialité aveugle ou indifférente peut pourtant produire l'injustice
 
-**[Argument 1]** Une loi n'est moralement juste que si elle respecte la dignité de chaque personne comme fin en soi.
-**[Explication]** Toute personne humaine possède une valeur absolue qui interdit de l'utiliser comme un simple instrument au service d'un intérêt particulier ou d'une raison d'État.
-**[Approfondissement]** Cette exigence rationnelle fournit un critère universel permettant de distinguer les lois légitimes, auxquelles on doit obéir, des lois iniques qu'il faut réformer. La justice réconcilie ainsi la règle juridique et la norme morale.
-**[Citation]** « Car des êtres raisonnables sont tous sujets de la loi selon laquelle chacun d'eux ne doit jamais se traiter soi-même et traiter tous les autres simplement comme des moyens, mais toujours en même temps comme des fins en soi. » — Emmanuel Kant, *Fondements de la métaphysique des mœurs*, Deuxième section, 1785. Une loi n'est donc véritablement juste que lorsqu'elle protège la dignité inaliénable de toute personne.
+**[Argument 1]** L'application rigide d'une règle uniforme blesse l'équité face aux cas singuliers.
+**[Explication]** Une règle générale ne peut prévoir toutes les circonstances particulières de l'existence humaine ; s'y tenir mécaniquement sans discernement conduit parfois à des décisions excessives ou absurdes.
+**[Approfondissement]** L'**équité**, ajustement raisonné de la règle générale à la singularité d'une situation concrète, prouve que la justice ne se réduit pas à une uniformité froide. Être juste demande alors d'adapter la mesure plutôt que de rester rigide.
+**[Citation]** « La nature de l'équité, c'est précisément de redresser la loi là où elle se trompe, à cause de la formule générale qu'elle doit prendre. » — Aristote, *Éthique à Nicomaque*, Livre V, Chapitre X, § 6, trad. Jules Barthélemy Saint-Hilaire. L'homme véritablement juste corrige donc la raideur d'une règle uniforme pour respecter l'esprit de la justice.
 
-**[Argument 2]** La justice sociale exige que les institutions réparent les inégalités injustifiées.
-**[Explication]** Au-delà de l'égalité formelle devant le tribunal, une société juste garantit des libertés égales et protège les membres les plus vulnérables.
-**[Approfondissement]** En confrontant les lois aux principes d'équité et aux réparations historiques, la justice devient une exigence dynamique de réforme sans détruire l'ordre légal.
-**[Exemple]** En 2016, le philosophe sud-africain Mogobe Ramose montre que la justice foncière en Afrique du Sud exige de corriger les spoliations coloniales légales pour fonder une paix équitable.
+**[Argument 2]** La neutralité stricte face aux inégalités réelles ou à l'oppression consacre l'injustice.
+**[Explication]** Traiter de manière identique des personnes qui partent avec des moyens très inégaux revient à perpétuer le désavantage des plus vulnérables ; de même, rester neutre entre un oppresseur et sa victime favorise objectivement le plus fort.
+**[Approfondissement]** Quand une situation de départ est déjà déséquilibrée, l'indifférence prétendument impartiale renforce le tort existant au lieu de le corriger. Être juste oblige alors à prendre en compte les différences réelles et à soutenir les droits bafoués.
+**[Exemple]** Imposer exactement les mêmes conditions d'examen sans aménagement à un élève voyant et à un élève malvoyant serait formellement impartial mais profondément injuste, car cette uniformité empêcherait une véritable égalité des chances.
+
+**[Transition]** Faut-il alors abandonner l'impartialité au profit de la partialité, ou redéfinir une impartialité éclairée par l'équité ?
+
+---
+
+#### III. Synthèse : La véritable justice unit impartialité des principes et équité réparatrice
+
+**[Argument 1]** L'impartialité authentique fonde des principes équitables qui protègent les plus défavorisés.
+**[Explication]** Loin d'être une indifférence froide, la véritable impartialité consiste à choisir les règles de la société comme si l'on ignorait sa propre place sociale, sa richesse ou ses talents, situation appelée le **voile d'ignorance**.
+**[Approfondissement]** Privé de la possibilité de favoriser son propre camp, tout esprit rationnel choisit des principes qui garantissent les mêmes droits de base à tous et n'admettent des différences économiques que si elles améliorent le sort des plus démunis. L'impartialité des principes conduit ainsi directement à l'équité sociale.
+**[Citation]** « Les principes de la justice sont choisis derrière un voile d'ignorance. Cela garantit que nul n'est avantagé ni désavantagé dans le choix des principes par le hasard naturel ou la contingence des circonstances sociales. » — John Rawls, *Théorie de la justice*, Chapitre I, § 3, 1971. C'est donc en écartant tout biais personnel dans le choix des règles que la justice devient authentiquement équitable.
+
+**[Argument 2]** Face aux torts historiques, la justice exige une équité réparatrice au-delà de la neutralité formelle.
+**[Explication]** Lorsqu'une société hérite de spoliations massives, se borner à figer la situation présente au nom de l'impartialité revient à entériner des injustices passées.
+**[Approfondissement]** Réparer les déséquilibres hérités ne signifie pas céder au favoritisme, mais restaurer les conditions d'une égalité réelle entre membres de la communauté. La justice concilie ainsi fidélité à des principes impartiaux et exigence concrète de réparation.
+**[Exemple]** En 2016, le philosophe sud-africain Mogobe Ramose montre que la justice foncière en Afrique du Sud exige de corriger les spoliations coloniales passées plutôt que de les reconduire sous couvert d'une neutralité aveugle.
 
 ---
 
 ### Conclusion
 
-La justice ne se réduit donc pas à la simple obéissance aux lois. Si le respect des lois communes fonde la paix civile, la légalité reste faillible : une société juste soumet ses lois à la dignité humaine, à l'équité et à la justice sociale.
+Être juste ne consiste donc pas toujours à appliquer une impartialité uniforme et indifférente. Si l'impartialité demeure indispensable pour bannir le favoritisme et garantir l'égalité devant la règle, elle devient injuste lorsqu'elle ignore la singularité des situations ou consacre des inégalités subies. La véritable justice unit ainsi l'impartialité rigoureuse des principes à l'équité concrète qui corrige les déséquilibres réels.
 
 ---
 
 ## 3. Textes Antithétiques (Extraits canoniques intégraux)
 
-### Texte 1 (Thèse : Le devoir civique d'obéir aux lois de la cité qui nous ont formés)
+### Texte 1 (Thèse : La justice comme impartialité du juge et égalité de traitement devant la loi)
 
-> « Et si les lois nous disaient : « Est-ce là, Socrate, ce qui était convenu entre nous et toi ? Ne devrais-tu pas t'en tenir aux jugements rendus par la cité ? » Et si nous nous étonnions de ce langage, peut-être diraient-elles : « Ne t'étonne pas, Socrate, de ce que nous disons, mais réponds-nous, puisque tu as coutume de procéder par questions et par réponses. Voyons, qu'as-tu à reprocher à nous et à l'État pour entreprendre de nous détruire ? Tout d'abord, n'est-ce pas à nous que tu dois la vie et n'est-ce pas sous nos auspices que ton père a épousé ta mère et t'a engendré ? [...]
+> « Très peu importe en effet que ce soit un homme distingué qui ait dépouillé un citoyen obscur, ou que le citoyen obscur ait dépouillé l'homme de distinction ; [...] la loi ne regarde qu'à la différence des délits ; et elle traite les personnes comme tout à fait égales. Elle recherche uniquement si l'un a été coupable, si l'autre a été victime ; si l'un a commis le dommage, et si l'autre l'a souffert. [...]
 >
-> Mais après que tu es né, que tu as été élevé, que tu as été instruit, oserais-tu soutenir d'abord que tu n'es pas notre enfant et notre esclave, toi et tes ascendants ? [...] Qu'est-ce donc que ta sagesse, si tu ne sais pas que la patrie est plus précieuse, plus respectable, plus sacrée qu'une mère, qu'un père et que tous les ancêtres [...] » »
-> — **Platon**, *Criton*, XII, 50c-51a, trad. Émile Chambry, Domaine public (Corpus Numérique : `Platon_Criton.txt`).
+> Mais aller au juge, c'est aller à la justice ; car le juge nous apparaît comme la justice vivante et personnifiée. On va chercher un juge qui tienne le milieu entre les parties contendantes [...] »
+> — **Aristote**, *Éthique à Nicomaque*, Livre V, Chapitre IV, § 3 et § 7, trad. Jules Barthélemy Saint-Hilaire, Domaine public (Corpus Numérique : `Aristote_Ethique_a_Nicomaque.pdf`, p. 205-206).
 
-### Texte 2 (Antithèse : Le conflit entre la loi conventionnelle des hommes et la nature selon Calliclès)
+### Texte 2 (Antithèse : L'équité corrige la rigidité d'une loi générale et uniforme)
 
-> « Or, le plus souvent, la nature et la loi s'opposent l'une à l'autre. Si donc, par pudeur, on n'ose pas dire ce qu'on pense, on est forcé de se contredire. [...]
+> « La cause de cette différence, c'est que toujours la loi est générale nécessairement, et qu'il est certains objets sur lesquels on ne saurait convenablement statuer par voie de dispositions générales. [...]
 >
-> Mais qu'il paraisse un homme d'une nature assez forte pour secouer et briser ces entraves et s'en échapper, je suis sûr que, foulant aux pieds nos écrits, nos prestiges, nos incantations et toutes les lois contraires à la nature, il se révoltera, et que nous verrons apparaître notre maître dans cet homme qui était notre esclave ; et alors le droit de la nature brillera dans tout son éclat. »
-> — **Platon**, *Gorgias*, 482e-484b, trad. Émile Chambry, Domaine public (Corpus Numérique : `Classiques_Philosophie/Platon_Gorgias.pdf`, p. 97-98).
+> La nature de l'équité, c'est précisément de redresser la loi là où elle se trompe, à cause de la formule générale qu'elle doit prendre. Ce qui fait encore que tout ne peut s'exécuter dans l'État par le moyen seul de la loi, c'est que, pour certaines choses, il est absolument impossible de faire une loi ; et que, par conséquent, il faut pour celles-là recourir à un décret spécial. Pour toutes les choses indéterminées, la loi doit rester indéterminée comme elles, pareille à la règle de plomb dont on se sert dans l'architecture de Lesbos. Cette règle, on le sait, se plie et s'accommode à la forme de la pierre qu'elle mesure et ne reste point rigide ; et c'est ainsi que le décret spécial s'accommode aux affaires diverses qui se présentent. »
+> — **Aristote**, *Éthique à Nicomaque*, Livre V, Chapitre X, § 4, § 6 et § 7, trad. Jules Barthélemy Saint-Hilaire, Domaine public (Corpus Numérique : `Aristote_Ethique_a_Nicomaque.pdf`, p. 230-231).
 
 ---
 
 ## 4. Bibliographie
 
-* **Kant, Emmanuel**, *Fondements de la métaphysique des mœurs* (1785), Deuxième section, trad. Victor Delbos (Corpus Numérique : `Classiques_Philosophie/Kant_Fondements_metaphysique_des_moeurs_1785.pdf`, p. 44).
-* **Pascal, Blaise**, *Pensées* (1670), fragment 298, édition Léon Brunschvicg (Corpus Numérique : `Pascal_Les_Pensees_Brunschvicg.txt`).
-* **Platon**, *Criton*, trad. Émile Chambry (Corpus Numérique : `Platon_Criton.txt`).
-* **Platon**, *Gorgias*, trad. Émile Chambry (Corpus Numérique : `Classiques_Philosophie/Platon_Gorgias.pdf`, p. 97-98).
+* **Aristote**, *Éthique à Nicomaque*, Livre V, Chapitres IV et X, trad. Jules Barthélemy Saint-Hilaire (Corpus Numérique : `Aristote_Ethique_a_Nicomaque.pdf`, p. 205-206, 230-231).
 * **Ramose, Mogobe**, « To whom does the land belong? », *Psychology in Society*, n° 50, 2016, p. 86-98 (Corpus Numérique : `Philosophie_Africaine/Ramose_Mogobe_2016_To_whom_does_the_land_belong.pdf`).
+* **Rawls, John**, *A Theory of Justice* (*Théorie de la justice*, 1971), Revised Edition, Cambridge (MA), Belknap Press of Harvard University Press, 1999, Chapitre I, § 3, p. 11-13 (Corpus Numérique : `Contractualistes/Rawls_John_A_Theory_of_Justice_1999_EN.pdf`, p. 34-36).
