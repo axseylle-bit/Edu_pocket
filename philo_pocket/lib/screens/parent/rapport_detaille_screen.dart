@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class RapportDetailleScreen extends StatelessWidget {
   final Map<String, dynamic>? childData;
@@ -25,9 +26,10 @@ class RapportDetailleScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Bulletin & Suivi Scolaire'),
         centerTitle: true,
+        fallbackRoute: '/parent',
         actions: [
           IconButton(
             icon: const Icon(Icons.share_rounded),

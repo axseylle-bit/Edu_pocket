@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../legal/legal_document_viewer_screen.dart';
 import '../../core/services/supabase_service.dart';
@@ -301,9 +302,10 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
-        title: const Text('Espace Enseignant Partenaire'),
+      appBar: const EduAppBar(
+        title: Text('Espace Enseignant Partenaire'),
         centerTitle: true,
+        fallbackRoute: '/welcome',
       ),
       body: SafeArea(
         child: SingleChildScrollView(

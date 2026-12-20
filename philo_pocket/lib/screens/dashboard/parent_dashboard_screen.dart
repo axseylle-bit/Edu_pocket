@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/parent_provider.dart';
@@ -14,9 +15,10 @@ class ParentDashboardScreen extends ConsumerWidget {
     final parentState = ref.watch(parentProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text('Espace de ${parentState.userName}'),
         centerTitle: true,
+        fallbackRoute: '/welcome',
         actions: [
           IconButton(
             tooltip: 'Basculer vers l\'Espace Élève & Cours',

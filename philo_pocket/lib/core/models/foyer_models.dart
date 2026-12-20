@@ -172,8 +172,10 @@ enum FoyerMessageCategory {
   const FoyerMessageCategory({required this.label});
 }
 
-/// Phrase prête à l'emploi (mode ultra-guidé sans saisie libre = zéro dérapage).
+/// Phrase prête à l'emploi ou modèle spécial pour les messages courts modérés.
 class FoyerMessageTemplate {
+  static const String customTemplateId = 'custom_short';
+
   final String id;
   final FoyerMessageCategory category;
   final String text;
@@ -221,6 +223,12 @@ class FoyerMessageTemplate {
       id: 'progress_bronze',
       category: FoyerMessageCategory.progress,
       text: 'Objectif du jour validé ! Force aux autres provinces ce soir.',
+      supportsProgress: true,
+    ),
+    FoyerMessageTemplate(
+      id: 'progress_grade',
+      category: FoyerMessageCategory.progress,
+      text: 'Belle moyenne décrochée cette semaine ! On se tire tous vers le haut !',
       supportsProgress: true,
     ),
     FoyerMessageTemplate(
@@ -286,6 +294,7 @@ class FoyerMessage {
   final String firstName;
   final String province;
   final String templateId;
+  final String? customText;
   final String? notionLabel;
   final String? dailyProgressTag;
   final Map<String, int> reactions;
@@ -297,6 +306,7 @@ class FoyerMessage {
     required this.firstName,
     required this.province,
     required this.templateId,
+    this.customText,
     this.notionLabel,
     this.dailyProgressTag,
     this.reactions = const {'bravo': 0, 'courage': 0, 'moi_aussi': 0},
@@ -309,7 +319,13 @@ class FoyerMessage {
     return trimmed.split(RegExp(r'\s+')).first;
   }
 
-  String get renderedBody => FoyerMessageTemplate.byId(templateId).text;
+  String get renderedBody {
+    final custom = customText?.trim();
+    if (custom != null && custom.isNotEmpty) {
+      return custom;
+    }
+    return FoyerMessageTemplate.byId(templateId).text;
+  }
 
   int reactionCount(FoyerReaction reaction) => reactions[reaction.id] ?? 0;
 
@@ -322,6 +338,7 @@ class FoyerMessage {
       firstName: firstName,
       province: province,
       templateId: templateId,
+      customText: customText,
       notionLabel: notionLabel,
       dailyProgressTag: dailyProgressTag,
       reactions: updated,
@@ -348,6 +365,7 @@ class FoyerMessage {
       firstName: firstNameOnly(map['prenom_public']?.toString() ?? 'Élève'),
       province: map['province']?.toString() ?? 'Estuaire',
       templateId: map['template_id']?.toString() ?? 'greet_hello',
+      customText: map['custom_text']?.toString(),
       notionLabel: map['notion_label']?.toString(),
       dailyProgressTag: map['daily_progress_tag']?.toString(),
       reactions: parsedReactions,

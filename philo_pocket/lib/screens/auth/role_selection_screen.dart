@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/services/supabase_service.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
@@ -187,9 +188,10 @@ class RoleSelectionScreen extends StatelessWidget {
     final supabase = SupabaseService();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Accès Plateforme'),
+      appBar: const EduAppBar(
+        title: Text('Accès Plateforme'),
         centerTitle: true,
+        fallbackRoute: '/welcome',
       ),
       body: SafeArea(
         child: ListView(

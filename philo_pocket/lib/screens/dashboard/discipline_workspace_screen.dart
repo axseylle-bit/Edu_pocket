@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class DisciplineWorkspaceScreen extends ConsumerWidget {
   final String disciplineId;
@@ -66,11 +67,21 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
+        fallbackRoute: '/hub?view=disciplines',
         title: Text(title),
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          if (poleId != null && poleId!.trim().isNotEmpty && !isPole && !isTechnique)
+            EduBreadcrumbItem(
+              _catalog[poleId!]?.title ?? _pretty(poleId!),
+              route: '/discipline-space?discipline=$poleId',
+            ),
+          EduBreadcrumbItem(title),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'teacher_partner_models.dart';
 import 'teacher_partner_service.dart';
 
@@ -232,9 +233,10 @@ class _TeacherValidationAdminScreenState
 
     return Scaffold(
       backgroundColor: TeacherOnboardingPalette.background,
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: TeacherOnboardingPalette.midnightBlue,
         foregroundColor: Colors.white,
+        fallbackRoute: '/hub?view=disciplines',
         title: Text(
           'Validation Enseignants Partenaires',
           style: TeacherOnboardingPalette.titleStyle(

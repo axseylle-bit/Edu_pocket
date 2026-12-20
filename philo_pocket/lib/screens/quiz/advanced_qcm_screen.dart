@@ -11,6 +11,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/services/orientation_service.dart';
 import '../../core/services/philo_advanced_qcm_service.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class AdvancedQcmScreen extends StatefulWidget {
   final String notion;
@@ -209,15 +210,48 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
       return _buildLockedScreen(context);
     }
 
-    return Scaffold(
-      appBar: AppBar(
+    final isQuizActive = !_isSubmitted && _questions.isNotEmpty;
+
+    return EduQuizPopScope(
+      isActive: isQuizActive,
+      title: 'Quitter le QCM Bac ?',
+      message:
+          'Si tu quittes maintenant, le chronomètre et tes réponses en cours seront perdus.',
+      fallbackRoute: '/philo-pocket',
+      child: Scaffold(
+      appBar: EduAppBar(
+        backgroundColor: AppColors.aristoteViolet,
+        foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        fallbackRoute: '/philo-pocket',
+        onBackPressed: isQuizActive
+            ? () async {
+                final shouldLeave = await showEduExitQuizDialog(
+                  context,
+                  title: 'Quitter le QCM Bac ?',
+                  message:
+                      'Si tu quittes maintenant, le chronomètre et tes réponses en cours seront perdus.',
+                );
+                if (!shouldLeave || !context.mounted) return;
+                eduNavigateBack(context, fallbackRoute: '/philo-pocket');
+              }
+            : null,
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('QCM · ${widget.notion}'),
+        ],
         title: Column(
           children: [
             Text(
               'QCM Bac · ${widget.notion}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
             Text(
               _isSubmitted
@@ -269,13 +303,23 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
             ? _buildCorrectionView(context)
             : _buildExamView(context),
       ),
+      ),
     );
   }
 
   Widget _buildLockedScreen(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('QCM Approfondi · Aristote'),
+      appBar: const EduAppBar(
+        backgroundColor: AppColors.aristoteViolet,
+        foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('QCM Approfondi'),
+        ],
+        title: Text('QCM Approfondi · Aristote'),
         centerTitle: true,
       ),
       body: SafeArea(

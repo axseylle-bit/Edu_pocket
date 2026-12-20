@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/providers/student_provider.dart';
 import '../../screens/auth/mobile_money_payment_modal.dart';
 import '../payments/payment_settings_service.dart';
@@ -217,8 +218,9 @@ class _BacBlancHubScreenState extends ConsumerState<BacBlancHubScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Bac Blanc Simulé'),
+        fallbackRoute: '/philo-pocket',
         actions: [
           if (isTeacherOrAdmin && session != null)
             IconButton(

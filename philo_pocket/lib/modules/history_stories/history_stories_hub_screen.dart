@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/providers/student_provider.dart';
 import 'history_stories_service.dart';
 import 'history_story_model.dart';
@@ -93,14 +94,23 @@ class _HistoryStoriesHubScreenState
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
-      appBar: AppBar(
+      appBar: const EduAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
-        title: const Text(
+        fallbackRoute: '/discipline-space?discipline=histoire_geo&pole=economie',
+        title: Text(
           'Voyages dans l’Histoire',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem(
+            'Histoire',
+            route: '/discipline-space?discipline=histoire_geo&pole=economie',
+          ),
+          EduBreadcrumbItem('Voyages 3D'),
+        ],
       ),
       body: SafeArea(
         child: ListView(

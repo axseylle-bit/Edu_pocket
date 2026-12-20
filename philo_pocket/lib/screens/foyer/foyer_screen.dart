@@ -3,10 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/models/foyer_models.dart';
 import '../../core/models/programmes_officiels.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/services/foyer_moderation.dart';
 import '../../core/services/foyer_service.dart';
 import '../../core/services/supabase_service.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
@@ -29,6 +31,8 @@ class FoyerScreen extends ConsumerStatefulWidget {
 
 class _FoyerScreenState extends ConsumerState<FoyerScreen> {
   final FoyerService _foyerService = FoyerService();
+  final TextEditingController _messageController = TextEditingController();
+  final ScrollController _messagesScrollController = ScrollController();
   Timer? _clockTimer;
   late bool _previewMode;
   late DateTime _now;
@@ -43,6 +47,8 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
   FoyerMessageCategory _selectedCategory = FoyerMessageCategory.greeting;
   String? _selectedNotion;
   int _cooldownSecondsLeft = 0;
+  bool _showQuickTemplates = false;
+  String? _inlineModerationError;
 
   @override
   void initState() {
@@ -75,7 +81,20 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
   void dispose() {
     _clockTimer?.cancel();
     _messagesSub?.cancel();
+    _messageController.dispose();
+    _messagesScrollController.dispose();
     super.dispose();
+  }
+
+  void _scrollMessagesToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_messagesScrollController.hasClients) return;
+      _messagesScrollController.animateTo(
+        _messagesScrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   void _leaveSession() {
@@ -228,8 +247,47 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
           _messages = [..._messages, sent];
         }
         _cooldownSecondsLeft = FoyerService.antiSpamCooldown.inSeconds;
+        _inlineModerationError = null;
       });
+      _scrollMessagesToBottom();
     }
+  }
+
+  Future<void> _sendCustomText(StudentState student) async {
+    final table = _tableInfo;
+    if (table == null) return;
+
+    final rawText = _messageController.text;
+    final current = widget.debugNow ?? DateTime.now();
+
+    final result = await _foyerService.sendCustomMessage(
+      table: table,
+      firstName: student.publicFirstName,
+      province: student.province,
+      rawText: rawText,
+      previewMode: _previewMode,
+      now: current,
+    );
+
+    if (!mounted) return;
+    if (!result.isSuccess) {
+      setState(() {
+        _inlineModerationError =
+            result.errorMessage ?? 'Message non autorisé au Foyer.';
+      });
+      return;
+    }
+
+    final sent = result.message!;
+    _messageController.clear();
+    setState(() {
+      if (!_messages.any((m) => m.id == sent.id)) {
+        _messages = [..._messages, sent];
+      }
+      _cooldownSecondsLeft = FoyerService.antiSpamCooldown.inSeconds;
+      _inlineModerationError = null;
+    });
+    _scrollMessagesToBottom();
   }
 
   Future<void> _react(FoyerMessage message, FoyerReaction reaction) async {
@@ -257,10 +315,11 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text('${cycle.label} · ${rank.label}'),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
+        fallbackRoute: '/hub?view=disciplines',
         actions: [
           if (_previewMode && !openNow)
             TextButton.icon(
@@ -390,7 +449,7 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
                   Text(
                     '• Collège (18h30–19h00) et Lycée (19h00–19h30) séparés pour rester fluide.\n'
                     '• Tables de 30 à 45 élèves du même rang, toutes provinces du Gabon réunies.\n'
-                    '• Messages guidés courts uniquement (aucun média lourd, vie privée protégée).',
+                    '• Messages courts modérés (140 car. max) sur les cours et progrès · Zéro injure, zéro donnée personnelle.',
                     style: TextStyle(
                       fontSize: 12.5,
                       color: AppColors.textDark.withValues(alpha: 0.8),
@@ -605,6 +664,7 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
                   ),
                 )
               : ListView.builder(
+                  controller: _messagesScrollController,
                   padding: const EdgeInsets.all(14),
                   itemCount: _messages.length,
                   itemBuilder: (context, index) {
@@ -747,9 +807,9 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
                   },
                 ),
         ),
-        // Barre ultra-guidée sans saisie libre
+        // Barre de message court modéré + raccourcis rapides
         Container(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
           decoration: BoxDecoration(
             color: Colors.white,
             border: const Border(top: BorderSide(color: AppColors.border)),
@@ -765,113 +825,284 @@ class _FoyerScreenState extends ConsumerState<FoyerScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Rappel concis de la charte du Foyer
               Row(
                 children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: FoyerMessageCategory.values.map((cat) {
-                          final selected = _selectedCategory == cat;
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 6),
-                            child: ChoiceChip(
-                              label: Text(cat.label),
-                              selected: selected,
-                              onSelected: (_) =>
-                                  setState(() => _selectedCategory = cat),
-                              selectedColor: AppColors.primary,
-                              labelStyle: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w600,
-                                color: selected
-                                    ? Colors.white
-                                    : AppColors.textDark,
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                  const Icon(
+                    Icons.verified_user_outlined,
+                    size: 13,
+                    color: AppColors.socrateGreen,
+                  ),
+                  const SizedBox(width: 5),
+                  const Expanded(
+                    child: Text(
+                      'Cours, progrès & anecdotes · Zéro injure, zéro numéro/donnée perso',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textMuted,
                       ),
                     ),
                   ),
-                  if (_cooldownSecondsLeft > 0)
+                  if (_cooldownSecondsLeft > 0) ...[
+                    const SizedBox(width: 6),
                     Text(
                       '${_cooldownSecondsLeft}s',
                       style: const TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: AppColors.accent,
                       ),
                     ),
+                  ],
                 ],
               ),
-              if (_selectedCategory == FoyerMessageCategory.chapter) ...[
+              if (_inlineModerationError != null) ...[
                 const SizedBox(height: 6),
-                DropdownButtonFormField<String>(
-                  initialValue: notions.contains(_selectedNotion)
-                      ? _selectedNotion
-                      : notions.first,
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Chapitre travaillé',
-                    border: OutlineInputBorder(),
-                    isDense: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                Container(
+                  width: double.infinity,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border:
+                        Border.all(color: Colors.red.withValues(alpha: 0.35)),
                   ),
-                  items: notions
-                      .map(
-                        (n) => DropdownMenuItem(
-                          value: n,
-                          child: Text(n, overflow: TextOverflow.ellipsis),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.shield_outlined,
+                          size: 14, color: Colors.redAccent),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          _inlineModerationError!,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.redAccent,
+                          ),
                         ),
-                      )
-                      .toList(),
-                  onChanged: (val) => setState(() => _selectedNotion = val),
+                      ),
+                    ],
+                  ),
                 ),
               ],
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
+              const SizedBox(height: 6),
+              // Champ de saisie court modéré (max 140 caractères)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  ActionChip(
-                    avatar: const Icon(Icons.bolt_rounded,
-                        size: 16, color: AppColors.socrateGreen),
-                    label: Text(
-                      dayOk
-                          ? 'Partager ma jauge (Validée ✓)'
-                          : 'Partager ma jauge (${hasSynth ? "Synthèse" : "$quizCount/2 Quiz"})',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.socrateGreen,
+                  Expanded(
+                    child: TextField(
+                      controller: _messageController,
+                      maxLength: FoyerMessageModeration.maxLength,
+                      minLines: 1,
+                      maxLines: 2,
+                      textInputAction: TextInputAction.send,
+                      style: const TextStyle(fontSize: 13),
+                      onChanged: (_) {
+                        if (_inlineModerationError != null) {
+                          setState(() => _inlineModerationError = null);
+                        } else {
+                          setState(() {});
+                        }
+                      },
+                      onSubmitted: (_) => _sendCustomText(student),
+                      decoration: InputDecoration(
+                        hintText:
+                            'Partage un progrès, une note ou une anecdote de cours...',
+                        hintStyle: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textMuted,
+                        ),
+                        isDense: true,
+                        filled: true,
+                        fillColor: AppColors.backgroundLight,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 9,
+                        ),
+                        counterText:
+                            '${_messageController.text.length}/${FoyerMessageModeration.maxLength}',
+                        counterStyle: const TextStyle(
+                          fontSize: 10,
+                          color: AppColors.textMuted,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: const BorderSide(color: AppColors.border),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: const BorderSide(color: AppColors.border),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: const BorderSide(
+                            color: AppColors.primary,
+                            width: 1.4,
+                          ),
+                        ),
                       ),
                     ),
-                    backgroundColor: AppColors.success.withValues(alpha: 0.12),
-                    onPressed: _tableInfo == null
-                        ? null
-                        : () => _sendTemplate(
-                              student,
-                              FoyerMessageTemplate.byId('progress_share'),
-                            ),
                   ),
-                  ...templates.map((tpl) {
+                  const SizedBox(width: 6),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 18),
+                    child: SizedBox(
+                      height: 40,
+                      width: 40,
+                      child: IconButton.filled(
+                        tooltip: 'Envoyer le message court',
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          disabledBackgroundColor:
+                              AppColors.primary.withValues(alpha: 0.35),
+                        ),
+                        onPressed: (_tableInfo == null ||
+                                _messageController.text.trim().isEmpty)
+                            ? null
+                            : () => _sendCustomText(student),
+                        icon: const Icon(Icons.send_rounded, size: 18),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              // Raccourcis rapides en 1 clic
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    ActionChip(
+                      avatar: const Icon(Icons.bolt_rounded,
+                          size: 15, color: AppColors.socrateGreen),
+                      label: Text(
+                        dayOk
+                            ? 'Ma jauge (Validée ✓)'
+                            : 'Ma jauge (${hasSynth ? "Synthèse" : "$quizCount/2 Quiz"})',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.socrateGreen,
+                        ),
+                      ),
+                      backgroundColor: AppColors.success.withValues(alpha: 0.12),
+                      visualDensity: VisualDensity.compact,
+                      onPressed: _tableInfo == null
+                          ? null
+                          : () => _sendTemplate(
+                                student,
+                                FoyerMessageTemplate.byId('progress_share'),
+                              ),
+                    ),
+                    const SizedBox(width: 6),
+                    FilterChip(
+                      avatar: Icon(
+                        _showQuickTemplates
+                            ? Icons.expand_less_rounded
+                            : Icons.auto_awesome_rounded,
+                        size: 15,
+                        color: _showQuickTemplates
+                            ? Colors.white
+                            : AppColors.primary,
+                      ),
+                      label: Text(
+                        'Phrases rapides',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: _showQuickTemplates
+                              ? Colors.white
+                              : AppColors.primary,
+                        ),
+                      ),
+                      selected: _showQuickTemplates,
+                      selectedColor: AppColors.primary,
+                      visualDensity: VisualDensity.compact,
+                      onSelected: (val) =>
+                          setState(() => _showQuickTemplates = val),
+                    ),
+                  ],
+                ),
+              ),
+              if (_showQuickTemplates) ...[
+                const SizedBox(height: 8),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: FoyerMessageCategory.values.map((cat) {
+                      final selected = _selectedCategory == cat;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          label: Text(cat.label),
+                          selected: selected,
+                          onSelected: (_) =>
+                              setState(() => _selectedCategory = cat),
+                          selectedColor: AppColors.primary,
+                          visualDensity: VisualDensity.compact,
+                          labelStyle: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: selected ? Colors.white : AppColors.textDark,
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+                if (_selectedCategory == FoyerMessageCategory.chapter) ...[
+                  const SizedBox(height: 6),
+                  DropdownButtonFormField<String>(
+                    initialValue: notions.contains(_selectedNotion)
+                        ? _selectedNotion
+                        : notions.first,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      labelText: 'Chapitre travaillé',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                      contentPadding:
+                          EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    ),
+                    items: notions
+                        .map(
+                          (n) => DropdownMenuItem(
+                            value: n,
+                            child: Text(n, overflow: TextOverflow.ellipsis),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (val) => setState(() => _selectedNotion = val),
+                  ),
+                ],
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: templates.map((tpl) {
                     return ActionChip(
                       avatar: const Icon(Icons.send_rounded,
-                          size: 14, color: AppColors.primary),
+                          size: 13, color: AppColors.primary),
                       label: Text(
                         tpl.text,
-                        style: const TextStyle(fontSize: 11.5),
+                        style: const TextStyle(fontSize: 11),
                       ),
                       backgroundColor: AppColors.backgroundLight,
+                      visualDensity: VisualDensity.compact,
                       onPressed: _tableInfo == null
                           ? null
                           : () => _sendTemplate(student, tpl),
                     );
-                  }),
-                ],
-              ),
+                  }).toList(),
+                ),
+              ],
             ],
           ),
         ),

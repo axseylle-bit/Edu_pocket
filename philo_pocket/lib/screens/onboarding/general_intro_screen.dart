@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class GeneralIntroScreen extends StatelessWidget {
   const GeneralIntroScreen({super.key});
@@ -10,11 +11,12 @@ class GeneralIntroScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: const Text('Introduction à la Philosophie'),
+      appBar: const EduAppBar(
+        title: Text('Introduction à la Philosophie'),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         centerTitle: true,
+        fallbackRoute: '/welcome',
       ),
       body: SafeArea(
         child: Column(

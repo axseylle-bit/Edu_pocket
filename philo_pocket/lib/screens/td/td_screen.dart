@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/models/td_model.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 
 class TdScreen extends StatelessWidget {
@@ -18,11 +19,22 @@ class TdScreen extends StatelessWidget {
     final subjects = _getSubjects();
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(notion ?? 'Travaux Dirigés (TD)',
-            maxLines: 1, overflow: TextOverflow.ellipsis),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white)),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbDark: true,
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem(notion != null && notion!.trim().isNotEmpty
+              ? 'TD · $notion'
+              : 'Travaux Dirigés'),
+        ],
         actions: [
           TextButton.icon(
             onPressed: () {

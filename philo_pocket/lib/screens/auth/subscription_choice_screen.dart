@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
@@ -743,9 +744,12 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Choisissez votre formule'),
         centerTitle: true,
+        fallbackRoute: widget.targetDiscipline.toLowerCase().trim() == 'science'
+            ? '/discipline-space?discipline=science&pole=science'
+            : '/hub?view=disciplines',
       ),
       body: SafeArea(
         child: Align(

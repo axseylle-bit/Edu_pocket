@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/notion_prompts.dart';
@@ -13,6 +12,7 @@ import '../../core/models/programmes_officiels.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
 import '../../core/utils/math_text_formatter.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 
 class _DailySubjectExchange {
@@ -1712,15 +1712,18 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: const Color(0xFF0F172A),
         foregroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
+        centerTitle: false,
+        fallbackRoute: '/hub?view=disciplines',
+        breadcrumbDark: true,
         titleSpacing: 0,
+        breadcrumbs: const [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Rituel du Soir'),
+        ],
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

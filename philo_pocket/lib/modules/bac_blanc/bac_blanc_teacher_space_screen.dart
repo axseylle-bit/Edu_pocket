@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'bac_blanc_models.dart';
 import 'bac_blanc_service.dart';
 
@@ -203,8 +204,9 @@ class _BacBlancTeacherSpaceScreenState extends State<BacBlancTeacherSpaceScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Espace Enseignant Bac Blanc'),
+        fallbackRoute: '/bac-blanc',
         bottom: _role == null
             ? null
             : TabBar(

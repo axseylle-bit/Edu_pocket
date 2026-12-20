@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/philosopher_persona.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
@@ -132,7 +133,7 @@ class _PhilosophersHubScreenState extends ConsumerState<PhilosophersHubScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(
           'Chat des Philosophes',
           style: GoogleFonts.playfairDisplay(
@@ -143,6 +144,13 @@ class _PhilosophersHubScreenState extends ConsumerState<PhilosophersHubScreen> {
         backgroundColor: AppColors.flagshipDark,
         foregroundColor: AppColors.goldSoft,
         elevation: 0,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbDark: true,
+        breadcrumbs: const [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Agora'),
+        ],
       ),
       body: SafeArea(
         child: _isCheckingTier && widget.overrideTier == null

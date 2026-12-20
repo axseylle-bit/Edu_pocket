@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/philo_myth_model.dart';
 import '../../core/services/philo_myth_service.dart';
 
@@ -13,11 +14,17 @@ class Myths3DHubScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundDark,
-      appBar: AppBar(
+      appBar: const EduAppBar(
         backgroundColor: AppColors.backgroundDark,
         foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text(
+        breadcrumbDark: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Mythes 3D'),
+        ],
+        title: Text(
           'Théâtre des Mythes 3D',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),

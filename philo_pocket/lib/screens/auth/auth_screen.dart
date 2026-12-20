@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/services/supabase_service.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/widgets/edupocket_brand_emblem.dart';
+import '../../core/widgets/legal_transparency_notice.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -382,9 +384,10 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(_isLogin ? 'Connexion' : 'Inscription'),
         centerTitle: true,
+        fallbackRoute: '/welcome',
       ),
       body: SafeArea(
         child: Center(
@@ -688,6 +691,8 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 18),
+                const LegalIndependenceFooter(),
               ],
             ),
           ),

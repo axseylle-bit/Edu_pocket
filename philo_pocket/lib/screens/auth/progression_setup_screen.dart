@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/models/programmes_officiels.dart';
 
@@ -165,9 +166,10 @@ class _ProgressionSetupScreenState extends State<ProgressionSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Votre programme'),
+      appBar: const EduAppBar(
+        title: Text('Votre programme'),
         centerTitle: true,
+        fallbackRoute: '/hub?view=disciplines',
       ),
       body: SafeArea(
         child: Column(

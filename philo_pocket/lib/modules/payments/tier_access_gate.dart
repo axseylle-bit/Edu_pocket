@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import 'progressive_upgrade_modal.dart';
@@ -50,10 +51,11 @@ class TierAccessGate extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(featureTitle),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
+        fallbackRoute: '/hub?view=disciplines',
       ),
       body: SafeArea(
         child: Center(

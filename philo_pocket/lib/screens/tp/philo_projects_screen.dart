@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/philo_science_project_model.dart';
 import '../../core/services/philo_science_project_service.dart';
 
@@ -30,9 +31,15 @@ class PhiloProjectsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
-        title: const Text('Labo Philo-Sciences'),
+      appBar: const EduAppBar(
+        title: Text('Labo Philo-Sciences'),
         centerTitle: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Labo Philo-Sciences'),
+        ],
       ),
       body: SafeArea(
         child: ListView(

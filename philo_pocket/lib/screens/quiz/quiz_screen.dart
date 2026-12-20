@@ -2,17 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/models/quiz_model.dart';
+import '../../core/models/student_level.dart';
 import '../../core/constants/app_colors.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/orientation_service.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class QuizScreen extends StatefulWidget {
   final String? notion;
   final String? discipline;
+  final SubscriptionTier? overrideTier;
+  final bool? overrideHasFullAccess;
 
-  const QuizScreen({super.key, this.notion, this.discipline});
+  const QuizScreen({
+    super.key,
+    this.notion,
+    this.discipline,
+    this.overrideTier,
+    this.overrideHasFullAccess,
+  });
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -24,10 +34,46 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _isAnswered = false;
   int? _selectedOptionIndex;
 
-  List<QuizQuestion> _getQuestions() {
-    return QuizModelService.getQuestionsForNotion(
+  ({SubscriptionTier tier, bool hasFullAccess}) _resolveTierAndAccess(
+      BuildContext context) {
+    if (widget.overrideTier != null || widget.overrideHasFullAccess != null) {
+      return (
+        tier: widget.overrideTier ?? SubscriptionTier.gratuit,
+        hasFullAccess: widget.overrideHasFullAccess ?? false,
+      );
+    }
+    try {
+      final student = ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider);
+      return (
+        tier: student.effectiveTier,
+        hasFullAccess: student.hasFullAccess,
+      );
+    } catch (_) {
+      return (tier: SubscriptionTier.gratuit, hasFullAccess: false);
+    }
+  }
+
+  bool get _isPhiloQuiz =>
+      QuizModelService.inferDiscipline(
+        widget.notion,
+        explicitDiscipline: widget.discipline,
+      ) ==
+      'philo';
+
+  String _tierLabel(SubscriptionTier tier, bool hasFullAccess) {
+    if (hasFullAccess || tier == SubscriptionTier.confort) return 'Aristote';
+    if (tier == SubscriptionTier.essentiel) return 'Platon';
+    return 'Socrate';
+  }
+
+  List<QuizQuestion> _getQuestions(
+      {required SubscriptionTier tier, required bool hasFullAccess}) {
+    return QuizModelService.getQuestionsForTier(
       widget.notion,
       discipline: widget.discipline,
+      tier: tier,
+      hasFullAccess: hasFullAccess,
     );
   }
 
@@ -80,6 +126,9 @@ class _QuizScreenState extends State<QuizScreen> {
     } catch (_) {
       // Hors ProviderScope dans les tests isolés
     }
+
+    final access = _resolveTierAndAccess(context);
+    final isPhilo = _isPhiloQuiz;
 
     showDialog(
       context: context,
@@ -139,6 +188,37 @@ class _QuizScreenState extends State<QuizScreen> {
                 ],
               ),
             ),
+            if (isPhilo && !access.hasFullAccess && access.tier.level < 3) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                decoration: BoxDecoration(
+                  color: access.tier == SubscriptionTier.gratuit
+                      ? AppColors.platonCoral.withValues(alpha: 0.1)
+                      : AppColors.aristoteViolet.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: access.tier == SubscriptionTier.gratuit
+                        ? AppColors.platonCoral.withValues(alpha: 0.5)
+                        : AppColors.aristoteViolet.withValues(alpha: 0.5),
+                  ),
+                ),
+                child: Text(
+                  access.tier == SubscriptionTier.gratuit
+                      ? 'Passe au palier Platon pour débloquer +2 questions (7 Q) et les Flashcards recto/verso.'
+                      : 'Passe au palier Aristote pour débloquer +2 questions (9 Q) et le QCM approfondi chronométré type Bac.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: access.tier == SubscriptionTier.gratuit
+                        ? AppColors.platonCoral
+                        : AppColors.aristoteViolet,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
         actions: [
@@ -155,11 +235,7 @@ class _QuizScreenState extends State<QuizScreen> {
           TextButton(
             onPressed: () {
               Navigator.pop(context); // Ferme la dialog
-              if (widget.notion != null) {
-                context.pop(); // Retour au cours si on vient du cours
-              } else {
-                context.go('/main'); // Retour au dashboard sinon
-              }
+              eduNavigateBack(context, fallbackRoute: _quizBackFallback());
             },
             child: const Text('Terminer'),
           ),
@@ -186,6 +262,34 @@ class _QuizScreenState extends State<QuizScreen> {
     return Colors.grey.shade300;
   }
 
+  String _quizBackFallback() {
+    if (_isPhiloQuiz) return '/philo-pocket';
+    final d = (widget.discipline ?? '').trim().toLowerCase();
+    if (d.isNotEmpty) return '/discipline-space?discipline=$d';
+    return '/hub?view=disciplines';
+  }
+
+  List<EduBreadcrumbItem> _quizBreadcrumbs() {
+    final parentLabel = _isPhiloQuiz
+        ? 'Philosophie'
+        : switch ((widget.discipline ?? '').trim().toLowerCase()) {
+            'maths' => 'Mathématiques',
+            'pc' => 'Physique-Chimie',
+            'svt' => 'S.V.T.',
+            'francais' => 'Français',
+            _ => 'Révisions',
+          };
+    return [
+      const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+      EduBreadcrumbItem(parentLabel, route: _quizBackFallback()),
+      EduBreadcrumbItem(
+        widget.notion != null && widget.notion!.trim().isNotEmpty
+            ? 'Quiz · ${widget.notion}'
+            : 'Quiz',
+      ),
+    ];
+  }
+
   String _quizTitle() {
     if (widget.notion != null && widget.notion!.trim().isNotEmpty) {
       return widget.notion!;
@@ -210,11 +314,21 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final questions = _getQuestions();
+    final access = _resolveTierAndAccess(context);
+    final questions = _getQuestions(
+      tier: access.tier,
+      hasFullAccess: access.hasFullAccess,
+    );
+    final isPhilo = _isPhiloQuiz;
+    final tierBadge = _tierLabel(access.tier, access.hasFullAccess);
 
     if (questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(_quizTitle())),
+        appBar: EduAppBar(
+          title: Text(_quizTitle()),
+          fallbackRoute: _quizBackFallback(),
+          breadcrumbs: _quizBreadcrumbs(),
+        ),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24.0),
@@ -258,9 +372,22 @@ class _QuizScreenState extends State<QuizScreen> {
     }
 
     final question = questions[_currentQuestionIndex];
+    final isQuizActive = _currentQuestionIndex > 0 || _isAnswered;
 
-    return Scaffold(
-      appBar: AppBar(
+    return EduQuizPopScope(
+      isActive: isQuizActive,
+      fallbackRoute: _quizBackFallback(),
+      child: Scaffold(
+      appBar: EduAppBar(
+        fallbackRoute: _quizBackFallback(),
+        breadcrumbs: _quizBreadcrumbs(),
+        onBackPressed: isQuizActive
+            ? () async {
+                final shouldLeave = await showEduExitQuizDialog(context);
+                if (!shouldLeave || !context.mounted) return;
+                eduNavigateBack(context, fallbackRoute: _quizBackFallback());
+              }
+            : null,
         title: Column(
           children: [
             Text(
@@ -270,7 +397,9 @@ class _QuizScreenState extends State<QuizScreen> {
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
             ),
             Text(
-              'Question ${_currentQuestionIndex + 1}/${questions.length}',
+              isPhilo
+                  ? 'Question ${_currentQuestionIndex + 1}/${questions.length} • $tierBadge'
+                  : 'Question ${_currentQuestionIndex + 1}/${questions.length}',
               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.normal),
             ),
           ],
@@ -379,6 +508,7 @@ class _QuizScreenState extends State<QuizScreen> {
             );
           },
         ),
+      ),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
@@ -307,7 +308,9 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     final isSpeaking = _voice.isSpeaking.value;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
+        fallbackRoute: '/hub?view=disciplines',
+        centerTitle: false,
         title: Row(
           children: [
             const AleckseMiniAvatar(size: 38, borderWidth: 1.8),

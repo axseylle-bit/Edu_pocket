@@ -10,6 +10,7 @@ import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/orientation_service.dart';
 import '../../core/services/philo_flashcard_service.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class FlashcardsScreen extends StatefulWidget {
   final String notion;
@@ -188,14 +189,27 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Flashcards · ${widget.notion}'),
+        ],
         title: Column(
           children: [
             Text(
               'Flashcards · ${widget.notion}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
             Text(
               'Palier Platon · Recto / Verso',
@@ -235,8 +249,17 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   Widget _buildLockedScreen(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Flashcards Philo'),
+      appBar: const EduAppBar(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Flashcards'),
+        ],
+        title: Text('Flashcards Philo'),
         centerTitle: true,
       ),
       body: SafeArea(

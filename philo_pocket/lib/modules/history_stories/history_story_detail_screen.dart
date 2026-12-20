@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/widgets/story_3d_viewer.dart';
@@ -171,14 +172,20 @@ class _HistoryStoryDetailScreenState
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
+        fallbackRoute: '/voyages-histoire',
         title: Text(
           story?.period.label ?? 'Voyages dans l’Histoire',
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
         ),
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Histoire 3D', route: '/voyages-histoire'),
+          EduBreadcrumbItem(story?.title ?? 'Récit'),
+        ],
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),

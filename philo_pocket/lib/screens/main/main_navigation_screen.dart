@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../dashboard/main_dashboard_screen.dart';
 import '../chat/aleckse_chat_screen.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
@@ -19,7 +20,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   final List<Widget> _screens = [
     const MainDashboardScreen(),
-    const CoursScreen(),
+    const CoursScreen(embeddedInShell: true),
     const AleckseChatScreen(),
     const RevisionsScreen(),
     const ProfileScreen(),
@@ -27,7 +28,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return EduHomePopScope(
+      child: Scaffold(
       body: _screens[_currentIndex],
       floatingActionButton: FloatingActionButton(
         onPressed: () {
@@ -63,6 +65,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

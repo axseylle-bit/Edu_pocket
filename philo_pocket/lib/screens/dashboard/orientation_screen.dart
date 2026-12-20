@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/orientation_profile.dart';
 import '../../core/services/orientation_service.dart';
 
@@ -24,9 +25,10 @@ class _OrientationScreenState extends State<OrientationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Mon Bilan d\'Orientation'),
         centerTitle: true,
+        fallbackRoute: '/hub?view=disciplines',
         actions: [
           IconButton(
             icon: const Icon(Icons.share_outlined),

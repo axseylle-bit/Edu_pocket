@@ -7,17 +7,20 @@ import '../../core/models/programmes_officiels.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class CoursScreen extends ConsumerStatefulWidget {
   final String? initialNiveau;
   final String? initialDiscipline;
   final String? initialPole;
+  final bool embeddedInShell;
 
   const CoursScreen({
     super.key,
     this.initialNiveau,
     this.initialDiscipline,
     this.initialPole,
+    this.embeddedInShell = false,
   });
 
   @override
@@ -321,7 +324,11 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Mes Cours')),
+        appBar: EduAppBar(
+          title: const Text('Mes Cours'),
+          showBackButton: !widget.embeddedInShell,
+          fallbackRoute: '/hub?view=disciplines',
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -450,17 +457,30 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
     final studentState = ref.watch(studentProvider);
     final hasFullAccess = studentState.hasFullAccess;
 
+    final backFallback = _discipline == 'philo'
+        ? '/philo-pocket'
+        : '/discipline-space?discipline=$_discipline&pole=$_pole';
+
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(titleHeader),
         centerTitle: true,
-        leading: Navigator.canPop(context)
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back_ios_rounded),
-                onPressed: () => Navigator.pop(context),
-              )
-            : null,
+        showBackButton: !widget.embeddedInShell,
+        fallbackRoute: backFallback,
+        breadcrumbs: widget.embeddedInShell
+            ? null
+            : [
+                const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+                if (_discipline == 'philo')
+                  const EduBreadcrumbItem('Philosophie', route: '/philo-pocket')
+                else
+                  EduBreadcrumbItem(
+                    _disciplineLabel(_discipline),
+                    route: '/discipline-space?discipline=$_discipline&pole=$_pole',
+                  ),
+                const EduBreadcrumbItem('Cours'),
+              ],
         actions: [
           if (!hasFullAccess)
             IconButton(

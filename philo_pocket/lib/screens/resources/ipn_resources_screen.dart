@@ -8,6 +8,7 @@ import 'package:pdfrx/pdfrx.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class IpnResourcesScreen extends StatefulWidget {
   final String? initialCategory;
@@ -849,9 +850,10 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Bibliothèque des Progressions & IPN'),
         centerTitle: true,
+        fallbackRoute: '/hub?view=disciplines',
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(130),
           child: Column(
@@ -1166,7 +1168,7 @@ class PdfViewerScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: EduAppBar(title: Text(title), fallbackRoute: '/ipn'),
       body: isNetwork
           ? PdfViewer.uri(
               Uri.parse(pdfPath),
@@ -1194,8 +1196,9 @@ class RemoteTextDocumentScreen extends StatelessWidget {
         .download(storagePath)
         .then((bytes) => utf8.decode(bytes));
     return Scaffold(
-      appBar: AppBar(
-          title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      appBar: EduAppBar(
+          title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          fallbackRoute: '/ipn'),
       body: FutureBuilder<String>(
         future: content,
         builder: (context, snapshot) {

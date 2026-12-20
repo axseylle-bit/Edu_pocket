@@ -2,7 +2,25 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import '../models/academic_progression.dart';
 import '../models/foyer_models.dart';
+import 'foyer_moderation.dart';
 import 'supabase_service.dart';
+
+class FoyerSendResult {
+  final FoyerMessage? message;
+  final String? errorMessage;
+
+  const FoyerSendResult._({this.message, this.errorMessage});
+
+  bool get isSuccess => message != null;
+
+  factory FoyerSendResult.success(FoyerMessage message) {
+    return FoyerSendResult._(message: message);
+  }
+
+  factory FoyerSendResult.error(String reason) {
+    return FoyerSendResult._(errorMessage: reason);
+  }
+}
 
 /// Service ultra-léger du Foyer d'entraide et de pause.
 /// Règle stricte : aucune requête réseau ni abonnement Realtime n'est lancé
@@ -171,6 +189,94 @@ class FoyerService {
       notionLabel: notionLabel,
       dailyProgressTag: dailyProgressTag,
       createdAt: currentNow,
+    );
+  }
+
+  /// Envoie un message court modéré (max 140 car., cours/moyennes/progrès uniquement).
+  /// Zéro injure, zéro numéro de téléphone, zéro donnée personnelle.
+  Future<FoyerSendResult> sendCustomMessage({
+    required FoyerTableInfo table,
+    required String firstName,
+    required String province,
+    required String rawText,
+    bool previewMode = false,
+    DateTime? now,
+  }) async {
+    final currentNow = now ?? DateTime.now();
+    final moderation = FoyerMessageModeration.validate(rawText);
+    if (!moderation.isAllowed) {
+      return FoyerSendResult.error(
+        moderation.rejectionReason ?? 'Message non autorisé au Foyer.',
+      );
+    }
+
+    final remaining = cooldownRemaining(now: currentNow);
+    if (remaining > Duration.zero) {
+      return FoyerSendResult.error(
+        'Patientez encore ${remaining.inSeconds + 1}s entre deux messages.',
+      );
+    }
+
+    final openNow = FoyerSchedule.isOpenForRank(table.rank, now: currentNow);
+    if (!openNow && !previewMode) {
+      return FoyerSendResult.error('Le Foyer est actuellement fermé.');
+    }
+
+    _lastMessageSentAt = currentNow;
+    final cleanFirst = FoyerMessage.firstNameOnly(firstName);
+    final sanitized = moderation.sanitizedText;
+
+    if (!table.tableId.startsWith('preview-')) {
+      try {
+        final supabase = SupabaseService();
+        if (supabase.isAuthenticated) {
+          final res = await supabase.client.rpc(
+            'envoyer_message_foyer',
+            params: {
+              'p_table_id': table.tableId,
+              'p_template_id': FoyerMessageTemplate.customTemplateId,
+              'p_notion_label': null,
+              'p_daily_progress_tag': null,
+              'p_preview': previewMode,
+              'p_custom_text': sanitized,
+            },
+          );
+          if (res is Map) {
+            if (res['success'] == true) {
+              return FoyerSendResult.success(
+                FoyerMessage(
+                  id: res['id']?.toString() ??
+                      'msg-${currentNow.microsecondsSinceEpoch}',
+                  tableId: table.tableId,
+                  firstName: cleanFirst,
+                  province: province,
+                  templateId: FoyerMessageTemplate.customTemplateId,
+                  customText: sanitized,
+                  createdAt: currentNow,
+                ),
+              );
+            }
+            return FoyerSendResult.error(
+              res['message']?.toString() ??
+                  'Message refusé par la modération du Foyer.',
+            );
+          }
+        }
+      } catch (e) {
+        debugPrint('Foyer sendCustomMessage fallback: $e');
+      }
+    }
+
+    return FoyerSendResult.success(
+      FoyerMessage(
+        id: 'local-${currentNow.microsecondsSinceEpoch}',
+        tableId: table.tableId,
+        firstName: cleanFirst,
+        province: province,
+        templateId: FoyerMessageTemplate.customTemplateId,
+        customText: sanitized,
+        createdAt: currentNow,
+      ),
     );
   }
 

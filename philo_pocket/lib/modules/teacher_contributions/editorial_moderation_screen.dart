@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../teacher_onboarding/teacher_partner_models.dart';
 import '../teacher_onboarding/teacher_validation_admin_screen.dart';
 import 'teacher_contribution_model.dart';
@@ -155,9 +156,10 @@ class _EditorialModerationScreenState
 
     return Scaffold(
       backgroundColor: TeacherOnboardingPalette.background,
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: TeacherOnboardingPalette.midnightBlue,
         foregroundColor: Colors.white,
+        fallbackRoute: '/hub?view=disciplines',
         title: Text(
           'File éditoriale & Enseignants',
           style: TeacherOnboardingPalette.titleStyle(

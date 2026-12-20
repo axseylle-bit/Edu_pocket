@@ -10,6 +10,7 @@ import 'package:philo_pocket/modules/history_stories/history_stories_hub_screen.
 import 'package:philo_pocket/modules/history_stories/history_stories_service.dart';
 import 'package:philo_pocket/modules/history_stories/history_story_detail_screen.dart';
 import 'package:philo_pocket/modules/history_stories/history_story_model.dart';
+import 'package:philo_pocket/modules/history_stories/widgets/history_timeline_bar.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_workspace_screen.dart';
 
 void main() {
@@ -163,10 +164,10 @@ void main() {
       );
       await tester.pump();
 
-      // Blocs obligatoires présents
+      // Blocs obligatoires présents (titre + fil d'Ariane)
       expect(
         find.text('La Grande Pyramide et la règle des scribes'),
-        findsOneWidget,
+        findsWidgets,
       );
       expect(find.text('Frise chronologique interactive'), findsOneWidget);
       expect(find.text('L’anecdote historique'), findsOneWidget);
@@ -198,8 +199,11 @@ void main() {
       );
 
       // Navigation depuis la frise vers le Mur de Berlin
-      final timelineScrollable = find.byWidgetPredicate(
-        (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+      final timelineScrollable = find.descendant(
+        of: find.byType(HistoryTimelineBar),
+        matching: find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+        ),
       );
       await tester.ensureVisible(timelineScrollable);
       await tester.pumpAndSettle();
@@ -211,7 +215,7 @@ void main() {
       );
       await tester.tap(berlinNode);
       await tester.pump();
-      expect(find.text('La chute du Mur de Berlin'), findsOneWidget);
+      expect(find.text('La chute du Mur de Berlin'), findsWidgets);
 
       // Bouton « En discuter avec Aleckse » pré-rempli en Histoire
       final askBtn = find.byKey(const Key('ask_aleckse_history_button'));

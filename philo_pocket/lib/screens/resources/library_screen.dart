@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/data/library_catalog.dart';
 import '../../core/models/library_resource.dart';
 import 'ebook_reader_screen.dart';
@@ -156,9 +157,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
-      appBar: AppBar(
+      appBar: EduAppBar(
         elevation: 0,
         backgroundColor: Colors.white,
+        foregroundColor: AppColors.textDark,
+        fallbackRoute: '/hub?view=disciplines',
         title: const Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

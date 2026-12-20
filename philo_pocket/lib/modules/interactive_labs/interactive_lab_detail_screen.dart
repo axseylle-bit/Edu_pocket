@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/providers/student_provider.dart';
 import 'interactive_lab_model.dart';
@@ -164,14 +165,20 @@ class _InteractiveLabDetailScreenState
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
+        fallbackRoute: '/tp-sciences',
         title: Text(
           lab?.subject.label ?? 'TP Interactif',
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
         ),
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('TP Sciences', route: '/tp-sciences'),
+          EduBreadcrumbItem(lab?.title ?? 'Atelier'),
+        ],
         actions: [
           if (lab != null)
             Padding(

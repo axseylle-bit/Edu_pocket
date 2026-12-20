@@ -6,6 +6,7 @@ import '../../core/models/philo_myth_model.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/services/philo_myth_service.dart';
 import '../../core/services/simulation_service.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'widgets/interactive_myth_3d_canvas.dart';
 import 'widgets/interactive_myth_anime_stage.dart';
 
@@ -121,14 +122,17 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundDark,
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: AppColors.backgroundDark,
         foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
+        breadcrumbDark: true,
+        fallbackRoute: '/myths-3d',
+        centerTitle: false,
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Mythes 3D', route: '/myths-3d'),
+          EduBreadcrumbItem(myth.title),
+        ],
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -766,14 +770,13 @@ class _Myth3DViewerScreenState extends State<Myth3DViewerScreen> {
     final objectives = simulation?.learningObjectives ?? [];
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
-        title: const Text(
+      appBar: const EduAppBar(
+        fallbackRoute: '/philo-pocket',
+        centerTitle: false,
+        breadcrumbDark: true,
+        title: Text(
           '🔬 Laboratoire Virtuel & 3D',
-          style: TextStyle(fontSize: 16),
+          style: TextStyle(fontSize: 16, color: Colors.white),
         ),
         backgroundColor: Colors.black87,
         foregroundColor: Colors.white,

@@ -8,6 +8,7 @@ import '../../core/models/academic_progression.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/models/student_level.dart';
 import '../../core/services/philosopher_catalog_service.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 import '../dashboard/widgets/campus_status_widgets.dart';
 
@@ -24,6 +25,20 @@ class PhiloPocketScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
+      appBar: const EduAppBar(
+        backgroundColor: AppColors.backgroundLight,
+        foregroundColor: AppColors.textDark,
+        elevation: 0,
+        fallbackRoute: '/hub?view=disciplines',
+        title: Text(
+          'PhiloPocket',
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+        ),
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie'),
+        ],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'bac_blanc_models.dart';
 import 'bac_blanc_service.dart';
 
@@ -308,10 +309,12 @@ class _BacBlancExamRoomScreenState extends State<BacBlancExamRoomScreen>
 
     return Scaffold(
       backgroundColor: const Color(0xFF0E1320),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: const Color(0xFF151C2F),
         foregroundColor: Colors.white,
-        automaticallyImplyLeading: isLocked,
+        showBackButton: isLocked,
+        fallbackRoute: '/bac-blanc',
+        centerTitle: false,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

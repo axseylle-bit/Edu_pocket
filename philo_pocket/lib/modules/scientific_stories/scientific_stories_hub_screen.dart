@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/providers/student_provider.dart';
 import 'scientific_stories_service.dart';
 import 'scientific_story_model.dart';
@@ -75,14 +76,23 @@ class _ScientificStoriesHubScreenState
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
-      appBar: AppBar(
+      appBar: const EduAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
-        title: const Text(
+        fallbackRoute: '/discipline-space?discipline=science&pole=science',
+        title: Text(
           'Origine des grandes inventions',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem(
+            'Sciences',
+            route: '/discipline-space?discipline=science&pole=science',
+          ),
+          EduBreadcrumbItem('Inventions 3D'),
+        ],
       ),
       body: SafeArea(
         child: ListView(

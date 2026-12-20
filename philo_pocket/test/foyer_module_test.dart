@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:philo_pocket/core/models/academic_progression.dart';
 import 'package:philo_pocket/core/models/foyer_models.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
+import 'package:philo_pocket/core/services/foyer_moderation.dart';
 import 'package:philo_pocket/core/services/foyer_service.dart';
 import 'package:philo_pocket/screens/dashboard/widgets/campus_status_widgets.dart';
 import 'package:philo_pocket/screens/foyer/foyer_screen.dart';
@@ -131,6 +132,105 @@ void main() {
       );
       expect(secondMsg, isNotNull);
     });
+
+    test('Modération Foyer : autorise notes/moyennes/cours et bloque injures, téléphones, données perso et hors-sujet', () {
+      // Messages scolaires et d'émulation légitimes (zéro faux positif sur "conscience" ou "calcul")
+      final okGrade = FoyerMessageModeration.validate(
+        'J\'ai eu 16,5/20 en dissertation de philo sur la conscience, qui dit mieux ?',
+      );
+      expect(okGrade.isAllowed, isTrue);
+
+      final okProgress = FoyerMessageModeration.validate(
+        'Badge Bronze validé aujourd\'hui après mon quiz et un calcul rapide !',
+      );
+      expect(okProgress.isAllowed, isTrue);
+
+      final okAnecdote = FoyerMessageModeration.validate(
+        'Petite anecdote : j\'avais oublié mon cahier mais j\'ai tout retenu de mémoire !',
+      );
+      expect(okAnecdote.isAllowed, isTrue);
+
+      final okStreak = FoyerMessageModeration.validate(
+        '5e jour de série bouclé, enfin fini mes fiches ouf !',
+      );
+      expect(okStreak.isAllowed, isTrue);
+
+      // Injures & contournements
+      expect(
+        FoyerMessageModeration.validate('Tu es un gros connard en philo').violation,
+        FoyerModerationViolation.profanity,
+      );
+      expect(
+        FoyerMessageModeration.validate('c0nnard va réviser ton cours').violation,
+        FoyerModerationViolation.profanity,
+      );
+
+      // Numéros de téléphone & réseaux sociaux
+      expect(
+        FoyerMessageModeration.validate('Mon cours est prêt appelle au 077 12 34 56').violation,
+        FoyerModerationViolation.phoneNumber,
+      );
+      expect(
+        FoyerMessageModeration.validate('Écris-moi sur WhatsApp pour la philo').violation,
+        FoyerModerationViolation.phoneNumber,
+      );
+
+      // Données personnelles (email, lien, adresse, établissement)
+      expect(
+        FoyerMessageModeration.validate('Envoie le cours à eleve@gmail.com').violation,
+        FoyerModerationViolation.personalData,
+      );
+      expect(
+        FoyerMessageModeration.validate('J\'habite au PK8 et j\'ai eu 15/20').violation,
+        FoyerModerationViolation.personalData,
+      );
+
+      // Hors-sujet & longueur
+      expect(
+        FoyerMessageModeration.validate('On va manger des beignets ce soir ?').violation,
+        FoyerModerationViolation.offTopic,
+      );
+      expect(
+        FoyerMessageModeration.validate('Cours ' * 30).violation,
+        FoyerModerationViolation.tooLong,
+      );
+    });
+
+    test('FoyerService.sendCustomMessage rejette sans consommer le cooldown puis envoie un message valide', () async {
+      final service = FoyerService();
+      final openTime = DateTime.utc(2026, 12, 13, 18, 10);
+      final table = await service.joinTable(
+        rank: AcademicRank.elitis,
+        province: 'Estuaire',
+        firstName: 'Amina Mbadinga',
+        pavilion: CampusPavilion.standard,
+        now: openTime,
+      );
+      expect(table, isNotNull);
+
+      final rejected = await service.sendCustomMessage(
+        table: table!,
+        firstName: 'Amina Mbadinga',
+        province: 'Estuaire',
+        rawText: 'Appelle moi au 066123456 pour le cours',
+        now: openTime,
+      );
+      expect(rejected.isSuccess, isFalse);
+      expect(service.cooldownRemaining(now: openTime), Duration.zero);
+
+      final accepted = await service.sendCustomMessage(
+        table: table,
+        firstName: 'Amina Mbadinga',
+        province: 'Estuaire',
+        rawText: 'J\'ai eu 17/20 de moyenne en philo ce trimestre !',
+        now: openTime,
+      );
+      expect(accepted.isSuccess, isTrue);
+      expect(
+        accepted.message!.renderedBody,
+        'J\'ai eu 17/20 de moyenne en philo ce trimestre !',
+      );
+    });
   });
 
   group('FoyerScreen & Bandeau supérieur — Rendu 360px sans débordement', () {
@@ -192,7 +292,7 @@ void main() {
       expect(find.textContaining('18h30 – 19h00'), findsOneWidget);
     });
 
-    testWidgets('FoyerScreen ouvert sans saisie libre + rattrapage province en 1 clic à 360px', (tester) async {
+    testWidgets('FoyerScreen ouvert avec message court modéré + rattrapage province en 1 clic à 360px', (tester) async {
       await tester.binding.setSurfaceSize(const Size(360, 780));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -222,10 +322,36 @@ void main() {
       await tester.tap(find.text('Estuaire'));
       await tester.pumpAndSettle();
 
-      // Salon ouvert en mode ultra-guidé (aucun TextField de saisie libre !)
-      expect(find.byType(TextField), findsNothing);
+      // Salon ouvert avec champ de message court modéré
+      expect(find.byType(TextField), findsOneWidget);
       expect(find.text('Ma Table'), findsOneWidget);
       expect(find.text('Tableau d\'Honneur'), findsOneWidget);
+
+      // Test blocage numéro de téléphone
+      await tester.enterText(
+        find.byType(TextField),
+        'Voici mon num 077123456 pour réviser',
+      );
+      await tester.pump();
+      await tester.tap(find.byTooltip('Envoyer le message court'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('numéro de téléphone'),
+        findsOneWidget,
+      );
+
+      // Test envoi d'un message d'émulation scolaire autorisé
+      await tester.enterText(
+        find.byType(TextField),
+        'J\'ai eu 16,5/20 en philo aujourd\'hui, force à tous !',
+      );
+      await tester.pump();
+      await tester.tap(find.byTooltip('Envoyer le message court'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('J\'ai eu 16,5/20 en philo aujourd\'hui, force à tous !'),
+        findsOneWidget,
+      );
 
       await tester.tap(find.text('Tableau d\'Honneur'));
       await tester.pumpAndSettle();

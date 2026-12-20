@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'bac_blanc_models.dart';
 
 class BacBlancTranscriptScreen extends StatelessWidget {
@@ -38,8 +39,9 @@ class BacBlancTranscriptScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: const Text('Relevé de notes & PV'),
+        fallbackRoute: '/bac-blanc',
         actions: [
           IconButton(
             tooltip: 'Copier le relevé',

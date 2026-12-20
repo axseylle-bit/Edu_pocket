@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/providers/student_provider.dart';
 import 'scientific_stories_service.dart';
 import 'scientific_story_model.dart';
@@ -76,14 +77,20 @@ class _ScientificStoryDetailScreenState
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F3),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
+        fallbackRoute: '/origines-inventions',
         title: Text(
           story?.subject.label ?? 'Origine des inventions',
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
         ),
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Inventions 3D', route: '/origines-inventions'),
+          EduBreadcrumbItem(story?.title ?? 'Invention'),
+        ],
       ),
       body: SafeArea(
         child: story == null

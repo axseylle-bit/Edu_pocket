@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class CitationItem {
   final String notion;
@@ -286,15 +287,26 @@ class _CitationsScreenState extends State<CitationsScreen> {
         : kOfficialCitations.where((c) => c.notion == _selectedNotion).toList();
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(
           'Répertoire des Citations (Terminale A)',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold,
+            fontSize: 17,
             color: AppColors.surfaceLight,
           ),
         ),
         backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbDark: true,
+        breadcrumbs: const [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Citations'),
+        ],
       ),
       body: Column(
         children: [

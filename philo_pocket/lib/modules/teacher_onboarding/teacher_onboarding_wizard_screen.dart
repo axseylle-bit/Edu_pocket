@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'teacher_partner_models.dart';
 import 'teacher_partner_service.dart';
 import 'widgets/teacher_signature_pad.dart';
@@ -510,10 +511,11 @@ class _TeacherOnboardingWizardScreenState
       ),
       child: Scaffold(
         backgroundColor: TeacherOnboardingPalette.background,
-        appBar: AppBar(
+        appBar: EduAppBar(
           backgroundColor: TeacherOnboardingPalette.midnightBlue,
           foregroundColor: Colors.white,
           elevation: 0,
+          fallbackRoute: '/teacher-partner',
           title: Text(
             'Habilitation Enseignant Partenaire',
             style: TeacherOnboardingPalette.titleStyle(

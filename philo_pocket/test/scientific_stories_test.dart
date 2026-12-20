@@ -153,8 +153,8 @@ void main() {
       );
       await tester.pump();
 
-      // 5 blocs requis présents
-      expect(find.text('Newton et la gravité universelle'), findsOneWidget);
+      // 5 blocs requis présents (titre + fil d'Ariane)
+      expect(find.text('Newton et la gravité universelle'), findsWidgets);
       expect(find.text('Isaac Newton'), findsOneWidget);
       expect(find.text('1666 – 1687'), findsOneWidget);
       expect(find.text('L’anecdote'), findsOneWidget);

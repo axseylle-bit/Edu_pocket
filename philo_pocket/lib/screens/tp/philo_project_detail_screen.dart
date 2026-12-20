@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/philo_science_project_model.dart';
 import '../../core/services/philo_science_project_service.dart';
 import 'widgets/philo_science_lab_widget.dart';
@@ -32,9 +33,15 @@ class _PhiloProjectDetailScreenState extends State<PhiloProjectDetailScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(project.shortTitle),
         centerTitle: true,
+        fallbackRoute: '/projets-philo',
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Labo Philo', route: '/projets-philo'),
+          EduBreadcrumbItem(project.shortTitle),
+        ],
       ),
       body: SafeArea(
         child: ListView(

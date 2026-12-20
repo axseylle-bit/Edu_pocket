@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 
 class CourseDetailScreen extends StatelessWidget {
   final String title;
@@ -10,9 +11,15 @@ class CourseDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: EduAppBar(
         title: Text(title),
         centerTitle: true,
+        fallbackRoute: '/cours',
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          const EduBreadcrumbItem('Cours', route: '/cours'),
+          EduBreadcrumbItem(title),
+        ],
       ),
       body: SafeArea(
         child: Column(

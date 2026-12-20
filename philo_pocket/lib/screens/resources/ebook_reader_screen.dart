@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:go_router/go_router.dart';
@@ -53,10 +54,12 @@ class _EbookReaderScreenState extends State<EbookReaderScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: Colors.white,
         foregroundColor: const Color(0xFF0F172A),
         elevation: 0.5,
+        fallbackRoute: '/bibliotheque',
+        centerTitle: false,
         title: _isSearching
             ? TextField(
                 controller: _searchController,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/services/ai_service.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/utils/math_text_formatter.dart';
 
 class TeacherGradingScreen extends StatefulWidget {
@@ -63,10 +64,12 @@ class _TeacherGradingScreenState extends State<TeacherGradingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Correcteur PhiloPocket (IA)'),
+      appBar: const EduAppBar(
+        title: Text('Correcteur PhiloPocket (IA)'),
         backgroundColor: AppColors.backgroundLight,
+        foregroundColor: AppColors.textDark,
         elevation: 1,
+        fallbackRoute: '/hub?view=disciplines',
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {

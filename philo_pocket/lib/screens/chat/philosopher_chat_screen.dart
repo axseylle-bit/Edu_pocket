@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/philosopher_persona.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
@@ -359,10 +360,11 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
 
     if (p == null) {
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('Philosophe introuvable'),
+        appBar: const EduAppBar(
+          title: Text('Philosophe introuvable'),
           backgroundColor: AppColors.aristoteViolet,
           foregroundColor: Colors.white,
+          fallbackRoute: '/philosophes',
         ),
         body: Center(
           child: Padding(
@@ -394,10 +396,11 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
 
     if (!isUnlocked) {
       return Scaffold(
-        appBar: AppBar(
+        appBar: EduAppBar(
           title: Text(p.name),
           backgroundColor: AppColors.aristoteViolet,
           foregroundColor: Colors.white,
+          fallbackRoute: '/philosophes',
         ),
         body: Center(
           child: Padding(
@@ -453,9 +456,11 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
+      appBar: EduAppBar(
         backgroundColor: AppColors.aristoteViolet,
         foregroundColor: Colors.white,
+        fallbackRoute: '/philosophes',
+        centerTitle: false,
         title: Row(
           children: [
             PhilosopherAvatar(

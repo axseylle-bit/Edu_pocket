@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/philo_myth_service.dart';
@@ -188,11 +189,13 @@ class _TpScreenState extends ConsumerState<TpScreen> {
         ),
         _buildTpCard(
           title: 'Simulateur Bac Blanc',
-          description: 'Sujets chronométrés et correction détaillée selon les grilles de l\'IPN.',
+          description:
+              'Session simulée en temps réel et correction hybride (forfait séparé Pass Bac Blanc).',
           icon: Icons.timer_rounded,
           color: Colors.redAccent,
+          badgeText: 'Forfait séparé',
           onTap: () {
-            context.push('/td');
+            context.push('/bac-blanc');
           },
         ),
       ],
@@ -290,9 +293,15 @@ class _TpScreenState extends ConsumerState<TpScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: AppBar(
-        title: const Text('Travaux Pratiques (TP)'),
+      appBar: const EduAppBar(
+        title: Text('Travaux Pratiques (TP)'),
         centerTitle: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Travaux Pratiques'),
+        ],
       ),
       body: SafeArea(
         child: _isLoading
