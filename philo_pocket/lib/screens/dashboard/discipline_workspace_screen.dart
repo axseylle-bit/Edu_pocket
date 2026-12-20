@@ -264,7 +264,7 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
               title: 'Espace exercices',
               description: student.isUnvalidatedTeacher
                   ? kTeacherPartnerLockedMessage
-                  : 'TD, exercices guidés, annales et entraînement progressif.',
+                  : 'TD guidés, annales et entraînement progressif.',
               status: student.isUnvalidatedTeacher
                   ? 'Verrouillé'
                   : (discipline.id == 'philo' ? 'Disponible' : 'En préparation'),

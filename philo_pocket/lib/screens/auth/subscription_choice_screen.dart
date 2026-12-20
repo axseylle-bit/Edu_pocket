@@ -681,7 +681,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       'Tout le contenu Socrate',
       'Quiz enrichis (7 questions/notion) & Flashcards recto/verso',
       'Anthologie de citations choisies',
-      'Travaux Dirigés (TD) & exercices guidés',
+      'Travaux Dirigés (TD) guidés pas-à-pas avec ALECKSE',
       'ALECKSE accès élargi (40 requêtes / jour)',
       'Suivi détaillé & bulletin hebdomadaire pour les parents',
       'Académie EVA : Statut Disciple & Crédits EVA x2',

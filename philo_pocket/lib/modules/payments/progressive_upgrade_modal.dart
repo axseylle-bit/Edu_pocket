@@ -44,8 +44,8 @@ class ProgressiveUpgradeRecommendation {
             'Vous avez atteint la limite de votre parcours gratuit Socrate.',
         highlights: const [
           'Quota Aleckse étendu pour vos cours et exercices',
-          'Accès complet aux TD résolus et corrigés méthodologiques',
-          'Quiz illimités et suivi approfondi de votre progression',
+          'Accès complet aux TD guidés pas-à-pas avec ALECKSE',
+          'Quiz enrichis (7 questions/notion), Flashcards recto/verso et suivi détaillé',
           'Citations choisies et bilan hebdomadaire parents',
         ],
       );

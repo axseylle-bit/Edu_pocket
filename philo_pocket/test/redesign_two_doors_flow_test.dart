@@ -429,7 +429,11 @@ void main() {
         await tester.scrollUntilVisible(
           find.text('Menuiserie Aluminium'),
           300.0,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: find
+              .byWidgetPredicate(
+                (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+              )
+              .first,
         );
         expect(find.text('Menuiserie Aluminium'), findsOneWidget);
         expect(tester.takeException(), isNull);

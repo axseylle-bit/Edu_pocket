@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../modules/payments/payment_settings_service.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/models/flashcard_model.dart';
+import '../../core/models/programmes_officiels.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/orientation_service.dart';
@@ -37,17 +38,30 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
   List<PhiloFlashcard> _queue = [];
   final Set<String> _masteredIds = {};
   final Set<String> _needsReviewIds = {};
+  String _activeNotion = '';
+  bool _openedFromPicker = false;
+  bool _showingNotionPicker = false;
   bool _isLoading = true;
   bool _isFlipped = false;
   bool _sessionRecorded = false;
   int _totalAttempts = 0;
 
+  bool _isGenericNotion(String notion) {
+    final trimmed = notion.trim().toLowerCase();
+    return trimmed.isEmpty || trimmed == 'philosophie';
+  }
+
   @override
   void initState() {
     super.initState();
+    _activeNotion = widget.notion.trim();
     if (widget.initialCards != null) {
       _allCards = List<PhiloFlashcard>.from(widget.initialCards!);
       _queue = List<PhiloFlashcard>.from(_allCards);
+      _isLoading = false;
+    } else if (_isGenericNotion(_activeNotion)) {
+      _openedFromPicker = true;
+      _showingNotionPicker = true;
       _isLoading = false;
     } else {
       _loadCards();
@@ -56,7 +70,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
 
   Future<void> _loadCards() async {
     final cards = await PhiloFlashcardService.loadCardsForNotion(
-      widget.notion,
+      _activeNotion,
       niveau: widget.niveau ?? '',
     );
     if (!mounted) return;
@@ -65,6 +79,22 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       _queue = List<PhiloFlashcard>.from(cards);
       _isLoading = false;
     });
+  }
+
+  void _openNotionDeck(String notion) {
+    setState(() {
+      _activeNotion = notion;
+      _showingNotionPicker = false;
+      _isLoading = true;
+      _isFlipped = false;
+      _sessionRecorded = false;
+      _totalAttempts = 0;
+      _masteredIds.clear();
+      _needsReviewIds.clear();
+      _allCards = [];
+      _queue = [];
+    });
+    _loadCards();
   }
 
   ({SubscriptionTier tier, bool hasFullAccess}) _resolveAccess(
@@ -145,7 +175,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
     try {
       OrientationService()
           .enregistrerProgressionOrientation(
-            notion: widget.notion,
+            notion: _activeNotion,
             scorePourcentage: masteryPct,
             typeActivite: 'flashcards',
           )
@@ -188,21 +218,35 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       return _buildLockedScreen(context);
     }
 
+    if (_showingNotionPicker) {
+      return _buildNotionPickerScreen(context);
+    }
+
     return Scaffold(
       appBar: EduAppBar(
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         breadcrumbDark: true,
         fallbackRoute: '/philo-pocket',
+        onBackPressed: _openedFromPicker
+            ? () => setState(() => _showingNotionPicker = true)
+            : null,
         breadcrumbs: [
           const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
           const EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
-          EduBreadcrumbItem('Flashcards · ${widget.notion}'),
+          if (_openedFromPicker)
+            EduBreadcrumbItem(
+              'Flashcards',
+              onTap: () => setState(() => _showingNotionPicker = true),
+            ),
+          EduBreadcrumbItem(
+            _openedFromPicker ? _activeNotion : 'Flashcards · $_activeNotion',
+          ),
         ],
         title: Column(
           children: [
             Text(
-              'Flashcards · ${widget.notion}',
+              'Flashcards · $_activeNotion',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -243,6 +287,181 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                 : _queue.isEmpty
                     ? _buildCompletedView(context)
                     : _buildStudyView(context),
+      ),
+    );
+  }
+
+  Widget _buildNotionPickerScreen(BuildContext context) {
+    String studentNiveau = widget.niveau ?? '';
+    String studentSerie = 'A';
+    try {
+      final student = ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider);
+      if (studentNiveau.trim().isEmpty) studentNiveau = student.niveau;
+      if (student.serie.trim().isNotEmpty) studentSerie = student.serie;
+    } catch (_) {
+      // Hors ProviderScope dans les tests isolés
+    }
+
+    final lowerNiv = studentNiveau.toLowerCase();
+    final isPremiere = lowerNiv.contains('1') || lowerNiv.contains('prem');
+    final normalizedNiveau = isPremiere ? '1ère' : 'Tle';
+
+    final grouped = <int, List<String>>{};
+    for (final trimestre in [1, 2, 3]) {
+      final map = ProgrammeOfficiel.getPhilosophieNotions(
+        trimestre,
+        niveau: normalizedNiveau,
+        serie: studentSerie,
+      );
+      final seen = <String>{};
+      final notions = <String>[];
+      for (final list in map.values) {
+        for (final n in list) {
+          final lower = n.trim().toLowerCase();
+          if (lower.startsWith('introduction au segment') ||
+              lower.startsWith('introduction générale') ||
+              lower.contains('étude de l\'œuvre') ||
+              lower.contains('contrôle de lecture')) {
+            continue;
+          }
+          if (seen.add(lower)) {
+            notions.add(n.trim());
+          }
+        }
+      }
+      if (notions.isNotEmpty) {
+        grouped[trimestre] = notions;
+      }
+    }
+
+    return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
+      appBar: EduAppBar(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        fallbackRoute: '/philo-pocket',
+        breadcrumbs: const [
+          EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Philosophie', route: '/philo-pocket'),
+          EduBreadcrumbItem('Flashcards'),
+        ],
+        title: Column(
+          children: [
+            const Text(
+              'Flashcards Philo',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            Text(
+              'Choisis une notion · $normalizedNiveau',
+              style: TextStyle(fontSize: 11, color: Colors.grey.shade200),
+            ),
+          ],
+        ),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.platonCoral.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: AppColors.platonCoral.withValues(alpha: 0.35),
+                ),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.style_rounded, color: AppColors.platonCoral),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Cartes recto/verso générées depuis chaque cours, ses citations expliquées et ses Textes Antithétiques.',
+                      style: TextStyle(fontSize: 12.5, height: 1.35),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            for (final entry in grouped.entries) ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 6, bottom: 8),
+                child: Text(
+                  'TRIMESTRE ${entry.key}',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.1,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+              for (final notion in entry.value)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Material(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () => _openNotionDeck(notion),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: AppColors.platonCoral
+                                    .withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Icon(
+                                Icons.style_outlined,
+                                size: 18,
+                                color: AppColors.platonCoral,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                notion,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textDark,
+                                ),
+                              ),
+                            ),
+                            const Icon(
+                              Icons.chevron_right_rounded,
+                              color: AppColors.textMuted,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ],
+        ),
       ),
     );
   }

@@ -190,9 +190,7 @@ class PhiloPocketScreen extends ConsumerWidget {
               child: _buildBentoCard(
                 context,
                 title: 'Quiz',
-                subtitle: tier.canAccessUnlimitedQuiz
-                    ? 'Quiz illimités actifs'
-                    : '1 quiz / notion',
+                subtitle: '${tier.philoQuizQuestionCount} Q / notion',
                 icon: Icons.quiz_rounded,
                 color: Colors.white,
                 textColor: AppColors.textDark,
@@ -284,10 +282,10 @@ class PhiloPocketScreen extends ConsumerWidget {
             Expanded(
               child: _buildBentoCard(
                 context,
-                title: 'Quiz illimités',
+                title: 'Flashcards',
                 titleFontSize: 14.5,
-                subtitle: 'Entraînement libre · toutes notions',
-                icon: Icons.all_inclusive_rounded,
+                subtitle: 'Cartes recto/verso · toutes notions',
+                icon: Icons.style_rounded,
                 color: Colors.white,
                 textColor: AppColors.textDark,
                 iconAccentColor: AppColors.platonCoral,
@@ -295,9 +293,9 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderWidth: 1.4,
                 topBadge: 'Platon',
                 height: 142,
-                isLocked: !tier.canAccessUnlimitedQuiz,
+                isLocked: !tier.canAccessFlashcards,
                 onTap: () => context.push(
-                  '/quiz?discipline=philo&notion=Gen%C3%A8se%20de%20la%20philosophie%20:%20du%20mythe%20%C3%A0%20la%20rationalit%C3%A9',
+                  '/flashcards?niveau=$philoNiveau',
                 ),
               ),
             ),

@@ -77,7 +77,7 @@ Les tarifs sont exprimés en **Francs CFA (XAF) toutes taxes comprises (TTC)**. 
 
 1. **Branche Solo PhiloPocket (Module autonome Philosophie — 1ère & Terminale)** :
    * **Palier Socrate** : **0 FCFA (Gratuit)** — Cours complets, quiz de 5 questions par notion, ALECKSE IA (5 requêtes/jour).
-   * **Palier Platon (Essentiel)** : **2 500 FCFA / mois** — Tout Socrate + quiz enrichis (7 questions/notion), Flashcards recto/verso, anthologie de citations choisies, Travaux Dirigés (TD), quiz illimités, suivi & bulletin hebdomadaire parents, ALECKSE IA élargi (**40 requêtes / jour**).
+   * **Palier Platon (Essentiel)** : **2 500 FCFA / mois** — Tout Socrate + quiz enrichis (7 questions/notion), Flashcards recto/verso, anthologie de citations choisies, Travaux Dirigés (TD) guidés pas-à-pas avec ALECKSE, suivi & bulletin hebdomadaire parents, ALECKSE IA élargi (**40 requêtes / jour**).
    * **Palier Aristote (Confort)** : **5 000 FCFA / mois** — Tout Platon + quiz complets (9 questions/notion), QCM approfondis chronométrés type Bac (notés sur 20), Mythes philosophiques en 3D, Labo Philo-Sciences, Agora des 58 Philosophes, mode hors-ligne, ALECKSE IA avancé (**150 requêtes / jour**).
 
 2. **Packs de Pôles Mutualisés (Autres disciplines de l'Enseignement Général)** :

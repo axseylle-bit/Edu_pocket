@@ -305,7 +305,7 @@ Future<void> showAdminPreviewSheet(BuildContext context, WidgetRef ref) {
                 context: ctx,
                 icon: Icons.stars_rounded,
                 title: 'Aperçu Élève · Platon (Essentiel)',
-                subtitle: 'Citations, TD et Quiz illimités actifs ; TP/Aristote verrouillés',
+                subtitle: 'Citations, TD, Flashcards et Quiz 7 Q actifs ; TP/Aristote verrouillés',
                 selected: currentPreview == SubscriptionTier.essentiel,
                 onTap: () {
                   notifier.setAdminPreviewTier(SubscriptionTier.essentiel);
