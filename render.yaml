@@ -12,6 +12,12 @@ services:
       - path: /flutter_service_worker.js
         name: Cache-Control
         value: no-cache
+      - path: /edupocket_sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /version.json
+        name: Cache-Control
+        value: no-cache
     routes:
       - type: rewrite
         source: /*
@@ -28,6 +34,12 @@ services:
         name: Cache-Control
         value: no-cache
       - path: /flutter_service_worker.js
+        name: Cache-Control
+        value: no-cache
+      - path: /edupocket_sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /version.json
         name: Cache-Control
         value: no-cache
     routes:
