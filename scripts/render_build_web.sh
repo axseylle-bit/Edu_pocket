@@ -28,4 +28,7 @@ if [ -n "${SUPABASE_ANON_KEY:-}" ]; then
   DART_DEFINES+=("--dart-define=SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}")
 fi
 
-flutter build web --release --no-web-resources-cdn --pwa-strategy=none "${DART_DEFINES[@]}"
+BUILD_NUM="$(date -u +%Y%m%d%H%M%S)"
+echo "Build Web EduPocket (build-number=${BUILD_NUM})..."
+
+flutter build web --release --no-web-resources-cdn --pwa-strategy=none --build-number="${BUILD_NUM}" "${DART_DEFINES[@]}"

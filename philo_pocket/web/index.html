@@ -15,6 +15,7 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -309,9 +310,18 @@
               }
             }
 
+            const hadController = Boolean(navigator.serviceWorker.controller);
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (!hadController) return;
+              if (sessionStorage.getItem('edupocket_sw_reloaded') === '1') return;
+              sessionStorage.setItem('edupocket_sw_reloaded', '1');
+              window.location.reload();
+            });
+
             const swReg = await navigator.serviceWorker.register('./edupocket_sw.js', {
               updateViaCache: 'none',
             });
+            swReg.update().catch(function () {});
 
             // 2. Vérification de mise à jour en ligne uniquement (sans jamais casser le hors-ligne).
             if (navigator.onLine) {
