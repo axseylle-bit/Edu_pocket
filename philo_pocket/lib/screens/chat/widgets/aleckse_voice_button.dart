@@ -186,12 +186,16 @@ class AleckseVoiceButton extends StatelessWidget {
                   leadingIcon,
                   if (!compact && label != null && label.isNotEmpty) ...[
                     const SizedBox(width: 5),
-                    Text(
-                      label,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                        color: activeColor,
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: activeColor,
+                        ),
                       ),
                     ),
                   ],

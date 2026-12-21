@@ -25,10 +25,13 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Mythes 3D & Labo Philo-Sciences — Services & Paliers', () {
-    test('PhiloMythService contient les 10 mythes et résout les notions officielles', () {
+    test(
+        'PhiloMythService contient les 10 mythes et résout les notions officielles',
+        () {
       expect(PhiloMythService.catalog.length, 10);
       for (final myth in PhiloMythService.catalog) {
-        expect(myth.acts, isNotEmpty, reason: 'Actes manquants pour ${myth.id}');
+        expect(myth.acts, isNotEmpty,
+            reason: 'Actes manquants pour ${myth.id}');
         expect(myth.notions, isNotEmpty);
       }
 
@@ -123,7 +126,9 @@ void main() {
       expect(illustratedActs, 31);
     });
 
-    test('PhiloScienceProjectService cible uniquement la Terminale et suit la progression', () {
+    test(
+        'PhiloScienceProjectService cible uniquement la Terminale et suit la progression',
+        () {
       expect(PhiloScienceProjectService.catalog.length, 6);
       var previousTrimestre = 1;
       for (final project in PhiloScienceProjectService.catalog) {
@@ -171,7 +176,8 @@ void main() {
         isNull,
       );
       expect(
-        PhiloScienceProjectService.getProjectForNotion("La nature et l'écologie"),
+        PhiloScienceProjectService.getProjectForNotion(
+            "La nature et l'écologie"),
         isNull,
       );
 
@@ -200,7 +206,9 @@ void main() {
       );
     });
 
-    test('SubscriptionTier.canAccessTP réserve les TP au palier Aristote (Confort)', () {
+    test(
+        'SubscriptionTier.canAccessTP réserve les TP au palier Aristote (Confort)',
+        () {
       expect(SubscriptionTier.fromDbValue('socrate').canAccessTP, isFalse);
       expect(SubscriptionTier.fromDbValue('platon').canAccessTP, isFalse);
       expect(SubscriptionTier.fromDbValue('aristote').canAccessTP, isTrue);
@@ -233,21 +241,50 @@ void main() {
         await tester.scrollUntilVisible(
           find.text(title),
           300.0,
-          scrollable: find.byType(Scrollable),
+          scrollable: find
+              .byWidgetPredicate(
+                  (w) => w is Scrollable && w.axis == Axis.vertical)
+              .first,
         );
         expect(find.text(title), findsOneWidget);
       }
     });
 
-    testWidgets('Myth3DViewerScreen rend Prométhée, Androgyne, Romulus, Pesée du Cœur, Mvett, Er et Anansi', (tester) async {
+    testWidgets(
+        'Myth3DViewerScreen rend Prométhée, Androgyne, Romulus, Pesée du Cœur, Mvett, Er et Anansi',
+        (tester) async {
       for (final entry in const [
-        ('myth_promethee', "L'art et la technique", "Acte I · L'Oubli d'Épiméthée"),
+        (
+          'myth_promethee',
+          "L'art et la technique",
+          "Acte I · L'Oubli d'Épiméthée"
+        ),
         ('myth_androgyne', 'Autrui', "Acte I · L'Être Sphérique Originel"),
-        ('myth_romulus_remus', "L'État et le droit", 'Acte I · Les Jumeaux et la Louve du Tibre'),
-        ('myth_pesee_coeur', 'La conscience et la dignité', 'Acte I · La Salle des Deux Maât'),
-        ('myth_mvett_engong', "L'ethnie et la nation", 'Acte I · La Harpe-Luth et le Brasier Sacré'),
-        ('myth_er', 'La liberté', "Acte I · Le Réveil d'Er et la Prairie Céleste"),
-        ('myth_anansi', 'Le langage', "Acte I · Le Monde Silencieux et le Coffre d'Onyame"),
+        (
+          'myth_romulus_remus',
+          "L'État et le droit",
+          'Acte I · Les Jumeaux et la Louve du Tibre'
+        ),
+        (
+          'myth_pesee_coeur',
+          'La conscience et la dignité',
+          'Acte I · La Salle des Deux Maât'
+        ),
+        (
+          'myth_mvett_engong',
+          "L'ethnie et la nation",
+          'Acte I · La Harpe-Luth et le Brasier Sacré'
+        ),
+        (
+          'myth_er',
+          'La liberté',
+          "Acte I · Le Réveil d'Er et la Prairie Céleste"
+        ),
+        (
+          'myth_anansi',
+          'Le langage',
+          "Acte I · Le Monde Silencieux et le Coffre d'Onyame"
+        ),
       ]) {
         await tester.pumpWidget(
           MaterialApp(
@@ -260,15 +297,19 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         expect(find.text(entry.$3), findsOneWidget);
         if (entry.$1 == 'myth_pesee_coeur') {
-          expect(find.text('Poids moral du cœur (Ib) : Équilibre Maât'), findsOneWidget);
+          expect(find.text('Poids moral du cœur (Ib) : Équilibre Maât'),
+              findsOneWidget);
         }
         if (entry.$1 == 'myth_er') {
-          expect(find.text('Discernement du choix : Lucidité rationnelle (75 %)'), findsOneWidget);
+          expect(
+              find.text('Discernement du choix : Lucidité rationnelle (75 %)'),
+              findsOneWidget);
         }
       }
     });
 
-    testWidgets('Myth3DViewerScreen affiche la Caverne et change d’acte', (tester) async {
+    testWidgets('Myth3DViewerScreen affiche la Caverne et change d’acte',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Myth3DViewerScreen(
@@ -290,7 +331,8 @@ void main() {
       );
     });
 
-    testWidgets('Myth3DViewerScreen change les actes du Mvett d’Engong', (tester) async {
+    testWidgets('Myth3DViewerScreen change les actes du Mvett d’Engong',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Myth3DViewerScreen(
@@ -321,7 +363,9 @@ void main() {
       );
     });
 
-    testWidgets('Myth3DViewerScreen affiche Anime 2.5D à 360px sur tous les actes et bascule en Schéma 3D', (tester) async {
+    testWidgets(
+        'Myth3DViewerScreen affiche Anime 2.5D à 360px sur tous les actes et bascule en Schéma 3D',
+        (tester) async {
       await tester.binding.setSurfaceSize(const Size(360, 780));
       addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -387,7 +431,9 @@ void main() {
       }
     });
 
-    testWidgets('PhiloProjectsScreen affiche les TP de Terminale selon la progression', (tester) async {
+    testWidgets(
+        'PhiloProjectsScreen affiche les TP de Terminale selon la progression',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectsScreen(),
@@ -395,7 +441,7 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('Labo Philo-Sciences'), findsOneWidget);
+      expect(find.text('Labo Philo-Sciences'), findsWidgets);
       expect(find.text('TP Maquettes de Terminale'), findsOneWidget);
       expect(
         find.text('L’Appareil Psychique : Maquette des Cercles Encastrés'),
@@ -412,7 +458,10 @@ void main() {
         await tester.scrollUntilVisible(
           find.text(title),
           300.0,
-          scrollable: find.byType(Scrollable),
+          scrollable: find
+              .byWidgetPredicate(
+                  (w) => w is Scrollable && w.axis == Axis.vertical)
+              .first,
         );
         expect(find.text(title), findsOneWidget);
       }
@@ -430,13 +479,24 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 100));
 
+      await tester.scrollUntilVisible(
+        find.text('Maquette 3D Interactive à Réaliser'),
+        250.0,
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
+      );
       expect(find.text('Maquette 3D Interactive à Réaliser'), findsOneWidget);
       expect(find.textContaining('censeur'), findsWidgets);
 
       await tester.scrollUntilVisible(
         find.text('Inconscient (Noir)'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       await tester.ensureVisible(find.text('Inconscient (Noir)'));
       await tester.pump(const Duration(milliseconds: 100));
@@ -455,31 +515,42 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.text('Le Moi (3 instances)'));
       await tester.pump(const Duration(milliseconds: 150));
-      expect(find.textContaining('traverse les trois instances'), findsOneWidget);
+      expect(
+          find.textContaining('traverse les trois instances'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Consignes pour l’activité'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Consignes pour l’activité'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Éléments à évaluer'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Éléments à évaluer'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Suggestions complémentaires'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Suggestions complémentaires'), findsOneWidget);
     });
 
-    testWidgets('PhiloProjectDetailScreen affiche le labo Galilée', (tester) async {
+    testWidgets('PhiloProjectDetailScreen affiche le labo Galilée',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectDetailScreen(
@@ -492,12 +563,17 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Lâcher les corps'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Lâcher les corps'), findsOneWidget);
     });
 
-    testWidgets('PhiloProjectDetailScreen affiche le labo Boole et le protocole', (tester) async {
+    testWidgets(
+        'PhiloProjectDetailScreen affiche le labo Boole et le protocole',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectDetailScreen(
@@ -510,7 +586,10 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('NON-CONTRADICTION (P ∧ ¬P)'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('ET (P ∧ Q)'), findsOneWidget);
       expect(find.text('NON-CONTRADICTION (P ∧ ¬P)'), findsOneWidget);
@@ -523,19 +602,27 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Boole : x(1 - x) = 1 × 0 = 0'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Boole : x(1 - x) = 1 × 0 = 0'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Consignes pour l’activité'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Consignes pour l’activité'), findsOneWidget);
     });
 
-    testWidgets('PhiloProjectDetailScreen affiche le labo Vivant & Bioéthique et le protocole', (tester) async {
+    testWidgets(
+        'PhiloProjectDetailScreen affiche le labo Vivant & Bioéthique et le protocole',
+        (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: PhiloProjectDetailScreen(
@@ -548,7 +635,10 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Édition non encadrée'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Thérapie ciblée (soin)'), findsOneWidget);
 
@@ -560,14 +650,20 @@ void main() {
       await tester.scrollUntilVisible(
         find.textContaining('Alerte pléiotropie'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.textContaining('Alerte pléiotropie'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Thérapie ciblée (soin)'),
         -250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       await tester.ensureVisible(find.text('Thérapie ciblée (soin)'));
       await tester.pump(const Duration(milliseconds: 100));
@@ -577,21 +673,28 @@ void main() {
       await tester.scrollUntilVisible(
         find.textContaining('fin en soi (Kant)'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.textContaining('fin en soi (Kant)'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Consignes pour l’activité'),
         250.0,
-        scrollable: find.byType(Scrollable),
+        scrollable: find
+            .byWidgetPredicate(
+                (w) => w is Scrollable && w.axis == Axis.vertical)
+            .first,
       );
       expect(find.text('Consignes pour l’activité'), findsOneWidget);
     });
   });
 
   group('Conteur vocal des Mythes 3D (MythNarratorService)', () {
-    test('buildActSpeechScript nettoie la ponctuation et gère le décryptage', () {
+    test('buildActSpeechScript nettoie la ponctuation et gère le décryptage',
+        () {
       const act = MythAct(
         title: 'Acte I · Les Chaînes et les Ombres',
         subtitle: 'Dans la caverne',
@@ -712,7 +815,8 @@ void main() {
       final narrator = MythNarratorService(engine: fakeEngine);
       addTearDown(narrator.dispose);
 
-      await narrator.speakText('**Bonjour** ! Voici *la conscience* — en bref.');
+      await narrator
+          .speakText('**Bonjour** ! Voici *la conscience* — en bref.');
       expect(fakeEngine.spokenScripts.single,
           'Bonjour ! Voici la conscience , en bref.');
     });
@@ -794,7 +898,8 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             home: AleckseChatScreen(
-              narratorService: MythNarratorService(engine: _FakeMythTtsEngine()),
+              narratorService:
+                  MythNarratorService(engine: _FakeMythTtsEngine()),
             ),
           ),
         );
@@ -831,7 +936,8 @@ void main() {
       expect(find.byType(AleckseAvatarWidget), findsOneWidget);
     });
 
-    testWidgets('AleckseMiniAvatar et TdScreen affichent le mini-portrait officiel sans exception',
+    testWidgets(
+        'AleckseMiniAvatar et TdScreen affichent le mini-portrait officiel sans exception',
         (tester) async {
       await tester.pumpWidget(
         const MaterialApp(

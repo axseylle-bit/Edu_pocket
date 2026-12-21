@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:philo_pocket/core/models/student_level.dart';
+import 'package:philo_pocket/core/providers/student_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:philo_pocket/core/models/academic_progression.dart';
 import 'package:philo_pocket/modules/scientific_stories/scientific_stories_data.dart';
@@ -8,6 +10,21 @@ import 'package:philo_pocket/modules/scientific_stories/scientific_stories_hub_s
 import 'package:philo_pocket/modules/scientific_stories/scientific_story_detail_screen.dart';
 import 'package:philo_pocket/modules/scientific_stories/scientific_story_model.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_workspace_screen.dart';
+
+class _AdminTestStudentNotifier extends StudentNotifier {
+  _AdminTestStudentNotifier() {
+    state = const StudentState(
+      isAdmin: true,
+      tier: SubscriptionTier.confort,
+      niveau: '3ème',
+      serie: 'D',
+      isLoading: false,
+    );
+  }
+
+  @override
+  Future<void> loadStudentData() async {}
+}
 
 void main() {
   group('Données & modèles Origine des grandes inventions', () {
@@ -191,8 +208,11 @@ void main() {
         'affiche la carte Origine des grandes inventions uniquement dans le Pôle Scientifique',
         (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((ref) => _AdminTestStudentNotifier())
+          ],
+          child: const MaterialApp(
             home: DisciplineWorkspaceScreen(disciplineId: 'science'),
           ),
         ),
@@ -204,8 +224,11 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((ref) => _AdminTestStudentNotifier())
+          ],
+          child: const MaterialApp(
             home: DisciplineWorkspaceScreen(disciplineId: 'litterature'),
           ),
         ),

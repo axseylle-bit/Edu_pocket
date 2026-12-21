@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:philo_pocket/core/models/student_level.dart';
+import 'package:philo_pocket/core/providers/student_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,6 +14,21 @@ import 'package:philo_pocket/modules/history_stories/history_story_detail_screen
 import 'package:philo_pocket/modules/history_stories/history_story_model.dart';
 import 'package:philo_pocket/modules/history_stories/widgets/history_timeline_bar.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_workspace_screen.dart';
+
+class _AdminTestStudentNotifier extends StudentNotifier {
+  _AdminTestStudentNotifier() {
+    state = const StudentState(
+      isAdmin: true,
+      tier: SubscriptionTier.confort,
+      niveau: '3ème',
+      serie: 'D',
+      isLoading: false,
+    );
+  }
+
+  @override
+  Future<void> loadStudentData() async {}
+}
 
 void main() {
   setUp(() {
@@ -189,7 +206,8 @@ void main() {
       expect(find.text('3D'), findsOneWidget);
 
       // Validation de la fiche => XP d'assiduité attribué
-      final validateBtn = find.byKey(const Key('validate_history_visit_button'));
+      final validateBtn =
+          find.byKey(const Key('validate_history_visit_button'));
       await tester.ensureVisible(validateBtn);
       await tester.tap(validateBtn);
       await tester.pump();
@@ -207,7 +225,8 @@ void main() {
       );
       await tester.ensureVisible(timelineScrollable);
       await tester.pumpAndSettle();
-      final berlinNode = find.byKey(const Key('timeline_node_chute-mur-berlin-1989'));
+      final berlinNode =
+          find.byKey(const Key('timeline_node_chute-mur-berlin-1989'));
       await tester.scrollUntilVisible(
         berlinNode,
         160,
@@ -255,18 +274,25 @@ void main() {
         'affiche la carte Voyages dans l’Histoire dans économie/histoire_geo uniquement',
         (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((ref) => _AdminTestStudentNotifier())
+          ],
+          child: const MaterialApp(
             home: DisciplineWorkspaceScreen(disciplineId: 'histoire_geo'),
           ),
         ),
       );
       await tester.pump();
-      expect(find.byKey(const Key('open_history_voyages_card')), findsOneWidget);
+      expect(
+          find.byKey(const Key('open_history_voyages_card')), findsOneWidget);
 
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((ref) => _AdminTestStudentNotifier())
+          ],
+          child: const MaterialApp(
             home: DisciplineWorkspaceScreen(disciplineId: 'science'),
           ),
         ),

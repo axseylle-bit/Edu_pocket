@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:philo_pocket/core/models/student_level.dart';
+import 'package:philo_pocket/core/providers/student_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -10,6 +12,21 @@ import 'package:philo_pocket/modules/interactive_labs/interactive_labs_data.dart
 import 'package:philo_pocket/modules/interactive_labs/interactive_labs_hub_screen.dart';
 import 'package:philo_pocket/modules/interactive_labs/interactive_labs_service.dart';
 import 'package:philo_pocket/screens/dashboard/discipline_workspace_screen.dart';
+
+class _AdminTestStudentNotifier extends StudentNotifier {
+  _AdminTestStudentNotifier() {
+    state = const StudentState(
+      isAdmin: true,
+      tier: SubscriptionTier.confort,
+      niveau: '3ème',
+      serie: 'D',
+      isLoading: false,
+    );
+  }
+
+  @override
+  Future<void> loadStudentData() async {}
+}
 
 void main() {
   setUp(() {
@@ -39,17 +56,20 @@ void main() {
     });
 
     test('détecte les progressions IPN manquantes sans inventer de TP', () {
-      expect(hasConfirmedIpnProgression('3eme', LabSubject.physiqueChimie), isTrue);
+      expect(hasConfirmedIpnProgression('3eme', LabSubject.physiqueChimie),
+          isTrue);
       expect(hasConfirmedIpnProgression('2nde_s', LabSubject.svt), isTrue);
       expect(hasConfirmedIpnProgression('1ere_s', LabSubject.maths), isTrue);
-      expect(hasConfirmedIpnProgression('tle_d', LabSubject.physiqueChimie), isTrue);
+      expect(hasConfirmedIpnProgression('tle_d', LabSubject.physiqueChimie),
+          isTrue);
       expect(hasConfirmedIpnProgression('tle_d', LabSubject.svt), isTrue);
       // Aucun document progression_tle_c/d.md en Maths dans assets/ipn/maths/
       expect(hasConfirmedIpnProgression('tle_c', LabSubject.maths), isFalse);
       expect(hasConfirmedIpnProgression('tle_d', LabSubject.maths), isFalse);
     });
 
-    test('comptabilise les XP et Excels hebdo/mensuel/trimestriel une seule fois',
+    test(
+        'comptabilise les XP et Excels hebdo/mensuel/trimestriel une seule fois',
         () async {
       const service = InteractiveLabsService();
       final lab = kInteractiveLabsSeed.first;
@@ -208,18 +228,25 @@ void main() {
     testWidgets('carte TP Interactifs visible uniquement dans le pôle Sciences',
         (tester) async {
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((ref) => _AdminTestStudentNotifier())
+          ],
+          child: const MaterialApp(
             home: DisciplineWorkspaceScreen(disciplineId: 'science'),
           ),
         ),
       );
       await tester.pump();
-      expect(find.byKey(const Key('open_interactive_labs_card')), findsOneWidget);
+      expect(
+          find.byKey(const Key('open_interactive_labs_card')), findsOneWidget);
 
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((ref) => _AdminTestStudentNotifier())
+          ],
+          child: const MaterialApp(
             home: DisciplineWorkspaceScreen(disciplineId: 'histoire_geo'),
           ),
         ),
