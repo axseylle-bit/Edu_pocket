@@ -1,0 +1,9 @@
+{
+  "name": "EduPocket Parents",
+  "short_name": "EduPocket Parents",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#0F3D2E",
+  "description": "Annexe de suivi pédagogique EduPocket pour les parents et tuteurs."
+}

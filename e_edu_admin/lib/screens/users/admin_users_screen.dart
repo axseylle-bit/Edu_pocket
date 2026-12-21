@@ -18,6 +18,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   String _searchQuery = '';
   List<Map<String, dynamic>> _users = [];
   Map<String, Map<String, dynamic>> _activeSubByUser = {};
+  Map<String, List<String>> _childrenByParent = {};
+  Map<String, List<String>> _parentsByChild = {};
 
   @override
   void initState() {
@@ -57,10 +59,43 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         // on continue d'afficher la liste des utilisateurs.
       }
 
+      final nameById = <String, String>{};
+      for (final u in users) {
+        final uid = u['id']?.toString() ?? '';
+        final full = '${u['prenom'] ?? ''} ${u['nom'] ?? ''}'.trim();
+        if (uid.isNotEmpty) {
+          nameById[uid] = full.isNotEmpty ? full : (u['email']?.toString() ?? 'Utilisateur');
+        }
+      }
+
+      final childrenByParent = <String, List<String>>{};
+      final parentsByChild = <String, List<String>>{};
+      try {
+        final links = await _client
+            .from('liaisons_parents')
+            .select('parent_id, eleve_id');
+        for (final raw in (links as List)) {
+          final l = Map<String, dynamic>.from(raw);
+          final pid = l['parent_id']?.toString() ?? '';
+          final eid = l['eleve_id']?.toString() ?? '';
+          if (pid.isEmpty || eid.isEmpty) continue;
+          childrenByParent
+              .putIfAbsent(pid, () => [])
+              .add(nameById[eid] ?? eid.substring(0, 6));
+          parentsByChild
+              .putIfAbsent(eid, () => [])
+              .add(nameById[pid] ?? pid.substring(0, 6));
+        }
+      } catch (_) {
+        // Politique admin SELECT sur liaisons_parents ajoutée par 20261221_parent_annexe_activity_events.sql.
+      }
+
       if (!mounted) return;
       setState(() {
         _users = users;
         _activeSubByUser = subsMap;
+        _childrenByParent = childrenByParent;
+        _parentsByChild = parentsByChild;
         _isLoading = false;
       });
     } catch (e) {
@@ -93,6 +128,13 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           break;
         case 'parent':
           if (role != 'parent') return false;
+          break;
+        case 'familles':
+          final uid = u['id']?.toString() ?? '';
+          if (!(_childrenByParent[uid]?.isNotEmpty == true) &&
+              !(_parentsByChild[uid]?.isNotEmpty == true)) {
+            return false;
+          }
           break;
         case 'admin':
           if (!isAdmin) return false;
@@ -174,6 +216,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               _buildFilterChip('Élèves', 'eleve'),
               _buildFilterChip('Enseignants', 'teacher'),
               _buildFilterChip('Parents', 'parent'),
+              _buildFilterChip('Familles liées', 'familles'),
               _buildFilterChip('Admins', 'admin'),
               SizedBox(
                 width: 280,
@@ -230,6 +273,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 DataColumn(label: Text('Nom')),
                                 DataColumn(label: Text('Email / Téléphone')),
                                 DataColumn(label: Text('Rôle & Statut')),
+                                DataColumn(label: Text('Liens familiaux')),
                                 DataColumn(label: Text('Formule active')),
                                 DataColumn(label: Text('Inscription')),
                               ],
@@ -244,6 +288,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                     u['is_validated_teacher'] == true;
                                 final cardCode =
                                     u['partner_card_code']?.toString();
+                                final childrenNames = _childrenByParent[uid] ?? const [];
+                                final parentsNames = _parentsByChild[uid] ?? const [];
 
                                 return DataRow(
                                   cells: [
@@ -286,6 +332,36 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                             ),
                                         ],
                                       ),
+                                    ),
+                                    DataCell(
+                                      childrenNames.isEmpty && parentsNames.isEmpty
+                                          ? const Text(
+                                              '—',
+                                              style: TextStyle(color: AppColors.textMuted),
+                                            )
+                                          : Column(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                if (childrenNames.isNotEmpty)
+                                                  Text(
+                                                    'Parent de : ${childrenNames.join(', ')}',
+                                                    style: const TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight: FontWeight.w600,
+                                                      color: AppColors.primary,
+                                                    ),
+                                                  ),
+                                                if (parentsNames.isNotEmpty)
+                                                  Text(
+                                                    'Enfant de : ${parentsNames.join(', ')}',
+                                                    style: const TextStyle(
+                                                      fontSize: 12,
+                                                      color: AppColors.textMuted,
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
                                     ),
                                     DataCell(
                                       sub == null
