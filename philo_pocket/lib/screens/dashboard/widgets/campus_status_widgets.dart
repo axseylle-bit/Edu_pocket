@@ -111,6 +111,8 @@ class CampusHeroHeader extends StatelessWidget {
                     borderColor: Colors.white.withValues(alpha: 0.3),
                     textColor: Colors.white,
                   ),
+                if (studentState.isAdmin)
+                  AdminModeBadgePill(studentState: studentState),
               ],
             ),
           ],

@@ -206,10 +206,14 @@ class _AuthScreenState extends State<AuthScreen> {
           }
           await _routeAuthenticatedUser();
         } else {
+          final desiredRole = _isParentAuthFlow
+              ? 'parent'
+              : (_isTeacherAuthFlow ? 'teacher_guest' : null);
           final response = await _supabase.signUpWithEmail(
             input,
             password,
             'Utilisateur',
+            role: desiredRole,
           );
           if (response.session == null) {
             if (mounted) {
@@ -251,9 +255,19 @@ class _AuthScreenState extends State<AuthScreen> {
       if (!_supabase.isCreatorOrAdmin &&
           (targetRedirect == '/teacher-onboarding' ||
               targetRedirect == '/teacher-guest-setup')) {
-        final existingRole = await _supabase.getCurrentUserRole();
-        if (existingRole == null || existingRole.trim().isEmpty) {
+        final existingRole =
+            (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+        if (existingRole.isEmpty) {
           await _supabase.saveUserRole('teacher_guest');
+        } else if (existingRole == 'eleve') {
+          // Si le trigger SQL a posé 'eleve' par défaut sur un compte sans classe,
+          // permettre la bascule propre vers le parcours enseignant visiteur.
+          final studentProfile = await _supabase.getStudentProfile();
+          final hasConfiguredClass =
+              (studentProfile?['niveau']?.toString().trim().isNotEmpty ?? false);
+          if (!hasConfiguredClass) {
+            await _supabase.saveUserRole('teacher_guest');
+          }
         }
       } else if (!_supabase.isCreatorOrAdmin && targetRedirect == '/parent') {
         final existingRole = (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/models/student_level.dart';
@@ -21,10 +22,22 @@ class AdminModeBadgePill extends ConsumerWidget {
     if (!studentState.isAdmin) return const SizedBox.shrink();
 
     final previewTier = studentState.adminPreviewTier;
-    final label = previewTier == null
-        ? 'Mode Admin'
-        : 'Aperçu · ${previewTier.name.split(' ').first}';
-    final isPreview = previewTier != null;
+    final previewRole = studentState.adminPreviewRole;
+    final isPreview = studentState.isPreviewingAnyRole;
+    final String label;
+    if (!isPreview) {
+      label = 'Mode Admin';
+    } else if (previewRole == 'teacher_guest') {
+      label = 'Aperçu · Prof Visiteur';
+    } else if (previewRole == 'teacher_partner') {
+      label = 'Aperçu · Prof Partenaire';
+    } else if (previewRole == 'parent') {
+      label = 'Aperçu · Parent';
+    } else if (previewTier != null) {
+      label = 'Aperçu · ${previewTier.name.split(' ').first}';
+    } else {
+      label = 'Aperçu';
+    }
 
     return InkWell(
       onTap: () => showAdminPreviewSheet(context, ref),
@@ -86,6 +99,17 @@ class AdminPreviewControlCard extends ConsumerWidget {
 
     final notifier = ref.read(studentProvider.notifier);
     final previewTier = studentState.adminPreviewTier;
+    final previewRole = studentState.adminPreviewRole;
+    final isDefaultAdmin = previewTier == null && previewRole == null;
+    final subtitleText = isDefaultAdmin
+        ? 'Accès complet & ALECKSE illimité sans paywall'
+        : (previewRole == 'teacher_guest'
+            ? 'Aperçu actif : Enseignant Visiteur (lecture seule)'
+            : (previewRole == 'teacher_partner'
+                ? 'Aperçu actif : Enseignant Partenaire'
+                : (previewRole == 'parent'
+                    ? 'Aperçu actif : Parent / Tuteur'
+                    : 'Aperçu actif : ${previewTier?.name ?? 'Élève'}')));
 
     return Card(
       elevation: 0,
@@ -130,9 +154,7 @@ class AdminPreviewControlCard extends ConsumerWidget {
                         ),
                       ),
                       Text(
-                        previewTier == null
-                            ? 'Accès complet & ALECKSE illimité sans paywall'
-                            : 'Aperçu actif : ${previewTier.name}',
+                        subtitleText,
                         style: const TextStyle(
                           color: Color(0xFFCBD5E1),
                           fontSize: 12,
@@ -145,7 +167,7 @@ class AdminPreviewControlCard extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Tester l’interface comme un élève :',
+              'Expérimenter un profil sans créer de faux compte :',
               style: TextStyle(
                 color: Color(0xFF94A3B8),
                 fontSize: 11.5,
@@ -159,8 +181,8 @@ class AdminPreviewControlCard extends ConsumerWidget {
               children: [
                 _AdminModeChip(
                   label: 'Admin (Illimité)',
-                  selected: previewTier == null,
-                  onSelected: () => notifier.setAdminPreviewTier(null),
+                  selected: isDefaultAdmin,
+                  onSelected: () => notifier.setAdminPreviewRole(null),
                 ),
                 _AdminModeChip(
                   label: 'Socrate (Gratuit)',
@@ -179,6 +201,26 @@ class AdminPreviewControlCard extends ConsumerWidget {
                   selected: previewTier == SubscriptionTier.confort,
                   onSelected: () =>
                       notifier.setAdminPreviewTier(SubscriptionTier.confort),
+                ),
+                _AdminModeChip(
+                  label: 'Prof Visiteur',
+                  selected: previewRole == 'teacher_guest',
+                  onSelected: () =>
+                      notifier.setAdminPreviewRole('teacher_guest'),
+                ),
+                _AdminModeChip(
+                  label: 'Prof Partenaire',
+                  selected: previewRole == 'teacher_partner',
+                  onSelected: () =>
+                      notifier.setAdminPreviewRole('teacher_partner'),
+                ),
+                _AdminModeChip(
+                  label: 'Parent / Tuteur',
+                  selected: previewRole == 'parent',
+                  onSelected: () {
+                    notifier.setAdminPreviewRole('parent');
+                    context.push('/parent');
+                  },
                 ),
               ],
             ),
@@ -234,6 +276,8 @@ Future<void> showAdminPreviewSheet(BuildContext context, WidgetRef ref) {
         final state = innerRef.watch(studentProvider);
         final notifier = innerRef.read(studentProvider.notifier);
         final currentPreview = state.adminPreviewTier;
+        final currentRole = state.adminPreviewRole;
+        final isDefaultAdmin = currentPreview == null && currentRole == null;
 
         return Container(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
@@ -241,7 +285,8 @@ Future<void> showAdminPreviewSheet(BuildContext context, WidgetRef ref) {
             color: AppColors.backgroundLight,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-          child: Column(
+          child: SingleChildScrollView(
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -284,9 +329,9 @@ Future<void> showAdminPreviewSheet(BuildContext context, WidgetRef ref) {
                 icon: Icons.verified_user_rounded,
                 title: 'Mode Admin (Accès Complet & Illimité)',
                 subtitle: 'Toutes formules débloquées, ALECKSE illimité, zéro paywall',
-                selected: currentPreview == null,
+                selected: isDefaultAdmin,
                 onTap: () {
-                  notifier.setAdminPreviewTier(null);
+                  notifier.setAdminPreviewRole(null);
                   Navigator.pop(ctx);
                 },
               ),
@@ -323,7 +368,43 @@ Future<void> showAdminPreviewSheet(BuildContext context, WidgetRef ref) {
                   Navigator.pop(ctx);
                 },
               ),
+              const Divider(height: 16),
+              _buildPreviewTile(
+                context: ctx,
+                icon: Icons.visibility_outlined,
+                title: 'Aperçu Enseignant Visiteur',
+                subtitle: 'Vitrine lecture seule, cours Philo verrouillés, IPN Philo ouvert',
+                selected: currentRole == 'teacher_guest',
+                onTap: () {
+                  notifier.setAdminPreviewRole('teacher_guest');
+                  Navigator.pop(ctx);
+                },
+              ),
+              _buildPreviewTile(
+                context: ctx,
+                icon: Icons.school_rounded,
+                title: 'Aperçu Enseignant Partenaire',
+                subtitle: 'Carte partenaire et accès selon discipline',
+                selected: currentRole == 'teacher_partner',
+                onTap: () {
+                  notifier.setAdminPreviewRole('teacher_partner');
+                  Navigator.pop(ctx);
+                },
+              ),
+              _buildPreviewTile(
+                context: ctx,
+                icon: Icons.family_restroom_rounded,
+                title: 'Aperçu Parent / Tuteur',
+                subtitle: 'Ouvre directement l’Espace Parent',
+                selected: currentRole == 'parent',
+                onTap: () {
+                  notifier.setAdminPreviewRole('parent');
+                  Navigator.pop(ctx);
+                  context.push('/parent');
+                },
+              ),
             ],
+            ),
           ),
         );
       },

@@ -19,6 +19,10 @@ class StudentState {
   final DateTime? partnerValidatedAt;
   final String partnerPhotoPath;
   final SubscriptionTier? adminPreviewTier;
+  /// Rôle simulé par le Super Admin sans créer de faux compte :
+  /// `null` (Super Admin complet), `'eleve'`, `'teacher_guest'`,
+  /// `'teacher_partner'` ou `'parent'`.
+  final String? adminPreviewRole;
   final double globalProgress; // 0.0 à 1.0
   final bool isLoading;
   final String userName;
@@ -43,6 +47,7 @@ class StudentState {
     this.partnerValidatedAt,
     this.partnerPhotoPath = '',
     this.adminPreviewTier,
+    this.adminPreviewRole,
     this.globalProgress = 0.0,
     this.isLoading = false,
     this.userName = 'Élève',
@@ -57,11 +62,17 @@ class StudentState {
     this.etablissementPrive = '',
   });
 
-  /// Vrai lorsque le compte est Super Admin sans mode aperçu élève restrictif actif.
-  bool get hasFullAccess => isAdmin && adminPreviewTier == null;
+  /// Vrai lorsque le compte est Super Admin sans mode aperçu élève ou rôle restrictif actif.
+  bool get hasFullAccess =>
+      isAdmin && adminPreviewTier == null && adminPreviewRole == null;
 
   /// Vrai lorsque le Super Admin prévisualise temporairement l'interface d'un palier élève.
-  bool get isPreviewingStudentTier => isAdmin && adminPreviewTier != null;
+  bool get isPreviewingStudentTier =>
+      isAdmin && (adminPreviewTier != null || adminPreviewRole == 'eleve');
+
+  /// Vrai lorsque le Super Admin simule un autre profil (élève, enseignant ou parent).
+  bool get isPreviewingAnyRole =>
+      isAdmin && (adminPreviewTier != null || adminPreviewRole != null);
 
   /// Palier effectif appliqué à l'interface (Aristote pour Super Admin, ou palier prévisualisé).
   SubscriptionTier get effectiveTier =>
@@ -97,31 +108,42 @@ class StudentState {
       hasFullAccess || effectiveTier.canAccessOfflineMode;
   bool get hasUnlimitedAi => hasFullAccess;
 
-  String get normalizedRole => userRole.trim().toLowerCase();
+  String get normalizedRole =>
+      (isAdmin && adminPreviewRole != null)
+          ? adminPreviewRole!.trim().toLowerCase()
+          : userRole.trim().toLowerCase();
 
   /// Enseignant visiteur (lecture seule stricte sur la vitrine).
   bool get isTeacherGuest =>
-      !hasFullAccess && !isValidatedTeacher && normalizedRole == 'teacher_guest';
+      !hasFullAccess &&
+      (adminPreviewRole == 'teacher_guest' ||
+          (!isValidatedTeacher && normalizedRole == 'teacher_guest'));
 
   /// Enseignant ayant soumis sa candidature (en attente de validation admin).
   bool get isTeacherPending =>
       !hasFullAccess &&
+      adminPreviewRole == null &&
       !isValidatedTeacher &&
       normalizedRole == 'teacher_pending';
 
   /// Enseignant non encore validé (visiteur, candidature en attente ou rôle générique).
   bool get isUnvalidatedTeacher =>
       !hasFullAccess &&
-      !isValidatedTeacher &&
-      (isTeacherGuest ||
-          isTeacherPending ||
-          normalizedRole == 'enseignant' ||
-          normalizedRole == 'professeur');
+      (adminPreviewRole == 'teacher_guest' ||
+          (adminPreviewRole == null &&
+              !isValidatedTeacher &&
+              (isTeacherGuest ||
+                  isTeacherPending ||
+                  normalizedRole == 'enseignant' ||
+                  normalizedRole == 'professeur')));
 
   /// Enseignant Partenaire validé (`teacher_partner` ou `certified_teacher`).
   bool get isTeacherPartner =>
       !isPreviewingStudentTier &&
+      adminPreviewRole != 'teacher_guest' &&
+      adminPreviewRole != 'parent' &&
       (hasFullAccess ||
+          adminPreviewRole == 'teacher_partner' ||
           isValidatedTeacher ||
           normalizedRole == 'teacher_partner' ||
           normalizedRole == 'certified_teacher');
@@ -130,7 +152,7 @@ class StudentState {
   bool get isAnyTeacherAccount =>
       isTeacherGuest ||
       isTeacherPending ||
-      isValidatedTeacher ||
+      (adminPreviewRole == null && isValidatedTeacher) ||
       normalizedRole == 'teacher_partner' ||
       normalizedRole == 'certified_teacher' ||
       normalizedRole == 'enseignant' ||
@@ -138,8 +160,11 @@ class StudentState {
 
   /// Vrai pour les comptes élèves/visiteurs pendant le lancement ciblé PhiloPocket :
   /// seul PhiloPocket est ouvert, les autres pôles/filières affichent « Bientôt ».
-  /// Les Enseignants Partenaires et le Super Admin gardent l'accès ouvert à tout.
-  bool get isStudentPhiloOnlyMode => !isAdmin && !isAnyTeacherAccount;
+  /// Les Enseignants Partenaires et le Super Admin (hors aperçu élève/parent) gardent l'accès ouvert.
+  bool get isStudentPhiloOnlyMode =>
+      !hasFullAccess &&
+      !isAnyTeacherAccount &&
+      (!isAdmin || isPreviewingStudentTier || adminPreviewRole == 'parent');
 
   bool get canContributeToCourse => isTeacherPartner;
 
@@ -346,6 +371,8 @@ class StudentState {
     String? partnerPhotoPath,
     SubscriptionTier? adminPreviewTier,
     bool clearAdminPreviewTier = false,
+    String? adminPreviewRole,
+    bool clearAdminPreviewRole = false,
     double? globalProgress,
     bool? isLoading,
     String? userName,
@@ -372,6 +399,9 @@ class StudentState {
       adminPreviewTier: clearAdminPreviewTier
           ? null
           : (adminPreviewTier ?? this.adminPreviewTier),
+      adminPreviewRole: clearAdminPreviewRole
+          ? null
+          : (adminPreviewRole ?? this.adminPreviewRole),
       globalProgress: globalProgress ?? this.globalProgress,
       isLoading: isLoading ?? this.isLoading,
       userName: userName ?? this.userName,
@@ -861,10 +891,40 @@ class StudentNotifier extends StateNotifier<StudentState> {
     if (!state.isAdmin) return;
     SupabaseService().setAdminPreviewTierDbOverride(previewTier?.dbValue);
     if (previewTier == null) {
-      state = state.copyWith(clearAdminPreviewTier: true);
+      state = state.copyWith(
+        clearAdminPreviewTier: true,
+        clearAdminPreviewRole: true,
+      );
     } else {
-      state = state.copyWith(adminPreviewTier: previewTier);
+      state = state.copyWith(
+        adminPreviewTier: previewTier,
+        adminPreviewRole: 'eleve',
+      );
     }
+  }
+
+  /// Active ou désactive la simulation d'un rôle complet depuis le Mode Super Admin
+  /// (`null` = Admin complet, `'teacher_guest'`, `'teacher_partner'`, `'parent'`).
+  void setAdminPreviewRole(String? role) {
+    if (!state.isAdmin) return;
+    if (role == null || role.trim().isEmpty) {
+      SupabaseService().setAdminPreviewTierDbOverride(null);
+      state = state.copyWith(
+        clearAdminPreviewTier: true,
+        clearAdminPreviewRole: true,
+      );
+      return;
+    }
+    final normalized = role.trim().toLowerCase();
+    SupabaseService().setAdminPreviewTierDbOverride(
+      normalized == 'eleve' ? SubscriptionTier.gratuit.dbValue : null,
+    );
+    state = state.copyWith(
+      clearAdminPreviewTier: normalized != 'eleve',
+      adminPreviewTier:
+          normalized == 'eleve' ? SubscriptionTier.gratuit : null,
+      adminPreviewRole: normalized,
+    );
   }
 
   /// Ajouter des Crédits EVA (Gamification transversale Académie EVA)

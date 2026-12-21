@@ -756,6 +756,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   }
 
   Widget _buildPhiloSoloHeaderCard() {
+    final isStudentPhiloOnly = ref.watch(studentProvider).isStudentPhiloOnlyMode;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -810,6 +811,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               ),
             ],
           ),
+          if (!isStudentPhiloOnly) ...[
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -953,6 +955,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               ),
             ],
           ),
+          ],
         ],
       ),
     );
@@ -1098,6 +1101,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               runSpacing: 4,
               alignment: WrapAlignment.spaceBetween,
               children: [
+                if (!ref.watch(studentProvider).isStudentPhiloOnlyMode)
                 InkWell(
                   onTap: () {
                     setState(() {
@@ -1332,6 +1336,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               runSpacing: 4,
               alignment: WrapAlignment.spaceBetween,
               children: [
+                if (!ref.watch(studentProvider).isStudentPhiloOnlyMode)
                 InkWell(
                   onTap: () {
                     setState(() {

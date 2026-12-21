@@ -300,13 +300,23 @@ class SupabaseService {
     );
   }
 
-  // MÃ©thode pour s'inscrire
+  // Méthode pour s'inscrire (avec rôle initial optionnel non privilégié)
   Future<AuthResponse> signUpWithEmail(
-      String email, String password, String nom) async {
+    String email,
+    String password,
+    String nom, {
+    String? role,
+  }) async {
+    final safeRole = (role == 'parent' || role == 'teacher_guest')
+        ? role
+        : (role == 'eleve' ? 'eleve' : null);
     return await client.auth.signUp(
       email: email,
       password: password,
-      data: {'nom': nom},
+      data: {
+        'nom': nom,
+        if (safeRole != null) 'role': safeRole,
+      },
     );
   }
 
