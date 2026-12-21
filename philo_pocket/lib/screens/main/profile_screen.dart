@@ -52,14 +52,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<void> _loadProfileMetadata() async {
-    final results = await Future.wait([
-      service.getOrCreateStudentInvitationCode(),
-      service.getCurrentUserRole(),
-    ]);
+    final role = (await service.getCurrentUserRole())?.trim().toLowerCase();
+    final isNonStudent = role == 'parent' ||
+        role == 'teacher_guest' ||
+        role == 'teacher_pending' ||
+        role == 'teacher_partner' ||
+        role == 'certified_teacher' ||
+        role == 'enseignant' ||
+        role == 'professeur';
+    final code = isNonStudent
+        ? null
+        : await service.getOrCreateStudentInvitationCode();
     if (mounted) {
       setState(() {
-        invitationCode = results[0];
-        userRole = results[1]?.trim().toLowerCase();
+        invitationCode = code;
+        userRole = role;
         isLoadingCode = false;
       });
     }
@@ -184,6 +191,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
           const SizedBox(height: 16),
 
+          if ((!studentState.isAnyTeacherAccount && userRole != 'parent') ||
+              studentState.hasFullAccess) ...[
           // Section Code Invitation Parent
           Card(
             color: AppColors.primary.withValues(alpha: 0.1),
@@ -366,6 +375,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           ),
 
           const SizedBox(height: 16),
+          ],
           Card(
             elevation: 1,
             shape: RoundedRectangleBorder(

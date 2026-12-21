@@ -147,34 +147,41 @@ class SupabaseService {
     );
   }
 
-  // Inscription d'un nouvel élève avec uniquement son numéro gabonais + Mot de passe
+  // Inscription d'un nouvel utilisateur avec uniquement son numéro gabonais + Mot de passe
   Future<Map<String, dynamic>> signUpWithGabonPhone({
     required String phone,
     required String password,
     String? nom,
     String? niveau,
     String? serie,
+    String role = 'eleve',
   }) async {
     final normalizedPhone = normalizeGabonPhone(phone);
     if (normalizedPhone == null) {
       throw Exception('Numéro de téléphone gabonais invalide.');
     }
 
+    final resolvedRole = role.trim().isNotEmpty ? role.trim() : 'eleve';
     final displayPhone = formatDisplayGabonPhone(normalizedPhone);
     final emailTechnique = formatEmailGabonPhone(normalizedPhone);
+    final defaultLabel = resolvedRole == 'parent'
+        ? 'Parent'
+        : (resolvedRole.startsWith('teacher') ? 'Enseignant' : 'Élève');
     final resolvedNom = (nom != null && nom.trim().isNotEmpty)
         ? nom.trim()
-        : 'Élève $displayPhone';
+        : '$defaultLabel $displayPhone';
 
-    // Attribution optionnelle d'un matricule secondaire EduPocket si la RPC est disponible
+    // Attribution optionnelle d'un matricule secondaire EduPocket pour les élèves uniquement
     String? identifiantGenere;
-    try {
-      final resId = await client.rpc('generer_identifiant_edupocket');
-      if (resId != null && resId.toString().trim().isNotEmpty) {
-        identifiantGenere = resId.toString().trim();
+    if (resolvedRole == 'eleve') {
+      try {
+        final resId = await client.rpc('generer_identifiant_edupocket');
+        if (resId != null && resId.toString().trim().isNotEmpty) {
+          identifiantGenere = resId.toString().trim();
+        }
+      } catch (e) {
+        debugPrint('Info RPC generer_identifiant_edupocket (optionnelle pour tel): $e');
       }
-    } catch (e) {
-      debugPrint('Info RPC generer_identifiant_edupocket (optionnelle pour tel): $e');
     }
 
     final authRes = await client.auth.signUp(
@@ -182,7 +189,7 @@ class SupabaseService {
       password: password,
       data: {
         'nom': resolvedNom,
-        'role': 'eleve',
+        'role': resolvedRole,
         'telephone': normalizedPhone,
       },
     );
@@ -194,24 +201,26 @@ class SupabaseService {
           'id': user.id,
           'email': emailTechnique,
           'nom': resolvedNom,
-          'role': 'eleve',
+          'role': resolvedRole,
         });
       } catch (e) {
         debugPrint('Notice upsert utilisateurs (tel): $e');
       }
 
-      try {
-        await client.from('profils_eleves').upsert({
-          'utilisateur_id': user.id,
-          if (identifiantGenere != null)
-            'identifiant_edupocket': identifiantGenere,
-          'niveau': niveau,
-          'serie': serie,
-          'credits_eva': 0,
-          'statut_eva': 'Initié',
-        });
-      } catch (e) {
-        debugPrint('Notice upsert profils_eleves (tel): $e');
+      if (resolvedRole == 'eleve') {
+        try {
+          await client.from('profils_eleves').upsert({
+            'utilisateur_id': user.id,
+            if (identifiantGenere != null)
+              'identifiant_edupocket': identifiantGenere,
+            'niveau': niveau,
+            'serie': serie,
+            'credits_eva': 0,
+            'statut_eva': 'Initié',
+          });
+        } catch (e) {
+          debugPrint('Notice upsert profils_eleves (tel): $e');
+        }
       }
     }
 
@@ -1181,12 +1190,19 @@ class SupabaseService {
     }
   }
 
-  // Lier un parent à un élève via le code sécurisé (Appel RPC prioritaire)
-  Future<bool> linkParentToStudent(String code) async {
+  // Lier un parent à un élève via le code sécurisé (avec message détaillé)
+  Future<({bool success, String message})> linkParentToStudentWithDetails(
+    String code,
+  ) async {
     final user = currentUser;
-    if (user == null) return false;
+    if (user == null) {
+      return (success: false, message: 'Vous devez être connecté.');
+    }
 
     final cleanCode = code.trim().toUpperCase();
+    if (cleanCode.isEmpty) {
+      return (success: false, message: 'Veuillez saisir un code d\'invitation.');
+    }
 
     try {
       // 1. Priorité à la fonction RPC sécurisée PostgreSQL
@@ -1196,15 +1212,21 @@ class SupabaseService {
       );
 
       if (response != null && response is Map) {
-        return response['success'] == true;
+        final ok = response['success'] == true;
+        final msg = (response['message'] as String?)?.trim() ??
+            (ok ? 'Enfant lié avec succès !' : 'Code invalide ou erreur de liaison.');
+        return (success: ok, message: msg);
       }
-      return true;
+      return (success: true, message: 'Enfant lié avec succès !');
     } on PostgrestException catch (e) {
       // N'utiliser le fallback direct que si la fonction RPC est absente du schéma.
       final isMissingRpc = e.code == 'PGRST202' || e.code == '42883';
       if (!isMissingRpc) {
         debugPrint("Refus ou échec RPC lier_parent_eleve (${e.code}): ${e.message}");
-        return false;
+        return (
+          success: false,
+          message: 'Impossible de valider ce code pour le moment. Réessayez.',
+        );
       }
 
       debugPrint("Note: RPC lier_parent_eleve absente, tentative directe: ${e.message}");
@@ -1215,24 +1237,47 @@ class SupabaseService {
             .eq('code_invitation', cleanCode)
             .maybeSingle();
 
-        if (eleveData == null) return false;
+        if (eleveData == null) {
+          return (
+            success: false,
+            message: 'Aucun compte élève ne correspond à ce code d\'invitation.',
+          );
+        }
 
         final eleveId = eleveData['utilisateur_id'];
+        if (eleveId == user.id) {
+          return (
+            success: false,
+            message: 'Un compte ne peut pas être lié à lui-même.',
+          );
+        }
 
         await client.from('liaisons_parents').insert({
           'parent_id': user.id,
           'eleve_id': eleveId,
         });
 
-        return true;
+        return (success: true, message: 'Enfant lié avec succès !');
       } catch (directErr) {
         debugPrint("Erreur liaison parent-enfant: $directErr");
-        return false;
+        return (
+          success: false,
+          message: 'Code invalide ou erreur de liaison.',
+        );
       }
     } catch (e) {
       debugPrint("Erreur liaison parent-enfant: $e");
-      return false;
+      return (
+        success: false,
+        message: 'Code invalide ou erreur de liaison.',
+      );
     }
+  }
+
+  // Lier un parent à un élève via le code sécurisé (Appel RPC prioritaire)
+  Future<bool> linkParentToStudent(String code) async {
+    final result = await linkParentToStudentWithDetails(code);
+    return result.success;
   }
 
   // Suppression définitive du compte utilisateur (Droit à l'effacement APDPVP / Google Play)

@@ -232,6 +232,23 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                   ),
                                 ),
                               ),
+                              TextButton.icon(
+                                key: const Key('welcome_parent_access_button'),
+                                onPressed: () =>
+                                    context.go('/auth?redirect=%2Fparent'),
+                                icon: const Icon(
+                                  Icons.family_restroom_rounded,
+                                  color: AppColors.primary,
+                                  size: 19,
+                                ),
+                                label: const Text(
+                                  'Espace Parent / Tuteur',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ],

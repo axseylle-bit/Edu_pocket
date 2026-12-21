@@ -459,29 +459,51 @@ class StudentNotifier extends StateNotifier<StudentState> {
         }
       }
 
+      final isTeacherAccount = isValidatedTeacher ||
+          resolvedRole == 'teacher_guest' ||
+          resolvedRole == 'teacher_pending' ||
+          resolvedRole == 'teacher_partner' ||
+          resolvedRole == 'certified_teacher' ||
+          resolvedRole == 'enseignant' ||
+          resolvedRole == 'professeur';
+      final isParentAccount = resolvedRole == 'parent';
+
       final profile = await supabase.getStudentProfile();
-      final niveau = profile?['niveau'] as String? ?? '1ere';
-      final serie = profile?['serie'] as String? ?? 'A1';
+      // Ne jamais attribuer de classe / rang élève (ex. Primus · Première)
+      // à un compte Enseignant ou Parent.
+      final String niveau = (isTeacherAccount || isParentAccount)
+          ? ''
+          : (profile?['niveau'] as String? ?? '1ere');
+      final String serie = (isTeacherAccount || isParentAccount)
+          ? ''
+          : (profile?['serie'] as String? ?? 'A1');
 
-      final progress = await _loadTrimesterProgress(
-        supabase,
-        niveau: niveau,
-        serie: serie,
-      );
+      final double progress = (isTeacherAccount || isParentAccount)
+          ? 0.0
+          : await _loadTrimesterProgress(
+              supabase,
+              niveau: niveau,
+              serie: serie,
+            );
 
-      final readPhiloCourses =
-          await supabase.getReadCourses(discipline: 'philo', niveau: niveau);
+      final readPhiloCourses = (isTeacherAccount || isParentAccount)
+          ? const <String>[]
+          : await supabase.getReadCourses(discipline: 'philo', niveau: niveau);
 
-      // Compatibilité arrière-plan Académie EVA
-      int dbCredits = (profile?['credits_eva'] as num?)?.toInt() ?? 0;
-      int calculatedCredits = 50 + (readPhiloCourses.length * 25);
-      if (resolvedTier == SubscriptionTier.essentiel) calculatedCredits += 100;
-      if (resolvedTier == SubscriptionTier.confort) calculatedCredits += 250;
-      int creditsEva = dbCredits > 0 ? dbCredits : calculatedCredits;
+      // Compatibilité arrière-plan Académie EVA (élèves uniquement)
+      int creditsEva = 0;
+      String statutEva = '';
+      if (!isTeacherAccount && !isParentAccount) {
+        int dbCredits = (profile?['credits_eva'] as num?)?.toInt() ?? 0;
+        int calculatedCredits = 50 + (readPhiloCourses.length * 25);
+        if (resolvedTier == SubscriptionTier.essentiel) calculatedCredits += 100;
+        if (resolvedTier == SubscriptionTier.confort) calculatedCredits += 250;
+        creditsEva = dbCredits > 0 ? dbCredits : calculatedCredits;
 
-      String statutEva = profile?['statut_eva'] as String? ?? '';
-      if (statutEva.isEmpty) {
-        statutEva = evaStatusForCredits(creditsEva);
+        statutEva = profile?['statut_eva'] as String? ?? '';
+        if (statutEva.isEmpty) {
+          statutEva = evaStatusForCredits(creditsEva);
+        }
       }
 
       final userId = user?.id ?? 'local';

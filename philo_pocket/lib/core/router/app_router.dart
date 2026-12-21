@@ -170,6 +170,9 @@ final GoRouter appRouter = GoRouter(
       if (location == '/teacher-guest-setup') {
         return '/auth?redirect=%2Fteacher-guest-setup&mode=signup';
       }
+      if (location == '/parent') {
+        return '/auth?redirect=%2Fparent';
+      }
       return '/auth';
     }
 

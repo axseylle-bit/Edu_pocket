@@ -108,28 +108,31 @@ class PhiloPocketScreen extends ConsumerWidget {
                   .fade(duration: 600.ms)
                   .slideY(begin: -0.1, end: 0, curve: Curves.easeOutQuad),
 
-              const SizedBox(height: 16),
+              if (!studentState.isAnyTeacherAccount ||
+                  studentState.hasFullAccess) ...[
+                const SizedBox(height: 16),
 
-              DailyEffortGaugeCard(
-                campus: studentState.campus,
-                onTapCourse: isTeacherLocked
-                    ? () => openLockedDialog('Cours complets de Philosophie')
-                    : () => context.push('/cours?discipline=philo&pole=philo'),
-                onTapQuiz: isTeacherLocked
-                    ? () => openLockedDialog('Quiz de Philosophie')
-                    : () => context.push(
-                        '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
-                onTapAleckse: isTeacherLocked
-                    ? () => openLockedDialog('Rituel du soir & ALECKSE')
-                    : () => context.push('/rituel-du-soir'),
-                onTapTd: isTeacherLocked
-                    ? () => openLockedDialog('Travaux Dirigés (TD)')
-                    : () => context.push(
-                          tier.canAccessTD
-                              ? '/td'
-                              : '/subscription?discipline=philo',
-                        ),
-              ),
+                DailyEffortGaugeCard(
+                  campus: studentState.campus,
+                  onTapCourse: isTeacherLocked
+                      ? () => openLockedDialog('Cours complets de Philosophie')
+                      : () => context.push('/cours?discipline=philo&pole=philo'),
+                  onTapQuiz: isTeacherLocked
+                      ? () => openLockedDialog('Quiz de Philosophie')
+                      : () => context.push(
+                          '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
+                  onTapAleckse: isTeacherLocked
+                      ? () => openLockedDialog('Rituel du soir & ALECKSE')
+                      : () => context.push('/rituel-du-soir'),
+                  onTapTd: isTeacherLocked
+                      ? () => openLockedDialog('Travaux Dirigés (TD)')
+                      : () => context.push(
+                            tier.canAccessTD
+                                ? '/td'
+                                : '/subscription?discipline=philo',
+                          ),
+                ),
+              ],
 
               const SizedBox(height: 24),
 

@@ -26,6 +26,98 @@ class CampusHeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Un compte enseignant (visiteur, en attente ou validé) ne doit jamais
+    // afficher de grade élève (ex. Primus · Première), de pavillon ni de jauge.
+    if (studentState.isAnyTeacherAccount && !studentState.hasFullAccess) {
+      final roleLabel = studentState.isTeacherPartner
+          ? 'Enseignant Partenaire'
+          : (studentState.isTeacherPending
+              ? 'Candidature en attente'
+              : 'Enseignant Visiteur');
+      final disciplineLabel = studentState.teacherDiscipline.trim();
+      return Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFF001B2A), Color(0xFF0D2F45)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(
+            color: AppColors.secondary.withValues(alpha: 0.55),
+            width: 1.4,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF001B2A).withValues(alpha: 0.18),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Bonjour,',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontWeight: FontWeight.w500,
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Icon(
+                  Icons.school_rounded,
+                  color: AppColors.secondary,
+                  size: 28,
+                ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              studentState.publicFirstName,
+              softWrap: true,
+              maxLines: 2,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    height: 1.15,
+                  ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                _StatusPill(
+                  icon: studentState.isTeacherPartner
+                      ? Icons.verified_rounded
+                      : Icons.visibility_outlined,
+                  label: roleLabel,
+                  background: AppColors.secondary.withValues(alpha: 0.22),
+                  borderColor: AppColors.secondary,
+                  textColor: const Color(0xFFFEF3C7),
+                ),
+                if (disciplineLabel.isNotEmpty)
+                  _StatusPill(
+                    icon: Icons.menu_book_rounded,
+                    label: disciplineLabel,
+                    background: Colors.white.withValues(alpha: 0.15),
+                    borderColor: Colors.white.withValues(alpha: 0.3),
+                    textColor: Colors.white,
+                  ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
     final now = referenceDate ?? DateTime.now();
     final rank = studentState.academicRank;
     final campus = studentState.campus;

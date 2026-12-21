@@ -379,14 +379,20 @@ class ParentDashboardScreen extends ConsumerWidget {
             ElevatedButton(
               onPressed: () async {
                 final code = codeController.text;
-                if (code.isNotEmpty) {
+                if (code.trim().isNotEmpty) {
                   Navigator.of(ctx).pop();
-                  final success =
-                      await SupabaseService().linkParentToStudent(code);
-                  if (success) {
+                  final result = await SupabaseService()
+                      .linkParentToStudentWithDetails(code);
+                  if (result.success) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Enfant lié avec succès !')),
+                        SnackBar(
+                          content: Text(
+                            result.message.isNotEmpty
+                                ? result.message
+                                : 'Enfant lié avec succès !',
+                          ),
+                        ),
                       );
                       // Rafraîchir la liste
                       ref.read(parentProvider.notifier).loadParentData();
@@ -394,8 +400,13 @@ class ParentDashboardScreen extends ConsumerWidget {
                   } else {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('Code invalide ou erreur de liaison.')),
+                        SnackBar(
+                          content: Text(
+                            result.message.isNotEmpty
+                                ? result.message
+                                : 'Code invalide ou erreur de liaison.',
+                          ),
+                        ),
                       );
                     }
                   }

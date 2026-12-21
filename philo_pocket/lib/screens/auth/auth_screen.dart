@@ -51,6 +51,8 @@ class _AuthScreenState extends State<AuthScreen> {
       _safeRedirect == '/teacher-onboarding' ||
       _safeRedirect == '/teacher-guest-setup';
 
+  bool get _isParentAuthFlow => _safeRedirect == '/parent';
+
   @override
   void initState() {
     super.initState();
@@ -164,9 +166,13 @@ class _AuthScreenState extends State<AuthScreen> {
         await _routeAuthenticatedUser();
       } else {
         if (isPhoneInput) {
+          final desiredRole = _isParentAuthFlow
+              ? 'parent'
+              : (_isTeacherAuthFlow ? 'teacher_guest' : 'eleve');
           final res = await _supabase.signUpWithGabonPhone(
             phone: normalizedPhone,
             password: password,
+            role: desiredRole,
           );
           final telAffiche = res['telephoneAffiche'] ?? normalizedPhone;
           if (mounted) {
@@ -248,6 +254,29 @@ class _AuthScreenState extends State<AuthScreen> {
         final existingRole = await _supabase.getCurrentUserRole();
         if (existingRole == null || existingRole.trim().isEmpty) {
           await _supabase.saveUserRole('teacher_guest');
+        }
+      } else if (!_supabase.isCreatorOrAdmin && targetRedirect == '/parent') {
+        final existingRole = (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+        if (existingRole != 'parent') {
+          final studentProfile = await _supabase.getStudentProfile();
+          final hasConfiguredClass =
+              (studentProfile?['niveau']?.toString().trim().isNotEmpty ?? false);
+          if (existingRole == 'eleve' && hasConfiguredClass) {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Ce compte est déjà un compte élève. Utilisez une autre adresse e-mail ou un autre numéro pour créer un compte Parent / Tuteur.',
+                  ),
+                  backgroundColor: Colors.orange,
+                  duration: Duration(seconds: 6),
+                ),
+              );
+              context.go('/hub');
+            }
+            return;
+          }
+          await _supabase.saveUserRole('parent');
         }
       }
       if (!mounted) return;
@@ -469,6 +498,40 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                     ),
                   ],
+                  if (_isParentAuthFlow) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.07),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(
+                            Icons.family_restroom_rounded,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Espace Parent / Tuteur : connectez-vous ou créez un compte distinct de celui de votre enfant, puis collez son code de liaison pour suivre sa progression.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   TextFormField(
                     controller: _emailController,
@@ -481,7 +544,11 @@ class _AuthScreenState extends State<AuthScreen> {
                           : 'Ex: 077 12 34 56, contact@... ou Alain MVE',
                       helperText: _isLogin
                           ? null
-                          : 'Élève : un numéro gabonais et un mot de passe suffisent (sans SMS).',
+                          : (_isParentAuthFlow
+                              ? 'Parent : un numéro gabonais ou un e-mail et un mot de passe suffisent.'
+                              : (_isTeacherAuthFlow
+                                  ? 'Enseignant : un numéro gabonais ou un e-mail et un mot de passe suffisent.'
+                                  : 'Élève : un numéro gabonais et un mot de passe suffisent (sans SMS).')),
                       helperMaxLines: 2,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -658,10 +725,75 @@ class _AuthScreenState extends State<AuthScreen> {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
-                if (!_isTeacherAuthFlow) ...[
+                if (!_isTeacherAuthFlow && !_isParentAuthFlow) ...[
                   const SizedBox(height: 24),
                   const Divider(),
                   const SizedBox(height: 12),
+                  InkWell(
+                    key: const Key('auth_parent_access_card'),
+                    onTap: () => context.go('/auth?redirect=%2Fparent'),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.06),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.35),
+                          width: 1.3,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withValues(alpha: 0.14),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.family_restroom_rounded,
+                              color: AppColors.primary,
+                              size: 22,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Espace Parent / Tuteur',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                SizedBox(height: 2),
+                                Text(
+                                  'Saisir le code de liaison de mon enfant & suivre sa progression',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: Colors.black54,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            size: 14,
+                            color: Colors.black54,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
                   InkWell(
                     onTap: () => context.go('/teacher-partner'),
                     borderRadius: BorderRadius.circular(12),
