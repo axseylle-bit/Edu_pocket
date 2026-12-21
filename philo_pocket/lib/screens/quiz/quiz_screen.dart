@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/orientation_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/utils/math_text_formatter.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 
@@ -117,6 +118,13 @@ class _QuizScreenState extends State<QuizScreen> {
       notion: widget.notion ?? 'Quiz Général',
       scorePourcentage: pct,
       typeActivite: 'qcm',
+    );
+    StudentActivityTraceService.record(
+      eventType: 'quiz',
+      discipline: _isPhiloQuiz ? 'philo' : 'general',
+      notionTitle: widget.notion ?? 'Quiz Général',
+      scoreValue: _score,
+      scoreMax: total,
     );
 
     try {

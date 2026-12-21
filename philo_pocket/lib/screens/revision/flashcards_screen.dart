@@ -10,6 +10,7 @@ import '../../core/models/programmes_officiels.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/orientation_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/services/philo_flashcard_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 
@@ -180,6 +181,13 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
             typeActivite: 'flashcards',
           )
           .then<void>((_) {}, onError: (_) {});
+      StudentActivityTraceService.record(
+        eventType: 'flashcard',
+        discipline: 'philo',
+        notionTitle: _activeNotion,
+        scoreValue: firstPassCount,
+        scoreMax: _allCards.length,
+      );
     } catch (_) {
       // Hors Supabase dans les tests isolés
     }

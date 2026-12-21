@@ -11,6 +11,7 @@ import '../../core/models/academic_progression.dart';
 import '../../core/models/programmes_officiels.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/utils/math_text_formatter.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
@@ -771,6 +772,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
       final notifier = ref.read(studentProvider.notifier);
       await notifier.addCreditsEva(50);
       await notifier.recordDailyEffort(DailyEffortTask.synthesisOrAleckse);
+      StudentActivityTraceService.record(
+        eventType: 'rituel_aleckse',
+        discipline: 'general',
+        notionTitle: _matieresAujourdhui.join(', '),
+        nextNotionTitle: _matieresDemain.join(', '),
+        durationSeconds: 420,
+      );
     }
   }
 
@@ -1354,6 +1362,13 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     await ref
         .read(studentProvider.notifier)
         .recordDailyEffort(DailyEffortTask.synthesisOrAleckse);
+    StudentActivityTraceService.record(
+      eventType: 'rituel_aleckse',
+      discipline: 'general',
+      notionTitle: _matieresAujourdhui.join(', '),
+      nextNotionTitle: _matieresDemain.join(', '),
+      durationSeconds: (420 - _remainingSeconds).clamp(0, 420),
+    );
 
     _messages.add({
       'isMe': false,

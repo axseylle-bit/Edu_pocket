@@ -9,6 +9,7 @@ import '../../core/models/advanced_qcm_model.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/orientation_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/services/philo_advanced_qcm_service.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
@@ -164,6 +165,13 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
             typeActivite: 'qcm_approfondi',
           )
           .then<void>((_) {}, onError: (_) {});
+      StudentActivityTraceService.record(
+        eventType: 'quiz',
+        discipline: 'philo',
+        notionTitle: '${widget.notion} (QCM Aristote)',
+        scoreValue: rawPoints,
+        scoreMax: _questions.length,
+      );
     } catch (_) {
       // Hors Supabase dans les tests isolés
     }

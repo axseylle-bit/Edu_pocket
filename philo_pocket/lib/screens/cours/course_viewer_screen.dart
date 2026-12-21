@@ -18,6 +18,7 @@ import '../../core/models/student_level.dart';
 import 'course_content_filter.dart';
 import '../../core/services/course_cache_service.dart';
 import '../../core/services/orientation_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/course_certification_card.dart';
@@ -291,6 +292,11 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
         notion: widget.notion,
         scorePourcentage: 100,
         typeActivite: 'cours',
+      );
+      StudentActivityTraceService.record(
+        eventType: 'cours_lu',
+        discipline: resolvedDiscipline,
+        notionTitle: widget.notion,
       );
 
       if (!mounted) return;

@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/models/student_level.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/utils/math_text_formatter.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
@@ -278,6 +279,11 @@ class _ScientistChatScreenState extends ConsumerState<ScientistChatScreen> {
       try {
         ref.read(studentProvider.notifier).addCreditsEva(15);
       } catch (_) {}
+      StudentActivityTraceService.record(
+        eventType: 'scientifique_chat',
+        discipline: _scientist?.discipline.name ?? 'science',
+        interlocutorName: _scientist?.name,
+      );
     }
 
     if (_autoSpeakReplies) {

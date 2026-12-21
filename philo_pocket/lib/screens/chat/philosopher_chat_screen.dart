@@ -11,6 +11,7 @@ import '../../core/services/ai_service.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/services/student_activity_trace_service.dart';
 import '../../core/utils/math_text_formatter.dart';
 import '../../modules/payments/payment_settings_service.dart';
 import 'widgets/philosopher_avatar.dart';
@@ -236,6 +237,12 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
       } catch (_) {
         // Hors ProviderScope ou test isolé
       }
+      StudentActivityTraceService.record(
+        eventType: 'philosophe_chat',
+        discipline: 'philo',
+        notionTitle: widget.notion,
+        interlocutorName: _philosopher?.name,
+      );
     }
 
     if (_autoSpeakReplies) {
