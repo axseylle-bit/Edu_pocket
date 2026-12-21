@@ -9,7 +9,7 @@
 //   Cache-First + mise à jour en arrière-plan (Stale-While-Revalidate).
 // - Requêtes API externes (Supabase, IA, etc.) ou non-GET : jamais interceptées.
 
-const CACHE_NAME = 'edupocket-offline-v3';
+const CACHE_NAME = 'edupocket-offline-v4';
 
 // Shell léger uniquement : on ne pré-charge PAS main.dart.js ici pour éviter un double
 // téléchargement pendant l'ouverture initiale de la page d'accueil.
@@ -151,7 +151,8 @@ function isCodeBundleAsset(pathname) {
   return (
     pathname.endsWith('/main.dart.js') ||
     /\/main\.dart\.js_\d+\.part\.js$/.test(pathname) ||
-    pathname.endsWith('.part.js')
+    pathname.endsWith('.part.js') ||
+    pathname.includes('/canvaskit/')
   );
 }
 

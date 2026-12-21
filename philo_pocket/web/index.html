@@ -31,7 +31,6 @@
 
   <title>EduPocket — Le savoir en poche</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   
@@ -105,9 +104,93 @@
       bottom: 0;
       right: 0;
     }
+
+    #splash-branding {
+      position: fixed;
+      left: 50%;
+      bottom: 12vh;
+      transform: translateX(-50%);
+      width: min(290px, 84vw);
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0F3D2E;
+      z-index: 10;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #splash-branding {
+        color: #F4EFE6;
+      }
+    }
+
+    .edu-loader-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 61, 46, 0.14);
+      overflow: hidden;
+      margin: 0 auto 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .edu-loader-track {
+        background: rgba(255, 255, 255, 0.16);
+      }
+    }
+
+    .edu-loader-bar {
+      width: 42%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0F3D2E, #D4AF37);
+      animation: eduSlide 1.35s ease-in-out infinite;
+    }
+
+    @keyframes eduSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    #edu-loader-text {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    #edu-loader-sub {
+      font-size: 12px;
+      opacity: 0.72;
+      margin: 6px 0 0;
+      line-height: 1.4;
+    }
+
+    #edu-retry-btn {
+      display: none;
+      margin: 14px auto 0;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      background: #0F3D2E;
+      color: #FAF7F2;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #edu-retry-btn {
+        background: #D4AF37;
+        color: #0E1320;
+      }
+    }
   </style>
   <script id="splash-screen-script">
+    var _eduSlowTimer = null;
+    var _eduRetryTimer = null;
     function removeSplashFromWeb() {
+      if (_eduSlowTimer) clearTimeout(_eduSlowTimer);
+      if (_eduRetryTimer) clearTimeout(_eduRetryTimer);
       document.getElementById("splash")?.remove();
       document.getElementById("splash-branding")?.remove();
       document.body.style.background = "transparent";
@@ -128,6 +211,31 @@
       <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
       <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
   </picture>
+
+  <div id="splash-branding" role="status" aria-live="polite">
+    <div class="edu-loader-track"><div class="edu-loader-bar"></div></div>
+    <p id="edu-loader-text">Chargement d’EduPocket…</p>
+    <p id="edu-loader-sub">Première ouverture en cours, merci de patienter.</p>
+    <button id="edu-retry-btn" type="button" onclick="window.location.reload()">Réessayer</button>
+  </div>
+
+  <script>
+    (function () {
+      _eduSlowTimer = setTimeout(function () {
+        var text = document.getElementById("edu-loader-text");
+        var sub = document.getElementById("edu-loader-sub");
+        if (text) text.textContent = "Connexion mobile lente détectée…";
+        if (sub) sub.textContent = "L’application termine son chargement. Ne fermez pas la page.";
+      }, 9000);
+
+      _eduRetryTimer = setTimeout(function () {
+        var sub = document.getElementById("edu-loader-sub");
+        var btn = document.getElementById("edu-retry-btn");
+        if (sub) sub.textContent = "Si le réseau 4G s’est coupé, relancez le chargement.";
+        if (btn) btn.style.display = "inline-block";
+      }, 20000);
+    })();
+  </script>
 
   <script>
     (function () {
