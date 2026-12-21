@@ -263,6 +263,38 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Foyer'), findsOneWidget);
+      expect(find.text('Bonjour,'), findsOneWidget);
+      expect(find.text('Amina'), findsOneWidget);
+      expect(find.textContaining('...'), findsNothing);
+
+      // Vérifie aussi qu'un prénom composé long reste affiché en intégralité
+      const longNameStudent = StudentState(
+        userName: 'Jean-Baptiste Obiang',
+        niveau: 'Terminale',
+        serie: 'A1',
+        province: 'Estuaire',
+        globalProgress: 0.45,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(16),
+              child: CampusHeroHeader(
+                studentState: longNameStudent,
+                onTapCampusDetails: () {},
+                onTapFoyer: () {},
+                referenceDate: DateTime.utc(2026, 12, 13, 18, 10),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      final nameWidget = tester.widget<Text>(find.text('Jean-Baptiste'));
+      expect(nameWidget.overflow, isNot(TextOverflow.ellipsis));
+      expect(nameWidget.maxLines, greaterThanOrEqualTo(2));
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('FoyerScreen fermé affiche le compte à rebours du cycle Collège sans débordement', (tester) async {

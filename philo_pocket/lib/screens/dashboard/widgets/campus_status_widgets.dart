@@ -66,17 +66,15 @@ class CampusHeroHeader extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Bonjour, ${studentState.userName}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                  'Bonjour,',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.white.withValues(alpha: 0.85),
+                        fontWeight: FontWeight.w500,
                       ),
                 ),
               ),
               if (onTapFoyer != null) ...[
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 InkWell(
                   onTap: onTapFoyer,
                   borderRadius: BorderRadius.circular(14),
@@ -133,6 +131,17 @@ class CampusHeroHeader extends StatelessWidget {
                 showShadow: true,
               ),
             ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            studentState.publicFirstName,
+            softWrap: true,
+            maxLines: 2,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  height: 1.15,
+                ),
           ),
           const SizedBox(height: 10),
           Wrap(
