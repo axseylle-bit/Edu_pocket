@@ -257,6 +257,8 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
               _isSubmitted
                   ? 'Correction détaillée'
                   : 'Palier Aristote · Question ${_currentIndex + 1}/${_questions.length}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 11, color: Colors.grey.shade200),
             ),
           ],
@@ -368,7 +370,11 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                     Text(
                       'Entraîne-toi dans les conditions réelles du Bac : 9 questions en 7 minutes, choix multiples (1 à 3 bonnes réponses), note sur 20 et correction complète.\n\nLe Palier Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois) débloque aussi +2 questions au Quiz (9 Q/notion), les Mythes 3D, les Projets Philo-Sciences et l\'Agora des philosophes.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 14, height: 1.5),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.5,
+                        color: AppColors.textDark,
+                      ),
                     ),
                     const SizedBox(height: 22),
                     SizedBox(
@@ -394,6 +400,9 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: () => context.pop(),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.aristoteViolet,
+                      ),
                       child: const Text('Retour au cours'),
                     ),
                   ],
@@ -407,6 +416,9 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
   }
 
   Widget _buildExamView(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final violetAccent =
+        isDark ? const Color(0xFFC4B5FD) : AppColors.aristoteViolet;
     final question = _questions[_currentIndex];
     final selected = _selections[_currentIndex] ?? const <int>{};
     final isLast = _currentIndex == _questions.length - 1;
@@ -424,11 +436,16 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Répondues : $answeredCount / ${_questions.length}',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: 13),
+                  Flexible(
+                    child: Text(
+                      'Répondues : $answeredCount / ${_questions.length}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 13),
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     _remainingSeconds <= 30
                         ? 'Moins de 30 s !'
@@ -437,8 +454,10 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                       fontSize: 12.5,
                       fontWeight: FontWeight.bold,
                       color: _remainingSeconds <= 30
-                          ? Colors.red.shade700
-                          : AppColors.aristoteViolet,
+                          ? (isDark
+                              ? Colors.red.shade300
+                              : Colors.red.shade700)
+                          : violetAccent,
                     ),
                   ),
                 ],
@@ -464,15 +483,16 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: AppColors.aristoteViolet.withValues(alpha: 0.12),
+                      color: AppColors.aristoteViolet
+                          .withValues(alpha: isDark ? 0.28 : 0.12),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
                       question.category,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.aristoteViolet,
+                        color: violetAccent,
                       ),
                     ),
                   ),
@@ -528,7 +548,10 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                           horizontal: 14, vertical: 13),
                       decoration: BoxDecoration(
                         color: isChecked
-                            ? AppColors.aristoteViolet.withValues(alpha: 0.1)
+                            ? (isDark
+                                ? const Color(0xFFEDE9FE)
+                                : AppColors.aristoteViolet
+                                    .withValues(alpha: 0.1))
                             : Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
@@ -557,9 +580,13 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                           Expanded(
                             child: Text(
                               question.options[i],
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14.5,
                                 height: 1.35,
+                                color: AppColors.textDark,
+                                fontWeight: isChecked
+                                    ? FontWeight.w600
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -621,14 +648,17 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
   }
 
   Widget _buildCorrectionView(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final rawPoints = _computeRawPoints();
     final grade =
         AdvancedQcmQuestion.computeGradeOutOf20(rawPoints, _questions.length);
     final elapsedSeconds = _totalDuration.inSeconds - _remainingSeconds;
     final evaGain = grade >= 14 ? 40 : (grade >= 10 ? 25 : 15);
     final gradeColor = grade >= 14
-        ? Colors.green.shade700
-        : (grade >= 10 ? Colors.orange.shade800 : Colors.red.shade700);
+        ? (isDark ? Colors.green.shade300 : Colors.green.shade700)
+        : (grade >= 10
+            ? (isDark ? Colors.orange.shade300 : Colors.orange.shade800)
+            : (isDark ? Colors.red.shade300 : Colors.red.shade700));
 
     return Center(
       child: SingleChildScrollView(
@@ -680,9 +710,9 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                     Text(
                       'Score brut : ${rawPoints.toStringAsFixed(rawPoints % 1 == 0 ? 0 : 1)} / ${_questions.length} · Temps : ${_formatDuration(elapsedSeconds)} · +$evaGain Crédits EVA',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
-                        color: AppColors.textMuted,
+                        color: isDark ? Colors.white70 : AppColors.textMuted,
                       ),
                     ),
                   ],
@@ -741,6 +771,7 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
+                          color: AppColors.textDark,
                         ),
                       ),
                       const SizedBox(height: 8),

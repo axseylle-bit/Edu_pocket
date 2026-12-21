@@ -396,6 +396,7 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
 
     if (!isUnlocked) {
       return Scaffold(
+        backgroundColor: AppColors.backgroundLight,
         appBar: EduAppBar(
           title: Text(p.name),
           backgroundColor: AppColors.aristoteViolet,
@@ -707,7 +708,10 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
                         child: ActionChip(
                           label: Text(
                             suggestion,
-                            style: const TextStyle(fontSize: 12),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textDark,
+                            ),
                           ),
                           backgroundColor: Colors.white,
                           side: BorderSide(
@@ -738,8 +742,11 @@ class _PhilosopherChatScreenState extends ConsumerState<PhilosopherChatScreen> {
                   child: TextField(
                     controller: _messageController,
                     textInputAction: TextInputAction.send,
+                    style: const TextStyle(color: AppColors.textDark),
+                    cursorColor: AppColors.aristoteViolet,
                     decoration: InputDecoration(
                       hintText: 'Pose ta question à ${p.name}…',
+                      hintStyle: const TextStyle(color: Colors.black45),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),
                         borderSide: BorderSide.none,

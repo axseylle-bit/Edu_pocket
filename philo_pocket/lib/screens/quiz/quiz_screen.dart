@@ -314,6 +314,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final access = _resolveTierAndAccess(context);
     final questions = _getQuestions(
       tier: access.tier,
@@ -328,6 +329,7 @@ class _QuizScreenState extends State<QuizScreen> {
           title: Text(_quizTitle()),
           fallbackRoute: _quizBackFallback(),
           breadcrumbs: _quizBreadcrumbs(),
+          breadcrumbDark: isDark,
         ),
         body: Center(
           child: Padding(
@@ -344,10 +346,13 @@ class _QuizScreenState extends State<QuizScreen> {
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Les questions dédiées à cette discipline ne sont pas encore publiées. Tu peux t’entraîner dès maintenant avec ALECKSE !',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.textMuted, height: 1.4),
+                  style: TextStyle(
+                    color: isDark ? Colors.white70 : AppColors.textMuted,
+                    height: 1.4,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton.icon(
@@ -381,6 +386,7 @@ class _QuizScreenState extends State<QuizScreen> {
       appBar: EduAppBar(
         fallbackRoute: _quizBackFallback(),
         breadcrumbs: _quizBreadcrumbs(),
+        breadcrumbDark: isDark,
         onBackPressed: isQuizActive
             ? () async {
                 final shouldLeave = await showEduExitQuizDialog(context);
@@ -445,7 +451,15 @@ class _QuizScreenState extends State<QuizScreen> {
                               ),
                               child: Text(
                                 question.options[index],
-                                style: const TextStyle(fontSize: 16),
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: AppColors.textDark,
+                                  fontWeight: _isAnswered &&
+                                          (index == question.correctOptionIndex ||
+                                              index == _selectedOptionIndex)
+                                      ? FontWeight.w600
+                                      : FontWeight.normal,
+                                ),
                               ),
                             ),
                           ),
@@ -464,14 +478,15 @@ class _QuizScreenState extends State<QuizScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Row(
+                              Row(
                                 children: [
-                                  Icon(Icons.info_outline, color: Colors.blue),
-                                  SizedBox(width: 8),
+                                  Icon(Icons.info_outline,
+                                      color: Colors.blue.shade800),
+                                  const SizedBox(width: 8),
                                   Text('Explication',
                                       style: TextStyle(
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.blue)),
+                                          color: Colors.blue.shade800)),
                                 ],
                               ),
                               const SizedBox(height: 8),

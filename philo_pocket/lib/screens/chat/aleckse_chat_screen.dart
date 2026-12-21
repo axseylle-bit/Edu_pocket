@@ -358,11 +358,26 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scaffoldBg =
+        isDark ? AppColors.backgroundDark : AppColors.backgroundLight;
+    final appBarBg = isDark ? AppColors.surfaceDark : AppColors.backgroundLight;
+    final primaryTextColor = isDark ? AppColors.textLight : AppColors.textDark;
+    final mutedTextColor = isDark ? Colors.white70 : AppColors.textMuted;
+    final accentTextColor = isDark ? AppColors.goldSoft : AppColors.primary;
+    final assistantBubbleBg =
+        isDark ? AppColors.surfaceDark : Colors.grey.shade200;
+    final inputBarBg = isDark ? AppColors.surfaceDark : Colors.white;
+    final inputFillColor =
+        isDark ? AppColors.backgroundDark : Colors.grey.shade100;
+    final codeBg = isDark ? AppColors.backgroundDark : Colors.grey.shade100;
+
     final ttsState = _ttsService.state.value;
     final isSpeaking = _voice.isSpeaking.value || ttsState.isPlaying;
     final isAudioLoading = ttsState.isLoading;
 
     return Scaffold(
+      backgroundColor: scaffoldBg,
       appBar: EduAppBar(
         fallbackRoute: '/hub?view=disciplines',
         centerTitle: false,
@@ -375,7 +390,10 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Aleckse', style: TextStyle(fontSize: 16)),
+                  Text(
+                    'Aleckse',
+                    style: TextStyle(fontSize: 16, color: primaryTextColor),
+                  ),
                   Text(
                     isSpeaking
                         ? 'Parle à voix haute…'
@@ -386,15 +404,20 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                                 : 'Assistante IA · Professeure Virtuelle')),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 11.5, fontWeight: FontWeight.normal),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.normal,
+                      color: mutedTextColor,
+                    ),
                   ),
                 ],
               ),
             ),
           ],
         ),
-        backgroundColor: AppColors.backgroundLight,
+        backgroundColor: appBarBg,
+        foregroundColor: primaryTextColor,
+        breadcrumbDark: isDark,
         elevation: 1,
         actions: [
           IconButton(
@@ -402,8 +425,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
               _autoSpeakReplies
                   ? Icons.record_voice_over_rounded
                   : Icons.voice_over_off_rounded,
-              color:
-                  _autoSpeakReplies ? AppColors.primary : AppColors.textMuted,
+              color: _autoSpeakReplies ? accentTextColor : mutedTextColor,
             ),
             tooltip: _autoSpeakReplies
                 ? 'Voix automatique activée'
@@ -422,7 +444,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
               _showAvatarBanner
                   ? Icons.expand_less_rounded
                   : Icons.person_pin_rounded,
-              color: AppColors.primary,
+              color: accentTextColor,
             ),
             tooltip: _showAvatarBanner
                 ? 'Réduire le portrait d’Aleckse'
@@ -487,19 +509,19 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                               : (_isLoading
                                   ? 'Aleckse prépare sa réponse…'
                                   : 'Aleckse · Votre Professeure Virtuelle'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 13.5,
-                            color: AppColors.primary,
+                            color: accentTextColor,
                           ),
                         ),
                         const SizedBox(height: 3),
-                        const Text(
+                        Text(
                           'Ensemble, cultivons la pensée !',
                           style: TextStyle(
                             fontSize: 12,
                             fontStyle: FontStyle.italic,
-                            color: AppColors.textMuted,
+                            color: mutedTextColor,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -511,8 +533,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                               child: Icon(
                                 Icons.info_outline_rounded,
                                 size: 13,
-                                color:
-                                    AppColors.primary.withValues(alpha: 0.78),
+                                color: accentTextColor.withValues(alpha: 0.85),
                               ),
                             ),
                             const SizedBox(width: 5),
@@ -521,8 +542,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                                 'Assistante IA pédagogique · Vérifie toujours les notions clés dans ton cours officiel IPN.',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color:
-                                      AppColors.textDark.withValues(alpha: 0.72),
+                                  color: primaryTextColor.withValues(alpha: 0.78),
                                   height: 1.25,
                                 ),
                               ),
@@ -609,19 +629,27 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
               itemCount: _messages.length + (_isLoading ? 1 : 0),
               itemBuilder: (context, index) {
                 if (index == _messages.length && _isLoading) {
-                  return const Padding(
-                    padding: EdgeInsets.all(16.0),
+                  return Padding(
+                    padding: const EdgeInsets.all(16.0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: accentTextColor,
+                          ),
                         ),
-                        SizedBox(width: 16),
-                        Text("Aleckse réfléchit...",
-                            style: TextStyle(fontStyle: FontStyle.italic)),
+                        const SizedBox(width: 16),
+                        Text(
+                          "Aleckse réfléchit...",
+                          style: TextStyle(
+                            fontStyle: FontStyle.italic,
+                            color: primaryTextColor,
+                          ),
+                        ),
                       ],
                     ),
                   );
@@ -629,7 +657,10 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
 
                 final message = _messages[index];
                 final isMe = message['isMe'] as bool;
-                final messageText = message['text'] as String? ?? '';
+                final rawMessageText = message['text'] as String? ?? '';
+                final messageText = rawMessageText.trim().isEmpty
+                    ? 'Réponse indisponible. Reformule ta question.'
+                    : rawMessageText;
                 final speechText = MathTextFormatter.toSpeechText(messageText);
                 final isThisDeviceSpeaking =
                     _voice.isSpeaking.value && _speakingMessageIndex == index;
@@ -641,7 +672,12 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: isMe ? AppColors.primary : Colors.grey.shade200,
+                      color: isMe ? AppColors.primary : assistantBubbleBg,
+                      border: !isMe && isDark
+                          ? Border.all(
+                              color: Colors.white.withValues(alpha: 0.12),
+                            )
+                          : null,
                       borderRadius: BorderRadius.circular(16).copyWith(
                         bottomRight: isMe ? const Radius.circular(0) : null,
                         bottomLeft: !isMe ? const Radius.circular(0) : null,
@@ -655,34 +691,110 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                       children: [
                         if (isMe)
                           Text(
-                            message['text'] as String,
+                            messageText,
                             style: const TextStyle(
                               color: Colors.white,
                             ),
                           )
                         else
                           MarkdownBody(
-                            data: MathTextFormatter.format(
-                              message['text'] as String,
-                            ),
+                            data: MathTextFormatter.format(messageText),
                             selectable: true,
                             styleSheet: MarkdownStyleSheet(
-                              p: const TextStyle(
-                                color: AppColors.textDark,
+                              p: TextStyle(
+                                color: primaryTextColor,
                                 fontSize: 14,
                                 height: 1.45,
                               ),
-                              strong: const TextStyle(
-                                color: AppColors.textDark,
+                              h1: TextStyle(
+                                color: primaryTextColor,
+                                fontSize: 18,
                                 fontWeight: FontWeight.bold,
                               ),
-                              listBullet: const TextStyle(
-                                color: AppColors.textDark,
+                              h2: TextStyle(
+                                color: primaryTextColor,
+                                fontSize: 16.5,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              h3: TextStyle(
+                                color: primaryTextColor,
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              h4: TextStyle(
+                                color: primaryTextColor,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              h5: TextStyle(
+                                color: primaryTextColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              h6: TextStyle(
+                                color: primaryTextColor,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              strong: TextStyle(
+                                color: primaryTextColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              em: TextStyle(
+                                color: primaryTextColor,
+                                fontStyle: FontStyle.italic,
+                              ),
+                              del: TextStyle(
+                                color: mutedTextColor,
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                              a: TextStyle(
+                                color: accentTextColor,
+                                decoration: TextDecoration.underline,
+                              ),
+                              listBullet: TextStyle(
+                                color: primaryTextColor,
+                              ),
+                              blockquote: TextStyle(
+                                color: primaryTextColor.withValues(alpha: 0.9),
+                                fontStyle: FontStyle.italic,
+                              ),
+                              blockquoteDecoration: BoxDecoration(
+                                color: accentTextColor.withValues(alpha: 0.08),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border(
+                                  left: BorderSide(
+                                    color: accentTextColor,
+                                    width: 3,
+                                  ),
+                                ),
                               ),
                               code: TextStyle(
-                                color: AppColors.primary,
-                                backgroundColor: Colors.grey.shade100,
+                                color: accentTextColor,
+                                backgroundColor: codeBg,
                                 fontFamily: 'monospace',
+                              ),
+                              codeblockDecoration: BoxDecoration(
+                                color: codeBg,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              tableHead: TextStyle(
+                                color: primaryTextColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              tableBody: TextStyle(
+                                color: primaryTextColor,
+                              ),
+                              tableBorder: TableBorder.all(
+                                color: primaryTextColor.withValues(alpha: 0.2),
+                              ),
+                              horizontalRuleDecoration: BoxDecoration(
+                                border: Border(
+                                  top: BorderSide(
+                                    color:
+                                        primaryTextColor.withValues(alpha: 0.2),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -721,6 +833,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                                 : AleckseVoiceButton.optional(
                                     text: speechText,
                                     ttsService: _ttsService,
+                                    color: accentTextColor,
                                     onBeforePlay: () {
                                       _voice.stop();
                                     },
@@ -753,7 +866,7 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           Container(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: inputBarBg,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.05),
@@ -778,8 +891,10 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                                 : Icons.school_outlined),
                         size: 14,
                         color: _remainingQuestions == 0 && !_isUnlimitedQuota
-                            ? Colors.deepOrange
-                            : AppColors.primary,
+                            ? (isDark
+                                ? Colors.orange.shade300
+                                : Colors.deepOrange)
+                            : accentTextColor,
                       ),
                       const SizedBox(width: 6),
                       Expanded(
@@ -795,8 +910,10 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
                             color: _remainingQuestions == 0 && !_isUnlimitedQuota
-                                ? Colors.deepOrange.shade700
-                                : Colors.black54,
+                                ? (isDark
+                                    ? Colors.orange.shade300
+                                    : Colors.deepOrange.shade700)
+                                : mutedTextColor,
                           ),
                         ),
                       ),
@@ -809,14 +926,19 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                       child: TextField(
                         controller: _messageController,
                         textInputAction: TextInputAction.send,
+                        style: TextStyle(color: primaryTextColor),
+                        cursorColor: accentTextColor,
                         decoration: InputDecoration(
                           hintText: 'Pose une question sur ton cours (app ou classe)...',
+                          hintStyle: TextStyle(
+                            color: isDark ? Colors.white54 : Colors.black45,
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(24),
                             borderSide: BorderSide.none,
                           ),
                           filled: true,
-                          fillColor: Colors.grey.shade100,
+                          fillColor: inputFillColor,
                           contentPadding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 12),
                         ),
