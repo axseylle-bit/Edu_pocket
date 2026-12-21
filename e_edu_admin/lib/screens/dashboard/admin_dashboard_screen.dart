@@ -7,7 +7,6 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/external_link.dart';
 
 const String _kPrivateTestFormUrl = 'https://forms.gle/GBAQdEcK4UjLGizX8';
-const String _kGoogleFormsResponsesHomeUrl = 'https://docs.google.com/forms/u/0/';
 
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -223,7 +222,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       'Retours Test Privé (Form)',
                       Icons.assignment_turned_in_rounded,
                       Colors.indigo.shade700,
-                      () => openExternalUrl(_kGoogleFormsResponsesHomeUrl),
+                      () => context.go('/feedback'),
                     ),
                   ],
                 ),
@@ -425,9 +424,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             runSpacing: 12,
             children: [
               FilledButton.icon(
-                onPressed: () => openExternalUrl(_kGoogleFormsResponsesHomeUrl),
+                onPressed: () => context.go('/feedback'),
                 icon: const Icon(Icons.bar_chart_rounded, size: 18),
-                label: const Text('Voir les réponses (Google Forms)'),
+                label: const Text('Lire les réponses ici'),
                 style: FilledButton.styleFrom(
                   backgroundColor: Colors.indigo.shade700,
                   padding: const EdgeInsets.symmetric(

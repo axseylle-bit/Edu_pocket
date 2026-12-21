@@ -23,6 +23,7 @@ class AdminLayout extends StatelessWidget {
     {'icon': Icons.people_alt_rounded, 'label': 'Utilisateurs & Formules', 'route': '/users'},
     {'icon': Icons.assignment_turned_in_rounded, 'label': 'Bac Blanc', 'route': '/bac-blanc'},
     {'icon': Icons.forum_rounded, 'label': 'Modération Foyer', 'route': '/foyer'},
+    {'icon': Icons.rate_review_rounded, 'label': 'Retours Test Privé', 'route': '/feedback'},
     {'icon': Icons.tune_rounded, 'label': 'Tarifs & Paramètres', 'route': '/settings'},
   ];
 

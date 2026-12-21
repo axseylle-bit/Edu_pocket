@@ -7,6 +7,7 @@ import '../../screens/bac_blanc/admin_bac_blanc_screen.dart';
 import '../../screens/courses/admin_courses_screen.dart';
 import '../../screens/courses/admin_documents_screen.dart';
 import '../../screens/dashboard/admin_dashboard_screen.dart';
+import '../../screens/feedback/admin_feedback_screen.dart';
 import '../../screens/foyer/admin_foyer_screen.dart';
 import '../../screens/layout/admin_layout.dart';
 import '../../screens/payments/admin_payments_screen.dart';
@@ -147,6 +148,10 @@ final appRouter = GoRouter(
         GoRoute(
           path: '/foyer',
           builder: (context, state) => const AdminFoyerScreen(),
+        ),
+        GoRoute(
+          path: '/feedback',
+          builder: (context, state) => const AdminFeedbackScreen(),
         ),
         GoRoute(
           path: '/settings',
