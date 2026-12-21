@@ -2,7 +2,7 @@ name: philo_pocket
 description: "EduPocket — Le savoir en poche (Programmes officiels du Gabon & branche solo PhiloPocket)."
 publish_to: 'none'
 
-version: 1.0.3+6
+version: 1.0.3+7
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
