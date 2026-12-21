@@ -528,10 +528,11 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
               const SizedBox(height: 14),
               Text(
                 question.questionText,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   height: 1.4,
+                  color: isDark ? AppColors.textLight : AppColors.textDark,
                 ),
               ),
               const SizedBox(height: 18),
@@ -604,6 +605,16 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                       child: OutlinedButton.icon(
                         onPressed: () =>
                             setState(() => _currentIndex--),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: isDark
+                              ? AppColors.textLight
+                              : AppColors.aristoteViolet,
+                          side: BorderSide(
+                            color: isDark
+                                ? Colors.white54
+                                : AppColors.aristoteViolet,
+                          ),
+                        ),
                         icon: const Icon(Icons.arrow_back_rounded),
                         label: const Text('Précédent'),
                       ),
@@ -683,7 +694,9 @@ class _AdvancedQcmScreenState extends State<AdvancedQcmScreen> {
                         child: Text(
                           'Temps écoulé — copie soumise automatiquement',
                           style: TextStyle(
-                            color: Colors.red.shade700,
+                            color: isDark
+                                ? Colors.red.shade300
+                                : Colors.red.shade700,
                             fontWeight: FontWeight.bold,
                             fontSize: 12.5,
                           ),

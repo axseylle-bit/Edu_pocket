@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/services/orientation_service.dart';
+import '../../core/utils/math_text_formatter.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -129,12 +130,20 @@ class _QuizScreenState extends State<QuizScreen> {
 
     final access = _resolveTierAndAccess(context);
     final isPhilo = _isPhiloQuiz;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('Quiz Terminé !', textAlign: TextAlign.center),
+        title: Text(
+          'Quiz Terminé !',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: isDark ? AppColors.textLight : AppColors.textDark,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -142,7 +151,11 @@ class _QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 16),
             Text(
               'Votre score : $_score / ${questions.length}',
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: isDark ? AppColors.textLight : AppColors.textDark,
+              ),
             ),
             const SizedBox(height: 14),
             Container(
@@ -227,9 +240,12 @@ class _QuizScreenState extends State<QuizScreen> {
               Navigator.pop(context);
               context.push('/orientation');
             },
-            child: const Text(
+            child: Text(
               'Voir mon Bilan',
-              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.lightBlue.shade300 : Colors.blue.shade700,
+              ),
             ),
           ),
           TextButton(
@@ -237,7 +253,13 @@ class _QuizScreenState extends State<QuizScreen> {
               Navigator.pop(context); // Ferme la dialog
               eduNavigateBack(context, fallbackRoute: _quizBackFallback());
             },
-            child: const Text('Terminer'),
+            child: Text(
+              'Terminer',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: isDark ? AppColors.goldSoft : AppColors.primary,
+              ),
+            ),
           ),
         ],
       ),
@@ -400,13 +422,21 @@ class _QuizScreenState extends State<QuizScreen> {
               _quizTitle(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: isDark ? AppColors.textLight : AppColors.textDark,
+              ),
             ),
             Text(
               isPhilo
                   ? 'Question ${_currentQuestionIndex + 1}/${questions.length} • $tierBadge'
                   : 'Question ${_currentQuestionIndex + 1}/${questions.length}',
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.normal),
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.normal,
+                color: isDark ? Colors.white70 : AppColors.textMuted,
+              ),
             ),
           ],
         ),
@@ -425,9 +455,14 @@ class _QuizScreenState extends State<QuizScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        question.questionText,
-                        style: const TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold),
+                        MathTextFormatter.format(question.questionText),
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          height: 1.35,
+                          color:
+                              isDark ? AppColors.textLight : AppColors.textDark,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 32),
@@ -450,9 +485,11 @@ class _QuizScreenState extends State<QuizScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
-                                question.options[index],
+                                MathTextFormatter.format(
+                                    question.options[index]),
                                 style: TextStyle(
                                   fontSize: 16,
+                                  height: 1.35,
                                   color: AppColors.textDark,
                                   fontWeight: _isAnswered &&
                                           (index == question.correctOptionIndex ||
@@ -490,9 +527,13 @@ class _QuizScreenState extends State<QuizScreen> {
                                 ],
                               ),
                               const SizedBox(height: 8),
-                              Text(question.explanation,
-                                  style:
-                                      const TextStyle(color: Colors.black87)),
+                              Text(
+                                MathTextFormatter.format(question.explanation),
+                                style: const TextStyle(
+                                  color: Colors.black87,
+                                  height: 1.4,
+                                ),
+                              ),
                             ],
                           ),
                         ),

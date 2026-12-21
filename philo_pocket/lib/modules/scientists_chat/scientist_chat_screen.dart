@@ -795,9 +795,14 @@ class _ScientistChatScreenState extends ConsumerState<ScientistChatScreen> {
                 onSubmitted: (_) => _sendMessage(),
                 minLines: 1,
                 maxLines: 3,
+                style: const TextStyle(color: AppColors.textDark, fontSize: 14),
+                cursorColor: accent,
                 decoration: InputDecoration(
                   hintText: 'Pose ta question à ${s.name}…',
-                  hintStyle: const TextStyle(fontSize: 13),
+                  hintStyle: const TextStyle(
+                    fontSize: 13,
+                    color: Colors.black45,
+                  ),
                   filled: true,
                   fillColor: const Color(0xFFF4F6FA),
                   contentPadding: const EdgeInsets.symmetric(

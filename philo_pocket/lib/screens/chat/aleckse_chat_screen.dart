@@ -672,10 +672,13 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: isMe ? AppColors.primary : assistantBubbleBg,
-                      border: !isMe && isDark
+                      color: isMe
+                          ? (isDark ? AppColors.primaryLight : AppColors.primary)
+                          : assistantBubbleBg,
+                      border: isDark
                           ? Border.all(
-                              color: Colors.white.withValues(alpha: 0.12),
+                              color: Colors.white
+                                  .withValues(alpha: isMe ? 0.18 : 0.14),
                             )
                           : null,
                       borderRadius: BorderRadius.circular(16).copyWith(
@@ -694,13 +697,17 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
                             messageText,
                             style: const TextStyle(
                               color: Colors.white,
+                              fontSize: 14,
+                              height: 1.45,
                             ),
                           )
                         else
                           MarkdownBody(
                             data: MathTextFormatter.format(messageText),
                             selectable: true,
-                            styleSheet: MarkdownStyleSheet(
+                            styleSheet:
+                                MarkdownStyleSheet.fromTheme(Theme.of(context))
+                                    .copyWith(
                               p: TextStyle(
                                 color: primaryTextColor,
                                 fontSize: 14,

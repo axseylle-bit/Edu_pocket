@@ -2341,6 +2341,9 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
   }
 
   Widget _buildMessageBubble(String text, bool isMe) {
+    final safeText = text.trim().isEmpty
+        ? 'Réponse indisponible. Reformule ta réponse.'
+        : text;
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
@@ -2393,7 +2396,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
             ],
             if (isMe)
               Text(
-                text,
+                safeText,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 14,
@@ -2402,17 +2405,87 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
               )
             else
               MarkdownBody(
-                data: MathTextFormatter.format(text),
+                data: MathTextFormatter.format(safeText),
                 selectable: true,
-                styleSheet: MarkdownStyleSheet(
+                styleSheet:
+                    MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
                   p: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
                     height: 1.45,
                   ),
+                  h1: const TextStyle(
+                    color: Colors.amber,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  h2: const TextStyle(
+                    color: Colors.amber,
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  h3: const TextStyle(
+                    color: Colors.amber,
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  h4: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  h5: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  h6: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.bold,
+                  ),
                   strong: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
+                  ),
+                  em: const TextStyle(
+                    color: Colors.white,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  del: const TextStyle(
+                    color: Colors.white70,
+                    decoration: TextDecoration.lineThrough,
+                  ),
+                  a: const TextStyle(
+                    color: Colors.amber,
+                    decoration: TextDecoration.underline,
+                  ),
+                  blockquote: const TextStyle(
+                    color: Colors.white,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  blockquoteDecoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(8),
+                    border: const Border(
+                      left: BorderSide(color: Colors.amber, width: 3),
+                    ),
+                  ),
+                  code: const TextStyle(
+                    color: Colors.amber,
+                    backgroundColor: Color(0xFF0F172A),
+                    fontFamily: 'monospace',
+                  ),
+                  codeblockDecoration: BoxDecoration(
+                    color: const Color(0xFF0F172A),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  tableHead: const TextStyle(
+                    color: Colors.amber,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  tableBody: const TextStyle(
+                    color: Colors.white,
                   ),
                   listBullet: const TextStyle(color: Colors.amber),
                   horizontalRuleDecoration: const BoxDecoration(

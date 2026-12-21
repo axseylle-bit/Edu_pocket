@@ -15,6 +15,7 @@ class RevisionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(title: const Text('Révisions')),
       body: ListView(
@@ -85,7 +86,7 @@ class RevisionsScreen extends StatelessWidget {
             'Choisissez une notion à réviser',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+                  color: isDark ? AppColors.goldSoft : AppColors.primary,
                 ),
           ),
           const SizedBox(height: 8),

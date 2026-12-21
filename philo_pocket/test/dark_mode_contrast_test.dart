@@ -10,10 +10,15 @@ import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/services/myth_narrator_service.dart';
 import 'package:philo_pocket/core/services/tts_service.dart';
 import 'package:philo_pocket/core/theme/app_theme.dart';
+import 'package:philo_pocket/modules/scientists_chat/scientist_chat_screen.dart';
+import 'package:philo_pocket/modules/scientists_chat/scientists_catalog.dart';
 import 'package:philo_pocket/screens/chat/aleckse_chat_screen.dart';
 import 'package:philo_pocket/screens/chat/philosopher_chat_screen.dart';
+import 'package:philo_pocket/screens/main/revisions_screen.dart';
 import 'package:philo_pocket/screens/quiz/advanced_qcm_screen.dart';
 import 'package:philo_pocket/screens/quiz/quiz_screen.dart';
+import 'package:philo_pocket/screens/revision/rituel_du_soir_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _SilentTtsEngine implements MythTtsEngine {
   @override
@@ -255,6 +260,90 @@ void main() {
 
       final tf = tester.widget<TextField>(find.byType(TextField));
       expect(tf.style?.color, AppColors.textDark);
+    });
+
+    testWidgets(
+        'RituelDuSoirScreen garde des messages Aleckse visibles en mode clair ($label)',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: ThemeData.light(useMaterial3: true),
+            themeMode: ThemeMode.light,
+            home: RituelDuSoirScreen(
+              referenceDate: DateTime(2026, 12, 21, 19, 0),
+              aiSendOverride: (_) async => 'Super, continuons !',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final md = tester.widget<MarkdownBody>(find.byType(MarkdownBody).first);
+      expect(md.styleSheet?.p?.color, Colors.white);
+      expect(md.styleSheet?.em?.color, Colors.white);
+      expect(md.styleSheet?.h1?.color, Colors.amber);
+      expect(md.styleSheet?.h2?.color, Colors.amber);
+      expect(md.styleSheet?.h3?.color, Colors.amber);
+      expect(md.styleSheet?.blockquote?.color, Colors.white);
+    });
+
+    testWidgets(
+        'ScientistChatScreen et RevisionsScreen restent lisibles en mode sombre ($label)',
+        (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final narrator = MythNarratorService(engine: _SilentTtsEngine());
+      addTearDown(narrator.dispose);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            darkTheme: _darkTestTheme(),
+            themeMode: ThemeMode.dark,
+            home: ScientistChatScreen(
+              scientistId: ScientistsCatalog.all.first.id,
+              narratorService: narrator,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      final tf = tester.widget<TextField>(find.byType(TextField));
+      expect(tf.style?.color, AppColors.textDark);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            darkTheme: _darkTestTheme(),
+            themeMode: ThemeMode.dark,
+            home: const RevisionsScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      final heading = tester.widget<Text>(
+        find.text('Choisissez une notion à réviser'),
+      );
+      expect(heading.style?.color, AppColors.goldSoft);
     });
   }
 }
