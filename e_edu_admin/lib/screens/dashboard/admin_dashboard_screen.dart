@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/services/external_link.dart';
+
+const String _kPrivateTestFormUrl = 'https://forms.gle/GBAQdEcK4UjLGizX8';
+const String _kGoogleFormsResponsesHomeUrl = 'https://docs.google.com/forms/u/0/';
 
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -214,11 +219,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       Colors.purple.shade700,
                       () => context.go('/settings'),
                     ),
+                    _buildActionButton(
+                      'Retours Test Privé (Form)',
+                      Icons.assignment_turned_in_rounded,
+                      Colors.indigo.shade700,
+                      () => openExternalUrl(_kGoogleFormsResponsesHomeUrl),
+                    ),
                   ],
                 ),
               ],
             ),
           ),
+          const SizedBox(height: 24),
+          _buildPrivateTestFeedbackCard(context),
           const SizedBox(height: 24),
           Container(
             padding: const EdgeInsets.all(22),
@@ -352,6 +365,117 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildPrivateTestFeedbackCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.indigo.shade100),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.indigo.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.assignment_turned_in_rounded,
+                  color: Colors.indigo.shade700,
+                ),
+              ),
+              const SizedBox(width: 14),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Test Privé — Questionnaire Google Forms',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Accès direct au formulaire partagé aux testeurs et à tes réponses Google Forms.',
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 13.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              FilledButton.icon(
+                onPressed: () => openExternalUrl(_kGoogleFormsResponsesHomeUrl),
+                icon: const Icon(Icons.bar_chart_rounded, size: 18),
+                label: const Text('Voir les réponses (Google Forms)'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.indigo.shade700,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => openExternalUrl(_kPrivateTestFormUrl),
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: const Text('Ouvrir le lien élèves'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.indigo.shade700,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  await Clipboard.setData(
+                    const ClipboardData(text: _kPrivateTestFormUrl),
+                  );
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Lien du questionnaire copié : $_kPrivateTestFormUrl',
+                      ),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.copy_rounded, size: 18),
+                label: const Text('Copier le lien'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.textDark,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
