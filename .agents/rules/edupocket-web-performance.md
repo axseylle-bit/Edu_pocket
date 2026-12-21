@@ -1,19 +1,18 @@
 ---
-description: Garde-fous de performance Web mobile pour EduPocket / PhiloPocket (chargement différé, Service Worker unique, démarrage rapide).
+description: Garde-fous de performance Web mobile pour EduPocket / PhiloPocket (Service Worker unique, démarrage rapide, stabilité des routes).
 ---
 
 # Règles de performance Web mobile (EduPocket / PhiloPocket)
 
-Respecter impérativement ces règles pour toute modification touchant au routeur, aux écrans, au Service Worker, à `index.html` ou au build Web Render :
+Respecter impérativement ces règles pour toute modification touchant au routeur, au Service Worker, à `index.html` ou au build Web Render :
 
-1. **Chargement différé obligatoire dans `app_router.dart`** :
-   - Ne conserver en import direct que les écrans d'entrée (`WelcomeScreen`, `AuthScreen`) et le cœur léger.
-   - Tout nouvel écran ou module (cours, quiz, 3D, PDF, chat, espace enseignant/parent, etc.) doit être importé avec `deferred as` et encapsulé dans `DeferredRouteLoader` (`lib/core/widgets/deferred_route_loader.dart`) afin de ne pas alourdir le `main.dart.js` initial.
-   - Ne jamais ajouter `const` sur les constructeurs ou listes contenant des symboles issus d'une bibliothèque `deferred as`.
+1. **Stabilité des routes avant tout (pas de fragmentation massive en `.part.js`)** :
+   - Ne PAS convertir massivement les routes de `app_router.dart` en `deferred as` : cela provoque une explosion combinatoire de centaines de fichiers `.part.js` qui cassent la navigation sur réseau mobile (Mythes 3D, TP, etc.).
+   - Garder des imports directs dans `app_router.dart` pour garantir une ouverture instantanée et 100 % fiable de tous les modules, y compris hors-ligne.
 
-2. **Service Worker unique et Cache-First des bundles JS** :
+2. **Service Worker unique et Cache-First de `main.dart.js`** :
    - Toujours conserver `--pwa-strategy=none` dans `scripts/render_build_web.sh` pour éviter la régénération de `flutter_service_worker.js` (qui entre en conflit avec `edupocket_sw.js` et bloque le démarrage).
-   - Dans `philo_pocket/web/edupocket_sw.js`, conserver `main.dart.js` et les chunks `*.part.js` en stratégie **Cache-First** (ne jamais les pré-charger dans `APP_SHELL_URLS` à l'installation pour éviter un double téléchargement).
+   - Dans `philo_pocket/web/edupocket_sw.js`, conserver `main.dart.js` en stratégie **Cache-First** (ne jamais le pré-charger dans `APP_SHELL_URLS` à l'installation pour éviter un double téléchargement).
    - Incrémenter le build number dans `philo_pocket/pubspec.yaml` (`version: x.y.z+N`) lors de tout changement Web majeur afin que `version.json` déclenche `CLEAR_CODE_CACHE` chez les utilisateurs existants.
 
 3. **Démarrage Web non bloquant (`web/index.html`)** :

@@ -9,7 +9,7 @@
 //   Cache-First + mise à jour en arrière-plan (Stale-While-Revalidate).
 // - Requêtes API externes (Supabase, IA, etc.) ou non-GET : jamais interceptées.
 
-const CACHE_NAME = 'edupocket-offline-v2';
+const CACHE_NAME = 'edupocket-offline-v3';
 
 // Shell léger uniquement : on ne pré-charge PAS main.dart.js ici pour éviter un double
 // téléchargement pendant l'ouverture initiale de la page d'accueil.
