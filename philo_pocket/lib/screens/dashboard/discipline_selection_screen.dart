@@ -2146,9 +2146,16 @@ class _DisciplineSelectionScreenState
               child: OutlinedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  _pushRoute(isTechnique
-                      ? '/ipn?order=technique'
-                      : '/ipn?order=general');
+                  _pushRoute(
+                    Uri(
+                      path: '/ipn',
+                      queryParameters: {
+                        'discipline': targetDiscipline,
+                        'pole': isTechnique ? 'technique' : targetDiscipline,
+                        'order': isTechnique ? 'technique' : 'general',
+                      },
+                    ).toString(),
+                  );
                 },
                 icon: const Icon(Icons.description_outlined, size: 18),
                 label: const Text(

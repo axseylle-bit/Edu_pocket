@@ -109,8 +109,14 @@ class StudentState {
       !isValidatedTeacher &&
       normalizedRole == 'teacher_pending';
 
-  /// Enseignant non encore validé (visiteur ou candidature en attente).
-  bool get isUnvalidatedTeacher => isTeacherGuest || isTeacherPending;
+  /// Enseignant non encore validé (visiteur, candidature en attente ou rôle générique).
+  bool get isUnvalidatedTeacher =>
+      !hasFullAccess &&
+      !isValidatedTeacher &&
+      (isTeacherGuest ||
+          isTeacherPending ||
+          normalizedRole == 'enseignant' ||
+          normalizedRole == 'professeur');
 
   /// Enseignant Partenaire validé (`teacher_partner` ou `certified_teacher`).
   bool get isTeacherPartner =>
@@ -144,7 +150,12 @@ class StudentState {
     if (!isTeacherPartner) return false;
     final target = (discipline ?? '').trim().toLowerCase();
     final mine = teacherDiscipline.trim().toLowerCase();
-    if (target.isEmpty || mine.isEmpty) return true;
+    if (target.isEmpty) return true;
+    if (mine.isEmpty) {
+      // Sécurité stricte pour PhiloPocket : un enseignant partenaire sans
+      // discipline Philosophie explicite ne peut pas ouvrir les cours Philo.
+      return !target.contains('philo');
+    }
     return mine.contains(target) ||
         target.contains(mine) ||
         (mine.contains('philo') && target.contains('philo')) ||
@@ -152,6 +163,16 @@ class StudentState {
         (mine.contains('fran') && target.contains('fran')) ||
         (mine.contains('phys') && (target == 'pc' || target.contains('phys'))) ||
         (mine.contains('svt') && target.contains('svt'));
+  }
+
+  /// Indique si un compte enseignant doit être verrouillé pour une discipline donnée :
+  /// - tout enseignant non validé (`teacher_guest`, `teacher_pending`, `enseignant`, `professeur`) est verrouillé ;
+  /// - tout enseignant partenaire validé dans une autre discipline (ou sans discipline renseignée) est verrouillé.
+  bool isTeacherLockedFromDiscipline(String? discipline) {
+    if (hasFullAccess || !isAnyTeacherAccount) return false;
+    if (isUnvalidatedTeacher) return true;
+    if (discipline == null || discipline.trim().isEmpty) return false;
+    return !canAccessDisciplineAsTeacher(discipline);
   }
 
   AcademicRank get academicRank => AcademicRank.fromNiveau(niveau);

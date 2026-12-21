@@ -204,105 +204,141 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
           if (!isPole) ...[
             const _SectionLabel('ESPACES DE TRAVAIL'),
             const SizedBox(height: 10),
-            _buildSpaceTile(
-              context,
-              icon: student.isUnvalidatedTeacher
-                  ? Icons.lock_outline_rounded
-                  : Icons.menu_book_rounded,
-              title: 'Espace cours',
-              description: student.isUnvalidatedTeacher
-                  ? kTeacherPartnerLockedMessage
-                  : (hasCourses
-                      ? 'Cours, fiches et notions de ${discipline.title}.'
-                      : hasProgramme
-                          ? 'Programme officiel de ${discipline.title} (cours détaillés en préparation).'
-                          : 'Les cours de ${discipline.title} sont en cours de rédaction.'),
-              status: student.isUnvalidatedTeacher
-                  ? 'Verrouillé'
-                  : (hasCourses
-                      ? 'Disponible'
-                      : (hasProgramme ? 'Programme' : 'En préparation')),
-              onTap: student.isUnvalidatedTeacher
-                  ? () => showTeacherLockedDialog(
-                        context,
-                        featureTitle: 'Cours complets — ${discipline.title}',
-                        isPending: student.isTeacherPending,
-                      )
-                  : ((hasCourses || hasProgramme)
-                      ? () => _openCourses(context, discipline, student)
-                      : null),
-            ),
-            _buildSpaceTile(
-              context,
-              icon: student.isUnvalidatedTeacher
-                  ? Icons.lock_outline_rounded
-                  : Icons.route_rounded,
-              title: 'Espace progression',
-              description: student.isUnvalidatedTeacher
-                  ? kTeacherPartnerLockedMessage
-                  : 'Progression officielle et parcours annuel de ${discipline.title}.',
-              status: student.isUnvalidatedTeacher
-                  ? 'Verrouillé'
-                  : (hasProgression ? 'Disponible' : 'En préparation'),
-              onTap: student.isUnvalidatedTeacher
-                  ? () => showTeacherLockedDialog(
-                        context,
-                        featureTitle: 'Progressions détaillées — ${discipline.title}',
-                        isPending: student.isTeacherPending,
-                      )
-                  : (hasProgression
-                      ? () => context.push(
-                            '/ipn?order=${(isTechnique || discipline.pole == 'technique') ? 'technique' : 'general'}',
-                          )
-                      : null),
-            ),
-            _buildSpaceTile(
-              context,
-              icon: student.isUnvalidatedTeacher
-                  ? Icons.lock_outline_rounded
-                  : Icons.edit_note_rounded,
-              title: 'Espace exercices',
-              description: student.isUnvalidatedTeacher
-                  ? kTeacherPartnerLockedMessage
-                  : 'TD guidés, annales et entraînement progressif.',
-              status: student.isUnvalidatedTeacher
-                  ? 'Verrouillé'
-                  : (discipline.id == 'philo' ? 'Disponible' : 'En préparation'),
-              onTap: student.isUnvalidatedTeacher
-                  ? () => showTeacherLockedDialog(
-                        context,
-                        featureTitle: 'Exercices & Quiz élèves',
-                        isPending: student.isTeacherPending,
-                      )
-                  : (discipline.id == 'philo'
-                      ? () => context.push('/td')
-                      : null),
-            ),
-            _buildSpaceTile(
-              context,
-              icon: student.isUnvalidatedTeacher
-                  ? Icons.lock_outline_rounded
-                  : Icons.folder_copy_outlined,
-              title: 'Espace ressources',
-              description: student.isUnvalidatedTeacher
-                  ? kTeacherPartnerLockedMessage
-                  : (isTechnique
-                      ? 'Dictionnaires techniques normalisés (CEI, SYSCOHADA, ISO-OSI) et guides.'
-                      : 'Documents, supports pédagogiques et ressources de référence.'),
-              status: student.isUnvalidatedTeacher
-                  ? 'Verrouillé'
-                  : (hasResources ? 'Disponible' : 'En préparation'),
-              onTap: student.isUnvalidatedTeacher
-                  ? () => showTeacherLockedDialog(
-                        context,
-                        featureTitle: 'Ressources pédagogiques',
-                        isPending: student.isTeacherPending,
-                      )
-                  : (hasResources
-                      ? () => context.push(
-                            isTechnique ? '/library?cycle=technique' : '/library',
-                          )
-                      : null),
+            Builder(
+              builder: (context) {
+                final isTeacherLocked =
+                    student.isTeacherLockedFromDiscipline(discipline.id);
+                final isDiffDisc =
+                    isTeacherLocked && !student.isUnvalidatedTeacher;
+                final isPhiloProgression = discipline.id == 'philo';
+                final ipnUri = Uri(
+                  path: '/ipn',
+                  queryParameters: {
+                    'discipline': discipline.id,
+                    'pole': (isTechnique || discipline.pole == 'technique')
+                        ? 'technique'
+                        : discipline.pole,
+                    'order': (isTechnique || discipline.pole == 'technique')
+                        ? 'technique'
+                        : 'general',
+                  },
+                ).toString();
+                return Column(
+                  children: [
+                    _buildSpaceTile(
+                      context,
+                      icon: isTeacherLocked
+                          ? Icons.lock_outline_rounded
+                          : Icons.menu_book_rounded,
+                      title: 'Espace cours',
+                      description: isTeacherLocked
+                          ? kTeacherPartnerLockedMessage
+                          : (hasCourses
+                              ? 'Cours, fiches et notions de ${discipline.title}.'
+                              : hasProgramme
+                                  ? 'Programme officiel de ${discipline.title} (cours détaillés en préparation).'
+                                  : 'Les cours de ${discipline.title} sont en cours de rédaction.'),
+                      status: isTeacherLocked
+                          ? 'Verrouillé'
+                          : (hasCourses
+                              ? 'Disponible'
+                              : (hasProgramme ? 'Programme' : 'En préparation')),
+                      onTap: isTeacherLocked
+                          ? () => showTeacherLockedDialog(
+                                context,
+                                featureTitle: 'Cours complets — ${discipline.title}',
+                                isPending: student.isTeacherPending,
+                                isDifferentDiscipline: isDiffDisc,
+                                teacherDiscipline: student.teacherDiscipline,
+                              )
+                          : ((hasCourses || hasProgramme)
+                              ? () => _openCourses(context, discipline, student)
+                              : null),
+                    ),
+                    _buildSpaceTile(
+                      context,
+                      icon: (isTeacherLocked && !isPhiloProgression)
+                          ? Icons.lock_outline_rounded
+                          : Icons.route_rounded,
+                      title: 'Espace progression',
+                      description: (isTeacherLocked && !isPhiloProgression)
+                          ? kTeacherPartnerLockedMessage
+                          : 'Progression officielle et parcours annuel de ${discipline.title}.',
+                      status: (isTeacherLocked && !isPhiloProgression)
+                          ? 'Verrouillé'
+                          : (hasProgression ? 'Disponible' : 'En préparation'),
+                      onTap: (isTeacherLocked && !isPhiloProgression)
+                          ? () => showTeacherLockedDialog(
+                                context,
+                                featureTitle:
+                                    'Progressions détaillées — ${discipline.title}',
+                                isPending: student.isTeacherPending,
+                                isDifferentDiscipline: isDiffDisc,
+                                teacherDiscipline: student.teacherDiscipline,
+                              )
+                          : (hasProgression
+                              ? () => context.push(ipnUri)
+                              : null),
+                    ),
+                    _buildSpaceTile(
+                      context,
+                      icon: isTeacherLocked
+                          ? Icons.lock_outline_rounded
+                          : Icons.edit_note_rounded,
+                      title: 'Espace exercices',
+                      description: isTeacherLocked
+                          ? kTeacherPartnerLockedMessage
+                          : 'TD guidés, annales et entraînement progressif.',
+                      status: isTeacherLocked
+                          ? 'Verrouillé'
+                          : (discipline.id == 'philo'
+                              ? 'Disponible'
+                              : 'En préparation'),
+                      onTap: isTeacherLocked
+                          ? () => showTeacherLockedDialog(
+                                context,
+                                featureTitle: 'Exercices & Quiz élèves',
+                                isPending: student.isTeacherPending,
+                                isDifferentDiscipline: isDiffDisc,
+                                teacherDiscipline: student.teacherDiscipline,
+                              )
+                          : (discipline.id == 'philo'
+                              ? () => context.push('/td')
+                              : null),
+                    ),
+                    _buildSpaceTile(
+                      context,
+                      icon: isTeacherLocked
+                          ? Icons.lock_outline_rounded
+                          : Icons.folder_copy_outlined,
+                      title: 'Espace ressources',
+                      description: isTeacherLocked
+                          ? kTeacherPartnerLockedMessage
+                          : (isTechnique
+                              ? 'Dictionnaires techniques normalisés (CEI, SYSCOHADA, ISO-OSI) et guides.'
+                              : 'Documents, supports pédagogiques et ressources de référence.'),
+                      status: isTeacherLocked
+                          ? 'Verrouillé'
+                          : (hasResources ? 'Disponible' : 'En préparation'),
+                      onTap: isTeacherLocked
+                          ? () => showTeacherLockedDialog(
+                                context,
+                                featureTitle: 'Ressources pédagogiques',
+                                isPending: student.isTeacherPending,
+                                isDifferentDiscipline: isDiffDisc,
+                                teacherDiscipline: student.teacherDiscipline,
+                              )
+                          : (hasResources
+                              ? () => context.push(
+                                    isTechnique
+                                        ? '/library?cycle=technique'
+                                        : '/library',
+                                  )
+                              : null),
+                    ),
+                  ],
+                );
+              },
             ),
           ],
         ],

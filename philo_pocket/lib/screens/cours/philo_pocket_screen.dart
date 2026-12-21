@@ -9,6 +9,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/models/student_level.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 import '../dashboard/widgets/campus_status_widgets.dart';
 
@@ -22,6 +23,18 @@ class PhiloPocketScreen extends ConsumerWidget {
     final StudentState studentState =
         overrideStudentState ?? ref.watch(studentProvider);
     final tier = studentState.effectiveTier;
+    final bool isTeacherLocked =
+        studentState.isTeacherLockedFromDiscipline('philo');
+    final bool isDifferentDiscipline =
+        isTeacherLocked && !studentState.isUnvalidatedTeacher;
+
+    void openLockedDialog(String featureTitle) => showTeacherLockedDialog(
+          context,
+          featureTitle: featureTitle,
+          isPending: studentState.isTeacherPending,
+          isDifferentDiscipline: isDifferentDiscipline,
+          teacherDiscipline: studentState.teacherDiscipline,
+        );
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -48,6 +61,38 @@ class PhiloPocketScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+              if (studentState.isUnvalidatedTeacher)
+                TeacherGuestStatusBanner(studentState: studentState)
+              else if (isTeacherLocked)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 14),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFFBEB),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFFF59E0B)),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.lock_outline_rounded,
+                          color: Color(0xFFB45309), size: 20),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Vitrine PhiloPocket en lecture seule : votre compte Enseignant Partenaire est habilité${studentState.teacherDiscipline.trim().isNotEmpty ? ' en ${studentState.teacherDiscipline.trim()}' : ''}. Vous pouvez consulter cette vitrine et la progression officielle IPN de Philosophie.',
+                          style: const TextStyle(
+                            fontSize: 12.2,
+                            color: Color(0xFF92400E),
+                            height: 1.4,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
               // Bandeau d'état Campus (PhiloPocket : 3D Primus / TP Elitis)
               CampusHeroHeader(
                 studentState: studentState,
@@ -67,13 +112,23 @@ class PhiloPocketScreen extends ConsumerWidget {
 
               DailyEffortGaugeCard(
                 campus: studentState.campus,
-                onTapCourse: () => context.push('/cours'),
-                onTapQuiz: () => context.push(
-                    '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
-                onTapAleckse: () => context.push('/rituel-du-soir'),
-                onTapTd: () => context.push(
-                  tier.canAccessTD ? '/td' : '/subscription?discipline=philo',
-                ),
+                onTapCourse: isTeacherLocked
+                    ? () => openLockedDialog('Cours complets de Philosophie')
+                    : () => context.push('/cours?discipline=philo&pole=philo'),
+                onTapQuiz: isTeacherLocked
+                    ? () => openLockedDialog('Quiz de Philosophie')
+                    : () => context.push(
+                        '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
+                onTapAleckse: isTeacherLocked
+                    ? () => openLockedDialog('Rituel du soir & ALECKSE')
+                    : () => context.push('/rituel-du-soir'),
+                onTapTd: isTeacherLocked
+                    ? () => openLockedDialog('Travaux Dirigés (TD)')
+                    : () => context.push(
+                          tier.canAccessTD
+                              ? '/td'
+                              : '/subscription?discipline=philo',
+                        ),
               ),
 
               const SizedBox(height: 24),
@@ -100,7 +155,13 @@ class PhiloPocketScreen extends ConsumerWidget {
               const SizedBox(height: 18),
 
               // Bento Box structuré en 3 strates
-              _buildBentoBox(context, tier, studentState)
+              _buildBentoBox(
+                context,
+                tier,
+                studentState,
+                isTeacherLocked: isTeacherLocked,
+                isDifferentDiscipline: isDifferentDiscipline,
+              )
                   .animate()
                   .fade(delay: 250.ms)
                   .scale(begin: const Offset(0.97, 0.97)),
@@ -114,10 +175,23 @@ class PhiloPocketScreen extends ConsumerWidget {
   }
 
   Widget _buildBentoBox(
-      BuildContext context, SubscriptionTier tier, StudentState studentState) {
+    BuildContext context,
+    SubscriptionTier tier,
+    StudentState studentState, {
+    bool isTeacherLocked = false,
+    bool isDifferentDiscipline = false,
+  }) {
     final nivLower = studentState.niveau.toLowerCase();
     final philoNiveau =
         (nivLower.contains('1') || nivLower.contains('prem')) ? '1ère' : 'Tle';
+
+    void openLockedDialog(String featureTitle) => showTeacherLockedDialog(
+          context,
+          featureTitle: featureTitle,
+          isPending: studentState.isTeacherPending,
+          isDifferentDiscipline: isDifferentDiscipline,
+          teacherDiscipline: studentState.teacherDiscipline,
+        );
 
     final String aleckseSubtitle = switch (tier) {
       SubscriptionTier.confort => 'Professeure IA · Accès avancé (150 req/j)',
@@ -136,10 +210,10 @@ class PhiloPocketScreen extends ConsumerWidget {
         _buildCompactStripCard(
           context,
           title: 'Documents Officiels IPN',
-          subtitle: 'Programmes, progressions, méthodologies et grilles d’évaluation',
+          subtitle: 'Programmes, progressions, méthodologies et grilles de Philosophie',
           tag: 'IPN',
           accentColor: AppColors.ipnCrimson,
-          onTap: () => context.push('/ipn'),
+          onTap: () => context.push('/ipn?discipline=philo&pole=philo'),
         ),
         const SizedBox(height: 20),
 
@@ -155,13 +229,19 @@ class PhiloPocketScreen extends ConsumerWidget {
               child: _buildBentoCard(
                 context,
                 title: 'Mes cours',
-                subtitle: 'Cours simples · Classe ($philoNiveau)',
+                subtitle: isTeacherLocked
+                    ? kTeacherPartnerLockedMessage
+                    : 'Cours simples · Classe ($philoNiveau)',
                 icon: Icons.menu_book_rounded,
                 color: AppColors.primary,
                 gradient: AppColors.primaryGradient,
                 borderColor: AppColors.secondary.withValues(alpha: 0.65),
                 topBadge: 'Socrate · Gratuit',
                 height: 156,
+                isLocked: isTeacherLocked,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('Cours complets de Philosophie')
+                    : null,
                 onTap: () => context.push(
                     '/cours?discipline=philo&pole=philo&niveau=$philoNiveau'),
               ),
@@ -172,7 +252,9 @@ class PhiloPocketScreen extends ConsumerWidget {
               child: _buildBentoCard(
                 context,
                 title: 'Quiz',
-                subtitle: '${tier.philoQuizQuestionCount} Q / notion',
+                subtitle: isTeacherLocked
+                    ? 'Verrouillé'
+                    : '${tier.philoQuizQuestionCount} Q / notion',
                 icon: Icons.quiz_rounded,
                 color: Colors.white,
                 textColor: AppColors.textDark,
@@ -180,6 +262,10 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderColor: AppColors.accent.withValues(alpha: 0.55),
                 borderWidth: 1.5,
                 height: 156,
+                isLocked: isTeacherLocked,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('Quiz de Philosophie')
+                    : null,
                 onTap: () => context.push(
                     '/quiz?notion=Genèse de la philosophie : du mythe à la rationalité'),
               ),
@@ -192,7 +278,8 @@ class PhiloPocketScreen extends ConsumerWidget {
           child: _buildBentoCard(
             context,
             title: 'ALECKSE',
-            subtitle: aleckseSubtitle,
+            subtitle:
+                isTeacherLocked ? kTeacherPartnerLockedMessage : aleckseSubtitle,
             icon: Icons.smart_toy_rounded,
             customIcon: const AleckseMiniAvatar(
               size: 46,
@@ -210,7 +297,11 @@ class PhiloPocketScreen extends ConsumerWidget {
                 ? 'Accès limité'
                 : (tier == SubscriptionTier.essentiel ? 'Élargi' : 'Avancé'),
             height: 136,
-            onTap: () => context.push('/chat'),
+            isLocked: isTeacherLocked,
+            onLockedTap: isTeacherLocked
+                ? () => openLockedDialog('ALECKSE (Professeure IA)')
+                : null,
+            onTap: () => context.push('/chat?discipline=philo'),
           ),
         ),
         const SizedBox(height: 20),
@@ -236,7 +327,10 @@ class PhiloPocketScreen extends ConsumerWidget {
                 topBadge: 'Platon',
                 watermarkText: '“',
                 height: 146,
-                isLocked: !tier.canAccessCitations,
+                isLocked: isTeacherLocked || !tier.canAccessCitations,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('Citations choisies')
+                    : null,
                 onTap: () => context.push('/citations'),
               ),
             ),
@@ -252,7 +346,10 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderColor: AppColors.secondary.withValues(alpha: 0.35),
                 topBadge: 'Platon',
                 height: 146,
-                isLocked: !tier.canAccessTD,
+                isLocked: isTeacherLocked || !tier.canAccessTD,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('TD guidés')
+                    : null,
                 onTap: () => context.push('/td'),
               ),
             ),
@@ -275,7 +372,10 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderWidth: 1.4,
                 topBadge: 'Platon',
                 height: 142,
-                isLocked: !tier.canAccessFlashcards,
+                isLocked: isTeacherLocked || !tier.canAccessFlashcards,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('Flashcards')
+                    : null,
                 onTap: () => context.push(
                   '/flashcards?niveau=$philoNiveau',
                 ),
@@ -296,7 +396,10 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderWidth: 1.4,
                 topBadge: 'Platon',
                 height: 142,
-                isLocked: !tier.canAccessParentReport,
+                isLocked: isTeacherLocked || !tier.canAccessParentReport,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('Bulletin parents')
+                    : null,
                 onTap: () => _showWeeklyParentReportSheet(context, studentState),
               ),
             ),
@@ -327,7 +430,10 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderColor: AppColors.secondary.withValues(alpha: 0.45),
                 topBadge: 'Aristote',
                 height: 144,
-                isLocked: !tier.canAccessTP,
+                isLocked: isTeacherLocked || !tier.canAccessTP,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('Mythes 3D')
+                    : null,
                 onTap: () => context.push('/myths-3d'),
               ),
             ),
@@ -348,14 +454,24 @@ class PhiloPocketScreen extends ConsumerWidget {
                 borderColor: const Color(0xFF5EEAD4).withValues(alpha: 0.35),
                 topBadge: 'Aristote',
                 height: 144,
-                isLocked: !tier.canAccessTP,
+                isLocked: isTeacherLocked || !tier.canAccessTP,
+                onLockedTap: isTeacherLocked
+                    ? () => openLockedDialog('TP & Labo Philo-Sciences')
+                    : null,
                 onTap: () => context.push('/tp'),
               ),
             ),
           ],
         ),
         const SizedBox(height: 12),
-        _buildAgoraFeaturedBanner(context, tier),
+        _buildAgoraFeaturedBanner(
+          context,
+          tier,
+          isTeacherLocked: isTeacherLocked,
+          onTeacherLockedTap: isTeacherLocked
+              ? () => openLockedDialog('Chat des Philosophes · L’Agora')
+              : null,
+        ),
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
@@ -370,7 +486,10 @@ class PhiloPocketScreen extends ConsumerWidget {
             borderColor: AppColors.secondary.withValues(alpha: 0.5),
             topBadge: 'Aristote',
             height: 132,
-            isLocked: !tier.canAccessOfflineMode,
+            isLocked: isTeacherLocked || !tier.canAccessOfflineMode,
+            onLockedTap: isTeacherLocked
+                ? () => openLockedDialog('Mode hors-ligne')
+                : null,
             onTap: () =>
                 _showOfflineModeSheet(context, studentState, philoNiveau),
           ),
@@ -399,7 +518,10 @@ class PhiloPocketScreen extends ConsumerWidget {
             borderColor: AppColors.secondary.withValues(alpha: 0.55),
             topBadge: 'Pass Bac Blanc',
             height: 136,
-            isLocked: false,
+            isLocked: isTeacherLocked,
+            onLockedTap: isTeacherLocked
+                ? () => openLockedDialog('Bac blanc IA')
+                : null,
             onTap: () => context.push('/bac-blanc'),
           ),
         ),
@@ -499,8 +621,12 @@ class PhiloPocketScreen extends ConsumerWidget {
   }
 
   Widget _buildAgoraFeaturedBanner(
-      BuildContext context, SubscriptionTier tier) {
-    final isLocked = !tier.canAccessPhilosopherChat;
+    BuildContext context,
+    SubscriptionTier tier, {
+    bool isTeacherLocked = false,
+    VoidCallback? onTeacherLockedTap,
+  }) {
+    final isLocked = isTeacherLocked || !tier.canAccessPhilosopherChat;
     return Container(
       decoration: BoxDecoration(
         gradient: AppColors.flagshipGradient,
@@ -521,7 +647,9 @@ class PhiloPocketScreen extends ConsumerWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
-          onTap: () => context.push('/philosophes'),
+          onTap: isTeacherLocked
+              ? onTeacherLockedTap
+              : () => context.push('/philosophes'),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -629,6 +757,7 @@ class PhiloPocketScreen extends ConsumerWidget {
     String? topBadge,
     String? watermarkText,
     bool isLocked = false,
+    VoidCallback? onLockedTap,
   }) {
     final effectiveIconColor = iconAccentColor ?? textColor;
     final iconBgColor = iconAccentColor != null
@@ -659,7 +788,8 @@ class PhiloPocketScreen extends ConsumerWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: isLocked
-                ? () => context.push('/subscription?discipline=philo')
+                ? (onLockedTap ??
+                    () => context.push('/subscription?discipline=philo'))
                 : onTap,
             child: Stack(
               children: [

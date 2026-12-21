@@ -17,7 +17,15 @@ Future<void> showTeacherLockedDialog(
   BuildContext context, {
   String? featureTitle,
   bool isPending = false,
+  bool isDifferentDiscipline = false,
+  String? teacherDiscipline,
 }) {
+  final explanation = isDifferentDiscipline
+      ? 'Votre compte Enseignant Partenaire est validé${(teacherDiscipline != null && teacherDiscipline.trim().isNotEmpty) ? ' pour la discipline « ${teacherDiscipline.trim()} »' : ''}. Pour les autres disciplines comme PhiloPocket, vous pouvez consulter la vitrine et la progression officielle IPN de Philosophie.'
+      : (isPending
+          ? 'Votre candidature Enseignant Partenaire est actuellement en attente de validation par l\'équipe EduPocket. Vous pouvez consulter la vitrine et la progression officielle IPN de Philosophie en attendant la validation.'
+          : 'En mode enseignant, vous pouvez consulter la vitrine ainsi que la progression officielle IPN de Philosophie. Les cours complets, quiz, TD et outils élèves restent verrouillés jusqu\'à validation de votre statut Enseignant Partenaire.');
+
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -58,7 +66,9 @@ Future<void> showTeacherLockedDialog(
               border: Border.all(color: TeacherOnboardingPalette.powderPink),
             ),
             child: Text(
-              kTeacherPartnerLockedMessage,
+              isDifferentDiscipline
+                  ? 'Accès limité à votre discipline validée'
+                  : kTeacherPartnerLockedMessage,
               style: TeacherOnboardingPalette.bodyStyle(
                 size: 13.5,
                 weight: FontWeight.w700,
@@ -67,9 +77,7 @@ Future<void> showTeacherLockedDialog(
           ),
           const SizedBox(height: 12),
           Text(
-            isPending
-                ? 'Votre candidature Enseignant Partenaire est actuellement en attente de validation par l\'équipe EduPocket. Les progressions détaillées, cours complets et outils de votre discipline seront automatiquement débloqués dès validation.'
-                : 'En mode visiteur, vous pouvez explorer la vitrine (classes, séries et matières) en lecture seule. Déposez votre candidature pour débloquer les progressions détaillées, les cours complets et les outils liés à votre discipline.',
+            explanation,
             style: TeacherOnboardingPalette.bodyStyle(
               size: 13,
               color: TeacherOnboardingPalette.mutedText,
@@ -83,30 +91,31 @@ Future<void> showTeacherLockedDialog(
           onPressed: () => Navigator.of(ctx).pop(),
           child: const Text('Fermer'),
         ),
-        ElevatedButton.icon(
-          onPressed: () {
-            Navigator.of(ctx).pop();
-            context.push('/teacher-onboarding');
-          },
-          icon: Icon(
-            isPending
-                ? Icons.hourglass_top_rounded
-                : Icons.workspace_premium_rounded,
-            size: 18,
-          ),
-          label: Text(
-            isPending
-                ? 'Suivre ma candidature'
-                : 'Postuler comme Enseignant Partenaire',
-          ),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: TeacherOnboardingPalette.midnightBlue,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+        if (!isDifferentDiscipline)
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              context.push('/teacher-onboarding');
+            },
+            icon: Icon(
+              isPending
+                  ? Icons.hourglass_top_rounded
+                  : Icons.workspace_premium_rounded,
+              size: 18,
+            ),
+            label: Text(
+              isPending
+                  ? 'Suivre ma candidature'
+                  : 'Postuler comme Enseignant Partenaire',
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: TeacherOnboardingPalette.midnightBlue,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
           ),
-        ),
       ],
     ),
   );
@@ -238,26 +247,34 @@ class TeacherGuestStatusBanner extends StatelessWidget {
 }
 
 /// Garde-fou de route qui bloque les écrans détaillés (progressions, cours
-/// complets, quiz, outils d'édition) pour `teacher_guest` et `teacher_pending`.
-/// Laisse passer les élèves, parents, admins et `teacher_partner`.
+/// complets, quiz, outils d'édition) pour les enseignants non validés et les
+/// enseignants validés dans une autre discipline que [discipline].
+/// Laisse passer les élèves, parents, admins et `teacher_partner` de la discipline.
 class TeacherValidatedAccessGate extends ConsumerWidget {
   final String featureTitle;
+  final String? discipline;
   final Widget child;
 
   const TeacherValidatedAccessGate({
     super.key,
     required this.featureTitle,
+    this.discipline,
     required this.child,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final studentState = ref.watch(studentProvider);
-    if (!studentState.isUnvalidatedTeacher) {
+    final isLocked = discipline != null
+        ? studentState.isTeacherLockedFromDiscipline(discipline)
+        : studentState.isUnvalidatedTeacher;
+    if (!isLocked) {
       return child;
     }
 
     final isPending = studentState.isTeacherPending;
+    final isDifferentDiscipline =
+        !studentState.isUnvalidatedTeacher && studentState.isTeacherPartner;
 
     return Scaffold(
       backgroundColor: TeacherOnboardingPalette.background,
@@ -299,15 +316,19 @@ class TeacherValidatedAccessGate extends ConsumerWidget {
                     ),
                     const SizedBox(height: 18),
                     Text(
-                      kTeacherPartnerLockedMessage,
+                      isDifferentDiscipline
+                          ? 'Accès limité à votre discipline validée'
+                          : kTeacherPartnerLockedMessage,
                       textAlign: TextAlign.center,
                       style: TeacherOnboardingPalette.titleStyle(size: 18),
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      isPending
-                          ? 'Votre candidature est en cours de validation par l\'équipe EduPocket. Dès approbation, les progressions, cours et outils de votre discipline seront débloqués.'
-                          : 'Votre compte est actuellement en mode visiteur enseignant (lecture seule sur la vitrine). Postulez pour débloquer « $featureTitle » et recevoir votre Carte Enseignant Partenaire EduPocket.',
+                      isDifferentDiscipline
+                          ? 'Votre compte Enseignant Partenaire est habilité${studentState.teacherDiscipline.trim().isNotEmpty ? ' en « ${studentState.teacherDiscipline.trim()} »' : ''}. Vous pouvez consulter la vitrine PhiloPocket et la progression officielle IPN de Philosophie, mais « $featureTitle » reste verrouillé.'
+                          : (isPending
+                              ? 'Votre candidature est en cours de validation par l\'équipe EduPocket. Vous pouvez consulter la vitrine PhiloPocket et la progression officielle IPN de Philosophie en attendant.'
+                              : 'Votre compte est actuellement en mode visiteur enseignant (vitrine + progression officielle IPN de Philosophie uniquement). Postulez pour débloquer « $featureTitle » et recevoir votre Carte Enseignant Partenaire EduPocket.'),
                       textAlign: TextAlign.center,
                       style: TeacherOnboardingPalette.bodyStyle(
                         size: 13.5,
@@ -316,32 +337,34 @@ class TeacherValidatedAccessGate extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 22),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton.icon(
-                        onPressed: () => context.push('/teacher-onboarding'),
-                        icon: Icon(
-                          isPending
-                              ? Icons.fact_check_outlined
-                              : Icons.workspace_premium_rounded,
-                        ),
-                        label: Text(
-                          isPending
-                              ? 'Suivre ma candidature'
-                              : 'Postuler comme Enseignant Partenaire',
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              TeacherOnboardingPalette.midnightBlue,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                    if (!isDifferentDiscipline) ...[
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () => context.push('/teacher-onboarding'),
+                          icon: Icon(
+                            isPending
+                                ? Icons.fact_check_outlined
+                                : Icons.workspace_premium_rounded,
+                          ),
+                          label: Text(
+                            isPending
+                                ? 'Suivre ma candidature'
+                                : 'Postuler comme Enseignant Partenaire',
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                TeacherOnboardingPalette.midnightBlue,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
+                      const SizedBox(height: 10),
+                    ],
                     TextButton(
                       onPressed: () => context.go('/hub?view=disciplines'),
                       child: const Text('Retour à la vitrine des disciplines'),

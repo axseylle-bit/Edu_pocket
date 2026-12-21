@@ -285,7 +285,11 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/rituel-du-soir',
-      builder: (context, state) => const RituelDuSoirScreen(),
+      builder: (context, state) => const TeacherValidatedAccessGate(
+        featureTitle: 'Rituel du soir — Philosophie',
+        discipline: 'philo',
+        child: RituelDuSoirScreen(),
+      ),
     ),
     GoRoute(
       path: '/orientation',
@@ -418,10 +422,14 @@ final GoRouter appRouter = GoRouter(
         final discipline = state.uri.queryParameters['discipline'];
         final niveau = state.uri.queryParameters['niveau'];
         final pole = state.uri.queryParameters['pole'];
-        return CoursScreen(
-          initialDiscipline: discipline,
-          initialNiveau: niveau,
-          initialPole: pole,
+        return TeacherValidatedAccessGate(
+          featureTitle: 'Cours complets',
+          discipline: discipline ?? pole,
+          child: CoursScreen(
+            initialDiscipline: discipline,
+            initialNiveau: niveau,
+            initialPole: pole,
+          ),
         );
       },
     ),
@@ -444,6 +452,7 @@ final GoRouter appRouter = GoRouter(
         final serie = state.uri.queryParameters['serie'];
         return TeacherValidatedAccessGate(
           featureTitle: 'Cours complet — $notion',
+          discipline: discipline,
           child: CourseViewerScreen(
             notion: notion,
             discipline: discipline,
@@ -458,45 +467,61 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final notion = state.uri.queryParameters['notion'] ?? 'Notion';
         final mythId = state.uri.queryParameters['id'];
-        return TierAccessGate(
-          minimumTier: SubscriptionTier.confort,
+        return TeacherValidatedAccessGate(
           featureTitle: 'Théâtre des Mythes 3D',
-          description:
-              'Les animations immersives des grands mythes philosophiques en 3D sont réservées à la formule Aristote (Confort).',
-          child: Myth3DViewerScreen(notion: notion, mythId: mythId),
+          discipline: 'philo',
+          child: TierAccessGate(
+            minimumTier: SubscriptionTier.confort,
+            featureTitle: 'Théâtre des Mythes 3D',
+            description:
+                'Les animations immersives des grands mythes philosophiques en 3D sont réservées à la formule Aristote (Confort).',
+            child: Myth3DViewerScreen(notion: notion, mythId: mythId),
+          ),
         );
       },
     ),
     GoRoute(
       path: '/myths-3d',
-      builder: (context, state) => const TierAccessGate(
-        minimumTier: SubscriptionTier.confort,
+      builder: (context, state) => const TeacherValidatedAccessGate(
         featureTitle: 'Théâtre des Mythes 3D',
-        description:
-            'Le catalogue complet des mythes philosophiques interactifs en 3D est réservé à la formule Aristote (Confort).',
-        child: Myths3DHubScreen(),
+        discipline: 'philo',
+        child: TierAccessGate(
+          minimumTier: SubscriptionTier.confort,
+          featureTitle: 'Théâtre des Mythes 3D',
+          description:
+              'Le catalogue complet des mythes philosophiques interactifs en 3D est réservé à la formule Aristote (Confort).',
+          child: Myths3DHubScreen(),
+        ),
       ),
     ),
     GoRoute(
       path: '/projets-philo',
-      builder: (context, state) => const TierAccessGate(
-        minimumTier: SubscriptionTier.confort,
+      builder: (context, state) => const TeacherValidatedAccessGate(
         featureTitle: 'Labo Philo-Sciences',
-        description:
-            'Les TP maquettes et ateliers pratiques de Terminale sont réservés à la formule Aristote (Confort).',
-        child: PhiloProjectsScreen(),
+        discipline: 'philo',
+        child: TierAccessGate(
+          minimumTier: SubscriptionTier.confort,
+          featureTitle: 'Labo Philo-Sciences',
+          description:
+              'Les TP maquettes et ateliers pratiques de Terminale sont réservés à la formule Aristote (Confort).',
+          child: PhiloProjectsScreen(),
+        ),
       ),
     ),
     GoRoute(
       path: '/projet-philo',
       builder: (context, state) {
         final projectId = state.uri.queryParameters['id'] ?? '';
-        return TierAccessGate(
-          minimumTier: SubscriptionTier.confort,
+        return TeacherValidatedAccessGate(
           featureTitle: 'Labo Philo-Sciences',
-          description:
-              'Les fiches détaillées et maquettes 3D des TP sont réservées à la formule Aristote (Confort).',
-          child: PhiloProjectDetailScreen(projectId: projectId),
+          discipline: 'philo',
+          child: TierAccessGate(
+            minimumTier: SubscriptionTier.confort,
+            featureTitle: 'Labo Philo-Sciences',
+            description:
+                'Les fiches détaillées et maquettes 3D des TP sont réservées à la formule Aristote (Confort).',
+            child: PhiloProjectDetailScreen(projectId: projectId),
+          ),
         );
       },
     ),
@@ -507,6 +532,7 @@ final GoRouter appRouter = GoRouter(
         final discipline = state.uri.queryParameters['discipline'];
         return TeacherValidatedAccessGate(
           featureTitle: 'Quiz élèves',
+          discipline: discipline ?? 'philo',
           child: QuizScreen(notion: notion, discipline: discipline),
         );
       },
@@ -518,6 +544,7 @@ final GoRouter appRouter = GoRouter(
         final niveau = state.uri.queryParameters['niveau'];
         return TeacherValidatedAccessGate(
           featureTitle: 'Flashcards',
+          discipline: 'philo',
           child: FlashcardsScreen(notion: notion, niveau: niveau),
         );
       },
@@ -528,6 +555,7 @@ final GoRouter appRouter = GoRouter(
         final notion = state.uri.queryParameters['notion'] ?? 'Philosophie';
         return TeacherValidatedAccessGate(
           featureTitle: 'QCM Approfondi',
+          discipline: 'philo',
           child: AdvancedQcmScreen(notion: notion),
         );
       },
@@ -538,6 +566,7 @@ final GoRouter appRouter = GoRouter(
         final notion = state.uri.queryParameters['notion'];
         return TeacherValidatedAccessGate(
           featureTitle: 'Travaux Dirigés (TD)',
+          discipline: 'philo',
           child: TierAccessGate(
             minimumTier: SubscriptionTier.essentiel,
             featureTitle: 'Travaux Dirigés (TD)',
@@ -552,17 +581,22 @@ final GoRouter appRouter = GoRouter(
       path: '/tp',
       builder: (context, state) => const TeacherValidatedAccessGate(
         featureTitle: 'Travaux Pratiques (TP)',
+        discipline: 'philo',
         child: TpScreen(),
       ),
     ),
     GoRoute(
       path: '/citations',
-      builder: (context, state) => const TierAccessGate(
-        minimumTier: SubscriptionTier.essentiel,
+      builder: (context, state) => const TeacherValidatedAccessGate(
         featureTitle: 'Répertoire des Citations',
-        description:
-            'Le répertoire commenté des citations officielles de Terminale est accessible dès la formule Platon (Essentiel).',
-        child: CitationsScreen(),
+        discipline: 'philo',
+        child: TierAccessGate(
+          minimumTier: SubscriptionTier.essentiel,
+          featureTitle: 'Répertoire des Citations',
+          description:
+              'Le répertoire commenté des citations officielles de Terminale est accessible dès la formule Platon (Essentiel).',
+          child: CitationsScreen(),
+        ),
       ),
     ),
     GoRoute(
@@ -600,12 +634,27 @@ final GoRouter appRouter = GoRouter(
         final category =
             state.extra as String? ?? state.uri.queryParameters['category'];
         final order = state.uri.queryParameters['order'];
+        final discipline = state.uri.queryParameters['discipline'];
+        final pole = state.uri.queryParameters['pole'];
+        final isPhiloProgression =
+            (discipline?.toLowerCase() == 'philo' ||
+                pole?.toLowerCase() == 'philo' ||
+                (category?.toLowerCase().contains('philo') ?? false));
+        final screen = IpnResourcesScreen(
+          initialCategory: category,
+          initialOrder: order,
+          filterDiscipline: discipline,
+          filterPole: pole,
+        );
+        // La progression officielle IPN de Philosophie reste consultable en
+        // lecture seule par tout enseignant (visiteur, en attente ou partenaire).
+        if (isPhiloProgression) {
+          return screen;
+        }
         return TeacherValidatedAccessGate(
           featureTitle: 'Progressions IPN détaillées',
-          child: IpnResourcesScreen(
-            initialCategory: category,
-            initialOrder: order,
-          ),
+          discipline: discipline ?? pole,
+          child: screen,
         );
       },
     ),
@@ -615,14 +664,19 @@ final GoRouter appRouter = GoRouter(
         final mode = state.uri.queryParameters['mode'];
         final notion = state.uri.queryParameters['notion'];
         final subject = state.uri.queryParameters['subject'];
+        final discipline = state.uri.queryParameters['discipline'];
         final type = state.uri.queryParameters['type'];
         final methodologyId = state.uri.queryParameters['methodologyId'];
-        return AleckseChatScreen(
-          mode: mode,
-          notion: notion,
-          subject: subject,
-          type: type,
-          methodologyId: methodologyId,
+        return TeacherValidatedAccessGate(
+          featureTitle: 'ALECKSE (IA)',
+          discipline: discipline,
+          child: AleckseChatScreen(
+            mode: mode,
+            notion: notion,
+            subject: subject,
+            type: type,
+            methodologyId: methodologyId,
+          ),
         );
       },
     ),
@@ -637,9 +691,13 @@ final GoRouter appRouter = GoRouter(
         } else if (rawLevel.contains('t')) {
           parsedLevel = PhilosopherLevel.terminale;
         }
-        return PhilosophersHubScreen(
-          initialNotion: notion,
-          initialLevel: parsedLevel,
+        return TeacherValidatedAccessGate(
+          featureTitle: 'L’Agora des Philosophes',
+          discipline: 'philo',
+          child: PhilosophersHubScreen(
+            initialNotion: notion,
+            initialLevel: parsedLevel,
+          ),
         );
       },
     ),
@@ -648,9 +706,13 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final id = state.uri.queryParameters['id'] ?? 'socrates';
         final notion = state.uri.queryParameters['notion'];
-        return PhilosopherChatScreen(
-          philosopherId: id,
-          notion: notion,
+        return TeacherValidatedAccessGate(
+          featureTitle: 'L’Agora des Philosophes',
+          discipline: 'philo',
+          child: PhilosopherChatScreen(
+            philosopherId: id,
+            notion: notion,
+          ),
         );
       },
     ),

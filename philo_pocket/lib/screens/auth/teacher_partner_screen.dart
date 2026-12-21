@@ -630,10 +630,22 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
 
               const SizedBox(height: 24),
 
-              // =======================================================
-              // FORMULAIRE INTERACTIF DE CANDIDATURE ENSEIGNANT PARTENAIRE
-              // =======================================================
-              Container(
+              // Option alternative discrète (dépôt manuel WhatsApp / Email)
+              if (!_isFormExpanded)
+                Align(
+                  alignment: Alignment.center,
+                  child: TextButton.icon(
+                    onPressed: () => setState(() => _isFormExpanded = true),
+                    icon: const Icon(Icons.support_agent_rounded, size: 18),
+                    label: const Text(
+                      'Besoin d’aide ? Envoyer une fiche manuelle par WhatsApp / Email',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                )
+              else
+                Container(
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFF0F172A), Color(0xFF1E3A8A)],
@@ -670,43 +682,31 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Dépôt de Candidature Enseignant Partenaire',
+                                  'Envoi manuel (WhatsApp / Email)',
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 16.5,
+                                    fontSize: 15.5,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(height: 2),
                                 Text(
-                                  'Transmettez vos informations officielles dès maintenant',
+                                  'Alternative au dossier officiel ci-dessus',
                                   style: TextStyle(color: Colors.white70, fontSize: 11.5),
                                 ),
                               ],
                             ),
                           ),
+                          IconButton(
+                            tooltip: 'Refermer',
+                            onPressed: () => setState(() => _isFormExpanded = false),
+                            icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 16),
 
-                      // Bouton d'ouverture du formulaire ou Formulaire déroulé
-                      if (!_isFormExpanded)
-                        ElevatedButton.icon(
-                          onPressed: () => setState(() => _isFormExpanded = true),
-                          icon: const Icon(Icons.edit_note_rounded, size: 20),
-                          label: const Text(
-                            '📝 Remplir ma Fiche de Candidature',
-                            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.bold),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: const Color(0xFF1E3A8A),
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                          ),
-                        )
-                      else
-                        Form(
+                      Form(
                           key: _formKey,
                           child: Container(
                             padding: const EdgeInsets.all(16),
@@ -1126,7 +1126,7 @@ class _TeacherPartnerScreenState extends State<TeacherPartnerScreen> {
                   if (SupabaseService().isAuthenticated) {
                     context.go('/hub?view=disciplines');
                   } else {
-                    context.go('/auth');
+                    context.go('/auth?redirect=%2Fteacher-guest-setup');
                   }
                 },
                 icon: const Icon(Icons.phone_android_rounded),

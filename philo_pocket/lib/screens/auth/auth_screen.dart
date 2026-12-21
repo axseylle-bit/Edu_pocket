@@ -47,6 +47,10 @@ class _AuthScreenState extends State<AuthScreen> {
 
   bool get _isTeacherOnboardingFlow => _safeRedirect == '/teacher-onboarding';
 
+  bool get _isTeacherAuthFlow =>
+      _safeRedirect == '/teacher-onboarding' ||
+      _safeRedirect == '/teacher-guest-setup';
+
   @override
   void initState() {
     super.initState();
@@ -429,7 +433,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  if (_isTeacherOnboardingFlow) ...[
+                  if (_isTeacherAuthFlow) ...[
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.all(12),
@@ -440,18 +444,20 @@ class _AuthScreenState extends State<AuthScreen> {
                           color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
                         ),
                       ),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.verified_user_rounded,
                             color: Color(0xFF001B2A),
                             size: 20,
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'Parcours Enseignant Partenaire : connectez-vous ou créez votre compte pour accéder directement à votre dossier (Matricule Fonctionnaire ou justificatifs Contractuel / Étranger).',
-                              style: TextStyle(
+                              _isTeacherOnboardingFlow
+                                  ? 'Parcours Enseignant Partenaire : connectez-vous ou créez votre compte pour accéder directement à votre dossier (Matricule Fonctionnaire ou justificatifs Contractuel / Étranger).'
+                                  : 'Parcours Enseignant Partenaire (Mode Visiteur) : créez votre compte ou connectez-vous pour découvrir la vitrine et la progression officielle IPN.',
+                              style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: Color(0xFF001B2A),
@@ -652,55 +658,57 @@ class _AuthScreenState extends State<AuthScreen> {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
-                const SizedBox(height: 24),
-                const Divider(),
-                const SizedBox(height: 12),
-                InkWell(
-                  onTap: () => context.go('/teacher-partner'),
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.amber.shade50,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.amber.shade400, width: 1.5),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.amber.shade200,
-                            shape: BoxShape.circle,
+                if (!_isTeacherAuthFlow) ...[
+                  const SizedBox(height: 24),
+                  const Divider(),
+                  const SizedBox(height: 12),
+                  InkWell(
+                    onTap: () => context.go('/teacher-partner'),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.amber.shade400, width: 1.5),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: Colors.amber.shade200,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.flash_on_rounded, color: Colors.orange, size: 24),
                           ),
-                          child: const Icon(Icons.flash_on_rounded, color: Colors.orange, size: 24),
-                        ),
-                        const SizedBox(width: 14),
-                        const Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '🎓 Espace Enseignant Partenaire',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: Colors.black87,
+                          const SizedBox(width: 14),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '🎓 Espace Enseignant Partenaire',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    color: Colors.black87,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(height: 2),
-                              Text(
-                                'Matricule Fonctionnaire, justificatifs Contractuel / Étranger & signature',
-                                style: TextStyle(fontSize: 11, color: Colors.black54),
-                              ),
-                            ],
+                                SizedBox(height: 2),
+                                Text(
+                                  'Matricule Fonctionnaire, justificatifs Contractuel / Étranger & signature',
+                                  style: TextStyle(fontSize: 11, color: Colors.black54),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Colors.black54),
-                      ],
+                          const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Colors.black54),
+                        ],
+                      ),
                     ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 18),
                 const LegalIndependenceFooter(),
               ],

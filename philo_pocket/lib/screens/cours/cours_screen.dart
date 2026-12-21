@@ -720,7 +720,14 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             children: [
               ElevatedButton.icon(
                 onPressed: () => context.push(
-                  isTech ? '/ipn?order=technique' : '/ipn?order=general',
+                  Uri(
+                    path: '/ipn',
+                    queryParameters: {
+                      'discipline': _discipline,
+                      'pole': _pole,
+                      'order': isTech ? 'technique' : 'general',
+                    },
+                  ).toString(),
                 ),
                 icon: const Icon(Icons.route_rounded, size: 18),
                 label: const Text('Progressions IPN'),

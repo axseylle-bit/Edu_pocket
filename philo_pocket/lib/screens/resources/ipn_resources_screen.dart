@@ -13,9 +13,16 @@ import '../../core/widgets/edu_navigation_chrome.dart';
 class IpnResourcesScreen extends StatefulWidget {
   final String? initialCategory;
   final String? initialOrder;
+  final String? filterDiscipline;
+  final String? filterPole;
 
-  const IpnResourcesScreen(
-      {super.key, this.initialCategory, this.initialOrder});
+  const IpnResourcesScreen({
+    super.key,
+    this.initialCategory,
+    this.initialOrder,
+    this.filterDiscipline,
+    this.filterPole,
+  });
 
   @override
   State<IpnResourcesScreen> createState() => _IpnResourcesScreenState();
@@ -32,9 +39,142 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
   String? _remoteDocsError;
   String _selectedOrder = 'general';
 
-  List<Map<String, dynamic>> get _visibleCategories => _categories
-      .where((category) => category['order'] == _selectedOrder)
-      .toList();
+  bool get _isScoped =>
+      (widget.filterDiscipline ?? '').trim().isNotEmpty ||
+      (widget.filterPole ?? '').trim().isNotEmpty;
+
+  String? _resolveScopedCategoryName(String raw) {
+    final normalized = raw.trim().toLowerCase();
+    if (normalized.isEmpty) return null;
+    switch (normalized) {
+      case 'philo':
+      case 'philosophie':
+        return 'Philosophie & IPN';
+      case 'maths':
+      case 'mathematiques':
+      case 'mathématiques':
+        return 'Mathématiques';
+      case 'pc':
+      case 'physique':
+      case 'physique_chimie':
+      case 'physique-chimie':
+        return 'Physique-Chimie';
+      case 'svt':
+        return 'Sciences de la Vie et de la Terre (SVT)';
+      case 'litterature':
+      case 'francais':
+      case 'français':
+      case 'anglais':
+      case 'espagnol':
+      case 'allemand':
+      case 'chinois':
+      case 'arabe':
+      case 'fang':
+      case 'punu':
+      case 'myene':
+      case 'myènè':
+        return 'Français & Lettres';
+      case 'economie':
+      case 'économie':
+      case 'ses':
+      case 'histoire_geo':
+      case 'histoire-géographie':
+      case 'eco_familiale':
+        return 'S.E.S (Économie)';
+      case 'arts_sport':
+      case 'eps':
+      case 'arts_plastiques':
+      case 'musique':
+      case 'theatre':
+        return 'Arts, culture & EPS';
+      case 'stmg':
+        return 'Série STMG (Gestion)';
+      case 'bac_pro':
+      case 'bac pro':
+      case 'tga':
+      case 'tcg':
+      case 'cet':
+        return 'Bac Pro & TGA';
+      default:
+        if (normalized.startsWith('stmg')) return 'Série STMG (Gestion)';
+        if (normalized.startsWith('cap') ||
+            normalized.startsWith('bep') ||
+            normalized.startsWith('cet') ||
+            normalized.contains('pro')) {
+          return 'Bac Pro & TGA';
+        }
+        return null;
+    }
+  }
+
+  List<Map<String, dynamic>> get _visibleCategories {
+    if (!_isScoped) {
+      return _categories
+          .where((category) => category['order'] == _selectedOrder)
+          .toList();
+    }
+
+    final disc = (widget.filterDiscipline ?? '').trim().toLowerCase();
+    final pole = (widget.filterPole ?? '').trim().toLowerCase();
+
+    // Pôle complet contenant plusieurs disciplines
+    if (disc == 'science' || (disc.isEmpty && pole == 'science')) {
+      return _categories
+          .where((c) => const {
+                'Mathématiques',
+                'Physique-Chimie',
+                'Sciences de la Vie et de la Terre (SVT)',
+              }.contains(c['name']))
+          .toList();
+    }
+    if (disc == 'technique' || (disc.isEmpty && pole == 'technique')) {
+      return _categories.where((c) => c['order'] == 'technique').toList();
+    }
+
+    final mapped = _resolveScopedCategoryName(disc) ??
+        _resolveScopedCategoryName(pole);
+    if (mapped != null) {
+      return _categories.where((c) => c['name'] == mapped).toList();
+    }
+
+    if (pole == 'technique' || widget.initialOrder == 'technique') {
+      return _categories
+          .where((c) =>
+              c['name'] == 'Autres filières techniques & professionnelles')
+          .toList();
+    }
+
+    return _categories
+        .where((category) => category['order'] == _selectedOrder)
+        .toList();
+  }
+
+  String get _appBarTitle {
+    if (_isScoped && _visibleCategories.length == 1) {
+      return 'Progressions IPN · ${_visibleCategories.first['name']}';
+    }
+    if ((widget.filterDiscipline ?? '').toLowerCase() == 'science' ||
+        (widget.filterPole ?? '').toLowerCase() == 'science') {
+      return 'Progressions IPN · Pôle Sciences';
+    }
+    if ((widget.filterDiscipline ?? '').toLowerCase() == 'technique' ||
+        (widget.filterPole ?? '').toLowerCase() == 'technique') {
+      return 'Progressions IPN · Technique & Pro';
+    }
+    return 'Bibliothèque des Progressions & IPN';
+  }
+
+  String get _fallbackRoute {
+    final disc = (widget.filterDiscipline ?? '').trim().toLowerCase();
+    final pole = (widget.filterPole ?? '').trim().toLowerCase();
+    if (disc == 'philo' || pole == 'philo') {
+      return '/philo-pocket';
+    }
+    if (disc.isNotEmpty) {
+      return '/discipline-space?discipline=$disc${pole.isNotEmpty ? '&pole=$pole' : ''}';
+    }
+    return '/hub?view=disciplines';
+  }
 
   final List<Map<String, dynamic>> _categories = const [
     {
@@ -663,7 +803,12 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
     int initialIdx = 0;
     if (widget.initialOrder == 'technique') _selectedOrder = 'technique';
 
-    if (widget.initialCategory != null) {
+    if (_isScoped) {
+      if (_visibleCategories.isNotEmpty) {
+        _selectedOrder = _visibleCategories.first['order'] as String;
+      }
+      initialIdx = 0;
+    } else if (widget.initialCategory != null) {
       final found = _categories.indexWhere(
         (c) => (c['name'] as String)
             .toLowerCase()
@@ -849,68 +994,84 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
 
   @override
   Widget build(BuildContext context) {
+    final visible = _visibleCategories;
+    final showOrderSwitcher = !_isScoped;
+    final showTabBar = visible.length > 1;
+    final bottomHeight = (showOrderSwitcher ? 68.0 : 0.0) +
+        (showTabBar ? 62.0 : 0.0);
+
     return Scaffold(
       appBar: EduAppBar(
-        title: const Text('Bibliothèque des Progressions & IPN'),
+        title: Text(
+          _appBarTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: true,
-        fallbackRoute: '/hub?view=disciplines',
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(130),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                child: SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(
-                      value: 'general',
-                      label: Text('Général'),
-                      icon: Icon(Icons.school_rounded),
-                    ),
-                    ButtonSegment(
-                      value: 'technique',
-                      label: Text('Technique & Pro'),
-                      icon: Icon(Icons.precision_manufacturing_rounded),
-                    ),
+        fallbackRoute: _fallbackRoute,
+        bottom: bottomHeight == 0
+            ? null
+            : PreferredSize(
+                preferredSize: Size.fromHeight(bottomHeight),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (showOrderSwitcher)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                        child: SegmentedButton<String>(
+                          segments: const [
+                            ButtonSegment(
+                              value: 'general',
+                              label: Text('Général'),
+                              icon: Icon(Icons.school_rounded),
+                            ),
+                            ButtonSegment(
+                              value: 'technique',
+                              label: Text('Technique & Pro'),
+                              icon:
+                                  Icon(Icons.precision_manufacturing_rounded),
+                            ),
+                          ],
+                          selected: {_selectedOrder},
+                          onSelectionChanged: (selection) {
+                            final newOrder = selection.first;
+                            if (newOrder == _selectedOrder) return;
+                            final newCategories = _categories
+                                .where(
+                                    (category) => category['order'] == newOrder)
+                                .toList();
+                            final oldController = _tabController;
+                            setState(() {
+                              _selectedOrder = newOrder;
+                              _tabController = TabController(
+                                length: newCategories.length,
+                                vsync: this,
+                              );
+                            });
+                            oldController.dispose();
+                          },
+                        ),
+                      ),
+                    if (showTabBar)
+                      TabBar(
+                        controller: _tabController,
+                        isScrollable: true,
+                        indicatorColor: AppColors.primary,
+                        labelColor: AppColors.primary,
+                        unselectedLabelColor: Colors.black54,
+                        labelStyle: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 13),
+                        tabs: visible.map((cat) {
+                          return Tab(
+                            icon: Icon(cat['icon'] as IconData, size: 20),
+                            text: cat['name'] as String,
+                          );
+                        }).toList(),
+                      ),
                   ],
-                  selected: {_selectedOrder},
-                  onSelectionChanged: (selection) {
-                    final newOrder = selection.first;
-                    if (newOrder == _selectedOrder) return;
-                    final newCategories = _categories
-                        .where((category) => category['order'] == newOrder)
-                        .toList();
-                    final oldController = _tabController;
-                    setState(() {
-                      _selectedOrder = newOrder;
-                      _tabController = TabController(
-                        length: newCategories.length,
-                        vsync: this,
-                      );
-                    });
-                    oldController.dispose();
-                  },
                 ),
               ),
-              TabBar(
-                controller: _tabController,
-                isScrollable: true,
-                indicatorColor: AppColors.primary,
-                labelColor: AppColors.primary,
-                unselectedLabelColor: Colors.black54,
-                labelStyle:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                tabs: _visibleCategories.map((cat) {
-                  return Tab(
-                    icon: Icon(cat['icon'] as IconData, size: 20),
-                    text: cat['name'] as String,
-                  );
-                }).toList(),
-              ),
-            ],
-          ),
-        ),
       ),
       body: Column(
         children: [
