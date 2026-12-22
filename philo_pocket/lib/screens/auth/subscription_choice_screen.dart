@@ -692,7 +692,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
       'Quiz complets (9 questions/notion) & QCM approfondis chronométrés type Bac',
       'Mythes philosophiques en 3D (1ère & Tle)',
       'TP & Labo Philo-Sciences (Tle)',
-      'Chat des Philosophes · L’Agora des 58 auteurs',
+      'Chat avec des Philosophes · L’Agora des 58 auteurs',
       'ALECKSE avancé (150 requêtes / jour)',
       'Mode hors ligne',
       'Académie EVA : Statut Maître & Badges d\'Excellence certifiés',

@@ -55,7 +55,7 @@ class _TpScreenState extends ConsumerState<TpScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Le Théâtre des Mythes 3D, le Labo Philo-Sciences, le Chat des Philosophes et les Ateliers Pratiques sont réservés au palier Aristote (Confort).',
+              'Le Théâtre des Mythes 3D, le Labo Philo-Sciences, le Chat avec des Philosophes et les Ateliers Pratiques sont réservés au palier Aristote (Confort).',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
@@ -168,7 +168,7 @@ class _TpScreenState extends ConsumerState<TpScreen> {
           },
         ),
         _buildTpCard(
-          title: 'Chat des Philosophes (Agents IA auteurs)',
+          title: 'Chat avec des Philosophes (Agents IA auteurs)',
           description:
               'Dialogue direct avec ${PhilosopherCatalogService.catalog.length} grands penseurs (Première : Homère, Hésiode, Présocratiques… · Terminale : de l’Antiquité au contemporain & auteurs africains).',
           icon: Icons.forum_rounded,

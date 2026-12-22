@@ -915,7 +915,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                               SnackBar(
                                 content: Text(
                                   forPhilosophers
-                                      ? '🔒 Le Chat des Philosophes est inclus dans le palier Aristote (Confort).'
+                                      ? '🔒 Le Chat avec des Philosophes est inclus dans le palier Aristote (Confort).'
                                       : '🔒 Les Mythes 3D et Projets Philo-Sciences sont inclus dans le palier Aristote (Confort).',
                                 ),
                                 backgroundColor: Colors.orange.shade800,
@@ -1073,7 +1073,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                                           ? (notionPhilosophers.length == 1
                                               ? '💬 Dialoguer avec ${notionPhilosophers.first.name}'
                                               : '💬 Dialoguer avec les philosophes de cette notion (${notionPhilosophers.length})')
-                                          : '💬 Chat des Philosophes (Palier Aristote)',
+                                          : '💬 Chat avec des Philosophes (Palier Aristote)',
                                       style: const TextStyle(
                                           fontSize: 15.5,
                                           fontWeight: FontWeight.bold),

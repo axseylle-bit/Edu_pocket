@@ -324,7 +324,7 @@ class AiService {
     _isInitialized = true;
   }
 
-  /// Initialisation dédiée au mode « Chat des Philosophes (Agents IA auteurs) »
+  /// Initialisation dédiée au mode « Chat avec des Philosophes (Agents IA auteurs) »
   /// réservé au palier Aristote (Confort).
   Future<void> initPhilosopher(
     PhilosopherPersona philosopher, {
@@ -599,7 +599,7 @@ class AiService {
         _philosopherId != null &&
         !tier.canAccessPhilosopherChat) {
       throw const AleckseException(
-          '🔒 Le Chat des Philosophes est réservé au palier Aristote (Confort). Passe au palier Aristote pour dialoguer directement avec les grands auteurs !',
+          '🔒 Le Chat avec des Philosophes est réservé au palier Aristote (Confort). Passe au palier Aristote pour dialoguer directement avec les grands auteurs !',
           reason: 'tier_required',
           status: 403);
     }
@@ -727,7 +727,7 @@ class AiService {
         case 403:
           if (reason == 'tier_required') {
             userMessage = serverMessage ??
-                "🔒 Le Chat des Philosophes est réservé au palier Aristote (Confort).";
+                "🔒 Le Chat avec des Philosophes est réservé au palier Aristote (Confort).";
           } else {
             userMessage = kDebugMode
                 ? "Accès refusé par le serveur IA (HTTP 403 · origine ou autorisation)."

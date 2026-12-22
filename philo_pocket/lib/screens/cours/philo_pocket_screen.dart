@@ -472,7 +472,7 @@ class PhiloPocketScreen extends ConsumerWidget {
           tier,
           isTeacherLocked: isTeacherLocked,
           onTeacherLockedTap: isTeacherLocked
-              ? () => openLockedDialog('Chat des Philosophes · L’Agora')
+              ? () => openLockedDialog('Chat avec des Philosophes · L’Agora')
               : null,
         ),
         const SizedBox(height: 12),
@@ -672,7 +672,7 @@ class PhiloPocketScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Chat des Philosophes · L’Agora',
+                        'Chat avec des Philosophes · L’Agora',
                         style: GoogleFonts.playfairDisplay(
                           color: Colors.white,
                           fontSize: 17,

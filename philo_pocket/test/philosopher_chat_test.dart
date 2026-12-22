@@ -12,7 +12,7 @@ import 'package:philo_pocket/screens/chat/philosophers_hub_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('Catalogue & Paliers — Chat des Philosophes', () {
+  group('Catalogue & Paliers — Chat avec des Philosophes', () {
     test('Le catalogue contient 58 figures classées par ordre chronologique strict', () {
       const catalog = PhilosopherCatalogService.catalog;
       expect(catalog.length, 58);

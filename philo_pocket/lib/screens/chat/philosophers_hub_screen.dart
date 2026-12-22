@@ -135,7 +135,7 @@ class _PhilosophersHubScreenState extends ConsumerState<PhilosophersHubScreen> {
       backgroundColor: AppColors.backgroundLight,
       appBar: EduAppBar(
         title: Text(
-          'Chat des Philosophes',
+          'Chat avec des Philosophes',
           style: GoogleFonts.playfairDisplay(
             fontWeight: FontWeight.bold,
             color: AppColors.goldSoft,
