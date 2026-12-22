@@ -272,6 +272,230 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     }
   }
 
+  Future<void> _confirmAndDeleteUser(Map<String, dynamic> u) async {
+    final uid = u['id']?.toString() ?? '';
+    if (uid.isEmpty || _isAdminUser(u)) return;
+
+    final fullName = _formatUserName(u);
+    final email = u['email']?.toString().trim() ?? '';
+    final phone = u['telephone']?.toString().trim() ?? '';
+    final role = u['role']?.toString() ?? 'eleve';
+    final sub = _activeSubByUser[uid];
+
+    // Étape 1 : Avertissement explicite et vérification de l'identité du compte
+    final step1Ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: AppColors.error),
+            SizedBox(width: 8),
+            Expanded(child: Text('Étape 1/2 · Supprimer ce compte ?')),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Cette action est irréversible. Le compte sera supprimé définitivement et son numéro / e-mail sera immédiatement libéré pour une nouvelle inscription.',
+              style: TextStyle(fontSize: 13, height: 1.4),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.backgroundLight,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    fullName,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  if (email.isNotEmpty)
+                    Text('E-mail : $email', style: const TextStyle(fontSize: 12.5)),
+                  if (phone.isNotEmpty)
+                    Text('Téléphone : $phone', style: const TextStyle(fontSize: 12.5)),
+                  Text('Rôle actuel : $role', style: const TextStyle(fontSize: 12.5)),
+                ],
+              ),
+            ),
+            if (sub != null) ...[
+              const SizedBox(height: 10),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  'Attention : ce compte dispose d’un abonnement actif (${sub['palier'] ?? 'Actif'} jusqu’au ${_formatDate(sub['date_fin'])}).',
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF7A5600),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            child: const Text('Continuer (Étape 2/2)'),
+          ),
+        ],
+      ),
+    );
+
+    if (step1Ok != true || !mounted) return;
+
+    // Étape 2 : Double sécurité (case à cocher + saisie exacte de "SUPPRIMER")
+    final confirmCtrl = TextEditingController();
+    var checked = false;
+    var deleting = false;
+    String? dialogError;
+
+    final deleted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModalState) {
+          final phraseOk = confirmCtrl.text.trim().toUpperCase() == 'SUPPRIMER';
+          final canSubmit = checked && phraseOk && !deleting;
+          return AlertDialog(
+            title: const Row(
+              children: [
+                Icon(Icons.shield_outlined, color: AppColors.error),
+                SizedBox(width: 8),
+                Expanded(child: Text('Étape 2/2 · Double confirmation')),
+              ],
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Vous allez supprimer définitivement : $fullName ($role).',
+                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+                const SizedBox(height: 12),
+                CheckboxListTile(
+                  value: checked,
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: const Text(
+                    'Je confirme vouloir supprimer ce compte et libérer son numéro / e-mail.',
+                    style: TextStyle(fontSize: 12.5),
+                  ),
+                  onChanged: deleting
+                      ? null
+                      : (v) => setModalState(() => checked = v == true),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: confirmCtrl,
+                  enabled: !deleting,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: const InputDecoration(
+                    labelText: 'Tapez exactement SUPPRIMER',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  onChanged: (_) => setModalState(() => dialogError = null),
+                ),
+                if (dialogError != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    dialogError!,
+                    style: const TextStyle(color: AppColors.error, fontSize: 12.5),
+                  ),
+                ],
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: deleting ? null : () => Navigator.of(ctx).pop(false),
+                child: const Text('Annuler'),
+              ),
+              FilledButton.icon(
+                onPressed: canSubmit
+                    ? () async {
+                        setModalState(() {
+                          deleting = true;
+                          dialogError = null;
+                        });
+                        try {
+                          final res = await _client.rpc(
+                            'admin_delete_user_account',
+                            params: {
+                              'p_target_user_id': uid,
+                              'p_confirm_phrase': 'SUPPRIMER',
+                            },
+                          );
+                          if (res is Map && res['success'] == true) {
+                            if (ctx.mounted) Navigator.of(ctx).pop(true);
+                          } else {
+                            setModalState(() {
+                              deleting = false;
+                              dialogError = (res is Map ? res['message']?.toString() : null) ??
+                                  'La suppression a été refusée par le serveur.';
+                            });
+                          }
+                        } catch (e) {
+                          setModalState(() {
+                            deleting = false;
+                            dialogError =
+                                'Impossible de supprimer ce compte ($e). Vérifiez que la migration SQL 20261222_admin_delete_user_rpc.sql a bien été exécutée dans Supabase.';
+                          });
+                        }
+                      }
+                    : null,
+                icon: deleting
+                    ? const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.delete_forever_rounded),
+                label: Text(deleting ? 'Suppression…' : 'Supprimer définitivement'),
+                style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    confirmCtrl.dispose();
+
+    if (deleted == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Compte « $fullName » supprimé. Le numéro et l’e-mail sont libérés.',
+          ),
+          backgroundColor: AppColors.success,
+        ),
+      );
+      await _loadUsers();
+    }
+  }
+
   Widget _buildFamilyLinksCell(Map<String, dynamic> u) {
     final uid = u['id']?.toString() ?? '';
     final childrenNames = _childrenByParent[uid] ?? const [];
@@ -587,6 +811,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 DataColumn(label: Text('Liens familiaux')),
                                 DataColumn(label: Text('Formule active')),
                                 DataColumn(label: Text('Inscription')),
+                                DataColumn(label: Text('Actions')),
                               ],
                               rows: filtered.map((u) {
                                 final uid = u['id']?.toString() ?? '';
@@ -678,6 +903,18 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                             ),
                                     ),
                                     DataCell(Text(_formatDate(u['date_creation']))),
+                                    DataCell(
+                                      _isAdminUser(u)
+                                          ? _chip('Protégé', Colors.amber.shade900)
+                                          : IconButton(
+                                              tooltip: 'Supprimer ce compte (double sécurité)',
+                                              icon: const Icon(
+                                                Icons.delete_outline_rounded,
+                                                color: AppColors.error,
+                                              ),
+                                              onPressed: () => _confirmAndDeleteUser(u),
+                                            ),
+                                    ),
                                   ],
                                 );
                               }).toList(),
