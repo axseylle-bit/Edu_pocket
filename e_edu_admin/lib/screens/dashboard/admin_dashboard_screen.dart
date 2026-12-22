@@ -7,6 +7,8 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/external_link.dart';
 
 const String _kPrivateTestFormUrl = 'https://forms.gle/GBAQdEcK4UjLGizX8';
+const String _kPrivateTestResponsesSheetUrl =
+    'https://docs.google.com/spreadsheets/d/1cM4rD18h1VN13r-U70amP7rLa4Kvcsef1SsJ_FY0gCs/edit?usp=sharing';
 
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
@@ -429,6 +431,18 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 label: const Text('Lire les réponses ici'),
                 style: FilledButton.styleFrom(
                   backgroundColor: Colors.indigo.shade700,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => openExternalUrl(_kPrivateTestResponsesSheetUrl),
+                icon: const Icon(Icons.table_chart_rounded, size: 18),
+                label: const Text('Ouvrir Google Sheets'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.green.shade800,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 18,
                     vertical: 14,

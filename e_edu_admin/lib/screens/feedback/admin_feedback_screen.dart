@@ -9,7 +9,8 @@ import '../../core/utils/csv_parser.dart';
 const String _kDefaultPrivateTestFormUrl = 'https://forms.gle/GBAQdEcK4UjLGizX8';
 const String _kDefaultFormResponsesUrl = String.fromEnvironment(
   'FEEDBACK_FORM_RESPONSES_URL',
-  defaultValue: '',
+  defaultValue:
+      'https://docs.google.com/spreadsheets/d/1cM4rD18h1VN13r-U70amP7rLa4Kvcsef1SsJ_FY0gCs/edit?usp=sharing',
 );
 const String _kDefaultCsvUrl = String.fromEnvironment(
   'FEEDBACK_SHEET_CSV_URL',
@@ -114,7 +115,11 @@ class _AdminFeedbackScreenState extends State<AdminFeedbackScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Lien Google Forms enregistré sur ce navigateur.'),
+            duration: Duration(seconds: 5),
+            content: Text(
+              'Lien enregistré sur ce navigateur. Pour afficher les réponses ici, '
+              'colle aussi le lien CSV publié Google Sheets dans le 1er champ.',
+            ),
           ),
         );
       }
@@ -262,7 +267,7 @@ class _AdminFeedbackScreenState extends State<AdminFeedbackScreen> {
             FilledButton.icon(
               onPressed: () => openExternalUrl(_effectiveFormResponsesUrl),
               icon: const Icon(Icons.bar_chart_rounded, size: 18),
-              label: const Text('Ouvrir les réponses sur Google Forms'),
+              label: const Text('Ouvrir les réponses (Google Sheets)'),
               style: FilledButton.styleFrom(
                 backgroundColor: Colors.indigo.shade700,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
