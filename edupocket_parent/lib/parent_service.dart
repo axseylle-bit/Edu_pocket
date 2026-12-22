@@ -154,7 +154,8 @@ class ParentService {
   }
 
   Future<({bool success, String message})> linkChildByCode(String code) async {
-    final cleanCode = code.trim().toUpperCase();
+    final cleanCode =
+        code.replaceAll(RegExp(r'[^A-Za-z0-9]'), '').toUpperCase();
     if (cleanCode.isEmpty) {
       return (success: false, message: 'Veuillez saisir le code de votre enfant.');
     }

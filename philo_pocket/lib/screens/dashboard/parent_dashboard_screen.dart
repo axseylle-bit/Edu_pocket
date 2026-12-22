@@ -61,58 +61,9 @@ class ParentDashboardScreen extends ConsumerWidget {
                   _buildPhiloSubscriptionCard(context),
                   const SizedBox(height: 24),
                   if (parentState.children.isEmpty) ...[
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: AppColors.backgroundLight,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Column(
-                        children: [
-                          const Icon(
-                            Icons.family_restroom_rounded,
-                            size: 40,
-                            color: AppColors.primary,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'Aucun enfant lié à ce compte',
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Demandez le code d\'invitation depuis le profil de votre enfant pour suivre sa couverture du programme, son temps d\'étude et ses scores aux quiz.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey.shade700,
-                              height: 1.4,
-                            ),
-                          ),
-                          const SizedBox(height: 18),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton.icon(
-                              onPressed: () => _showAddChildDialog(context, ref),
-                              icon: const Icon(Icons.person_add_rounded),
-                              label: const Text('Lier le compte de mon enfant'),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primary,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(vertical: 14),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    _InlineParentLinkCard(
+                      onLinked: () =>
+                          ref.read(parentProvider.notifier).loadParentData(),
                     ),
                     const SizedBox(height: 16),
                     OutlinedButton.icon(
@@ -364,8 +315,9 @@ class ParentDashboardScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               TextField(
                 controller: codeController,
+                textCapitalization: TextCapitalization.characters,
                 decoration: const InputDecoration(
-                  labelText: 'Code d\'invitation',
+                  labelText: 'Code d\'invitation (ex. 7KJ9XP)',
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -378,11 +330,13 @@ class ParentDashboardScreen extends ConsumerWidget {
             ),
             ElevatedButton(
               onPressed: () async {
-                final code = codeController.text;
-                if (code.trim().isNotEmpty) {
+                final cleanCode = codeController.text
+                    .replaceAll(RegExp(r'[^A-Za-z0-9]'), '')
+                    .toUpperCase();
+                if (cleanCode.isNotEmpty) {
                   Navigator.of(ctx).pop();
                   final result = await SupabaseService()
-                      .linkParentToStudentWithDetails(code);
+                      .linkParentToStudentWithDetails(cleanCode);
                   if (result.success) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -417,6 +371,165 @@ class ParentDashboardScreen extends ConsumerWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _InlineParentLinkCard extends StatefulWidget {
+  final VoidCallback onLinked;
+
+  const _InlineParentLinkCard({required this.onLinked});
+
+  @override
+  State<_InlineParentLinkCard> createState() => _InlineParentLinkCardState();
+}
+
+class _InlineParentLinkCardState extends State<_InlineParentLinkCard> {
+  final _codeController = TextEditingController();
+  bool _isSubmitting = false;
+
+  @override
+  void dispose() {
+    _codeController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_isSubmitting) return;
+    final cleanCode = _codeController.text
+        .replaceAll(RegExp(r'[^A-Za-z0-9]'), '')
+        .toUpperCase();
+    if (cleanCode.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Veuillez saisir le code d’invitation de votre enfant.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+    final result = await SupabaseService().linkParentToStudentWithDetails(cleanCode);
+    if (!mounted) return;
+    setState(() => _isSubmitting = false);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          result.message.isNotEmpty
+              ? result.message
+              : (result.success
+                  ? 'Enfant lié avec succès !'
+                  : 'Code invalide ou erreur de liaison.'),
+        ),
+        backgroundColor: result.success ? AppColors.primary : Colors.red.shade700,
+      ),
+    );
+    if (result.success) {
+      _codeController.clear();
+      widget.onLinked();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.primary.withValues(alpha: 0.22)),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 19),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Votre rôle Parent sur EduPocket est de suivre la progression d’étude de votre ou vos enfants. Pour profiter pleinement de votre compte, saisissez le code d’invitation envoyé par votre enfant (ex. par WhatsApp).',
+                    style: TextStyle(fontSize: 12.5, height: 1.4),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Icon(
+            Icons.family_restroom_rounded,
+            size: 40,
+            color: AppColors.primary,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Lier le compte de mon enfant',
+            textAlign: TextAlign.center,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _codeController,
+            textCapitalization: TextCapitalization.characters,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              labelText: 'Code d’invitation (ex. 7KJ9XP)',
+              prefixIcon: const Icon(Icons.vpn_key_rounded, color: AppColors.primary),
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton.icon(
+            onPressed: _isSubmitting ? null : _submit,
+            icon: _isSubmitting
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.link_rounded),
+            label: Text(_isSubmitting ? 'Liaison en cours…' : 'Lier mon enfant'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Votre enfant trouve ce code dans son application EduPocket → onglet Profil → Code d’invitation parent.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey.shade700,
+              height: 1.35,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

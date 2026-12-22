@@ -62,6 +62,21 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
     });
   }
 
+  Future<bool> _handleLinkCode(String code) async {
+    final res = await _service.linkChildByCode(code);
+    if (!mounted) return false;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(res.message),
+        backgroundColor: res.success ? kEmerald : Colors.red.shade700,
+      ),
+    );
+    if (res.success) {
+      await _loadAll();
+    }
+    return res.success;
+  }
+
   Future<void> _showLinkChildDialog() async {
     final ctrl = TextEditingController();
     await showDialog<void>(
@@ -73,7 +88,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Saisissez le code de liaison affiché dans le profil EduPocket de votre enfant. Vous pouvez ajouter plusieurs enfants.',
+              'Collez le code d’invitation envoyé par votre enfant (depuis son onglet Profil sur EduPocket, ex. par WhatsApp). Vous pouvez lier plusieurs enfants.',
               style: TextStyle(fontSize: 13, height: 1.4),
             ),
             const SizedBox(height: 14),
@@ -81,7 +96,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
               controller: ctrl,
               textCapitalization: TextCapitalization.characters,
               decoration: InputDecoration(
-                labelText: 'Code de liaison (ex. 7KJ-9XP)',
+                labelText: 'Code d’invitation (ex. 7KJ9XP)',
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -98,17 +113,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
             onPressed: () async {
               final code = ctrl.text;
               Navigator.of(ctx).pop();
-              final res = await _service.linkChildByCode(code);
-              if (!mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(res.message),
-                  backgroundColor: res.success ? kEmerald : Colors.red.shade700,
-                ),
-              );
-              if (res.success) {
-                await _loadAll();
-              }
+              await _handleLinkCode(code);
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: kEmerald,
@@ -344,7 +349,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                       ),
                       const SizedBox(height: 10),
                       if (_children.isEmpty)
-                        _EmptyChildrenCard(onAddChild: _showLinkChildDialog)
+                        _EmptyChildrenCard(onSubmitCode: _handleLinkCode)
                       else ...[
                         _ChildSwitcher(
                           children: _children,
@@ -407,20 +412,72 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
       : const [];
 }
 
-class _EmptyChildrenCard extends StatelessWidget {
-  final VoidCallback onAddChild;
+class _EmptyChildrenCard extends StatefulWidget {
+  final Future<bool> Function(String code) onSubmitCode;
 
-  const _EmptyChildrenCard({required this.onAddChild});
+  const _EmptyChildrenCard({required this.onSubmitCode});
+
+  @override
+  State<_EmptyChildrenCard> createState() => _EmptyChildrenCardState();
+}
+
+class _EmptyChildrenCardState extends State<_EmptyChildrenCard> {
+  final _codeCtrl = TextEditingController();
+  bool _submitting = false;
+
+  @override
+  void dispose() {
+    _codeCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_submitting) return;
+    setState(() => _submitting = true);
+    final ok = await widget.onSubmitCode(_codeCtrl.text);
+    if (!mounted) return;
+    if (ok) {
+      _codeCtrl.clear();
+    }
+    setState(() => _submitting = false);
+  }
 
   @override
   Widget build(BuildContext context) {
     return _SectionCard(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(Icons.family_restroom_rounded, size: 42, color: kEmerald),
-          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: kEmerald.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: kEmerald.withValues(alpha: 0.22)),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline_rounded, color: kEmerald, size: 19),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Votre rôle Parent sur EduPocket est de suivre la progression d’étude de votre ou vos enfants. Pour profiter pleinement de votre compte, saisissez le code d’invitation envoyé par votre enfant (ex. par WhatsApp).',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: kInk,
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Icon(Icons.family_restroom_rounded, size: 40, color: kEmerald),
+          const SizedBox(height: 8),
           Text(
-            'Aucun enfant lié pour le moment',
+            'Lier le compte de votre enfant',
             textAlign: TextAlign.center,
             style: GoogleFonts.playfairDisplay(
               fontSize: 19,
@@ -428,25 +485,50 @@ class _EmptyChildrenCard extends StatelessWidget {
               color: kInk,
             ),
           ),
-          const SizedBox(height: 6),
-          const Text(
-            'Récupérez le code affiché dans le profil EduPocket de votre enfant pour suivre ses révisions, ses activités et ses centres d’intérêt.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: kMuted, height: 1.4),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _codeCtrl,
+            textCapitalization: TextCapitalization.characters,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              labelText: 'Code d’invitation de l’enfant (ex. 7KJ9XP)',
+              prefixIcon: const Icon(Icons.vpn_key_rounded, color: kEmerald),
+              filled: true,
+              fillColor: kAlabaster,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           ElevatedButton.icon(
-            onPressed: onAddChild,
-            icon: const Icon(Icons.person_add_rounded),
-            label: const Text('Lier mon enfant'),
+            onPressed: _submitting ? null : _submit,
+            icon: _submitting
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.link_rounded),
+            label: Text(_submitting ? 'Liaison en cours…' : 'Lier mon enfant'),
             style: ElevatedButton.styleFrom(
               backgroundColor: kEmerald,
               foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'Astuce : votre enfant trouve ce code dans son application EduPocket → onglet Profil → Code d’invitation parent.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: kMuted, height: 1.35),
           ),
         ],
       ),

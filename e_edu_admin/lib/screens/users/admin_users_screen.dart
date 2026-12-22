@@ -14,12 +14,16 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   final _client = Supabase.instance.client;
   bool _isLoading = true;
   String? _error;
+  String? _linksError;
+  bool _linksLoadedViaRpc = false;
+  int _totalLinksCount = 0;
   String _roleFilter = 'all';
   String _searchQuery = '';
   List<Map<String, dynamic>> _users = [];
   Map<String, Map<String, dynamic>> _activeSubByUser = {};
   Map<String, List<String>> _childrenByParent = {};
   Map<String, List<String>> _parentsByChild = {};
+  List<Map<String, dynamic>> _familyLinks = [];
 
   @override
   void initState() {
@@ -27,10 +31,33 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     _loadUsers();
   }
 
+  String _shortId(String id) => id.length > 6 ? id.substring(0, 6) : id;
+
+  String _formatUserName(Map<String, dynamic> u) {
+    final full = '${u['prenom'] ?? ''} ${u['nom'] ?? ''}'.trim();
+    if (full.isNotEmpty) return full;
+    final email = u['email']?.toString().trim() ?? '';
+    if (email.isNotEmpty) return email;
+    return 'Utilisateur';
+  }
+
+  String _formatChildLabel(Map<String, dynamic> link, Map<String, String> nameById) {
+    final eid = link['eleve_id']?.toString() ?? '';
+    final rawName = link['eleve_name']?.toString().trim() ?? '';
+    final baseName = rawName.isNotEmpty
+        ? rawName
+        : (nameById[eid] ?? _shortId(eid));
+    final niveau = link['eleve_niveau']?.toString().trim() ?? '';
+    final serie = link['eleve_serie']?.toString().trim() ?? '';
+    final classe = [niveau, serie].where((s) => s.isNotEmpty).join(' ');
+    return classe.isNotEmpty ? '$baseName ($classe)' : baseName;
+  }
+
   Future<void> _loadUsers() async {
     setState(() {
       _isLoading = true;
       _error = null;
+      _linksError = null;
     });
     try {
       final rows = await _client
@@ -62,32 +89,85 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
       final nameById = <String, String>{};
       for (final u in users) {
         final uid = u['id']?.toString() ?? '';
-        final full = '${u['prenom'] ?? ''} ${u['nom'] ?? ''}'.trim();
         if (uid.isNotEmpty) {
-          nameById[uid] = full.isNotEmpty ? full : (u['email']?.toString() ?? 'Utilisateur');
+          nameById[uid] = _formatUserName(u);
         }
       }
 
       final childrenByParent = <String, List<String>>{};
       final parentsByChild = <String, List<String>>{};
+      final familyLinks = <Map<String, dynamic>>[];
+      var linksLoadedViaRpc = false;
+      var totalLinksCount = 0;
+      String? linksError;
+
+      // 1) Voie prioritaire : RPC admin SECURITY DEFINER (contourne tout blocage RLS)
       try {
-        final links = await _client
-            .from('liaisons_parents')
-            .select('parent_id, eleve_id');
-        for (final raw in (links as List)) {
-          final l = Map<String, dynamic>.from(raw);
-          final pid = l['parent_id']?.toString() ?? '';
-          final eid = l['eleve_id']?.toString() ?? '';
-          if (pid.isEmpty || eid.isEmpty) continue;
-          childrenByParent
-              .putIfAbsent(pid, () => [])
-              .add(nameById[eid] ?? eid.substring(0, 6));
-          parentsByChild
-              .putIfAbsent(eid, () => [])
-              .add(nameById[pid] ?? pid.substring(0, 6));
+        final rpcRes = await _client.rpc('admin_get_family_links');
+        if (rpcRes is Map && rpcRes['success'] == true) {
+          linksLoadedViaRpc = true;
+          final rawLinks = rpcRes['links'];
+          final linksList = rawLinks is List ? rawLinks : const [];
+          totalLinksCount = (rpcRes['links_count'] is num)
+              ? (rpcRes['links_count'] as num).toInt()
+              : linksList.length;
+
+          for (final raw in linksList) {
+            final l = Map<String, dynamic>.from(raw as Map);
+            final pid = l['parent_id']?.toString() ?? '';
+            final eid = l['eleve_id']?.toString() ?? '';
+            if (pid.isEmpty || eid.isEmpty) continue;
+
+            final parentName = (l['parent_name']?.toString().trim().isNotEmpty == true)
+                ? l['parent_name'].toString().trim()
+                : (nameById[pid] ?? _shortId(pid));
+            final childLabel = _formatChildLabel(l, nameById);
+
+            familyLinks.add({
+              ...l,
+              'parent_name': parentName,
+              'eleve_label': childLabel,
+            });
+            childrenByParent.putIfAbsent(pid, () => []).add(childLabel);
+            parentsByChild.putIfAbsent(eid, () => []).add(parentName);
+          }
         }
       } catch (_) {
-        // Politique admin SELECT sur liaisons_parents ajoutée par 20261221_parent_annexe_activity_events.sql.
+        // Repli vers la lecture directe de la table liaisons_parents
+      }
+
+      // 2) Repli : lecture directe de public.liaisons_parents si la RPC n'est pas encore déployée
+      if (!linksLoadedViaRpc) {
+        try {
+          final links = await _client
+              .from('liaisons_parents')
+              .select('parent_id, eleve_id');
+          final linksList = List<Map<String, dynamic>>.from(links as List);
+          totalLinksCount = linksList.length;
+
+          for (final l in linksList) {
+            final pid = l['parent_id']?.toString() ?? '';
+            final eid = l['eleve_id']?.toString() ?? '';
+            if (pid.isEmpty || eid.isEmpty) continue;
+
+            final parentName = nameById[pid] ?? _shortId(pid);
+            final childName = nameById[eid] ?? _shortId(eid);
+
+            familyLinks.add({
+              'parent_id': pid,
+              'parent_name': parentName,
+              'eleve_id': eid,
+              'eleve_name': childName,
+              'eleve_label': childName,
+              'statut': 'actif',
+            });
+            childrenByParent.putIfAbsent(pid, () => []).add(childName);
+            parentsByChild.putIfAbsent(eid, () => []).add(parentName);
+          }
+        } catch (e) {
+          linksError =
+              'Impossible de lire les liens familiaux ($e). Exécutez la migration SQL 20261222_admin_family_links_rpc.sql dans Supabase.';
+        }
       }
 
       if (!mounted) return;
@@ -96,6 +176,10 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         _activeSubByUser = subsMap;
         _childrenByParent = childrenByParent;
         _parentsByChild = parentsByChild;
+        _familyLinks = familyLinks;
+        _linksLoadedViaRpc = linksLoadedViaRpc;
+        _totalLinksCount = totalLinksCount;
+        _linksError = linksError;
         _isLoading = false;
       });
     } catch (e) {
@@ -108,41 +192,61 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     }
   }
 
+  bool _isParentUser(Map<String, dynamic> u) =>
+      (u['role']?.toString() ?? '').toLowerCase() == 'parent';
+
+  bool _isAdminUser(Map<String, dynamic> u) {
+    final role = (u['role']?.toString() ?? '').toLowerCase();
+    return u['is_admin'] == true ||
+        const {'admin', 'superadmin', 'coordinator', 'concepteur'}.contains(role);
+  }
+
+  bool _isTeacherUser(Map<String, dynamic> u) {
+    final role = (u['role']?.toString() ?? '').toLowerCase();
+    return u['is_validated_teacher'] == true ||
+        role.contains('teacher') ||
+        role == 'enseignant' ||
+        role == 'professeur';
+  }
+
+  bool _hasFamilyLink(Map<String, dynamic> u) {
+    final uid = u['id']?.toString() ?? '';
+    return (_childrenByParent[uid]?.isNotEmpty == true) ||
+        (_parentsByChild[uid]?.isNotEmpty == true);
+  }
+
+  List<Map<String, dynamic>> get _parentUsers =>
+      _users.where(_isParentUser).toList();
+
+  List<Map<String, dynamic>> get _unlinkedParents => _parentUsers
+      .where((u) => !(_childrenByParent[u['id']?.toString() ?? '']?.isNotEmpty == true))
+      .toList();
+
   List<Map<String, dynamic>> get _filteredUsers {
     final q = _searchQuery.trim().toLowerCase();
     return _users.where((u) {
       final role = (u['role']?.toString() ?? 'eleve').toLowerCase();
-      final isAdmin = u['is_admin'] == true ||
-          const {'admin', 'superadmin', 'coordinator', 'concepteur'}.contains(role);
-      final isTeacher = u['is_validated_teacher'] == true ||
-          role.contains('teacher') ||
-          role == 'enseignant' ||
-          role == 'professeur';
-
       switch (_roleFilter) {
         case 'eleve':
           if (role != 'eleve' && role != 'curieux') return false;
           break;
         case 'teacher':
-          if (!isTeacher) return false;
+          if (!_isTeacherUser(u)) return false;
           break;
         case 'parent':
-          if (role != 'parent') return false;
+          if (!_isParentUser(u)) return false;
           break;
         case 'familles':
-          final uid = u['id']?.toString() ?? '';
-          if (!(_childrenByParent[uid]?.isNotEmpty == true) &&
-              !(_parentsByChild[uid]?.isNotEmpty == true)) {
-            return false;
-          }
+          if (!_hasFamilyLink(u)) return false;
           break;
         case 'admin':
-          if (!isAdmin) return false;
+          if (!_isAdminUser(u)) return false;
           break;
       }
 
       if (q.isEmpty) return true;
-      final sub = _activeSubByUser[u['id']?.toString() ?? ''];
+      final uid = u['id']?.toString() ?? '';
+      final sub = _activeSubByUser[uid];
       final haystack = [
         u['nom'],
         u['prenom'],
@@ -151,6 +255,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         u['role'],
         u['partner_card_code'],
         sub?['palier'],
+        ...?_childrenByParent[uid],
+        ...?_parentsByChild[uid],
       ].where((v) => v != null).join(' ').toLowerCase();
       return haystack.contains(q);
     }).toList();
@@ -166,9 +272,193 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     }
   }
 
+  Widget _buildFamilyLinksCell(Map<String, dynamic> u) {
+    final uid = u['id']?.toString() ?? '';
+    final childrenNames = _childrenByParent[uid] ?? const [];
+    final parentsNames = _parentsByChild[uid] ?? const [];
+    final isParent = _isParentUser(u);
+
+    if (childrenNames.isEmpty && parentsNames.isEmpty) {
+      if (isParent) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: AppColors.warning.withValues(alpha: 0.18),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: const Text(
+            'Aucun enfant lié',
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF8A6100),
+            ),
+          ),
+        );
+      }
+      return const Text(
+        '—',
+        style: TextStyle(color: AppColors.textMuted),
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (childrenNames.isNotEmpty)
+          Text(
+            'Parent de : ${childrenNames.join(', ')}',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primary,
+            ),
+          ),
+        if (parentsNames.isNotEmpty)
+          Text(
+            'Enfant de : ${parentsNames.join(', ')}',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textMuted,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildFamilySummaryPanel() {
+    final parents = _parentUsers;
+    final unlinked = _unlinkedParents;
+
+    // Group links by parent so multi-child parents read cleanly on one line.
+    final grouped = <String, Map<String, dynamic>>{};
+    for (final link in _familyLinks) {
+      final pid = link['parent_id']?.toString() ?? '';
+      if (pid.isEmpty) continue;
+      final entry = grouped.putIfAbsent(
+        pid,
+        () => {
+          'parent_name': link['parent_name']?.toString() ?? _shortId(pid),
+          'children': <String>[],
+        },
+      );
+      (entry['children'] as List<String>)
+          .add(link['eleve_label']?.toString() ?? 'Élève');
+    }
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Icon(Icons.family_restroom_rounded, color: AppColors.primary, size: 20),
+              const Text(
+                'Liens de parenté (Parent ↔ Élève)',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textDark,
+                ),
+              ),
+              _chip('${parents.length} parent(s)', AppColors.primary),
+              _chip('$_totalLinksCount liaison(s) active(s)', AppColors.success),
+              if (unlinked.isNotEmpty)
+                _chip('${unlinked.length} sans enfant lié', const Color(0xFF9A6B00)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (!_linksLoadedViaRpc && _linksError == null)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.warning.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Text(
+                'Lecture directe active (RPC admin non détectée). Si des liaisons existent déjà mais n’apparaissent pas, exécutez la migration SQL 20261222_admin_family_links_rpc.sql dans Supabase.',
+                style: TextStyle(fontSize: 12.5, color: Color(0xFF7A5600)),
+              ),
+            ),
+          if (grouped.isNotEmpty) ...[
+            for (final entry in grouped.values)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${entry['parent_name']}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textDark,
+                        ),
+                      ),
+                      const TextSpan(
+                        text: '  →  parent de  ',
+                        style: TextStyle(color: AppColors.textMuted),
+                      ),
+                      TextSpan(
+                        text: (entry['children'] as List<String>).join(', '),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  style: const TextStyle(fontSize: 13),
+                ),
+              ),
+          ] else
+            const Text(
+              'Aucune liaison Parent ↔ Élève enregistrée pour le moment.',
+              style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+            ),
+          if (unlinked.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Parents sans enfant lié : ${unlinked.map(_formatUserName).join(', ')} '
+              '(aucun code d’invitation élève saisi pour ce compte).',
+              style: const TextStyle(fontSize: 12.5, color: Color(0xFF8A6100)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final filtered = _filteredUsers;
+    final studentCount = _users.where((u) {
+      final r = (u['role']?.toString() ?? 'eleve').toLowerCase();
+      return r == 'eleve' || r == 'curieux';
+    }).length;
+    final teacherCount = _users.where(_isTeacherUser).length;
+    final parentCount = _parentUsers.length;
+    final linkedUsersCount = _users.where(_hasFamilyLink).length;
+    final adminCount = _users.where(_isAdminUser).length;
+    final showFamilyPanel = !_isLoading &&
+        (_roleFilter == 'parent' ||
+            _roleFilter == 'familles' ||
+            (_totalLinksCount == 0 && parentCount > 0));
 
     return Padding(
       padding: const EdgeInsets.all(24.0),
@@ -213,11 +503,14 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _buildFilterChip('Tous (${_users.length})', 'all'),
-              _buildFilterChip('Élèves', 'eleve'),
-              _buildFilterChip('Enseignants', 'teacher'),
-              _buildFilterChip('Parents', 'parent'),
-              _buildFilterChip('Familles liées', 'familles'),
-              _buildFilterChip('Admins', 'admin'),
+              _buildFilterChip('Élèves ($studentCount)', 'eleve'),
+              _buildFilterChip('Enseignants ($teacherCount)', 'teacher'),
+              _buildFilterChip('Parents ($parentCount)', 'parent'),
+              _buildFilterChip(
+                'Familles liées ($_totalLinksCount${linkedUsersCount > 0 ? ' · $linkedUsersCount profils' : ''})',
+                'familles',
+              ),
+              _buildFilterChip('Admins ($adminCount)', 'admin'),
               SizedBox(
                 width: 280,
                 child: TextField(
@@ -247,6 +540,22 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
               ),
               child: Text(_error!, style: const TextStyle(color: AppColors.error)),
             ),
+          if (_linksError != null)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: BoxDecoration(
+                color: AppColors.warning.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.warning),
+              ),
+              child: Text(
+                _linksError!,
+                style: const TextStyle(color: Color(0xFF7A5600), fontWeight: FontWeight.w500),
+              ),
+            ),
+          if (showFamilyPanel) _buildFamilySummaryPanel(),
           Expanded(
             child: Container(
               width: double.infinity,
@@ -269,6 +578,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: DataTable(
+                              dataRowMinHeight: 56,
+                              dataRowMaxHeight: double.infinity,
                               columns: const [
                                 DataColumn(label: Text('Nom')),
                                 DataColumn(label: Text('Email / Téléphone')),
@@ -280,23 +591,36 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                               rows: filtered.map((u) {
                                 final uid = u['id']?.toString() ?? '';
                                 final sub = _activeSubByUser[uid];
-                                final fullName =
-                                    '${u['prenom'] ?? ''} ${u['nom'] ?? ''}'.trim();
+                                final fullName = _formatUserName(u);
                                 final role = u['role']?.toString() ?? 'eleve';
                                 final isAdmin = u['is_admin'] == true;
                                 final isValidatedTeacher =
                                     u['is_validated_teacher'] == true;
                                 final cardCode =
                                     u['partner_card_code']?.toString();
-                                final childrenNames = _childrenByParent[uid] ?? const [];
-                                final parentsNames = _parentsByChild[uid] ?? const [];
+                                final hasInlineLink =
+                                    _isParentUser(u) || _hasFamilyLink(u);
 
                                 return DataRow(
                                   cells: [
                                     DataCell(
-                                      Text(
-                                        fullName.isEmpty ? 'Sans nom' : fullName,
-                                        style: const TextStyle(fontWeight: FontWeight.w600),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(vertical: 8),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              fullName == 'Utilisateur' ? 'Sans nom' : fullName,
+                                              style: const TextStyle(fontWeight: FontWeight.w600),
+                                            ),
+                                            if (hasInlineLink) ...[
+                                              const SizedBox(height: 3),
+                                              _buildFamilyLinksCell(u),
+                                            ],
+                                          ],
+                                        ),
                                       ),
                                     ),
                                     DataCell(
@@ -334,34 +658,10 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                       ),
                                     ),
                                     DataCell(
-                                      childrenNames.isEmpty && parentsNames.isEmpty
-                                          ? const Text(
-                                              '—',
-                                              style: TextStyle(color: AppColors.textMuted),
-                                            )
-                                          : Column(
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                if (childrenNames.isNotEmpty)
-                                                  Text(
-                                                    'Parent de : ${childrenNames.join(', ')}',
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
-                                                      fontWeight: FontWeight.w600,
-                                                      color: AppColors.primary,
-                                                    ),
-                                                  ),
-                                                if (parentsNames.isNotEmpty)
-                                                  Text(
-                                                    'Enfant de : ${parentsNames.join(', ')}',
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
-                                                      color: AppColors.textMuted,
-                                                    ),
-                                                  ),
-                                              ],
-                                            ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(vertical: 8),
+                                        child: _buildFamilyLinksCell(u),
+                                      ),
                                     ),
                                     DataCell(
                                       sub == null
