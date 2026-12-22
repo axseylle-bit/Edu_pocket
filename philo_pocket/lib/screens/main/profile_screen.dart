@@ -58,6 +58,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<void> _loadProfileMetadata() async {
+    final isStillActive = await service.verifyActiveSessionOnServer();
+    if (!isStillActive) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Ce compte a été supprimé. Veuillez vous reconnecter ou créer un nouveau compte.'),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        context.go('/welcome');
+      }
+      return;
+    }
+
     final role = (await service.getCurrentUserRole())?.trim().toLowerCase();
     final isNonStudent = role == 'parent' ||
         role == 'teacher_guest' ||

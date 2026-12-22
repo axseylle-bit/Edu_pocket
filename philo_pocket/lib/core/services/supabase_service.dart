@@ -1170,30 +1170,85 @@ class SupabaseService {
     return buffer.toString();
   }
 
+  // Vérifie auprès du serveur que le compte connecté existe toujours
+  // (déconnecte immédiatement les comptes supprimés depuis e_edu_admin).
+  // Tolérant aux coupures réseau pour préserver le mode hors-ligne.
+  Future<bool> verifyActiveSessionOnServer() async {
+    final user = currentUser;
+    if (user == null) return false;
+    try {
+      final authResp = await client.auth.getUser();
+      if (authResp.user == null) {
+        await signOut();
+        return false;
+      }
+      final row = await client
+          .from('utilisateurs')
+          .select('id')
+          .eq('id', user.id)
+          .maybeSingle();
+      if (row == null) {
+        await signOut();
+        return false;
+      }
+      return true;
+    } on AuthException catch (e) {
+      debugPrint('Session invalide / compte supprimé (${e.statusCode}): ${e.message}');
+      await signOut();
+      return false;
+    } catch (e) {
+      // Ne pas déconnecter en cas de simple coupure réseau hors-ligne
+      debugPrint('Vérification serveur ignorée (hors-ligne probable): $e');
+      return true;
+    }
+  }
+
   // Générer (ou récupérer) un code d'invitation sécurisé pour l'élève
   Future<String?> getOrCreateStudentInvitationCode() async {
     final user = currentUser;
     if (user == null) return null;
 
     try {
+      // Vérifie que le compte existe toujours en base (évite les faux codes sur compte supprimé)
+      final account = await client
+          .from('utilisateurs')
+          .select('id')
+          .eq('id', user.id)
+          .maybeSingle();
+      if (account == null) {
+        await signOut();
+        return null;
+      }
+
       final data = await client
           .from('profils_eleves')
           .select('code_invitation')
           .eq('utilisateur_id', user.id)
           .maybeSingle();
 
-      if (data != null && data['code_invitation'] != null && (data['code_invitation'] as String).isNotEmpty) {
-        return data['code_invitation'] as String;
+      final existing = data?['code_invitation']?.toString().trim() ?? '';
+      if (existing.isNotEmpty) {
+        return existing;
       }
 
       // Génération d'un code cryptographique aléatoire de 6 caractères (ex: 7KJ-9XP)
       final String newCode = _generateSecureInvitationCode();
 
-      await client.from('profils_eleves').update({
-        'code_invitation': newCode,
-      }).eq('utilisateur_id', user.id);
+      // Utilise upsert si la ligne profils_eleves n'existait pas encore, puis vérifie la persistance réelle
+      final saved = await client
+          .from('profils_eleves')
+          .upsert(
+            {
+              'utilisateur_id': user.id,
+              'code_invitation': newCode,
+            },
+            onConflict: 'utilisateur_id',
+          )
+          .select('code_invitation')
+          .maybeSingle();
 
-      return newCode;
+      final persisted = saved?['code_invitation']?.toString().trim() ?? '';
+      return persisted.isNotEmpty ? persisted : null;
     } catch (e) {
       debugPrint("Erreur création code invitation: $e");
       return null;

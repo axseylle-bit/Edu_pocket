@@ -31,6 +31,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       }
 
       if (supabase.isAuthenticated) {
+        // Vérifie que le compte n'a pas été supprimé côté serveur (e_edu_admin)
+        final isStillActive = await supabase
+            .verifyActiveSessionOnServer()
+            .timeout(const Duration(seconds: 5), onTimeout: () => true);
+        if (!isStillActive) {
+          if (mounted) setState(() => _isCheckingAuth = false);
+          return;
+        }
+
         // Exécution en parallèle avec timeout court pour éviter de bloquer
         // l'affichage sur une connexion mobile lente.
         final results = await Future.wait<dynamic>([
