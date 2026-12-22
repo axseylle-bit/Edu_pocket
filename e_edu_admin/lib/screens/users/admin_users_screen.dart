@@ -836,9 +836,32 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              fullName == 'Utilisateur' ? 'Sans nom' : fullName,
-                                              style: const TextStyle(fontWeight: FontWeight.w600),
+                                            Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Text(
+                                                  fullName == 'Utilisateur' ? 'Sans nom' : fullName,
+                                                  style: const TextStyle(fontWeight: FontWeight.w600),
+                                                ),
+                                                if (!_isAdminUser(u)) ...[
+                                                  const SizedBox(width: 6),
+                                                  IconButton(
+                                                    tooltip: 'Supprimer ce compte (double sécurité)',
+                                                    visualDensity: VisualDensity.compact,
+                                                    padding: EdgeInsets.zero,
+                                                    constraints: const BoxConstraints(
+                                                      minWidth: 32,
+                                                      minHeight: 32,
+                                                    ),
+                                                    icon: const Icon(
+                                                      Icons.delete_outline_rounded,
+                                                      size: 18,
+                                                      color: AppColors.error,
+                                                    ),
+                                                    onPressed: () => _confirmAndDeleteUser(u),
+                                                  ),
+                                                ],
+                                              ],
                                             ),
                                             if (hasInlineLink) ...[
                                               const SizedBox(height: 3),
