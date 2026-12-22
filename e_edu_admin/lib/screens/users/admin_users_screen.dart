@@ -679,129 +679,134 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     final parentCount = _parentUsers.length;
     final linkedUsersCount = _users.where(_hasFamilyLink).length;
     final adminCount = _users.where(_isAdminUser).length;
-    final showFamilyPanel = !_isLoading &&
-        (_roleFilter == 'parent' ||
-            _roleFilter == 'familles' ||
-            (_totalLinksCount == 0 && parentCount > 0));
+    final showFamilyPanel =
+        !_isLoading && (_roleFilter == 'parent' || _roleFilter == 'familles');
+    final isMobile = MediaQuery.sizeOf(context).width < 680;
 
-    return Padding(
-      padding: const EdgeInsets.all(24.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Utilisateurs & Formules',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Suivi en temps réel des élèves, parents, enseignants partenaires et abonnements actifs.',
-                      style: TextStyle(fontSize: 14, color: AppColors.textMuted),
-                    ),
-                  ],
-                ),
-              ),
-              FilledButton.icon(
-                onPressed: _isLoading ? null : _loadUsers,
-                icon: const Icon(Icons.refresh_rounded),
-                label: const Text('Actualiser'),
-                style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              _buildFilterChip('Tous (${_users.length})', 'all'),
-              _buildFilterChip('Élèves ($studentCount)', 'eleve'),
-              _buildFilterChip('Enseignants ($teacherCount)', 'teacher'),
-              _buildFilterChip('Parents ($parentCount)', 'parent'),
-              _buildFilterChip(
-                'Familles liées ($_totalLinksCount${linkedUsersCount > 0 ? ' · $linkedUsersCount profils' : ''})',
-                'familles',
-              ),
-              _buildFilterChip('Admins ($adminCount)', 'admin'),
-              SizedBox(
-                width: 280,
-                child: TextField(
-                  decoration: InputDecoration(
-                    hintText: 'Nom, email, téléphone, formule…',
-                    prefixIcon: const Icon(Icons.search, size: 18),
-                    isDense: true,
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
+    return ListView(
+      padding: EdgeInsets.all(isMobile ? 14.0 : 24.0),
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Utilisateurs & Formules',
+                    style: TextStyle(
+                      fontSize: isMobile ? 21 : 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
                     ),
                   ),
-                  onChanged: (v) => setState(() => _searchQuery = v),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Suivi en temps réel des élèves, parents, enseignants partenaires et abonnements actifs.',
+                    style: TextStyle(
+                      fontSize: isMobile ? 12.5 : 14,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            FilledButton.icon(
+              onPressed: _isLoading ? null : _loadUsers,
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: Text(isMobile ? 'Maj' : 'Actualiser'),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+            ),
+          ],
+        ),
+        SizedBox(height: isMobile ? 12 : 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _buildFilterChip('Tous (${_users.length})', 'all'),
+            _buildFilterChip('Élèves ($studentCount)', 'eleve'),
+            _buildFilterChip('Enseignants ($teacherCount)', 'teacher'),
+            _buildFilterChip('Parents ($parentCount)', 'parent'),
+            _buildFilterChip(
+              'Familles liées ($_totalLinksCount${linkedUsersCount > 0 ? ' · $linkedUsersCount profils' : ''})',
+              'familles',
+            ),
+            _buildFilterChip('Admins ($adminCount)', 'admin'),
+            SizedBox(
+              width: isMobile ? double.infinity : 280,
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'Nom, email, téléphone, formule…',
+                  prefixIcon: const Icon(Icons.search, size: 18),
+                  isDense: true,
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
+                onChanged: (v) => setState(() => _searchQuery = v),
               ),
-            ],
+            ),
+          ],
+        ),
+        SizedBox(height: isMobile ? 12 : 16),
+        if (_error != null)
+          Container(
+            padding: const EdgeInsets.all(14),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: AppColors.error.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(_error!, style: const TextStyle(color: AppColors.error)),
           ),
-          const SizedBox(height: 16),
-          if (_error != null)
-            Container(
-              padding: const EdgeInsets.all(14),
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: AppColors.error.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Text(_error!, style: const TextStyle(color: AppColors.error)),
+        if (_linksError != null)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: AppColors.warning.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.warning),
             ),
-          if (_linksError != null)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: AppColors.warning.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.warning),
-              ),
-              child: Text(
-                _linksError!,
-                style: const TextStyle(color: Color(0xFF7A5600), fontWeight: FontWeight.w500),
-              ),
+            child: Text(
+              _linksError!,
+              style: const TextStyle(color: Color(0xFF7A5600), fontWeight: FontWeight.w500),
             ),
-          if (showFamilyPanel) _buildFamilySummaryPanel(),
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: _isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : filtered.isEmpty
-                      ? const Center(
-                          child: Text(
-                            'Aucun utilisateur trouvé.',
-                            style: TextStyle(color: AppColors.textMuted),
-                          ),
-                        )
-                      : SingleChildScrollView(
-                          scrollDirection: Axis.vertical,
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: DataTable(
+          ),
+        if (showFamilyPanel) _buildFamilySummaryPanel(),
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 280),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: _isLoading
+              ? const Padding(
+                  padding: EdgeInsets.all(48),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              : filtered.isEmpty
+                  ? const Padding(
+                      padding: EdgeInsets.all(48),
+                      child: Center(
+                        child: Text(
+                          'Aucun utilisateur trouvé.',
+                          style: TextStyle(color: AppColors.textMuted),
+                        ),
+                      ),
+                    )
+                  : SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: DataTable(
                               dataRowMinHeight: 56,
                               dataRowMaxHeight: double.infinity,
                               columns: const [
@@ -943,11 +948,9 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                               }).toList(),
                             ),
                           ),
-                        ),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 24),
+      ],
     );
   }
 
