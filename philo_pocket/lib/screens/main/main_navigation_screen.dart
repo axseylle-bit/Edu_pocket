@@ -23,7 +23,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     const CoursScreen(embeddedInShell: true),
     const AleckseChatScreen(),
     const RevisionsScreen(),
-    const ProfileScreen(),
+    const ProfileScreen(embeddedInShell: true),
   ];
 
   @override

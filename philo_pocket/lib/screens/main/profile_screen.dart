@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/legal_transparency_notice.dart';
 import '../../core/models/academic_progression.dart';
 import '../../core/models/foyer_models.dart';
@@ -19,7 +20,12 @@ import '../dashboard/widgets/campus_status_widgets.dart';
 import '../legal/legal_document_viewer_screen.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
-  const ProfileScreen({super.key});
+  final bool embeddedInShell;
+
+  const ProfileScreen({
+    super.key,
+    this.embeddedInShell = false,
+  });
 
   @override
   ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
@@ -103,8 +109,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       _etablissementController.text = studentState.etablissementPrive;
     }
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final parentCodeAccent = isDark ? AppColors.goldSoft : AppColors.primary;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Mon profil')),
+      appBar: EduAppBar(
+        title: const Text('Mon profil'),
+        showBackButton: !widget.embeddedInShell,
+        fallbackRoute: '/hub?view=disciplines',
+        breadcrumbDark: isDark,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -127,7 +141,26 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           Text(email,
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.grey)),
-          const SizedBox(height: 28),
+          if (!studentState.isAnyTeacherAccount && userRole != 'parent') ...[
+            const SizedBox(height: 12),
+            Center(
+              child: OutlinedButton.icon(
+                onPressed: () => context.push('/profile-setup'),
+                icon: const Icon(Icons.school_outlined, size: 17),
+                label: const Text('Modifier ma classe, série ou voie'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: parentCodeAccent,
+                  side: BorderSide(
+                    color: parentCodeAccent.withValues(alpha: 0.45),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 24),
 
           if (studentState.isAdmin) ...[
             const AdminPreviewControlCard(),
@@ -195,20 +228,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               studentState.hasFullAccess) ...[
           // Section Code Invitation Parent
           Card(
-            color: AppColors.primary.withValues(alpha: 0.1),
+            color: parentCodeAccent.withValues(alpha: isDark ? 0.14 : 0.1),
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: AppColors.primary.withValues(alpha: 0.3)),
+              side: BorderSide(
+                color: parentCodeAccent.withValues(alpha: 0.35),
+              ),
             ),
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 children: [
-                  const Text(
+                  Text(
                     'Code de liaison Parent',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, color: AppColors.primary),
+                      fontWeight: FontWeight.bold,
+                      color: parentCodeAccent,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   const Text(
@@ -233,8 +270,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         IconButton(
                           tooltip: 'Copier le code de liaison parent',
-                          icon: const Icon(Icons.copy,
-                              size: 20, color: AppColors.primary),
+                          icon: Icon(Icons.copy,
+                              size: 20, color: parentCodeAccent),
                           onPressed: () {
                             Clipboard.setData(
                                 ClipboardData(text: invitationCode!));

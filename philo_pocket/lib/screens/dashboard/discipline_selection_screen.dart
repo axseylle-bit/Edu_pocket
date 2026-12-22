@@ -289,20 +289,24 @@ class _DisciplineSelectionScreenState
                       ),
                     ),
                     const SizedBox(width: 8),
-                    InkWell(
-                      onTap: () => _pushRoute('/profile-setup'),
-                      borderRadius: BorderRadius.circular(30),
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.border),
-                        ),
-                        child: const Icon(
-                          Icons.person_outline_rounded,
-                          color: AppColors.primary,
-                          size: 20,
+                    Tooltip(
+                      message: 'Mon profil & Code Parent',
+                      child: InkWell(
+                        key: const Key('hub_doors_profile_button'),
+                        onTap: () => _pushRoute('/profile'),
+                        borderRadius: BorderRadius.circular(30),
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: const Icon(
+                            Icons.person_outline_rounded,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -542,6 +546,38 @@ class _DisciplineSelectionScreenState
                               ),
                             ),
                           ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Tooltip(
+                    message: 'Mon profil & Code Parent',
+                    child: InkWell(
+                      key: const Key('hub_disciplines_profile_button'),
+                      onTap: () => _pushRoute('/profile'),
+                      borderRadius: BorderRadius.circular(999),
+                      child: Container(
+                        padding: const EdgeInsets.all(7),
+                        decoration: BoxDecoration(
+                          color: (isGeneral
+                                  ? AppColors.primary
+                                  : AppColors.techBlueprintDark)
+                              .withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: (isGeneral
+                                    ? AppColors.primary
+                                    : AppColors.techBlueprintDark)
+                                .withValues(alpha: 0.28),
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.person_outline_rounded,
+                          size: 18,
+                          color: isGeneral
+                              ? AppColors.primary
+                              : AppColors.techBlueprintDark,
                         ),
                       ),
                     ),

@@ -18,6 +18,7 @@ import '../../screens/chat/philosopher_chat_screen.dart';
 import '../../screens/dashboard/discipline_selection_screen.dart';
 import '../../screens/dashboard/discipline_workspace_screen.dart';
 import '../../screens/main/main_navigation_screen.dart';
+import '../../screens/main/profile_screen.dart';
 import '../../screens/cours/philo_pocket_screen.dart';
 import '../../screens/dashboard/parent_dashboard_screen.dart';
 import '../../screens/cours/cours_screen.dart';
@@ -410,6 +411,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/main',
       builder: (context, state) => const MainNavigationScreen(),
+    ),
+    GoRoute(
+      path: '/profile',
+      builder: (context, state) => const ProfileScreen(),
     ),
     GoRoute(
       path: '/parent',
