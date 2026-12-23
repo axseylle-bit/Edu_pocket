@@ -126,21 +126,21 @@ String? resolveAuthorizedRoute({
 
   if (_adminOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin) return null;
-    return '/main';
+    return '/hub?view=disciplines';
   }
 
   if (_teacherOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin || _teacherAuthorizedRoles.contains(normalizedRole)) {
       return null;
     }
-    return '/main';
+    return '/hub?view=disciplines';
   }
 
   if (_parentOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin || _parentAuthorizedRoles.contains(normalizedRole)) {
       return null;
     }
-    return '/main';
+    return '/hub?view=disciplines';
   }
 
   if (location == _roleSelectionRoute) {
@@ -149,7 +149,7 @@ String? resolveAuthorizedRoute({
     if (normalizedRole.isEmpty || isCreatorOrAdmin || isDebugMode) {
       return null;
     }
-    return normalizedRole == 'parent' ? '/parent' : '/main';
+    return normalizedRole == 'parent' ? '/parent' : '/hub?view=disciplines';
   }
 
   return null;

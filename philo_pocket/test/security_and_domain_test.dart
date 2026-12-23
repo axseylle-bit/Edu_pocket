@@ -174,7 +174,7 @@ Sujet Bac C
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        equals('/main'),
+        equals('/hub?view=disciplines'),
       );
       expect(
         resolveAuthorizedRoute(
@@ -184,7 +184,7 @@ Sujet Bac C
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        equals('/main'),
+        equals('/hub?view=disciplines'),
       );
       expect(
         resolveAuthorizedRoute(
@@ -194,7 +194,7 @@ Sujet Bac C
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        equals('/main'),
+        equals('/hub?view=disciplines'),
       );
 
       // Un enseignant peut accéder à /grading, mais pas à /parent
@@ -216,7 +216,7 @@ Sujet Bac C
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        equals('/main'),
+        equals('/hub?view=disciplines'),
       );
 
       // Un parent peut accéder à /parent et /rapport, mais pas à /grading
@@ -248,7 +248,7 @@ Sujet Bac C
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        equals('/main'),
+        equals('/hub?view=disciplines'),
       );
 
       // Un nouvel utilisateur sans rôle peut accéder à /role-selection (onboarding)

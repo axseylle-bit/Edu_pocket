@@ -725,14 +725,19 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
 
   Widget _buildDisciplineTile(BuildContext context, String id) {
     final item = _catalog[id]!;
+    final hasDirectCourses = _hasCourse(item.id);
     return _buildSpaceTile(
       context,
       icon: item.icon,
       title: item.title,
-      description: 'Ouvrir l’espace dédié de ${item.title}.',
-      status: 'Ouvrir',
+      description: hasDirectCourses
+          ? 'Ouvrir directement les cours de ${item.title}.'
+          : 'Ouvrir l’espace dédié de ${item.title}.',
+      status: hasDirectCourses ? 'Cours' : 'Ouvrir',
       onTap: () => context.push(
-        '/discipline-space?discipline=${item.id}&pole=${item.pole}',
+        hasDirectCourses
+            ? '/cours?discipline=${item.id}&pole=${item.pole}'
+            : '/discipline-space?discipline=${item.id}&pole=${item.pole}',
       ),
     );
   }

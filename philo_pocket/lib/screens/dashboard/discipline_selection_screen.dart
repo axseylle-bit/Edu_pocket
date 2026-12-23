@@ -1040,25 +1040,126 @@ class _DisciplineSelectionScreenState
                   ],
                 ),
                 const SizedBox(height: 14),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 11),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.goldSoft, AppColors.secondary],
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Text(
-                    'Embarquer sur le bureau PhiloPocket →',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.flagshipDark,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 12.5,
-                    ),
-                  ),
-                ),
+                Builder(builder: (context) {
+                  final canJumpToPhiloCourses =
+                      !_studentState.isTeacherLockedFromDiscipline('philo');
+                  final nivLower = _studentState.niveau.toLowerCase();
+                  final philoNiveau =
+                      (nivLower.contains('1') || nivLower.contains('prem'))
+                          ? '1ère'
+                          : 'Tle';
+                  if (!canJumpToPhiloCourses) {
+                    return Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [AppColors.goldSoft, AppColors.secondary],
+                        ),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Text(
+                        'Embarquer sur le bureau PhiloPocket →',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.flagshipDark,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(14),
+                            onTap: () => _pushRoute(
+                              '/cours?discipline=philo&pole=philo&niveau=$philoNiveau',
+                            ),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 11,
+                                horizontal: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    AppColors.goldSoft,
+                                    AppColors.secondary,
+                                  ],
+                                ),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: const Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.menu_book_rounded,
+                                    size: 15,
+                                    color: AppColors.flagshipDark,
+                                  ),
+                                  SizedBox(width: 6),
+                                  Flexible(
+                                    child: Text(
+                                      'Mes cours →',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: AppColors.flagshipDark,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 12.5,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        flex: 2,
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(14),
+                            onTap: () => _pushRoute('/philo-pocket'),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 11,
+                                horizontal: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: AppColors.secondary
+                                      .withValues(alpha: 0.65),
+                                ),
+                              ),
+                              child: const Text(
+                                'Cabinet',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }),
               ],
             ),
           ),
