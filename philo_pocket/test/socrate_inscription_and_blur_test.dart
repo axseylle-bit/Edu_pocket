@@ -1,0 +1,370 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:philo_pocket/core/models/socrate_access_policy.dart';
+import 'package:philo_pocket/core/models/student_level.dart';
+import 'package:philo_pocket/core/providers/student_provider.dart';
+import 'package:philo_pocket/modules/payments/socrate_announcement_card.dart';
+import 'package:philo_pocket/screens/auth/subscription_choice_screen.dart';
+import 'package:philo_pocket/screens/cours/cours_screen.dart';
+import 'package:philo_pocket/screens/cours/philo_pocket_screen.dart';
+
+class _FixedStudentNotifier extends StudentNotifier {
+  final StudentState fixedState;
+  _FixedStudentNotifier(this.fixedState) : super();
+
+  @override
+  Future<void> loadStudentData() async {
+    state = fixedState;
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  group('SocrateAccessPolicy — Frais 1 000 F & déblocage mensuel IPN', () {
+    test('socrate_inscription reste strictement au palier gratuit et isolé', () {
+      expect(
+        SubscriptionTier.fromDbValue('socrate_inscription'),
+        SubscriptionTier.gratuit,
+      );
+      expect(
+        SubscriptionPole.fromPalierKey('socrate_inscription'),
+        SubscriptionPole.philoInscription,
+      );
+      expect(
+        SubscriptionTier.tierForDiscipline(
+          const ['socrate_inscription'],
+          'Philosophie',
+        ),
+        SubscriptionTier.gratuit,
+      );
+      expect(
+        SocrateAccessPolicy.hasPaidSocrateInscription(
+          const ['socrate_inscription'],
+        ),
+        isTrue,
+      );
+      expect(
+        SocrateAccessPolicy.hasPaidSocrateInscription(const ['platon']),
+        isTrue,
+      );
+      expect(
+        SocrateAccessPolicy.hasPaidSocrateInscription(const ['pack_pole_sciences_essentiel']),
+        isFalse,
+      );
+    });
+
+    test('avant le 29 déc. 2026 : mois courant/passés ouverts, mois futurs floutés', () {
+      const socrate = StudentState(
+        tier: SubscriptionTier.gratuit,
+        niveau: 'Tle',
+        serie: 'A',
+      );
+      final beforeEffective = DateTime(2026, 12, 23); // 3e mois IPN
+
+      // 1er mois IPN (passé)
+      final past = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: socrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'Les passions',
+        now: beforeEffective,
+      );
+      expect(past.isLocked, isFalse);
+
+      // 3e mois IPN (courant)
+      final current = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: socrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'L\'art et la technique',
+        now: beforeEffective,
+      );
+      expect(current.isLocked, isFalse);
+
+      // 4e mois IPN (mois prochain)
+      final nextMonth = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: socrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'La tradition',
+        now: beforeEffective,
+      );
+      expect(nextMonth.isLocked, isTrue);
+      expect(nextMonth.reason, SocrateCourseLockReason.futureMonth);
+      expect(
+        nextMonth.badgeLabel,
+        'Bientôt disponible – Déblocage le mois prochain',
+      );
+    });
+
+    test('dès le 29 déc. 2026 : 1 000 F requis sans paiement, débloqué après paiement', () {
+      final onEffective = DateTime(2026, 12, 29); // mardi 29 déc. 2026 (3e mois IPN)
+
+      const unpaidSocrate = StudentState(
+        tier: SubscriptionTier.gratuit,
+        niveau: 'Tle',
+        serie: 'A',
+      );
+      final unpaidCurrent = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: unpaidSocrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'L\'art et la technique',
+        now: onEffective,
+      );
+      expect(unpaidCurrent.isLocked, isTrue);
+      expect(unpaidCurrent.reason, SocrateCourseLockReason.inscriptionRequired);
+
+      const paidSocrate = StudentState(
+        tier: SubscriptionTier.gratuit,
+        activePalierKeys: ['socrate_inscription'],
+        niveau: 'Tle',
+        serie: 'A',
+      );
+      final paidCurrent = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: paidSocrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'L\'art et la technique',
+        now: onEffective,
+      );
+      expect(paidCurrent.isLocked, isFalse);
+
+      // Même payé, un mois futur reste flouté jusqu'au mois prévu
+      final paidFuture = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: paidSocrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'La tradition',
+        now: onEffective,
+      );
+      expect(paidFuture.isLocked, isTrue);
+      expect(paidFuture.reason, SocrateCourseLockReason.futureMonth);
+
+      // Platon/Aristote et Super Admin gardent tout ouvert
+      const platon = StudentState(
+        tier: SubscriptionTier.essentiel,
+        activePalierKeys: ['platon'],
+        niveau: 'Tle',
+        serie: 'A',
+      );
+      expect(
+        SocrateAccessPolicy.evaluatePhiloNotionAccess(
+          student: platon,
+          niveau: 'Tle',
+          serie: 'A',
+          notion: 'La tradition',
+          now: onEffective,
+        ).isLocked,
+        isFalse,
+      );
+
+      const admin = StudentState(
+        tier: SubscriptionTier.gratuit,
+        isAdmin: true,
+        niveau: 'Tle',
+        serie: 'A',
+      );
+      expect(
+        SocrateAccessPolicy.evaluatePhiloNotionAccess(
+          student: admin,
+          niveau: 'Tle',
+          serie: 'A',
+          notion: 'La tradition',
+          now: onEffective,
+        ).isLocked,
+        isFalse,
+      );
+
+      // Super Admin en aperçu Socrate subit bien les règles Socrate
+      final adminPreviewSocrate = admin.copyWith(
+        adminPreviewTier: SubscriptionTier.gratuit,
+      );
+      expect(
+        SocrateAccessPolicy.evaluatePhiloNotionAccess(
+          student: adminPreviewSocrate,
+          niveau: 'Tle',
+          serie: 'A',
+          notion: 'L\'art et la technique',
+          now: onEffective,
+        ).reason,
+        SocrateCourseLockReason.inscriptionRequired,
+      );
+    });
+  });
+
+  group('Widgets Socrate — Annonce, grisé et floutage (390×844 & 1366×600)', () {
+    testWidgets('SocrateAnnouncementCard affiche le message exact et le bouton 1 000 F', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(16),
+              child: SocrateAnnouncementCard(
+                hasPaidInscription: false,
+                now: DateTime(2026, 12, 23),
+                onPayPressed: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Cours gratuit'), findsOneWidget);
+      expect(
+        find.text(
+          'Pour accéder aux cours gratuits du palier Socrate, vous devez vous acquitter des frais d\'inscription annuels uniques à hauteur de 1 000 F. Cette mesure sera effective dès mardi prochain (29 décembre 2026).',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('S\'inscrire (1 000 F)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('SubscriptionChoiceScreen grise Socrate tout en gardant Cours gratuit et 1 000 F', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith(
+              (_) => _FixedStudentNotifier(
+                const StudentState(
+                  tier: SubscriptionTier.gratuit,
+                  niveau: 'Tle',
+                  serie: 'A',
+                ),
+              ),
+            ),
+          ],
+          child: const MaterialApp(
+            home: SubscriptionChoiceScreen(targetDiscipline: 'philo'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.text('S\'inscrire (1 000 F)'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Cours gratuit'), findsWidgets);
+      expect(find.textContaining('Frais d\'inscription annuels : 1 000 F'), findsOneWidget);
+      expect(find.text('S\'inscrire (1 000 F)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('PhiloPocketScreen affiche l’encart Socrate et le bouton S’inscrire (1 000 F)', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      const state = StudentState(
+        tier: SubscriptionTier.gratuit,
+        niveau: 'Tle',
+        serie: 'A',
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith((_) => _FixedStudentNotifier(state)),
+          ],
+          child: const MaterialApp(
+            home: PhiloPocketScreen(overrideStudentState: state),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.text('Cours gratuit'), findsWidgets);
+      expect(find.text('S\'inscrire (1 000 F)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('CoursScreen floute les cours futurs et bloque leur ouverture', (tester) async {
+      tester.view.physicalSize = const Size(1366, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      var viewerOpened = false;
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, __) => CoursScreen(
+              initialDiscipline: 'philo',
+              initialPole: 'philo',
+              initialNiveau: 'Tle',
+              referenceDate: DateTime(2026, 12, 23),
+            ),
+          ),
+          GoRoute(
+            path: '/course-viewer',
+            builder: (_, __) {
+              viewerOpened = true;
+              return const Scaffold(body: Text('Viewer ouvert'));
+            },
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studentProvider.overrideWith(
+              (_) => _FixedStudentNotifier(
+                const StudentState(
+                  tier: SubscriptionTier.gratuit,
+                  niveau: 'Tle',
+                  serie: 'A',
+                ),
+              ),
+            ),
+          ],
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Fait défiler la liste verticale jusqu'au premier cours du mois prochain (T2 / 4e mois IPN)
+      final futureBadgeFinder =
+          find.text('Bientôt disponible – Déblocage le mois prochain');
+      final listViewFinder = find.byType(ListView);
+      for (var i = 0; i < 25 && futureBadgeFinder.evaluate().isEmpty; i++) {
+        await tester.drag(listViewFinder, const Offset(0, -350));
+        await tester.pumpAndSettle();
+      }
+
+      // Vérifie présence de l'effet blur (ImageFiltered) et du label mois prochain
+      expect(find.byType(ImageFiltered), findsWidgets);
+      expect(futureBadgeFinder, findsWidgets);
+
+      // Taper sur un cours flouté ouvre la modale explicative et NE navigue PAS vers /course-viewer
+      await tester.ensureVisible(futureBadgeFinder.first);
+      await tester.pumpAndSettle();
+      await tester.tap(futureBadgeFinder.first);
+      await tester.pumpAndSettle();
+
+      expect(viewerOpened, isFalse);
+      expect(find.text('Cours verrouillé · Progression mensuelle'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

@@ -5,7 +5,9 @@ import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/services/course_asset_registry.dart';
 import '../auth/mobile_money_payment_modal.dart';
 import '../../modules/payments/payment_settings_service.dart';
+import '../../modules/payments/socrate_announcement_card.dart';
 import '../../core/models/quiz_model.dart';
+import '../../core/models/socrate_access_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:go_router/go_router.dart';
@@ -369,6 +371,95 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       EduBreadcrumbItem(discLabel, route: discHomeRoute),
       EduBreadcrumbItem(widget.notion),
     ];
+
+    if (isPhiloRequest) {
+      final socrateAccess = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: student,
+        niveau: niveau,
+        serie: effectiveSerie,
+        notion: widget.notion,
+        effectiveDate:
+            PaymentSettingsService().currentConfig.effectiveSocrateDate,
+      );
+      if (socrateAccess.isLocked) {
+        final hasPaidSocrate = SocrateAccessPolicy.hasPaidSocrateInscription(
+          student.activePalierKeys,
+        );
+        return Scaffold(
+          appBar: EduAppBar(
+            fallbackRoute: discFallback,
+            title: Text(
+              widget.notion,
+              style: const TextStyle(fontSize: 16, color: Colors.white),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            backgroundColor: const Color(0xFF475569),
+            foregroundColor: Colors.white,
+            breadcrumbDark: true,
+            breadcrumbs: viewerBreadcrumbs,
+          ),
+          body: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 480),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(18),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFFE2E8F0),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.lock_rounded,
+                          size: 46,
+                          color: Color(0xFF475569),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        socrateAccess.isFutureMonth
+                            ? socrateAccess.badgeLabel
+                            : 'Inscription annuelle Socrate requise',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        socrateAccess.explanation,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          height: 1.45,
+                          color: Color(0xFF475569),
+                        ),
+                      ),
+                      if (!hasPaidSocrate) ...[
+                        const SizedBox(height: 18),
+                        SocrateAnnouncementCard(
+                          hasPaidInscription: false,
+                          compact: true,
+                          onPayPressed: () =>
+                              openSocrateInscriptionPaymentModal(context),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
 
     if (isPhiloToDraft) {
       final isIntro = _isSegmentIntroNotion(widget.notion);

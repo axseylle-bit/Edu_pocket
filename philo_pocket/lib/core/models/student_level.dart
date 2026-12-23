@@ -47,7 +47,11 @@ enum SubscriptionTier {
 
   static SubscriptionTier fromDbValue(String? value) {
     final v = value?.toLowerCase().trim() ?? '';
-    if (v.isEmpty || v == 'gratuit' || v == 'socrate' || v == 'heron') {
+    if (v.isEmpty ||
+        v == 'gratuit' ||
+        v == 'socrate' ||
+        v.startsWith('socrate_inscription') ||
+        v == 'heron') {
       return SubscriptionTier.gratuit;
     }
 
@@ -118,6 +122,7 @@ enum SubscriptionTier {
 /// entre disciplines (payer Platon ne débloque jamais Sciences ni Technique).
 enum SubscriptionPole {
   philo,
+  philoInscription,
   sciences,
   litterature,
   economie,
@@ -143,6 +148,9 @@ enum SubscriptionPole {
 
   static SubscriptionPole fromPalierKey(String? palierKey) {
     final v = palierKey?.toLowerCase().trim() ?? '';
+    if (v.contains('socrate_inscription')) {
+      return SubscriptionPole.philoInscription;
+    }
     if (v.contains('pack_general_')) {
       return SubscriptionPole.allGeneral;
     }

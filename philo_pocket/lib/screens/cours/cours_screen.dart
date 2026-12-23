@@ -1,9 +1,12 @@
+import 'dart:ui' show ImageFilter;
 import '../auth/mobile_money_payment_modal.dart';
 import '../../modules/payments/payment_settings_service.dart';
+import '../../modules/payments/socrate_announcement_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/models/programmes_officiels.dart';
+import '../../core/models/socrate_access_policy.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/constants/app_colors.dart';
@@ -14,6 +17,7 @@ class CoursScreen extends ConsumerStatefulWidget {
   final String? initialDiscipline;
   final String? initialPole;
   final bool embeddedInShell;
+  final DateTime? referenceDate;
 
   const CoursScreen({
     super.key,
@@ -21,6 +25,7 @@ class CoursScreen extends ConsumerStatefulWidget {
     this.initialDiscipline,
     this.initialPole,
     this.embeddedInShell = false,
+    this.referenceDate,
   });
 
   @override
@@ -526,6 +531,18 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             const SizedBox(height: 14),
             // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION DÉDIÉE À LA MATIÈRE
             _buildSubscriptionBanner(context),
+            if (_discipline == 'philo' &&
+                SocrateAccessPolicy.shouldShowSocrateNotice(studentState)) ...[
+              const SizedBox(height: 12),
+              SocrateAnnouncementCard(
+                hasPaidInscription:
+                    SocrateAccessPolicy.hasPaidSocrateInscription(
+                  studentState.activePalierKeys,
+                ),
+                now: widget.referenceDate,
+                compact: true,
+              ),
+            ],
           ],
 
           const SizedBox(height: 14),
@@ -1997,6 +2014,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                     const TextStyle(fontSize: 11.5, color: AppColors.textMuted),
               ),
               children: notions.map((notion) {
+                final studentState = ref.read(studentProvider);
                 final isRead = _readCourses.contains(notion);
                 final lowerNotion = notion.toLowerCase();
                 final isSegmentIntro =
@@ -2010,8 +2028,115 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                         notion: notion,
                       )
                     : null;
+                final socrateAccess = _discipline == 'philo'
+                    ? SocrateAccessPolicy.evaluatePhiloNotionAccess(
+                        student: studentState,
+                        niveau: _niveauPhilo,
+                        serie: _seriePhilo,
+                        notion: notion,
+                        now: widget.referenceDate,
+                        effectiveDate: PaymentSettingsService()
+                            .currentConfig
+                            .effectiveSocrateDate,
+                      )
+                    : null;
+                final isLocked = socrateAccess?.isLocked == true;
+                final hasPaidSocrate =
+                    SocrateAccessPolicy.hasPaidSocrateInscription(
+                  studentState.activePalierKeys,
+                );
+
+                final rowContent = Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0, vertical: 12.0),
+                  child: Row(
+                    children: [
+                      Icon(
+                        isLocked
+                            ? Icons.lock_rounded
+                            : (isRead
+                                ? Icons.check_circle_rounded
+                                : (isSegmentIntro
+                                    ? Icons.bookmark_added_rounded
+                                    : Icons.menu_book_rounded)),
+                        size: 20,
+                        color: isLocked
+                            ? const Color(0xFF64748B)
+                            : (isRead
+                                ? Colors.green
+                                : (isSegmentIntro
+                                    ? AppColors.accent
+                                    : badgeColor)),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              notion,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight
+                                    .normal, // NOTIONS PAS EN GRAS, AU NORMAL
+                                fontStyle: isSegmentIntro
+                                    ? FontStyle.italic
+                                    : FontStyle.normal,
+                                color: isLocked
+                                    ? const Color(0xFF475569)
+                                    : (isRead
+                                        ? Colors.black87
+                                        : AppColors.textDark),
+                              ),
+                            ),
+                            if (notionMonthLabel != null) ...[
+                              const SizedBox(height: 4),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: badgeColor.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  'IPN · $notionMonthLabel',
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: badgeColor,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        isLocked
+                            ? Icons.lock_outline_rounded
+                            : Icons.chevron_right_rounded,
+                        size: 20,
+                        color: isLocked
+                            ? const Color(0xFF64748B)
+                            : Colors.grey.shade400,
+                      ),
+                    ],
+                  ),
+                );
+
                 return InkWell(
                   onTap: () async {
+                    if (isLocked && socrateAccess != null) {
+                      await showSocrateLockedCourseModal(
+                        context,
+                        notionTitle: notion,
+                        access: socrateAccess,
+                        hasPaidInscription: hasPaidSocrate,
+                      );
+                      return;
+                    }
                     await context
                         .push(Uri(path: '/course-viewer', queryParameters: {
                       'notion': notion,
@@ -2021,72 +2146,77 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                     }).toString());
                     _loadData();
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16.0, vertical: 12.0),
-                    child: Row(
-                      children: [
-                        Icon(
-                          isRead
-                              ? Icons.check_circle_rounded
-                              : (isSegmentIntro
-                                  ? Icons.bookmark_added_rounded
-                                  : Icons.menu_book_rounded),
-                          size: 20,
-                          color: isRead
-                              ? Colors.green
-                              : (isSegmentIntro
-                                  ? AppColors.accent
-                                  : badgeColor),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                  child: isLocked && socrateAccess != null
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Stack(
+                            alignment: Alignment.center,
                             children: [
-                              Text(
-                                notion,
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight
-                                      .normal, // NOTIONS PAS EN GRAS, AU NORMAL
-                                  fontStyle: isSegmentIntro
-                                      ? FontStyle.italic
-                                      : FontStyle.normal,
-                                  color: isRead
-                                      ? Colors.black87
-                                      : AppColors.textDark,
+                              ImageFiltered(
+                                imageFilter: ImageFilter.blur(
+                                  sigmaX: 4.5,
+                                  sigmaY: 4.5,
+                                ),
+                                child: Opacity(
+                                  opacity: 0.65,
+                                  child: rowContent,
                                 ),
                               ),
-                              if (notionMonthLabel != null) ...[
-                                const SizedBox(height: 4),
-                                Container(
+                              Positioned.fill(
+                                child: Container(
+                                  color: const Color(0xFFF1F5F9)
+                                      .withValues(alpha: 0.55),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
+                                    horizontal: 14,
+                                    vertical: 8,
                                   ),
-                                  decoration: BoxDecoration(
-                                    color: badgeColor.withValues(alpha: 0.1),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    'IPN · $notionMonthLabel',
-                                    style: TextStyle(
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: badgeColor,
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white
+                                            .withValues(alpha: 0.92),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                        border: Border.all(
+                                          color: const Color(0xFF94A3B8),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(
+                                            Icons.lock_rounded,
+                                            size: 14,
+                                            color: Color(0xFF475569),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Flexible(
+                                            child: Text(
+                                              socrateAccess.badgeLabel,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 11.2,
+                                                fontWeight: FontWeight.w700,
+                                                color: Color(0xFF334155),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ],
+                              ),
                             ],
                           ),
-                        ),
-                        Icon(Icons.chevron_right_rounded,
-                            size: 20, color: Colors.grey.shade400),
-                      ],
-                    ),
-                  ),
+                        )
+                      : rowContent,
                 );
               }).toList(),
             ),
@@ -2172,115 +2302,160 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             Expanded(
               child: ListView(
                 children: [
-                  // --- PALIER 1 : DÉCOUVERTE / SOCRATE (0 FCFA) ---
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade50,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.grey.shade300),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              isPhilo
-                                  ? 'Palier 1 : Socrate (Actuel)'
-                                  : 'Palier 1 : Découverte (Actuel)',
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: AppColors.textDark),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: const Text('Gratuit (0 F)',
+                  // --- PALIER 1 : DÉCOUVERTE / SOCRATE (GRATUIT · INSCRIPTION 1 000 F) ---
+                  Opacity(
+                    opacity: isPhilo ? 0.90 : 1.0,
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: isPhilo
+                            ? const Color(0xFFF1F5F9)
+                            : Colors.grey.shade50,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: isPhilo
+                              ? const Color(0xFF94A3B8)
+                              : Colors.grey.shade300,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  isPhilo
+                                      ? 'Palier 1 : Socrate (Actuel)'
+                                      : 'Palier 1 : Découverte (Actuel)',
                                   style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold)),
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                    color: isPhilo
+                                        ? const Color(0xFF334155)
+                                        : AppColors.textDark,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: isPhilo
+                                      ? const Color(0xFF64748B)
+                                      : Colors.grey.shade200,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  isPhilo ? 'Cours gratuit' : 'Gratuit (0 F)',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                    color: isPhilo
+                                        ? Colors.white
+                                        : AppColors.textDark,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (isPhilo) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              SocrateAccessPolicy.shortFeeMention(
+                                feeFcfa: PaymentSettingsService()
+                                    .currentConfig
+                                    .socrateInscriptionPriceFcfa,
+                                effectiveDate: PaymentSettingsService()
+                                    .currentConfig
+                                    .effectiveSocrateDate,
+                                now: widget.referenceDate,
+                              ),
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF92400E),
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            SocrateAnnouncementCard(
+                              hasPaidInscription: SocrateAccessPolicy
+                                  .hasPaidSocrateInscription(
+                                ref.read(studentProvider).activePalierKeys,
+                              ),
+                              now: widget.referenceDate,
+                              compact: true,
+                              onPayPressed: () {
+                                Navigator.pop(sheetCtx);
+                                openSocrateInscriptionPaymentModal(context);
+                              },
                             ),
                           ],
-                        ),
-                        const SizedBox(height: 8),
-                        if (isPhilo) ...[
-                          const Text(
-                              '• 🏛️ Tout le contenu Platon (cours 100% gratuit, TD guidés, Flashcards, quiz 7 Q/notion)',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 🌌 Mythes philosophiques immersifs en 3D (Allégorie de la caverne...)',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 🎭 TP & Ateliers pratiques de philosophie et pensée critique',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 💬 Dialogue direct avec les grands philosophes (Agents IA auteurs)',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 🏆 Sujets et Annales officiels commentés',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• ⚡ Mode 100% Hors-ligne (téléchargement pour réviser sans connexion)',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 🤖 Correction personnalisée des dissertations par ALECKSE (150 requêtes / jour)',
-                              style: TextStyle(fontSize: 12)),
-                        ] else ...[
-                          const Text(
-                              '• 🏆 Section III Complète : Situations sommatives notées sur 20 points',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 📐 Grille critériée officielle IPN (C1, C2, C3, C4) & barèmes d\'harmonisation',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 📚 Annales d\'examen d\'État résolues et commentées',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• ⚡ Mode 100% Hors-ligne (téléchargement PDF intégral et révision sans internet)',
-                              style: TextStyle(fontSize: 12)),
-                          const Text(
-                              '• 🤖 Mentor IA ALECKSE Grand Confort (150 requêtes / jour) 24h/24',
-                              style: TextStyle(fontSize: 12)),
-                        ],
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: () {
-                              Navigator.pop(sheetCtx);
-                              MobileMoneyPaymentModal.show(
-                                context,
-                                tierTitle: 'Palier Confort ($disciplineTitle)',
-                                tierKey: isPhilo ? 'aristote' : 'confort',
-                                amountFcfa: PaymentSettingsService()
-                                    .currentConfig
-                                    .aristotePriceFcfa,
-                                onSuccess: () {},
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF6A4C93),
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 11),
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10)),
-                            ),
-                            icon: const Icon(Icons.rocket_launch, size: 18),
-                            label: Text(
-                              'Débloquer le Confort (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)})',
-                              style: const TextStyle(
-                                  fontSize: 13, fontWeight: FontWeight.bold),
+                          const SizedBox(height: 8),
+                          if (isPhilo) ...[
+                            const Text(
+                                '• Fiches de cours simples conformes IPN (déblocage progressif mois par mois)',
+                                style: TextStyle(fontSize: 12)),
+                            const Text(
+                                '• Quiz d\'évaluation (5 questions par notion)',
+                                style: TextStyle(fontSize: 12)),
+                            const Text(
+                                '• ALECKSE accès limité (5 requêtes / jour)',
+                                style: TextStyle(fontSize: 12)),
+                          ] else ...[
+                            const Text(
+                                '• 🏆 Section III Complète : Situations sommatives notées sur 20 points',
+                                style: TextStyle(fontSize: 12)),
+                            const Text(
+                                '• 📐 Grille critériée officielle IPN (C1, C2, C3, C4) & barèmes d\'harmonisation',
+                                style: TextStyle(fontSize: 12)),
+                            const Text(
+                                '• 📚 Annales d\'examen d\'État résolues et commentées',
+                                style: TextStyle(fontSize: 12)),
+                            const Text(
+                                '• ⚡ Mode 100% Hors-ligne (téléchargement PDF intégral et révision sans internet)',
+                                style: TextStyle(fontSize: 12)),
+                            const Text(
+                                '• 🤖 Mentor IA ALECKSE Grand Confort (150 requêtes / jour) 24h/24',
+                                style: TextStyle(fontSize: 12)),
+                          ],
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                Navigator.pop(sheetCtx);
+                                MobileMoneyPaymentModal.show(
+                                  context,
+                                  tierTitle:
+                                      'Palier Confort ($disciplineTitle)',
+                                  tierKey: isPhilo ? 'aristote' : 'confort',
+                                  amountFcfa: PaymentSettingsService()
+                                      .currentConfig
+                                      .aristotePriceFcfa,
+                                  onSuccess: () {},
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF6A4C93),
+                                foregroundColor: Colors.white,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 11),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10)),
+                              ),
+                              icon: const Icon(Icons.rocket_launch, size: 18),
+                              label: Text(
+                                'Débloquer le Confort (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)})',
+                                style: const TextStyle(
+                                    fontSize: 13, fontWeight: FontWeight.bold),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
 

@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/models/student_level.dart';
+import '../../core/models/socrate_access_policy.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/legal_transparency_notice.dart';
 import 'mobile_money_payment_modal.dart';
 import '../../modules/payments/mobile_money_numbers_card.dart';
 import '../../modules/payments/payment_settings_service.dart';
+import '../../modules/payments/socrate_announcement_card.dart';
 
 class SubscriptionChoiceScreen extends StatefulWidget {
   final String targetDiscipline;
@@ -192,8 +194,25 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     String? badgeText,
     bool isTechnique = false,
     bool enableDurationPicker = false,
+    bool isSocrateTransition = false,
+    String? socrateFeeMention,
+    bool hasPaidSocrateInscription = false,
   }) {
     final effectiveBadge = badgeText ?? (isPopular ? 'LE PLUS CHOISI' : null);
+    final socrateFeeFcfa = _config.socrateInscriptionPriceFcfa;
+    final socrateFeeShort =
+        MobileMoneyPaymentConfig.formatFcfaShort(socrateFeeFcfa);
+    final socrateEffective = SocrateAccessPolicy.isEffectiveNow(
+      effectiveDate: _config.effectiveSocrateDate,
+    );
+    final cardSurfaceColor = isSocrateTransition
+        ? const Color(0xFFF1F5F9)
+        : Colors.white;
+    final cardBorderColor = isSocrateTransition
+        ? const Color(0xFF94A3B8)
+        : ((isPopular || badgeText != null)
+            ? color
+            : AppColors.border.withValues(alpha: 0.5));
     final selectedMonths =
         enableDurationPicker && amountFcfa > 0 ? (_selectedMonthsByCard[tierKey] ?? 1) : 1;
     final effectiveAmount = enableDurationPicker && amountFcfa > 0
@@ -223,17 +242,16 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardSurfaceColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: (isPopular || badgeText != null)
-              ? color
-              : AppColors.border.withValues(alpha: 0.5),
-          width: (isPopular || badgeText != null) ? 2 : 1,
+          color: cardBorderColor,
+          width: (isPopular || badgeText != null) ? 2 : 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.1),
+            color: (isSocrateTransition ? const Color(0xFF64748B) : color)
+                .withValues(alpha: isSocrateTransition ? 0.08 : 0.1),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -245,36 +263,42 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
           borderRadius: BorderRadius.circular(20),
           onTap: _isLoading
               ? null
-              : () => _onSelectPlan(
-                    tierKey: effectiveTierKey,
-                    tierTitle: effectiveTitle,
-                    amountFcfa: effectiveAmount,
-                    isTechnique: isTechnique,
-                  ),
-          child: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (effectiveBadge != null)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    margin: const EdgeInsets.only(bottom: 12),
-                    decoration: BoxDecoration(
-                      color: color,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      effectiveBadge,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.1,
+              : (isSocrateTransition && !hasPaidSocrateInscription
+                  ? () => openSocrateInscriptionPaymentModal(context)
+                  : () => _onSelectPlan(
+                        tierKey: effectiveTierKey,
+                        tierTitle: effectiveTitle,
+                        amountFcfa: effectiveAmount,
+                        isTechnique: isTechnique,
+                      )),
+          child: Opacity(
+            opacity: isSocrateTransition ? 0.90 : 1.0,
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (effectiveBadge != null)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      margin: const EdgeInsets.only(bottom: 12),
+                      decoration: BoxDecoration(
+                        color: isSocrateTransition
+                            ? const Color(0xFF64748B)
+                            : color,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        effectiveBadge,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.1,
+                        ),
                       ),
                     ),
-                  ),
                 Row(
                   children: [
                     Container(
@@ -372,6 +396,19 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                               style: const TextStyle(
                                 color: AppColors.textMuted,
                                 fontSize: 11,
+                              ),
+                            ),
+                          ],
+                          if (isSocrateTransition &&
+                              socrateFeeMention != null) ...[
+                            const SizedBox(height: 5),
+                            Text(
+                              socrateFeeMention,
+                              style: const TextStyle(
+                                color: Color(0xFF92400E),
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                height: 1.3,
                               ),
                             ),
                           ],
@@ -502,40 +539,75 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                       ),
                     )),
                 const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: _isLoading
-                        ? null
-                        : () => _onSelectPlan(
-                              tierKey: effectiveTierKey,
-                              tierTitle: effectiveTitle,
-                              amountFcfa: effectiveAmount,
-                              isTechnique: isTechnique,
-                            ),
-                    icon: Icon(
-                      effectiveAmount > 0
-                          ? Icons.payment_rounded
-                          : Icons.play_arrow_rounded,
-                      size: 18,
+                if (isSocrateTransition) ...[
+                  SocrateAnnouncementCard(
+                    hasPaidInscription: hasPaidSocrateInscription,
+                    compact: true,
+                    onPayPressed: () =>
+                        openSocrateInscriptionPaymentModal(context),
+                  ),
+                  if (!hasPaidSocrateInscription && !socrateEffective) ...[
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      width: double.infinity,
+                      child: TextButton.icon(
+                        onPressed: _isLoading
+                            ? null
+                            : () => _onSelectPlan(
+                                  tierKey: effectiveTierKey,
+                                  tierTitle: effectiveTitle,
+                                  amountFcfa: 0,
+                                  isTechnique: isTechnique,
+                                ),
+                        icon: const Icon(Icons.play_arrow_rounded, size: 17),
+                        label: Text(
+                          'Découvrir gratuitement avant le 29 déc. (frais $socrateFeeShort ensuite)',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF475569),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
                     ),
-                    label: Text(
-                      effectiveAmount > 0
-                          ? 'Choisir & payer cette formule'
-                          : 'Continuer gratuitement',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: color,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                  ],
+                ] else
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: _isLoading
+                          ? null
+                          : () => _onSelectPlan(
+                                tierKey: effectiveTierKey,
+                                tierTitle: effectiveTitle,
+                                amountFcfa: effectiveAmount,
+                                isTechnique: isTechnique,
+                              ),
+                      icon: Icon(
+                        effectiveAmount > 0
+                            ? Icons.payment_rounded
+                            : Icons.play_arrow_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        effectiveAmount > 0
+                            ? 'Choisir & payer cette formule'
+                            : 'Continuer gratuitement',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: color,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
                   ),
-                ),
               ],
+            ),
             ),
           ),
         ),
@@ -671,7 +743,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
     String? tier3Badge;
 
     List<String> tier1Features = [
-      'Accès aux fiches de cours simples conformes IPN',
+      'Accès aux fiches de cours simples conformes IPN (déblocage progressif mois par mois)',
       'Quiz d\'évaluation (5 questions par notion)',
       'ALECKSE accès limité (5 requêtes / jour)',
       'Académie EVA : Statut Initié & 50 Crédits EVA offerts',
@@ -1280,18 +1352,47 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                   ],
                 ),
               ),
-              _buildSubscriptionCard(
-                context,
-                title: tier1Name,
-                subtitle: tier1Subtitle,
-                price: tier1Price,
-                billingPeriod: null,
-                color: tier1Color,
-                icon: tier1Icon,
-                tierKey: tier1Key,
-                amountFcfa: 0,
-                features: tier1Features,
-              ),
+              Builder(builder: (context) {
+                final isSocrateCard = tier1Key == 'socrate';
+                bool hasPaidSocrate = false;
+                if (isSocrateCard) {
+                  try {
+                    final st = ProviderScope.containerOf(
+                      context,
+                      listen: false,
+                    ).read(studentProvider);
+                    hasPaidSocrate = st.hasFullAccess ||
+                        SocrateAccessPolicy.hasPaidSocrateInscription(
+                          st.activePalierKeys,
+                        );
+                  } catch (_) {}
+                }
+                return _buildSubscriptionCard(
+                  context,
+                  title: tier1Name,
+                  subtitle: isSocrateCard
+                      ? 'Transition vers inscription annuelle unique'
+                      : tier1Subtitle,
+                  price: isSocrateCard ? 'Cours gratuit' : tier1Price,
+                  billingPeriod: null,
+                  badgeText: isSocrateCard
+                      ? 'COURS GRATUIT · TRANSITION'
+                      : null,
+                  color: isSocrateCard ? const Color(0xFF64748B) : tier1Color,
+                  icon: tier1Icon,
+                  tierKey: tier1Key,
+                  amountFcfa: 0,
+                  isSocrateTransition: isSocrateCard,
+                  hasPaidSocrateInscription: hasPaidSocrate,
+                  socrateFeeMention: isSocrateCard
+                      ? SocrateAccessPolicy.shortFeeMention(
+                          feeFcfa: cfg.socrateInscriptionPriceFcfa,
+                          effectiveDate: cfg.effectiveSocrateDate,
+                        )
+                      : null,
+                  features: tier1Features,
+                );
+              }),
               _buildSubscriptionCard(
                 context,
                 title: tier2Name,

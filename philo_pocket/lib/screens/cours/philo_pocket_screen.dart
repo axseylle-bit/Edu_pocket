@@ -5,10 +5,12 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/models/academic_progression.dart';
+import '../../core/models/socrate_access_policy.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/models/student_level.dart';
 import '../../core/services/philosopher_catalog_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../../modules/payments/socrate_announcement_card.dart';
 import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import '../chat/widgets/aleckse_avatar_widget.dart';
 import '../dashboard/widgets/campus_status_widgets.dart';
@@ -202,6 +204,24 @@ class PhiloPocketScreen extends ConsumerWidget {
       SubscriptionTier.gratuit => 'Professeure IA · Accès limité (5 req/j)',
     };
 
+    final isSocrateTransition = SocrateAccessPolicy.shouldShowSocrateNotice(
+      studentState,
+    );
+    final hasPaidSocrate = SocrateAccessPolicy.hasPaidSocrateInscription(
+      studentState.activePalierKeys,
+    );
+    final socrateLabelColor =
+        isSocrateTransition ? const Color(0xFF64748B) : AppColors.socrateGreen;
+    final socrateMesCoursColor =
+        isSocrateTransition ? const Color(0xFF64748B) : AppColors.primary;
+    final socrateMesCoursGradient = isSocrateTransition
+        ? const LinearGradient(
+            colors: [Color(0xFF64748B), Color(0xFF475569)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          )
+        : AppColors.primaryGradient;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -221,10 +241,23 @@ class PhiloPocketScreen extends ConsumerWidget {
         const SizedBox(height: 20),
 
         _buildStrataLabel(
-          '1 · FORMULE SOCRATE · ACCÈS GRATUIT',
-          AppColors.socrateGreen,
+          isSocrateTransition
+              ? '1 · FORMULE SOCRATE · COURS GRATUIT (INSCRIPTION 1 000 F)'
+              : '1 · FORMULE SOCRATE · ACCÈS GRATUIT',
+          socrateLabelColor,
         ),
+        if (isSocrateTransition) ...[
+          const SizedBox(height: 8),
+          SocrateAnnouncementCard(
+            hasPaidInscription: hasPaidSocrate,
+            compact: true,
+          ),
+        ],
         const SizedBox(height: 10),
+        Opacity(
+          opacity: isSocrateTransition && !hasPaidSocrate ? 0.88 : 1.0,
+          child: Column(
+            children: [
         Row(
           children: [
             Expanded(
@@ -234,12 +267,18 @@ class PhiloPocketScreen extends ConsumerWidget {
                 title: 'Mes cours',
                 subtitle: isTeacherLocked
                     ? kTeacherPartnerLockedMessage
-                    : 'Cours simples · Classe ($philoNiveau)',
+                    : (isSocrateTransition
+                        ? 'Cours gratuit · Déblocage mensuel ($philoNiveau)'
+                        : 'Cours simples · Classe ($philoNiveau)'),
                 icon: Icons.menu_book_rounded,
-                color: AppColors.primary,
-                gradient: AppColors.primaryGradient,
-                borderColor: AppColors.secondary.withValues(alpha: 0.65),
-                topBadge: 'Socrate · Gratuit',
+                color: socrateMesCoursColor,
+                gradient: socrateMesCoursGradient,
+                borderColor: isSocrateTransition
+                    ? const Color(0xFF94A3B8)
+                    : AppColors.secondary.withValues(alpha: 0.65),
+                topBadge: isSocrateTransition
+                    ? 'Cours gratuit'
+                    : 'Socrate · Gratuit',
                 height: 156,
                 isLocked: isTeacherLocked,
                 onLockedTap: isTeacherLocked
@@ -259,10 +298,16 @@ class PhiloPocketScreen extends ConsumerWidget {
                     ? 'Verrouillé'
                     : '${tier.philoQuizQuestionCount} Q / notion',
                 icon: Icons.quiz_rounded,
-                color: Colors.white,
+                color: isSocrateTransition
+                    ? const Color(0xFFF1F5F9)
+                    : Colors.white,
                 textColor: AppColors.textDark,
-                iconAccentColor: AppColors.accent,
-                borderColor: AppColors.accent.withValues(alpha: 0.55),
+                iconAccentColor: isSocrateTransition
+                    ? const Color(0xFF64748B)
+                    : AppColors.accent,
+                borderColor: isSocrateTransition
+                    ? const Color(0xFFCBD5E1)
+                    : AppColors.accent.withValues(alpha: 0.55),
                 borderWidth: 1.5,
                 height: 156,
                 isLocked: isTeacherLocked,
@@ -305,6 +350,9 @@ class PhiloPocketScreen extends ConsumerWidget {
                 ? () => openLockedDialog('ALECKSE (Professeure IA)')
                 : null,
             onTap: () => context.push('/chat?discipline=philo'),
+          ),
+        ),
+            ],
           ),
         ),
         const SizedBox(height: 20),

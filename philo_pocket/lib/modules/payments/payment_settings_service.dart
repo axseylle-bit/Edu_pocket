@@ -6,6 +6,8 @@ import '../../core/services/supabase_service.dart';
 class MobileMoneyPaymentConfig {
   final String airtelMoneyNumber;
   final String moovMoneyNumber;
+  final int socrateInscriptionPriceFcfa;
+  final DateTime? socrateInscriptionEffectiveDate;
   final int platonPriceFcfa;
   final int aristotePriceFcfa;
   final int passBacBlancPriceFcfa;
@@ -21,6 +23,8 @@ class MobileMoneyPaymentConfig {
   const MobileMoneyPaymentConfig({
     this.airtelMoneyNumber = defaultAirtelMoneyNumber,
     this.moovMoneyNumber = defaultMoovMoneyNumber,
+    this.socrateInscriptionPriceFcfa = defaultSocrateInscriptionPriceFcfa,
+    this.socrateInscriptionEffectiveDate,
     this.platonPriceFcfa = defaultPlatonPriceFcfa,
     this.aristotePriceFcfa = defaultAristotePriceFcfa,
     this.passBacBlancPriceFcfa = defaultPassBacBlancPriceFcfa,
@@ -36,6 +40,8 @@ class MobileMoneyPaymentConfig {
 
   static const String defaultAirtelMoneyNumber = '077 14 19 12';
   static const String defaultMoovMoneyNumber = '066 61 53 99';
+  static const int defaultSocrateInscriptionPriceFcfa = 1000;
+  static const String defaultSocrateInscriptionEffectiveIso = '2026-12-29';
   static const int defaultPlatonPriceFcfa = 2500;
   static const int defaultAristotePriceFcfa = 5000;
   static const int defaultPassBacBlancPriceFcfa = 3500;
@@ -93,6 +99,10 @@ class MobileMoneyPaymentConfig {
     }
   }
 
+  DateTime get effectiveSocrateDate =>
+      socrateInscriptionEffectiveDate ??
+      DateTime.parse(defaultSocrateInscriptionEffectiveIso);
+
   String get airtelRawDigits =>
       airtelMoneyNumber.replaceAll(RegExp(r'\s+'), '');
   String get moovRawDigits =>
@@ -137,6 +147,8 @@ class PaymentSettingsService {
           .inFilter('key', const [
         'AIRTEL_MONEY_NUMBER',
         'MOOV_MONEY_NUMBER',
+        'SOCRATE_INSCRIPTION_PRICE_FCFA',
+        'SOCRATE_INSCRIPTION_EFFECTIVE_DATE',
         'PLATON_PRICE_FCFA',
         'ARISTOTE_PRICE_FCFA',
         'PASS_BAC_BLANC_PRICE_FCFA',
@@ -152,6 +164,11 @@ class PaymentSettingsService {
 
       String airtel = MobileMoneyPaymentConfig.defaultAirtelMoneyNumber;
       String moov = MobileMoneyPaymentConfig.defaultMoovMoneyNumber;
+      int socrateFee =
+          MobileMoneyPaymentConfig.defaultSocrateInscriptionPriceFcfa;
+      DateTime socrateEffective = DateTime.parse(
+        MobileMoneyPaymentConfig.defaultSocrateInscriptionEffectiveIso,
+      );
       int platon = MobileMoneyPaymentConfig.defaultPlatonPriceFcfa;
       int aristote = MobileMoneyPaymentConfig.defaultAristotePriceFcfa;
       int passBac = MobileMoneyPaymentConfig.defaultPassBacBlancPriceFcfa;
@@ -175,6 +192,12 @@ class PaymentSettingsService {
             break;
           case 'MOOV_MONEY_NUMBER':
             moov = value;
+            break;
+          case 'SOCRATE_INSCRIPTION_PRICE_FCFA':
+            socrateFee = _parseInt(value, socrateFee);
+            break;
+          case 'SOCRATE_INSCRIPTION_EFFECTIVE_DATE':
+            socrateEffective = DateTime.tryParse(value) ?? socrateEffective;
             break;
           case 'PLATON_PRICE_FCFA':
             platon = _parseInt(value, platon);
@@ -215,6 +238,8 @@ class PaymentSettingsService {
       _cached = MobileMoneyPaymentConfig(
         airtelMoneyNumber: airtel,
         moovMoneyNumber: moov,
+        socrateInscriptionPriceFcfa: socrateFee,
+        socrateInscriptionEffectiveDate: socrateEffective,
         platonPriceFcfa: platon,
         aristotePriceFcfa: aristote,
         passBacBlancPriceFcfa: passBac,
