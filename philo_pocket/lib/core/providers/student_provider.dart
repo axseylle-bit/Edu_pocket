@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/academic_progression.dart';
+import '../models/class_year_lock.dart';
 import '../models/foyer_models.dart';
 import '../models/student_level.dart';
 import '../models/programmes_officiels.dart';
@@ -28,6 +29,8 @@ class StudentState {
   final String userName;
   final String niveau;
   final String serie;
+  final bool hasSavedClass;
+  final String classLockedYear;
   final int streak;
   final int creditsEva;
   final String statutEva;
@@ -53,6 +56,8 @@ class StudentState {
     this.userName = 'Élève',
     this.niveau = '',
     this.serie = '',
+    this.hasSavedClass = false,
+    this.classLockedYear = '',
     this.streak = 0,
     this.creditsEva = 0,
     this.statutEva = 'Initié',
@@ -206,6 +211,14 @@ class StudentState {
 
   bool get hasConfiguredProfile =>
       niveau.trim().isNotEmpty && serie.trim().isNotEmpty;
+
+  /// Vrai lorsque la classe de l'élève est verrouillée pour l'année académique
+  /// en cours (réouverture le 1er juillet ; Super Admin toujours exempté).
+  bool get isClassLockedForYear => ClassYearLock.isLocked(
+        hasSavedClass: hasSavedClass && hasConfiguredProfile,
+        lockedYear: classLockedYear,
+        isAdmin: isAdmin,
+      );
 
   bool get isTechnicalStream {
     final combined = '${niveau.toLowerCase()} ${serie.toLowerCase()}';
@@ -378,6 +391,8 @@ class StudentState {
     String? userName,
     String? niveau,
     String? serie,
+    bool? hasSavedClass,
+    String? classLockedYear,
     int? streak,
     int? creditsEva,
     String? statutEva,
@@ -407,6 +422,8 @@ class StudentState {
       userName: userName ?? this.userName,
       niveau: niveau ?? this.niveau,
       serie: serie ?? this.serie,
+      hasSavedClass: hasSavedClass ?? this.hasSavedClass,
+      classLockedYear: classLockedYear ?? this.classLockedYear,
       streak: streak ?? this.streak,
       creditsEva: creditsEva ?? this.creditsEva,
       statutEva: statutEva ?? this.statutEva,
@@ -501,9 +518,14 @@ class StudentNotifier extends StateNotifier<StudentState> {
       final profile = await supabase.getStudentProfile();
       // Ne jamais attribuer de classe / rang élève (ex. Primus · Première)
       // à un compte Enseignant ou Parent.
+      final rawServerNiveau = (profile?['niveau'] as String?)?.trim() ?? '';
+      final hasSavedClass =
+          !(isTeacherAccount || isParentAccount) && rawServerNiveau.isNotEmpty;
+      final classLockedYear =
+          (profile?['classe_verrouillee_annee'] as String?)?.trim() ?? '';
       final String niveau = (isTeacherAccount || isParentAccount)
           ? ''
-          : (profile?['niveau'] as String? ?? '1ere');
+          : (rawServerNiveau.isNotEmpty ? rawServerNiveau : '1ere');
       final String serie = (isTeacherAccount || isParentAccount)
           ? ''
           : (profile?['serie'] as String? ?? 'A1');
@@ -576,6 +598,8 @@ class StudentNotifier extends StateNotifier<StudentState> {
         userName: resolvedUserName,
         niveau: niveau,
         serie: serie,
+        hasSavedClass: hasSavedClass,
+        classLockedYear: classLockedYear,
         creditsEva: creditsEva,
         statutEva: statutEva,
         campus: syncedCampus,

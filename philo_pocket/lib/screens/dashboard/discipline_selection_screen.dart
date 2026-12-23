@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/models/class_year_lock.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
@@ -569,7 +570,16 @@ class _DisciplineSelectionScreenState
                   const SizedBox(width: 8),
                   Flexible(
                     child: InkWell(
-                      onTap: () => _pushRoute('/profile-setup'),
+                      onTap: () {
+                        if (studentState.isClassLockedForYear) {
+                          ClassYearLock.showLockedDialog(
+                            context,
+                            currentClassLabel: profileLabel,
+                          );
+                          return;
+                        }
+                        _pushRoute('/profile-setup');
+                      },
                       borderRadius: BorderRadius.circular(999),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -585,7 +595,9 @@ class _DisciplineSelectionScreenState
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              Icons.school_outlined,
+                              studentState.isClassLockedForYear
+                                  ? Icons.lock_outline_rounded
+                                  : Icons.school_outlined,
                               size: 14,
                               color: isGeneral
                                   ? AppColors.primary

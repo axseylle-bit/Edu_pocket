@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/class_year_lock.dart';
 
 
 class SupabaseService {
@@ -686,10 +687,12 @@ class SupabaseService {
   }
 
   // Met à jour le profil de l'élève (Niveau, Série et Province optionnelle)
+  // avec verrouillage annuel (changement autorisé dès le 1er juillet ; Super Admin exempté).
   Future<void> updateStudentProfile(
     String niveau,
     String serie, {
     String? province,
+    bool isAdmin = false,
   }) async {
     final user = currentUser;
     if (user == null) {
@@ -697,11 +700,42 @@ class SupabaseService {
       return;
     }
 
+    final targetYear = ClassYearLock.academicYearForClassSelection();
+    final exempt = isAdmin || isCreatorOrAdmin;
+
+    if (!exempt) {
+      final existing = await getStudentProfile();
+      final existingNiveau = (existing?['niveau'] as String?)?.trim() ?? '';
+      final existingSerie = (existing?['serie'] as String?)?.trim() ?? '';
+      final existingLockedYear =
+          (existing?['classe_verrouillee_annee'] as String?)?.trim() ?? '';
+      final isChangingClass =
+          existingNiveau.isNotEmpty &&
+          (existingNiveau.toLowerCase() != niveau.trim().toLowerCase() ||
+              existingSerie.toLowerCase() != serie.trim().toLowerCase());
+
+      if (isChangingClass &&
+          ClassYearLock.isLocked(
+            hasSavedClass: true,
+            lockedYear: existingLockedYear,
+            isAdmin: false,
+          )) {
+        final label =
+            [existingNiveau, existingSerie].where((s) => s.isNotEmpty).join(' · ');
+        throw ClassYearLockedException(
+          ClassYearLock.lockedExplanation(currentClassLabel: label),
+        );
+      }
+    }
+
+    final nowIso = DateTime.now().toUtc().toIso8601String();
+
     // Mise en cache locale immédiate pour réactivité et mode hors-ligne
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('student_niveau_${user.id}', niveau);
       await prefs.setString('student_serie_${user.id}', serie);
+      await prefs.setString('student_class_locked_year_${user.id}', targetYear);
       if (province != null && province.isNotEmpty) {
         await prefs.setString('student_province_${user.id}', province);
       }
@@ -712,13 +746,37 @@ class SupabaseService {
         'utilisateur_id': user.id,
         'niveau': niveau,
         'serie': serie,
+        'classe_verrouillee_annee': targetYear,
+        'classe_verrouillee_le': nowIso,
       };
       if (province != null && province.isNotEmpty) {
         payload['province'] = province;
       }
       await client.from('profils_eleves').upsert(payload);
     } catch (e) {
-      debugPrint("Synchronisation Supabase profils_eleves (cache local préservé): $e");
+      // Si le trigger serveur bloque explicitement la modification, remonter l'erreur.
+      final msg = e.toString().toLowerCase();
+      if (msg.contains('verrouill') || msg.contains('check_violation')) {
+        throw ClassYearLockedException(
+          ClassYearLock.lockedExplanation(currentClassLabel: '$niveau · $serie'),
+        );
+      }
+      // Compatibilité transitoire si la migration SQL n'est pas encore appliquée.
+      if (msg.contains('classe_verrouillee')) {
+        try {
+          final fallbackPayload = <String, dynamic>{
+            'utilisateur_id': user.id,
+            'niveau': niveau,
+            'serie': serie,
+            if (province != null && province.isNotEmpty) 'province': province,
+          };
+          await client.from('profils_eleves').upsert(fallbackPayload);
+        } catch (inner) {
+          debugPrint("Synchronisation Supabase profils_eleves (cache local préservé): $inner");
+        }
+      } else {
+        debugPrint("Synchronisation Supabase profils_eleves (cache local préservé): $e");
+      }
     }
   }
 
@@ -789,6 +847,12 @@ class SupabaseService {
         if (serverProfile['serie'] != null) {
           await prefs.setString('student_serie_${user.id}', serverProfile['serie'] as String);
         }
+        if (serverProfile['classe_verrouillee_annee'] != null) {
+          await prefs.setString(
+            'student_class_locked_year_${user.id}',
+            serverProfile['classe_verrouillee_annee'] as String,
+          );
+        }
         if (serverProfile['province'] != null) {
           await prefs.setString('student_province_${user.id}', serverProfile['province'] as String);
         }
@@ -809,6 +873,7 @@ class SupabaseService {
       final prefs = await SharedPreferences.getInstance();
       final localNiveau = prefs.getString('student_niveau_${user.id}');
       final localSerie = prefs.getString('student_serie_${user.id}');
+      final localLockedYear = prefs.getString('student_class_locked_year_${user.id}');
       final localProvince = prefs.getString('student_province_${user.id}');
       final localVille = prefs.getString('student_ville_privee_${user.id}');
       final localEtab = prefs.getString('student_etablissement_prive_${user.id}');
@@ -820,6 +885,7 @@ class SupabaseService {
           'utilisateur_id': user.id,
           'niveau': localNiveau ?? 'Tle',
           'serie': localSerie ?? 'A',
+          if (localLockedYear != null) 'classe_verrouillee_annee': localLockedYear,
           if (localProvince != null) 'province': localProvince,
           if (localVille != null) 'ville_privee': localVille,
           if (localEtab != null) 'etablissement_prive': localEtab,

@@ -8,6 +8,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/legal_transparency_notice.dart';
 import '../../core/models/academic_progression.dart';
+import '../../core/models/class_year_lock.dart';
 import '../../core/models/foyer_models.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
@@ -158,20 +159,43 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           if (!studentState.isAnyTeacherAccount && userRole != 'parent') ...[
             const SizedBox(height: 12),
             Center(
-              child: OutlinedButton.icon(
-                onPressed: () => context.push('/profile-setup'),
-                icon: const Icon(Icons.school_outlined, size: 17),
-                label: const Text('Modifier ma classe, série ou voie'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: parentCodeAccent,
-                  side: BorderSide(
-                    color: parentCodeAccent.withValues(alpha: 0.45),
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-              ),
+              child: studentState.isClassLockedForYear
+                  ? OutlinedButton.icon(
+                      onPressed: () => ClassYearLock.showLockedDialog(
+                        context,
+                        currentClassLabel:
+                            '${studentState.niveau} · ${studentState.serie}',
+                      ),
+                      icon: const Icon(Icons.lock_outline_rounded, size: 16),
+                      label: Text(
+                        '${studentState.niveau} · ${studentState.serie} · Réouverture ${ClassYearLock.nextUnlockLabel(short: true)}',
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.textMuted,
+                        side: const BorderSide(color: AppColors.border),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
+                    )
+                  : OutlinedButton.icon(
+                      onPressed: () => context.push('/profile-setup'),
+                      icon: const Icon(Icons.school_outlined, size: 17),
+                      label: Text(
+                        studentState.hasConfiguredProfile
+                            ? 'Passer en classe supérieure'
+                            : 'Choisir ma classe, série ou voie',
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: parentCodeAccent,
+                        side: BorderSide(
+                          color: parentCodeAccent.withValues(alpha: 0.45),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
+                    ),
             ),
           ],
           const SizedBox(height: 24),
