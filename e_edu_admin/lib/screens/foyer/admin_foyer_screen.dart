@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/admin_double_delete_dialog.dart';
 
 class AdminFoyerScreen extends StatefulWidget {
   const AdminFoyerScreen({super.key});
@@ -18,6 +19,7 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
   String _filter = 'all'; // 'all', 'custom'
   String _searchQuery = '';
   List<Map<String, dynamic>> _messages = [];
+  final Set<String> _selectedMessageIds = {};
 
   @override
   void initState() {
@@ -36,9 +38,15 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
           .select()
           .order('created_at', ascending: false)
           .limit(200);
+      final messages = List<Map<String, dynamic>>.from(rows as List);
+      final validIds = messages
+          .map((m) => m['id']?.toString() ?? '')
+          .where((id) => id.isNotEmpty)
+          .toSet();
       if (!mounted) return;
       setState(() {
-        _messages = List<Map<String, dynamic>>.from(rows as List);
+        _messages = messages;
+        _selectedMessageIds.removeWhere((id) => !validIds.contains(id));
         _isLoading = false;
       });
     } catch (e) {
@@ -70,46 +78,65 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
     }).toList();
   }
 
-  Future<void> _deleteMessage(Map<String, dynamic> msg) async {
-    final id = msg['id']?.toString();
-    if (id == null) return;
+  Future<void> _deleteSelectedMessages() async {
+    final targets = _messages
+        .where((m) => _selectedMessageIds.contains(m['id']?.toString() ?? ''))
+        .toList();
+    if (targets.isEmpty) return;
 
-    final ok = await showDialog<bool>(
+    final previewItems = targets.map((msg) {
+      final customText = msg['custom_text']?.toString().trim() ?? '';
+      final content = customText.isNotEmpty
+          ? customText
+          : '[${msg['template_id'] ?? '-'}] ${msg['notion_label'] ?? ''}'.trim();
+      return AdminDeletePreviewItem(
+        title: '${msg['prenom_public'] ?? 'Élève'} · ${msg['province'] ?? '-'}',
+        subtitle: content,
+      );
+    }).toList();
+
+    final ids = targets
+        .map((m) => m['id']?.toString() ?? '')
+        .where((id) => id.isNotEmpty)
+        .toList();
+
+    final deleted = await showAdminDoubleDeleteDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Supprimer ce message du Foyer ?'),
+      singularLabel: 'ce message',
+      pluralLabel: 'messages',
+      warningNote:
+          'Cette action est irréversible. Les messages cochés seront supprimés définitivement du Foyer d’Entraide.',
+      checkboxLabel: targets.length == 1
+          ? 'Je confirme vouloir supprimer ce message du Foyer.'
+          : 'Je confirme vouloir supprimer ces ${targets.length} messages du Foyer.',
+      items: previewItems,
+      onConfirmDelete: () async {
+        try {
+          await _client.from('foyer_messages').delete().inFilter('id', ids);
+          return const AdminDeleteResult.ok();
+        } catch (e) {
+          return AdminDeleteResult.error('Erreur : $e');
+        }
+      },
+    );
+    if (!deleted || !mounted) return;
+
+    setState(() {
+      _selectedMessageIds.clear();
+      _isBusy = true;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
         content: Text(
-          'Auteur : ${msg['prenom_public'] ?? '-'} (${msg['province'] ?? '-'})\n'
-          'Contenu : ${msg['custom_text'] ?? msg['notion_label'] ?? msg['template_id'] ?? '-'}',
+          ids.length == 1
+              ? 'Message supprimé du Foyer.'
+              : '${ids.length} messages supprimés du Foyer.',
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Supprimer'),
-          ),
-        ],
+        backgroundColor: AppColors.success,
       ),
     );
-    if (ok != true) return;
-
-    setState(() => _isBusy = true);
     try {
-      await _client.from('foyer_messages').delete().eq('id', id);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Message supprimé du Foyer.'),
-          backgroundColor: AppColors.success,
-        ),
-      );
       await _loadMessages();
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erreur : $e'), backgroundColor: AppColors.error),
-      );
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -129,40 +156,78 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filteredMessages;
+    final selectedCount = _selectedMessageIds.length;
+    final allVisibleSelected = filtered.isNotEmpty &&
+        filtered.every(
+            (m) => _selectedMessageIds.contains(m['id']?.toString() ?? ''));
 
     return Padding(
       padding: const EdgeInsets.all(24.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 12,
+            runSpacing: 10,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Modération Foyer d’Entraide',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+              const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Modération Foyer d’Entraide',
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Cochez un ou plusieurs messages puis appuyez sur Supprimer (double confirmation).',
+                    style: TextStyle(fontSize: 14, color: AppColors.textMuted),
+                  ),
+                ],
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  if (selectedCount > 0)
+                    TextButton(
+                      onPressed: () =>
+                          setState(() => _selectedMessageIds.clear()),
+                      child: const Text('Tout décocher'),
+                    ),
+                  Tooltip(
+                    message: selectedCount == 0
+                        ? 'Cochez un ou plusieurs messages à supprimer'
+                        : 'Supprimer les messages sélectionnés (double confirmation)',
+                    child: FilledButton.icon(
+                      onPressed: _isLoading || _isBusy || selectedCount == 0
+                          ? null
+                          : _deleteSelectedMessages,
+                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                      label: Text(
+                        selectedCount > 0
+                            ? 'Supprimer ($selectedCount)'
+                            : 'Supprimer',
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.error,
+                        foregroundColor: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Surveillez les messages récents du Foyer et supprimez immédiatement tout contenu hors-charte.',
-                      style: TextStyle(fontSize: 14, color: AppColors.textMuted),
-                    ),
-                  ],
-                ),
-              ),
-              FilledButton.icon(
-                onPressed: _isLoading || _isBusy ? null : _loadMessages,
-                icon: const Icon(Icons.refresh_rounded),
-                label: const Text('Actualiser'),
-                style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+                  ),
+                  FilledButton.icon(
+                    onPressed: _isLoading || _isBusy ? null : _loadMessages,
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: const Text('Actualiser'),
+                    style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primary),
+                  ),
+                ],
               ),
             ],
           ),
@@ -231,53 +296,121 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
                           style: TextStyle(color: AppColors.textMuted),
                         ),
                       )
-                    : ListView.separated(
-                        itemCount: filtered.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 10),
-                        itemBuilder: (context, index) {
-                          final m = filtered[index];
-                          final customText = m['custom_text']?.toString().trim() ?? '';
-                          final template = m['template_id']?.toString() ?? '-';
-                          final notion = m['notion_label']?.toString() ?? '';
-                          return Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.border),
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                    : Column(
+                        children: [
+                          Row(
+                            children: [
+                              Checkbox(
+                                value: allVisibleSelected,
+                                onChanged: (v) {
+                                  setState(() {
+                                    if (v == true) {
+                                      for (final m in filtered) {
+                                        final id = m['id']?.toString() ?? '';
+                                        if (id.isNotEmpty) {
+                                          _selectedMessageIds.add(id);
+                                        }
+                                      }
+                                    } else {
+                                      for (final m in filtered) {
+                                        _selectedMessageIds
+                                            .remove(m['id']?.toString() ?? '');
+                                      }
+                                    }
+                                  });
+                                },
+                              ),
+                              Text(
+                                allVisibleSelected
+                                    ? 'Tout décocher (${filtered.length})'
+                                    : 'Tout cocher (${filtered.length})',
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Expanded(
+                            child: ListView.separated(
+                              itemCount: filtered.length,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: 10),
+                              itemBuilder: (context, index) {
+                                final m = filtered[index];
+                                final id = m['id']?.toString() ?? '';
+                                final isSelected =
+                                    _selectedMessageIds.contains(id);
+                                final customText =
+                                    m['custom_text']?.toString().trim() ?? '';
+                                final template =
+                                    m['template_id']?.toString() ?? '-';
+                                final notion =
+                                    m['notion_label']?.toString() ?? '';
+                                return Container(
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? AppColors.error
+                                            .withValues(alpha: 0.05)
+                                        : Colors.white,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: isSelected
+                                          ? AppColors.error
+                                              .withValues(alpha: 0.45)
+                                          : AppColors.border,
+                                    ),
+                                  ),
+                                  child: Row(
                                     children: [
-                                      Text(
-                                        '${m['prenom_public'] ?? 'Élève'} · ${m['province'] ?? '-'} · ${_formatDate(m['created_at'])}',
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.textDark,
-                                        ),
+                                      Checkbox(
+                                        value: isSelected,
+                                        onChanged: _isBusy || id.isEmpty
+                                            ? null
+                                            : (v) {
+                                                setState(() {
+                                                  if (v == true) {
+                                                    _selectedMessageIds.add(id);
+                                                  } else {
+                                                    _selectedMessageIds
+                                                        .remove(id);
+                                                  }
+                                                });
+                                              },
                                       ),
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        customText.isNotEmpty
-                                            ? customText
-                                            : '[$template] ${notion.isNotEmpty ? notion : ''}',
-                                        style: const TextStyle(fontSize: 14),
+                                      const SizedBox(width: 4),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              '${m['prenom_public'] ?? 'Élève'} · ${m['province'] ?? '-'} · ${_formatDate(m['created_at'])}',
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                color: AppColors.textDark,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 6),
+                                            Text(
+                                              customText.isNotEmpty
+                                                  ? customText
+                                                  : '[$template] ${notion.isNotEmpty ? notion : ''}',
+                                              style:
+                                                  const TextStyle(fontSize: 14),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ],
                                   ),
-                                ),
-                                IconButton(
-                                  tooltip: 'Supprimer ce message',
-                                  icon: const Icon(Icons.delete_outline_rounded, color: AppColors.error),
-                                  onPressed: _isBusy ? null : () => _deleteMessage(m),
-                                ),
-                              ],
+                                );
+                              },
                             ),
-                          );
-                        },
+                          ),
+                        ],
                       ),
           ),
         ],

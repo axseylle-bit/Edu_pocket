@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/admin_double_delete_dialog.dart';
 
 class AdminUsersScreen extends StatefulWidget {
   const AdminUsersScreen({super.key});
@@ -24,6 +25,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   Map<String, List<String>> _childrenByParent = {};
   Map<String, List<String>> _parentsByChild = {};
   List<Map<String, dynamic>> _familyLinks = [];
+  final Set<String> _selectedUserIds = {};
 
   @override
   void initState() {
@@ -170,9 +172,15 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         }
       }
 
+      final validIds = users
+          .where((u) => !_isAdminUser(u))
+          .map((u) => u['id']?.toString() ?? '')
+          .where((id) => id.isNotEmpty)
+          .toSet();
       if (!mounted) return;
       setState(() {
         _users = users;
+        _selectedUserIds.removeWhere((id) => !validIds.contains(id));
         _activeSubByUser = subsMap;
         _childrenByParent = childrenByParent;
         _parentsByChild = parentsByChild;
@@ -272,224 +280,121 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     }
   }
 
-  Future<void> _confirmAndDeleteUser(Map<String, dynamic> u) async {
-    final uid = u['id']?.toString() ?? '';
-    if (uid.isEmpty || _isAdminUser(u)) return;
+  void _toggleUserSelection(String uid, bool selected) {
+    setState(() {
+      if (selected) {
+        _selectedUserIds.add(uid);
+      } else {
+        _selectedUserIds.remove(uid);
+      }
+    });
+  }
 
-    final fullName = _formatUserName(u);
-    final email = u['email']?.toString().trim() ?? '';
-    final phone = u['telephone']?.toString().trim() ?? '';
-    final role = u['role']?.toString() ?? 'eleve';
-    final sub = _activeSubByUser[uid];
+  void _toggleSelectAllVisible(List<Map<String, dynamic>> selectable, bool selectAll) {
+    setState(() {
+      if (selectAll) {
+        for (final u in selectable) {
+          final uid = u['id']?.toString() ?? '';
+          if (uid.isNotEmpty) _selectedUserIds.add(uid);
+        }
+      } else {
+        for (final u in selectable) {
+          final uid = u['id']?.toString() ?? '';
+          _selectedUserIds.remove(uid);
+        }
+      }
+    });
+  }
 
-    // Étape 1 : Avertissement explicite et vérification de l'identité du compte
-    final step1Ok = await showDialog<bool>(
+  Future<void> _confirmAndDeleteSelectedUsers() async {
+    final targets = _users
+        .where((u) =>
+            !_isAdminUser(u) &&
+            _selectedUserIds.contains(u['id']?.toString() ?? ''))
+        .toList();
+    if (targets.isEmpty) return;
+
+    final previewItems = targets.map((u) {
+      final uid = u['id']?.toString() ?? '';
+      final fullName = _formatUserName(u);
+      final email = u['email']?.toString().trim() ?? '';
+      final phone = u['telephone']?.toString().trim() ?? '';
+      final role = u['role']?.toString() ?? 'eleve';
+      final sub = _activeSubByUser[uid];
+      final details = [
+        if (email.isNotEmpty) 'E-mail : $email',
+        if (phone.isNotEmpty) 'Tél. : $phone',
+        'Rôle : $role',
+      ].join(' · ');
+      return AdminDeletePreviewItem(
+        title: fullName,
+        subtitle: details,
+        warning: sub != null
+            ? 'Attention : abonnement actif (${sub['palier'] ?? 'Actif'} jusqu’au ${_formatDate(sub['date_fin'])}).'
+            : null,
+      );
+    }).toList();
+
+    var deletedCount = 0;
+    final failedNames = <String>[];
+
+    final completed = await showAdminDoubleDeleteDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Row(
-          children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.error),
-            SizedBox(width: 8),
-            Expanded(child: Text('Étape 1/2 · Supprimer ce compte ?')),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Cette action est irréversible. Le compte sera supprimé définitivement et son numéro / e-mail sera immédiatement libéré pour une nouvelle inscription.',
-              style: TextStyle(fontSize: 13, height: 1.4),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.backgroundLight,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    fullName,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  if (email.isNotEmpty)
-                    Text('E-mail : $email', style: const TextStyle(fontSize: 12.5)),
-                  if (phone.isNotEmpty)
-                    Text('Téléphone : $phone', style: const TextStyle(fontSize: 12.5)),
-                  Text('Rôle actuel : $role', style: const TextStyle(fontSize: 12.5)),
-                ],
-              ),
-            ),
-            if (sub != null) ...[
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.warning.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  'Attention : ce compte dispose d’un abonnement actif (${sub['palier'] ?? 'Actif'} jusqu’au ${_formatDate(sub['date_fin'])}).',
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF7A5600),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: const Text('Continuer (Étape 2/2)'),
-          ),
-        ],
-      ),
-    );
-
-    if (step1Ok != true || !mounted) return;
-
-    // Étape 2 : Double sécurité (case à cocher + saisie exacte de "SUPPRIMER")
-    final confirmCtrl = TextEditingController();
-    var checked = false;
-    var deleting = false;
-    String? dialogError;
-
-    final deleted = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) {
-          final phraseOk = confirmCtrl.text.trim().toUpperCase() == 'SUPPRIMER';
-          final canSubmit = checked && phraseOk && !deleting;
-          return AlertDialog(
-            title: const Row(
-              children: [
-                Icon(Icons.shield_outlined, color: AppColors.error),
-                SizedBox(width: 8),
-                Expanded(child: Text('Étape 2/2 · Double confirmation')),
-              ],
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Vous allez supprimer définitivement : $fullName ($role).',
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                ),
-                const SizedBox(height: 12),
-                CheckboxListTile(
-                  value: checked,
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: const Text(
-                    'Je confirme vouloir supprimer ce compte et libérer son numéro / e-mail.',
-                    style: TextStyle(fontSize: 12.5),
-                  ),
-                  onChanged: deleting
-                      ? null
-                      : (v) => setModalState(() => checked = v == true),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: confirmCtrl,
-                  enabled: !deleting,
-                  textCapitalization: TextCapitalization.characters,
-                  decoration: const InputDecoration(
-                    labelText: 'Tapez exactement SUPPRIMER',
-                    border: OutlineInputBorder(),
-                    isDense: true,
-                  ),
-                  onChanged: (_) => setModalState(() => dialogError = null),
-                ),
-                if (dialogError != null) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    dialogError!,
-                    style: const TextStyle(color: AppColors.error, fontSize: 12.5),
-                  ),
-                ],
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: deleting ? null : () => Navigator.of(ctx).pop(false),
-                child: const Text('Annuler'),
-              ),
-              FilledButton.icon(
-                onPressed: canSubmit
-                    ? () async {
-                        setModalState(() {
-                          deleting = true;
-                          dialogError = null;
-                        });
-                        try {
-                          final res = await _client.rpc(
-                            'admin_delete_user_account',
-                            params: {
-                              'p_target_user_id': uid,
-                              'p_confirm_phrase': 'SUPPRIMER',
-                            },
-                          );
-                          if (res is Map && res['success'] == true) {
-                            if (ctx.mounted) Navigator.of(ctx).pop(true);
-                          } else {
-                            setModalState(() {
-                              deleting = false;
-                              dialogError = (res is Map ? res['message']?.toString() : null) ??
-                                  'La suppression a été refusée par le serveur.';
-                            });
-                          }
-                        } catch (e) {
-                          setModalState(() {
-                            deleting = false;
-                            dialogError =
-                                'Impossible de supprimer ce compte ($e). Vérifiez que la migration SQL 20261222_admin_delete_user_rpc.sql a bien été exécutée dans Supabase.';
-                          });
-                        }
-                      }
-                    : null,
-                icon: deleting
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Icon(Icons.delete_forever_rounded),
-                label: Text(deleting ? 'Suppression…' : 'Supprimer définitivement'),
-                style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-              ),
-            ],
+      singularLabel: 'ce compte',
+      pluralLabel: 'comptes',
+      warningNote:
+          'Cette action est irréversible. Les comptes sélectionnés seront supprimés définitivement et leurs numéros / e-mails seront immédiatement libérés pour une nouvelle inscription.',
+      checkboxLabel: targets.length == 1
+          ? 'Je confirme vouloir supprimer ce compte et libérer son numéro / e-mail.'
+          : 'Je confirme vouloir supprimer ces ${targets.length} comptes et libérer leurs numéros / e-mails.',
+      items: previewItems,
+      onConfirmDelete: () async {
+        deletedCount = 0;
+        failedNames.clear();
+        for (final u in targets) {
+          final uid = u['id']?.toString() ?? '';
+          final name = _formatUserName(u);
+          try {
+            final res = await _client.rpc(
+              'admin_delete_user_account',
+              params: {
+                'p_target_user_id': uid,
+                'p_confirm_phrase': 'SUPPRIMER',
+              },
+            );
+            if (res is Map && res['success'] == true) {
+              deletedCount++;
+            } else {
+              final reason = (res is Map ? res['message']?.toString() : null) ??
+                  'refusé';
+              failedNames.add('$name ($reason)');
+            }
+          } catch (e) {
+            failedNames.add('$name ($e)');
+          }
+        }
+        if (deletedCount == 0) {
+          return AdminDeleteResult.error(
+            'Aucun compte supprimé : ${failedNames.join(', ')}. '
+            'Vérifiez que la migration SQL 20261222_admin_delete_user_rpc.sql a bien été exécutée dans Supabase.',
           );
-        },
-      ),
+        }
+        return const AdminDeleteResult.ok();
+      },
     );
-    confirmCtrl.dispose();
 
-    if (deleted == true && mounted) {
+    if (completed && mounted) {
+      setState(() => _selectedUserIds.clear());
+      final msg = failedNames.isEmpty
+          ? (deletedCount == 1
+              ? '1 compte supprimé. Le numéro et l’e-mail sont libérés.'
+              : '$deletedCount comptes supprimés. Les numéros et e-mails sont libérés.')
+          : '$deletedCount compte(s) supprimé(s). Échec pour : ${failedNames.join(', ')}.';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            'Compte « $fullName » supprimé. Le numéro et l’e-mail sont libérés.',
-          ),
-          backgroundColor: AppColors.success,
+          content: Text(msg),
+          backgroundColor:
+              failedNames.isEmpty ? AppColors.success : AppColors.error,
         ),
       );
       await _loadUsers();
@@ -682,14 +587,27 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     final showFamilyPanel =
         !_isLoading && (_roleFilter == 'parent' || _roleFilter == 'familles');
     final isMobile = MediaQuery.sizeOf(context).width < 680;
+    final selectableVisible = filtered.where((u) => !_isAdminUser(u)).toList();
+    final selectedCount = _selectedUserIds.length;
+    final allVisibleSelected = selectableVisible.isNotEmpty &&
+        selectableVisible.every(
+            (u) => _selectedUserIds.contains(u['id']?.toString() ?? ''));
+    final someVisibleSelected = selectableVisible
+        .any((u) => _selectedUserIds.contains(u['id']?.toString() ?? ''));
 
     return ListView(
       padding: EdgeInsets.all(isMobile ? 14.0 : 24.0),
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          spacing: 12,
+          runSpacing: 10,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Expanded(
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: isMobile ? double.infinity : 540,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -703,7 +621,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Suivi en temps réel des élèves, parents, enseignants partenaires et abonnements actifs.',
+                    'Cochez un ou plusieurs comptes puis utilisez le bouton Supprimer (double confirmation).',
                     style: TextStyle(
                       fontSize: isMobile ? 12.5 : 14,
                       color: AppColors.textMuted,
@@ -712,12 +630,43 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
-            FilledButton.icon(
-              onPressed: _isLoading ? null : _loadUsers,
-              icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: Text(isMobile ? 'Maj' : 'Actualiser'),
-              style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (selectedCount > 0)
+                  TextButton(
+                    onPressed: () => setState(() => _selectedUserIds.clear()),
+                    child: const Text('Tout décocher'),
+                  ),
+                Tooltip(
+                  message: selectedCount == 0
+                      ? 'Cochez un ou plusieurs comptes à supprimer'
+                      : 'Supprimer les comptes sélectionnés (double confirmation)',
+                  child: FilledButton.icon(
+                    onPressed: _isLoading || selectedCount == 0
+                        ? null
+                        : _confirmAndDeleteSelectedUsers,
+                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                    label: Text(
+                      selectedCount > 0
+                          ? 'Supprimer ($selectedCount)'
+                          : 'Supprimer',
+                    ),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.error,
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                ),
+                FilledButton.icon(
+                  onPressed: _isLoading ? null : _loadUsers,
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: Text(isMobile ? 'Maj' : 'Actualiser'),
+                  style:
+                      FilledButton.styleFrom(backgroundColor: AppColors.primary),
+                ),
+              ],
             ),
           ],
         ),
@@ -809,14 +758,34 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                       child: DataTable(
                               dataRowMinHeight: 56,
                               dataRowMaxHeight: double.infinity,
-                              columns: const [
-                                DataColumn(label: Text('Nom')),
-                                DataColumn(label: Text('Email / Téléphone')),
-                                DataColumn(label: Text('Rôle & Statut')),
-                                DataColumn(label: Text('Liens familiaux')),
-                                DataColumn(label: Text('Formule active')),
-                                DataColumn(label: Text('Inscription')),
-                                DataColumn(label: Text('Actions')),
+                              columns: [
+                                DataColumn(
+                                  label: Tooltip(
+                                    message: 'Tout cocher / décocher',
+                                    child: Checkbox(
+                                      tristate: true,
+                                      value: selectableVisible.isEmpty
+                                          ? false
+                                          : (allVisibleSelected
+                                              ? true
+                                              : (someVisibleSelected
+                                                  ? null
+                                                  : false)),
+                                      onChanged: selectableVisible.isEmpty
+                                          ? null
+                                          : (v) => _toggleSelectAllVisible(
+                                                selectableVisible,
+                                                !allVisibleSelected,
+                                              ),
+                                    ),
+                                  ),
+                                ),
+                                const DataColumn(label: Text('Nom')),
+                                const DataColumn(label: Text('Email / Téléphone')),
+                                const DataColumn(label: Text('Rôle & Statut')),
+                                const DataColumn(label: Text('Liens familiaux')),
+                                const DataColumn(label: Text('Formule active')),
+                                const DataColumn(label: Text('Inscription')),
                               ],
                               rows: filtered.map((u) {
                                 final uid = u['id']?.toString() ?? '';
@@ -824,6 +793,9 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                 final fullName = _formatUserName(u);
                                 final role = u['role']?.toString() ?? 'eleve';
                                 final isAdmin = u['is_admin'] == true;
+                                final isProtected = _isAdminUser(u);
+                                final isSelected =
+                                    !isProtected && _selectedUserIds.contains(uid);
                                 final isValidatedTeacher =
                                     u['is_validated_teacher'] == true;
                                 final cardCode =
@@ -832,7 +804,31 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                     _isParentUser(u) || _hasFamilyLink(u);
 
                                 return DataRow(
+                                  selected: isSelected,
                                   cells: [
+                                    DataCell(
+                                      isProtected
+                                          ? const Tooltip(
+                                              message: 'Compte administrateur protégé',
+                                              child: Padding(
+                                                padding: EdgeInsets.symmetric(horizontal: 12),
+                                                child: Icon(
+                                                  Icons.lock_outline_rounded,
+                                                  size: 18,
+                                                  color: AppColors.textMuted,
+                                                ),
+                                              ),
+                                            )
+                                          : Checkbox(
+                                              value: isSelected,
+                                              onChanged: uid.isEmpty
+                                                  ? null
+                                                  : (v) => _toggleUserSelection(
+                                                        uid,
+                                                        v == true,
+                                                      ),
+                                            ),
+                                    ),
                                     DataCell(
                                       Padding(
                                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -841,32 +837,9 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Text(
-                                                  fullName == 'Utilisateur' ? 'Sans nom' : fullName,
-                                                  style: const TextStyle(fontWeight: FontWeight.w600),
-                                                ),
-                                                if (!_isAdminUser(u)) ...[
-                                                  const SizedBox(width: 6),
-                                                  IconButton(
-                                                    tooltip: 'Supprimer ce compte (double sécurité)',
-                                                    visualDensity: VisualDensity.compact,
-                                                    padding: EdgeInsets.zero,
-                                                    constraints: const BoxConstraints(
-                                                      minWidth: 32,
-                                                      minHeight: 32,
-                                                    ),
-                                                    icon: const Icon(
-                                                      Icons.delete_outline_rounded,
-                                                      size: 18,
-                                                      color: AppColors.error,
-                                                    ),
-                                                    onPressed: () => _confirmAndDeleteUser(u),
-                                                  ),
-                                                ],
-                                              ],
+                                            Text(
+                                              fullName == 'Utilisateur' ? 'Sans nom' : fullName,
+                                              style: const TextStyle(fontWeight: FontWeight.w600),
                                             ),
                                             if (hasInlineLink) ...[
                                               const SizedBox(height: 3),
@@ -900,6 +873,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                         children: [
                                           _chip(role, AppColors.primary),
                                           if (isAdmin) _chip('Super Admin', Colors.amber.shade900),
+                                          if (isProtected) _chip('Protégé', Colors.amber.shade900),
                                           if (isValidatedTeacher)
                                             _chip(
                                               cardCode != null && cardCode.isNotEmpty
@@ -931,18 +905,6 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                             ),
                                     ),
                                     DataCell(Text(_formatDate(u['date_creation']))),
-                                    DataCell(
-                                      _isAdminUser(u)
-                                          ? _chip('Protégé', Colors.amber.shade900)
-                                          : IconButton(
-                                              tooltip: 'Supprimer ce compte (double sécurité)',
-                                              icon: const Icon(
-                                                Icons.delete_outline_rounded,
-                                                color: AppColors.error,
-                                              ),
-                                              onPressed: () => _confirmAndDeleteUser(u),
-                                            ),
-                                    ),
                                   ],
                                 );
                               }).toList(),

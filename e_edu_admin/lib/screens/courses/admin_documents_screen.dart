@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/services/upload_picker.dart';
+import '../../core/widgets/admin_double_delete_dialog.dart';
 
 class AdminDocumentsScreen extends StatefulWidget {
   const AdminDocumentsScreen({super.key});
@@ -47,7 +48,9 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
     'technique': 'Technique · Autres filières et séries',
   };
   List<Map<String, dynamic>> _documents = [];
+  final Set<String> _selectedDocIds = {};
   bool _loading = true;
+  bool _deleting = false;
   String? _error;
 
   @override
@@ -77,8 +80,16 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
             .eq('is_active', true)
             .order('updated_at', ascending: false);
       }
+      final docs = List<Map<String, dynamic>>.from(rows);
+      final validIds = docs
+          .map((d) => d['id']?.toString() ?? '')
+          .where((id) => id.isNotEmpty)
+          .toSet();
       if (!mounted) return;
-      setState(() => _documents = List<Map<String, dynamic>>.from(rows));
+      setState(() {
+        _documents = docs;
+        _selectedDocIds.removeWhere((id) => !validIds.contains(id));
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = _friendlyError(e));
@@ -379,45 +390,85 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
     }
   }
 
-  Future<void> _deleteDocument(Map<String, dynamic> document) async {
-    final confirmed = await showDialog<bool>(
+  Future<void> _deleteSelectedDocuments() async {
+    final targets = _documents
+        .where((d) => _selectedDocIds.contains(d['id']?.toString() ?? ''))
+        .toList();
+    if (targets.isEmpty) return;
+
+    final previewItems = targets.map((doc) {
+      final subtitle = [
+        if ((doc['level'] as String? ?? '').isNotEmpty) doc['level'],
+        _subjectOptions[doc['subject']] ?? doc['subject'] ?? '',
+        doc['file_name'] ?? '',
+      ].where((s) => s.toString().isNotEmpty).join(' · ');
+      return AdminDeletePreviewItem(
+        title: doc['title'] as String? ?? 'Sans titre',
+        subtitle: subtitle,
+      );
+    }).toList();
+
+    var deletedCount = 0;
+    final failedTitles = <String>[];
+
+    final completed = await showAdminDoubleDeleteDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Retirer ce document ?'),
+      singularLabel: 'ce document',
+      pluralLabel: 'documents',
+      warningNote:
+          'Cette action est irréversible. Les documents cochés seront retirés du module et supprimés du stockage.',
+      checkboxLabel: targets.length == 1
+          ? 'Je confirme vouloir supprimer définitivement ce document.'
+          : 'Je confirme vouloir supprimer définitivement ces ${targets.length} documents.',
+      items: previewItems,
+      onConfirmDelete: () async {
+        deletedCount = 0;
+        failedTitles.clear();
+        for (final doc in targets) {
+          final title = doc['title'] as String? ?? 'Sans titre';
+          try {
+            final path = doc['storage_path'] as String;
+            await _client.storage.from('education-documents').remove([path]);
+            await _client
+                .from('education_documents')
+                .delete()
+                .eq('id', doc['id']);
+            deletedCount++;
+          } catch (e) {
+            failedTitles.add('$title (${_friendlyError(e)})');
+          }
+        }
+        if (deletedCount == 0) {
+          return AdminDeleteResult.error(
+            'Aucun document supprimé : ${failedTitles.join(', ')}',
+          );
+        }
+        return const AdminDeleteResult.ok();
+      },
+    );
+    if (!completed || !mounted) return;
+
+    setState(() {
+      _selectedDocIds.clear();
+      _deleting = true;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
         content: Text(
-          '« ${document['title']} » sera retiré du module et supprimé du stockage.',
+          failedTitles.isEmpty
+              ? (deletedCount == 1
+                  ? 'Document supprimé.'
+                  : '$deletedCount documents supprimés.')
+              : '$deletedCount document(s) supprimé(s). Échec : ${failedTitles.join(', ')}',
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Annuler'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Supprimer'),
-          ),
-        ],
+        backgroundColor:
+            failedTitles.isEmpty ? AppColors.success : AppColors.error,
       ),
     );
-    if (confirmed != true) return;
-
     try {
-      final path = document['storage_path'] as String;
-      await _client.storage.from('education-documents').remove([path]);
-      await _client
-          .from('education_documents')
-          .delete()
-          .eq('id', document['id']);
       await _loadDocuments();
-      if (mounted)
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Document supprimé.')));
-    } catch (e) {
-      if (mounted)
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_friendlyError(e))));
+    } finally {
+      if (mounted) setState(() => _deleting = false);
     }
   }
 
@@ -430,46 +481,84 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final selectedCount = _selectedDocIds.length;
+    final allSelected = _documents.isNotEmpty &&
+        _documents.every(
+            (d) => _selectedDocIds.contains(d['id']?.toString() ?? ''));
+
     return Padding(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 10,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Documents pédagogiques',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+              const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Documents pédagogiques',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'Cochez un ou plusieurs documents puis appuyez sur Supprimer (double confirmation).',
+                  ),
+                ],
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (selectedCount > 0)
+                    TextButton(
+                      onPressed: () => setState(() => _selectedDocIds.clear()),
+                      child: const Text('Tout décocher'),
+                    ),
+                  Tooltip(
+                    message: selectedCount == 0
+                        ? 'Cochez un ou plusieurs documents à supprimer'
+                        : 'Supprimer les documents sélectionnés (double confirmation)',
+                    child: FilledButton.icon(
+                      onPressed: _loading || _deleting || selectedCount == 0
+                          ? null
+                          : _deleteSelectedDocuments,
+                      icon: const Icon(Icons.delete_outline, size: 18),
+                      label: Text(
+                        selectedCount > 0
+                            ? 'Supprimer ($selectedCount)'
+                            : 'Supprimer',
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.error,
+                        foregroundColor: Colors.white,
                       ),
                     ),
-                    SizedBox(height: 6),
-                    Text(
-                      'Ajoute, remplace ou retire les ressources du général et du technique, classées par discipline.',
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                onPressed: _loading ? null : _loadDocuments,
-                tooltip: 'Actualiser',
-                icon: const Icon(Icons.refresh),
-              ),
-              const SizedBox(width: 8),
-              FilledButton.icon(
-                onPressed: () => _createOrReplace(),
-                icon: const Icon(Icons.upload_file),
-                label: const Text('Ajouter un document'),
+                  ),
+                  IconButton(
+                    onPressed: _loading || _deleting ? null : _loadDocuments,
+                    tooltip: 'Actualiser',
+                    icon: const Icon(Icons.refresh),
+                  ),
+                  FilledButton.icon(
+                    onPressed: () => _createOrReplace(),
+                    icon: const Icon(Icons.upload_file),
+                    label: const Text('Ajouter un document'),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Expanded(
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
@@ -493,60 +582,109 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                       'Aucun document ajouté. Utilise « Ajouter un document » pour commencer.',
                     ),
                   )
-                : ListView.separated(
-                    itemCount: _documents.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) {
-                      final doc = _documents[index];
-                      return Card(
-                        child: ListTile(
-                          leading: Icon(
-                            doc['mime_type'] == 'application/pdf'
-                                ? Icons.picture_as_pdf
-                                : Icons.description,
-                            color: AppColors.primary,
+                : Column(
+                    children: [
+                      Row(
+                        children: [
+                          Checkbox(
+                            value: allSelected,
+                            onChanged: (v) {
+                              setState(() {
+                                if (v == true) {
+                                  for (final d in _documents) {
+                                    final id = d['id']?.toString() ?? '';
+                                    if (id.isNotEmpty) _selectedDocIds.add(id);
+                                  }
+                                } else {
+                                  _selectedDocIds.clear();
+                                }
+                              });
+                            },
                           ),
-                          title: Text(
-                            doc['title'] as String? ?? 'Sans titre',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          Text(
+                            allSelected
+                                ? 'Tout décocher (${_documents.length})'
+                                : 'Tout cocher (${_documents.length})',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textMuted,
+                            ),
                           ),
-                          subtitle: Text(
-                            [
-                              if ((doc['level'] as String? ?? '').isNotEmpty)
-                                doc['level'],
-                              _subjectOptions[doc['subject']] ??
-                                  doc['subject'] ??
-                                  'Discipline non précisée',
-                              doc['category'] ?? 'Document',
-                              doc['file_name'] ?? '',
-                              _formatDate(doc['updated_at']),
-                            ].join(' · '),
-                          ),
-                          trailing: Wrap(
-                            spacing: 4,
-                            children: [
-                              IconButton(
-                                tooltip: 'Remplacer le fichier',
-                                icon: const Icon(
-                                  Icons.swap_horiz,
-                                  color: AppColors.primary,
+                        ],
+                      ),
+                      Expanded(
+                        child: ListView.separated(
+                          itemCount: _documents.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 10),
+                          itemBuilder: (context, index) {
+                            final doc = _documents[index];
+                            final id = doc['id']?.toString() ?? '';
+                            final isSelected = _selectedDocIds.contains(id);
+                            return Card(
+                              color: isSelected
+                                  ? AppColors.error.withValues(alpha: 0.05)
+                                  : null,
+                              child: ListTile(
+                                leading: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Checkbox(
+                                      value: isSelected,
+                                      onChanged: _deleting || id.isEmpty
+                                          ? null
+                                          : (v) {
+                                              setState(() {
+                                                if (v == true) {
+                                                  _selectedDocIds.add(id);
+                                                } else {
+                                                  _selectedDocIds.remove(id);
+                                                }
+                                              });
+                                            },
+                                    ),
+                                    Icon(
+                                      doc['mime_type'] == 'application/pdf'
+                                          ? Icons.picture_as_pdf
+                                          : Icons.description,
+                                      color: AppColors.primary,
+                                    ),
+                                  ],
                                 ),
-                                onPressed: () =>
-                                    _createOrReplace(existing: doc),
-                              ),
-                              IconButton(
-                                tooltip: 'Supprimer',
-                                icon: const Icon(
-                                  Icons.delete_outline,
-                                  color: AppColors.error,
+                                title: Text(
+                                  doc['title'] as String? ?? 'Sans titre',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
                                 ),
-                                onPressed: () => _deleteDocument(doc),
+                                subtitle: Text(
+                                  [
+                                    if ((doc['level'] as String? ?? '')
+                                        .isNotEmpty)
+                                      doc['level'],
+                                    _subjectOptions[doc['subject']] ??
+                                        doc['subject'] ??
+                                        'Discipline non précisée',
+                                    doc['category'] ?? 'Document',
+                                    doc['file_name'] ?? '',
+                                    _formatDate(doc['updated_at']),
+                                  ].join(' · '),
+                                ),
+                                trailing: IconButton(
+                                  tooltip: 'Remplacer le fichier',
+                                  icon: const Icon(
+                                    Icons.swap_horiz,
+                                    color: AppColors.primary,
+                                  ),
+                                  onPressed: () =>
+                                      _createOrReplace(existing: doc),
+                                ),
                               ),
-                            ],
-                          ),
+                            );
+                          },
                         ),
-                      );
-                    },
+                      ),
+                    ],
                   ),
           ),
         ],
