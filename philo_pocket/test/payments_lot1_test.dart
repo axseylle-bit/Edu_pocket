@@ -206,7 +206,15 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(
-        find.text('Aucune photo à envoyer : recopiez juste le code reçu par SMS.'),
+        find.text(
+          'Ouvrez d’abord votre menu ou application Airtel Money / Moov Money pour faire le transfert. Ne saisissez jamais votre code secret ici.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Code indiqué après « Ref : », « ID : » ou « ID Transaction : » dans le SMS reçu après votre transfert. Aucune photo requise.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Envoyer ma référence de dépôt'), findsOneWidget);

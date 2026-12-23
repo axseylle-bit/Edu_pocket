@@ -315,6 +315,39 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                     color: AppColors.primary,
                   ),
                 ),
+                const SizedBox(height: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF0FDF4),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.lock_outline_rounded,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Ouvrez d’abord votre menu ou application Airtel Money / Moov Money pour faire le transfert. Ne saisissez jamais votre code secret ici.',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            height: 1.35,
+                            color: Color(0xFF1F2937),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 8),
                 MobileMoneyNumbersCard(
                   highlightedAmountFcfa: widget.amountFcfa,
@@ -471,11 +504,13 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                     fillColor: const Color(0xFFFAFAFA),
                     labelText: 'Référence du SMS de transfert',
                     labelStyle: const TextStyle(color: Color(0xFF374151)),
-                    hintText: 'Ex : MP261219.1422.A12345',
+                    hintText: _operateur == 'moov'
+                        ? 'Ex : MP261223.1422.B67890'
+                        : 'Ex : PP261223.0745.A12345',
                     hintStyle: const TextStyle(color: Color(0xFF6B7280)),
                     helperText:
-                        'Aucune photo à envoyer : recopiez juste le code reçu par SMS.',
-                    helperMaxLines: 2,
+                        'Code indiqué après « Ref : », « ID : » ou « ID Transaction : » dans le SMS reçu après votre transfert. Aucune photo requise.',
+                    helperMaxLines: 3,
                     helperStyle: const TextStyle(
                       color: Color(0xFF4B5563),
                       fontSize: 11.5,
