@@ -78,4 +78,52 @@ void main() {
       expect(dialogResult, isTrue);
     },
   );
+
+  testWidgets(
+    'showAdminDoubleDeleteDialog refuse un lot supérieur à 5 éléments',
+    (tester) async {
+      var deleteCalls = 0;
+      bool? dialogResult;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () async {
+                  dialogResult = await showAdminDoubleDeleteDialog(
+                    context: context,
+                    singularLabel: 'ce compte',
+                    pluralLabel: 'comptes',
+                    warningNote: 'Action irréversible.',
+                    checkboxLabel: 'Je confirme la suppression.',
+                    items: List.generate(
+                      kMaxAdminBulkDelete + 1,
+                      (i) => AdminDeletePreviewItem(title: 'Compte ${i + 1}'),
+                    ),
+                    onConfirmDelete: () async {
+                      deleteCalls++;
+                      return const AdminDeleteResult.ok();
+                    },
+                  );
+                },
+                child: const Text('Tester limite'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Tester limite'));
+      await tester.pumpAndSettle();
+
+      expect(dialogResult, isFalse);
+      expect(deleteCalls, 0);
+      expect(find.textContaining('Étape 1/2'), findsNothing);
+      expect(
+        find.textContaining('Limite atteinte'),
+        findsOneWidget,
+      );
+    },
+  );
 }

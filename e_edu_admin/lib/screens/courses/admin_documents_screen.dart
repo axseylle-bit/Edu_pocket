@@ -390,11 +390,28 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
     }
   }
 
+  void _toggleDocumentSelection(String id) {
+    if (id.isEmpty || _deleting) return;
+    if (_selectedDocIds.contains(id)) {
+      setState(() => _selectedDocIds.remove(id));
+      return;
+    }
+    if (_selectedDocIds.length >= kMaxAdminBulkDelete) {
+      showAdminSelectionLimitSnackBar(context);
+      return;
+    }
+    setState(() => _selectedDocIds.add(id));
+  }
+
   Future<void> _deleteSelectedDocuments() async {
     final targets = _documents
         .where((d) => _selectedDocIds.contains(d['id']?.toString() ?? ''))
         .toList();
     if (targets.isEmpty) return;
+    if (targets.length > kMaxAdminBulkDelete) {
+      showAdminSelectionLimitSnackBar(context);
+      return;
+    }
 
     final previewItems = targets.map((doc) {
       final subtitle = [
@@ -482,9 +499,6 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
   @override
   Widget build(BuildContext context) {
     final selectedCount = _selectedDocIds.length;
-    final allSelected = _documents.isNotEmpty &&
-        _documents.every(
-            (d) => _selectedDocIds.contains(d['id']?.toString() ?? ''));
 
     return Padding(
       padding: const EdgeInsets.all(24),
@@ -510,7 +524,7 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Cochez un ou plusieurs documents puis appuyez sur Supprimer (double confirmation).',
+                    'Cliquez sur un ou plusieurs documents pour les mettre en surbrillance (max $kMaxAdminBulkDelete), puis utilisez le bouton Supprimer qui apparaît en haut.',
                   ),
                 ],
               ),
@@ -519,31 +533,29 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  if (selectedCount > 0)
+                  if (selectedCount > 0) ...[
                     TextButton(
                       onPressed: () => setState(() => _selectedDocIds.clear()),
-                      child: const Text('Tout décocher'),
+                      child: const Text('Annuler sélection'),
                     ),
-                  Tooltip(
-                    message: selectedCount == 0
-                        ? 'Cochez un ou plusieurs documents à supprimer'
-                        : 'Supprimer les documents sélectionnés (double confirmation)',
-                    child: FilledButton.icon(
-                      onPressed: _loading || _deleting || selectedCount == 0
-                          ? null
-                          : _deleteSelectedDocuments,
-                      icon: const Icon(Icons.delete_outline, size: 18),
-                      label: Text(
-                        selectedCount > 0
-                            ? 'Supprimer ($selectedCount)'
-                            : 'Supprimer',
-                      ),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.error,
-                        foregroundColor: Colors.white,
+                    Tooltip(
+                      message:
+                          'Supprimer les documents sélectionnés (double confirmation, max $kMaxAdminBulkDelete)',
+                      child: FilledButton.icon(
+                        onPressed: _loading || _deleting
+                            ? null
+                            : _deleteSelectedDocuments,
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                        label: Text(
+                          'Supprimer ($selectedCount/$kMaxAdminBulkDelete)',
+                        ),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.error,
+                          foregroundColor: Colors.white,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                   IconButton(
                     onPressed: _loading || _deleting ? null : _loadDocuments,
                     tooltip: 'Actualiser',
@@ -582,109 +594,90 @@ class _AdminDocumentsScreenState extends State<AdminDocumentsScreen> {
                       'Aucun document ajouté. Utilise « Ajouter un document » pour commencer.',
                     ),
                   )
-                : Column(
-                    children: [
-                      Row(
-                        children: [
-                          Checkbox(
-                            value: allSelected,
-                            onChanged: (v) {
-                              setState(() {
-                                if (v == true) {
-                                  for (final d in _documents) {
-                                    final id = d['id']?.toString() ?? '';
-                                    if (id.isNotEmpty) _selectedDocIds.add(id);
-                                  }
-                                } else {
-                                  _selectedDocIds.clear();
-                                }
-                              });
-                            },
+                : ListView.separated(
+                    itemCount: _documents.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      final doc = _documents[index];
+                      final id = doc['id']?.toString() ?? '';
+                      final isSelected = _selectedDocIds.contains(id);
+                      return Card(
+                        color: isSelected
+                            ? AppColors.error.withValues(alpha: 0.09)
+                            : null,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                            color: isSelected
+                                ? AppColors.error.withValues(alpha: 0.65)
+                                : AppColors.border,
+                            width: isSelected ? 1.5 : 1,
                           ),
-                          Text(
-                            allSelected
-                                ? 'Tout décocher (${_documents.length})'
-                                : 'Tout cocher (${_documents.length})',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textMuted,
+                        ),
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          selected: isSelected,
+                          selectedColor: AppColors.error,
+                          onTap: _deleting || id.isEmpty
+                              ? null
+                              : () => _toggleDocumentSelection(id),
+                          leading: Icon(
+                            doc['mime_type'] == 'application/pdf'
+                                ? Icons.picture_as_pdf
+                                : Icons.description,
+                            color: isSelected
+                                ? AppColors.error
+                                : AppColors.primary,
+                          ),
+                          title: Text(
+                            doc['title'] as String? ?? 'Sans titre',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: isSelected
+                                  ? AppColors.error
+                                  : AppColors.textDark,
                             ),
                           ),
-                        ],
-                      ),
-                      Expanded(
-                        child: ListView.separated(
-                          itemCount: _documents.length,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: 10),
-                          itemBuilder: (context, index) {
-                            final doc = _documents[index];
-                            final id = doc['id']?.toString() ?? '';
-                            final isSelected = _selectedDocIds.contains(id);
-                            return Card(
-                              color: isSelected
-                                  ? AppColors.error.withValues(alpha: 0.05)
-                                  : null,
-                              child: ListTile(
-                                leading: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Checkbox(
-                                      value: isSelected,
-                                      onChanged: _deleting || id.isEmpty
-                                          ? null
-                                          : (v) {
-                                              setState(() {
-                                                if (v == true) {
-                                                  _selectedDocIds.add(id);
-                                                } else {
-                                                  _selectedDocIds.remove(id);
-                                                }
-                                              });
-                                            },
-                                    ),
-                                    Icon(
-                                      doc['mime_type'] == 'application/pdf'
-                                          ? Icons.picture_as_pdf
-                                          : Icons.description,
-                                      color: AppColors.primary,
-                                    ),
-                                  ],
-                                ),
-                                title: Text(
-                                  doc['title'] as String? ?? 'Sans titre',
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                subtitle: Text(
-                                  [
-                                    if ((doc['level'] as String? ?? '')
-                                        .isNotEmpty)
-                                      doc['level'],
-                                    _subjectOptions[doc['subject']] ??
-                                        doc['subject'] ??
-                                        'Discipline non précisée',
-                                    doc['category'] ?? 'Document',
-                                    doc['file_name'] ?? '',
-                                    _formatDate(doc['updated_at']),
-                                  ].join(' · '),
-                                ),
-                                trailing: IconButton(
-                                  tooltip: 'Remplacer le fichier',
-                                  icon: const Icon(
-                                    Icons.swap_horiz,
-                                    color: AppColors.primary,
+                          subtitle: Text(
+                            [
+                              if ((doc['level'] as String? ?? '').isNotEmpty)
+                                doc['level'],
+                              _subjectOptions[doc['subject']] ??
+                                  doc['subject'] ??
+                                  'Discipline non précisée',
+                              doc['category'] ?? 'Document',
+                              doc['file_name'] ?? '',
+                              _formatDate(doc['updated_at']),
+                            ].join(' · '),
+                          ),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (isSelected)
+                                const Padding(
+                                  padding: EdgeInsets.only(right: 6),
+                                  child: Icon(
+                                    Icons.check_circle_rounded,
+                                    color: AppColors.error,
+                                    size: 20,
                                   ),
-                                  onPressed: () =>
-                                      _createOrReplace(existing: doc),
                                 ),
+                              IconButton(
+                                tooltip: 'Remplacer le fichier',
+                                icon: const Icon(
+                                  Icons.swap_horiz,
+                                  color: AppColors.primary,
+                                ),
+                                onPressed: () =>
+                                    _createOrReplace(existing: doc),
                               ),
-                            );
-                          },
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      );
+                    },
                   ),
           ),
         ],

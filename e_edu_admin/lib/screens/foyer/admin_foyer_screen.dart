@@ -78,11 +78,28 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
     }).toList();
   }
 
+  void _toggleMessageSelection(String id) {
+    if (id.isEmpty || _isBusy) return;
+    if (_selectedMessageIds.contains(id)) {
+      setState(() => _selectedMessageIds.remove(id));
+      return;
+    }
+    if (_selectedMessageIds.length >= kMaxAdminBulkDelete) {
+      showAdminSelectionLimitSnackBar(context);
+      return;
+    }
+    setState(() => _selectedMessageIds.add(id));
+  }
+
   Future<void> _deleteSelectedMessages() async {
     final targets = _messages
         .where((m) => _selectedMessageIds.contains(m['id']?.toString() ?? ''))
         .toList();
     if (targets.isEmpty) return;
+    if (targets.length > kMaxAdminBulkDelete) {
+      showAdminSelectionLimitSnackBar(context);
+      return;
+    }
 
     final previewItems = targets.map((msg) {
       final customText = msg['custom_text']?.toString().trim() ?? '';
@@ -157,9 +174,6 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
   Widget build(BuildContext context) {
     final filtered = _filteredMessages;
     final selectedCount = _selectedMessageIds.length;
-    final allVisibleSelected = filtered.isNotEmpty &&
-        filtered.every(
-            (m) => _selectedMessageIds.contains(m['id']?.toString() ?? ''));
 
     return Padding(
       padding: const EdgeInsets.all(24.0),
@@ -185,7 +199,7 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    'Cochez un ou plusieurs messages puis appuyez sur Supprimer (double confirmation).',
+                    'Cliquez sur un ou plusieurs messages pour les mettre en surbrillance (max $kMaxAdminBulkDelete), puis utilisez le bouton Supprimer qui apparaît en haut.',
                     style: TextStyle(fontSize: 14, color: AppColors.textMuted),
                   ),
                 ],
@@ -193,33 +207,33 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  if (selectedCount > 0)
+                  if (selectedCount > 0) ...[
                     TextButton(
                       onPressed: () =>
                           setState(() => _selectedMessageIds.clear()),
-                      child: const Text('Tout décocher'),
+                      child: const Text('Annuler sélection'),
                     ),
-                  Tooltip(
-                    message: selectedCount == 0
-                        ? 'Cochez un ou plusieurs messages à supprimer'
-                        : 'Supprimer les messages sélectionnés (double confirmation)',
-                    child: FilledButton.icon(
-                      onPressed: _isLoading || _isBusy || selectedCount == 0
-                          ? null
-                          : _deleteSelectedMessages,
-                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                      label: Text(
-                        selectedCount > 0
-                            ? 'Supprimer ($selectedCount)'
-                            : 'Supprimer',
-                      ),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.error,
-                        foregroundColor: Colors.white,
+                    Tooltip(
+                      message:
+                          'Supprimer les messages sélectionnés (double confirmation, max $kMaxAdminBulkDelete)',
+                      child: FilledButton.icon(
+                        onPressed: _isLoading || _isBusy
+                            ? null
+                            : _deleteSelectedMessages,
+                        icon:
+                            const Icon(Icons.delete_outline_rounded, size: 18),
+                        label: Text(
+                          'Supprimer ($selectedCount/$kMaxAdminBulkDelete)',
+                        ),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.error,
+                          foregroundColor: Colors.white,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                   FilledButton.icon(
                     onPressed: _isLoading || _isBusy ? null : _loadMessages,
                     icon: const Icon(Icons.refresh_rounded),
@@ -296,121 +310,81 @@ class _AdminFoyerScreenState extends State<AdminFoyerScreen> {
                           style: TextStyle(color: AppColors.textMuted),
                         ),
                       )
-                    : Column(
-                        children: [
-                          Row(
-                            children: [
-                              Checkbox(
-                                value: allVisibleSelected,
-                                onChanged: (v) {
-                                  setState(() {
-                                    if (v == true) {
-                                      for (final m in filtered) {
-                                        final id = m['id']?.toString() ?? '';
-                                        if (id.isNotEmpty) {
-                                          _selectedMessageIds.add(id);
-                                        }
-                                      }
-                                    } else {
-                                      for (final m in filtered) {
-                                        _selectedMessageIds
-                                            .remove(m['id']?.toString() ?? '');
-                                      }
-                                    }
-                                  });
-                                },
-                              ),
-                              Text(
-                                allVisibleSelected
-                                    ? 'Tout décocher (${filtered.length})'
-                                    : 'Tout cocher (${filtered.length})',
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                          Expanded(
-                            child: ListView.separated(
-                              itemCount: filtered.length,
-                              separatorBuilder: (_, _) =>
-                                  const SizedBox(height: 10),
-                              itemBuilder: (context, index) {
-                                final m = filtered[index];
-                                final id = m['id']?.toString() ?? '';
-                                final isSelected =
-                                    _selectedMessageIds.contains(id);
-                                final customText =
-                                    m['custom_text']?.toString().trim() ?? '';
-                                final template =
-                                    m['template_id']?.toString() ?? '-';
-                                final notion =
-                                    m['notion_label']?.toString() ?? '';
-                                return Container(
-                                  padding: const EdgeInsets.all(14),
-                                  decoration: BoxDecoration(
+                    : ListView.separated(
+                        itemCount: filtered.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 10),
+                        itemBuilder: (context, index) {
+                          final m = filtered[index];
+                          final id = m['id']?.toString() ?? '';
+                          final isSelected = _selectedMessageIds.contains(id);
+                          final customText =
+                              m['custom_text']?.toString().trim() ?? '';
+                          final template = m['template_id']?.toString() ?? '-';
+                          final notion = m['notion_label']?.toString() ?? '';
+                          return Material(
+                            color: isSelected
+                                ? AppColors.error.withValues(alpha: 0.09)
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: _isBusy || id.isEmpty
+                                  ? null
+                                  : () => _toggleMessageSelection(id),
+                              child: Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
                                     color: isSelected
                                         ? AppColors.error
-                                            .withValues(alpha: 0.05)
-                                        : Colors.white,
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: isSelected
-                                          ? AppColors.error
-                                              .withValues(alpha: 0.45)
-                                          : AppColors.border,
-                                    ),
+                                            .withValues(alpha: 0.65)
+                                        : AppColors.border,
+                                    width: isSelected ? 1.5 : 1,
                                   ),
-                                  child: Row(
-                                    children: [
-                                      Checkbox(
-                                        value: isSelected,
-                                        onChanged: _isBusy || id.isEmpty
-                                            ? null
-                                            : (v) {
-                                                setState(() {
-                                                  if (v == true) {
-                                                    _selectedMessageIds.add(id);
-                                                  } else {
-                                                    _selectedMessageIds
-                                                        .remove(id);
-                                                  }
-                                                });
-                                              },
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${m['prenom_public'] ?? 'Élève'} · ${m['province'] ?? '-'} · ${_formatDate(m['created_at'])}',
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: isSelected
+                                                  ? AppColors.error
+                                                  : AppColors.textDark,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            customText.isNotEmpty
+                                                ? customText
+                                                : '[$template] ${notion.isNotEmpty ? notion : ''}',
+                                            style:
+                                                const TextStyle(fontSize: 14),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(width: 4),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              '${m['prenom_public'] ?? 'Élève'} · ${m['province'] ?? '-'} · ${_formatDate(m['created_at'])}',
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                color: AppColors.textDark,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 6),
-                                            Text(
-                                              customText.isNotEmpty
-                                                  ? customText
-                                                  : '[$template] ${notion.isNotEmpty ? notion : ''}',
-                                              style:
-                                                  const TextStyle(fontSize: 14),
-                                            ),
-                                          ],
-                                        ),
+                                    ),
+                                    if (isSelected) ...[
+                                      const SizedBox(width: 10),
+                                      const Icon(
+                                        Icons.check_circle_rounded,
+                                        color: AppColors.error,
+                                        size: 20,
                                       ),
                                     ],
-                                  ),
-                                );
-                              },
+                                  ],
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          );
+                        },
                       ),
           ),
         ],

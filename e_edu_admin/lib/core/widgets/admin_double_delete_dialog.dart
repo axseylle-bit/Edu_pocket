@@ -15,6 +15,26 @@ class AdminDeletePreviewItem {
   });
 }
 
+/// Nombre maximal d'éléments pouvant être sélectionnés et supprimés en un seul lot.
+const int kMaxAdminBulkDelete = 5;
+
+/// Affiche un avertissement clair lorsque l'administrateur tente de dépasser la limite de 5 éléments.
+void showAdminSelectionLimitSnackBar(BuildContext context) {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  if (messenger == null) return;
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Limite atteinte : vous pouvez supprimer au maximum $kMaxAdminBulkDelete éléments à la fois.',
+        ),
+        backgroundColor: Color(0xFFB45309),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+}
+
 /// Résultat d'exécution retourné par le rappel de suppression côté serveur.
 class AdminDeleteResult {
   final bool success;
@@ -42,6 +62,10 @@ Future<bool> showAdminDoubleDeleteDialog({
   required Future<AdminDeleteResult> Function() onConfirmDelete,
 }) async {
   if (items.isEmpty) return false;
+  if (items.length > kMaxAdminBulkDelete) {
+    showAdminSelectionLimitSnackBar(context);
+    return false;
+  }
   final isSingle = items.length == 1;
   final targetLabel = isSingle ? singularLabel : '${items.length} $pluralLabel';
 

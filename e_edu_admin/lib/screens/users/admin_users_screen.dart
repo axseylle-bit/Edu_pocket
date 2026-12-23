@@ -280,30 +280,17 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     }
   }
 
-  void _toggleUserSelection(String uid, bool selected) {
-    setState(() {
-      if (selected) {
-        _selectedUserIds.add(uid);
-      } else {
-        _selectedUserIds.remove(uid);
-      }
-    });
-  }
-
-  void _toggleSelectAllVisible(List<Map<String, dynamic>> selectable, bool selectAll) {
-    setState(() {
-      if (selectAll) {
-        for (final u in selectable) {
-          final uid = u['id']?.toString() ?? '';
-          if (uid.isNotEmpty) _selectedUserIds.add(uid);
-        }
-      } else {
-        for (final u in selectable) {
-          final uid = u['id']?.toString() ?? '';
-          _selectedUserIds.remove(uid);
-        }
-      }
-    });
+  void _toggleUserSelection(String uid) {
+    if (uid.isEmpty) return;
+    if (_selectedUserIds.contains(uid)) {
+      setState(() => _selectedUserIds.remove(uid));
+      return;
+    }
+    if (_selectedUserIds.length >= kMaxAdminBulkDelete) {
+      showAdminSelectionLimitSnackBar(context);
+      return;
+    }
+    setState(() => _selectedUserIds.add(uid));
   }
 
   Future<void> _confirmAndDeleteSelectedUsers() async {
@@ -313,6 +300,10 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             _selectedUserIds.contains(u['id']?.toString() ?? ''))
         .toList();
     if (targets.isEmpty) return;
+    if (targets.length > kMaxAdminBulkDelete) {
+      showAdminSelectionLimitSnackBar(context);
+      return;
+    }
 
     final previewItems = targets.map((u) {
       final uid = u['id']?.toString() ?? '';
@@ -587,13 +578,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     final showFamilyPanel =
         !_isLoading && (_roleFilter == 'parent' || _roleFilter == 'familles');
     final isMobile = MediaQuery.sizeOf(context).width < 680;
-    final selectableVisible = filtered.where((u) => !_isAdminUser(u)).toList();
     final selectedCount = _selectedUserIds.length;
-    final allVisibleSelected = selectableVisible.isNotEmpty &&
-        selectableVisible.every(
-            (u) => _selectedUserIds.contains(u['id']?.toString() ?? ''));
-    final someVisibleSelected = selectableVisible
-        .any((u) => _selectedUserIds.contains(u['id']?.toString() ?? ''));
 
     return ListView(
       padding: EdgeInsets.all(isMobile ? 14.0 : 24.0),
@@ -621,7 +606,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Cochez un ou plusieurs comptes puis utilisez le bouton Supprimer (double confirmation).',
+                    'Cliquez sur un ou plusieurs noms pour les mettre en surbrillance (max $kMaxAdminBulkDelete), puis utilisez le bouton Supprimer qui apparaît en haut.',
                     style: TextStyle(
                       fontSize: isMobile ? 12.5 : 14,
                       color: AppColors.textMuted,
@@ -633,32 +618,30 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (selectedCount > 0)
+                if (selectedCount > 0) ...[
                   TextButton(
                     onPressed: () => setState(() => _selectedUserIds.clear()),
-                    child: const Text('Tout décocher'),
+                    child: const Text('Annuler sélection'),
                   ),
-                Tooltip(
-                  message: selectedCount == 0
-                      ? 'Cochez un ou plusieurs comptes à supprimer'
-                      : 'Supprimer les comptes sélectionnés (double confirmation)',
-                  child: FilledButton.icon(
-                    onPressed: _isLoading || selectedCount == 0
-                        ? null
-                        : _confirmAndDeleteSelectedUsers,
-                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                    label: Text(
-                      selectedCount > 0
-                          ? 'Supprimer ($selectedCount)'
-                          : 'Supprimer',
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.error,
-                      foregroundColor: Colors.white,
+                  Tooltip(
+                    message:
+                        'Supprimer les comptes sélectionnés (double confirmation, max $kMaxAdminBulkDelete)',
+                    child: FilledButton.icon(
+                      onPressed:
+                          _isLoading ? null : _confirmAndDeleteSelectedUsers,
+                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                      label: Text(
+                        'Supprimer ($selectedCount/$kMaxAdminBulkDelete)',
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.error,
+                        foregroundColor: Colors.white,
+                      ),
                     ),
                   ),
-                ),
+                ],
                 FilledButton.icon(
                   onPressed: _isLoading ? null : _loadUsers,
                   icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -756,36 +739,16 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                   : SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: DataTable(
+                              showCheckboxColumn: false,
                               dataRowMinHeight: 56,
                               dataRowMaxHeight: double.infinity,
-                              columns: [
-                                DataColumn(
-                                  label: Tooltip(
-                                    message: 'Tout cocher / décocher',
-                                    child: Checkbox(
-                                      tristate: true,
-                                      value: selectableVisible.isEmpty
-                                          ? false
-                                          : (allVisibleSelected
-                                              ? true
-                                              : (someVisibleSelected
-                                                  ? null
-                                                  : false)),
-                                      onChanged: selectableVisible.isEmpty
-                                          ? null
-                                          : (v) => _toggleSelectAllVisible(
-                                                selectableVisible,
-                                                !allVisibleSelected,
-                                              ),
-                                    ),
-                                  ),
-                                ),
-                                const DataColumn(label: Text('Nom')),
-                                const DataColumn(label: Text('Email / Téléphone')),
-                                const DataColumn(label: Text('Rôle & Statut')),
-                                const DataColumn(label: Text('Liens familiaux')),
-                                const DataColumn(label: Text('Formule active')),
-                                const DataColumn(label: Text('Inscription')),
+                              columns: const [
+                                DataColumn(label: Text('Nom')),
+                                DataColumn(label: Text('Email / Téléphone')),
+                                DataColumn(label: Text('Rôle & Statut')),
+                                DataColumn(label: Text('Liens familiaux')),
+                                DataColumn(label: Text('Formule active')),
+                                DataColumn(label: Text('Inscription')),
                               ],
                               rows: filtered.map((u) {
                                 final uid = u['id']?.toString() ?? '';
@@ -805,30 +768,22 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
 
                                 return DataRow(
                                   selected: isSelected,
+                                  color: WidgetStateProperty.resolveWith((states) {
+                                    if (states.contains(WidgetState.selected)) {
+                                      return AppColors.error
+                                          .withValues(alpha: 0.11);
+                                    }
+                                    if (!isProtected &&
+                                        states.contains(WidgetState.hovered)) {
+                                      return AppColors.primary
+                                          .withValues(alpha: 0.04);
+                                    }
+                                    return null;
+                                  }),
+                                  onSelectChanged: isProtected || uid.isEmpty
+                                      ? null
+                                      : (_) => _toggleUserSelection(uid),
                                   cells: [
-                                    DataCell(
-                                      isProtected
-                                          ? const Tooltip(
-                                              message: 'Compte administrateur protégé',
-                                              child: Padding(
-                                                padding: EdgeInsets.symmetric(horizontal: 12),
-                                                child: Icon(
-                                                  Icons.lock_outline_rounded,
-                                                  size: 18,
-                                                  color: AppColors.textMuted,
-                                                ),
-                                              ),
-                                            )
-                                          : Checkbox(
-                                              value: isSelected,
-                                              onChanged: uid.isEmpty
-                                                  ? null
-                                                  : (v) => _toggleUserSelection(
-                                                        uid,
-                                                        v == true,
-                                                      ),
-                                            ),
-                                    ),
                                     DataCell(
                                       Padding(
                                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -837,9 +792,40 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              fullName == 'Utilisateur' ? 'Sans nom' : fullName,
-                                              style: const TextStyle(fontWeight: FontWeight.w600),
+                                            Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                if (isSelected) ...[
+                                                  const Icon(
+                                                    Icons.check_circle_rounded,
+                                                    size: 16,
+                                                    color: AppColors.error,
+                                                  ),
+                                                  const SizedBox(width: 6),
+                                                ] else if (isProtected) ...[
+                                                  const Icon(
+                                                    Icons.lock_outline_rounded,
+                                                    size: 15,
+                                                    color: AppColors.textMuted,
+                                                  ),
+                                                  const SizedBox(width: 6),
+                                                ],
+                                                Flexible(
+                                                  child: Text(
+                                                    fullName == 'Utilisateur'
+                                                        ? 'Sans nom'
+                                                        : fullName,
+                                                    style: TextStyle(
+                                                      fontWeight: isSelected
+                                                          ? FontWeight.w700
+                                                          : FontWeight.w600,
+                                                      color: isSelected
+                                                          ? AppColors.error
+                                                          : AppColors.textDark,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                             if (hasInlineLink) ...[
                                               const SizedBox(height: 3),
