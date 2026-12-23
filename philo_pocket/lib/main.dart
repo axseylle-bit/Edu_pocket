@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/providers/student_provider.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 
@@ -70,6 +71,16 @@ class _PhiloPocketAppState extends State<PhiloPocketApp> {
           if (data.event == AuthChangeEvent.passwordRecovery) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               _showNewPasswordDialog();
+            });
+          } else if (data.event == AuthChangeEvent.signedIn ||
+              data.event == AuthChangeEvent.signedOut) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              try {
+                ProviderScope.containerOf(context, listen: false)
+                    .read(studentProvider.notifier)
+                    .loadStudentData();
+              } catch (_) {}
             });
           }
         },

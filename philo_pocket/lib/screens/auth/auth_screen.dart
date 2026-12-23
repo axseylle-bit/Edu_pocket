@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/providers/student_provider.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/services/supabase_service.dart';
 import 'package:go_router/go_router.dart';
@@ -175,6 +178,15 @@ class _AuthScreenState extends State<AuthScreen> {
             role: desiredRole,
           );
           final telAffiche = res['telephoneAffiche'] ?? normalizedPhone;
+          final sessionMissing = res['sessionMissing'] == true;
+          if (sessionMissing) {
+            if (mounted) {
+              await _showInternalEmailConfirmationWarning(
+                identifierLabel: telAffiche.toString(),
+              );
+            }
+            return;
+          }
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -192,17 +204,18 @@ class _AuthScreenState extends State<AuthScreen> {
             nom: input.isNotEmpty ? input : 'Élève EduPocket',
             pin: password,
           );
-          final idGenere = res['identifiant'];
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  'Compte créé avec succès ! Votre identifiant EduPocket : $idGenere (notez-le bien !)',
-                ),
-                backgroundColor: Colors.green,
-                duration: const Duration(seconds: 10),
-              ),
-            );
+          final idGenere = res['identifiant']?.toString() ?? '';
+          final sessionMissing = res['sessionMissing'] == true;
+          if (mounted && idGenere.isNotEmpty) {
+            await _showGeneratedIdDialog(idGenere);
+          }
+          if (sessionMissing) {
+            if (mounted) {
+              await _showInternalEmailConfirmationWarning(
+                identifierLabel: idGenere,
+              );
+            }
+            return;
           }
           await _routeAuthenticatedUser();
         } else {
@@ -247,8 +260,116 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
+  Future<void> _reloadStudentProviderSafely() async {
+    try {
+      await ProviderScope.containerOf(context, listen: false)
+          .read(studentProvider.notifier)
+          .loadStudentData();
+    } catch (_) {}
+  }
+
+  Future<void> _showGeneratedIdDialog(String identifiant) async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.badge_outlined, color: AppColors.primary),
+            SizedBox(width: 8),
+            Expanded(child: Text('Notez bien votre identifiant')),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'Pour vous reconnecter plus tard, saisissez cet identifiant (et non votre nom) avec votre mot de passe :',
+              style: TextStyle(fontSize: 13, height: 1.4),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.35),
+                ),
+              ),
+              child: SelectableText(
+                identifiant,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.4,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: identifiant));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Identifiant copié !'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.copy_rounded, size: 18),
+              label: const Text('Copier mon identifiant'),
+            ),
+          ],
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('J’ai bien noté'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showInternalEmailConfirmationWarning({
+    required String identifierLabel,
+  }) async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: Colors.orange),
+            SizedBox(width: 8),
+            Expanded(child: Text('Activation requise côté serveur')),
+          ],
+        ),
+        content: Text(
+          'Votre compte ($identifierLabel) a bien été créé, mais aucune session active n’a été ouverte.\n\n'
+          'Vérifiez côté administrateur que l’option « Confirm email » est désactivée dans Supabase Authentication > Email (nécessaire pour les comptes par téléphone et identifiant EP-26-XXXX).',
+          style: const TextStyle(fontSize: 13, height: 1.4),
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Compris'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _routeAuthenticatedUser() async {
     await _supabase.fetchIsAdmin(forceRefresh: true);
+    await _reloadStudentProviderSafely();
     final targetRedirect = _safeRedirect;
 
     if (targetRedirect != null) {
@@ -300,6 +421,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (_supabase.isCreatorOrAdmin) {
       await _supabase.saveUserRole('eleve');
+      await _reloadStudentProviderSafely();
       if (!mounted) return;
       context.go('/hub');
       return;
@@ -325,9 +447,12 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (role == 'eleve') {
       final profile = await _supabase.getStudentProfile();
+      await _reloadStudentProviderSafely();
       if (!mounted) return;
+      final hasClass =
+          (profile?['niveau']?.toString().trim().isNotEmpty ?? false);
       context.go(
-        profile?['niveau'] == null ? '/hub?view=doors&onboarding=1' : '/hub',
+        !hasClass ? '/hub?view=doors&onboarding=1' : '/hub',
       );
       return;
     }

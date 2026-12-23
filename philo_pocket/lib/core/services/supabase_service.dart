@@ -196,7 +196,8 @@ class SupabaseService {
     );
 
     final user = authRes.user;
-    if (user != null) {
+    final hasSession = authRes.session != null;
+    if (user != null && hasSession) {
       try {
         await client.from('utilisateurs').upsert({
           'id': user.id,
@@ -229,6 +230,7 @@ class SupabaseService {
       'telephone': normalizedPhone,
       'telephoneAffiche': displayPhone,
       'identifiant': identifiantGenere,
+      'sessionMissing': !hasSession,
       'authResponse': authRes,
     };
   }
@@ -262,7 +264,8 @@ class SupabaseService {
     );
 
     final user = authRes.user;
-    if (user != null) {
+    final hasSession = authRes.session != null;
+    if (user != null && hasSession) {
       try {
         await client.from('utilisateurs').upsert({
           'id': user.id,
@@ -290,6 +293,7 @@ class SupabaseService {
 
     return {
       'identifiant': identifiantGenere,
+      'sessionMissing': !hasSession,
       'authResponse': authRes,
     };
   }
@@ -362,9 +366,15 @@ class SupabaseService {
         await prefs.remove('current_streak_$userId');
         await prefs.remove('last_login_date_$userId');
         await prefs.remove('campus_progression_$userId');
+        await prefs.remove('student_niveau_$userId');
+        await prefs.remove('student_serie_$userId');
+        await prefs.remove('student_class_locked_year_$userId');
         await prefs.remove('student_province_$userId');
         await prefs.remove('student_ville_privee_$userId');
         await prefs.remove('student_etablissement_prive_$userId');
+        await prefs.remove('user_role_$userId');
+        await prefs.remove('user_display_name_$userId');
+        await prefs.remove('teacher_discipline_$userId');
         for (final key in prefs.getKeys().toList()) {
           if (key.startsWith('quiz_score_${userId}_') ||
               key.startsWith('quiz_score_')) {
@@ -920,12 +930,13 @@ class SupabaseService {
       final localEtab = prefs.getString('student_etablissement_prive_${user.id}');
       if (localNiveau != null ||
           localSerie != null ||
-          localProvince != null ||
-          isCreatorOrAdmin) {
+          localProvince != null) {
         return {
           'utilisateur_id': user.id,
-          'niveau': localNiveau ?? 'Tle',
-          'serie': localSerie ?? 'A',
+          if (localNiveau != null && localNiveau.trim().isNotEmpty)
+            'niveau': localNiveau,
+          if (localSerie != null && localSerie.trim().isNotEmpty)
+            'serie': localSerie,
           if (localLockedYear != null) 'classe_verrouillee_annee': localLockedYear,
           if (localProvince != null) 'province': localProvince,
           if (localVille != null) 'ville_privee': localVille,
@@ -933,14 +944,6 @@ class SupabaseService {
         };
       }
     } catch (_) {}
-
-    if (isCreatorOrAdmin && serverProfile == null) {
-      return {
-        'utilisateur_id': user.id,
-        'niveau': 'Tle',
-        'serie': 'A',
-      };
-    }
 
     return serverProfile;
   }

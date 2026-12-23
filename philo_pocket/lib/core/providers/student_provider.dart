@@ -545,22 +545,27 @@ class StudentNotifier extends StateNotifier<StudentState> {
           (profile?['classe_verrouillee_annee'] as String?)?.trim() ?? '';
       final String niveau = (isTeacherAccount || isParentAccount)
           ? ''
-          : (rawServerNiveau.isNotEmpty ? rawServerNiveau : '1ere');
+          : rawServerNiveau;
       final String serie = (isTeacherAccount || isParentAccount)
           ? ''
-          : (profile?['serie'] as String? ?? 'A1');
+          : ((profile?['serie'] as String?)?.trim() ?? '');
 
-      final double progress = (isTeacherAccount || isParentAccount)
-          ? 0.0
-          : await _loadTrimesterProgress(
-              supabase,
-              niveau: niveau,
-              serie: serie,
-            );
+      final double progress =
+          (isTeacherAccount || isParentAccount || !hasSavedClass)
+              ? 0.0
+              : await _loadTrimesterProgress(
+                  supabase,
+                  niveau: niveau,
+                  serie: serie,
+                );
 
-      final readPhiloCourses = (isTeacherAccount || isParentAccount)
-          ? const <String>[]
-          : await supabase.getReadCourses(discipline: 'philo', niveau: niveau);
+      final readPhiloCourses =
+          (isTeacherAccount || isParentAccount || !hasSavedClass)
+              ? const <String>[]
+              : await supabase.getReadCourses(
+                  discipline: 'philo',
+                  niveau: niveau,
+                );
 
       // Compatibilité arrière-plan Académie EVA (élèves uniquement)
       int creditsEva = 0;
@@ -844,6 +849,7 @@ class StudentNotifier extends StateNotifier<StudentState> {
     required String serie,
     DateTime? now,
   }) async {
+    if (niveau.trim().isEmpty || serie.trim().isEmpty) return 0.0;
     final currentTrimester =
         CampusProgressionState.trimesterForDate(now ?? DateTime.now());
     final disciplines = disciplinesForNiveau(niveau);

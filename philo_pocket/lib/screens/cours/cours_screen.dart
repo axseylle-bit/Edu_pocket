@@ -487,22 +487,23 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                 const EduBreadcrumbItem('Cours'),
               ],
         actions: [
-          if (!hasFullAccess)
-            IconButton(
-              tooltip: 'Offres & Paliers de formation',
-              icon: const Icon(Icons.workspace_premium_rounded,
-                  color: Colors.amber),
-              onPressed: () => (_pole == 'economie' ||
-                      _pole == 'litterature' ||
-                      _pole == 'arts_sport')
-                  ? context.push(Uri(
-                      path: '/subscription',
-                      queryParameters: {
-                        'discipline': _getSubscriptionDiscipline(),
-                      },
-                    ).toString())
-                  : _showTiersComparisonModal(context),
-            ),
+          IconButton(
+            tooltip: hasFullAccess
+                ? 'Offres & Paliers de formation (Super Admin)'
+                : 'Offres & Paliers de formation',
+            icon: const Icon(Icons.workspace_premium_rounded,
+                color: Colors.amber),
+            onPressed: () => (_pole == 'economie' ||
+                    _pole == 'litterature' ||
+                    _pole == 'arts_sport')
+                ? context.push(Uri(
+                    path: '/subscription',
+                    queryParameters: {
+                      'discipline': _getSubscriptionDiscipline(),
+                    },
+                  ).toString())
+                : _showTiersComparisonModal(context),
+          ),
         ],
       ),
       body: ListView(
@@ -527,22 +528,21 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
             ],
           ],
 
-          if (!hasFullAccess) ...[
-            const SizedBox(height: 14),
-            // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION DÉDIÉE À LA MATIÈRE
-            _buildSubscriptionBanner(context),
-            if (_discipline == 'philo' &&
-                SocrateAccessPolicy.shouldShowSocrateNotice(studentState)) ...[
-              const SizedBox(height: 12),
-              SocrateAnnouncementCard(
-                hasPaidInscription:
-                    SocrateAccessPolicy.hasPaidSocrateInscription(
-                  studentState.activePalierKeys,
-                ),
-                now: widget.referenceDate,
-                compact: true,
+          const SizedBox(height: 14),
+          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION (toujours accessible au Super Admin)
+          _buildSubscriptionBanner(context, isAdminView: hasFullAccess),
+          if (!hasFullAccess &&
+              _discipline == 'philo' &&
+              SocrateAccessPolicy.shouldShowSocrateNotice(studentState)) ...[
+            const SizedBox(height: 12),
+            SocrateAnnouncementCard(
+              hasPaidInscription:
+                  SocrateAccessPolicy.hasPaidSocrateInscription(
+                studentState.activePalierKeys,
               ),
-            ],
+              now: widget.referenceDate,
+              compact: true,
+            ),
           ],
 
           const SizedBox(height: 14),
@@ -891,12 +891,16 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                       Icon(Icons.menu_book_rounded,
                           color: Color(0xFFFFB74D), size: 14),
                       SizedBox(width: 5),
-                      Text(
-                        'Pôle Littérature et Langues ➔',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold),
+                      Flexible(
+                        child: Text(
+                          'Pôle Littérature et Langues ➔',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   ),
@@ -959,12 +963,16 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                       Icon(Icons.palette_rounded,
                           color: Color(0xFFCE93D8), size: 14),
                       SizedBox(width: 5),
-                      Text(
-                        'Pôle Arts, Culture et EPS ➔',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold),
+                      Flexible(
+                        child: Text(
+                          'Pôle Arts, Culture et EPS ➔',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   ),
@@ -1613,7 +1621,10 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
     );
   }
 
-  Widget _buildSubscriptionBanner(BuildContext context) {
+  Widget _buildSubscriptionBanner(
+    BuildContext context, {
+    bool isAdminView = false,
+  }) {
     final isPhilo = _discipline == 'philo';
     final isLitt = _pole == 'litterature';
 
@@ -1692,7 +1703,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  subtitle,
+                  isAdminView ? 'Super Admin · $subtitle' : subtitle,
                   style: const TextStyle(color: Colors.white70, fontSize: 11),
                 ),
               ],
