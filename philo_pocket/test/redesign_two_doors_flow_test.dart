@@ -1132,6 +1132,60 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+
+    testWidgets(
+      'Portail Deux Portes & Disciplines : icône de déconnexion accessible et logo lisible en mode sombre (390px & 1366px)',
+      (tester) async {
+        for (final size in [const Size(390, 844), const Size(1366, 600)]) {
+          await tester.binding.setSurfaceSize(size);
+
+          await tester.pumpWidget(
+            ProviderScope(
+              child: MaterialApp(
+                key: ValueKey('doors_logout_${size.width}'),
+                theme: ThemeData.dark(),
+                home: const DisciplineSelectionScreen(
+                  showDoorsFirst: true,
+                  overrideStudentState: StudentState(
+                    niveau: 'Tle',
+                    serie: 'C',
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 350));
+
+          expect(find.byKey(const Key('hub_doors_logout_button')), findsOneWidget);
+          expect(find.byKey(const Key('hub_doors_profile_button')), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // Vérifie que « EDU » reste bien foncé (lisible) sur le fond clair même en mode sombre
+          final wordmark = tester.widget<EduPocketWordmark>(
+            find.byType(EduPocketWordmark),
+          );
+          expect(wordmark.onDark, isFalse);
+
+          // Ouvre la boîte de confirmation de déconnexion puis annule
+          await tester.tap(find.byKey(const Key('hub_doors_logout_button')));
+          await tester.pumpAndSettle();
+          expect(find.text('Se déconnecter ?'), findsOneWidget);
+          await tester.tap(find.text('Annuler'));
+          await tester.pumpAndSettle();
+
+          // Bascule vers la vue Disciplines et vérifie l'icône de déconnexion
+          await tester.tap(find.byKey(const Key('door_general')));
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(const Key('hub_disciplines_logout_button')),
+            findsOneWidget,
+          );
+          expect(tester.takeException(), isNull);
+        }
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+      },
+    );
   });
 }
 

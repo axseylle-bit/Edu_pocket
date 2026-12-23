@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/edupocket_brand_emblem.dart';
 import '../../modules/payments/payment_settings_service.dart';
@@ -41,6 +42,38 @@ class _DisciplineSelectionScreenState
   void dispose() {
     _doorsScrollController.dispose();
     super.dispose();
+  }
+
+  Future<void> _confirmAndSignOut(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: const Text('Se déconnecter ?'),
+        content: const Text(
+          'Tu pourras te reconnecter à tout moment avec ton compte EduPocket.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogCtx).pop(false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFC1121F),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(dialogCtx).pop(true),
+            icon: const Icon(Icons.logout_rounded, size: 18),
+            label: const Text('Se déconnecter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await SupabaseService().signOut();
+    if (!mounted) return;
+    final router = GoRouter.maybeOf(this.context);
+    router?.go('/welcome');
   }
 
   StudentState get _studentState =>
@@ -267,7 +300,7 @@ class _DisciplineSelectionScreenState
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           const EduPocketBrandEmblem(size: 56),
-                          const EduPocketWordmark(fontSize: 24),
+                          const EduPocketWordmark(fontSize: 24, onDark: false),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 3),
@@ -305,6 +338,31 @@ class _DisciplineSelectionScreenState
                           child: const Icon(
                             Icons.person_outline_rounded,
                             color: AppColors.primary,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Tooltip(
+                      message: 'Se déconnecter',
+                      child: InkWell(
+                        key: const Key('hub_doors_logout_button'),
+                        onTap: () => _confirmAndSignOut(context),
+                        borderRadius: BorderRadius.circular(30),
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: const Color(0xFFC1121F)
+                                  .withValues(alpha: 0.30),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.logout_rounded,
+                            color: Color(0xFFC1121F),
                             size: 20,
                           ),
                         ),
@@ -410,6 +468,9 @@ class _DisciplineSelectionScreenState
                 if (!widget.isOnboarding && studentState.hasConfiguredProfile)
                   Center(
                     child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                      ),
                       onPressed: () => setState(() => _showingDoors = false),
                       icon: const Icon(Icons.arrow_forward_rounded, size: 16),
                       label: Text(
@@ -578,6 +639,31 @@ class _DisciplineSelectionScreenState
                           color: isGeneral
                               ? AppColors.primary
                               : AppColors.techBlueprintDark,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Tooltip(
+                    message: 'Se déconnecter',
+                    child: InkWell(
+                      key: const Key('hub_disciplines_logout_button'),
+                      onTap: () => _confirmAndSignOut(context),
+                      borderRadius: BorderRadius.circular(999),
+                      child: Container(
+                        padding: const EdgeInsets.all(7),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFC1121F).withValues(alpha: 0.08),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color:
+                                const Color(0xFFC1121F).withValues(alpha: 0.30),
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.logout_rounded,
+                          size: 18,
+                          color: Color(0xFFC1121F),
                         ),
                       ),
                     ),

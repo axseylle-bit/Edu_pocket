@@ -5,16 +5,18 @@ import '../constants/app_colors.dart';
 class EduPocketWordmark extends StatelessWidget {
   final double fontSize;
   final TextAlign textAlign;
+  final bool? onDark;
 
   const EduPocketWordmark({
     super.key,
     this.fontSize = 21,
     this.textAlign = TextAlign.center,
+    this.onDark,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = onDark ?? (Theme.of(context).brightness == Brightness.dark);
     return RichText(
       textAlign: textAlign,
       text: TextSpan(
