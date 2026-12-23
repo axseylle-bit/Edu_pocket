@@ -10,6 +10,7 @@ import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/services/myth_narrator_service.dart';
 import 'package:philo_pocket/core/services/tts_service.dart';
 import 'package:philo_pocket/core/theme/app_theme.dart';
+import 'package:philo_pocket/main.dart';
 import 'package:philo_pocket/modules/scientists_chat/scientist_chat_screen.dart';
 import 'package:philo_pocket/modules/scientists_chat/scientists_catalog.dart';
 import 'package:philo_pocket/screens/chat/aleckse_chat_screen.dart';
@@ -346,4 +347,14 @@ void main() {
       expect(heading.style?.color, AppColors.goldSoft);
     });
   }
+
+  testWidgets(
+    'PhiloPocketApp verrouille themeMode sur ThemeMode.light (Option A)',
+    (tester) async {
+      await tester.pumpWidget(const ProviderScope(child: PhiloPocketApp()));
+      await tester.pump();
+      final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+      expect(app.themeMode, ThemeMode.light);
+    },
+  );
 }

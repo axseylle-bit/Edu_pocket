@@ -217,7 +217,9 @@ class _PhiloPocketAppState extends State<PhiloPocketApp> {
       scrollBehavior: const _AppScrollBehavior(),
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
+      // Verrouillé en mode clair tant que le thème sombre complet (Option B)
+      // n'est pas migré et testé sur l'ensemble des écrans et modales.
+      themeMode: ThemeMode.light,
       routerConfig: appRouter,
     );
   }
