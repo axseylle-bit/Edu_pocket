@@ -694,64 +694,96 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             label: const Text('Se déconnecter'),
           ),
 
-          const SizedBox(height: 12),
-          // Bouton de suppression de compte (Exigence obligatoire Google Play & APDPVP)
-          TextButton.icon(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (dialogCtx) => AlertDialog(
-                  title: const Text(
-                    'Supprimer mon compte ?',
-                    style: TextStyle(
-                        color: Colors.red, fontWeight: FontWeight.bold),
-                  ),
-                  content: const Text(
-                    'Cette opération est irréversible. Vos données personnelles, vos progressions et vos liaisons seront définitivement effacées conformément à la réglementation APDPVP et aux règles de Google Play.',
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.of(dialogCtx).pop(),
-                      child: const Text('Annuler'),
-                    ),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: () async {
-                        Navigator.of(dialogCtx).pop();
-                        final success = await service.deleteAccount();
-                        if (context.mounted) {
-                          if (success) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content:
-                                      Text('Compte et données supprimés.')),
-                            );
-                            context.go('/welcome');
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                    'Erreur lors de la suppression du compte.'),
-                                backgroundColor: Colors.red,
-                              ),
-                            );
-                          }
-                        }
-                      },
-                      child: const Text('Supprimer définitivement'),
-                    ),
-                  ],
+          const SizedBox(height: 36),
+          const Divider(height: 1),
+          const SizedBox(height: 16),
+          // Section repliable et discrète pour la suppression de compte
+          // (Exigence Google Play / APDPVP et fin de parcours après le Bac)
+          Card(
+            elevation: 0,
+            color: AppColors.surfaceLight,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: const BorderSide(color: AppColors.border),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: ExpansionTile(
+              initiallyExpanded: false,
+              shape: const Border(),
+              collapsedShape: const Border(),
+              tilePadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              leading: const Icon(
+                Icons.manage_accounts_outlined,
+                color: AppColors.textMuted,
+              ),
+              title: const Text(
+                'Options avancées du compte',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textMuted,
                 ),
-              );
-            },
-            icon: const Icon(Icons.delete_forever_rounded,
-                color: Colors.red, size: 20),
-            label: const Text(
-              'Supprimer mon compte et mes données',
-              style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600),
+              ),
+              subtitle: const Text(
+                'Fin de parcours (ex. après le Bac) et gestion des données',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textMuted,
+                ),
+              ),
+              children: [
+                const Text(
+                  'Si tu veux simplement fermer ta session pour revenir plus tard, utilise le bouton « Se déconnecter » ci-dessus.',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    height: 1.4,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final deleted = await showAccountDeletionDoubleConfirmDialog(
+                        context: context,
+                        onDelete: () => service.deleteAccount(),
+                      );
+                      if (!context.mounted) return;
+                      if (deleted == true) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Compte et données supprimés.'),
+                          ),
+                        );
+                        context.go('/welcome');
+                      } else if (deleted == false) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Erreur lors de la suppression du compte.',
+                            ),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
+                    },
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                      side: BorderSide(
+                        color: AppColors.error.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                    label: const Text(
+                      'Supprimer mon compte et mes données',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
@@ -783,6 +815,180 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           fontWeight: earned ? FontWeight.bold : FontWeight.w500,
         ),
       ),
+    );
+  }
+}
+
+/// Double confirmation sécurisée pour la suppression définitive du compte élève :
+/// - Étape 1/2 : rappel qu'il suffit de se déconnecter pour revenir plus tard.
+/// - Étape 2/2 : case à cocher + saisie exacte de `SUPPRIMER`.
+///
+/// Retourne `true` si supprimé, `false` si erreur serveur, ou `null` si annulé.
+Future<bool?> showAccountDeletionDoubleConfirmDialog({
+  required BuildContext context,
+  required Future<bool> Function() onDelete,
+}) async {
+  final step1Ok = await showDialog<bool>(
+    context: context,
+    builder: (dialogCtx) => AlertDialog(
+      title: const Row(
+        children: [
+          Icon(Icons.warning_amber_rounded, color: AppColors.error),
+          SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'Étape 1/2 · Supprimer mon compte ?',
+              style: TextStyle(
+                color: AppColors.error,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: const Text(
+        'Cette opération est irréversible. Tes données personnelles, tes progressions, tes quiz et tes liaisons parentales seront définitivement effacés (conformément à la réglementation APDPVP et aux règles de Google Play).\n\n'
+        'Si tu veux juste quitter l’application pour revenir plus tard, appuie sur « Annuler » puis utilise « Se déconnecter ».',
+        style: TextStyle(fontSize: 13.5, height: 1.45),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogCtx).pop(false),
+          child: const Text('Annuler'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.error,
+            foregroundColor: Colors.white,
+          ),
+          onPressed: () => Navigator.of(dialogCtx).pop(true),
+          child: const Text('Continuer (Étape 2/2)'),
+        ),
+      ],
+    ),
+  );
+
+  if (step1Ok != true || !context.mounted) return null;
+
+  return showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => _DeleteAccountStep2Dialog(onDelete: onDelete),
+  );
+}
+
+class _DeleteAccountStep2Dialog extends StatefulWidget {
+  final Future<bool> Function() onDelete;
+
+  const _DeleteAccountStep2Dialog({required this.onDelete});
+
+  @override
+  State<_DeleteAccountStep2Dialog> createState() =>
+      _DeleteAccountStep2DialogState();
+}
+
+class _DeleteAccountStep2DialogState extends State<_DeleteAccountStep2Dialog> {
+  final _confirmCtrl = TextEditingController();
+  bool _checked = false;
+  bool _deleting = false;
+
+  @override
+  void dispose() {
+    _confirmCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final phraseOk = _confirmCtrl.text.trim().toUpperCase() == 'SUPPRIMER';
+    final canSubmit = _checked && phraseOk && !_deleting;
+
+    return AlertDialog(
+      title: const Row(
+        children: [
+          Icon(Icons.shield_outlined, color: AppColors.error),
+          SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'Étape 2/2 · Double confirmation',
+              style: TextStyle(
+                color: AppColors.error,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Dernière vérification avant l’effacement définitif de ton compte.',
+            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+          CheckboxListTile(
+            value: _checked,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: const Text(
+              'Je comprends que mon compte et mes progressions seront définitivement supprimés.',
+              style: TextStyle(fontSize: 12.5),
+            ),
+            onChanged: _deleting
+                ? null
+                : (v) => setState(() => _checked = v == true),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _confirmCtrl,
+            enabled: !_deleting,
+            textCapitalization: TextCapitalization.characters,
+            decoration: const InputDecoration(
+              labelText: 'Tape exactement SUPPRIMER',
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _deleting ? null : () => Navigator.of(context).pop(null),
+          child: const Text('Annuler'),
+        ),
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.error,
+            foregroundColor: Colors.white,
+          ),
+          onPressed: canSubmit
+              ? () async {
+                  setState(() => _deleting = true);
+                  final success = await widget.onDelete();
+                  if (!mounted) return;
+                  Navigator.of(this.context).pop(success);
+                }
+              : null,
+          icon: _deleting
+              ? const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              : const Icon(Icons.delete_forever_rounded, size: 18),
+          label: Text(
+            _deleting ? 'Suppression…' : 'Supprimer définitivement',
+          ),
+        ),
+      ],
     );
   }
 }
