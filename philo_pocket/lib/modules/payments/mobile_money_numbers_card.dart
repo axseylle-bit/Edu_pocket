@@ -138,7 +138,7 @@ class _MobileMoneyNumbersCardState extends State<MobileMoneyNumbersCard> {
           const SizedBox(height: 10),
           Text(
             'Effectuez votre dépôt Mobile Money sur l\'un des numéros ci-dessus, '
-            'puis conservez votre référence de transaction pour l\'activation rapide de votre formule.',
+            'puis recopiez le code de référence reçu par SMS (aucune photo ni capture requise).',
             style: TextStyle(
               fontSize: 11.5,
               height: 1.35,
@@ -197,12 +197,20 @@ class _MobileMoneyNumbersCardState extends State<MobileMoneyNumbersCard> {
             onPressed: () =>
                 _copyNumber(operatorName, rawDigits, formattedNumber),
             icon: const Icon(Icons.copy_rounded, size: 15),
-            label: const Text('Copier'),
+            label: const Text(
+              'Copier',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
             style: TextButton.styleFrom(
-              foregroundColor: badgeColor,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              foregroundColor: isDark ? Colors.white : badgeColor,
+              backgroundColor:
+                  badgeColor.withValues(alpha: isDark ? 0.28 : 0.08),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               minimumSize: const Size(0, 32),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
             ),
           ),
         ],

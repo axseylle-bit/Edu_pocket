@@ -172,11 +172,45 @@ void main() {
       expect(find.text('Mobile Money (Gabon)'), findsOneWidget);
       expect(find.text('Votre numéro Airtel Money'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Envoyer ma preuve de dépôt'),
+        find.text('Envoyer ma référence de dépôt'),
         150,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Envoyer ma preuve de dépôt'), findsOneWidget);
+      expect(find.text('Envoyer ma référence de dépôt'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('MobileMoneyPaymentModal reste lisible en thème sombre',
+        (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData.dark(useMaterial3: true),
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: MobileMoneyPaymentModal(
+                tierTitle: 'Platon',
+                tierKey: 'platon',
+                amountFcfa: 2500,
+                onSuccess: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(
+        find.text('Aucune photo à envoyer : recopiez juste le code reçu par SMS.'),
+        findsOneWidget,
+      );
+      expect(find.text('Envoyer ma référence de dépôt'), findsOneWidget);
+      expect(find.text('Copier'), findsNWidgets(2));
       expect(tester.takeException(), isNull);
     });
   });

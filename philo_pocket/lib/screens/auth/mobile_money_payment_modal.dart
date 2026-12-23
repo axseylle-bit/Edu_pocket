@@ -187,59 +187,83 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
     final availableHeight = mediaQuery.size.height - mediaQuery.padding.top;
     final maxSheetHeight = (availableHeight * 0.92).clamp(320.0, double.infinity);
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: maxSheetHeight),
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 12, 4),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Mobile Money (Gabon)',
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.textDark,
-                                ),
+    final baseTheme = Theme.of(context);
+    final lightModalTheme = baseTheme.copyWith(
+      brightness: Brightness.light,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.light,
+      ).copyWith(
+        primary: AppColors.primary,
+        surface: Colors.white,
+        onSurface: AppColors.textDark,
+        onSurfaceVariant: const Color(0xFF4B5563),
+      ),
+      iconTheme: const IconThemeData(color: AppColors.textDark),
+      textTheme: baseTheme.textTheme.apply(
+        bodyColor: AppColors.textDark,
+        displayColor: AppColors.textDark,
+      ),
+    );
+
+    return Theme(
+      data: lightModalTheme,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxSheetHeight),
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 12, 4),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 40,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade300,
+                            borderRadius: BorderRadius.circular(2),
                           ),
                         ),
-                        IconButton(
-                          icon: const Icon(Icons.close_rounded),
-                          onPressed: _isSubmitting
-                              ? null
-                              : () => Navigator.of(context).pop(),
-                        ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Mobile Money (Gabon)',
+                              overflow: TextOverflow.ellipsis,
+                              style: lightModalTheme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textDark,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(
+                              Icons.close_rounded,
+                              color: Color(0xFF4B5563),
+                            ),
+                            onPressed: _isSubmitting
+                                ? null
+                                : () => Navigator.of(context).pop(),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
               Flexible(
                 child: SingleChildScrollView(
                   keyboardDismissBehavior:
@@ -335,12 +359,20 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                                     _formKey.currentState?.validate();
                                   }
                                 },
-                          selectedColor: Colors.red.shade50,
+                          backgroundColor: const Color(0xFFF3F4F6),
+                          selectedColor: const Color(0xFFFFE5E8),
+                          checkmarkColor: const Color(0xFFB91C1C),
+                          side: BorderSide(
+                            color: _operateur == 'airtel'
+                                ? const Color(0xFFD90429)
+                                : const Color(0xFFD1D5DB),
+                            width: _operateur == 'airtel' ? 1.4 : 1.0,
+                          ),
                           labelStyle: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: _operateur == 'airtel'
-                                ? Colors.red.shade800
-                                : AppColors.textDark,
+                                ? const Color(0xFF991B1B)
+                                : const Color(0xFF1F2937),
                           ),
                         ),
                       ),
@@ -363,12 +395,20 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                                     _formKey.currentState?.validate();
                                   }
                                 },
-                          selectedColor: Colors.blue.shade50,
+                          backgroundColor: const Color(0xFFF3F4F6),
+                          selectedColor: const Color(0xFFE0F2FE),
+                          checkmarkColor: const Color(0xFF0055A4),
+                          side: BorderSide(
+                            color: _operateur == 'moov'
+                                ? const Color(0xFF0055A4)
+                                : const Color(0xFFD1D5DB),
+                            width: _operateur == 'moov' ? 1.4 : 1.0,
+                          ),
                           labelStyle: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: _operateur == 'moov'
-                                ? Colors.blue.shade800
-                                : AppColors.textDark,
+                                ? const Color(0xFF004080)
+                                : const Color(0xFF1F2937),
                           ),
                         ),
                       ),
@@ -382,14 +422,29 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   keyboardType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   scrollPadding: const EdgeInsets.only(bottom: 120),
+                  style: const TextStyle(
+                    color: AppColors.textDark,
+                    fontWeight: FontWeight.w600,
+                  ),
                   decoration: InputDecoration(
+                    filled: true,
+                    fillColor: const Color(0xFFFAFAFA),
                     labelText: _operateur == 'moov'
                         ? 'Votre numéro Moov Money'
                         : 'Votre numéro Airtel Money',
+                    labelStyle: const TextStyle(color: Color(0xFF374151)),
                     hintText: _operateur == 'moov'
                         ? 'Ex : 066 12 34 56 (060, 062, 065, 066)'
                         : 'Ex : 077 12 34 56 (074, 076, 077)',
-                    prefixIcon: const Icon(Icons.phone_android_rounded),
+                    hintStyle: const TextStyle(color: Color(0xFF6B7280)),
+                    prefixIcon: const Icon(
+                      Icons.phone_android_rounded,
+                      color: Color(0xFF4B5563),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFF9CA3AF)),
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -407,10 +462,32 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   textCapitalization: TextCapitalization.characters,
                   textInputAction: TextInputAction.done,
                   scrollPadding: const EdgeInsets.only(bottom: 140),
+                  style: const TextStyle(
+                    color: AppColors.textDark,
+                    fontWeight: FontWeight.w600,
+                  ),
                   decoration: InputDecoration(
+                    filled: true,
+                    fillColor: const Color(0xFFFAFAFA),
                     labelText: 'Référence du SMS de transfert',
+                    labelStyle: const TextStyle(color: Color(0xFF374151)),
                     hintText: 'Ex : MP261219.1422.A12345',
-                    prefixIcon: const Icon(Icons.receipt_long_rounded),
+                    hintStyle: const TextStyle(color: Color(0xFF6B7280)),
+                    helperText:
+                        'Aucune photo à envoyer : recopiez juste le code reçu par SMS.',
+                    helperMaxLines: 2,
+                    helperStyle: const TextStyle(
+                      color: Color(0xFF4B5563),
+                      fontSize: 11.5,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.receipt_long_rounded,
+                      color: Color(0xFF4B5563),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFF9CA3AF)),
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -471,7 +548,7 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   label: Text(
                     _isSubmitting
                         ? 'Enregistrement...'
-                        : 'Envoyer ma preuve de dépôt',
+                        : 'Envoyer ma référence de dépôt',
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -491,6 +568,9 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
                   onPressed: _isSubmitting
                       ? null
                       : () => Navigator.of(context).pop(),
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFF374151),
+                  ),
                   child: const Text('Plus tard'),
                 ),
                 const SizedBox(height: 8),
@@ -502,6 +582,7 @@ class _MobileMoneyPaymentModalState extends State<MobileMoneyPaymentModal> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
