@@ -209,6 +209,23 @@ class StudentState {
   CampusPavilion get pavilion => campus.pavilion;
   String get publicFirstName => FoyerMessage.firstNameOnly(userName);
 
+  /// Indique si l'utilisateur a renseigné un vrai prénom (et non « Élève »,
+  /// « Utilisateur » ou un identifiant téléphonique par défaut).
+  bool get hasCustomFirstName {
+    final trimmed = userName.trim();
+    if (trimmed.isEmpty) return false;
+    final lower = trimmed.toLowerCase();
+    if (lower == 'élève' ||
+        lower == 'eleve' ||
+        lower == 'utilisateur' ||
+        lower.startsWith('élève ') ||
+        lower.startsWith('eleve ')) {
+      return false;
+    }
+    if (RegExp(r'^[\d\+\s\-\(\)]+$').hasMatch(trimmed)) return false;
+    return true;
+  }
+
   bool get hasConfiguredProfile =>
       niveau.trim().isNotEmpty && serie.trim().isNotEmpty;
 
@@ -489,10 +506,13 @@ class StudentNotifier extends StateNotifier<StudentState> {
       );
       final partnerPhotoPath =
           (teacherMeta['partner_photo_path'] as String?)?.trim() ?? '';
+      final cachedDisplayName =
+          prefsForTeacher.getString('user_display_name_${user?.id ?? ''}')?.trim() ??
+              '';
       final resolvedUserName =
           ((teacherMeta['nom'] as String?)?.trim().isNotEmpty == true)
               ? (teacherMeta['nom'] as String).trim()
-              : name;
+              : (cachedDisplayName.isNotEmpty ? cachedDisplayName : name);
       final activeKeys = await supabase.getActiveStudentSubscriptions();
       SubscriptionTier resolvedTier = SubscriptionTier.gratuit;
       if (isAdmin) {
@@ -697,6 +717,17 @@ class StudentNotifier extends StateNotifier<StudentState> {
   }
 
   /// Met à jour la province (Foyer) et les champs privés (ville, établissement).
+  Future<void> updateIdentity({
+    required String firstName,
+    String lastName = '',
+  }) async {
+    final fullName = await SupabaseService().updateUserIdentity(
+      firstName: firstName,
+      lastName: lastName,
+    );
+    state = state.copyWith(userName: fullName);
+  }
+
   Future<void> updateLocation({
     String? province,
     String? villePrivee,

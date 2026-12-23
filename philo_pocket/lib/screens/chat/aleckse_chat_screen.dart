@@ -232,11 +232,13 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
               widget.notion ?? widget.subject,
               explicitDiscipline: widget.subject,
             );
+      final firstNameForAleckse = _resolveFirstNameForAleckse();
       await _aiService.init(
         widget.methodologyId,
         extraContext,
         initialModelMessage: initialMessage,
         discipline: effectiveDiscipline,
+        studentFirstName: firstNameForAleckse,
       );
     } catch (e) {
       if (mounted) {
@@ -250,11 +252,25 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     }
   }
 
+  String? _resolveFirstNameForAleckse() {
+    try {
+      final studentState =
+          ProviderScope.containerOf(context, listen: false).read(studentProvider);
+      return studentState.hasCustomFirstName
+          ? studentState.publicFirstName
+          : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   String _initChat() {
+    final firstName = _resolveFirstNameForAleckse();
+    final greetingName = firstName != null ? ' $firstName' : '';
     String firstMessage;
     if (widget.mode == 'library' && widget.notion != null) {
       firstMessage =
-          "Bonjour ! Je suis Aleckse, ta tutrice virtuelle EduPocket. Tu consultes actuellement la ressource :\n\n📚 \"${widget.notion}\" (${widget.subject ?? 'Discipline'})\n\nQuelle définition ou quel concept souhaites-tu que je t'explique ?";
+          "Bonjour$greetingName ! Je suis Aleckse, ta tutrice virtuelle EduPocket. Tu consultes actuellement la ressource :\n\n📚 \"${widget.notion}\" (${widget.subject ?? 'Discipline'})\n\nQuelle définition ou quel concept souhaites-tu que je t'explique ?";
     } else if (widget.mode == 'td' && widget.subject != null) {
       firstMessage =
           'Excellent choix ! Nous allons traiter ce ${widget.type ?? 'sujet'} :\n\n"${widget.subject}"\n\nJe vais t\'aider pas à pas. Pour commencer, propose-moi une idée pour aborder cet exercice.';
@@ -269,10 +285,10 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
           'Bienvenue au Bac blanc corrigé par ALECKSE (Pass Bac Blanc séparé) !\n\nChoisis ton épreuve (${widget.subject ?? 'Philosophie'}) : veux-tu traiter une **Dissertation**, un **Commentaire de texte**, ou me coller ton devoir pour recevoir une correction détaillée notée sur 20 selon la grille IPN ?';
     } else if (widget.notion != null && widget.notion!.isNotEmpty) {
       firstMessage =
-          'Bonjour ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
+          'Bonjour$greetingName ! Je suis Aleckse, ta tutrice EduPocket. Pose-moi une question sur le chapitre "${widget.notion}" ou sur une méthode !';
     } else {
       firstMessage =
-          'Bonjour ! Je suis Aleckse, ton assistante IA pédagogique sur EduPocket Gabon. Sur quel cours, quelle notion ou quelle méthode souhaites-tu travailler aujourd\'hui ?';
+          'Bonjour$greetingName ! Je suis Aleckse, ton assistante IA pédagogique sur EduPocket Gabon. Sur quel cours, quelle notion ou quelle méthode souhaites-tu travailler aujourd\'hui ?';
     }
 
     _messages.add({

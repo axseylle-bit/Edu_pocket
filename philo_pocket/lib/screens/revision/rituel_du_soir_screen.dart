@@ -360,8 +360,8 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
     required List<String> memorizedToday,
     required List<String> memorizedTomorrow,
   }) {
-    final prenom = student.userName.isNotEmpty && student.userName != 'Élève'
-        ? student.userName
+    final prenom = student.hasCustomFirstName
+        ? student.publicFirstName
         : 'champion';
     final phaseBadge = _isInCalibrationPhase
         ? 'Semaine $_calibrationWeekNumber/3 de mémorisation de ton emploi du temps'

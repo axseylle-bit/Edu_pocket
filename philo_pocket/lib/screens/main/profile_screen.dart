@@ -34,9 +34,13 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final service = SupabaseService();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _villeController = TextEditingController();
   final _etablissementController = TextEditingController();
   String? _selectedProvince;
+  bool _identityInitialized = false;
+  bool _isSavingIdentity = false;
   bool _locationInitialized = false;
   bool _isSavingLocation = false;
   String? invitationCode;
@@ -53,6 +57,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _villeController.dispose();
     _etablissementController.dispose();
     super.dispose();
@@ -115,6 +121,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     if (studentState.isTeacherPartner &&
         studentState.partnerPhotoPath.isNotEmpty) {
       _loadPartnerPhotoIfNeeded(studentState.partnerPhotoPath);
+    }
+    if (!_identityInitialized && !studentState.isLoading) {
+      _identityInitialized = true;
+      if (studentState.hasCustomFirstName) {
+        final parts = studentState.userName
+            .trim()
+            .split(RegExp(r'\s+'))
+            .where((p) => p.isNotEmpty)
+            .toList();
+        if (parts.isNotEmpty) {
+          _firstNameController.text = parts.first;
+          if (parts.length > 1) {
+            _lastNameController.text = parts.sublist(1).join(' ');
+          }
+        }
+      }
     }
     if (!_locationInitialized && !studentState.isLoading) {
       _locationInitialized = true;
@@ -451,6 +473,132 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
           const SizedBox(height: 16),
           ],
+          Card(
+            elevation: 1,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(
+                color: studentState.hasCustomFirstName
+                    ? AppColors.border
+                    : AppColors.secondary,
+                width: studentState.hasCustomFirstName ? 1 : 1.5,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.badge_outlined,
+                          color: AppColors.primary, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          studentState.hasCustomFirstName
+                              ? 'Mon prénom & mon nom'
+                              : 'Comment doit t’appeler Aleckse ?',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Ton prénom s’affiche juste sous « Bonjour, » et permet à Aleckse de te saluer personnellement. Seul ton prénom est visible dans le Foyer.',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _firstNameController,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: const InputDecoration(
+                      labelText: 'Prénom (affiché & utilisé par Aleckse)',
+                      hintText: 'Ex : Marie, Jean, Axel…',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _lastNameController,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: const InputDecoration(
+                      labelText: 'Nom de famille (optionnel)',
+                      hintText: 'Ex : Nguema, Mba…',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: ElevatedButton.icon(
+                      onPressed: _isSavingIdentity
+                          ? null
+                          : () async {
+                              final messenger = ScaffoldMessenger.of(context);
+                              final first = _firstNameController.text.trim();
+                              if (first.isEmpty) {
+                                messenger.showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Indique au moins ton prénom pour que Aleckse puisse te nommer.',
+                                    ),
+                                    backgroundColor: Colors.orange,
+                                  ),
+                                );
+                                return;
+                              }
+                              setState(() => _isSavingIdentity = true);
+                              try {
+                                await ref
+                                    .read(studentProvider.notifier)
+                                    .updateIdentity(
+                                      firstName: first,
+                                      lastName: _lastNameController.text,
+                                    );
+                                if (!mounted) return;
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Enregistré ! Aleckse t’appellera désormais « $first ».',
+                                    ),
+                                    backgroundColor: AppColors.success,
+                                  ),
+                                );
+                              } finally {
+                                if (mounted) {
+                                  setState(() => _isSavingIdentity = false);
+                                }
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.check_rounded, size: 18),
+                      label: Text(
+                        _isSavingIdentity
+                            ? 'Enregistrement...'
+                            : 'Enregistrer mon nom',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
           Card(
             elevation: 1,
             shape: RoundedRectangleBorder(

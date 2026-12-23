@@ -826,6 +826,47 @@ class SupabaseService {
     }
   }
 
+  /// Met à jour le prénom et le nom complet de l'utilisateur dans
+  /// `public.utilisateurs.nom`, les métadonnées Auth et le cache local.
+  Future<String> updateUserIdentity({
+    required String firstName,
+    String lastName = '',
+  }) async {
+    final cleanFirst = firstName.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final cleanLast = lastName.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final fullName = [cleanFirst, cleanLast].where((s) => s.isNotEmpty).join(' ');
+    if (fullName.isEmpty) {
+      throw ArgumentError('Le prénom est obligatoire.');
+    }
+
+    final userId = currentUser?.id ?? 'local';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_display_name_$userId', fullName);
+    } catch (_) {}
+
+    final user = currentUser;
+    if (user == null) return fullName;
+
+    try {
+      await client
+          .from('utilisateurs')
+          .update({'nom': fullName})
+          .eq('id', user.id);
+    } catch (e) {
+      debugPrint('Sync nom utilisateurs (cache local préservé): $e');
+    }
+
+    try {
+      await client.auth.updateUser(
+        UserAttributes(data: {'nom': fullName}),
+      );
+    } catch (e) {
+      debugPrint('Sync nom auth metadata (cache local préservé): $e');
+    }
+    return fullName;
+  }
+
   // Récupère le profil de l'élève (avec fallback sur le cache local)
   Future<Map<String, dynamic>?> getStudentProfile() async {
     final user = currentUser;

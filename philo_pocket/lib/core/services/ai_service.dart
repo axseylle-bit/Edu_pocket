@@ -163,20 +163,27 @@ class AiService {
 
   // Initialisation du modèle (multi-disciplinaire selon le programme officiel gabonais)
   Future<void> init(String? methodologyId, String? contextText,
-      {String? initialModelMessage, String? discipline, String? niveau}) async {
+      {String? initialModelMessage,
+      String? discipline,
+      String? niveau,
+      String? studentFirstName}) async {
     _isInitialized = false;
     final completer = Completer<void>();
     _initCompleter = completer;
     try {
       await _initInternal(methodologyId, contextText,
-          initialModelMessage: initialModelMessage, discipline: discipline);
+          initialModelMessage: initialModelMessage,
+          discipline: discipline,
+          studentFirstName: studentFirstName);
     } finally {
       if (!completer.isCompleted) completer.complete();
     }
   }
 
   Future<void> _initInternal(String? methodologyId, String? contextText,
-      {String? initialModelMessage, String? discipline}) async {
+      {String? initialModelMessage,
+      String? discipline,
+      String? studentFirstName}) async {
     
     final disc = (discipline ?? '').toLowerCase();
     String disciplineInstruction;
@@ -232,6 +239,12 @@ class AiService {
       } catch (e) {
         debugPrint("Erreur de chargement de la méthodologie: $e");
       }
+    }
+
+    final cleanFirstName = (studentFirstName ?? '').trim();
+    if (cleanFirstName.isNotEmpty) {
+      systemInstruction +=
+          "\n\nPRÉNOM DE L'ÉLÈVE : $cleanFirstName. Tu peux le saluer et l'encourager naturellement par son prénom quand cela s'y prête.";
     }
 
     if (contextText != null && contextText.isNotEmpty) {
