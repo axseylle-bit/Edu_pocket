@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/admin_user_picker_field.dart';
 
 /// Gestion centralisée de la sous-application **Formation Continue (IP)** :
 /// Inspecteurs Pédagogiques multi-disciplines, contenus et abonnements Mobile Money.
@@ -301,6 +303,32 @@ class _AdminIpTrainingScreenState extends State<AdminIpTrainingScreen>
     );
   }
 
+  Future<void> _copySignedAssetLink(String storagePath) async {
+    try {
+      final url = await _client.storage
+          .from('ip-training-assets')
+          .createSignedUrl(storagePath, 900);
+      await Clipboard.setData(ClipboardData(text: url));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Lien temporaire (15 min) copié. Colle-le dans un onglet pour ouvrir le document PDF.',
+          ),
+          backgroundColor: AppColors.success,
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Impossible de générer le lien PDF : $e'),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    }
+  }
+
   Widget _buildContentsTab() {
     if (_contents.isEmpty) {
       return const Center(
@@ -313,6 +341,7 @@ class _AdminIpTrainingScreenState extends State<AdminIpTrainingScreen>
       itemBuilder: (_, idx) {
         final c = _contents[idx];
         final status = c['status']?.toString() ?? 'draft';
+        final attachment = c['attachment_path']?.toString().trim() ?? '';
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -337,6 +366,14 @@ class _AdminIpTrainingScreenState extends State<AdminIpTrainingScreen>
                     Text(
                       'Discipline : ${c['discipline_code']} · Format : ${c['content_type']} · Statut : $status',
                     ),
+                    if (attachment.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      ActionChip(
+                        avatar: const Icon(Icons.picture_as_pdf_rounded, size: 16),
+                        label: const Text('Copier le lien PDF (15 min)'),
+                        onPressed: () => _copySignedAssetLink(attachment),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -452,7 +489,7 @@ class _AssignInspectorDialog extends StatefulWidget {
 }
 
 class _AssignInspectorDialogState extends State<_AssignInspectorDialog> {
-  final _userCtrl = TextEditingController();
+  String _selectedUserId = '';
   final _regionCtrl = TextEditingController();
   late String _disciplineCode;
   bool _saving = false;
@@ -466,15 +503,14 @@ class _AssignInspectorDialogState extends State<_AssignInspectorDialog> {
 
   @override
   void dispose() {
-    _userCtrl.dispose();
     _regionCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    final uid = _userCtrl.text.trim();
+    final uid = _selectedUserId.trim();
     if (uid.length < 10) {
-      setState(() => _error = 'Saisissez un UUID utilisateur valide.');
+      setState(() => _error = 'Recherchez et sélectionnez un compte utilisateur.');
       return;
     }
     setState(() {
@@ -498,48 +534,55 @@ class _AssignInspectorDialogState extends State<_AssignInspectorDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Nommer un Inspecteur Pédagogique (IP)'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _userCtrl,
-            decoration: const InputDecoration(
-              labelText: 'UUID du compte utilisateur *',
-              border: OutlineInputBorder(),
-            ),
+      content: SizedBox(
+        width: 460,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AdminUserPickerField(
+                label: 'Rechercher un utilisateur *',
+                onChanged: (user) {
+                  setState(() {
+                    _selectedUserId = user?['id']?.toString() ?? '';
+                    _error = null;
+                  });
+                },
+              ),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                initialValue: _disciplineCode,
+                decoration: const InputDecoration(
+                  labelText: 'Discipline',
+                  border: OutlineInputBorder(),
+                ),
+                items: widget.disciplines
+                    .map(
+                      (d) => DropdownMenuItem(
+                        value: d['code'].toString(),
+                        child: Text(d['label'].toString()),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (val) {
+                  if (val != null) setState(() => _disciplineCode = val);
+                },
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _regionCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Région / Inspection (optionnel)',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 10),
+                Text(_error!, style: const TextStyle(color: AppColors.error)),
+              ],
+            ],
           ),
-          const SizedBox(height: 10),
-          DropdownButtonFormField<String>(
-            initialValue: _disciplineCode,
-            decoration: const InputDecoration(
-              labelText: 'Discipline',
-              border: OutlineInputBorder(),
-            ),
-            items: widget.disciplines
-                .map(
-                  (d) => DropdownMenuItem(
-                    value: d['code'].toString(),
-                    child: Text(d['label'].toString()),
-                  ),
-                )
-                .toList(),
-            onChanged: (val) {
-              if (val != null) setState(() => _disciplineCode = val);
-            },
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _regionCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Région / Inspection (optionnel)',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 10),
-            Text(_error!, style: const TextStyle(color: AppColors.error)),
-          ],
-        ],
+        ),
       ),
       actions: [
         TextButton(

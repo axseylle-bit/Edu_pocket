@@ -270,10 +270,16 @@ class _RecruitContributorDialog extends StatefulWidget {
 }
 
 class _RecruitContributorDialogState extends State<_RecruitContributorDialog> {
-  final _userIdCtrl = TextEditingController();
+  final _supabase = SupabaseService();
+  final _searchCtrl = TextEditingController();
   final _disciplineCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
+  List<Map<String, dynamic>> _results = const [];
+  String _selectedUserId = '';
+  String _selectedUserLabel = '';
+  bool _searching = false;
   bool _saving = false;
+  String? _searchError;
   String? _error;
 
   @override
@@ -284,16 +290,54 @@ class _RecruitContributorDialogState extends State<_RecruitContributorDialog> {
 
   @override
   void dispose() {
-    _userIdCtrl.dispose();
+    _searchCtrl.dispose();
     _disciplineCtrl.dispose();
     _notesCtrl.dispose();
     super.dispose();
   }
 
+  Future<void> _searchUsers() async {
+    final q = _searchCtrl.text.trim();
+    if (q.length < 2) {
+      setState(() {
+        _results = const [];
+        _searchError = 'Saisissez au moins 2 caractères.';
+      });
+      return;
+    }
+    setState(() {
+      _searching = true;
+      _searchError = null;
+    });
+    try {
+      final rows = await _supabase.client.rpc(
+        'search_user_candidates_for_dpf',
+        params: {'p_query': q},
+      ) as List;
+      if (!mounted) return;
+      final list = rows
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+      setState(() {
+        _results = list;
+        _searching = false;
+        if (list.isEmpty) {
+          _searchError = 'Aucun compte trouvé pour « $q ».';
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _searchError = 'Recherche impossible : $e';
+        _searching = false;
+      });
+    }
+  }
+
   Future<void> _submit() async {
-    final uid = _userIdCtrl.text.trim();
+    final uid = _selectedUserId.trim();
     if (uid.length < 10) {
-      setState(() => _error = 'Saisissez un UUID utilisateur valide.');
+      setState(() => _error = 'Recherchez et sélectionnez un compte enseignant.');
       return;
     }
     setState(() {
@@ -321,37 +365,149 @@ class _RecruitContributorDialogState extends State<_RecruitContributorDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Recruter un Contributeur'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _userIdCtrl,
-            decoration: const InputDecoration(
-              labelText: 'UUID du compte utilisateur *',
-              border: OutlineInputBorder(),
-            ),
+      content: SizedBox(
+        width: 440,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_selectedUserId.isNotEmpty)
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  margin: const EdgeInsets.only(bottom: 10),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.person_rounded,
+                          size: 18, color: AppColors.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _selectedUserLabel,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close_rounded, size: 18),
+                        onPressed: () => setState(() {
+                          _selectedUserId = '';
+                          _selectedUserLabel = '';
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _searchCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Nom, e-mail ou numéro *',
+                        hintText: 'Ex. Ondo ou 077...',
+                        border: OutlineInputBorder(),
+                        isDense: true,
+                      ),
+                      onSubmitted: (_) => _searchUsers(),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: _searching ? null : _searchUsers,
+                    child: _searching
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text('Chercher'),
+                  ),
+                ],
+              ),
+              if (_searchError != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  _searchError!,
+                  style: const TextStyle(fontSize: 12, color: Colors.red),
+                ),
+              ],
+              if (_results.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 160),
+                  child: Material(
+                    color: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      side: const BorderSide(color: AppColors.border),
+                    ),
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: _results.length,
+                      separatorBuilder: (_, __) => const Divider(height: 1),
+                      itemBuilder: (_, idx) {
+                        final u = _results[idx];
+                        final nom = u['nom']?.toString() ?? 'Utilisateur';
+                        final contact =
+                            (u['telephone']?.toString() ?? '').isNotEmpty
+                                ? u['telephone'].toString()
+                                : (u['email']?.toString() ?? '');
+                        return ListTile(
+                          dense: true,
+                          title: Text(nom,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700)),
+                          subtitle: Text(contact,
+                              overflow: TextOverflow.ellipsis),
+                          onTap: () => setState(() {
+                            _selectedUserId = u['id']?.toString() ?? '';
+                            _selectedUserLabel =
+                                contact.isNotEmpty ? '$nom · $contact' : nom;
+                            _results = const [];
+                            _error = null;
+                          }),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 10),
+              TextField(
+                controller: _disciplineCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Discipline',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _notesCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Note interne (optionnel)',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 10),
+                Text(_error!, style: const TextStyle(color: Colors.red)),
+              ],
+            ],
           ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _disciplineCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Discipline',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _notesCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Note interne (optionnel)',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 10),
-            Text(_error!, style: const TextStyle(color: Colors.red)),
-          ],
-        ],
+        ),
       ),
       actions: [
         TextButton(

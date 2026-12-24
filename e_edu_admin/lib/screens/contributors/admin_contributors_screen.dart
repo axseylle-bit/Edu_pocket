@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/widgets/admin_user_picker_field.dart';
 
 /// Gestion centralisée des **Directeurs Pédagogiques (DPF)**, de leurs
 /// **quotas verrouillés** par pôle et des **Enseignants Contributeurs** recrutés.
@@ -110,6 +111,7 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
       context: context,
       builder: (_) => _EditPoleQuotaDialog(
         pole: pole,
+        initialDpfLabel: _userLabel(pole['dpf_user_id']?.toString()),
         onSave: (dpfUserId, maxContributors) async {
           await _client.rpc(
             'admin_assign_dpf_pole',
@@ -388,16 +390,21 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
 
 class _EditPoleQuotaDialog extends StatefulWidget {
   final Map<String, dynamic> pole;
+  final String? initialDpfLabel;
   final Future<void> Function(String dpfUserId, int maxContributors) onSave;
 
-  const _EditPoleQuotaDialog({required this.pole, required this.onSave});
+  const _EditPoleQuotaDialog({
+    required this.pole,
+    this.initialDpfLabel,
+    required this.onSave,
+  });
 
   @override
   State<_EditPoleQuotaDialog> createState() => _EditPoleQuotaDialogState();
 }
 
 class _EditPoleQuotaDialogState extends State<_EditPoleQuotaDialog> {
-  late final TextEditingController _dpfCtrl;
+  late String _selectedDpfUserId;
   late final TextEditingController _quotaCtrl;
   bool _saving = false;
   String? _error;
@@ -405,9 +412,7 @@ class _EditPoleQuotaDialogState extends State<_EditPoleQuotaDialog> {
   @override
   void initState() {
     super.initState();
-    _dpfCtrl = TextEditingController(
-      text: widget.pole['dpf_user_id']?.toString() ?? '',
-    );
+    _selectedDpfUserId = widget.pole['dpf_user_id']?.toString() ?? '';
     _quotaCtrl = TextEditingController(
       text: (widget.pole['max_contributors'] ?? 5).toString(),
     );
@@ -415,7 +420,6 @@ class _EditPoleQuotaDialogState extends State<_EditPoleQuotaDialog> {
 
   @override
   void dispose() {
-    _dpfCtrl.dispose();
     _quotaCtrl.dispose();
     super.dispose();
   }
@@ -431,7 +435,7 @@ class _EditPoleQuotaDialogState extends State<_EditPoleQuotaDialog> {
       _error = null;
     });
     try {
-      await widget.onSave(_dpfCtrl.text.trim(), quota);
+      await widget.onSave(_selectedDpfUserId.trim(), quota);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
@@ -447,31 +451,41 @@ class _EditPoleQuotaDialogState extends State<_EditPoleQuotaDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text('Configurer ${widget.pole['label']}'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _dpfCtrl,
-            decoration: const InputDecoration(
-              labelText: 'UUID du Directeur Pédagogique (DPF)',
-              helperText: 'Laissez vide pour retirer le DPF actuel',
-              border: OutlineInputBorder(),
-            ),
+      content: SizedBox(
+        width: 460,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AdminUserPickerField(
+                label: 'Rechercher le DPF',
+                initialUserId: _selectedDpfUserId,
+                initialUserLabel: _selectedDpfUserId.isNotEmpty
+                    ? widget.initialDpfLabel
+                    : null,
+                allowClear: true,
+                onChanged: (user) {
+                  setState(() {
+                    _selectedDpfUserId = user?['id']?.toString() ?? '';
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _quotaCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Quota maximum de contributeurs',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 10),
+                Text(_error!, style: const TextStyle(color: AppColors.error)),
+              ],
+            ],
           ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _quotaCtrl,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Quota maximum de contributeurs',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 10),
-            Text(_error!, style: const TextStyle(color: AppColors.error)),
-          ],
-        ],
+        ),
       ),
       actions: [
         TextButton(
@@ -508,7 +522,7 @@ class _AdminRecruitContributorDialog extends StatefulWidget {
 
 class _AdminRecruitContributorDialogState
     extends State<_AdminRecruitContributorDialog> {
-  final _userCtrl = TextEditingController();
+  String _selectedUserId = '';
   final _disciplineCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
   late String _poleKey;
@@ -524,16 +538,15 @@ class _AdminRecruitContributorDialogState
 
   @override
   void dispose() {
-    _userCtrl.dispose();
     _disciplineCtrl.dispose();
     _notesCtrl.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    final uid = _userCtrl.text.trim();
+    final uid = _selectedUserId.trim();
     if (uid.length < 10) {
-      setState(() => _error = 'Saisissez un UUID utilisateur valide.');
+      setState(() => _error = 'Recherchez et sélectionnez un compte utilisateur.');
       return;
     }
     setState(() {
@@ -562,56 +575,63 @@ class _AdminRecruitContributorDialogState
   Widget build(BuildContext context) {
     return AlertDialog(
       title: const Text('Recruter un Enseignant Contributeur'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: _userCtrl,
-            decoration: const InputDecoration(
-              labelText: 'UUID du compte utilisateur *',
-              border: OutlineInputBorder(),
-            ),
+      content: SizedBox(
+        width: 460,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AdminUserPickerField(
+                label: 'Rechercher un utilisateur *',
+                onChanged: (user) {
+                  setState(() {
+                    _selectedUserId = user?['id']?.toString() ?? '';
+                    _error = null;
+                  });
+                },
+              ),
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                initialValue: _poleKey,
+                decoration: const InputDecoration(
+                  labelText: 'Pôle pédagogique',
+                  border: OutlineInputBorder(),
+                ),
+                items: widget.poles
+                    .map(
+                      (p) => DropdownMenuItem(
+                        value: p['pole_key'].toString(),
+                        child: Text(p['label'].toString()),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (val) {
+                  if (val != null) setState(() => _poleKey = val);
+                },
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _disciplineCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Discipline',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _notesCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Note interne (optionnel)',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 10),
+                Text(_error!, style: const TextStyle(color: AppColors.error)),
+              ],
+            ],
           ),
-          const SizedBox(height: 10),
-          DropdownButtonFormField<String>(
-            initialValue: _poleKey,
-            decoration: const InputDecoration(
-              labelText: 'Pôle pédagogique',
-              border: OutlineInputBorder(),
-            ),
-            items: widget.poles
-                .map(
-                  (p) => DropdownMenuItem(
-                    value: p['pole_key'].toString(),
-                    child: Text(p['label'].toString()),
-                  ),
-                )
-                .toList(),
-            onChanged: (val) {
-              if (val != null) setState(() => _poleKey = val);
-            },
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _disciplineCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Discipline',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _notesCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Note interne (optionnel)',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 10),
-            Text(_error!, style: const TextStyle(color: AppColors.error)),
-          ],
-        ],
+        ),
       ),
       actions: [
         TextButton(

@@ -1,3 +1,5 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -84,6 +86,7 @@ class _IpInspectorStudioScreenState
           required String summary,
           required String bodyMarkdown,
           required String authorName,
+          String? attachmentPath,
           required bool submitForReview,
         }) async {
           setState(() => _isSaving = true);
@@ -97,12 +100,14 @@ class _IpInspectorStudioScreenState
               summary: summary,
               bodyMarkdown: bodyMarkdown,
               authorName: authorName,
+              attachmentPath: attachmentPath,
               submitForReview: submitForReview,
             );
           } finally {
             if (mounted) setState(() => _isSaving = false);
           }
         },
+        service: _service,
       ),
     );
 
@@ -206,6 +211,7 @@ class _IpContentEditorDialog extends StatefulWidget {
   final bool lockDiscipline;
   final String defaultAuthorName;
   final IpTrainingContent? existing;
+  final IpTrainingService service;
   final Future<void> Function({
     required String disciplineCode,
     required IpContentType contentType,
@@ -214,6 +220,7 @@ class _IpContentEditorDialog extends StatefulWidget {
     required String summary,
     required String bodyMarkdown,
     required String authorName,
+    String? attachmentPath,
     required bool submitForReview,
   }) onSave;
 
@@ -223,6 +230,7 @@ class _IpContentEditorDialog extends StatefulWidget {
     required this.lockDiscipline,
     required this.defaultAuthorName,
     required this.existing,
+    required this.service,
     required this.onSave,
   });
 
@@ -238,6 +246,10 @@ class _IpContentEditorDialogState extends State<_IpContentEditorDialog> {
   late String _discipline;
   late IpContentType _contentType;
   late int _minPlanRank;
+  String _attachmentPath = '';
+  Uint8List? _pendingFileBytes;
+  String? _pendingFileName;
+  String? _pendingContentType;
   bool _submitting = false;
   String? _error;
 
@@ -256,6 +268,7 @@ class _IpContentEditorDialogState extends State<_IpContentEditorDialog> {
     _contentType =
         widget.existing?.contentType ?? IpContentType.fichePedagogique;
     _minPlanRank = widget.existing?.minPlanRank ?? 1;
+    _attachmentPath = widget.existing?.attachmentPath ?? '';
   }
 
   @override
@@ -265,6 +278,44 @@ class _IpContentEditorDialogState extends State<_IpContentEditorDialog> {
     _bodyCtrl.dispose();
     _authorCtrl.dispose();
     super.dispose();
+  }
+
+  String _contentTypeForExtension(String? ext) {
+    switch ((ext ?? '').toLowerCase()) {
+      case 'pdf':
+        return 'application/pdf';
+      case 'png':
+        return 'image/png';
+      case 'webp':
+        return 'image/webp';
+      default:
+        return 'image/jpeg';
+    }
+  }
+
+  Future<void> _pickAttachment() async {
+    final picked = await FilePicker.platform.pickFiles(
+      withData: true,
+      type: FileType.custom,
+      allowedExtensions: const ['pdf', 'png', 'jpg', 'jpeg', 'webp'],
+    );
+    if (picked == null || picked.files.isEmpty) return;
+    final file = picked.files.first;
+    final bytes = file.bytes;
+    if (bytes == null || bytes.isEmpty) {
+      setState(() => _error = 'Impossible de lire le fichier sélectionné.');
+      return;
+    }
+    if (bytes.lengthInBytes > 15 * 1024 * 1024) {
+      setState(() => _error = 'Le fichier dépasse la limite de 15 Mo.');
+      return;
+    }
+    setState(() {
+      _pendingFileBytes = bytes;
+      _pendingFileName = file.name;
+      _pendingContentType = _contentTypeForExtension(file.extension);
+      _error = null;
+    });
   }
 
   Future<void> _submit({required bool submitForReview}) async {
@@ -277,6 +328,14 @@ class _IpContentEditorDialogState extends State<_IpContentEditorDialog> {
       _error = null;
     });
     try {
+      var resolvedAttachment = _attachmentPath;
+      if (_pendingFileBytes != null && _pendingFileName != null) {
+        resolvedAttachment = await widget.service.uploadInspectorAsset(
+          bytes: _pendingFileBytes!,
+          fileName: _pendingFileName!,
+          contentType: _pendingContentType ?? 'application/pdf',
+        );
+      }
       await widget.onSave(
         disciplineCode: _discipline,
         contentType: _contentType,
@@ -285,6 +344,7 @@ class _IpContentEditorDialogState extends State<_IpContentEditorDialog> {
         summary: _summaryCtrl.text,
         bodyMarkdown: _bodyCtrl.text,
         authorName: _authorCtrl.text,
+        attachmentPath: resolvedAttachment,
         submitForReview: submitForReview,
       );
       if (mounted) Navigator.of(context).pop(true);
@@ -401,6 +461,34 @@ class _IpContentEditorDialogState extends State<_IpContentEditorDialog> {
                   border: OutlineInputBorder(),
                 ),
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: _submitting ? null : _pickAttachment,
+                icon: const Icon(Icons.attach_file_rounded, size: 18),
+                label: Text(
+                  _pendingFileName != null
+                      ? 'Fichier prêt : $_pendingFileName'
+                      : (_attachmentPath.isNotEmpty
+                          ? 'Remplacer le support joint'
+                          : 'Joindre un PDF ou image (≤ 15 Mo)'),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (_pendingFileName != null || _attachmentPath.isNotEmpty)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: _submitting
+                        ? null
+                        : () => setState(() {
+                              _pendingFileBytes = null;
+                              _pendingFileName = null;
+                              _attachmentPath = '';
+                            }),
+                    icon: const Icon(Icons.delete_outline_rounded, size: 16),
+                    label: const Text('Retirer la pièce jointe'),
+                  ),
+                ),
               if (_error != null) ...[
                 const SizedBox(height: 10),
                 Text(_error!, style: const TextStyle(color: Colors.red)),

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show FileOptions;
 import '../../core/services/supabase_service.dart';
 import 'ip_training_models.dart';
 
@@ -133,6 +134,46 @@ class IpTrainingService {
         .toList();
   }
 
+  /// Téléverse un support pédagogique (PDF/PNG/JPG/WEBP ≤ 15 Mo) dans le
+  /// bucket privé `ip-training-assets` sous le dossier de l'inspecteur.
+  Future<String> uploadInspectorAsset({
+    required Uint8List bytes,
+    required String fileName,
+    required String contentType,
+  }) async {
+    final userId = _supabase.client.auth.currentUser?.id;
+    if (userId == null) {
+      throw Exception('Authentification requise pour téléverser un support.');
+    }
+    const maxBytes = 15 * 1024 * 1024;
+    if (bytes.lengthInBytes > maxBytes) {
+      throw Exception('Le fichier dépasse la limite maximale de 15 Mo.');
+    }
+    final safeName = fileName
+        .trim()
+        .replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+    final storagePath =
+        '$userId/${DateTime.now().millisecondsSinceEpoch}_$safeName';
+    await _supabase.client.storage
+        .from('ip-training-assets')
+        .uploadBinary(
+          storagePath,
+          bytes,
+          fileOptions: FileOptions(
+            contentType: contentType,
+            upsert: false,
+          ),
+        );
+    return storagePath;
+  }
+
+  /// Génère une URL signée temporaire (15 min) protégée par la RLS serveur.
+  Future<String> createAssetSignedUrl(String storagePath) async {
+    return _supabase.client.storage
+        .from('ip-training-assets')
+        .createSignedUrl(storagePath, 900);
+  }
+
   Future<void> saveInspectorContent({
     String? existingId,
     required String disciplineCode,
@@ -142,6 +183,7 @@ class IpTrainingService {
     required String summary,
     required String bodyMarkdown,
     required String authorName,
+    String? attachmentPath,
     List<String> targetLevels = const [],
     bool submitForReview = false,
   }) async {
@@ -159,6 +201,7 @@ class IpTrainingService {
       'summary': summary.trim(),
       'body_markdown': bodyMarkdown.trim(),
       'author_name': authorName.trim(),
+      if (attachmentPath != null) 'attachment_path': attachmentPath.trim(),
       'status': status,
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     };

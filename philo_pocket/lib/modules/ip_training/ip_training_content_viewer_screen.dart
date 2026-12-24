@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import 'ip_training_models.dart';
@@ -52,6 +53,33 @@ class _IpTrainingContentViewerScreenState
         _error = 'Impossible de charger le contenu intégral : $e';
         _isLoading = false;
       });
+    }
+  }
+
+  Future<void> _openAttachment(String storagePath) async {
+    try {
+      final url = await _service.createAssetSignedUrl(storagePath);
+      final ok = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!ok && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Impossible d’ouvrir le document sur cet appareil.'),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Accès au PDF réservé aux abonnés Confort IP, Inspecteurs ou Admin ($e).',
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
   }
 
@@ -148,6 +176,51 @@ class _IpTrainingContentViewerScreenState
                             color: isDark ? Colors.white70 : Colors.black87,
                           ),
                         ),
+                        if (item.attachmentPath.trim().isNotEmpty) ...[
+                          const SizedBox(height: 20),
+                          Card(
+                            color: isDark
+                                ? const Color(0xFF171E2E)
+                                : Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(
+                                color: isDark
+                                    ? Colors.white12
+                                    : AppColors.border,
+                              ),
+                            ),
+                            child: ListTile(
+                              leading: const CircleAvatar(
+                                backgroundColor: AppColors.techBlueprintDark,
+                                child: Icon(
+                                  Icons.picture_as_pdf_rounded,
+                                  color: Color(0xFFFDE68A),
+                                ),
+                              ),
+                              title: const Text(
+                                'Support pédagogique joint',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              subtitle: const Text(
+                                'Lien sécurisé temporaire (15 min)',
+                              ),
+                              trailing: FilledButton.icon(
+                                onPressed: () =>
+                                    _openAttachment(item.attachmentPath),
+                                icon: const Icon(
+                                  Icons.open_in_new_rounded,
+                                  size: 16,
+                                ),
+                                label: const Text('Ouvrir'),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: AppColors.techBlueprintDark,
+                                  foregroundColor: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
