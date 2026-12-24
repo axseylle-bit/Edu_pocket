@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:crypto/crypto.dart';
@@ -10,7 +10,7 @@ import 'package:intl/intl.dart';
 import '../teacher_partner_models.dart';
 import 'teacher_card_exporter.dart';
 
-/// Carte Enseignant Partenaire EduPocket numérique affichée dans le profil
+/// Carte Contributeur EduPocket numérique affichée dans le profil
 /// une fois la candidature validée (`teacher_partner`).
 ///
 /// Contient :
@@ -111,7 +111,7 @@ class _TeacherPartnerCardState extends State<TeacherPartnerCard> {
 
   Future<void> _copyShareSummary() async {
     final summary = StringBuffer()
-      ..writeln('Carte Enseignant Partenaire EduPocket')
+      ..writeln('Carte Contributeur EduPocket')
       ..writeln('Titulaire : ${widget.fullName}')
       ..writeln('Discipline : ${widget.discipline}')
       ..writeln('Statut : Partenaire Vérifié')
@@ -210,7 +210,7 @@ class _TeacherPartnerCardState extends State<TeacherPartnerCard> {
                               ).copyWith(letterSpacing: 1.4),
                             ),
                             Text(
-                              'Carte Enseignant Partenaire',
+                              'Carte Contributeur',
                               style: TeacherOnboardingPalette.bodyStyle(
                                 size: 11,
                                 color: TeacherOnboardingPalette.powderPink,
@@ -302,7 +302,7 @@ class _TeacherPartnerCardState extends State<TeacherPartnerCard> {
                           children: [
                             Text(
                               widget.fullName.trim().isEmpty
-                                  ? 'Enseignant Partenaire'
+                                  ? 'Enseignant Contributeur'
                                   : widget.fullName.trim(),
                               style: TeacherOnboardingPalette.titleStyle(
                                 size: 16,
@@ -495,7 +495,7 @@ class _TeacherPartnerCardState extends State<TeacherPartnerCard> {
 
 /// Dessine une matrice QR de vérification déterministe 21×21 (avec les 3 motifs
 /// de repérage QR standards et le motif de synchronisation) basée sur l'empreinte
-/// SHA-256 de l'identifiant partenaire EduPocket.
+/// SHA-256 de l'identifiant Contributeur EduPocket.
 class _VerificationQrPainter extends CustomPainter {
   final String data;
 

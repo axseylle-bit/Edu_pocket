@@ -48,11 +48,11 @@ void main() {
   );
 
   testWidgets(
-    'CampusHeroHeader affiche Enseignant Visiteur sans grade élève Primus',
+    'CampusHeroHeader affiche Formation Continue (IP) sans grade élève Primus',
     (tester) async {
       const teacher = StudentState(
         userName: 'Marie Ondo',
-        userRole: 'teacher_guest',
+        userRole: 'ip_learner',
         teacherDiscipline: 'Philosophie',
         niveau: '1ere',
         serie: 'A1',
@@ -73,7 +73,7 @@ void main() {
 
       expect(find.text('Bonjour,'), findsOneWidget);
       expect(find.text('Marie'), findsOneWidget);
-      expect(find.text('Enseignant Visiteur'), findsOneWidget);
+      expect(find.text('Formation Continue (IP)'), findsOneWidget);
       expect(find.text('Philosophie'), findsOneWidget);
       expect(find.textContaining('Primus'), findsNothing);
       expect(find.textContaining('Première'), findsNothing);
@@ -118,14 +118,14 @@ void main() {
       expect(adminFull.hasFullAccess, isTrue);
       expect(adminFull.isStudentPhiloOnlyMode, isFalse);
 
-      final asTeacherGuest =
-          adminFull.copyWith(adminPreviewRole: 'teacher_guest');
-      expect(asTeacherGuest.isAdmin, isTrue);
-      expect(asTeacherGuest.hasFullAccess, isFalse);
-      expect(asTeacherGuest.isTeacherGuest, isTrue);
-      expect(asTeacherGuest.isUnvalidatedTeacher, isTrue);
-      expect(asTeacherGuest.isTeacherPartner, isFalse);
-      expect(asTeacherGuest.isAnyTeacherAccount, isTrue);
+      final asIpLearner =
+          adminFull.copyWith(adminPreviewRole: 'ip_learner');
+      expect(asIpLearner.isAdmin, isTrue);
+      expect(asIpLearner.hasFullAccess, isFalse);
+      expect(asIpLearner.isIpLearner, isTrue);
+      expect(asIpLearner.isUnvalidatedTeacher, isTrue);
+      expect(asIpLearner.isContributor, isFalse);
+      expect(asIpLearner.isAnyTeacherAccount, isTrue);
 
       final asStudentFree = adminFull.copyWith(
         adminPreviewRole: 'eleve',
@@ -146,13 +146,13 @@ void main() {
   );
 
   testWidgets(
-    'CampusHeroHeader affiche la pilule de retour Admin en aperçu Prof Visiteur',
+    'CampusHeroHeader affiche la pilule de retour Admin en aperçu Apprenant IP',
     (tester) async {
-      const adminAsGuest = StudentState(
+      const adminAsIp = StudentState(
         userName: 'Axelle Admin',
         isAdmin: true,
         userRole: 'admin',
-        adminPreviewRole: 'teacher_guest',
+        adminPreviewRole: 'ip_learner',
         teacherDiscipline: 'Philosophie',
       );
 
@@ -161,7 +161,7 @@ void main() {
           child: MaterialApp(
             home: Scaffold(
               body: CampusHeroHeader(
-                studentState: adminAsGuest,
+                studentState: adminAsIp,
                 isPhiloContext: true,
                 onTapCampusDetails: () {},
               ),
@@ -171,8 +171,8 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Enseignant Visiteur'), findsOneWidget);
-      expect(find.text('Aperçu · Prof Visiteur'), findsOneWidget);
+      expect(find.text('Formation Continue (IP)'), findsOneWidget);
+      expect(find.text('Aperçu · Apprenant IP'), findsOneWidget);
       expect(find.textContaining('Primus'), findsNothing);
     },
   );

@@ -9,7 +9,6 @@ import 'package:philo_pocket/modules/teacher_onboarding/teacher_onboarding_wizar
 import 'package:philo_pocket/modules/teacher_onboarding/teacher_partner_models.dart';
 import 'package:philo_pocket/modules/teacher_onboarding/teacher_validation_admin_screen.dart';
 import 'package:philo_pocket/screens/auth/auth_screen.dart';
-import 'package:philo_pocket/screens/auth/teacher_partner_screen.dart';
 
 void main() {
   group('Phase 1 — Validation Matricule (Flux A) & Fichiers privés (Flux B)', () {
@@ -92,11 +91,11 @@ void main() {
         resolveAuthorizedRoute(
           location: '/editorial-queue',
           isAuthenticated: true,
-          userRole: 'enseignant',
+          userRole: 'contributor',
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        '/main',
+        '/hub?view=disciplines',
       );
       expect(
         resolveAuthorizedRoute(
@@ -112,11 +111,11 @@ void main() {
         resolveAuthorizedRoute(
           location: '/teacher-validation',
           isAuthenticated: true,
-          userRole: 'enseignant',
+          userRole: 'contributor',
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        '/main',
+        '/hub?view=disciplines',
       );
       expect(
         resolveAuthorizedRoute(
@@ -259,7 +258,7 @@ void main() {
     });
 
     testWidgets(
-        'TeacherPartnerScreen et AuthScreen (redirect enseignant) affichent les flux Matricule / Contractuel / Étranger sans overflow sur 390×844 et 1366×600',
+        'AuthScreen (flux Contributeurs fermé & Formation Continue IP) s’affiche sans overflow sur 390×844 et 1366×600',
         (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -270,30 +269,9 @@ void main() {
 
         await tester.pumpWidget(
           const MaterialApp(
-            home: TeacherPartnerScreen(),
-          ),
-        );
-        await tester.pump(const Duration(milliseconds: 650));
-
-        expect(
-          find.text('Dossier Officiel d\'Habilitation (4 étapes)'),
-          findsOneWidget,
-        );
-        expect(find.text('Enseignant Fonctionnaire'), findsOneWidget);
-        expect(
-          find.text('Enseignant Contractuel / Vacataire & Secteur Privé'),
-          findsOneWidget,
-        );
-        expect(
-          find.text('Enseignant Étranger / International'),
-          findsOneWidget,
-        );
-        expect(tester.takeException(), isNull);
-
-        await tester.pumpWidget(
-          const MaterialApp(
             home: AuthScreen(
-              redirectTo: '/teacher-onboarding',
+              redirectTo: '/contributeurs',
+              authMode: 'contributor',
               initialIsLogin: false,
             ),
           ),
@@ -301,7 +279,25 @@ void main() {
         await tester.pump(const Duration(milliseconds: 150));
 
         expect(
-          find.textContaining('Parcours Enseignant Partenaire'),
+          find.byKey(const Key('auth_contributor_closed_banner')),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('auth_toggle_signup_button')), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: AuthScreen(
+              redirectTo: '/formation-ip',
+              authMode: 'ip',
+              initialIsLogin: false,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 150));
+
+        expect(
+          find.byKey(const Key('auth_ip_training_banner')),
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);

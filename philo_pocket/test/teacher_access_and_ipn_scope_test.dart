@@ -6,7 +6,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
 import 'package:philo_pocket/modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import 'package:philo_pocket/screens/auth/auth_screen.dart';
-import 'package:philo_pocket/screens/auth/teacher_partner_screen.dart';
 import 'package:philo_pocket/screens/cours/philo_pocket_screen.dart';
 import 'package:philo_pocket/screens/resources/ipn_resources_screen.dart';
 
@@ -26,34 +25,46 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
 
-  group('1. Suppression de la boucle espace enseignant', () {
+  group('1. Cloisonnement Contributeurs / Formation Continue (IP)', () {
     testWidgets(
-      'AuthScreen masque la carte Espace Enseignant Partenaire pendant le flux enseignant',
+      'AuthScreen masque les cartes secondaires pendant le flux Contributeurs ou IP',
       (tester) async {
-        for (final redirect in ['/teacher-guest-setup', '/teacher-onboarding']) {
-          await tester.pumpWidget(
-            MaterialApp(
-              key: ValueKey('auth_$redirect'),
-              home: AuthScreen(
-                redirectTo: redirect,
-                initialIsLogin: false,
-              ),
+        await tester.pumpWidget(
+          const MaterialApp(
+            key: ValueKey('auth_contrib'),
+            home: AuthScreen(
+              redirectTo: '/contributeurs',
+              authMode: 'contributor',
+              initialIsLogin: false,
             ),
-          );
-          await tester.pump(const Duration(milliseconds: 100));
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
 
-          expect(
-            find.textContaining('Parcours Enseignant Partenaire'),
-            findsOneWidget,
-          );
-          expect(
-            find.text('🎓 Espace Enseignant Partenaire'),
-            findsNothing,
-          );
-          expect(tester.takeException(), isNull);
-        }
+        expect(
+          find.byKey(const Key('auth_contributor_closed_banner')),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('auth_toggle_signup_button')), findsNothing);
+        expect(find.byKey(const Key('auth_ip_training_access_card')), findsNothing);
+        expect(tester.takeException(), isNull);
 
-        // En mode standard (sans redirect enseignant), le raccourci reste visible
+        await tester.pumpWidget(
+          const MaterialApp(
+            key: ValueKey('auth_ip'),
+            home: AuthScreen(
+              redirectTo: '/formation-ip',
+              authMode: 'ip',
+              initialIsLogin: false,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(const Key('auth_ip_training_banner')), findsOneWidget);
+        expect(find.byKey(const Key('auth_ip_training_access_card')), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        // En mode standard, les deux cartes Parent et Formation Continue (IP) sont visibles
         await tester.pumpWidget(
           const MaterialApp(
             key: ValueKey('auth_default'),
@@ -61,50 +72,17 @@ void main() {
           ),
         );
         await tester.pump(const Duration(milliseconds: 100));
-        expect(find.text('🎓 Espace Enseignant Partenaire'), findsOneWidget);
-      },
-    );
-
-    testWidgets(
-      'TeacherPartnerScreen remplace le second formulaire dupliqué par un lien discret',
-      (tester) async {
-        await tester.binding.setSurfaceSize(const Size(390, 844));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
-
-        await tester.pumpWidget(
-          const MaterialApp(
-            home: TeacherPartnerScreen(),
-          ),
-        );
-        await tester.pump(const Duration(milliseconds: 650));
-
-        expect(
-          find.text('Dossier Officiel d\'Habilitation (4 étapes)'),
-          findsOneWidget,
-        );
-        expect(
-          find.text('Dépôt de Candidature Enseignant Partenaire'),
-          findsNothing,
-        );
-        expect(
-          find.textContaining('WhatsApp / Email'),
-          findsWidgets,
-        );
-        expect(tester.takeException(), isNull);
+        expect(find.byKey(const Key('auth_parent_access_card')), findsOneWidget);
+        expect(find.byKey(const Key('auth_ip_training_access_card')), findsOneWidget);
       },
     );
   });
 
-  group('2. Verrouillage des cours PhiloPocket pour les enseignants', () {
-    test('StudentState verrouille tous les enseignants non validés et hors Philosophie', () {
-      for (final role in [
-        'teacher_guest',
-        'teacher_pending',
-        'enseignant',
-        'professeur',
-      ]) {
+  group('2. Verrouillage des cours PhiloPocket pour les comptes IP et hors discipline', () {
+    test('StudentState verrouille ip_learner, ip_inspector et contributeurs hors Philosophie', () {
+      for (final role in ['ip_learner', 'ip_inspector']) {
         final s = StudentState(userRole: role);
-        expect(s.isUnvalidatedTeacher, isTrue, reason: '$role doit être non validé');
+        expect(s.isUnvalidatedTeacher, isTrue, reason: '$role doit être verrouillé');
         expect(
           s.isTeacherLockedFromDiscipline('philo'),
           isTrue,
@@ -112,39 +90,39 @@ void main() {
         );
       }
 
-      const mathPartner = StudentState(
-        userRole: 'teacher_partner',
+      const mathContributor = StudentState(
+        userRole: 'contributor',
         isValidatedTeacher: true,
         teacherDiscipline: 'Mathématiques',
       );
-      expect(mathPartner.isTeacherLockedFromDiscipline('philo'), isTrue);
-      expect(mathPartner.canAccessDisciplineAsTeacher('maths'), isTrue);
+      expect(mathContributor.isTeacherLockedFromDiscipline('philo'), isTrue);
+      expect(mathContributor.canAccessDisciplineAsTeacher('maths'), isTrue);
 
-      const unknownDisciplinePartner = StudentState(
-        userRole: 'teacher_partner',
+      const unknownDisciplineContributor = StudentState(
+        userRole: 'contributor',
         isValidatedTeacher: true,
         teacherDiscipline: '',
       );
-      expect(unknownDisciplinePartner.isTeacherLockedFromDiscipline('philo'), isTrue);
+      expect(unknownDisciplineContributor.isTeacherLockedFromDiscipline('philo'), isTrue);
 
-      const philoPartner = StudentState(
-        userRole: 'teacher_partner',
+      const philoContributor = StudentState(
+        userRole: 'contributor',
         isValidatedTeacher: true,
         teacherDiscipline: 'Philosophie',
       );
-      expect(philoPartner.isTeacherLockedFromDiscipline('philo'), isFalse);
+      expect(philoContributor.isTeacherLockedFromDiscipline('philo'), isFalse);
 
       const student = StudentState(userRole: 'eleve');
       expect(student.isTeacherLockedFromDiscipline('philo'), isFalse);
     });
 
     testWidgets(
-      'TeacherValidatedAccessGate bloque enseignant générique et prof de Maths sur Philo',
+      'TeacherValidatedAccessGate bloque ip_learner et contributeur de Maths sur Philo',
       (tester) async {
         for (final entry in <String, StudentState>{
-          'generic_teacher': const StudentState(userRole: 'enseignant'),
-          'math_partner': const StudentState(
-            userRole: 'teacher_partner',
+          'ip_learner': const StudentState(userRole: 'ip_learner'),
+          'math_contributor': const StudentState(
+            userRole: 'contributor',
             isValidatedTeacher: true,
             teacherDiscipline: 'Mathématiques',
           ),
@@ -172,12 +150,12 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
-            key: const ValueKey('philo_partner'),
+            key: const ValueKey('philo_contributor'),
             overrides: [
               studentProvider.overrideWith(
                 (_) => _FixedStudentNotifier(
                   const StudentState(
-                    userRole: 'teacher_partner',
+                    userRole: 'contributor',
                     isValidatedTeacher: true,
                     teacherDiscipline: 'Philosophie',
                   ),
@@ -199,7 +177,7 @@ void main() {
     );
 
     testWidgets(
-      'PhiloPocketScreen laisse la progression IPN Philo ouverte mais verrouille Mes cours pour un enseignant visiteur',
+      'PhiloPocketScreen laisse la progression IPN Philo ouverte mais verrouille Mes cours pour un compte Formation Continue (IP)',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(390, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -214,7 +192,7 @@ void main() {
               path: '/philo-pocket',
               builder: (context, state) => const PhiloPocketScreen(
                 overrideStudentState: StudentState(
-                  userRole: 'teacher_guest',
+                  userRole: 'ip_learner',
                   teacherDiscipline: 'Philosophie',
                 ),
               ),
@@ -244,7 +222,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         expect(
-          find.textContaining('Mode Visiteur Enseignant'),
+          find.textContaining('Espace Formation Continue (IP) · Vitrine lecture seule'),
           findsOneWidget,
         );
 

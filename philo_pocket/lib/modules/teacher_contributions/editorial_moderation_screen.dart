@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/student_provider.dart';
@@ -9,7 +9,7 @@ import 'teacher_contribution_model.dart';
 import 'teacher_contribution_service.dart';
 
 /// Écran Super Admin unifié :
-/// - Onglet 1 : Validation des dossiers Enseignants Partenaires (Flux A / Flux B)
+/// - Onglet 1 : Validation des dossiers Enseignants Contributeurs (Flux A / Flux B)
 /// - Onglet 2 : Relecture et publication en un clic des modules de cours soumis
 class EditorialModerationScreen extends ConsumerStatefulWidget {
   final TeacherContributionService? contributionService;

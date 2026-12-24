@@ -202,7 +202,7 @@ Sujet Bac C
         resolveAuthorizedRoute(
           location: '/grading',
           isAuthenticated: true,
-          userRole: 'certified_teacher',
+          userRole: 'contributor',
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
@@ -212,7 +212,7 @@ Sujet Bac C
         resolveAuthorizedRoute(
           location: '/parent',
           isAuthenticated: true,
-          userRole: 'certified_teacher',
+          userRole: 'contributor',
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),

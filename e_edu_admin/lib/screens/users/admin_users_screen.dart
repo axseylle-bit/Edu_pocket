@@ -212,9 +212,10 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
   bool _isTeacherUser(Map<String, dynamic> u) {
     final role = (u['role']?.toString() ?? '').toLowerCase();
     return u['is_validated_teacher'] == true ||
-        role.contains('teacher') ||
-        role == 'enseignant' ||
-        role == 'professeur';
+        role == 'contributor' ||
+        role == 'dpf_director' ||
+        role == 'ip_inspector' ||
+        role == 'ip_learner';
   }
 
   bool _hasFamilyLink(Map<String, dynamic> u) {
@@ -661,7 +662,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           children: [
             _buildFilterChip('Tous (${_users.length})', 'all'),
             _buildFilterChip('Élèves ($studentCount)', 'eleve'),
-            _buildFilterChip('Enseignants ($teacherCount)', 'teacher'),
+            _buildFilterChip('Contributeurs / IP ($teacherCount)', 'teacher'),
             _buildFilterChip('Parents ($parentCount)', 'parent'),
             _buildFilterChip(
               'Familles liées ($_totalLinksCount${linkedUsersCount > 0 ? ' · $linkedUsersCount profils' : ''})',

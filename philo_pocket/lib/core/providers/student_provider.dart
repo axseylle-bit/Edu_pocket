@@ -21,8 +21,8 @@ class StudentState {
   final String partnerPhotoPath;
   final SubscriptionTier? adminPreviewTier;
   /// Rôle simulé par le Super Admin sans créer de faux compte :
-  /// `null` (Super Admin complet), `'eleve'`, `'teacher_guest'`,
-  /// `'teacher_partner'` ou `'parent'`.
+  /// `null` (Super Admin complet), `'eleve'`, `'ip_learner'`,
+  /// `'ip_inspector'`, `'contributor'`, `'dpf_director'` ou `'parent'`.
   final String? adminPreviewRole;
   final double globalProgress; // 0.0 à 1.0
   final bool isLoading;
@@ -118,62 +118,85 @@ class StudentState {
           ? adminPreviewRole!.trim().toLowerCase()
           : userRole.trim().toLowerCase();
 
-  /// Enseignant visiteur (lecture seule stricte sur la vitrine).
-  bool get isTeacherGuest =>
+  /// Enseignant inscrit à la Formation Continue (IP).
+  bool get isIpLearner =>
       !hasFullAccess &&
-      (adminPreviewRole == 'teacher_guest' ||
-          (!isValidatedTeacher && normalizedRole == 'teacher_guest'));
+      (adminPreviewRole == 'ip_learner' || normalizedRole == 'ip_learner');
 
-  /// Enseignant ayant soumis sa candidature (en attente de validation admin).
-  bool get isTeacherPending =>
-      !hasFullAccess &&
-      adminPreviewRole == null &&
-      !isValidatedTeacher &&
-      normalizedRole == 'teacher_pending';
-
-  /// Enseignant non encore validé (visiteur, candidature en attente ou rôle générique).
-  bool get isUnvalidatedTeacher =>
-      !hasFullAccess &&
-      (adminPreviewRole == 'teacher_guest' ||
-          (adminPreviewRole == null &&
-              !isValidatedTeacher &&
-              (isTeacherGuest ||
-                  isTeacherPending ||
-                  normalizedRole == 'enseignant' ||
-                  normalizedRole == 'professeur')));
-
-  /// Enseignant Partenaire validé (`teacher_partner` ou `certified_teacher`).
-  bool get isTeacherPartner =>
+  /// Inspecteur Pédagogique (IP) habilité par `e_edu_admin`.
+  bool get isIpInspector =>
       !isPreviewingStudentTier &&
-      adminPreviewRole != 'teacher_guest' &&
+      (hasFullAccess ||
+          adminPreviewRole == 'ip_inspector' ||
+          normalizedRole == 'ip_inspector');
+
+  /// Tout compte rattaché à l'espace Formation Continue (IP).
+  bool get isIpAccount => isIpLearner || (adminPreviewRole == 'ip_inspector') || normalizedRole == 'ip_inspector';
+
+  /// Directeur Pédagogique de pôle (DPF).
+  bool get isDpfDirector =>
+      !isPreviewingStudentTier &&
+      (hasFullAccess ||
+          adminPreviewRole == 'dpf_director' ||
+          normalizedRole == 'dpf_director');
+
+  /// Enseignant Contributeur recruté par un DPF (sous quota strict).
+  bool get isContributor =>
+      !isPreviewingStudentTier &&
+      adminPreviewRole != 'ip_learner' &&
+      adminPreviewRole != 'ip_inspector' &&
       adminPreviewRole != 'parent' &&
       (hasFullAccess ||
-          adminPreviewRole == 'teacher_partner' ||
+          adminPreviewRole == 'contributor' ||
+          adminPreviewRole == 'dpf_director' ||
           isValidatedTeacher ||
-          normalizedRole == 'teacher_partner' ||
-          normalizedRole == 'certified_teacher');
+          normalizedRole == 'contributor' ||
+          normalizedRole == 'dpf_director');
 
-  /// Tout compte enseignant (visiteur, en attente ou validé).
+  /// Compatibilité interne : vrai pour `ip_learner` / `ip_inspector` lorsqu'il faut
+  /// bloquer l'accès aux cours élèves de la maison mère.
+  bool get isTeacherGuest =>
+      !hasFullAccess &&
+      (adminPreviewRole == 'ip_learner' ||
+          adminPreviewRole == 'ip_inspector' ||
+          (!isValidatedTeacher &&
+              (normalizedRole == 'ip_learner' ||
+                  normalizedRole == 'ip_inspector')));
+
+  /// Obsolète après suppression de l'auto-candidature libre.
+  bool get isTeacherPending => false;
+
+  /// Compte enseignant/IP non habilité à ouvrir les cours complets élèves.
+  bool get isUnvalidatedTeacher =>
+      !hasFullAccess &&
+      (adminPreviewRole == 'ip_learner' ||
+          adminPreviewRole == 'ip_inspector' ||
+          (adminPreviewRole == null &&
+              !isValidatedTeacher &&
+              (normalizedRole == 'ip_learner' ||
+                  normalizedRole == 'ip_inspector')));
+
+  /// Enseignant Contributeur ou DPF habilité pour le socle élèves.
+  bool get isTeacherPartner => isContributor;
+
+  /// Tout compte non-élève du domaine pédagogique (Contributeur, DPF, IP).
   bool get isAnyTeacherAccount =>
-      isTeacherGuest ||
-      isTeacherPending ||
+      isIpAccount ||
       (adminPreviewRole == null && isValidatedTeacher) ||
-      normalizedRole == 'teacher_partner' ||
-      normalizedRole == 'certified_teacher' ||
-      normalizedRole == 'enseignant' ||
-      normalizedRole == 'professeur';
+      normalizedRole == 'contributor' ||
+      normalizedRole == 'dpf_director' ||
+      normalizedRole == 'ip_inspector' ||
+      normalizedRole == 'ip_learner';
 
-  /// Vrai pour les comptes élèves/visiteurs pendant le lancement ciblé PhiloPocket :
-  /// seul PhiloPocket est ouvert, les autres pôles/filières affichent « Bientôt ».
-  /// Les Enseignants Partenaires et le Super Admin (hors aperçu élève/parent) gardent l'accès ouvert.
+  /// Vrai pour les comptes élèves/visiteurs pendant le lancement ciblé PhiloPocket.
   bool get isStudentPhiloOnlyMode =>
       !hasFullAccess &&
       !isAnyTeacherAccount &&
       (!isAdmin || isPreviewingStudentTier || adminPreviewRole == 'parent');
 
-  bool get canContributeToCourse => isTeacherPartner;
+  bool get canContributeToCourse => isContributor;
 
-  /// Indique si l'enseignant partenaire validé peut ouvrir les outils/progressions
+  /// Indique si l'Enseignant Contributeur validé peut ouvrir les outils/progressions
   /// liés à une discipline donnée.
   bool canAccessDisciplineAsTeacher(String? discipline) {
     if (hasFullAccess) return true;
@@ -182,7 +205,7 @@ class StudentState {
     final mine = teacherDiscipline.trim().toLowerCase();
     if (target.isEmpty) return true;
     if (mine.isEmpty) {
-      // Sécurité stricte pour PhiloPocket : un enseignant partenaire sans
+      // Sécurité stricte pour PhiloPocket : un Enseignant Contributeur sans
       // discipline Philosophie explicite ne peut pas ouvrir les cours Philo.
       return !target.contains('philo');
     }
@@ -197,7 +220,7 @@ class StudentState {
 
   /// Indique si un compte enseignant doit être verrouillé pour une discipline donnée :
   /// - tout enseignant non validé (`teacher_guest`, `teacher_pending`, `enseignant`, `professeur`) est verrouillé ;
-  /// - tout enseignant partenaire validé dans une autre discipline (ou sans discipline renseignée) est verrouillé.
+  /// - tout Enseignant Contributeur validé dans une autre discipline (ou sans discipline renseignée) est verrouillé.
   bool isTeacherLockedFromDiscipline(String? discipline) {
     if (hasFullAccess || !isAnyTeacherAccount) return false;
     if (isUnvalidatedTeacher) return true;

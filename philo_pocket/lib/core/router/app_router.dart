@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../models/philosopher_persona.dart';
 import '../models/student_level.dart';
@@ -11,7 +12,9 @@ import '../../screens/auth/role_selection_screen.dart';
 import '../../screens/auth/profile_setup_screen.dart';
 import '../../screens/auth/progression_setup_screen.dart';
 import '../../screens/auth/subscription_choice_screen.dart';
-import '../../screens/auth/teacher_partner_screen.dart';
+import '../../modules/contributors/contributors_home_screen.dart';
+import '../../modules/ip_training/ip_training_entry.dart'
+    deferred as ip_training_lib;
 import '../../screens/chat/aleckse_chat_screen.dart';
 import '../../screens/chat/philosophers_hub_screen.dart';
 import '../../screens/chat/philosopher_chat_screen.dart';
@@ -40,7 +43,6 @@ import '../../screens/resources/library_screen.dart';
 import '../../screens/onboarding/general_intro_screen.dart';
 import '../../screens/foyer/foyer_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
-import '../../modules/teacher_onboarding/teacher_guest_signup_screen.dart';
 import '../../modules/teacher_onboarding/teacher_onboarding_wizard_screen.dart';
 import '../../modules/teacher_onboarding/teacher_validation_admin_screen.dart';
 import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
@@ -65,7 +67,7 @@ const Set<String> _publicRoutes = {
   '/aleckse',
   '/general-intro',
   '/auth',
-  '/teacher-partner',
+  '/formation-ip',
 };
 
 const Set<String> _teacherOnlyRoutes = {
@@ -91,8 +93,8 @@ const Set<String> _roleRestrictedRoutes = {
 };
 
 const Set<String> _teacherAuthorizedRoles = {
-  'teacher_partner',
-  'certified_teacher',
+  'contributor',
+  'dpf_director',
   'admin',
   'superadmin',
   'concepteur',
@@ -165,11 +167,11 @@ final GoRouter appRouter = GoRouter(
 
     final supabase = SupabaseService();
     if (!supabase.isAuthenticated) {
-      if (location == '/teacher-onboarding') {
-        return '/auth?redirect=%2Fteacher-onboarding';
+      if (location == '/contributeurs') {
+        return '/auth?redirect=%2Fcontributeurs&mode=contributor';
       }
-      if (location == '/teacher-guest-setup') {
-        return '/auth?redirect=%2Fteacher-guest-setup&mode=signup';
+      if (location == '/teacher-onboarding') {
+        return '/auth?redirect=%2Fcontributeurs&mode=contributor';
       }
       if (location == '/parent') {
         return '/auth?redirect=%2Fparent';
@@ -320,9 +322,11 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final redirect = state.uri.queryParameters['redirect'];
         final mode = state.uri.queryParameters['mode'];
+        final isContributor = mode == 'contributor' || redirect == '/contributeurs';
         return AuthScreen(
           redirectTo: redirect,
-          initialIsLogin: mode == 'signup' ? false : true,
+          initialIsLogin: isContributor ? true : (mode == 'signup' ? false : true),
+          authMode: mode,
         );
       },
     ),
@@ -342,12 +346,12 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const RoleSelectionScreen(),
     ),
     GoRoute(
-      path: '/teacher-partner',
-      builder: (context, state) => const TeacherPartnerScreen(),
+      path: '/formation-ip',
+      builder: (context, state) => _DeferredIpTrainingRoute(),
     ),
     GoRoute(
-      path: '/teacher-guest-setup',
-      builder: (context, state) => const TeacherGuestSignupScreen(),
+      path: '/contributeurs',
+      builder: (context, state) => const ContributorsHomeScreen(),
     ),
     GoRoute(
       path: '/teacher-onboarding',
@@ -734,3 +738,65 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
+
+/// Charge à la volée (lazy-loading `deferred as`) la sous-application modulaire
+/// **Formation Continue (IP)** sans alourdir le bundle principal EduPocket.
+class _DeferredIpTrainingRoute extends StatefulWidget {
+  @override
+  State<_DeferredIpTrainingRoute> createState() =>
+      _DeferredIpTrainingRouteState();
+}
+
+class _DeferredIpTrainingRouteState extends State<_DeferredIpTrainingRoute> {
+  late Future<void> _loadFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFuture = ip_training_lib.loadLibrary();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _loadFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done &&
+            !snapshot.hasError) {
+          return ip_training_lib.buildIpTrainingHome();
+        }
+        if (snapshot.hasError) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.error_outline_rounded,
+                        size: 48, color: Colors.red),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Impossible de charger la Formation Continue (IP) : ${snapshot.error}',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () => setState(() {
+                        _loadFuture = ip_training_lib.loadLibrary();
+                      }),
+                      child: const Text('Réessayer'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+        return const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        );
+      },
+    );
+  }
+}

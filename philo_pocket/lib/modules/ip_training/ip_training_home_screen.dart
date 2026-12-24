@@ -1,0 +1,571 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
+import 'ip_inspector_studio_screen.dart';
+import 'ip_training_content_viewer_screen.dart';
+import 'ip_training_models.dart';
+import 'ip_training_service.dart';
+import 'ip_training_subscription_screen.dart';
+
+/// Portail principal de la sous-application **Formation Continue (IP)** :
+/// multi-disciplines, animé exclusivement par les Inspecteurs Pédagogiques (IP)
+/// et financé par abonnements Mobile Money (Airtel Money / Moov Money).
+class IpTrainingHomeScreen extends ConsumerStatefulWidget {
+  const IpTrainingHomeScreen({super.key});
+
+  @override
+  ConsumerState<IpTrainingHomeScreen> createState() =>
+      _IpTrainingHomeScreenState();
+}
+
+class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
+  final _service = IpTrainingService();
+
+  bool _isLoading = true;
+  String? _error;
+  List<IpDiscipline> _disciplines = IpDiscipline.defaultCatalog;
+  List<IpTrainingContent> _contents = const [];
+  IpTrainingSubscription _subscription = IpTrainingSubscription.free;
+  String _selectedDiscipline = 'all';
+  IpContentType? _selectedType;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+    try {
+      final results = await Future.wait<dynamic>([
+        _service.fetchDisciplines(),
+        _service.fetchCatalog(disciplineCode: _selectedDiscipline),
+        _service.fetchMySubscription(),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _disciplines = results[0] as List<IpDiscipline>;
+        _contents = results[1] as List<IpTrainingContent>;
+        _subscription = results[2] as IpTrainingSubscription;
+        _isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Impossible de charger la Formation Continue (IP) : $e';
+        _isLoading = false;
+      });
+    }
+  }
+
+  List<IpTrainingContent> get _filteredContents {
+    return _contents.where((c) {
+      if (_selectedDiscipline != 'all' &&
+          c.disciplineCode != _selectedDiscipline) {
+        return false;
+      }
+      if (_selectedType != null && c.contentType != _selectedType) {
+        return false;
+      }
+      return true;
+    }).toList();
+  }
+
+  String _disciplineLabel(String code) {
+    for (final d in _disciplines) {
+      if (d.code == code) return d.label;
+    }
+    return code;
+  }
+
+  void _openSubscriptions() {
+    if (!_service.isAuthenticated) {
+      context.go('/auth?redirect=%2Fformation-ip&mode=ip');
+      return;
+    }
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => IpTrainingSubscriptionScreen(
+              currentSubscription: _subscription,
+            ),
+          ),
+        )
+        .then((_) => _loadData());
+  }
+
+  void _openStudio() {
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => const IpInspectorStudioScreen(),
+          ),
+        )
+        .then((_) => _loadData());
+  }
+
+  void _openContent(IpTrainingContent item, bool canBypassPaywall) {
+    final unlocked = canBypassPaywall ||
+        item.isFreePreview ||
+        _subscription.planRank >= item.minPlanRank;
+    if (!unlocked) {
+      showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          title: const Text('Contenu réservé aux abonnés IP'),
+          content: Text(
+            'La ressource « ${item.title} » est accessible dès la formule ${item.requiredPlanLabel}.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Plus tard'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                _openSubscriptions();
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.techBlueprintDark,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Voir les offres IP'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => IpTrainingContentViewerScreen(
+          contentSummary: item,
+          disciplineLabel: _disciplineLabel(item.disciplineCode),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final studentState = ref.watch(studentProvider);
+    final isInspectorOrAdmin =
+        studentState.isIpInspector || studentState.hasFullAccess;
+    final filtered = _filteredContents;
+
+    return Scaffold(
+      backgroundColor:
+          isDark ? const Color(0xFF0E1320) : AppColors.backgroundLight,
+      appBar: EduAppBar(
+        title: const Text('Formation Continue (IP)'),
+        centerTitle: true,
+        backgroundColor: AppColors.techBlueprintDark,
+        foregroundColor: Colors.white,
+        fallbackRoute: '/welcome',
+        actions: [
+          if (isInspectorOrAdmin)
+            IconButton(
+              tooltip: 'Studio Inspecteur IP',
+              icon: const Icon(Icons.edit_note_rounded),
+              onPressed: _openStudio,
+            ),
+          IconButton(
+            tooltip: 'Actualiser',
+            icon: const Icon(Icons.refresh_rounded),
+            onPressed: _loadData,
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: _loadData,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              // Carte héro bleu nuit / cuivre
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF0D223A), Color(0xFF1A3A5C)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: const Color(0xFFD97706).withValues(alpha: 0.65),
+                    width: 1.3,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD97706).withValues(alpha: 0.22),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.workspace_premium_rounded,
+                            color: Color(0xFFFDE68A),
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Partenaires Éducatifs (IP)',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              SizedBox(height: 2),
+                              Text(
+                                'Fiches pédagogiques, méthodologies et cours multi-disciplines',
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            _service.isAuthenticated
+                                ? (_subscription.planRank >= 2
+                                    ? 'Abonnement actif : Confort IP'
+                                    : (_subscription.planRank == 1
+                                        ? 'Abonnement actif : Essentiel IP'
+                                        : 'Accès : Découverte IP'))
+                                : 'Mode vitrine public',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: _openSubscriptions,
+                          icon: const Icon(Icons.payments_rounded, size: 18),
+                          label: Text(
+                            _service.isAuthenticated
+                                ? 'Offres & Abonnement IP'
+                                : 'Se connecter / S’abonner',
+                          ),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFFD97706),
+                            foregroundColor: Colors.white,
+                          ),
+                        ),
+                        if (isInspectorOrAdmin)
+                          OutlinedButton.icon(
+                            onPressed: _openStudio,
+                            icon: const Icon(Icons.add_circle_outline_rounded,
+                                size: 18),
+                            label: const Text('Studio Inspecteur IP'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFFFDE68A),
+                              side: const BorderSide(color: Color(0xFFFDE68A)),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Filtre multi-disciplines
+              const Text(
+                'Disciplines',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5),
+              ),
+              const SizedBox(height: 8),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: const Text('Toutes'),
+                        selected: _selectedDiscipline == 'all',
+                        onSelected: (_) {
+                          setState(() => _selectedDiscipline = 'all');
+                          _loadData();
+                        },
+                      ),
+                    ),
+                    ..._disciplines.map(
+                      (d) => Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          avatar: Icon(d.icon, size: 16),
+                          label: Text(d.label),
+                          selected: _selectedDiscipline == d.code,
+                          onSelected: (_) {
+                            setState(() => _selectedDiscipline = d.code);
+                            _loadData();
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // Filtre type de ressource
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: FilterChip(
+                        label: const Text('Tous formats'),
+                        selected: _selectedType == null,
+                        onSelected: (_) => setState(() => _selectedType = null),
+                      ),
+                    ),
+                    ...IpContentType.values.map(
+                      (t) => Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: FilterChip(
+                          avatar: Icon(t.icon, size: 16),
+                          label: Text(t.label),
+                          selected: _selectedType == t,
+                          onSelected: (_) => setState(() {
+                            _selectedType = _selectedType == t ? null : t;
+                          }),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              if (_error != null)
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  margin: const EdgeInsets.only(bottom: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.red.shade300),
+                  ),
+                  child: Text(_error!, style: const TextStyle(color: Colors.red)),
+                ),
+
+              if (_isLoading)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 48),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (filtered.isEmpty)
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF171E2E) : Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isDark ? Colors.white12 : AppColors.border,
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.auto_stories_outlined,
+                        size: 42,
+                        color: isDark ? Colors.white54 : AppColors.textMuted,
+                      ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Aucune ressource publiée dans cette sélection pour le moment.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Les Inspecteurs Pédagogiques (IP) alimentent progressivement chaque discipline.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: isDark ? Colors.white70 : AppColors.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                ...filtered.map((item) {
+                  final unlocked = isInspectorOrAdmin ||
+                      item.isFreePreview ||
+                      _subscription.planRank >= item.minPlanRank;
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    color: isDark ? const Color(0xFF171E2E) : Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(
+                        color: isDark ? Colors.white12 : AppColors.border,
+                      ),
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => _openContent(item, isInspectorOrAdmin),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  item.contentType.icon,
+                                  size: 18,
+                                  color: const Color(0xFFD97706),
+                                ),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    '${_disciplineLabel(item.disciplineCode)} · ${item.contentType.label}',
+                                    style: const TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFFD97706),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: unlocked
+                                        ? Colors.green.withValues(alpha: 0.14)
+                                        : Colors.orange.withValues(alpha: 0.16),
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        unlocked
+                                            ? Icons.lock_open_rounded
+                                            : Icons.lock_outline_rounded,
+                                        size: 12,
+                                        color: unlocked
+                                            ? Colors.green.shade700
+                                            : Colors.orange.shade800,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        item.requiredPlanLabel,
+                                        style: TextStyle(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: unlocked
+                                              ? Colors.green.shade700
+                                              : Colors.orange.shade800,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              item.title,
+                              style: const TextStyle(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            if (item.summary.isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                item.summary,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12.8,
+                                  color: isDark
+                                      ? Colors.white70
+                                      : AppColors.textMuted,
+                                ),
+                              ),
+                            ],
+                            if (item.authorName.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                'Animé par ${item.authorName}',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontStyle: FontStyle.italic,
+                                  color: isDark
+                                      ? Colors.white60
+                                      : Colors.black54,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

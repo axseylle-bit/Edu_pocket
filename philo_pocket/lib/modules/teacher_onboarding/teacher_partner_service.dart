@@ -4,7 +4,7 @@ import '../../core/services/supabase_service.dart';
 import 'teacher_partner_models.dart';
 
 /// Service dédié exclusivement au parcours d'habilitation & validation
-/// des Enseignants Partenaires (tables `teacher_partner_applications`,
+/// des Enseignants Contributeurs (tables `teacher_partner_applications`,
 /// `teacher_verification_documents`, `teacher_clause_signatures` et bucket privé
 /// `teacher-credentials-private`).
 class TeacherPartnerService {

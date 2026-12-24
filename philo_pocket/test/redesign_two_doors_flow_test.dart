@@ -150,7 +150,7 @@ void main() {
               home: DisciplineSelectionScreen(
                 showDoorsFirst: true,
                 overrideStudentState: StudentState(
-                  userRole: 'teacher_partner',
+                  userRole: 'contributor',
                   isValidatedTeacher: true,
                 ),
               ),
@@ -397,7 +397,7 @@ void main() {
                 initialTab: 1,
                 showDoorsFirst: false,
                 overrideStudentState: StudentState(
-                  userRole: 'teacher_partner',
+                  userRole: 'contributor',
                   isValidatedTeacher: true,
                 ),
               ),
@@ -472,7 +472,7 @@ void main() {
               home: DisciplineSelectionScreen(
                 initialTab: 1,
                 overrideStudentState: StudentState(
-                  userRole: 'teacher_partner',
+                  userRole: 'contributor',
                   isValidatedTeacher: true,
                 ),
               ),
@@ -493,7 +493,7 @@ void main() {
                 initialTab: 0,
                 showDoorsFirst: false,
                 overrideStudentState: StudentState(
-                  userRole: 'teacher_partner',
+                  userRole: 'contributor',
                   isValidatedTeacher: true,
                 ),
               ),
@@ -509,7 +509,7 @@ void main() {
               home: DisciplineSelectionScreen(
                 initialTab: 1,
                 overrideStudentState: StudentState(
-                  userRole: 'teacher_partner',
+                  userRole: 'contributor',
                   isValidatedTeacher: true,
                 ),
               ),
@@ -877,7 +877,7 @@ void main() {
               studentProvider.overrideWith(
                 (ref) => _FixedTestStudentNotifier(
                   const StudentState(
-                    userRole: 'teacher_partner',
+                    userRole: 'contributor',
                     isValidatedTeacher: true,
                     isLoading: false,
                   ),
@@ -915,7 +915,7 @@ void main() {
               studentProvider.overrideWith(
                 (ref) => _FixedTestStudentNotifier(
                   const StudentState(
-                    userRole: 'teacher_partner',
+                    userRole: 'contributor',
                     isValidatedTeacher: true,
                     isLoading: false,
                   ),

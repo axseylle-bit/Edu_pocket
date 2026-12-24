@@ -194,7 +194,7 @@ class _AdminCoursesScreenState extends State<AdminCoursesScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Relisez, publiez ou renvoyez les modules soumis par les Enseignants Partenaires.',
+                      'Relisez, publiez ou renvoyez les modules soumis par les Enseignants Contributeurs.',
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.textMuted,
@@ -341,7 +341,7 @@ class _AdminCoursesScreenState extends State<AdminCoursesScreen> {
                     ),
                   ),
                 ),
-                DataCell(Text(course['author_name']?.toString() ?? 'Enseignant Partenaire')),
+                DataCell(Text(course['author_name']?.toString() ?? 'Contributeur')),
                 DataCell(
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),

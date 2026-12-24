@@ -59,11 +59,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     } catch (_) {}
 
     try {
-      final teachers = await _client
-          .from('teacher_partner_applications')
-          .select('id, verification_status')
-          .eq('verification_status', 'PENDING_REVIEW');
-      pendingTeachCount = (teachers as List).length;
+      final contrib = await _client
+          .from('contrib_members')
+          .select('id')
+          .eq('status', 'ACTIVE');
+      pendingTeachCount = (contrib as List).length;
     } catch (_) {}
 
     try {
@@ -141,12 +141,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 onTap: () => context.go('/payments'),
               ),
               _buildKpiCard(
-                'Dossiers enseignants',
+                'Contributeurs actifs',
                 '$_pendingTeachers',
-                'En attente',
-                Icons.verified_user_rounded,
+                'Sous quotas DPF',
+                Icons.groups_rounded,
                 Colors.blue.shade700,
-                onTap: () => context.go('/teachers'),
+                onTap: () => context.go('/contributors'),
               ),
               _buildKpiCard(
                 'Utilisateurs inscrits',

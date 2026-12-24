@@ -17,7 +17,8 @@ class AdminLayout extends StatelessWidget {
   static const List<Map<String, dynamic>> _menuItems = [
     {'icon': Icons.dashboard_rounded, 'label': 'Tableau de Bord', 'route': '/dashboard'},
     {'icon': Icons.payments_rounded, 'label': 'Paiements Mobile Money', 'route': '/payments'},
-    {'icon': Icons.verified_user_rounded, 'label': 'Enseignants Partenaires', 'route': '/teachers'},
+    {'icon': Icons.groups_rounded, 'label': 'Contributeurs & DPF', 'route': '/contributors'},
+    {'icon': Icons.workspace_premium_rounded, 'label': 'Formation Continue (IP)', 'route': '/ip-training'},
     {'icon': Icons.menu_book_rounded, 'label': 'Cours & Modération', 'route': '/cours'},
     {'icon': Icons.folder_copy_rounded, 'label': 'Documents pédagogiques', 'route': '/documents'},
     {'icon': Icons.people_alt_rounded, 'label': 'Utilisateurs & Formules', 'route': '/users'},

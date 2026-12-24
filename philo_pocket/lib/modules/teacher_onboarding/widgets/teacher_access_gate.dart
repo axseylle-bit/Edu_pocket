@@ -6,13 +6,13 @@ import '../../../core/providers/student_provider.dart';
 import '../../../core/widgets/edu_navigation_chrome.dart';
 import '../teacher_partner_models.dart';
 
-/// Message canonique affiché sur tout élément verrouillé pour `teacher_guest`
-/// et `teacher_pending`.
+/// Message canonique affiché sur tout élément élèves verrouillé pour les comptes
+/// Formation Continue (IP) non habilités comme contributeurs.
 const String kTeacherPartnerLockedMessage =
-    'Réservé aux Enseignants Partenaires validés';
+    'Réservé aux élèves ou aux Enseignants Contributeurs habilités par un DPF';
 
 /// Ouvre une boîte de dialogue expliquant le verrouillage et proposant de
-/// postuler comme Enseignant Partenaire.
+/// ouvrir l'accès à la Formation Continue (IP).
 Future<void> showTeacherLockedDialog(
   BuildContext context, {
   String? featureTitle,
@@ -21,10 +21,8 @@ Future<void> showTeacherLockedDialog(
   String? teacherDiscipline,
 }) {
   final explanation = isDifferentDiscipline
-      ? 'Votre compte Enseignant Partenaire est validé${(teacherDiscipline != null && teacherDiscipline.trim().isNotEmpty) ? ' pour la discipline « ${teacherDiscipline.trim()} »' : ''}. Pour les autres disciplines comme PhiloPocket, vous pouvez consulter la vitrine et la progression officielle IPN de Philosophie.'
-      : (isPending
-          ? 'Votre candidature Enseignant Partenaire est actuellement en attente de validation par l\'équipe EduPocket. Vous pouvez consulter la vitrine et la progression officielle IPN de Philosophie en attendant la validation.'
-          : 'En mode enseignant, vous pouvez consulter la vitrine ainsi que la progression officielle IPN de Philosophie. Les cours complets, quiz, TD et outils élèves restent verrouillés jusqu\'à validation de votre statut Enseignant Partenaire.');
+      ? 'Votre compte Enseignant Contributeur est habilité${(teacherDiscipline != null && teacherDiscipline.trim().isNotEmpty) ? ' pour la discipline « ${teacherDiscipline.trim()} »' : ''}. Pour les autres disciplines comme PhiloPocket, vous pouvez consulter la vitrine et la progression officielle IPN de Philosophie.'
+      : 'Votre compte Formation Continue (IP) est isolé de l’espace élèves. Vous pouvez consulter la Formation Continue (IP) ainsi que la progression officielle IPN de Philosophie.';
 
   return showDialog<void>(
     context: context,
@@ -95,19 +93,13 @@ Future<void> showTeacherLockedDialog(
           ElevatedButton.icon(
             onPressed: () {
               Navigator.of(ctx).pop();
-              context.push('/teacher-onboarding');
+              context.go('/formation-ip');
             },
-            icon: Icon(
-              isPending
-                  ? Icons.hourglass_top_rounded
-                  : Icons.workspace_premium_rounded,
+            icon: const Icon(
+              Icons.workspace_premium_rounded,
               size: 18,
             ),
-            label: Text(
-              isPending
-                  ? 'Suivre ma candidature'
-                  : 'Postuler comme Enseignant Partenaire',
-            ),
+            label: const Text('Aller à Formation Continue (IP)'),
             style: ElevatedButton.styleFrom(
               backgroundColor: TeacherOnboardingPalette.midnightBlue,
               foregroundColor: Colors.white,
@@ -173,14 +165,10 @@ class TeacherGuestStatusBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  isPending
-                      ? 'Candidature en attente de validation'
-                      : 'Mode Visiteur Enseignant · Lecture seule',
+                  'Espace Formation Continue (IP) · Vitrine lecture seule',
                   style: TeacherOnboardingPalette.titleStyle(
                     size: 13.5,
-                    color: isPending
-                        ? const Color(0xFF92400E)
-                        : TeacherOnboardingPalette.midnightBlue,
+                    color: TeacherOnboardingPalette.midnightBlue,
                   ),
                 ),
               ),
@@ -205,9 +193,7 @@ class TeacherGuestStatusBanner extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            isPending
-                ? 'Votre dossier Enseignant Partenaire est en cours de vérification par l\'administrateur. En attendant, l\'accès reste limité à la vitrine en lecture seule.'
-                : 'Découvrez l\'organisation des classes, séries et matières. Progressions détaillées, cours complets, quiz élèves et outils d\'édition restent verrouillés ($kTeacherPartnerLockedMessage).',
+            'Les cours complets, quiz élèves et outils Contributeurs sont cloisonnés. Utilisez la Formation Continue (IP) pour accéder aux fiches et méthodologies des Inspecteurs.',
             style: TeacherOnboardingPalette.bodyStyle(
               size: 12.2,
               color: TeacherOnboardingPalette.mutedText,
@@ -218,18 +204,9 @@ class TeacherGuestStatusBanner extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              onPressed: () => context.push('/teacher-onboarding'),
-              icon: Icon(
-                isPending
-                    ? Icons.fact_check_outlined
-                    : Icons.workspace_premium_rounded,
-                size: 18,
-              ),
-              label: Text(
-                isPending
-                    ? 'Consulter l\'état de ma candidature'
-                    : 'Postuler comme Enseignant Partenaire',
-              ),
+              onPressed: () => context.go('/formation-ip'),
+              icon: const Icon(Icons.workspace_premium_rounded, size: 18),
+              label: const Text('Ouvrir Formation Continue (IP)'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: TeacherOnboardingPalette.midnightBlue,
                 foregroundColor: Colors.white,
@@ -325,10 +302,8 @@ class TeacherValidatedAccessGate extends ConsumerWidget {
                     const SizedBox(height: 10),
                     Text(
                       isDifferentDiscipline
-                          ? 'Votre compte Enseignant Partenaire est habilité${studentState.teacherDiscipline.trim().isNotEmpty ? ' en « ${studentState.teacherDiscipline.trim()} »' : ''}. Vous pouvez consulter la vitrine PhiloPocket et la progression officielle IPN de Philosophie, mais « $featureTitle » reste verrouillé.'
-                          : (isPending
-                              ? 'Votre candidature est en cours de validation par l\'équipe EduPocket. Vous pouvez consulter la vitrine PhiloPocket et la progression officielle IPN de Philosophie en attendant.'
-                              : 'Votre compte est actuellement en mode visiteur enseignant (vitrine + progression officielle IPN de Philosophie uniquement). Postulez pour débloquer « $featureTitle » et recevoir votre Carte Enseignant Partenaire EduPocket.'),
+                          ? 'Votre compte Enseignant Contributeur est habilité${studentState.teacherDiscipline.trim().isNotEmpty ? ' en « ${studentState.teacherDiscipline.trim()} »' : ''}. Vous pouvez consulter la vitrine PhiloPocket et la progression officielle IPN de Philosophie, mais « $featureTitle » reste verrouillé.'
+                          : 'Votre compte Formation Continue (IP) n’a pas accès aux contenus élèves « $featureTitle ». Rendez-vous dans votre espace Formation Continue (IP) pour accéder aux fiches pédagogiques et méthodologies.',
                       textAlign: TextAlign.center,
                       style: TeacherOnboardingPalette.bodyStyle(
                         size: 13.5,
@@ -341,17 +316,9 @@ class TeacherValidatedAccessGate extends ConsumerWidget {
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
-                          onPressed: () => context.push('/teacher-onboarding'),
-                          icon: Icon(
-                            isPending
-                                ? Icons.fact_check_outlined
-                                : Icons.workspace_premium_rounded,
-                          ),
-                          label: Text(
-                            isPending
-                                ? 'Suivre ma candidature'
-                                : 'Postuler comme Enseignant Partenaire',
-                          ),
+                          onPressed: () => context.go('/formation-ip'),
+                          icon: const Icon(Icons.workspace_premium_rounded),
+                          label: const Text('Ouvrir Formation Continue (IP)'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
                                 TeacherOnboardingPalette.midnightBlue,

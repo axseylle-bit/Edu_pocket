@@ -282,7 +282,7 @@ class _AdminPaymentsScreenState extends State<AdminPaymentsScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Validez en un clic les transferts Airtel Money & Moov Money pour activer Platon, Aristote ou le Pass Bac Blanc.',
+                      'Validez en un clic les transferts Airtel Money & Moov Money pour activer Platon, Aristote, Socrate (inscription), le Pass Bac Blanc ou la Formation Continue (IP).',
                       style: TextStyle(fontSize: 14, color: AppColors.textMuted),
                     ),
                   ],

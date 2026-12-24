@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+﻿import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +11,8 @@ import 'teacher_partner_models.dart';
 import 'teacher_partner_service.dart';
 import 'widgets/teacher_partner_card.dart';
 
-/// Formulaire de candidature « Enseignant Partenaire » (`teacher_pending`)
-/// et suivi jusqu'à la Carte Enseignant Partenaire EduPocket (`teacher_partner`).
+/// Formulaire de candidature « Enseignant Contributeur » (`teacher_pending`)
+/// et suivi jusqu'à la Carte Contributeur EduPocket (`teacher_partner`).
 ///
 /// Ordre strict du formulaire :
 /// a) Charte et conditions de partenariat (case à cocher obligatoire)
@@ -394,7 +394,7 @@ class _TeacherOnboardingWizardScreenState
     }
     if (_profilePhotoPath.trim().isEmpty) {
       _showMessage(
-        'La photo de profil est obligatoire pour votre Carte Enseignant Partenaire (étape c).',
+        'La photo de profil est obligatoire pour votre Carte Contributeur (étape c).',
         isError: true,
       );
       return;
@@ -496,8 +496,8 @@ class _TeacherOnboardingWizardScreenState
         fallbackRoute: '/hub?view=disciplines',
         title: Text(
           showStatusView
-              ? 'Suivi Enseignant Partenaire'
-              : 'Candidature Enseignant Partenaire',
+              ? 'Suivi Enseignant Contributeur'
+              : 'Candidature Enseignant Contributeur',
           style: TeacherOnboardingPalette.titleStyle(
             size: 16,
             color: Colors.white,
@@ -593,7 +593,7 @@ class _TeacherOnboardingWizardScreenState
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Consulter les 5 clauses de la Charte Enseignant Partenaire EduPocket',
+                          'Consulter les 5 clauses de la Charte Enseignant Contributeur EduPocket',
                           style: TeacherOnboardingPalette.bodyStyle(
                             size: 13,
                             weight: FontWeight.w600,
@@ -678,7 +678,7 @@ class _TeacherOnboardingWizardScreenState
           stepBadge: 'b',
           title: 'Identité et discipline',
           subtitle:
-              'Ces informations figureront sur votre Carte Enseignant Partenaire.',
+              'Ces informations figureront sur votre Carte Contributeur.',
           child: Column(
             children: [
               TextFormField(
@@ -739,7 +739,7 @@ class _TeacherOnboardingWizardScreenState
           stepBadge: 'c',
           title: 'Photo de profil (obligatoire)',
           subtitle:
-              'Destinée à votre future Carte Enseignant Partenaire EduPocket (JPG, PNG ou WEBP — max 5 Mo).',
+              'Destinée à votre future Carte Contributeur EduPocket (JPG, PNG ou WEBP — max 5 Mo).',
           child: Row(
             children: [
               Container(
@@ -1086,7 +1086,7 @@ class _TeacherOnboardingWizardScreenState
                   ),
                 )
               : const Icon(Icons.send_rounded),
-          label: const Text('Soumettre ma candidature Enseignant Partenaire'),
+          label: const Text('Soumettre ma candidature Enseignant Contributeur'),
           style: ElevatedButton.styleFrom(
             backgroundColor: TeacherOnboardingPalette.midnightBlue,
             foregroundColor: Colors.white,
@@ -1205,7 +1205,7 @@ class _TeacherOnboardingWizardScreenState
                   Expanded(
                     child: Text(
                       isApproved
-                          ? 'Candidature validée — Enseignant Partenaire'
+                          ? 'Candidature validée — Enseignant Contributeur'
                           : (isPending
                               ? 'Dossier en cours de vérification'
                               : 'Compte suspendu'),
@@ -1220,7 +1220,7 @@ class _TeacherOnboardingWizardScreenState
               const SizedBox(height: 10),
               Text(
                 isApproved
-                    ? 'Félicitations ! Votre statut Enseignant Partenaire est actif. Les progressions et outils liés à votre discipline ($discipline) sont désormais débloqués.'
+                    ? 'Félicitations ! Votre statut Enseignant Contributeur est actif. Les progressions et outils liés à votre discipline ($discipline) sont désormais débloqués.'
                     : (isPending
                         ? 'Votre candidature a bien été transmise à l\'administrateur EduPocket (statut : en attente de validation). En attendant la décision, votre compte reste en lecture seule sur la vitrine.'
                         : (app?.rejectionReason ??

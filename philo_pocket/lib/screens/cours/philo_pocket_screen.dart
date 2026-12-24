@@ -82,7 +82,7 @@ class PhiloPocketScreen extends ConsumerWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Vitrine PhiloPocket en lecture seule : votre compte Enseignant Partenaire est habilité${studentState.teacherDiscipline.trim().isNotEmpty ? ' en ${studentState.teacherDiscipline.trim()}' : ''}. Vous pouvez consulter cette vitrine et la progression officielle IPN de Philosophie.',
+                          'Vitrine PhiloPocket en lecture seule : votre compte Enseignant Contributeur est habilité${studentState.teacherDiscipline.trim().isNotEmpty ? ' en ${studentState.teacherDiscipline.trim()}' : ''}. Vous pouvez consulter cette vitrine et la progression officielle IPN de Philosophie.',
                           style: const TextStyle(
                             fontSize: 12.2,
                             color: Color(0xFF92400E),

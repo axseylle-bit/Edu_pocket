@@ -41,7 +41,7 @@ class RoleSelectionScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const Text(
-              'La plateforme EduPocket est actuellement en phase pilote fermée, réservée exclusivement aux enseignants partenaires référents de chaque province pour la validation pédagogique des programmes IPN.',
+              'La plateforme EduPocket est actuellement en phase pilote fermée, réservée exclusivement aux enseignants contributeurs encadrés par leurs DPF pour la validation pédagogique des programmes IPN.',
               style: TextStyle(color: Colors.black87, height: 1.4, fontSize: 14),
             ),
             const SizedBox(height: 16),
@@ -58,7 +58,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   const SizedBox(width: 10),
                   const Expanded(
                     child: Text(
-                      'Si vous êtes enseignant ou collègue, choisissez le profil « Enseignant Partenaire » ci-dessous pour tester.',
+                      'Si vous êtes enseignant, choisissez l’espace « Formation Continue (IP) » ci-dessous.',
                       style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                     ),
                   ),
@@ -211,7 +211,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Lancement PhiloPocket : accès ouvert aux Élèves (1ère & Terminale), aux Parents / Tuteurs et aux Enseignants Partenaires.',
+                      'Lancement PhiloPocket : accès ouvert aux Élèves (1ère & Terminale), aux Parents / Tuteurs et à la Formation Continue (IP).',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -241,12 +241,12 @@ class RoleSelectionScreen extends StatelessWidget {
               },
             ),
 
-            // 2. ENSEIGNANT PARTENAIRE (Ouvert pour toutes les disciplines)
+            // 2. FORMATION CONTINUE (IP) — Multi-disciplines
             _buildRoleCard(
               context,
-              title: 'Enseignant / Collègue',
+              title: 'Formation Continue (IP)',
               description:
-                  'Découvrez la vitrine EduPocket (toutes disciplines ouvertes aux partenaires) puis postulez pour obtenir votre Carte Partenaire EduPocket.',
+                  'Accédez aux fiches pédagogiques, méthodologies et cours des Inspecteurs Pédagogiques (toutes disciplines).',
               icon: Icons.workspace_premium_rounded,
               isFeatured: true,
               badgeText: 'ACCÈS OUVERT',
@@ -254,8 +254,8 @@ class RoleSelectionScreen extends StatelessWidget {
               isLocked: false,
               onTap: () async {
                 try {
-                  await supabase.saveUserRole('teacher_guest');
-                  if (context.mounted) context.go('/teacher-guest-setup');
+                  await supabase.saveUserRole('ip_learner');
+                  if (context.mounted) context.go('/formation-ip');
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(

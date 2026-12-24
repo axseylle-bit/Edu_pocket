@@ -1,9 +1,9 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Palette dédiée exclusivement au parcours d'habilitation Enseignant Partenaire.
+/// Palette dédiée exclusivement au parcours d'habilitation Enseignant Contributeur.
 class TeacherOnboardingPalette {
   const TeacherOnboardingPalette._();
 

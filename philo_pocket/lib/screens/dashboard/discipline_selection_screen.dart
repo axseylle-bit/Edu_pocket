@@ -194,7 +194,7 @@ class _DisciplineSelectionScreenState
           ],
         ),
         content: const Text(
-          'Bientôt disponible ! Nos Enseignants Partenaires préparent activement cet espace. En attendant, PhiloPocket est déjà 100 % ouvert pour tes révisions de Philosophie.',
+          'Bientôt disponible ! Nos Enseignants Contributeurs préparent activement cet espace. En attendant, PhiloPocket est déjà 100 % ouvert pour tes révisions de Philosophie.',
           style: TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.textDark),
         ),
         actions: [
@@ -435,7 +435,7 @@ class _DisciplineSelectionScreenState
                                     : 'VOIE DE DROITE',
                                 title: 'Enseignement Technique & Pro',
                                 subtitle: studentState.isStudentPhiloOnlyMode
-                                    ? 'En préparation avec nos\nEnseignants Partenaires'
+                                    ? 'En préparation avec nos\nEnseignants Contributeurs'
                                     : 'CET dès la 4e · CAP\nSTI, STL, STMG',
                                 sealOverline: studentState.isStudentPhiloOnlyMode
                                     ? 'BIENTÔT'

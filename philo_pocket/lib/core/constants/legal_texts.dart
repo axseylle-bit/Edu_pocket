@@ -9,7 +9,7 @@ class LegalTexts {
       'EduPocket est une plateforme éducative privée et indépendante '
       'd\'accompagnement scolaire et de révision. Les cours, fiches de synthèse, '
       'exercices et évaluations proposés sont des créations originales rédigées '
-      'par des enseignants partenaires et contributeurs, alignées sur les '
+      'par des enseignants contributeurs encadrés par leurs DPF, alignées sur les '
       'programmes officiels et la progression nationale de l\'Institut '
       'Pédagogique National (IPN). EduPocket n\'est ni affiliée, ni agréée, ni '
       'éditée par le Ministère de l\'Éducation Nationale ou par l\'IPN.';

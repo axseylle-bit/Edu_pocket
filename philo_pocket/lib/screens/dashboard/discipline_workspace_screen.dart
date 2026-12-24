@@ -115,7 +115,7 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      'Cet espace est en cours de préparation par nos Enseignants Partenaires. PhiloPocket est déjà entièrement ouvert pour tes révisions de Philosophie.',
+                      'Cet espace est en cours de préparation par nos Enseignants Contributeurs. PhiloPocket est déjà entièrement ouvert pour tes révisions de Philosophie.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13.5,

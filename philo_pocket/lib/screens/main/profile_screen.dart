@@ -81,12 +81,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     final role = (await service.getCurrentUserRole())?.trim().toLowerCase();
     final isNonStudent = role == 'parent' ||
-        role == 'teacher_guest' ||
-        role == 'teacher_pending' ||
-        role == 'teacher_partner' ||
-        role == 'certified_teacher' ||
-        role == 'enseignant' ||
-        role == 'professeur';
+        role == 'ip_learner' ||
+        role == 'ip_inspector' ||
+        role == 'contributor' ||
+        role == 'dpf_director';
     final code = isNonStudent
         ? null
         : await service.getOrCreateStudentInvitationCode();
@@ -257,27 +255,53 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             const SizedBox(height: 16),
           ],
 
-          if (studentState.isAnyTeacherAccount ||
+          if (studentState.isContributor ||
+              studentState.isDpfDirector ||
               studentState.hasFullAccess) ...[
             OutlinedButton.icon(
-              onPressed: () => context.push('/teacher-onboarding'),
-              icon: Icon(
-                studentState.isTeacherPartner
-                    ? Icons.verified_rounded
-                    : Icons.school_outlined,
-                color: const Color(0xFF001B2A),
+              onPressed: () => context.push('/contributeurs'),
+              icon: const Icon(
+                Icons.verified_rounded,
+                color: Color(0xFF001B2A),
               ),
               label: Text(
-                studentState.isTeacherPartner
-                    ? 'Ma Carte & Espace Enseignant Partenaire'
-                    : (studentState.isTeacherPending
-                        ? 'Suivre ma candidature Enseignant Partenaire'
-                        : 'Postuler comme Enseignant Partenaire'),
+                studentState.isDpfDirector
+                    ? 'Espace DPF & Quotas Contributeurs'
+                    : 'Mon Espace Contributeur',
                 style: const TextStyle(color: Color(0xFF001B2A)),
               ),
               style: OutlinedButton.styleFrom(
                 backgroundColor: const Color(0xFFFDF1F5),
                 side: const BorderSide(color: Color(0xFFF7C6D7)),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+
+          if (studentState.isIpAccount || studentState.hasFullAccess) ...[
+            OutlinedButton.icon(
+              onPressed: () => context.push('/formation-ip'),
+              icon: const Icon(
+                Icons.workspace_premium_rounded,
+                color: AppColors.techBlueprintDark,
+              ),
+              label: Text(
+                studentState.isIpInspector
+                    ? 'Studio Formation Continue (IP)'
+                    : 'Espace Formation Continue (IP)',
+                style: const TextStyle(color: AppColors.techBlueprintDark),
+              ),
+              style: OutlinedButton.styleFrom(
+                backgroundColor:
+                    AppColors.techBlueprintDark.withValues(alpha: 0.06),
+                side: BorderSide(
+                  color: AppColors.techBlueprintDark.withValues(alpha: 0.35),
+                ),
                 padding:
                     const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
                 shape: RoundedRectangleBorder(

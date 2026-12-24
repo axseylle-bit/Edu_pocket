@@ -57,13 +57,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           if (mounted) context.go('/parent');
           return;
         }
-        if (role == 'enseignant' ||
-            role == 'professeur' ||
-            role == 'teacher_guest' ||
-            role == 'teacher_pending' ||
-            role == 'teacher_partner' ||
-            role == 'certified_teacher') {
-          if (mounted) context.go('/hub?view=disciplines');
+        if (role == 'ip_learner' || role == 'ip_inspector') {
+          if (mounted) context.go('/formation-ip');
+          return;
+        }
+        if (role == 'contributor' || role == 'dpf_director') {
+          if (mounted) context.go('/contributeurs');
           return;
         }
         if (mounted) {
@@ -227,14 +226,33 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               ),
                               const SizedBox(height: 6),
                               TextButton.icon(
-                                onPressed: () => context.go('/teacher-partner'),
+                                key: const Key('welcome_ip_training_button'),
+                                onPressed: () => context.go('/formation-ip'),
                                 icon: const Icon(
-                                  Icons.star_rounded,
+                                  Icons.workspace_premium_rounded,
                                   color: AppColors.secondary,
                                   size: 20,
                                 ),
                                 label: const Text(
-                                  'Accès Enseignant Partenaire',
+                                  'Formation Continue (IP)',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                              ),
+                              TextButton.icon(
+                                key: const Key('welcome_contributors_button'),
+                                onPressed: () => context.go(
+                                  '/auth?redirect=%2Fcontributeurs&mode=contributor',
+                                ),
+                                icon: const Icon(
+                                  Icons.lock_person_outlined,
+                                  color: AppColors.primary,
+                                  size: 18,
+                                ),
+                                label: const Text(
+                                  'Espace Contributeurs',
                                   style: TextStyle(
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.primary,

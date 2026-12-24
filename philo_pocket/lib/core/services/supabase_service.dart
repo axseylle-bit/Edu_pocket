@@ -167,7 +167,12 @@ class SupabaseService {
     final emailTechnique = formatEmailGabonPhone(normalizedPhone);
     final defaultLabel = resolvedRole == 'parent'
         ? 'Parent'
-        : (resolvedRole.startsWith('teacher') ? 'Enseignant' : 'Élève');
+        : ((resolvedRole == 'ip_learner' ||
+                resolvedRole == 'ip_inspector' ||
+                resolvedRole == 'contributor' ||
+                resolvedRole == 'dpf_director')
+            ? 'Enseignant'
+            : 'Élève');
     final resolvedNom = (nom != null && nom.trim().isNotEmpty)
         ? nom.trim()
         : '$defaultLabel $displayPhone';
@@ -312,7 +317,7 @@ class SupabaseService {
     String nom, {
     String? role,
   }) async {
-    final safeRole = (role == 'parent' || role == 'teacher_guest')
+    final safeRole = (role == 'parent' || role == 'ip_learner')
         ? role
         : (role == 'eleve' ? 'eleve' : null);
     return await client.auth.signUp(
@@ -495,7 +500,7 @@ class SupabaseService {
     }
   }
 
-  /// Indique si l'utilisateur connecté est un Enseignant Partenaire validé
+  /// Indique si l'utilisateur connecté est un Enseignant Contributeur validé
   /// (`is_validated_teacher = true` ou rôle serveur `teacher_partner` / `certified_teacher`).
   Future<bool> fetchIsValidatedTeacher() async {
     final user = currentUser;
@@ -516,7 +521,7 @@ class SupabaseService {
     }
   }
 
-  /// Charge les métadonnées Enseignant / Carte Partenaire depuis `public.utilisateurs`.
+  /// Charge les métadonnées Enseignant / Carte Contributeur depuis `public.utilisateurs`.
   Future<Map<String, dynamic>> fetchTeacherProfileMeta() async {
     final user = currentUser;
     if (user == null) return const {};

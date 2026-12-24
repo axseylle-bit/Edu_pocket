@@ -14,11 +14,13 @@ import '../legal/legal_document_viewer_screen.dart';
 class AuthScreen extends StatefulWidget {
   final String? redirectTo;
   final bool initialIsLogin;
+  final String? authMode;
 
   const AuthScreen({
     super.key,
     this.redirectTo,
     this.initialIsLogin = true,
+    this.authMode,
   });
 
   static bool isSafeInternalRedirect(String? target) {
@@ -48,18 +50,18 @@ class _AuthScreenState extends State<AuthScreen> {
           ? widget.redirectTo!.trim()
           : null;
 
-  bool get _isTeacherOnboardingFlow => _safeRedirect == '/teacher-onboarding';
+  bool get _isContributorAuthFlow =>
+      widget.authMode == 'contributor' || _safeRedirect == '/contributeurs';
 
-  bool get _isTeacherAuthFlow =>
-      _safeRedirect == '/teacher-onboarding' ||
-      _safeRedirect == '/teacher-guest-setup';
+  bool get _isIpAuthFlow =>
+      widget.authMode == 'ip' || _safeRedirect == '/formation-ip';
 
   bool get _isParentAuthFlow => _safeRedirect == '/parent';
 
   @override
   void initState() {
     super.initState();
-    _isLogin = widget.initialIsLogin;
+    _isLogin = _isContributorAuthFlow ? true : widget.initialIsLogin;
     _checkExistingAuth();
   }
 
@@ -149,6 +151,13 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
+    if (!_isLogin && _isContributorAuthFlow) {
+      _showError(
+        'L’Espace Contributeurs est fermé à l’inscription libre. Contactez votre Directeur Pédagogique de pôle (DPF).',
+      );
+      return;
+    }
+
     if (!_isLogin && !_acceptTerms) {
       _showError(
         'Veuillez accepter les CGU et la Politique de confidentialité (avec accord parental pour les mineurs).',
@@ -171,7 +180,7 @@ class _AuthScreenState extends State<AuthScreen> {
         if (isPhoneInput) {
           final desiredRole = _isParentAuthFlow
               ? 'parent'
-              : (_isTeacherAuthFlow ? 'teacher_guest' : 'eleve');
+              : (_isIpAuthFlow ? 'ip_learner' : 'eleve');
           final res = await _supabase.signUpWithGabonPhone(
             phone: normalizedPhone,
             password: password,
@@ -221,7 +230,7 @@ class _AuthScreenState extends State<AuthScreen> {
         } else {
           final desiredRole = _isParentAuthFlow
               ? 'parent'
-              : (_isTeacherAuthFlow ? 'teacher_guest' : null);
+              : (_isIpAuthFlow ? 'ip_learner' : null);
           final response = await _supabase.signUpWithEmail(
             input,
             password,
@@ -373,21 +382,17 @@ class _AuthScreenState extends State<AuthScreen> {
     final targetRedirect = _safeRedirect;
 
     if (targetRedirect != null) {
-      if (!_supabase.isCreatorOrAdmin &&
-          (targetRedirect == '/teacher-onboarding' ||
-              targetRedirect == '/teacher-guest-setup')) {
+      if (!_supabase.isCreatorOrAdmin && targetRedirect == '/formation-ip') {
         final existingRole =
             (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
         if (existingRole.isEmpty) {
-          await _supabase.saveUserRole('teacher_guest');
+          await _supabase.saveUserRole('ip_learner');
         } else if (existingRole == 'eleve') {
-          // Si le trigger SQL a posé 'eleve' par défaut sur un compte sans classe,
-          // permettre la bascule propre vers le parcours enseignant visiteur.
           final studentProfile = await _supabase.getStudentProfile();
           final hasConfiguredClass =
               (studentProfile?['niveau']?.toString().trim().isNotEmpty ?? false);
           if (!hasConfiguredClass) {
-            await _supabase.saveUserRole('teacher_guest');
+            await _supabase.saveUserRole('ip_learner');
           }
         }
       } else if (!_supabase.isCreatorOrAdmin && targetRedirect == '/parent') {
@@ -435,13 +440,13 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
-    if (role == 'enseignant' ||
-        role == 'professeur' ||
-        role == 'teacher_guest' ||
-        role == 'teacher_pending' ||
-        role == 'teacher_partner' ||
-        role == 'certified_teacher') {
-      context.go('/hub?view=disciplines');
+    if (role == 'ip_learner' || role == 'ip_inspector') {
+      context.go('/formation-ip');
+      return;
+    }
+
+    if (role == 'contributor' || role == 'dpf_director') {
+      context.go('/contributeurs');
       return;
     }
 
@@ -601,9 +606,10 @@ class _AuthScreenState extends State<AuthScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  if (_isTeacherAuthFlow) ...[
+                  if (_isContributorAuthFlow) ...[
                     const SizedBox(height: 12),
                     Container(
+                      key: const Key('auth_contributor_closed_banner'),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: const Color(0xFF001B2A).withValues(alpha: 0.07),
@@ -612,23 +618,56 @@ class _AuthScreenState extends State<AuthScreen> {
                           color: const Color(0xFFD4AF37).withValues(alpha: 0.7),
                         ),
                       ),
-                      child: Row(
+                      child: const Row(
                         children: [
-                          const Icon(
-                            Icons.verified_user_rounded,
+                          Icon(
+                            Icons.lock_person_rounded,
                             color: Color(0xFF001B2A),
                             size: 20,
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              _isTeacherOnboardingFlow
-                                  ? 'Parcours Enseignant Partenaire : connectez-vous ou créez votre compte pour accéder directement à votre dossier (Matricule Fonctionnaire ou justificatifs Contractuel / Étranger).'
-                                  : 'Parcours Enseignant Partenaire (Mode Visiteur) : créez votre compte ou connectez-vous pour découvrir la vitrine et la progression officielle IPN.',
-                              style: const TextStyle(
+                              'Espace Contributeurs & DPF : connexion fermée, réservée exclusivement aux comptes validés par un Directeur Pédagogique de pôle. Aucune inscription libre.',
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: Color(0xFF001B2A),
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  if (_isIpAuthFlow) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      key: const Key('auth_ip_training_banner'),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.techBlueprintDark.withValues(alpha: 0.07),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFFD97706).withValues(alpha: 0.65),
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(
+                            Icons.workspace_premium_rounded,
+                            color: AppColors.techBlueprintDark,
+                            size: 20,
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Formation Continue (IP) : connectez-vous ou créez votre compte enseignant pour accéder aux fiches pédagogiques, méthodologies et cours des Inspecteurs.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.techBlueprintDark,
                                 height: 1.35,
                               ),
                             ),
@@ -685,7 +724,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           ? null
                           : (_isParentAuthFlow
                               ? 'Parent : un numéro gabonais ou un e-mail et un mot de passe suffisent.'
-                              : (_isTeacherAuthFlow
+                              : (_isIpAuthFlow
                                   ? 'Enseignant : un numéro gabonais ou un e-mail et un mot de passe suffisent.'
                                   : 'Élève : un numéro gabonais et un mot de passe suffisent (sans SMS).')),
                       helperMaxLines: 2,
@@ -851,20 +890,24 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: 16),
                   */
-                TextButton(
-                  onPressed: () {
-                    setState(() {
-                      _isLogin = !_isLogin;
-                    });
-                  },
-                  child: Text(
-                    _isLogin
-                        ? 'Nouveau ici ? Créer un compte'
-                        : 'Déjà un compte ? Se connecter',
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+                if (!_isContributorAuthFlow)
+                  TextButton(
+                    key: const Key('auth_toggle_signup_button'),
+                    onPressed: () {
+                      setState(() {
+                        _isLogin = !_isLogin;
+                      });
+                    },
+                    child: Text(
+                      _isLogin
+                          ? 'Nouveau ici ? Créer un compte'
+                          : 'Déjà un compte ? Se connecter',
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
                   ),
-                ),
-                if (!_isTeacherAuthFlow && !_isParentAuthFlow) ...[
+                if (!_isContributorAuthFlow &&
+                    !_isIpAuthFlow &&
+                    !_isParentAuthFlow) ...[
                   const SizedBox(height: 24),
                   const Divider(),
                   const SizedBox(height: 12),
@@ -934,24 +977,35 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: 10),
                   InkWell(
-                    onTap: () => context.go('/teacher-partner'),
+                    key: const Key('auth_ip_training_access_card'),
+                    onTap: () => context.go('/formation-ip'),
                     borderRadius: BorderRadius.circular(12),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
                       decoration: BoxDecoration(
-                        color: Colors.amber.shade50,
+                        color: AppColors.techBlueprintDark.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.amber.shade400, width: 1.5),
+                        border: Border.all(
+                          color: AppColors.techBlueprintDark.withValues(alpha: 0.35),
+                          width: 1.3,
+                        ),
                       ),
                       child: Row(
                         children: [
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: Colors.amber.shade200,
+                              color: AppColors.techBlueprintDark.withValues(alpha: 0.14),
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.flash_on_rounded, color: Colors.orange, size: 24),
+                            child: const Icon(
+                              Icons.workspace_premium_rounded,
+                              color: AppColors.techBlueprintDark,
+                              size: 22,
+                            ),
                           ),
                           const SizedBox(width: 14),
                           const Expanded(
@@ -959,7 +1013,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '🎓 Espace Enseignant Partenaire',
+                                  'Espace Formation Continue (IP)',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
@@ -968,13 +1022,20 @@ class _AuthScreenState extends State<AuthScreen> {
                                 ),
                                 SizedBox(height: 2),
                                 Text(
-                                  'Matricule Fonctionnaire, justificatifs Contractuel / Étranger & signature',
-                                  style: TextStyle(fontSize: 11, color: Colors.black54),
+                                  'Cours, méthodologies et fiches pédagogiques des Inspecteurs (multi-disciplines)',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: Colors.black54,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Colors.black54),
+                          const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            size: 14,
+                            color: Colors.black54,
+                          ),
                         ],
                       ),
                     ),

@@ -27,10 +27,14 @@ class AdminModeBadgePill extends ConsumerWidget {
     final String label;
     if (!isPreview) {
       label = 'Mode Admin';
-    } else if (previewRole == 'teacher_guest') {
-      label = 'Aperçu · Prof Visiteur';
-    } else if (previewRole == 'teacher_partner') {
-      label = 'Aperçu · Prof Partenaire';
+    } else if (previewRole == 'ip_learner') {
+      label = 'Aperçu · Apprenant IP';
+    } else if (previewRole == 'ip_inspector') {
+      label = 'Aperçu · Inspecteur IP';
+    } else if (previewRole == 'contributor') {
+      label = 'Aperçu · Contributeur';
+    } else if (previewRole == 'dpf_director') {
+      label = 'Aperçu · DPF';
     } else if (previewRole == 'parent') {
       label = 'Aperçu · Parent';
     } else if (previewTier != null) {
@@ -103,13 +107,17 @@ class AdminPreviewControlCard extends ConsumerWidget {
     final isDefaultAdmin = previewTier == null && previewRole == null;
     final subtitleText = isDefaultAdmin
         ? 'Accès complet & ALECKSE illimité sans paywall'
-        : (previewRole == 'teacher_guest'
-            ? 'Aperçu actif : Enseignant Visiteur (lecture seule)'
-            : (previewRole == 'teacher_partner'
-                ? 'Aperçu actif : Enseignant Partenaire'
-                : (previewRole == 'parent'
-                    ? 'Aperçu actif : Parent / Tuteur'
-                    : 'Aperçu actif : ${previewTier?.name ?? 'Élève'}')));
+        : (previewRole == 'ip_learner'
+            ? 'Aperçu actif : Enseignant Formation Continue (IP)'
+            : (previewRole == 'ip_inspector'
+                ? 'Aperçu actif : Inspecteur Pédagogique (IP)'
+                : (previewRole == 'contributor'
+                    ? 'Aperçu actif : Enseignant Contributeur'
+                    : (previewRole == 'dpf_director'
+                        ? 'Aperçu actif : Directeur Pédagogique (DPF)'
+                        : (previewRole == 'parent'
+                            ? 'Aperçu actif : Parent / Tuteur'
+                            : 'Aperçu actif : ${previewTier?.name ?? 'Élève'}')))));
 
     return Card(
       elevation: 0,
@@ -203,16 +211,28 @@ class AdminPreviewControlCard extends ConsumerWidget {
                       notifier.setAdminPreviewTier(SubscriptionTier.confort),
                 ),
                 _AdminModeChip(
-                  label: 'Prof Visiteur',
-                  selected: previewRole == 'teacher_guest',
+                  label: 'Apprenant IP',
+                  selected: previewRole == 'ip_learner',
                   onSelected: () =>
-                      notifier.setAdminPreviewRole('teacher_guest'),
+                      notifier.setAdminPreviewRole('ip_learner'),
                 ),
                 _AdminModeChip(
-                  label: 'Prof Partenaire',
-                  selected: previewRole == 'teacher_partner',
+                  label: 'Inspecteur IP',
+                  selected: previewRole == 'ip_inspector',
                   onSelected: () =>
-                      notifier.setAdminPreviewRole('teacher_partner'),
+                      notifier.setAdminPreviewRole('ip_inspector'),
+                ),
+                _AdminModeChip(
+                  label: 'Contributeur',
+                  selected: previewRole == 'contributor',
+                  onSelected: () =>
+                      notifier.setAdminPreviewRole('contributor'),
+                ),
+                _AdminModeChip(
+                  label: 'DPF',
+                  selected: previewRole == 'dpf_director',
+                  onSelected: () =>
+                      notifier.setAdminPreviewRole('dpf_director'),
                 ),
                 _AdminModeChip(
                   label: 'Parent / Tuteur',
@@ -371,24 +391,38 @@ Future<void> showAdminPreviewSheet(BuildContext context, WidgetRef ref) {
               const Divider(height: 16),
               _buildPreviewTile(
                 context: ctx,
-                icon: Icons.visibility_outlined,
-                title: 'Aperçu Enseignant Visiteur',
-                subtitle: 'Vitrine lecture seule, cours Philo verrouillés, IPN Philo ouvert',
-                selected: currentRole == 'teacher_guest',
+                icon: Icons.workspace_premium_outlined,
+                title: 'Aperçu Formation Continue (IP)',
+                subtitle: 'Catalogue multi-disciplines & abonnements Mobile Money',
+                selected: currentRole == 'ip_learner',
                 onTap: () {
-                  notifier.setAdminPreviewRole('teacher_guest');
+                  notifier.setAdminPreviewRole('ip_learner');
                   Navigator.pop(ctx);
+                  context.push('/formation-ip');
+                },
+              ),
+              _buildPreviewTile(
+                context: ctx,
+                icon: Icons.edit_note_rounded,
+                title: 'Aperçu Inspecteur Pédagogique (IP)',
+                subtitle: 'Studio IP de création de fiches et méthodologies',
+                selected: currentRole == 'ip_inspector',
+                onTap: () {
+                  notifier.setAdminPreviewRole('ip_inspector');
+                  Navigator.pop(ctx);
+                  context.push('/formation-ip');
                 },
               ),
               _buildPreviewTile(
                 context: ctx,
                 icon: Icons.school_rounded,
-                title: 'Aperçu Enseignant Partenaire',
-                subtitle: 'Carte partenaire et accès selon discipline',
-                selected: currentRole == 'teacher_partner',
+                title: 'Aperçu Enseignant Contributeur',
+                subtitle: 'Espace fermé contributeurs & accès selon discipline',
+                selected: currentRole == 'contributor',
                 onTap: () {
-                  notifier.setAdminPreviewRole('teacher_partner');
+                  notifier.setAdminPreviewRole('contributor');
                   Navigator.pop(ctx);
+                  context.push('/contributeurs');
                 },
               ),
               _buildPreviewTile(

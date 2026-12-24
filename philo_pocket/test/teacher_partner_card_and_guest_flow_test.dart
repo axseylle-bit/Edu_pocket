@@ -20,38 +20,36 @@ class _FixedStudentNotifier extends StudentNotifier {
 }
 
 void main() {
-  group('Parcours Enseignant Visiteur / Candidat / Partenaire', () {
-    test('StudentState distingue teacher_guest, teacher_pending et teacher_partner', () {
-      const guest = StudentState(
-        userRole: 'teacher_guest',
+  group('Parcours Formation Continue (IP) / Contributeur', () {
+    test('StudentState distingue ip_learner, ip_inspector et contributor', () {
+      const ipLearner = StudentState(
+        userRole: 'ip_learner',
         teacherDiscipline: 'Philosophie',
       );
-      expect(guest.isTeacherGuest, isTrue);
-      expect(guest.isTeacherPending, isFalse);
-      expect(guest.isUnvalidatedTeacher, isTrue);
-      expect(guest.isTeacherPartner, isFalse);
-      expect(guest.canContributeToCourse, isFalse);
+      expect(ipLearner.isIpLearner, isTrue);
+      expect(ipLearner.isUnvalidatedTeacher, isTrue);
+      expect(ipLearner.isContributor, isFalse);
+      expect(ipLearner.canContributeToCourse, isFalse);
 
-      const pending = StudentState(
-        userRole: 'teacher_pending',
+      const inspector = StudentState(
+        userRole: 'ip_inspector',
         teacherDiscipline: 'Mathématiques',
       );
-      expect(pending.isTeacherGuest, isFalse);
-      expect(pending.isTeacherPending, isTrue);
-      expect(pending.isUnvalidatedTeacher, isTrue);
-      expect(pending.isTeacherPartner, isFalse);
-      expect(pending.canContributeToCourse, isFalse);
+      expect(inspector.isIpInspector, isTrue);
+      expect(inspector.isUnvalidatedTeacher, isTrue);
+      expect(inspector.isContributor, isFalse);
+      expect(inspector.canContributeToCourse, isFalse);
 
-      const partner = StudentState(
-        userRole: 'teacher_partner',
+      const contributor = StudentState(
+        userRole: 'contributor',
         isValidatedTeacher: true,
         teacherDiscipline: 'Philosophie',
-        partnerCardCode: 'EP-PART-2026-AB12CD',
+        partnerCardCode: 'EP-CONTRIB-2026-AB12CD',
       );
-      expect(partner.isUnvalidatedTeacher, isFalse);
-      expect(partner.isTeacherPartner, isTrue);
-      expect(partner.canContributeToCourse, isTrue);
-      expect(partner.canAccessDisciplineAsTeacher('philo'), isTrue);
+      expect(contributor.isUnvalidatedTeacher, isFalse);
+      expect(contributor.isContributor, isTrue);
+      expect(contributor.canContributeToCourse, isTrue);
+      expect(contributor.canAccessDisciplineAsTeacher('philo'), isTrue);
     });
 
     test('VerificationDocumentType ne demande jamais de carte professionnelle officielle', () {
@@ -82,7 +80,7 @@ void main() {
       );
     });
 
-    testWidgets('TeacherValidatedAccessGate verrouille pour teacher_guest et débloque pour teacher_partner',
+    testWidgets('TeacherValidatedAccessGate verrouille pour ip_learner et débloque pour contributor',
         (tester) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -91,7 +89,7 @@ void main() {
             studentProvider.overrideWith(
               (_) => _FixedStudentNotifier(
                 const StudentState(
-                  userRole: 'teacher_guest',
+                  userRole: 'ip_learner',
                   teacherDiscipline: 'Philosophie',
                 ),
               ),
@@ -108,7 +106,7 @@ void main() {
       await tester.pump();
 
       expect(find.text(kTeacherPartnerLockedMessage), findsOneWidget);
-      expect(find.text('Postuler comme Enseignant Partenaire'), findsOneWidget);
+      expect(find.text('Ouvrir Formation Continue (IP)'), findsOneWidget);
       expect(find.text('CONTENU_DEBLOQUE'), findsNothing);
 
       await tester.pumpWidget(
@@ -118,7 +116,7 @@ void main() {
             studentProvider.overrideWith(
               (_) => _FixedStudentNotifier(
                 const StudentState(
-                  userRole: 'teacher_partner',
+                  userRole: 'contributor',
                   isValidatedTeacher: true,
                   teacherDiscipline: 'Philosophie',
                 ),

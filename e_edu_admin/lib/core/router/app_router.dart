@@ -11,8 +11,9 @@ import '../../screens/feedback/admin_feedback_screen.dart';
 import '../../screens/foyer/admin_foyer_screen.dart';
 import '../../screens/layout/admin_layout.dart';
 import '../../screens/payments/admin_payments_screen.dart';
+import '../../screens/contributors/admin_contributors_screen.dart';
+import '../../screens/ip_training/admin_ip_training_screen.dart';
 import '../../screens/settings/admin_settings_screen.dart';
-import '../../screens/teachers/admin_teachers_screen.dart';
 import '../../screens/users/admin_users_screen.dart';
 
 const _privilegedRoles = {'admin', 'superadmin', 'coordinator', 'concepteur'};
@@ -126,8 +127,12 @@ final appRouter = GoRouter(
           builder: (context, state) => const AdminPaymentsScreen(),
         ),
         GoRoute(
-          path: '/teachers',
-          builder: (context, state) => const AdminTeachersScreen(),
+          path: '/contributors',
+          builder: (context, state) => const AdminContributorsScreen(),
+        ),
+        GoRoute(
+          path: '/ip-training',
+          builder: (context, state) => const AdminIpTrainingScreen(),
         ),
         GoRoute(
           path: '/cours',

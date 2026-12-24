@@ -152,7 +152,7 @@ class CourseCertificationCard extends StatelessWidget {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Socle didactique officiel IPN Gabon • En cours d\'enrichissement continu par les enseignants partenaires.',
+                      'Socle didactique officiel IPN Gabon • En cours d\'enrichissement continu par les enseignants contributeurs.',
                       style: TextStyle(fontSize: 11.5, fontStyle: FontStyle.italic),
                     ),
                   ),

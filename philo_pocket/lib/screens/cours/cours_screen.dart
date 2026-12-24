@@ -723,7 +723,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
           ),
           const SizedBox(height: 10),
           const Text(
-            'Les fiches rédigées de cette discipline sont en cours d’intégration avec nos enseignants partenaires. En attendant, accède aux progressions officielles IPN ou révise avec ALECKSE.',
+            'Les fiches rédigées de cette discipline sont en cours d’intégration avec nos enseignants contributeurs. En attendant, accède aux progressions officielles IPN ou révise avec ALECKSE.',
             style: TextStyle(
               fontSize: 13,
               color: AppColors.textMuted,

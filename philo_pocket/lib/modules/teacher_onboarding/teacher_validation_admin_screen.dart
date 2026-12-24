@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/providers/student_provider.dart';
@@ -7,7 +7,7 @@ import 'teacher_partner_models.dart';
 import 'teacher_partner_service.dart';
 
 /// Écran de validation académique réservé au Super Admin EduPocket.
-/// Permet de vérifier les dossiers Enseignants Partenaires (Flux A matricule &
+/// Permet de vérifier les dossiers Enseignants Contributeurs (Flux A matricule &
 /// Flux B justificatifs via URL signées temporaires 15 min) et d'attribuer
 /// le statut `CERTIFIED_TEACHER` (`APPROVED`).
 class TeacherValidationAdminScreen extends ConsumerStatefulWidget {
@@ -136,7 +136,7 @@ class _TeacherValidationAdminScreenState
         SnackBar(
           content: Text(
             newStatus == TeacherVerificationStatus.approved
-                ? '${app.displayFullName} est maintenant Enseignant Partenaire (teacher_partner) avec Carte EduPocket générée.'
+                ? '${app.displayFullName} est maintenant Enseignant Contributeur (teacher_partner) avec Carte EduPocket générée.'
                 : 'Statut mis à jour : ${newStatus.label}.',
           ),
           backgroundColor: TeacherOnboardingPalette.midnightBlue,
@@ -238,7 +238,7 @@ class _TeacherValidationAdminScreenState
         foregroundColor: Colors.white,
         fallbackRoute: '/hub?view=disciplines',
         title: Text(
-          'Validation Enseignants Partenaires',
+          'Validation Enseignants Contributeurs',
           style: TeacherOnboardingPalette.titleStyle(
             size: 16,
             color: Colors.white,
@@ -345,7 +345,7 @@ class _TeacherValidationAdminScreenState
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                'Carte Partenaire : ${app.partnerCardCode}',
+                'Carte Contributeur : ${app.partnerCardCode}',
                 style: TeacherOnboardingPalette.bodyStyle(
                   size: 12.5,
                   weight: FontWeight.w700,
