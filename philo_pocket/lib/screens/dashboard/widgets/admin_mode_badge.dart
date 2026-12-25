@@ -28,7 +28,7 @@ class AdminModeBadgePill extends ConsumerWidget {
     if (!isPreview) {
       label = 'Mode Admin';
     } else if (previewRole == 'ip_learner') {
-      label = 'Aperçu · Apprenant IP';
+      label = 'Aperçu · Enseignant';
     } else if (previewRole == 'ip_inspector') {
       label = 'Aperçu · Inspecteur IP';
     } else if (previewRole == 'contributor') {
@@ -108,13 +108,13 @@ class AdminPreviewControlCard extends ConsumerWidget {
     final subtitleText = isDefaultAdmin
         ? 'Accès complet & ALECKSE illimité sans paywall'
         : (previewRole == 'ip_learner'
-            ? 'Aperçu actif : Enseignant Formation Continue (IP)'
+            ? 'Aperçu actif : Enseignant (Formation Continue)'
             : (previewRole == 'ip_inspector'
                 ? 'Aperçu actif : Inspecteur Pédagogique (IP)'
                 : (previewRole == 'contributor'
                     ? 'Aperçu actif : Enseignant Contributeur'
                     : (previewRole == 'dpf_director'
-                        ? 'Aperçu actif : Directeur Pédagogique (DPF)'
+                        ? 'Aperçu actif : Directeur de Pôle et de Filière (DPF)'
                         : (previewRole == 'parent'
                             ? 'Aperçu actif : Parent / Tuteur'
                             : 'Aperçu actif : ${previewTier?.name ?? 'Élève'}')))));
@@ -211,7 +211,7 @@ class AdminPreviewControlCard extends ConsumerWidget {
                       notifier.setAdminPreviewTier(SubscriptionTier.confort),
                 ),
                 _AdminModeChip(
-                  label: 'Apprenant IP',
+                  label: 'Enseignant',
                   selected: previewRole == 'ip_learner',
                   onSelected: () =>
                       notifier.setAdminPreviewRole('ip_learner'),

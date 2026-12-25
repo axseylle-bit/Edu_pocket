@@ -57,6 +57,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           if (mounted) context.go('/parent');
           return;
         }
+        if (role == 'role_applicant') {
+          if (mounted) context.go('/en-attente-validation');
+          return;
+        }
         if (role == 'ip_learner' || role == 'ip_inspector') {
           if (mounted) context.go('/formation-ip');
           return;
@@ -85,6 +89,80 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         });
       }
     }
+  }
+
+  void _showOtherAccessSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetCtx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Autres accès EduPocket',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Choisissez votre espace selon votre profil.',
+                style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+              ),
+              const SizedBox(height: 14),
+              _OtherAccessTile(
+                key: const Key('welcome_parent_access_button'),
+                icon: Icons.family_restroom_rounded,
+                iconColor: AppColors.primary,
+                title: 'Espace Parent / Tuteur',
+                subtitle: 'Suivre la progression et le bulletin de mon enfant',
+                onTap: () {
+                  Navigator.of(sheetCtx).pop();
+                  context.go('/auth?redirect=%2Fparent');
+                },
+              ),
+              const SizedBox(height: 8),
+              _OtherAccessTile(
+                key: const Key('welcome_ip_training_button'),
+                icon: Icons.workspace_premium_rounded,
+                iconColor: AppColors.secondary,
+                title: 'Formation Continue (IP)',
+                subtitle:
+                    'Fiches et cours des Inspecteurs Pédagogiques (hors élèves)',
+                onTap: () {
+                  Navigator.of(sheetCtx).pop();
+                  context.go('/formation-ip');
+                },
+              ),
+              const SizedBox(height: 8),
+              _OtherAccessTile(
+                key: const Key('welcome_contributors_button'),
+                icon: Icons.groups_rounded,
+                iconColor: AppColors.techBlueprintDark,
+                title: 'Équipe pédagogique (DPF · IP · Contrib.)',
+                subtitle:
+                    'Se connecter ou déposer une demande d’habilitation',
+                onTap: () {
+                  Navigator.of(sheetCtx).pop();
+                  context.go('/equipe-pedagogique');
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -185,11 +263,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                 children: [
                                   _WelcomeStreamBadge(
                                     label: 'Enseignement Général',
-                                    backgroundColor: AppColors.techBlueprintDark,
+                                    backgroundColor: AppColors.primary,
                                   ),
                                   _WelcomeStreamBadge(
                                     label: 'Technique & Pro',
-                                    backgroundColor: AppColors.primary,
+                                    backgroundColor: AppColors.techBlueprintDark,
                                   ),
                                   _WelcomeStreamBadge(
                                     label: 'Branche Solo : PhiloPocket',
@@ -224,53 +302,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 10),
                               TextButton.icon(
-                                key: const Key('welcome_ip_training_button'),
-                                onPressed: () => context.go('/formation-ip'),
+                                key: const Key('welcome_other_access_button'),
+                                onPressed: () => _showOtherAccessSheet(context),
                                 icon: const Icon(
-                                  Icons.workspace_premium_rounded,
-                                  color: AppColors.secondary,
-                                  size: 20,
-                                ),
-                                label: const Text(
-                                  'Formation Continue (IP)',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                              ),
-                              TextButton.icon(
-                                key: const Key('welcome_contributors_button'),
-                                onPressed: () => context.go(
-                                  '/auth?redirect=%2Fcontributeurs&mode=contributor',
-                                ),
-                                icon: const Icon(
-                                  Icons.lock_person_outlined,
-                                  color: AppColors.primary,
+                                  Icons.people_outline_rounded,
+                                  color: AppColors.textMuted,
                                   size: 18,
                                 ),
                                 label: const Text(
-                                  'Espace Contributeurs',
+                                  'Parent · Enseignant · Formation (IP)',
                                   style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                              ),
-                              TextButton.icon(
-                                key: const Key('welcome_parent_access_button'),
-                                onPressed: () =>
-                                    context.go('/auth?redirect=%2Fparent'),
-                                icon: const Icon(
-                                  Icons.family_restroom_rounded,
-                                  color: AppColors.primary,
-                                  size: 19,
-                                ),
-                                label: const Text(
-                                  'Espace Parent / Tuteur',
-                                  style: TextStyle(
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.primary,
                                   ),
@@ -285,6 +329,86 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 );
               },
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OtherAccessTile extends StatelessWidget {
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  const _OtherAccessTile({
+    super.key,
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.backgroundLight,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: AppColors.border.withValues(alpha: 0.75),
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: iconColor, size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: AppColors.textMuted,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 14,
+                color: AppColors.textMuted,
+              ),
+            ],
           ),
         ),
       ),

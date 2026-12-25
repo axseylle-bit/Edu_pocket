@@ -118,6 +118,12 @@ class StudentState {
           ? adminPreviewRole!.trim().toLowerCase()
           : userRole.trim().toLowerCase();
 
+  /// Candidat ayant demandé une habilitation (en attente de validation hiérarchique).
+  bool get isRoleApplicant =>
+      !hasFullAccess &&
+      (adminPreviewRole == 'role_applicant' ||
+          normalizedRole == 'role_applicant');
+
   /// Enseignant inscrit à la Formation Continue (IP).
   bool get isIpLearner =>
       !hasFullAccess &&
@@ -166,27 +172,31 @@ class StudentState {
   /// Obsolète après suppression de l'auto-candidature libre.
   bool get isTeacherPending => false;
 
-  /// Compte enseignant/IP non habilité à ouvrir les cours complets élèves.
+  /// Compte enseignant/IP ou candidat non habilité à ouvrir les cours complets élèves.
   bool get isUnvalidatedTeacher =>
       !hasFullAccess &&
       (adminPreviewRole == 'ip_learner' ||
           adminPreviewRole == 'ip_inspector' ||
+          adminPreviewRole == 'role_applicant' ||
           (adminPreviewRole == null &&
               !isValidatedTeacher &&
               (normalizedRole == 'ip_learner' ||
-                  normalizedRole == 'ip_inspector')));
+                  normalizedRole == 'ip_inspector' ||
+                  normalizedRole == 'role_applicant')));
 
   /// Enseignant Contributeur ou DPF habilité pour le socle élèves.
   bool get isTeacherPartner => isContributor;
 
-  /// Tout compte non-élève du domaine pédagogique (Contributeur, DPF, IP).
+  /// Tout compte non-élève du domaine pédagogique (Contributeur, DPF, IP, candidat).
   bool get isAnyTeacherAccount =>
       isIpAccount ||
+      isRoleApplicant ||
       (adminPreviewRole == null && isValidatedTeacher) ||
       normalizedRole == 'contributor' ||
       normalizedRole == 'dpf_director' ||
       normalizedRole == 'ip_inspector' ||
-      normalizedRole == 'ip_learner';
+      normalizedRole == 'ip_learner' ||
+      normalizedRole == 'role_applicant';
 
   /// Vrai pour les comptes élèves/visiteurs pendant le lancement ciblé PhiloPocket.
   bool get isStudentPhiloOnlyMode =>

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../role_applications/role_application_service.dart';
 
 /// Gestion de l'équipe de contributeurs d'un pôle par son DPF (quota strict).
 class DpfTeamScreen extends StatefulWidget {
@@ -15,12 +17,14 @@ class DpfTeamScreen extends StatefulWidget {
 
 class _DpfTeamScreenState extends State<DpfTeamScreen> {
   final _supabase = SupabaseService();
+  final _appService = RoleApplicationService();
   bool _isLoading = true;
   bool _isBusy = false;
   String? _error;
   List<Map<String, dynamic>> _poles = const [];
   String? _selectedPoleKey;
   List<Map<String, dynamic>> _members = const [];
+  List<RoleApplicationItem> _pendingRequests = const [];
 
   @override
   void initState() {
@@ -44,6 +48,7 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
           (poles.isNotEmpty ? poles.first['pole_key'].toString() : null);
 
       List<Map<String, dynamic>> members = const [];
+      List<RoleApplicationItem> pending = const [];
       if (chosen != null) {
         final memberRows = await _supabase.client
             .from('contrib_members')
@@ -51,6 +56,11 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
             .eq('pole_key', chosen)
             .order('created_at', ascending: false);
         members = List<Map<String, dynamic>>.from(memberRows as List);
+        try {
+          pending = await _appService.fetchPendingContributorRequests(chosen);
+        } catch (e) {
+          debugPrint('fetchPendingContributorRequests indisponible: $e');
+        }
       }
 
       if (!mounted) return;
@@ -58,6 +68,7 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
         _poles = poles;
         _selectedPoleKey = chosen;
         _members = members;
+        _pendingRequests = pending;
         _isLoading = false;
       });
     } catch (e) {
@@ -66,6 +77,65 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
         _error = 'Impossible de charger les quotas du pôle : $e';
         _isLoading = false;
       });
+    }
+  }
+
+  Future<void> _reviewPendingRequest(
+    RoleApplicationItem req,
+    String decision,
+  ) async {
+    String? reason;
+    if (decision == 'REJECTED') {
+      reason = await showDialog<String>(
+        context: context,
+        builder: (_) => const _DpfRejectReasonDialog(),
+      );
+      if (reason == null) return;
+    }
+    setState(() => _isBusy = true);
+    try {
+      await _appService.reviewApplication(
+        applicationId: req.id,
+        decision: decision,
+        reason: reason,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            decision == 'APPROVED'
+                ? '${req.fullName} est maintenant Contributeur actif !'
+                : 'Demande de ${req.fullName} refusée.',
+          ),
+          backgroundColor:
+              decision == 'APPROVED' ? AppColors.primary : Colors.orange,
+        ),
+      );
+      await _load();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erreur : $e'), backgroundColor: Colors.red),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  Future<void> _openProof(String path) async {
+    try {
+      final url = await _appService.createProofSignedUrl(path);
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Impossible d’ouvrir le justificatif : $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     }
   }
 
@@ -197,6 +267,108 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
+                  if (_pendingRequests.isNotEmpty) ...[
+                    Text(
+                      'Demandes en attente de validation (${_pendingRequests.length})',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    ..._pendingRequests.map(
+                      (req) => Card(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: const BorderSide(color: Color(0xFFD4AF37)),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                req.fullName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                [
+                                  if (req.whatsappPhone.isNotEmpty)
+                                    'WhatsApp : ${req.whatsappPhone}',
+                                  if (req.institutionName.isNotEmpty)
+                                    req.institutionName,
+                                  if (req.city.isNotEmpty) req.city,
+                                ].join(' · '),
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+                              if (req.motivation.isNotEmpty) ...[
+                                const SizedBox(height: 6),
+                                Text(req.motivation,
+                                    style: const TextStyle(fontSize: 12.8)),
+                              ],
+                              const SizedBox(height: 10),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  FilledButton.icon(
+                                    onPressed: (_isBusy || quotaFull)
+                                        ? null
+                                        : () => _reviewPendingRequest(
+                                              req,
+                                              'APPROVED',
+                                            ),
+                                    icon: const Icon(Icons.check_rounded,
+                                        size: 16),
+                                    label: Text(
+                                      quotaFull
+                                          ? 'Quota plein'
+                                          : 'Valider',
+                                    ),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: AppColors.primary,
+                                      foregroundColor: Colors.white,
+                                    ),
+                                  ),
+                                  OutlinedButton.icon(
+                                    onPressed: _isBusy
+                                        ? null
+                                        : () => _reviewPendingRequest(
+                                              req,
+                                              'REJECTED',
+                                            ),
+                                    icon: const Icon(Icons.close_rounded,
+                                        size: 16),
+                                    label: const Text('Refuser'),
+                                  ),
+                                  if (req.proofPath.isNotEmpty)
+                                    TextButton.icon(
+                                      onPressed: () =>
+                                          _openProof(req.proofPath),
+                                      icon: const Icon(
+                                        Icons.attach_file_rounded,
+                                        size: 16,
+                                      ),
+                                      label: const Text('Justificatif'),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   if (_members.isEmpty)
                     const Center(
                       child: Padding(
@@ -250,6 +422,48 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
                 ],
               ),
       ),
+    );
+  }
+}
+
+class _DpfRejectReasonDialog extends StatefulWidget {
+  const _DpfRejectReasonDialog();
+
+  @override
+  State<_DpfRejectReasonDialog> createState() => _DpfRejectReasonDialogState();
+}
+
+class _DpfRejectReasonDialogState extends State<_DpfRejectReasonDialog> {
+  final _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Refuser la demande'),
+      content: TextField(
+        controller: _ctrl,
+        maxLines: 3,
+        decoration: const InputDecoration(
+          labelText: 'Motif communiqué au candidat (optionnel)',
+          border: OutlineInputBorder(),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(null),
+          child: const Text('Annuler'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_ctrl.text.trim()),
+          child: const Text('Confirmer le refus'),
+        ),
+      ],
     );
   }
 }

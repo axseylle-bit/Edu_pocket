@@ -200,7 +200,7 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
                     ),
                     SizedBox(height: 4),
                     Text(
-                      'Gérez les Directeurs Pédagogiques de pôle (DPF), leurs quotas verrouillés et les contributeurs recrutés pour les élèves.',
+                      'Gérez les Directeurs de Pôles et de Filières (DPF), leurs quotas verrouillés et les Enseignants Contributeurs (nombre limité) qui collaborent avec eux.',
                       style: TextStyle(fontSize: 14, color: AppColors.textMuted),
                     ),
                   ],

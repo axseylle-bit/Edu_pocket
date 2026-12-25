@@ -167,12 +167,14 @@ class SupabaseService {
     final emailTechnique = formatEmailGabonPhone(normalizedPhone);
     final defaultLabel = resolvedRole == 'parent'
         ? 'Parent'
-        : ((resolvedRole == 'ip_learner' ||
-                resolvedRole == 'ip_inspector' ||
-                resolvedRole == 'contributor' ||
-                resolvedRole == 'dpf_director')
-            ? 'Enseignant'
-            : 'Élève');
+        : (resolvedRole == 'role_applicant'
+            ? 'Candidat'
+            : ((resolvedRole == 'ip_learner' ||
+                    resolvedRole == 'ip_inspector' ||
+                    resolvedRole == 'contributor' ||
+                    resolvedRole == 'dpf_director')
+                ? 'Enseignant'
+                : 'Élève'));
     final resolvedNom = (nom != null && nom.trim().isNotEmpty)
         ? nom.trim()
         : '$defaultLabel $displayPhone';
@@ -317,7 +319,9 @@ class SupabaseService {
     String nom, {
     String? role,
   }) async {
-    final safeRole = (role == 'parent' || role == 'ip_learner')
+    final safeRole = (role == 'parent' ||
+            role == 'ip_learner' ||
+            role == 'role_applicant')
         ? role
         : (role == 'eleve' ? 'eleve' : null);
     return await client.auth.signUp(

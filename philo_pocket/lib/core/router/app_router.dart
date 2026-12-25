@@ -13,6 +13,9 @@ import '../../screens/auth/profile_setup_screen.dart';
 import '../../screens/auth/progression_setup_screen.dart';
 import '../../screens/auth/subscription_choice_screen.dart';
 import '../../modules/contributors/contributors_home_screen.dart';
+import '../../modules/role_applications/pending_approval_screen.dart';
+import '../../modules/role_applications/role_application_form_screen.dart';
+import '../../modules/role_applications/team_access_hub_screen.dart';
 import '../../modules/ip_training/ip_training_entry.dart'
     deferred as ip_training_lib;
 import '../../screens/chat/aleckse_chat_screen.dart';
@@ -68,10 +71,15 @@ const Set<String> _publicRoutes = {
   '/general-intro',
   '/auth',
   '/formation-ip',
+  '/equipe-pedagogique',
 };
 
 const Set<String> _teacherOnlyRoutes = {
   '/grading',
+};
+
+const Set<String> _contributorOnlyRoutes = {
+  '/contributeurs',
 };
 
 const Set<String> _parentOnlyRoutes = {
@@ -88,6 +96,7 @@ const Set<String> _adminOnlyRoutes = {
 const Set<String> _roleRestrictedRoutes = {
   ..._adminOnlyRoutes,
   ..._teacherOnlyRoutes,
+  ..._contributorOnlyRoutes,
   ..._parentOnlyRoutes,
   _roleSelectionRoute,
 };
@@ -131,6 +140,18 @@ String? resolveAuthorizedRoute({
     return '/hub?view=disciplines';
   }
 
+  if (_contributorOnlyRoutes.contains(location)) {
+    if (isCreatorOrAdmin || _teacherAuthorizedRoles.contains(normalizedRole)) {
+      return null;
+    }
+    if (normalizedRole == 'role_applicant') return '/en-attente-validation';
+    if (normalizedRole == 'parent') return '/parent';
+    if (normalizedRole == 'ip_learner' || normalizedRole == 'ip_inspector') {
+      return '/formation-ip';
+    }
+    return '/hub?view=disciplines';
+  }
+
   if (_teacherOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin || _teacherAuthorizedRoles.contains(normalizedRole)) {
       return null;
@@ -167,6 +188,9 @@ final GoRouter appRouter = GoRouter(
 
     final supabase = SupabaseService();
     if (!supabase.isAuthenticated) {
+      if (location == '/demande-habilitation') {
+        return '/auth?redirect=%2Fdemande-habilitation&mode=applicant';
+      }
       if (location == '/contributeurs') {
         return '/auth?redirect=%2Fcontributeurs&mode=contributor';
       }
@@ -344,6 +368,18 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/role-selection',
       builder: (context, state) => const RoleSelectionScreen(),
+    ),
+    GoRoute(
+      path: '/equipe-pedagogique',
+      builder: (context, state) => const TeamAccessHubScreen(),
+    ),
+    GoRoute(
+      path: '/demande-habilitation',
+      builder: (context, state) => const RoleApplicationFormScreen(),
+    ),
+    GoRoute(
+      path: '/en-attente-validation',
+      builder: (context, state) => const PendingApprovalScreen(),
     ),
     GoRoute(
       path: '/formation-ip',

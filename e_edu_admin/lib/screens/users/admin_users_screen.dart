@@ -215,7 +215,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         role == 'contributor' ||
         role == 'dpf_director' ||
         role == 'ip_inspector' ||
-        role == 'ip_learner';
+        role == 'ip_learner' ||
+        role == 'role_applicant';
   }
 
   bool _hasFamilyLink(Map<String, dynamic> u) {

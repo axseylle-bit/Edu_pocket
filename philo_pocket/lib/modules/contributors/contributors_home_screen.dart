@@ -85,6 +85,44 @@ class _ContributorsHomeScreenState
     }
   }
 
+  Future<void> _confirmAndSignOut() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: const Text('Se déconnecter ?'),
+        content: const Text(
+          'Vous pourrez vous reconnecter à tout moment avec votre compte EduPocket.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogCtx).pop(false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFC1121F),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(dialogCtx).pop(true),
+            icon: const Icon(Icons.logout_rounded, size: 18),
+            label: const Text('Se déconnecter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await _supabase.signOut();
+    if (!mounted) return;
+    context.go('/welcome');
+  }
+
+  String _homeRouteFor(StudentState state) {
+    if (!_supabase.isAuthenticated) return '/welcome';
+    if (state.userRole.trim().toLowerCase() == 'parent') return '/parent';
+    if (state.isIpAccount) return '/formation-ip';
+    return '/hub?view=disciplines';
+  }
+
   @override
   Widget build(BuildContext context) {
     final studentState = ref.watch(studentProvider);
@@ -93,15 +131,25 @@ class _ContributorsHomeScreenState
         studentState.hasFullAccess;
     final isDpfOrAdmin =
         studentState.isDpfDirector || studentState.hasFullAccess;
+    final fallbackHomeRoute = _homeRouteFor(studentState);
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: const EduAppBar(
-        title: Text('Espace Contributeurs'),
+      appBar: EduAppBar(
+        title: const Text('Espace Contributeurs'),
         centerTitle: true,
-        backgroundColor: Color(0xFF001B2A),
+        backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
-        fallbackRoute: '/welcome',
+        fallbackRoute: fallbackHomeRoute,
+        actions: [
+          if (_supabase.isAuthenticated)
+            IconButton(
+              key: const Key('contributors_logout_button'),
+              tooltip: 'Se déconnecter',
+              icon: const Icon(Icons.logout_rounded),
+              onPressed: _confirmAndSignOut,
+            ),
+        ],
       ),
       body: SafeArea(
         child: !isAllowed
@@ -137,7 +185,7 @@ class _ContributorsHomeScreenState
                           ),
                           const SizedBox(height: 8),
                           const Text(
-                            'L’Espace Contributeurs est réservé exclusivement aux enseignants recrutés par les Directeurs Pédagogiques de pôle (DPF), dans la limite du quota verrouillé de chaque matière.',
+                            'L’Espace Contributeurs est réservé aux Enseignants Contributeurs (nombre limité) qui collaborent avec les Directeurs de Pôles et de Filières (DPF).',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
@@ -149,20 +197,30 @@ class _ContributorsHomeScreenState
                           SizedBox(
                             width: double.infinity,
                             child: FilledButton.icon(
-                              onPressed: () => context.go('/formation-ip'),
-                              icon: const Icon(Icons.workspace_premium_rounded),
-                              label: const Text('Aller à Formation Continue (IP)'),
+                              onPressed: () => context.go(fallbackHomeRoute),
+                              icon: const Icon(Icons.home_rounded),
+                              label: const Text('Retour à mon espace'),
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.techBlueprintDark,
+                                backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
                               ),
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          TextButton(
-                            onPressed: () => context.go('/welcome'),
-                            child: const Text('Retour à l’accueil'),
-                          ),
+                          if (_supabase.isAuthenticated) ...[
+                            const SizedBox(height: 8),
+                            TextButton.icon(
+                              onPressed: _confirmAndSignOut,
+                              icon: const Icon(
+                                Icons.logout_rounded,
+                                size: 18,
+                                color: Color(0xFFC1121F),
+                              ),
+                              label: const Text(
+                                'Se déconnecter',
+                                style: TextStyle(color: Color(0xFFC1121F)),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),

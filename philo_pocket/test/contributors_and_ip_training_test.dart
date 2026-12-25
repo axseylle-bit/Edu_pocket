@@ -97,6 +97,82 @@ void main() {
         ),
         '/hub?view=disciplines',
       );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/contributeurs',
+          isAuthenticated: true,
+          userRole: 'eleve',
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        '/hub?view=disciplines',
+      );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/contributeurs',
+          isAuthenticated: true,
+          userRole: 'parent',
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        '/parent',
+      );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/contributeurs',
+          isAuthenticated: true,
+          userRole: 'ip_learner',
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        '/formation-ip',
+      );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/contributeurs',
+          isAuthenticated: true,
+          userRole: 'contributor',
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        isNull,
+      );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/contributeurs',
+          isAuthenticated: true,
+          userRole: 'dpf_director',
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        isNull,
+      );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/contributeurs',
+          isAuthenticated: true,
+          userRole: 'role_applicant',
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        '/en-attente-validation',
+      );
+      expect(
+        resolveAuthorizedRoute(
+          location: '/equipe-pedagogique',
+          isAuthenticated: false,
+          userRole: null,
+          isCreatorOrAdmin: false,
+          isDebugMode: false,
+        ),
+        isNull,
+      );
+      const applicant = StudentState(userRole: 'role_applicant');
+      expect(applicant.isRoleApplicant, isTrue);
+      expect(applicant.isUnvalidatedTeacher, isTrue);
+      expect(applicant.isContributor, isFalse);
+      expect(applicant.isDpfDirector, isFalse);
+      expect(applicant.isIpInspector, isFalse);
     });
 
     test('Catalogue Formation Continue (IP) multi-disciplines & clés isolées ip_training_*', () {
@@ -112,7 +188,7 @@ void main() {
   });
 
   group('UI Accueil & Connexion (scission Enseignant Partenaire)', () {
-    testWidgets('WelcomeScreen affiche Formation Continue (IP) et Espace Contributeurs sans Enseignant Partenaire', (tester) async {
+    testWidgets('WelcomeScreen allégé regroupe Parent, IP et Contributeurs dans un menu dédié', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -125,10 +201,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byKey(const Key('welcome_other_access_button')), findsOneWidget);
+      expect(find.byKey(const Key('welcome_ip_training_button')), findsNothing);
+      expect(find.textContaining('Enseignant Partenaire'), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.byKey(const Key('welcome_other_access_button')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('welcome_parent_access_button')), findsOneWidget);
       expect(find.byKey(const Key('welcome_ip_training_button')), findsOneWidget);
       expect(find.byKey(const Key('welcome_contributors_button')), findsOneWidget);
-      expect(find.byKey(const Key('welcome_parent_access_button')), findsOneWidget);
       expect(find.textContaining('Enseignant Partenaire'), findsNothing);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('AuthScreen affiche Parent et Formation Continue (IP) l’un sous l’autre', (tester) async {
@@ -146,7 +231,7 @@ void main() {
 
       expect(find.byKey(const Key('auth_parent_access_card')), findsOneWidget);
       expect(find.byKey(const Key('auth_ip_training_access_card')), findsOneWidget);
-      expect(find.text('Espace Formation Continue (IP)'), findsOneWidget);
+      expect(find.text('Formation Continue (IP)'), findsOneWidget);
       expect(find.textContaining('Enseignant Partenaire'), findsNothing);
     });
 

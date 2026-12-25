@@ -13,6 +13,7 @@ import '../../screens/layout/admin_layout.dart';
 import '../../screens/payments/admin_payments_screen.dart';
 import '../../screens/contributors/admin_contributors_screen.dart';
 import '../../screens/ip_training/admin_ip_training_screen.dart';
+import '../../screens/role_applications/admin_role_applications_screen.dart';
 import '../../screens/settings/admin_settings_screen.dart';
 import '../../screens/users/admin_users_screen.dart';
 
@@ -125,6 +126,10 @@ final appRouter = GoRouter(
         GoRoute(
           path: '/payments',
           builder: (context, state) => const AdminPaymentsScreen(),
+        ),
+        GoRoute(
+          path: '/applications',
+          builder: (context, state) => const AdminRoleApplicationsScreen(),
         ),
         GoRoute(
           path: '/contributors',

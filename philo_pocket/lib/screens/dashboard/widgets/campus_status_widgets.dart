@@ -29,13 +29,15 @@ class CampusHeroHeader extends StatelessWidget {
     // Un compte enseignant (visiteur, en attente ou validé) ne doit jamais
     // afficher de grade élève (ex. Primus · Première), de pavillon ni de jauge.
     if (studentState.isAnyTeacherAccount && !studentState.hasFullAccess) {
-      final roleLabel = studentState.isDpfDirector
-          ? 'Directeur Pédagogique (DPF)'
-          : (studentState.isContributor
-              ? 'Enseignant Contributeur'
-              : (studentState.isIpInspector
-                  ? 'Inspecteur Pédagogique (IP)'
-                  : 'Formation Continue (IP)'));
+      final roleLabel = studentState.isRoleApplicant
+          ? 'Demande en attente'
+          : (studentState.isDpfDirector
+              ? 'Directeur de Pôle et de Filière (DPF)'
+              : (studentState.isContributor
+                  ? 'Enseignant Contributeur'
+                  : (studentState.isIpInspector
+                      ? 'Inspecteur Pédagogique'
+                      : 'Enseignant')));
       final disciplineLabel = studentState.teacherDiscipline.trim();
       return Container(
         padding: const EdgeInsets.all(20),

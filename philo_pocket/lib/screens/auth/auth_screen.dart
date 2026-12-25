@@ -50,6 +50,10 @@ class _AuthScreenState extends State<AuthScreen> {
           ? widget.redirectTo!.trim()
           : null;
 
+  bool get _isApplicantAuthFlow =>
+      widget.authMode == 'applicant' ||
+      _safeRedirect == '/demande-habilitation';
+
   bool get _isContributorAuthFlow =>
       widget.authMode == 'contributor' || _safeRedirect == '/contributeurs';
 
@@ -153,7 +157,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (!_isLogin && _isContributorAuthFlow) {
       _showError(
-        'L’Espace Contributeurs est fermé à l’inscription libre. Contactez votre Directeur Pédagogique de pôle (DPF).',
+        'L’Espace Contributeurs est réservé aux comptes validés par un Directeur de Pôle et de Filière (DPF). Passez par « Équipe pédagogique » pour déposer une demande.',
       );
       return;
     }
@@ -180,7 +184,9 @@ class _AuthScreenState extends State<AuthScreen> {
         if (isPhoneInput) {
           final desiredRole = _isParentAuthFlow
               ? 'parent'
-              : (_isIpAuthFlow ? 'ip_learner' : 'eleve');
+              : (_isApplicantAuthFlow
+                  ? 'role_applicant'
+                  : (_isIpAuthFlow ? 'ip_learner' : 'eleve'));
           final res = await _supabase.signUpWithGabonPhone(
             phone: normalizedPhone,
             password: password,
@@ -230,7 +236,9 @@ class _AuthScreenState extends State<AuthScreen> {
         } else {
           final desiredRole = _isParentAuthFlow
               ? 'parent'
-              : (_isIpAuthFlow ? 'ip_learner' : null);
+              : (_isApplicantAuthFlow
+                  ? 'role_applicant'
+                  : (_isIpAuthFlow ? 'ip_learner' : null));
           final response = await _supabase.signUpWithEmail(
             input,
             password,
@@ -383,18 +391,9 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (targetRedirect != null) {
       if (!_supabase.isCreatorOrAdmin && targetRedirect == '/formation-ip') {
-        final existingRole =
-            (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
-        if (existingRole.isEmpty) {
-          await _supabase.saveUserRole('ip_learner');
-        } else if (existingRole == 'eleve') {
-          final studentProfile = await _supabase.getStudentProfile();
-          final hasConfiguredClass =
-              (studentProfile?['niveau']?.toString().trim().isNotEmpty ?? false);
-          if (!hasConfiguredClass) {
-            await _supabase.saveUserRole('ip_learner');
-          }
-        }
+        // Ne jamais écraser silencieusement un compte élève (même sans classe)
+        // ni un compte existant lors d'une connexion vers la vitrine publique IP.
+        // Le rôle `ip_learner` est attribué explicitement à la création de compte IP.
       } else if (!_supabase.isCreatorOrAdmin && targetRedirect == '/parent') {
         final existingRole = (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
         if (existingRole != 'parent') {
@@ -425,7 +424,11 @@ class _AuthScreenState extends State<AuthScreen> {
     }
 
     if (_supabase.isCreatorOrAdmin) {
-      await _supabase.saveUserRole('eleve');
+      final existingAdminRole =
+          (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+      if (existingAdminRole.isEmpty) {
+        await _supabase.saveUserRole('eleve');
+      }
       await _reloadStudentProviderSafely();
       if (!mounted) return;
       context.go('/hub');
@@ -437,6 +440,11 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (role == 'parent') {
       context.go('/parent');
+      return;
+    }
+
+    if (role == 'role_applicant') {
+      context.go('/en-attente-validation');
       return;
     }
 
@@ -606,6 +614,41 @@ class _AuthScreenState extends State<AuthScreen> {
                       color: AppColors.primary,
                     ),
                   ),
+                  if (_isApplicantAuthFlow) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      key: const Key('auth_applicant_banner'),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0F3D2E).withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(
+                            Icons.assignment_ind_rounded,
+                            color: AppColors.primary,
+                            size: 20,
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Demande d’habilitation : créez votre compte (ou connectez-vous) pour choisir votre rôle (Contributeur, DPF ou Inspecteur IP). L’accès restera en attente jusqu’à validation.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   if (_isContributorAuthFlow) ...[
                     const SizedBox(height: 12),
                     Container(
@@ -628,7 +671,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'Espace Contributeurs & DPF : connexion fermée, réservée exclusivement aux comptes validés par un Directeur Pédagogique de pôle. Aucune inscription libre.',
+                              'Espace Contributeurs & DPF : réservé aux comptes validés par un Directeur de Pôle et de Filière (DPF) ou le Super Admin.',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -906,6 +949,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                 if (!_isContributorAuthFlow &&
+                    !_isApplicantAuthFlow &&
                     !_isIpAuthFlow &&
                     !_isParentAuthFlow) ...[
                   const SizedBox(height: 24),
@@ -1013,7 +1057,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Espace Formation Continue (IP)',
+                                  'Formation Continue (IP)',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,

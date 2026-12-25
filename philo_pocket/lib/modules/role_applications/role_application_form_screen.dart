@@ -1,0 +1,379 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../../core/providers/student_provider.dart';
+import '../../core/widgets/edu_navigation_chrome.dart';
+import 'role_application_service.dart';
+
+/// Formulaire unique et court de demande d'habilitation (`contributor`,
+/// `dpf_director`, `ip_inspector`). Le compte reste sans privilège jusqu'à
+/// validation explicite par le supérieur hiérarchique.
+class RoleApplicationFormScreen extends ConsumerStatefulWidget {
+  const RoleApplicationFormScreen({super.key});
+
+  @override
+  ConsumerState<RoleApplicationFormScreen> createState() =>
+      _RoleApplicationFormScreenState();
+}
+
+class _RoleApplicationFormScreenState
+    extends ConsumerState<RoleApplicationFormScreen> {
+  final _service = RoleApplicationService();
+  final _nameCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
+  final _schoolCtrl = TextEditingController();
+  final _cityCtrl = TextEditingController();
+  final _motivationCtrl = TextEditingController();
+
+  String _requestedRole = 'contributor';
+  String _poleOrDiscipline = 'philo';
+  Uint8List? _proofBytes;
+  String? _proofFileName;
+  String? _proofMimeType;
+  bool _isLoadingExisting = true;
+  bool _isSubmitting = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadExisting();
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _phoneCtrl.dispose();
+    _schoolCtrl.dispose();
+    _cityCtrl.dispose();
+    _motivationCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadExisting() async {
+    try {
+      final existing = await _service.fetchMyLatestApplication();
+      if (!mounted) return;
+      if (existing != null) {
+        if (existing.status == 'PENDING') {
+          context.go('/en-attente-validation');
+          return;
+        }
+        setState(() {
+          _requestedRole = existing.requestedRole;
+          _poleOrDiscipline = existing.poleOrDiscipline.isNotEmpty
+              ? existing.poleOrDiscipline
+              : 'philo';
+          _nameCtrl.text = existing.fullName;
+          _phoneCtrl.text = existing.whatsappPhone;
+          _schoolCtrl.text = existing.institutionName;
+          _cityCtrl.text = existing.city;
+          _motivationCtrl.text = existing.motivation;
+          _isLoadingExisting = false;
+        });
+      } else {
+        setState(() => _isLoadingExisting = false);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingExisting = false);
+    }
+  }
+
+  List<Map<String, String>> get _scopeOptions =>
+      _requestedRole == 'ip_inspector'
+          ? RoleApplicationService.ipDisciplinesCatalog
+          : RoleApplicationService.polesCatalog;
+
+  Future<void> _pickProof() async {
+    final picked = await FilePicker.platform.pickFiles(
+      withData: true,
+      type: FileType.custom,
+      allowedExtensions: const ['pdf', 'png', 'jpg', 'jpeg', 'webp'],
+    );
+    if (picked == null || picked.files.isEmpty) return;
+    final f = picked.files.first;
+    final bytes = f.bytes;
+    if (bytes == null || bytes.isEmpty) {
+      setState(() => _error = 'Impossible de lire le fichier sélectionné.');
+      return;
+    }
+    if (bytes.lengthInBytes > 10 * 1024 * 1024) {
+      setState(() => _error = 'Le justificatif dépasse 10 Mo.');
+      return;
+    }
+    final ext = (f.extension ?? '').toLowerCase();
+    final mime = ext == 'pdf'
+        ? 'application/pdf'
+        : (ext == 'png'
+            ? 'image/png'
+            : (ext == 'webp' ? 'image/webp' : 'image/jpeg'));
+    setState(() {
+      _proofBytes = bytes;
+      _proofFileName = f.name;
+      _proofMimeType = mime;
+      _error = null;
+    });
+  }
+
+  Future<void> _submit() async {
+    if (_nameCtrl.text.trim().length < 3) {
+      setState(() => _error = 'Veuillez saisir votre nom et prénom complets.');
+      return;
+    }
+    if (_phoneCtrl.text.trim().length < 8) {
+      setState(() => _error = 'Veuillez saisir votre numéro WhatsApp actif.');
+      return;
+    }
+    setState(() {
+      _isSubmitting = true;
+      _error = null;
+    });
+    try {
+      var proofPath = '';
+      if (_proofBytes != null && _proofFileName != null) {
+        proofPath = await _service.uploadProof(
+          bytes: _proofBytes!,
+          fileName: _proofFileName!,
+          contentType: _proofMimeType ?? 'application/pdf',
+        );
+      }
+      await _service.submitApplication(
+        requestedRole: _requestedRole,
+        poleOrDiscipline: _poleOrDiscipline,
+        fullName: _nameCtrl.text,
+        whatsappPhone: _phoneCtrl.text,
+        institutionName: _schoolCtrl.text,
+        city: _cityCtrl.text,
+        motivation: _motivationCtrl.text,
+        proofPath: proofPath,
+      );
+      await ref.read(studentProvider.notifier).loadStudentData();
+      if (!mounted) return;
+      context.go('/en-attente-validation');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Impossible d’envoyer la demande : $e';
+        _isSubmitting = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final validatorText = _requestedRole == 'contributor'
+        ? 'Validation assurée par le DPF du pôle choisi (quota limité).'
+        : 'Validation assurée directement par le Super Admin EduPocket.';
+
+    final options = _scopeOptions;
+    final effectiveScope = options.any((o) => o['key'] == _poleOrDiscipline)
+        ? _poleOrDiscipline
+        : options.first['key']!;
+
+    return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
+      appBar: const EduAppBar(
+        title: Text('Demande d’habilitation'),
+        centerTitle: true,
+        backgroundColor: Color(0xFF001B2A),
+        foregroundColor: Colors.white,
+        fallbackRoute: '/equipe-pedagogique',
+      ),
+      body: SafeArea(
+        child: _isLoadingExisting
+            ? const Center(child: CircularProgressIndicator())
+            : Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 500),
+                  child: ListView(
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      DropdownButtonFormField<String>(
+                        key: const Key('role_app_role_dropdown'),
+                        initialValue: _requestedRole,
+                        decoration: const InputDecoration(
+                          labelText: 'Rôle demandé *',
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                        items: const [
+                          DropdownMenuItem(
+                            value: 'contributor',
+                            child: Text('Enseignant Contributeur'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'dpf_director',
+                            child: Text('Directeur de Pôle et de Filière (DPF)'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'ip_inspector',
+                            child: Text('Inspecteur Pédagogique'),
+                          ),
+                        ],
+                        onChanged: (val) {
+                          if (val == null) return;
+                          setState(() {
+                            _requestedRole = val;
+                            final newOpts = _scopeOptions;
+                            if (!newOpts
+                                .any((o) => o['key'] == _poleOrDiscipline)) {
+                              _poleOrDiscipline = newOpts.first['key']!;
+                            }
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0F3D2E).withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.primary.withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Text(
+                          validatorText,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      DropdownButtonFormField<String>(
+                        initialValue: effectiveScope,
+                        decoration: InputDecoration(
+                          labelText: _requestedRole == 'ip_inspector'
+                              ? 'Discipline d’inspection *'
+                              : 'Pôle pédagogique *',
+                          border: const OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                        items: options
+                            .map(
+                              (o) => DropdownMenuItem(
+                                value: o['key']!,
+                                child: Text(o['label']!),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (val) {
+                          if (val != null) {
+                            setState(() => _poleOrDiscipline = val);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _nameCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Nom et prénom(s) complets *',
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _phoneCtrl,
+                        keyboardType: TextInputType.phone,
+                        decoration: const InputDecoration(
+                          labelText: 'Téléphone / WhatsApp actif *',
+                          hintText: 'Ex. 077 12 34 56',
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _schoolCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Établissement / Inspection',
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _cityCtrl,
+                        decoration: const InputDecoration(
+                          labelText: 'Ville / Région',
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _motivationCtrl,
+                        maxLines: 3,
+                        decoration: const InputDecoration(
+                          labelText: 'Courte présentation / expérience',
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: _isSubmitting ? null : _pickProof,
+                        icon: const Icon(Icons.attach_file_rounded),
+                        label: Text(
+                          _proofFileName != null
+                              ? 'Justificatif : $_proofFileName'
+                              : 'Joindre un justificatif (facultatif, recommandé · PDF/photo ≤ 10 Mo)',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (_error != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          _error!,
+                          style: const TextStyle(
+                            color: Colors.red,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 18),
+                      FilledButton.icon(
+                        key: const Key('role_app_submit_button'),
+                        onPressed: _isSubmitting ? null : _submit,
+                        icon: _isSubmitting
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.send_rounded),
+                        label: const Text('Envoyer ma demande'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF0F3D2E),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 15),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+}

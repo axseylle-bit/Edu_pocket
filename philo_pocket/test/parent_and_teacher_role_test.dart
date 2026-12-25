@@ -48,7 +48,7 @@ void main() {
   );
 
   testWidgets(
-    'CampusHeroHeader affiche Formation Continue (IP) sans grade élève Primus',
+    'CampusHeroHeader affiche Enseignant sans grade élève Primus',
     (tester) async {
       const teacher = StudentState(
         userName: 'Marie Ondo',
@@ -73,7 +73,7 @@ void main() {
 
       expect(find.text('Bonjour,'), findsOneWidget);
       expect(find.text('Marie'), findsOneWidget);
-      expect(find.text('Formation Continue (IP)'), findsOneWidget);
+      expect(find.text('Enseignant'), findsOneWidget);
       expect(find.text('Philosophie'), findsOneWidget);
       expect(find.textContaining('Primus'), findsNothing);
       expect(find.textContaining('Première'), findsNothing);
@@ -146,7 +146,7 @@ void main() {
   );
 
   testWidgets(
-    'CampusHeroHeader affiche la pilule de retour Admin en aperçu Apprenant IP',
+    'CampusHeroHeader affiche la pilule de retour Admin en aperçu Enseignant',
     (tester) async {
       const adminAsIp = StudentState(
         userName: 'Axelle Admin',
@@ -171,8 +171,8 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Formation Continue (IP)'), findsOneWidget);
-      expect(find.text('Aperçu · Apprenant IP'), findsOneWidget);
+      expect(find.text('Enseignant'), findsOneWidget);
+      expect(find.text('Aperçu · Enseignant'), findsOneWidget);
       expect(find.textContaining('Primus'), findsNothing);
     },
   );
