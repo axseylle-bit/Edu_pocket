@@ -453,7 +453,9 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
-    if (role == 'contributor' || role == 'dpf_director') {
+    if (role == 'contributor' ||
+        role == 'dpf_director' ||
+        role == 'dpf_deputy') {
       context.go('/contributeurs');
       return;
     }

@@ -219,6 +219,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     return u['is_validated_teacher'] == true ||
         role == 'contributor' ||
         role == 'dpf_director' ||
+        role == 'dpf_deputy' ||
         role == 'ip_inspector' ||
         role == 'role_applicant';
   }
@@ -236,6 +237,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         return 'Contributeur';
       case 'dpf_director':
         return 'DPF';
+      case 'dpf_deputy':
+        return 'DPF Adjoint';
       case 'ip_inspector':
         return 'Inspecteur Pédagogique';
       case 'role_applicant':
@@ -258,6 +261,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         return AppColors.success;
       case 'dpf_director':
         return Colors.indigo.shade700;
+      case 'dpf_deputy':
+        return Colors.indigo.shade400;
       case 'ip_inspector':
         return Colors.amber.shade900;
       case 'role_applicant':

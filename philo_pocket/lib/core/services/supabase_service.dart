@@ -172,7 +172,8 @@ class SupabaseService {
             : ((resolvedRole == 'ip_learner' ||
                     resolvedRole == 'ip_inspector' ||
                     resolvedRole == 'contributor' ||
-                    resolvedRole == 'dpf_director')
+                    resolvedRole == 'dpf_director' ||
+                    resolvedRole == 'dpf_deputy')
                 ? 'Enseignant'
                 : 'Élève'));
     final resolvedNom = (nom != null && nom.trim().isNotEmpty)

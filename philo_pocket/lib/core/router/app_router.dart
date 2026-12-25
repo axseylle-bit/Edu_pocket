@@ -104,6 +104,7 @@ const Set<String> _roleRestrictedRoutes = {
 const Set<String> _teacherAuthorizedRoles = {
   'contributor',
   'dpf_director',
+  'dpf_deputy',
   'admin',
   'superadmin',
   'concepteur',

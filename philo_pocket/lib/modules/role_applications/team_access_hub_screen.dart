@@ -5,9 +5,9 @@ import '../../core/constants/app_colors.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 
-/// Porte d'entrée unique et limpide pour toute l'équipe pédagogique :
-/// **Contributeurs** (validés par le DPF sous quota), **DPF** et
-/// **Inspecteurs IP** (validés par le Super Admin).
+/// Porte d'entrée dédiée à la filière **Production Pédagogique** :
+/// **Directeurs de Pôle et de Filière (DPF)** et **Enseignants Contributeurs**
+/// (strictement séparée de la Formation Continue IP).
 class TeamAccessHubScreen extends StatelessWidget {
   const TeamAccessHubScreen({super.key});
 
@@ -18,7 +18,7 @@ class TeamAccessHubScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: const EduAppBar(
-        title: Text('Équipe pédagogique'),
+        title: Text('Espace DPF & Contributeurs'),
         centerTitle: true,
         backgroundColor: Color(0xFF001B2A),
         foregroundColor: Colors.white,
@@ -48,7 +48,7 @@ class TeamAccessHubScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Rejoindre ou accéder à l’équipe EduPocket',
+                        'Espace DPF & Enseignants Contributeurs',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 19,
@@ -57,7 +57,7 @@ class TeamAccessHubScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 8),
                       Text(
-                        'Chacun peut déposer sa propre demande d’habilitation. L’accès reste verrouillé tant que la validation hiérarchique n’est pas accordée.',
+                        'Cet espace est dédié à la production des contenus pédagogiques par pôle et filière, sous la coordination des DPF.',
                         style: TextStyle(
                           color: Colors.white70,
                           fontSize: 13,
@@ -69,7 +69,7 @@ class TeamAccessHubScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 18),
                 const Text(
-                  'Hiérarchie de validation',
+                  'Comment fonctionne cet espace',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -78,24 +78,17 @@ class TeamAccessHubScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 _hierarchyTile(
-                  icon: Icons.edit_note_rounded,
-                  title: 'Enseignant Contributeur (nombre limité)',
-                  subtitle:
-                      'Collabore avec les DPF (Directeurs de Pôles et de Filières) sur les contenus élèves. Validé par le DPF de son pôle sous quota.',
-                ),
-                const SizedBox(height: 8),
-                _hierarchyTile(
                   icon: Icons.groups_rounded,
                   title: 'Directeur de Pôle et de Filière (DPF)',
                   subtitle:
-                      'Encadre son pôle/filière et valide ses Enseignants Contributeurs sous quota. Validé par le Super Admin.',
+                      'Encadre son pôle/filière, choisit et valide ses Enseignants Contributeurs dans la limite du quota, et coordonne les contenus.',
                 ),
                 const SizedBox(height: 8),
                 _hierarchyTile(
-                  icon: Icons.workspace_premium_rounded,
-                  title: 'Inspecteur Pédagogique',
+                  icon: Icons.edit_note_rounded,
+                  title: 'Enseignant Contributeur (nombre limité)',
                   subtitle:
-                      'Anime la Formation Continue destinée à tous les enseignants (nombre illimité). Ne valide pas de contributeurs ; validé par le Super Admin.',
+                      'Collabore avec le DPF de son pôle pour enrichir les contenus élèves. S’inscrit ici et attend la validation de son DPF.',
                 ),
                 const SizedBox(height: 22),
                 FilledButton.icon(
@@ -110,7 +103,7 @@ class TeamAccessHubScreen extends StatelessWidget {
                     }
                   },
                   icon: const Icon(Icons.assignment_ind_rounded),
-                  label: const Text('Déposer une demande d’habilitation'),
+                  label: const Text('S’inscrire comme Enseignant Contributeur'),
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF0F3D2E),
                     foregroundColor: Colors.white,
@@ -127,7 +120,7 @@ class TeamAccessHubScreen extends StatelessWidget {
                     '/auth?redirect=%2Fcontributeurs&mode=contributor',
                   ),
                   icon: const Icon(Icons.login_rounded),
-                  label: const Text('Déjà habilité ou en attente ? Se connecter'),
+                  label: const Text('DPF ou Contributeur ? Se connecter'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF001B2A),
                     side: const BorderSide(color: Color(0xFF001B2A)),
@@ -135,16 +128,6 @@ class TeamAccessHubScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                TextButton.icon(
-                  onPressed: () => context.go('/formation-ip'),
-                  icon: const Icon(Icons.menu_book_rounded, size: 18),
-                  label: const Text(
-                    'Vous voulez juste vous former ? Ouvrir Formation Continue (IP)',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12.5),
                   ),
                 ),
               ],

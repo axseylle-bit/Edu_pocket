@@ -65,7 +65,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           if (mounted) context.go('/formation-ip');
           return;
         }
-        if (role == 'contributor' || role == 'dpf_director') {
+        if (role == 'contributor' ||
+            role == 'dpf_director' ||
+            role == 'dpf_deputy') {
           if (mounted) context.go('/contributeurs');
           return;
         }
@@ -139,7 +141,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 iconColor: AppColors.secondary,
                 title: 'Formation Continue (IP)',
                 subtitle:
-                    'Fiches et cours des Inspecteurs Pédagogiques (hors élèves)',
+                    'Enseignants (inscription libre) & Inspecteurs Pédagogiques',
                 onTap: () {
                   Navigator.of(sheetCtx).pop();
                   context.go('/formation-ip');
@@ -150,9 +152,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 key: const Key('welcome_contributors_button'),
                 icon: Icons.groups_rounded,
                 iconColor: AppColors.techBlueprintDark,
-                title: 'Équipe pédagogique (DPF · IP · Contrib.)',
+                title: 'Espace DPF & Contributeurs',
                 subtitle:
-                    'Se connecter ou déposer une demande d’habilitation',
+                    'Directeurs de Pôles/Filières & Enseignants Contributeurs',
                 onTap: () {
                   Navigator.of(sheetCtx).pop();
                   context.go('/equipe-pedagogique');

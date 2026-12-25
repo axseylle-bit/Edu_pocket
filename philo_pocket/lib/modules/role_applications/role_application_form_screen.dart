@@ -165,10 +165,6 @@ class _RoleApplicationFormScreenState
 
   @override
   Widget build(BuildContext context) {
-    final validatorText = _requestedRole == 'contributor'
-        ? 'Validation assurée par le DPF du pôle choisi (quota limité).'
-        : 'Validation assurée directement par le Super Admin EduPocket.';
-
     final options = _scopeOptions;
     final effectiveScope = options.any((o) => o['key'] == _poleOrDiscipline)
         ? _poleOrDiscipline
@@ -177,7 +173,7 @@ class _RoleApplicationFormScreenState
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: const EduAppBar(
-        title: Text('Demande d’habilitation'),
+        title: Text('Candidature Contributeur'),
         centerTitle: true,
         backgroundColor: Color(0xFF001B2A),
         foregroundColor: Colors.white,
@@ -192,44 +188,8 @@ class _RoleApplicationFormScreenState
                   child: ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
-                      DropdownButtonFormField<String>(
-                        key: const Key('role_app_role_dropdown'),
-                        initialValue: _requestedRole,
-                        decoration: const InputDecoration(
-                          labelText: 'Rôle demandé *',
-                          border: OutlineInputBorder(),
-                          filled: true,
-                          fillColor: Colors.white,
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'contributor',
-                            child: Text('Enseignant Contributeur'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'dpf_director',
-                            child: Text('Directeur de Pôle et de Filière (DPF)'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'ip_inspector',
-                            child: Text('Inspecteur Pédagogique'),
-                          ),
-                        ],
-                        onChanged: (val) {
-                          if (val == null) return;
-                          setState(() {
-                            _requestedRole = val;
-                            final newOpts = _scopeOptions;
-                            if (!newOpts
-                                .any((o) => o['key'] == _poleOrDiscipline)) {
-                              _poleOrDiscipline = newOpts.first['key']!;
-                            }
-                          });
-                        },
-                      ),
-                      const SizedBox(height: 8),
                       Container(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: const Color(0xFF0F3D2E).withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(12),
@@ -237,23 +197,35 @@ class _RoleApplicationFormScreenState
                             color: AppColors.primary.withValues(alpha: 0.35),
                           ),
                         ),
-                        child: Text(
-                          validatorText,
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
-                          ),
+                        child: const Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Candidature Enseignant Contributeur',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              'Votre demande est transmise au DPF de votre pôle pour validation dans la limite du quota.',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: AppColors.textDark,
+                                height: 1.35,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 14),
                       DropdownButtonFormField<String>(
                         initialValue: effectiveScope,
-                        decoration: InputDecoration(
-                          labelText: _requestedRole == 'ip_inspector'
-                              ? 'Discipline d’inspection *'
-                              : 'Pôle pédagogique *',
-                          border: const OutlineInputBorder(),
+                        decoration: const InputDecoration(
+                          labelText: 'Pôle pédagogique / Filière *',
+                          border: OutlineInputBorder(),
                           filled: true,
                           fillColor: Colors.white,
                         ),

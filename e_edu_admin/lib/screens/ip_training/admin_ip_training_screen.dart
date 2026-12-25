@@ -5,6 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/widgets/admin_user_picker_field.dart';
 
+const String _ipSpaceAccessUrl =
+    'https://edupocket-philopocket.onrender.com/#/formation-ip';
+
 /// Gestion centralisée de la sous-application **Formation Continue (IP)** :
 /// Inspecteurs Pédagogiques multi-disciplines, contenus et abonnements Mobile Money.
 class AdminIpTrainingScreen extends StatefulWidget {
@@ -109,6 +112,17 @@ class _AdminIpTrainingScreenState extends State<AdminIpTrainingScreen>
     return nom.isNotEmpty ? nom : (email.isNotEmpty ? email : uid);
   }
 
+  Future<void> _copyIpLink() async {
+    await Clipboard.setData(const ClipboardData(text: _ipSpaceAccessUrl));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Lien d’accès Formation Continue (IP) copié !'),
+        backgroundColor: AppColors.success,
+      ),
+    );
+  }
+
   Future<void> _assignInspector() async {
     if (_disciplines.isEmpty) return;
     final ok = await showDialog<bool>(
@@ -184,43 +198,71 @@ class _AdminIpTrainingScreenState extends State<AdminIpTrainingScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
             children: [
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Formation Continue (IP)',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
-                      ),
+              const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Formation Continue (IP)',
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textDark,
                     ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Inspecteurs Pédagogiques multi-disciplines, contenus de formation et abonnements enseignants Mobile Money.',
-                      style: TextStyle(fontSize: 14, color: AppColors.textMuted),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Inspecteurs Pédagogiques multi-disciplines, contenus de formation et abonnements enseignants Mobile Money.',
+                    style: TextStyle(fontSize: 14, color: AppColors.textMuted),
+                  ),
+                ],
+              ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton.icon(
+                    onPressed: _isLoading || _isBusy ? null : _assignInspector,
+                    icon: const Icon(Icons.badge_rounded, size: 18),
+                    label: const Text('Désigner un Inspecteur'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.primary,
                     ),
-                  ],
-                ),
-              ),
-              FilledButton.icon(
-                onPressed: _isLoading || _isBusy ? null : _assignInspector,
-                icon: const Icon(Icons.badge_rounded),
-                label: const Text('Nommer un IP'),
-                style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
-              ),
-              const SizedBox(width: 8),
-              IconButton.outlined(
-                tooltip: 'Actualiser',
-                onPressed: _isLoading || _isBusy ? null : _loadData,
-                icon: const Icon(Icons.refresh_rounded),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _copyIpLink,
+                    icon: const Icon(Icons.link_rounded, size: 18),
+                    label: const Text('Copier lien d’accès IP'),
+                  ),
+                  IconButton.outlined(
+                    tooltip: 'Actualiser',
+                    onPressed: _isLoading || _isBusy ? null : _loadData,
+                    icon: const Icon(Icons.refresh_rounded),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: Colors.amber.shade700.withValues(alpha: 0.35)),
+            ),
+            child: const Text(
+              'Accès à l’espace IP : 1) L’Inspecteur crée un compte EduPocket · 2) Désignez-le ici par nom, email ou téléphone · 3) Envoyez-lui le lien d’accès : dès sa connexion, son Studio Inspecteur s’ouvre automatiquement.',
+              style: TextStyle(fontSize: 12.5, color: AppColors.textDark),
+            ),
+          ),
+          const SizedBox(height: 12),
           if (_error != null)
             Container(
               padding: const EdgeInsets.all(14),

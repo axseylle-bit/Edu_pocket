@@ -41,7 +41,9 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
           (await SupabaseService().getCurrentUserRole())?.trim().toLowerCase() ??
               '';
       if (!mounted) return;
-      if (role == 'contributor' || role == 'dpf_director') {
+      if (role == 'contributor' ||
+          role == 'dpf_director' ||
+          role == 'dpf_deputy') {
         context.go('/contributeurs');
         return;
       }

@@ -51,11 +51,33 @@ class _ContributorsHomeScreenState
           .eq('user_id', userId)
           .maybeSingle();
 
-      final poleRow = await _supabase.client
+      var poleRow = await _supabase.client
           .from('contrib_poles')
           .select()
           .eq('dpf_user_id', userId)
           .maybeSingle();
+
+      if (poleRow == null) {
+        try {
+          final deputyRow = await _supabase.client
+              .from('contrib_pole_deputies')
+              .select('pole_key')
+              .eq('user_id', userId)
+              .eq('is_active', true)
+              .limit(1)
+              .maybeSingle();
+          final depPoleKey = deputyRow?['pole_key']?.toString();
+          if (depPoleKey != null && depPoleKey.isNotEmpty) {
+            poleRow = await _supabase.client
+                .from('contrib_poles')
+                .select()
+                .eq('pole_key', depPoleKey)
+                .maybeSingle();
+          }
+        } catch (_) {
+          // Table absente sur ancien environnement : ignoré proprement.
+        }
+      }
 
       var activeCount = 0;
       if (poleRow != null) {

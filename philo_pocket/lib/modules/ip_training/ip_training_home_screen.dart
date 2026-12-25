@@ -336,19 +336,45 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                       spacing: 10,
                       runSpacing: 10,
                       children: [
-                        FilledButton.icon(
-                          onPressed: _openSubscriptions,
-                          icon: const Icon(Icons.payments_rounded, size: 18),
-                          label: Text(
-                            _service.isAuthenticated
-                                ? 'Offres & Abonnement IP'
-                                : 'Se connecter / S’abonner',
+                        if (!_service.isAuthenticated) ...[
+                          FilledButton.icon(
+                            key: const Key('ip_training_signup_button'),
+                            onPressed: () => context.go(
+                              '/auth?redirect=%2Fformation-ip&mode=ip',
+                            ),
+                            icon: const Icon(Icons.person_add_alt_1_rounded,
+                                size: 18),
+                            label: const Text('S’inscrire comme Enseignant'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFFD97706),
+                              foregroundColor: Colors.white,
+                            ),
                           ),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFFD97706),
-                            foregroundColor: Colors.white,
+                          OutlinedButton.icon(
+                            key: const Key('ip_training_login_button'),
+                            onPressed: () => context.go(
+                              '/auth?redirect=%2Fformation-ip&mode=ip',
+                            ),
+                            icon: const Icon(Icons.login_rounded, size: 18),
+                            label: const Text(
+                              'Se connecter (Enseignant / Inspecteur)',
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white70),
+                            ),
                           ),
-                        ),
+                        ] else ...[
+                          FilledButton.icon(
+                            onPressed: _openSubscriptions,
+                            icon: const Icon(Icons.payments_rounded, size: 18),
+                            label: const Text('Offres & Abonnement IP'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFFD97706),
+                              foregroundColor: Colors.white,
+                            ),
+                          ),
+                        ],
                         if (externalHomeRoute != null)
                           OutlinedButton.icon(
                             key: const Key('ip_training_back_home_button'),

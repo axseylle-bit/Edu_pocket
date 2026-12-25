@@ -84,7 +84,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         role == 'ip_learner' ||
         role == 'ip_inspector' ||
         role == 'contributor' ||
-        role == 'dpf_director';
+        role == 'dpf_director' ||
+        role == 'dpf_deputy';
     final code = isNonStudent
         ? null
         : await service.getOrCreateStudentInvitationCode();

@@ -139,12 +139,14 @@ class StudentState {
   /// Tout compte rattaché à l'espace Formation Continue (IP).
   bool get isIpAccount => isIpLearner || (adminPreviewRole == 'ip_inspector') || normalizedRole == 'ip_inspector';
 
-  /// Directeur Pédagogique de pôle (DPF).
+  /// Directeur de Pôle et de Filière (DPF ou DPF Adjoint — mêmes droits opérationnels).
   bool get isDpfDirector =>
       !isPreviewingStudentTier &&
       (hasFullAccess ||
           adminPreviewRole == 'dpf_director' ||
-          normalizedRole == 'dpf_director');
+          adminPreviewRole == 'dpf_deputy' ||
+          normalizedRole == 'dpf_director' ||
+          normalizedRole == 'dpf_deputy');
 
   /// Enseignant Contributeur recruté par un DPF (sous quota strict).
   bool get isContributor =>
@@ -155,9 +157,11 @@ class StudentState {
       (hasFullAccess ||
           adminPreviewRole == 'contributor' ||
           adminPreviewRole == 'dpf_director' ||
+          adminPreviewRole == 'dpf_deputy' ||
           isValidatedTeacher ||
           normalizedRole == 'contributor' ||
-          normalizedRole == 'dpf_director');
+          normalizedRole == 'dpf_director' ||
+          normalizedRole == 'dpf_deputy');
 
   /// Compatibilité interne : vrai pour `ip_learner` / `ip_inspector` lorsqu'il faut
   /// bloquer l'accès aux cours élèves de la maison mère.
@@ -194,6 +198,7 @@ class StudentState {
       (adminPreviewRole == null && isValidatedTeacher) ||
       normalizedRole == 'contributor' ||
       normalizedRole == 'dpf_director' ||
+      normalizedRole == 'dpf_deputy' ||
       normalizedRole == 'ip_inspector' ||
       normalizedRole == 'ip_learner' ||
       normalizedRole == 'role_applicant';
