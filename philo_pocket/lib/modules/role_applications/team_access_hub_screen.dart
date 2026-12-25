@@ -103,7 +103,7 @@ class TeamAccessHubScreen extends StatelessWidget {
                     }
                   },
                   icon: const Icon(Icons.assignment_ind_rounded),
-                  label: const Text('S’inscrire comme Enseignant Contributeur'),
+                  label: const Text('Enseignant Contributeur'),
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF0F3D2E),
                     foregroundColor: Colors.white,

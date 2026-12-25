@@ -344,7 +344,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                             ),
                             icon: const Icon(Icons.person_add_alt_1_rounded,
                                 size: 18),
-                            label: const Text('S’inscrire comme Enseignant'),
+                            label: const Text('Enseignant'),
                             style: FilledButton.styleFrom(
                               backgroundColor: const Color(0xFFD97706),
                               foregroundColor: Colors.white,
