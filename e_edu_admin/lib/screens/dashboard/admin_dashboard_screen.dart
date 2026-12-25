@@ -23,7 +23,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   int _totalUsers = 0;
   int _pendingPayments = 0;
   int _pendingTeachers = 0;
+  int _pendingApplications = 0;
   int _activeSubs = 0;
+  String? _loadWarning;
   List<Map<String, dynamic>> _recentPayments = [];
 
   @override
@@ -38,13 +40,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     var usersCount = 0;
     var pendingPayCount = 0;
     var pendingTeachCount = 0;
+    var pendingAppsCount = 0;
     var activeSubsCount = 0;
     var recentPay = <Map<String, dynamic>>[];
+    final warnings = <String>[];
 
     try {
       final users = await _client.from('utilisateurs').select('id');
       usersCount = (users as List).length;
-    } catch (_) {}
+    } catch (e) {
+      warnings.add('utilisateurs ($e)');
+    }
 
     try {
       final pays = await _client
@@ -56,7 +62,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       pendingPayCount =
           list.where((p) => p['statut']?.toString() == 'en_attente').length;
       recentPay = list.take(6).toList();
-    } catch (_) {}
+    } catch (e) {
+      warnings.add('paiements ($e)');
+    }
 
     try {
       final contrib = await _client
@@ -64,7 +72,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           .select('id')
           .eq('status', 'ACTIVE');
       pendingTeachCount = (contrib as List).length;
-    } catch (_) {}
+    } catch (e) {
+      warnings.add('contributeurs ($e)');
+    }
+
+    try {
+      final apps = await _client
+          .from('role_applications')
+          .select('id')
+          .eq('status', 'PENDING');
+      pendingAppsCount = (apps as List).length;
+    } catch (e) {
+      warnings.add('demandes ($e)');
+    }
 
     try {
       final subs = await _client
@@ -72,15 +92,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           .select('id')
           .eq('statut', 'actif');
       activeSubsCount = (subs as List).length;
-    } catch (_) {}
+    } catch (e) {
+      warnings.add('abonnements ($e)');
+    }
 
     if (!mounted) return;
     setState(() {
       _totalUsers = usersCount;
       _pendingPayments = pendingPayCount;
       _pendingTeachers = pendingTeachCount;
+      _pendingApplications = pendingAppsCount;
       _activeSubs = activeSubsCount;
       _recentPayments = recentPay;
+      _loadWarning = warnings.isEmpty
+          ? null
+          : 'Certains indicateurs n’ont pas pu être chargés : ${warnings.join(' · ')}';
       _isLoading = false;
     });
   }
@@ -128,10 +154,32 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             child: Center(child: CircularProgressIndicator()),
           )
         else ...[
+          if (_loadWarning != null)
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(bottom: 16),
+              decoration: BoxDecoration(
+                color: Colors.orange.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Colors.orange.shade400),
+              ),
+              child: Text(
+                _loadWarning!,
+                style: TextStyle(color: Colors.orange.shade900, fontSize: 12.5),
+              ),
+            ),
           Wrap(
             spacing: 20,
             runSpacing: 20,
             children: [
+              _buildKpiCard(
+                'Demandes d’habilitation',
+                '$_pendingApplications',
+                'En attente',
+                Icons.assignment_ind_rounded,
+                Colors.deepOrange.shade700,
+                onTap: () => context.go('/applications'),
+              ),
               _buildKpiCard(
                 'Paiements en attente',
                 '$_pendingPayments',
@@ -197,10 +245,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       () => context.go('/payments'),
                     ),
                     _buildActionButton(
-                      'Valider les enseignants',
-                      Icons.verified_user_rounded,
+                      'Demandes d’habilitation',
+                      Icons.assignment_ind_rounded,
                       Colors.blue.shade700,
-                      () => context.go('/teachers'),
+                      () => context.go('/applications'),
                     ),
                     _buildActionButton(
                       'Modérer les cours',

@@ -209,14 +209,64 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
         const {'admin', 'superadmin', 'coordinator', 'concepteur'}.contains(role);
   }
 
-  bool _isTeacherUser(Map<String, dynamic> u) {
+  bool _isSimpleTeacherUser(Map<String, dynamic> u) {
+    final role = (u['role']?.toString() ?? '').toLowerCase();
+    return role == 'ip_learner';
+  }
+
+  bool _isTeamUser(Map<String, dynamic> u) {
     final role = (u['role']?.toString() ?? '').toLowerCase();
     return u['is_validated_teacher'] == true ||
         role == 'contributor' ||
         role == 'dpf_director' ||
         role == 'ip_inspector' ||
-        role == 'ip_learner' ||
         role == 'role_applicant';
+  }
+
+  String _prettyRoleLabel(String rawRole) {
+    switch (rawRole.trim().toLowerCase()) {
+      case 'eleve':
+      case 'curieux':
+        return 'Élève';
+      case 'parent':
+        return 'Parent';
+      case 'ip_learner':
+        return 'Enseignant';
+      case 'contributor':
+        return 'Contributeur';
+      case 'dpf_director':
+        return 'DPF';
+      case 'ip_inspector':
+        return 'Inspecteur Pédagogique';
+      case 'role_applicant':
+        return 'Demande en attente';
+      case 'admin':
+      case 'superadmin':
+      case 'coordinator':
+      case 'concepteur':
+        return 'Admin';
+      default:
+        return rawRole;
+    }
+  }
+
+  Color _roleBadgeColor(String rawRole) {
+    switch (rawRole.trim().toLowerCase()) {
+      case 'ip_learner':
+        return Colors.teal.shade700;
+      case 'contributor':
+        return AppColors.success;
+      case 'dpf_director':
+        return Colors.indigo.shade700;
+      case 'ip_inspector':
+        return Colors.amber.shade900;
+      case 'role_applicant':
+        return Colors.deepOrange.shade700;
+      case 'parent':
+        return Colors.blueGrey.shade700;
+      default:
+        return AppColors.primary;
+    }
   }
 
   bool _hasFamilyLink(Map<String, dynamic> u) {
@@ -241,7 +291,10 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           if (role != 'eleve' && role != 'curieux') return false;
           break;
         case 'teacher':
-          if (!_isTeacherUser(u)) return false;
+          if (!_isSimpleTeacherUser(u)) return false;
+          break;
+        case 'team':
+          if (!_isTeamUser(u)) return false;
           break;
         case 'parent':
           if (!_isParentUser(u)) return false;
@@ -573,7 +626,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
       final r = (u['role']?.toString() ?? 'eleve').toLowerCase();
       return r == 'eleve' || r == 'curieux';
     }).length;
-    final teacherCount = _users.where(_isTeacherUser).length;
+    final simpleTeacherCount = _users.where(_isSimpleTeacherUser).length;
+    final teamCount = _users.where(_isTeamUser).length;
     final parentCount = _parentUsers.length;
     final linkedUsersCount = _users.where(_hasFamilyLink).length;
     final adminCount = _users.where(_isAdminUser).length;
@@ -663,7 +717,8 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
           children: [
             _buildFilterChip('Tous (${_users.length})', 'all'),
             _buildFilterChip('Élèves ($studentCount)', 'eleve'),
-            _buildFilterChip('Contributeurs / IP ($teacherCount)', 'teacher'),
+            _buildFilterChip('Enseignants ($simpleTeacherCount)', 'teacher'),
+            _buildFilterChip('Équipe DPF / Contrib. / IP ($teamCount)', 'team'),
             _buildFilterChip('Parents ($parentCount)', 'parent'),
             _buildFilterChip(
               'Familles liées ($_totalLinksCount${linkedUsersCount > 0 ? ' · $linkedUsersCount profils' : ''})',
@@ -859,14 +914,17 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                       Wrap(
                                         spacing: 6,
                                         children: [
-                                          _chip(role, AppColors.primary),
+                                          _chip(
+                                            _prettyRoleLabel(role),
+                                            _roleBadgeColor(role),
+                                          ),
                                           if (isAdmin) _chip('Super Admin', Colors.amber.shade900),
                                           if (isProtected) _chip('Protégé', Colors.amber.shade900),
-                                          if (isValidatedTeacher)
+                                          if (isValidatedTeacher &&
+                                              cardCode != null &&
+                                              cardCode.isNotEmpty)
                                             _chip(
-                                              cardCode != null && cardCode.isNotEmpty
-                                                  ? 'Certifié · $cardCode'
-                                                  : 'Enseignant Certifié',
+                                              cardCode,
                                               AppColors.success,
                                             ),
                                         ],
@@ -880,9 +938,14 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                     ),
                                     DataCell(
                                       sub == null
-                                          ? const Text(
-                                              'Socrate (Gratuit)',
-                                              style: TextStyle(color: AppColors.textMuted),
+                                          ? Text(
+                                              (role.toLowerCase() == 'eleve' ||
+                                                      role.toLowerCase() == 'curieux')
+                                                  ? 'Socrate (Gratuit)'
+                                                  : '—',
+                                              style: const TextStyle(
+                                                color: AppColors.textMuted,
+                                              ),
                                             )
                                           : Text(
                                               '${sub['palier'] ?? 'Actif'} (jusqu’au ${_formatDate(sub['date_fin'])})',

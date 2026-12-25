@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import 'ip_inspector_studio_screen.dart';
 import 'ip_training_content_viewer_screen.dart';
@@ -157,12 +158,52 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
     );
   }
 
+  Future<void> _confirmAndSignOut() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: const Text('Se déconnecter ?'),
+        content: const Text(
+          'Vous pourrez vous reconnecter à tout moment avec votre compte EduPocket.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogCtx).pop(false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFC1121F),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(dialogCtx).pop(true),
+            icon: const Icon(Icons.logout_rounded, size: 18),
+            label: const Text('Se déconnecter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await SupabaseService().signOut();
+    if (!mounted) return;
+    context.go('/welcome');
+  }
+
+  String? _externalHomeRouteFor(StudentState state) {
+    if (!_service.isAuthenticated) return null;
+    if (state.userRole.trim().toLowerCase() == 'parent') return '/parent';
+    if (state.isContributor || state.isDpfDirector) return '/contributeurs';
+    if (state.hasFullAccess || !state.isIpAccount) return '/hub?view=disciplines';
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final studentState = ref.watch(studentProvider);
     final isInspectorOrAdmin =
         studentState.isIpInspector || studentState.hasFullAccess;
+    final externalHomeRoute = _externalHomeRouteFor(studentState);
     final filtered = _filteredContents;
 
     return Scaffold(
@@ -173,7 +214,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
         centerTitle: true,
         backgroundColor: AppColors.techBlueprintDark,
         foregroundColor: Colors.white,
-        fallbackRoute: '/welcome',
+        fallbackRoute: externalHomeRoute ?? '/welcome',
         actions: [
           if (isInspectorOrAdmin)
             IconButton(
@@ -186,6 +227,13 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
             icon: const Icon(Icons.refresh_rounded),
             onPressed: _loadData,
           ),
+          if (_service.isAuthenticated)
+            IconButton(
+              key: const Key('ip_training_logout_button'),
+              tooltip: 'Se déconnecter',
+              icon: const Icon(Icons.logout_rounded),
+              onPressed: _confirmAndSignOut,
+            ),
         ],
       ),
       body: SafeArea(
@@ -232,7 +280,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Partenaires Éducatifs (IP)',
+                                'Formation Continue (IP)',
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 17,
@@ -241,7 +289,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                               ),
                               SizedBox(height: 2),
                               Text(
-                                'Fiches pédagogiques, méthodologies et cours multi-disciplines',
+                                'Fiches pédagogiques, méthodologies et cours des Inspecteurs',
                                 style: TextStyle(
                                   color: Colors.white70,
                                   fontSize: 12,
@@ -301,6 +349,17 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                             foregroundColor: Colors.white,
                           ),
                         ),
+                        if (externalHomeRoute != null)
+                          OutlinedButton.icon(
+                            key: const Key('ip_training_back_home_button'),
+                            onPressed: () => context.go(externalHomeRoute),
+                            icon: const Icon(Icons.home_rounded, size: 18),
+                            label: const Text('Retour à mon espace'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white54),
+                            ),
+                          ),
                         if (isInspectorOrAdmin)
                           OutlinedButton.icon(
                             onPressed: _openStudio,
