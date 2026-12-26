@@ -555,12 +555,14 @@ class _ContributorsHomeScreenState
                         final ok = await showIpInterventionDialog(
                           context,
                           availablePoles: poles,
+                          initialPoleKey:
+                              overview?['scoped_pole_key']?.toString(),
                         );
                         if (ok && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text(
-                                'Proposition envoyée au DPF / DPF Adjoint pour approbation.',
+                                'Recommandation transmise à la Direction du pôle (DPF).',
                               ),
                             ),
                           );
@@ -568,7 +570,7 @@ class _ContributorsHomeScreenState
                         }
                       },
                       icon: const Icon(Icons.rate_review_outlined, size: 18),
-                      label: const Text('Proposer une intervention (DPF)'),
+                      label: const Text('Partager une recommandation'),
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.white,
                         foregroundColor: const Color(0xFF0D223A),
@@ -709,7 +711,7 @@ class _ContributorsHomeScreenState
             }),
           const SizedBox(height: 18),
           const Text(
-            'Mes interventions proposées aux DPF',
+            'Mes recommandations transmises au DPF',
             style: TextStyle(
               fontWeight: FontWeight.w800,
               fontSize: 15.5,
@@ -722,7 +724,7 @@ class _ContributorsHomeScreenState
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'Vous n’avez pas encore soumis d’intervention. Toute proposition est soumise à l’approbation du DPF ou du DPF Adjoint du pôle.',
+                  'Vous n’avez pas encore transmis de recommandation. Chaque note d’expertise est examinée par la Direction du pôle (DPF / DPF Adjoint).',
                   style: TextStyle(color: AppColors.textMuted),
                 ),
               ),
@@ -731,12 +733,14 @@ class _ContributorsHomeScreenState
             ..._myIpInterventions.map((item) {
               final st = (item['status'] ?? 'PENDING').toString().toUpperCase();
               final statusLabel = st == 'APPROVED'
-                  ? 'Approuvée par le DPF'
-                  : (st == 'REJECTED' ? 'Non retenue' : 'En attente DPF');
+                  ? 'Intégrée par le DPF'
+                  : (st == 'REJECTED'
+                      ? 'Classée en suivi interne'
+                      : 'En cours d’examen DPF');
               final statusColor = st == 'APPROVED'
                   ? const Color(0xFF0F3D2E)
                   : (st == 'REJECTED'
-                      ? const Color(0xFFC1121F)
+                      ? const Color(0xFF475569)
                       : const Color(0xFFD97706));
               return Card(
                 margin: const EdgeInsets.only(bottom: 8),
@@ -780,20 +784,22 @@ class _ContributorsHomeScreenState
 
   Future<void> _decideIpIntervention(
     String interventionId,
-    String decision,
-  ) async {
+    String decision, {
+    String? note,
+  }) async {
     try {
       await _interventionService.reviewIntervention(
         interventionId: interventionId,
         decision: decision,
+        reviewNote: note,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             decision == 'APPROVED'
-                ? 'Intervention d’Inspecteur approuvée.'
-                : 'Intervention d’Inspecteur refusée.',
+                ? 'Recommandation d’Inspecteur intégrée au pôle / cours.'
+                : 'Recommandation classée en suivi interne avec note courtoise.',
           ),
         ),
       );
@@ -809,6 +815,15 @@ class _ContributorsHomeScreenState
     }
   }
 
+  Future<void> _promptArchiveWithNote(String interventionId) async {
+    final note = await showDialog<String>(
+      context: context,
+      builder: (_) => const _DpfInternalFollowupDialog(),
+    );
+    if (note == null || !mounted) return;
+    await _decideIpIntervention(interventionId, 'REJECTED', note: note);
+  }
+
   Widget _buildDpfInterventionsApprovalSection(BuildContext context) {
     final pendingCount = _dpfInterventions
         .where((e) => (e['status'] ?? '').toString().toUpperCase() == 'PENDING')
@@ -818,7 +833,7 @@ class _ContributorsHomeScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Interventions d’Inspecteurs à approuver ($pendingCount)',
+          'Recommandations d’Inspecteurs à examiner ($pendingCount)',
           style: const TextStyle(
             fontWeight: FontWeight.w800,
             fontSize: 15.5,
@@ -831,7 +846,7 @@ class _ContributorsHomeScreenState
             child: Padding(
               padding: EdgeInsets.all(14),
               child: Text(
-                'Aucune proposition d’Inspecteur Pédagogique pour votre pôle pour le moment.',
+                'Aucune recommandation d’Inspecteur Pédagogique pour votre pôle pour le moment.',
                 style: TextStyle(color: AppColors.textMuted, fontSize: 13),
               ),
             ),
@@ -841,6 +856,11 @@ class _ContributorsHomeScreenState
             final st = (item['status'] ?? 'PENDING').toString().toUpperCase();
             final isPending = st == 'PENDING';
             final id = item['id'].toString();
+            final badgeColor = isPending
+                ? const Color(0xFFD97706)
+                : (st == 'APPROVED'
+                    ? const Color(0xFF0F3D2E)
+                    : const Color(0xFF475569));
             return Card(
               margin: const EdgeInsets.only(bottom: 10),
               shape: RoundedRectangleBorder(
@@ -856,7 +876,7 @@ class _ContributorsHomeScreenState
                       children: [
                         Expanded(
                           child: Text(
-                            item['title']?.toString() ?? 'Intervention IP',
+                            item['title']?.toString() ?? 'Recommandation IP',
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14.5,
@@ -869,26 +889,19 @@ class _ContributorsHomeScreenState
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: (isPending
-                                    ? const Color(0xFFD97706)
-                                    : (st == 'APPROVED'
-                                        ? const Color(0xFF0F3D2E)
-                                        : const Color(0xFFC1121F)))
-                                .withValues(alpha: 0.14),
+                            color: badgeColor.withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
                             isPending
-                                ? 'En attente'
-                                : (st == 'APPROVED' ? 'Approuvée' : 'Refusée'),
+                                ? 'À examiner'
+                                : (st == 'APPROVED'
+                                    ? 'Intégrée'
+                                    : 'Suivi interne'),
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: isPending
-                                  ? const Color(0xFFD97706)
-                                  : (st == 'APPROVED'
-                                      ? const Color(0xFF0F3D2E)
-                                      : const Color(0xFFC1121F)),
+                              color: badgeColor,
                             ),
                           ),
                         ),
@@ -922,17 +935,16 @@ class _ContributorsHomeScreenState
                               foregroundColor: Colors.white,
                             ),
                             icon: const Icon(Icons.check_rounded, size: 17),
-                            label: const Text('Approuver'),
+                            label: const Text('Intégrer au cours'),
                           ),
                           OutlinedButton.icon(
-                            onPressed: () =>
-                                _decideIpIntervention(id, 'REJECTED'),
+                            onPressed: () => _promptArchiveWithNote(id),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFFC1121F),
-                              side: const BorderSide(color: Color(0xFFC1121F)),
+                              foregroundColor: const Color(0xFF475569),
+                              side: const BorderSide(color: Color(0xFF94A3B8)),
                             ),
-                            icon: const Icon(Icons.close_rounded, size: 17),
-                            label: const Text('Refuser'),
+                            icon: const Icon(Icons.inventory_2_outlined, size: 17),
+                            label: const Text('Classer en suivi interne'),
                           ),
                         ],
                       ),
@@ -994,6 +1006,67 @@ class _ContributorsHomeScreenState
           fontWeight: FontWeight.w700,
         ),
       ),
+    );
+  }
+}
+
+class _DpfInternalFollowupDialog extends StatefulWidget {
+  const _DpfInternalFollowupDialog();
+
+  @override
+  State<_DpfInternalFollowupDialog> createState() =>
+      _DpfInternalFollowupDialogState();
+}
+
+class _DpfInternalFollowupDialogState
+    extends State<_DpfInternalFollowupDialog> {
+  final _noteController = TextEditingController();
+
+  @override
+  void dispose() {
+    _noteController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      title: const Text('Classer en suivi interne'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Ajoutez un bref mot courtois pour l’Inspecteur Pédagogique (ex. : prise en compte dans la prochaine mise à jour du pôle).',
+            style: TextStyle(fontSize: 12.5, height: 1.4),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _noteController,
+            minLines: 2,
+            maxLines: 4,
+            decoration: const InputDecoration(
+              labelText: 'Note courtoise (optionnelle)',
+              border: OutlineInputBorder(),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Annuler'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_noteController.text.trim()),
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF475569),
+            foregroundColor: Colors.white,
+          ),
+          child: const Text('Confirmer le classement'),
+        ),
+      ],
     );
   }
 }

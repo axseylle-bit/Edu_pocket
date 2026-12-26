@@ -248,7 +248,7 @@ class _IpInterventionDialogState extends State<_IpInterventionDialog> {
     final poles = _poleOptions;
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      title: const Text('Proposer une intervention (IP)'),
+      title: const Text('Partager une recommandation d’Inspecteur'),
       content: SingleChildScrollView(
         child: SizedBox(
           width: 420,
@@ -263,7 +263,7 @@ class _IpInterventionDialogState extends State<_IpInterventionDialog> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Text(
-                  'Votre proposition sera transmise au DPF Principal et au DPF Adjoint du pôle concerné. Elle ne sera publiée qu’après leur approbation.',
+                  'Votre note d’expertise est transmise à la Direction du pôle (DPF / DPF Adjoint) qui décide de son intégration au cours ou de son classement en suivi interne.',
                   style: TextStyle(fontSize: 12, height: 1.35),
                 ),
               ),
@@ -309,15 +309,15 @@ class _IpInterventionDialogState extends State<_IpInterventionDialog> {
                 items: const [
                   DropdownMenuItem(
                     value: 'avis_pedagogique',
-                    child: Text('Avis pédagogique (pôle DPF)'),
+                    child: Text('Note d’expertise pour le pôle DPF'),
                   ),
                   DropdownMenuItem(
                     value: 'correction_cours',
-                    child: Text('Proposition de correction / précision sur cours'),
+                    child: Text('Précision / éclairage sur ce cours'),
                   ),
                   DropdownMenuItem(
                     value: 'complement_methode',
-                    child: Text('Complément méthodologique'),
+                    child: Text('Repère méthodologique IP'),
                   ),
                 ],
                 onChanged: _submitting
@@ -378,7 +378,7 @@ class _IpInterventionDialogState extends State<_IpInterventionDialog> {
                   ),
                 )
               : const Icon(Icons.send_rounded, size: 17),
-          label: const Text('Soumettre au DPF'),
+          label: const Text('Transmettre au DPF'),
         ),
       ],
     );
@@ -465,7 +465,7 @@ class _CourseIpInterventionsSectionState
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Éclairage de l’Inspecteur Pédagogique · Validé par le DPF',
+                          'Note d’expertise d’Inspecteur · Intégrée par le DPF',
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
@@ -492,7 +492,7 @@ class _CourseIpInterventionsSectionState
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Par ${item['inspector_name'] ?? 'Inspecteur Pédagogique'} · Approuvé par ${item['reviewed_by_name'] ?? 'DPF'}',
+                    'Par ${item['inspector_name'] ?? 'Inspecteur Pédagogique'} (Formation Continue IP) · Intégrée par ${item['reviewed_by_name'] ?? 'la Direction du pôle'}',
                     style: const TextStyle(
                       fontSize: 11.5,
                       fontStyle: FontStyle.italic,
@@ -520,7 +520,7 @@ class _CourseIpInterventionsSectionState
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text(
-                          'Intervention transmise au DPF / DPF Adjoint pour approbation.',
+                          'Recommandation transmise à la Direction du pôle (DPF).',
                         ),
                       ),
                     );
@@ -528,7 +528,7 @@ class _CourseIpInterventionsSectionState
                 },
                 icon: const Icon(Icons.rate_review_outlined, size: 18),
                 label: const Text(
-                  'Proposer une intervention IP (soumise au DPF)',
+                  'Partager une recommandation d’Inspecteur',
                 ),
               ),
             ),
