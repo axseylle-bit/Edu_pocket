@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/philosopher_persona.dart';
 import '../models/student_level.dart';
 import '../services/supabase_service.dart';
@@ -40,6 +41,7 @@ import '../../screens/tp/tp_screen.dart';
 import '../../screens/tp/philo_projects_screen.dart';
 import '../../screens/tp/philo_project_detail_screen.dart';
 import '../../screens/citations/citations_screen.dart';
+import '../../screens/parent/parent_platform_showcase_screen.dart';
 import '../../screens/parent/rapport_detaille_screen.dart';
 import '../../screens/resources/ipn_resources_screen.dart';
 import '../../screens/resources/library_screen.dart';
@@ -84,7 +86,19 @@ const Set<String> _contributorOnlyRoutes = {
 
 const Set<String> _parentOnlyRoutes = {
   '/parent',
+  '/parent/decouverte',
   '/rapport',
+};
+
+/// Routes autorisées pour un compte Parent (hors Super Admin).
+/// Toute tentative d'accès aux cours complets, quiz, ALECKSE IA ou Foyer
+/// redirige automatiquement vers `/parent`.
+const Set<String> _parentAllowedRoutes = {
+  '/parent',
+  '/parent/decouverte',
+  '/rapport',
+  '/subscription',
+  '/profile',
 };
 
 const String _roleSelectionRoute = '/role-selection';
@@ -135,6 +149,13 @@ String? resolveAuthorizedRoute({
   }
 
   final normalizedRole = userRole?.trim().toLowerCase() ?? '';
+
+  if (normalizedRole == 'parent' && !isCreatorOrAdmin) {
+    if (_parentAllowedRoutes.contains(location)) {
+      return null;
+    }
+    return '/parent';
+  }
 
   if (_adminOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin) return null;
@@ -211,6 +232,18 @@ final GoRouter appRouter = GoRouter(
     }
 
     if (!_roleRestrictedRoutes.contains(location)) {
+      if (!supabase.isCreatorOrAdmin) {
+        final uid = supabase.currentUser?.id;
+        if (uid != null) {
+          final prefs = await SharedPreferences.getInstance();
+          final cachedRole =
+              (prefs.getString('user_role_$uid') ?? '').trim().toLowerCase();
+          if (cachedRole == 'parent' &&
+              !_parentAllowedRoutes.contains(location)) {
+            return '/parent';
+          }
+        }
+      }
       return null;
     }
 
@@ -469,6 +502,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/parent',
       builder: (context, state) => const ParentDashboardScreen(),
+    ),
+    GoRoute(
+      path: '/parent/decouverte',
+      builder: (context, state) => const ParentPlatformShowcaseScreen(),
     ),
     GoRoute(
       path: '/philo-pocket',

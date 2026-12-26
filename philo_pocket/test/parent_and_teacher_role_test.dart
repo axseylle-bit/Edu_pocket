@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
+import 'package:philo_pocket/core/router/app_router.dart';
 import 'package:philo_pocket/screens/auth/auth_screen.dart';
 import 'package:philo_pocket/screens/dashboard/widgets/campus_status_widgets.dart';
+import 'package:philo_pocket/screens/parent/parent_platform_showcase_screen.dart';
 
 void main() {
   testWidgets(
@@ -174,6 +176,97 @@ void main() {
       expect(find.text('Enseignant'), findsOneWidget);
       expect(find.text('Aperçu · Enseignant'), findsOneWidget);
       expect(find.textContaining('Primus'), findsNothing);
+    },
+  );
+
+  test(
+    'Un compte Parent est bloqué sur les routes élèves et redirigé vers /parent',
+    () {
+      for (final blockedRoute in [
+        '/hub',
+        '/cours',
+        '/course-detail',
+        '/chat',
+        '/foyer',
+        '/quiz',
+        '/role-selection',
+      ]) {
+        expect(
+          resolveAuthorizedRoute(
+            location: blockedRoute,
+            isAuthenticated: true,
+            userRole: 'parent',
+            isCreatorOrAdmin: false,
+            isDebugMode: false,
+          ),
+          '/parent',
+          reason: 'Un parent ne doit pas accéder à $blockedRoute',
+        );
+      }
+
+      for (final allowedRoute in [
+        '/parent',
+        '/parent/decouverte',
+        '/rapport',
+        '/subscription',
+        '/profile',
+      ]) {
+        expect(
+          resolveAuthorizedRoute(
+            location: allowedRoute,
+            isAuthenticated: true,
+            userRole: 'parent',
+            isCreatorOrAdmin: false,
+            isDebugMode: false,
+          ),
+          isNull,
+          reason: 'Un parent doit pouvoir accéder à $allowedRoute',
+        );
+      }
+
+      // Le Super Admin reste libre d'accéder aux cours même s'il visite /parent
+      expect(
+        resolveAuthorizedRoute(
+          location: '/cours',
+          isAuthenticated: true,
+          userRole: 'parent',
+          isCreatorOrAdmin: true,
+          isDebugMode: false,
+        ),
+        isNull,
+      );
+    },
+  );
+
+  testWidgets(
+    'ParentPlatformShowcaseScreen s’affiche sans débordement en 390×844 et 1366×600',
+    (tester) async {
+      for (final size in const [Size(390, 844), Size(1366, 600)]) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey(size),
+            home: const ParentPlatformShowcaseScreen(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('APERÇU PARENT · LECTURE SEULE'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('parent_showcase_subscription_btn')),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(
+          find.byKey(const Key('parent_showcase_subscription_btn')),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      }
     },
   );
 }

@@ -13,6 +13,7 @@ class ParentDashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final parentState = ref.watch(parentProvider);
+    final isCreatorOrAdmin = SupabaseService().isCreatorOrAdmin;
 
     return Scaffold(
       appBar: EduAppBar(
@@ -21,20 +22,16 @@ class ParentDashboardScreen extends ConsumerWidget {
         fallbackRoute: '/welcome',
         actions: [
           IconButton(
-            tooltip: 'Basculer vers l\'Espace Élève & Cours',
-            icon: const Icon(Icons.school_rounded),
-            onPressed: () async {
-              await SupabaseService().saveUserRole('eleve');
-              if (context.mounted) context.go('/hub');
-            },
+            tooltip: 'Découvrir EduPocket (Aperçu Parent)',
+            icon: const Icon(Icons.visibility_rounded),
+            onPressed: () => context.push('/parent/decouverte'),
           ),
-          IconButton(
-            tooltip: 'Changer de profil',
-            icon: const Icon(Icons.swap_horiz_rounded),
-            onPressed: () {
-              context.go('/role-selection');
-            },
-          ),
+          if (isCreatorOrAdmin)
+            IconButton(
+              tooltip: 'Retour espace Super Admin',
+              icon: const Icon(Icons.admin_panel_settings_rounded),
+              onPressed: () => context.go('/hub?view=disciplines'),
+            ),
           IconButton(
             tooltip: 'Lier un enfant',
             icon: const Icon(Icons.person_add_rounded),
@@ -67,18 +64,10 @@ class ParentDashboardScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16),
                     OutlinedButton.icon(
-                      onPressed: () async {
-                        await SupabaseService().saveUserRole('eleve');
-                        if (context.mounted) context.go('/hub');
-                      },
-                      icon: const Icon(Icons.school_rounded),
-                      label: const Text('Découvrir PhiloPocket (Espace Élève)'),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton.icon(
-                      onPressed: () => context.go('/role-selection'),
-                      icon: const Icon(Icons.swap_horiz_rounded),
-                      label: const Text('Changer de profil (Élève / Enseignant / Parent)'),
+                      key: const Key('parent_discover_platform_btn'),
+                      onPressed: () => context.push('/parent/decouverte'),
+                      icon: const Icon(Icons.visibility_rounded),
+                      label: const Text('Découvrir la plateforme (Aperçu Parent)'),
                     ),
                   ] else ...[
                     Text(
