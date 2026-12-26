@@ -12,7 +12,8 @@ import '../providers/student_provider.dart';
 const String kEduDefaultBackRoute = '/hub?view=disciplines';
 
 /// Revient à l'écran précédent s'il existe dans la pile, sinon redirige
-/// proprement vers [fallbackRoute] afin de ne jamais bloquer l'utilisateur.
+/// proprement vers [fallbackRoute] en évitant toute boucle sur la route courante
+/// ou toute redirection bloquée par le rôle utilisateur.
 void eduNavigateBack(
   BuildContext context, {
   String fallbackRoute = kEduDefaultBackRoute,
@@ -23,9 +24,34 @@ void eduNavigateBack(
     return;
   }
   final router = GoRouter.maybeOf(context);
-  if (router != null) {
-    router.go(fallbackRoute);
+  if (router == null) return;
+
+  final currentUri = router.routerDelegate.currentConfiguration.uri.path;
+  var target = fallbackRoute;
+
+  // Empêche toute boucle si fallbackRoute pointe vers l'écran actuel
+  if (Uri.tryParse(target)?.path == currentUri) {
+    target = currentUri == '/welcome' ? '/hub?view=disciplines' : '/welcome';
   }
+
+  // Évite d'envoyer un compte cloisonné (Contributeur, Parent, IP) vers /hub
+  // qui le renverrait en boucle vers son écran actuel.
+  try {
+    final student =
+        ProviderScope.containerOf(context, listen: false).read(studentProvider);
+    if (!student.hasFullAccess && target.startsWith('/hub')) {
+      final role = student.normalizedRole;
+      if (role == 'contributor' || role == 'dpf_director' || role == 'dpf_deputy') {
+        target = currentUri == '/contributeurs' ? '/equipe-pedagogique' : '/contributeurs';
+      } else if (role == 'ip_inspector' || role == 'ip_learner') {
+        target = currentUri == '/formation-ip' ? '/welcome' : '/formation-ip';
+      } else if (role == 'parent') {
+        target = currentUri == '/parent' ? '/welcome' : '/parent';
+      }
+    }
+  } catch (_) {}
+
+  router.go(target);
 }
 
 /// Résout discrètement la couleur d'accent du Pavillon actif de l'élève

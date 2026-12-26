@@ -40,6 +40,7 @@ class _ContributorsHomeScreenState
   List<Map<String, dynamic>> _myIpInterventions = const [];
   List<Map<String, dynamic>> _dpfInterventions = const [];
   List<Map<String, dynamic>> _dpfChapterAssignments = const [];
+  String? _chapterAssignmentsError;
 
   @override
   void initState() {
@@ -106,8 +107,12 @@ class _ContributorsHomeScreenState
       List<Map<String, dynamic>> myInterventions = const [];
       List<Map<String, dynamic>> dpfInterventions = const [];
       List<Map<String, dynamic>> dpfChapterAssignments = const [];
+      String? chapterAssignmentsError;
+      final isAdmin = await _supabase.fetchIsAdmin() || _supabase.isCreatorOrAdmin;
       final state = ref.read(studentProvider);
-      if (state.isIpInspector) {
+      final canManageDpf =
+          isAdmin || state.isDpfDirector || state.hasFullAccess || poleRow != null;
+      if (state.isIpInspector || isAdmin) {
         try {
           final rpcRes =
               await _supabase.client.rpc('ip_inspector_dpf_overview');
@@ -121,10 +126,10 @@ class _ContributorsHomeScreenState
           myInterventions = await _interventionService.fetchMyInterventions();
         } catch (_) {}
       }
-      if (state.isDpfDirector || state.hasFullAccess) {
+      if (canManageDpf) {
         try {
           dpfInterventions = await _interventionService.fetchForDpfPole(
-            poleKey: state.hasFullAccess
+            poleKey: (isAdmin || state.hasFullAccess)
                 ? null
                 : poleRow?['pole_key']?.toString(),
           );
@@ -132,11 +137,14 @@ class _ContributorsHomeScreenState
         try {
           dpfChapterAssignments =
               await _chapterService.fetchPoleAssignmentsForDpf(
-            poleKey: state.hasFullAccess
+            poleKey: (isAdmin || state.hasFullAccess)
                 ? null
                 : poleRow?['pole_key']?.toString(),
           );
-        } catch (_) {}
+        } catch (e) {
+          chapterAssignmentsError =
+              'Impossible de charger les demandes de chapitres (vérifiez que la migration SQL 20270109 a été exécutée) : $e';
+        }
       }
 
       if (!mounted) return;
@@ -150,6 +158,7 @@ class _ContributorsHomeScreenState
         _myIpInterventions = myInterventions;
         _dpfInterventions = dpfInterventions;
         _dpfChapterAssignments = dpfChapterAssignments;
+        _chapterAssignmentsError = chapterAssignmentsError;
         _isLoading = false;
       });
     } catch (e) {
@@ -194,9 +203,12 @@ class _ContributorsHomeScreenState
 
   String _homeRouteFor(StudentState state) {
     if (!_supabase.isAuthenticated) return '/welcome';
+    if (state.hasFullAccess || _supabase.isCreatorOrAdmin) {
+      return '/hub?view=disciplines';
+    }
     if (state.userRole.trim().toLowerCase() == 'parent') return '/parent';
     if (state.isIpAccount) return '/formation-ip';
-    return '/hub?view=disciplines';
+    return '/equipe-pedagogique';
   }
 
   @override
@@ -230,8 +242,15 @@ class _ContributorsHomeScreenState
         backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
         fallbackRoute: fallbackHomeRoute,
+        breadcrumbDark: true,
         breadcrumbs: [
-          EduBreadcrumbItem('Accueil EduPocket', route: fallbackHomeRoute),
+          const EduBreadcrumbItem('Accueil', route: '/welcome'),
+          if (isInspectorSupervision)
+            const EduBreadcrumbItem('Formation Continue (IP)',
+                route: '/formation-ip')
+          else
+            const EduBreadcrumbItem('Équipe pédagogique',
+                route: '/equipe-pedagogique'),
           EduBreadcrumbItem(spaceTitle),
         ],
         actions: [
@@ -946,7 +965,18 @@ class _ContributorsHomeScreenState
           ),
         ),
         const SizedBox(height: 8),
-        if (_dpfChapterAssignments.isEmpty)
+        if (_chapterAssignmentsError != null)
+          Card(
+            color: Colors.red.shade50,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Text(
+                _chapterAssignmentsError!,
+                style: TextStyle(color: Colors.red.shade900, fontSize: 12.8),
+              ),
+            ),
+          )
+        else if (_dpfChapterAssignments.isEmpty)
           const Card(
             child: Padding(
               padding: EdgeInsets.all(14),

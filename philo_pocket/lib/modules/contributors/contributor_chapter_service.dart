@@ -406,6 +406,12 @@ class _ContributorWorkspaceScreenState extends State<ContributorWorkspaceScreen>
         backgroundColor: Color(0xFF0F3D2E),
         foregroundColor: Colors.white,
         fallbackRoute: '/contributeurs',
+        breadcrumbDark: true,
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/welcome'),
+          EduBreadcrumbItem('Espace Contributeur', route: '/contributeurs'),
+          EduBreadcrumbItem('Mon Atelier Progression'),
+        ],
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
