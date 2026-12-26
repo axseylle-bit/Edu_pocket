@@ -13,7 +13,8 @@ class TeamAccessHubScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isAuthenticated = SupabaseService().isAuthenticated;
+    final supabase = SupabaseService();
+    final isAuthenticated = supabase.isAuthenticated;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -93,8 +94,20 @@ class TeamAccessHubScreen extends StatelessWidget {
                     Expanded(
                       child: FilledButton.icon(
                         key: const Key('team_hub_apply_dpf_button'),
-                        onPressed: () {
+                        onPressed: () async {
                           if (isAuthenticated) {
+                            final role = (await supabase.getCurrentUserRole())
+                                    ?.trim()
+                                    .toLowerCase() ??
+                                '';
+                            if (!context.mounted) return;
+                            if (supabase.isCreatorOrAdmin ||
+                                role == 'dpf_director' ||
+                                role == 'dpf_deputy' ||
+                                role == 'contributor') {
+                              context.go('/contributeurs');
+                              return;
+                            }
                             context.push('/demande-habilitation?role=dpf_director');
                           } else {
                             context.go(
@@ -118,8 +131,20 @@ class TeamAccessHubScreen extends StatelessWidget {
                     Expanded(
                       child: FilledButton.icon(
                         key: const Key('team_hub_apply_dpf_deputy_button'),
-                        onPressed: () {
+                        onPressed: () async {
                           if (isAuthenticated) {
+                            final role = (await supabase.getCurrentUserRole())
+                                    ?.trim()
+                                    .toLowerCase() ??
+                                '';
+                            if (!context.mounted) return;
+                            if (supabase.isCreatorOrAdmin ||
+                                role == 'dpf_director' ||
+                                role == 'dpf_deputy' ||
+                                role == 'contributor') {
+                              context.go('/contributeurs');
+                              return;
+                            }
                             context.push('/demande-habilitation?role=dpf_deputy');
                           } else {
                             context.go(
@@ -151,8 +176,20 @@ class TeamAccessHubScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 FilledButton.icon(
                   key: const Key('team_hub_apply_button'),
-                  onPressed: () {
+                  onPressed: () async {
                     if (isAuthenticated) {
+                      final role = (await supabase.getCurrentUserRole())
+                              ?.trim()
+                              .toLowerCase() ??
+                          '';
+                      if (!context.mounted) return;
+                      if (supabase.isCreatorOrAdmin ||
+                          role == 'dpf_director' ||
+                          role == 'dpf_deputy' ||
+                          role == 'contributor') {
+                        context.go('/contributeurs');
+                        return;
+                      }
                       context.push('/demande-habilitation?role=contributor');
                     } else {
                       context.go(

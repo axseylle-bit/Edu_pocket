@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
+import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import 'role_application_service.dart';
 
@@ -71,6 +72,18 @@ class _RoleApplicationFormScreenState
 
   Future<void> _loadExisting() async {
     try {
+      final supabase = SupabaseService();
+      final isAdmin = await supabase.fetchIsAdmin() || supabase.isCreatorOrAdmin;
+      final currentRole =
+          (await supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+      if (!mounted) return;
+      if (isAdmin ||
+          currentRole == 'dpf_director' ||
+          currentRole == 'dpf_deputy' ||
+          currentRole == 'contributor') {
+        context.go('/contributeurs');
+        return;
+      }
       final existing = await _service.fetchMyLatestApplication();
       if (!mounted) return;
       if (existing != null) {

@@ -397,6 +397,23 @@ class _AuthScreenState extends State<AuthScreen> {
     final targetRedirect = _safeRedirect;
 
     if (targetRedirect != null) {
+      if (targetRedirect.startsWith('/demande-habilitation')) {
+        final existingRole =
+            (await _supabase.getCurrentUserRole())?.trim().toLowerCase() ?? '';
+        if (_supabase.isCreatorOrAdmin ||
+            existingRole == 'dpf_director' ||
+            existingRole == 'dpf_deputy' ||
+            existingRole == 'contributor') {
+          if (!mounted) return;
+          context.go('/contributeurs');
+          return;
+        }
+        if (existingRole == 'ip_inspector' || existingRole == 'ip_learner') {
+          if (!mounted) return;
+          context.go('/formation-ip');
+          return;
+        }
+      }
       if (!_supabase.isCreatorOrAdmin && targetRedirect == '/formation-ip') {
         // Ne jamais écraser silencieusement un compte élève (même sans classe)
         // ni un compte existant lors d'une connexion vers la vitrine publique IP.

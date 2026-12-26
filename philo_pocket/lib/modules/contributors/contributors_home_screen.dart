@@ -197,6 +197,7 @@ class _ContributorsHomeScreenState
     );
     if (confirmed != true || !mounted) return;
     await _supabase.signOut();
+    ref.invalidate(studentProvider);
     if (!mounted) return;
     context.go('/welcome');
   }
