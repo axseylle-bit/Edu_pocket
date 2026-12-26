@@ -13,7 +13,12 @@ import 'ip_dpf_intervention_service.dart';
 /// recrutés par un Directeur Pédagogique de pôle (DPF) et aux **DPF**.
 /// Aucune inscription libre n'est possible depuis cet écran.
 class ContributorsHomeScreen extends ConsumerStatefulWidget {
-  const ContributorsHomeScreen({super.key});
+  final bool forceIpSupervision;
+
+  const ContributorsHomeScreen({
+    super.key,
+    this.forceIpSupervision = false,
+  });
 
   @override
   ConsumerState<ContributorsHomeScreen> createState() =>
@@ -185,7 +190,9 @@ class _ContributorsHomeScreenState
   Widget build(BuildContext context) {
     final studentState = ref.watch(studentProvider);
     final rawRole = studentState.adminPreviewRole ?? studentState.normalizedRole;
-    final isInspectorSupervision = rawRole == 'ip_inspector';
+    final isInspectorSupervision =
+        rawRole == 'ip_inspector' ||
+        (widget.forceIpSupervision && studentState.isIpInspector);
     final isAllowed = studentState.isContributor ||
         studentState.isDpfDirector ||
         studentState.hasFullAccess ||
@@ -480,6 +487,25 @@ class _ContributorsHomeScreenState
     );
   }
 
+  String _scopedCoursesRoute(Map<String, dynamic>? overview) {
+    final studentState = ref.read(studentProvider);
+    final raw = studentState.teacherDiscipline.trim().toLowerCase();
+    final scopedPole = overview?['scoped_pole_key']?.toString().trim().toLowerCase();
+    final discipline = raw.isNotEmpty && raw != 'philosophie'
+        ? raw
+        : (scopedPole != null && scopedPole.isNotEmpty ? scopedPole : 'philo');
+    final pole = scopedPole != null && scopedPole.isNotEmpty
+        ? scopedPole
+        : resolvePoleKeyForDiscipline(discipline);
+    return Uri(
+      path: '/cours',
+      queryParameters: {
+        'discipline': discipline,
+        'pole': pole,
+      },
+    ).toString();
+  }
+
   Widget _buildInspectorSupervisionView(BuildContext context) {
     final overview = _ipSupervisionOverview;
     final poles = (overview?['poles'] as List?)
@@ -541,9 +567,10 @@ class _ContributorsHomeScreenState
                   children: [
                     FilledButton.icon(
                       key: const Key('ip_supervision_open_courses_btn'),
-                      onPressed: () => context.push('/hub?view=disciplines'),
+                      onPressed: () =>
+                          context.push(_scopedCoursesRoute(overview)),
                       icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: const Text('Consulter tous les cours publiés'),
+                      label: const Text('Cours publiés (ma discipline)'),
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xFFD4AF37),
                         foregroundColor: const Color(0xFF0E1320),
@@ -610,53 +637,9 @@ class _ContributorsHomeScreenState
               _kpiChip('Brouillons', '${counts['draft'] ?? 0}', const Color(0xFF475569)),
             ],
           ),
-          const SizedBox(height: 20),
-          const Text(
-            'État des Pôles & Équipes DPF',
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 15.5,
-              color: AppColors.textDark,
-            ),
-          ),
-          const SizedBox(height: 10),
-          if (poles.isEmpty)
-            const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(
-                  'Aucun pôle DPF remonté pour le moment (vérifiez l’activation de la vue supervision dans Supabase).',
-                  style: TextStyle(color: AppColors.textMuted),
-                ),
-              ),
-            )
-          else
-            ...poles.map(
-              (p) => Card(
-                margin: const EdgeInsets.only(bottom: 10),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  side: const BorderSide(color: AppColors.border),
-                ),
-                child: ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFF0F3D2E),
-                    child: Icon(Icons.account_tree_rounded, color: Colors.white, size: 20),
-                  ),
-                  title: Text(
-                    p['label']?.toString() ?? p['pole_key']?.toString() ?? 'Pôle',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(
-                    'DPF : ${p['dpf_name'] ?? 'Non désigné'} · '
-                    '${p['active_contributors'] ?? 0} / ${p['max_contributors'] ?? 0} contributeurs actifs',
-                  ),
-                ),
-              ),
-            ),
           const SizedBox(height: 18),
           const Text(
-            'Dernières contributions DPF en cours',
+            'Dernières contributions en cours (ma discipline)',
             style: TextStyle(
               fontWeight: FontWeight.w800,
               fontSize: 15.5,

@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../contributors/ip_dpf_intervention_service.dart';
 import 'ip_inspector_studio_screen.dart';
 import 'ip_training_content_viewer_screen.dart';
 import 'ip_training_models.dart';
@@ -189,6 +190,19 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
     context.go('/welcome');
   }
 
+  String _coursesRouteForInspector(StudentState state) {
+    final raw = state.teacherDiscipline.trim().toLowerCase();
+    final discipline = raw.isEmpty || raw == 'philosophie' ? 'philo' : raw;
+    final pole = resolvePoleKeyForDiscipline(discipline);
+    return Uri(
+      path: '/cours',
+      queryParameters: {
+        'discipline': discipline,
+        'pole': pole,
+      },
+    ).toString();
+  }
+
   String? _externalHomeRouteFor(StudentState state) {
     if (!_service.isAuthenticated) return null;
     if (state.userRole.trim().toLowerCase() == 'parent') return '/parent';
@@ -316,11 +330,13 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                           ),
                           child: Text(
                             _service.isAuthenticated
-                                ? (_subscription.planRank >= 2
-                                    ? 'Abonnement actif : Confort IP'
-                                    : (_subscription.planRank == 1
-                                        ? 'Abonnement actif : Essentiel IP'
-                                        : 'Accès : Découverte IP'))
+                                ? (isInspectorOrAdmin
+                                    ? 'Inspecteur Pédagogique habilité'
+                                    : (_subscription.planRank >= 2
+                                        ? 'Abonnement actif : Confort IP'
+                                        : (_subscription.planRank == 1
+                                            ? 'Abonnement actif : Essentiel IP'
+                                            : 'Accès : Découverte IP')))
                                 : 'Mode vitrine public',
                             style: const TextStyle(
                               color: Colors.white,
@@ -362,7 +378,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                               side: const BorderSide(color: Colors.white70),
                             ),
                           ),
-                        ] else ...[
+                        ] else if (!isInspectorOrAdmin) ...[
                           FilledButton.icon(
                             onPressed: _openSubscriptions,
                             icon: const Icon(Icons.payments_rounded, size: 18),
@@ -397,7 +413,8 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                           ),
                           OutlinedButton.icon(
                             key: const Key('ip_inspector_dpf_supervision_button'),
-                            onPressed: () => context.push('/contributeurs'),
+                            onPressed: () =>
+                                context.push('/contributeurs?view=ip-supervision'),
                             icon: const Icon(Icons.visibility_rounded, size: 18),
                             label: const Text('Espace DPF (Supervision)'),
                             style: OutlinedButton.styleFrom(
@@ -407,9 +424,10 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                           ),
                           OutlinedButton.icon(
                             key: const Key('ip_inspector_all_courses_button'),
-                            onPressed: () => context.push('/hub?view=disciplines'),
+                            onPressed: () =>
+                                context.push(_coursesRouteForInspector(studentState)),
                             icon: const Icon(Icons.menu_book_rounded, size: 18),
-                            label: const Text('Cours publiés (Accès intégral)'),
+                            label: const Text('Cours publiés (ma discipline)'),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
                               side: const BorderSide(color: Colors.white70),

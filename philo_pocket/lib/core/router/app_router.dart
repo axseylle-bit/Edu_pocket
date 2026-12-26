@@ -157,6 +157,12 @@ String? resolveAuthorizedRoute({
     return '/parent';
   }
 
+  if (normalizedRole == 'ip_inspector' && !isCreatorOrAdmin) {
+    if (location == '/hub') {
+      return '/formation-ip';
+    }
+  }
+
   if (_adminOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin) return null;
     return '/hub?view=disciplines';
@@ -243,6 +249,9 @@ final GoRouter appRouter = GoRouter(
           if (cachedRole == 'parent' &&
               !_parentAllowedRoutes.contains(location)) {
             return '/parent';
+          }
+          if (cachedRole == 'ip_inspector' && location == '/hub') {
+            return '/formation-ip';
           }
         }
       }
@@ -432,7 +441,10 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/contributeurs',
-      builder: (context, state) => const ContributorsHomeScreen(),
+      builder: (context, state) => ContributorsHomeScreen(
+        forceIpSupervision:
+            state.uri.queryParameters['view'] == 'ip-supervision',
+      ),
     ),
     GoRoute(
       path: '/teacher-onboarding',
