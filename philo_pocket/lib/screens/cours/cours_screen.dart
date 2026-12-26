@@ -529,20 +529,24 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
           ],
 
           const SizedBox(height: 14),
-          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION (toujours accessible au Super Admin)
-          _buildSubscriptionBanner(context, isAdminView: hasFullAccess),
-          if (!hasFullAccess &&
-              _discipline == 'philo' &&
-              SocrateAccessPolicy.shouldShowSocrateNotice(studentState)) ...[
-            const SizedBox(height: 12),
-            SocrateAnnouncementCard(
-              hasPaidInscription:
-                  SocrateAccessPolicy.hasPaidSocrateInscription(
-                studentState.activePalierKeys,
+          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION (masquée pour Contributeurs, DPF et IP)
+          if (!studentState.isContributor &&
+              !studentState.isDpfDirector &&
+              !studentState.isIpInspector) ...[
+            _buildSubscriptionBanner(context, isAdminView: hasFullAccess),
+            if (!hasFullAccess &&
+                _discipline == 'philo' &&
+                SocrateAccessPolicy.shouldShowSocrateNotice(studentState)) ...[
+              const SizedBox(height: 12),
+              SocrateAnnouncementCard(
+                hasPaidInscription:
+                    SocrateAccessPolicy.hasPaidSocrateInscription(
+                  studentState.activePalierKeys,
+                ),
+                now: widget.referenceDate,
+                compact: true,
               ),
-              now: widget.referenceDate,
-              compact: true,
-            ),
+            ],
           ],
 
           const SizedBox(height: 14),

@@ -24,6 +24,7 @@ import '../../core/services/student_activity_trace_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/course_certification_card.dart';
+import '../../modules/contributors/contributor_chapter_service.dart';
 import '../../modules/contributors/ip_dpf_intervention_service.dart';
 import '../../modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
 import '../../core/services/security_service.dart';
@@ -133,11 +134,14 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
   final ScrollController _scrollController = ScrollController();
   bool _isRead = false;
   bool _isMarkingRead = false;
+  bool _checkingContributorLock = false;
+  bool _contributorChapterUnlocked = false;
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onCourseScroll);
+    _checkContributorChapterLock();
     SecurityService.enableSecureScreen(
       onScreenshot: () {
         if (!mounted) return;
@@ -154,6 +158,29 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       },
     );
     _checkIfRead();
+  }
+
+  Future<void> _checkContributorChapterLock() async {
+    final student = ref.read(studentProvider);
+    final isStrictContributor =
+        student.isContributor && !student.hasFullAccess && !student.isDpfDirector;
+    if (!isStrictContributor) return;
+    setState(() => _checkingContributorLock = true);
+    try {
+      final unlocked = await ContributorChapterService()
+          .isChapterUnlockedForMe(notionKey: widget.notion);
+      if (!mounted) return;
+      setState(() {
+        _contributorChapterUnlocked = unlocked;
+        _checkingContributorLock = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _contributorChapterUnlocked = false;
+        _checkingContributorLock = false;
+      });
+    }
   }
 
   @override
@@ -373,7 +400,74 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       EduBreadcrumbItem(widget.notion),
     ];
 
-    if (isPhiloRequest) {
+    final isStrictContributor =
+        student.isContributor && !student.hasFullAccess && !student.isDpfDirector;
+    if (isStrictContributor) {
+      if (_checkingContributorLock) {
+        return const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        );
+      }
+      if (!_contributorChapterUnlocked) {
+        return Scaffold(
+          appBar: EduAppBar(
+            fallbackRoute: '/contributeurs',
+            title: Text(
+              widget.notion,
+              style: const TextStyle(fontSize: 16, color: Colors.white),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            backgroundColor: const Color(0xFF0F3D2E),
+            foregroundColor: Colors.white,
+          ),
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.lock_outline_rounded,
+                      size: 56,
+                      color: Color(0xFF0F3D2E),
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Chapitre non encore ouvert par votre DPF',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Pour protéger la propriété intellectuelle et éviter les doublons entre contributeurs, seuls les chapitres attribués par votre DPF sont ouverts. Demandez son ouverture depuis votre Atelier Progression.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13.5, height: 1.45),
+                    ),
+                    const SizedBox(height: 20),
+                    FilledButton.icon(
+                      onPressed: () => context.go('/contributeurs'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF0F3D2E),
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.arrow_back_rounded),
+                      label: const Text('Retour à mon Atelier Progression'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+
+    if (isPhiloRequest && !isStrictContributor) {
       final socrateAccess = SocrateAccessPolicy.evaluatePhiloNotionAccess(
         student: student,
         niveau: niveau,

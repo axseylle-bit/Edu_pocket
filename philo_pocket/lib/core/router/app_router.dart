@@ -168,6 +168,12 @@ String? resolveAuthorizedRoute({
     }
   }
 
+  if (normalizedRole == 'contributor' && !isCreatorOrAdmin) {
+    if (location == '/hub' || location == '/cours' || location == '/philo-pocket') {
+      return '/contributeurs';
+    }
+  }
+
   if (_adminOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin) return null;
     return '/hub?view=disciplines';
@@ -270,6 +276,12 @@ final GoRouter appRouter = GoRouter(
           }
           if (cachedRole == 'ip_inspector' && location == '/hub') {
             return '/formation-ip';
+          }
+          if (cachedRole == 'contributor' &&
+              (location == '/hub' ||
+                  location == '/cours' ||
+                  location == '/philo-pocket')) {
+            return '/contributeurs';
           }
         }
       }

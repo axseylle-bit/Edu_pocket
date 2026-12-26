@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import 'contributor_chapter_service.dart';
 import 'dpf_team_screen.dart';
 import 'ip_dpf_intervention_service.dart';
 
@@ -29,6 +30,7 @@ class _ContributorsHomeScreenState
     extends ConsumerState<ContributorsHomeScreen> {
   final _supabase = SupabaseService();
   final _interventionService = IpDpfInterventionService();
+  final _chapterService = ContributorChapterService();
   bool _isLoading = true;
   String? _error;
   Map<String, dynamic>? _membership;
@@ -37,6 +39,7 @@ class _ContributorsHomeScreenState
   Map<String, dynamic>? _ipSupervisionOverview;
   List<Map<String, dynamic>> _myIpInterventions = const [];
   List<Map<String, dynamic>> _dpfInterventions = const [];
+  List<Map<String, dynamic>> _dpfChapterAssignments = const [];
 
   @override
   void initState() {
@@ -102,6 +105,7 @@ class _ContributorsHomeScreenState
       Map<String, dynamic>? ipOverview;
       List<Map<String, dynamic>> myInterventions = const [];
       List<Map<String, dynamic>> dpfInterventions = const [];
+      List<Map<String, dynamic>> dpfChapterAssignments = const [];
       final state = ref.read(studentProvider);
       if (state.isIpInspector) {
         try {
@@ -125,6 +129,14 @@ class _ContributorsHomeScreenState
                 : poleRow?['pole_key']?.toString(),
           );
         } catch (_) {}
+        try {
+          dpfChapterAssignments =
+              await _chapterService.fetchPoleAssignmentsForDpf(
+            poleKey: state.hasFullAccess
+                ? null
+                : poleRow?['pole_key']?.toString(),
+          );
+        } catch (_) {}
       }
 
       if (!mounted) return;
@@ -137,6 +149,7 @@ class _ContributorsHomeScreenState
         _ipSupervisionOverview = ipOverview;
         _myIpInterventions = myInterventions;
         _dpfInterventions = dpfInterventions;
+        _dpfChapterAssignments = dpfChapterAssignments;
         _isLoading = false;
       });
     } catch (e) {
@@ -428,64 +441,94 @@ class _ContributorsHomeScreenState
                           ),
                         ),
                       const SizedBox(height: 10),
-                      Card(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          side: const BorderSide(color: AppColors.border),
+                      if (!isDpfOrAdmin &&
+                          _membership != null &&
+                          _membership!['charter_accepted_at'] == null)
+                        ContributorCharterGateCard(
+                          cardCode: _membership!['contributor_card_code']
+                                  ?.toString() ??
+                              '',
+                          onAccepted: _loadData,
+                        )
+                      else
+                        Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: const BorderSide(color: AppColors.border),
+                          ),
+                          child: ListTile(
+                            leading: const CircleAvatar(
+                              backgroundColor: Color(0xFF001B2A),
+                              child: Icon(Icons.menu_book_rounded,
+                                  color: Color(0xFFFDE68A)),
+                            ),
+                            title: Text(
+                              studentState.hasFullAccess
+                                  ? 'Accéder au catalogue des cours élèves'
+                                  : (isDpfOrAdmin
+                                      ? 'Accéder aux cours de mon pôle / ma discipline'
+                                      : 'Mon Atelier Progression & Chapitres'),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            subtitle: Text(
+                              studentState.hasFullAccess
+                                  ? 'Accès global à tous les pôles et cours (Super Admin).'
+                                  : (isDpfOrAdmin
+                                      ? 'Consulter les cours de votre discipline (même cadenassés côté élèves) et gérer les Focus, Méthodes ou Analyses.'
+                                      : 'Consultez la progression IPN et demandez à votre DPF l’ouverture des chapitres sur lesquels vous souhaitez intervenir.'),
+                            ),
+                            trailing: const Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 15),
+                            onTap: () {
+                              if (studentState.hasFullAccess) {
+                                context.go('/hub?view=disciplines');
+                                return;
+                              }
+                              final poleKey = _directedPole?['pole_key']
+                                      ?.toString()
+                                      .trim()
+                                      .toLowerCase() ??
+                                  _membership?['pole_key']
+                                      ?.toString()
+                                      .trim()
+                                      .toLowerCase() ??
+                                  resolvePoleKeyForDiscipline(
+                                      studentState.teacherDiscipline);
+                              final rawDisc = studentState.teacherDiscipline
+                                  .trim()
+                                  .toLowerCase();
+                              final disc = rawDisc.isNotEmpty &&
+                                      rawDisc != 'philosophie'
+                                  ? rawDisc
+                                  : (poleKey.isNotEmpty ? poleKey : 'philo');
+
+                              if (!isDpfOrAdmin) {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => ContributorWorkspaceScreen(
+                                      poleKey:
+                                          poleKey.isNotEmpty ? poleKey : 'philo',
+                                      disciplineCode: disc,
+                                    ),
+                                  ),
+                                );
+                                return;
+                              }
+
+                              context.push(
+                                Uri(
+                                  path: '/cours',
+                                  queryParameters: {
+                                    'discipline': disc,
+                                    'pole': poleKey.isNotEmpty ? poleKey : disc,
+                                  },
+                                ).toString(),
+                              );
+                            },
+                          ),
                         ),
-                        child: ListTile(
-                          leading: const CircleAvatar(
-                            backgroundColor: Color(0xFF001B2A),
-                            child: Icon(Icons.menu_book_rounded,
-                                color: Color(0xFFFDE68A)),
-                          ),
-                          title: Text(
-                            studentState.hasFullAccess
-                                ? 'Accéder au catalogue des cours élèves'
-                                : 'Accéder aux cours de mon pôle / ma discipline',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Text(
-                            studentState.hasFullAccess
-                                ? 'Accès global à tous les pôles et cours (Super Admin).'
-                                : 'Consulter les cours de votre discipline (même cadenassés côté élèves) et gérer les Focus, Méthodes ou Analyses.',
-                          ),
-                          trailing:
-                              const Icon(Icons.arrow_forward_ios_rounded, size: 15),
-                          onTap: () {
-                            if (studentState.hasFullAccess) {
-                              context.go('/hub?view=disciplines');
-                              return;
-                            }
-                            final poleKey = _directedPole?['pole_key']
-                                    ?.toString()
-                                    .trim()
-                                    .toLowerCase() ??
-                                _membership?['pole_key']
-                                    ?.toString()
-                                    .trim()
-                                    .toLowerCase() ??
-                                resolvePoleKeyForDiscipline(
-                                    studentState.teacherDiscipline);
-                            final rawDisc = studentState.teacherDiscipline
-                                .trim()
-                                .toLowerCase();
-                            final disc = rawDisc.isNotEmpty &&
-                                    rawDisc != 'philosophie'
-                                ? rawDisc
-                                : (poleKey.isNotEmpty ? poleKey : 'philo');
-                            context.push(
-                              Uri(
-                                path: '/cours',
-                                queryParameters: {
-                                  'discipline': disc,
-                                  'pole': poleKey.isNotEmpty ? poleKey : disc,
-                                },
-                              ).toString(),
-                            );
-                          },
-                        ),
-                      ),
                       if (studentState.hasFullAccess ||
                           studentState.isDpfDirector) ...[
                         const SizedBox(height: 10),
@@ -513,6 +556,8 @@ class _ContributorsHomeScreenState
                             onTap: () => context.push('/editorial-queue'),
                           ),
                         ),
+                        const SizedBox(height: 16),
+                        _buildDpfChapterAssignmentsSection(context),
                         const SizedBox(height: 16),
                         _buildDpfInterventionsApprovalSection(context),
                       ],
@@ -797,6 +842,204 @@ class _ContributorsHomeScreenState
             }),
         ],
       ),
+    );
+  }
+
+  Future<void> _decideChapterAssignment(
+    String assignmentId,
+    String decision,
+  ) async {
+    try {
+      await _chapterService.decideAssignment(
+        assignmentId: assignmentId,
+        decision: decision,
+      );
+      if (!mounted) return;
+      final msg = decision == 'APPROVED'
+          ? 'Chapitre ouvert pour ce Contributeur.'
+          : (decision == 'COMPLETED'
+              ? 'Travail validé ! Le Contributeur peut désormais demander un nouveau chapitre.'
+              : 'Demande de chapitre refusée.');
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      await _loadData();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(backgroundColor: Colors.red, content: Text('Erreur : $e')),
+      );
+    }
+  }
+
+  Widget _buildDpfChapterAssignmentsSection(BuildContext context) {
+    final pendingCount = _dpfChapterAssignments
+        .where((e) => (e['status'] ?? '').toString() == 'REQUESTED')
+        .length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Affectations de chapitres — Qui travaille sur quoi ($pendingCount en attente)',
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 15.5,
+            color: AppColors.textDark,
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (_dpfChapterAssignments.isEmpty)
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(14),
+              child: Text(
+                'Aucune demande de chapitre pour le moment. Les Contributeurs choisissent leur niveau et chapitre depuis la progression IPN.',
+                style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+              ),
+            ),
+          )
+        else
+          ..._dpfChapterAssignments.map((item) {
+            final st = (item['status'] ?? 'REQUESTED').toString();
+            final id = item['id'].toString();
+            final conflictHolder = item['conflict_holder_name']?.toString();
+            final hasConflict =
+                conflictHolder != null && conflictHolder.trim().isNotEmpty;
+            final badgeColor = st == 'REQUESTED'
+                ? const Color(0xFFD97706)
+                : (st == 'APPROVED'
+                    ? const Color(0xFF0D223A)
+                    : (st == 'COMPLETED'
+                        ? const Color(0xFF0F3D2E)
+                        : const Color(0xFF64748B)));
+            final badgeLabel = st == 'REQUESTED'
+                ? 'Demande d’ouverture'
+                : (st == 'APPROVED'
+                    ? 'Ouvert (en cours)'
+                    : (st == 'COMPLETED' ? 'Validé' : 'Refusé'));
+
+            return Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(
+                  color: hasConflict
+                      ? const Color(0xFFD97706)
+                      : AppColors.border,
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${item['notion_key']} (${item['niveau']})',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14.5,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: badgeColor.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            badgeLabel,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: badgeColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Contributeur : ${item['contributor_name']} · Pôle : ${item['pole_key']}',
+                      style: const TextStyle(
+                        fontSize: 12.2,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                    if (hasConflict) ...[
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD97706).withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '⚠ Attention doublon : déjà attribué à $conflictHolder',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFFB45309),
+                          ),
+                        ),
+                      ),
+                    ],
+                    if (st == 'REQUESTED' || st == 'APPROVED') ...[
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          if (st == 'REQUESTED')
+                            FilledButton.icon(
+                              onPressed: () =>
+                                  _decideChapterAssignment(id, 'APPROVED'),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFF0F3D2E),
+                                foregroundColor: Colors.white,
+                              ),
+                              icon: const Icon(Icons.lock_open_rounded, size: 16),
+                              label: const Text('Ouvrir ce chapitre'),
+                            ),
+                          if (st == 'APPROVED')
+                            FilledButton.icon(
+                              onPressed: () =>
+                                  _decideChapterAssignment(id, 'COMPLETED'),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFF0F3D2E),
+                                foregroundColor: Colors.white,
+                              ),
+                              icon: const Icon(Icons.verified_rounded, size: 16),
+                              label: const Text('Marquer validé'),
+                            ),
+                          if (st == 'REQUESTED')
+                            OutlinedButton.icon(
+                              onPressed: () =>
+                                  _decideChapterAssignment(id, 'REJECTED'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: const Color(0xFFC1121F),
+                                side: const BorderSide(color: Color(0xFFC1121F)),
+                              ),
+                              icon: const Icon(Icons.close_rounded, size: 16),
+                              label: const Text('Refuser'),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }),
+      ],
     );
   }
 
