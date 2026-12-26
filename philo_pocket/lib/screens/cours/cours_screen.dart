@@ -460,7 +460,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                                     : _disciplineLabel(_discipline));
 
     final studentState = ref.watch(studentProvider);
-    final hasFullAccess = studentState.hasFullAccess;
+    final hasFullAccess = studentState.canInspectAllCourses;
 
     final backFallback = _discipline == 'philo'
         ? '/philo-pocket'

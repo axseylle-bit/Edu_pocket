@@ -27,6 +27,7 @@ class _ContributorsHomeScreenState
   Map<String, dynamic>? _membership;
   Map<String, dynamic>? _directedPole;
   int _activeInPole = 0;
+  Map<String, dynamic>? _ipSupervisionOverview;
 
   @override
   void initState() {
@@ -89,6 +90,20 @@ class _ContributorsHomeScreenState
         activeCount = (members as List).length;
       }
 
+      Map<String, dynamic>? ipOverview;
+      final state = ref.read(studentProvider);
+      if (state.isIpInspector) {
+        try {
+          final rpcRes =
+              await _supabase.client.rpc('ip_inspector_dpf_overview');
+          if (rpcRes is Map) {
+            ipOverview = Map<String, dynamic>.from(rpcRes);
+          }
+        } catch (_) {
+          // Fallback silencieux si la migration SQL n'est pas encore appliquée.
+        }
+      }
+
       if (!mounted) return;
       setState(() {
         _membership =
@@ -96,6 +111,7 @@ class _ContributorsHomeScreenState
         _directedPole =
             poleRow != null ? Map<String, dynamic>.from(poleRow) : null;
         _activeInPole = activeCount;
+        _ipSupervisionOverview = ipOverview;
         _isLoading = false;
       });
     } catch (e) {
@@ -148,19 +164,23 @@ class _ContributorsHomeScreenState
   @override
   Widget build(BuildContext context) {
     final studentState = ref.watch(studentProvider);
+    final rawRole = studentState.adminPreviewRole ?? studentState.normalizedRole;
+    final isInspectorSupervision = rawRole == 'ip_inspector';
     final isAllowed = studentState.isContributor ||
         studentState.isDpfDirector ||
-        studentState.hasFullAccess;
+        studentState.hasFullAccess ||
+        isInspectorSupervision;
     final isDpfOrAdmin =
         studentState.isDpfDirector || studentState.hasFullAccess;
-    final rawRole = studentState.adminPreviewRole ?? studentState.normalizedRole;
     final isDpfDeputy = rawRole == 'dpf_deputy';
     final isDpfPrincipal =
         rawRole == 'dpf_director' || (isDpfOrAdmin && !isDpfDeputy);
     final fallbackHomeRoute = _homeRouteFor(studentState);
-    final spaceTitle = isDpfPrincipal
-        ? 'Espace DPF Principal'
-        : (isDpfDeputy ? 'Espace DPF Adjoint' : 'Espace Contributeurs');
+    final spaceTitle = isInspectorSupervision
+        ? 'Supervision DPF (IP)'
+        : (isDpfPrincipal
+            ? 'Espace DPF Principal'
+            : (isDpfDeputy ? 'Espace DPF Adjoint' : 'Espace Contributeurs'));
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -262,7 +282,9 @@ class _ContributorsHomeScreenState
               )
             : _isLoading
                 ? const Center(child: CircularProgressIndicator())
-                : ListView(
+                : isInspectorSupervision
+                    ? _buildInspectorSupervisionView(context)
+                    : ListView(
                     padding: const EdgeInsets.all(18),
                     children: [
                       if (_error != null)
@@ -432,6 +454,246 @@ class _ContributorsHomeScreenState
                       ],
                     ],
                   ),
+      ),
+    );
+  }
+
+  Widget _buildInspectorSupervisionView(BuildContext context) {
+    final overview = _ipSupervisionOverview;
+    final poles = (overview?['poles'] as List?)
+            ?.map((e) => Map<String, dynamic>.from(e as Map))
+            .toList() ??
+        const <Map<String, dynamic>>[];
+    final counts = overview?['counts'] is Map
+        ? Map<String, dynamic>.from(overview!['counts'] as Map)
+        : const <String, dynamic>{};
+    final recent = (overview?['recent_contributions'] as List?)
+            ?.map((e) => Map<String, dynamic>.from(e as Map))
+            .toList() ??
+        const <Map<String, dynamic>>[];
+
+    return RefreshIndicator(
+      onRefresh: _loadData,
+      child: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF0D223A), Color(0xFF0F3D2E)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: const Color(0xFFD4AF37).withValues(alpha: 0.65),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _badge('MODE SUPERVISION · LECTURE SEULE'),
+                const SizedBox(height: 10),
+                const Text(
+                  'Supervision de l’Espace DPF & des Cours',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Suivez en toute transparence l’avancement des pôles DPF et consultez librement l’ensemble des cours déjà publiés, même lorsqu’ils sont cadenassés côté élèves.',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.85),
+                    fontSize: 12.8,
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    FilledButton.icon(
+                      key: const Key('ip_supervision_open_courses_btn'),
+                      onPressed: () => context.push('/hub?view=disciplines'),
+                      icon: const Icon(Icons.menu_book_rounded, size: 18),
+                      label: const Text('Consulter tous les cours publiés'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFFD4AF37),
+                        foregroundColor: const Color(0xFF0E1320),
+                      ),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => context.go('/formation-ip'),
+                      icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                      label: const Text('Retour Formation Continue (IP)'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white70),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'Avancement global des travaux DPF',
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 15.5,
+              color: AppColors.textDark,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _kpiChip('Total', '${counts['total'] ?? 0}', const Color(0xFF0D223A)),
+              _kpiChip('Publiés', '${counts['published'] ?? 0}', const Color(0xFF0F3D2E)),
+              _kpiChip('En relecture', '${counts['pending_review'] ?? 0}', const Color(0xFFD97706)),
+              _kpiChip('Brouillons', '${counts['draft'] ?? 0}', const Color(0xFF475569)),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'État des Pôles & Équipes DPF',
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 15.5,
+              color: AppColors.textDark,
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (poles.isEmpty)
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Aucun pôle DPF remonté pour le moment (vérifiez l’activation de la vue supervision dans Supabase).',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+              ),
+            )
+          else
+            ...poles.map(
+              (p) => Card(
+                margin: const EdgeInsets.only(bottom: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: Color(0xFF0F3D2E),
+                    child: Icon(Icons.account_tree_rounded, color: Colors.white, size: 20),
+                  ),
+                  title: Text(
+                    p['label']?.toString() ?? p['pole_key']?.toString() ?? 'Pôle',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    'DPF : ${p['dpf_name'] ?? 'Non désigné'} · '
+                    '${p['active_contributors'] ?? 0} / ${p['max_contributors'] ?? 0} contributeurs actifs',
+                  ),
+                ),
+              ),
+            ),
+          const SizedBox(height: 18),
+          const Text(
+            'Dernières contributions DPF en cours',
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 15.5,
+              color: AppColors.textDark,
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (recent.isEmpty)
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Aucune contribution DPF enregistrée pour le moment.',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+              ),
+            )
+          else
+            ...recent.map((c) {
+              final status = (c['status'] ?? 'brouillon').toString();
+              return Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                child: ListTile(
+                  title: Text(
+                    c['title']?.toString() ?? 'Contribution',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    '${c['discipline_code'] ?? ''} · ${c['contribution_type'] ?? ''} · Par ${c['author_name'] ?? 'Contributeur'}',
+                  ),
+                  trailing: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF0F3D2E).withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      status,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF0F3D2E),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }),
+        ],
+      ),
+    );
+  }
+
+  Widget _kpiChip(String label, String value, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
       ),
     );
   }

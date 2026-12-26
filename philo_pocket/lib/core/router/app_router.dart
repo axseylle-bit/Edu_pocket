@@ -163,12 +163,14 @@ String? resolveAuthorizedRoute({
   }
 
   if (_contributorOnlyRoutes.contains(location)) {
-    if (isCreatorOrAdmin || _teacherAuthorizedRoles.contains(normalizedRole)) {
+    if (isCreatorOrAdmin ||
+        _teacherAuthorizedRoles.contains(normalizedRole) ||
+        normalizedRole == 'ip_inspector') {
       return null;
     }
     if (normalizedRole == 'role_applicant') return '/en-attente-validation';
     if (normalizedRole == 'parent') return '/parent';
-    if (normalizedRole == 'ip_learner' || normalizedRole == 'ip_inspector') {
+    if (normalizedRole == 'ip_learner') {
       return '/formation-ip';
     }
     return '/hub?view=disciplines';

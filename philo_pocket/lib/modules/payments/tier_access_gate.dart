@@ -43,8 +43,8 @@ class TierAccessGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final studentState = ref.watch(studentProvider);
     final effectiveTier = studentState.effectiveTier;
-    final hasAccess =
-        studentState.hasFullAccess || effectiveTier.level >= minimumTier.level;
+    final hasAccess = studentState.canInspectAllCourses ||
+        effectiveTier.level >= minimumTier.level;
 
     if (hasAccess) {
       return child;

@@ -386,7 +386,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                               side: const BorderSide(color: Colors.white54),
                             ),
                           ),
-                        if (isInspectorOrAdmin)
+                        if (isInspectorOrAdmin) ...[
                           OutlinedButton.icon(
                             onPressed: _openStudio,
                             icon: const Icon(Icons.add_circle_outline_rounded,
@@ -397,6 +397,27 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                               side: const BorderSide(color: Color(0xFFFDE68A)),
                             ),
                           ),
+                          OutlinedButton.icon(
+                            key: const Key('ip_inspector_dpf_supervision_button'),
+                            onPressed: () => context.push('/contributeurs'),
+                            icon: const Icon(Icons.visibility_rounded, size: 18),
+                            label: const Text('Espace DPF (Supervision)'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white70),
+                            ),
+                          ),
+                          OutlinedButton.icon(
+                            key: const Key('ip_inspector_all_courses_button'),
+                            onPressed: () => context.push('/hub?view=disciplines'),
+                            icon: const Icon(Icons.menu_book_rounded, size: 18),
+                            label: const Text('Cours publiés (Accès intégral)'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: const BorderSide(color: Colors.white70),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ],

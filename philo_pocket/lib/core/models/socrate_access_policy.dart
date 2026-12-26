@@ -143,8 +143,8 @@ class SocrateAccessPolicy {
     final refDate = (now ?? DateTime.now()).toLocal();
     final currentMois = ProgrammeOfficiel.getPhilosophieMoisForDate(refDate);
 
-    // Super Admin (hors aperçu élève) et abonnés Platon/Aristote gardent un accès direct.
-    if (student.hasFullAccess ||
+    // Super Admin (hors aperçu élève), Inspecteur Pédagogique et abonnés Platon/Aristote gardent un accès direct.
+    if (student.canInspectAllCourses ||
         student.effectiveTierForDiscipline('philo').level >=
             SubscriptionTier.essentiel.level) {
       return SocrateCourseAccess(

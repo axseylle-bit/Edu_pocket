@@ -136,6 +136,11 @@ class StudentState {
           adminPreviewRole == 'ip_inspector' ||
           normalizedRole == 'ip_inspector');
 
+  /// Vrai pour Super Admin ou Inspecteur Pédagogique habilité :
+  /// permet de consulter l'ensemble des cours publiés (même cadenassés côté élèves)
+  /// et de superviser en lecture seule l'avancement des pôles DPF.
+  bool get canInspectAllCourses => hasFullAccess || isIpInspector;
+
   /// Tout compte rattaché à l'espace Formation Continue (IP).
   bool get isIpAccount => isIpLearner || (adminPreviewRole == 'ip_inspector') || normalizedRole == 'ip_inspector';
 
@@ -163,29 +168,28 @@ class StudentState {
           normalizedRole == 'dpf_director' ||
           normalizedRole == 'dpf_deputy');
 
-  /// Compatibilité interne : vrai pour `ip_learner` / `ip_inspector` lorsqu'il faut
+  /// Compatibilité interne : vrai pour `ip_learner` lorsqu'il faut
   /// bloquer l'accès aux cours élèves de la maison mère.
+  /// Les Inspecteurs Pédagogiques (`ip_inspector`) disposent d'un droit de
+  /// regard intégral sur les cours publiés.
   bool get isTeacherGuest =>
       !hasFullAccess &&
+      !isIpInspector &&
       (adminPreviewRole == 'ip_learner' ||
-          adminPreviewRole == 'ip_inspector' ||
-          (!isValidatedTeacher &&
-              (normalizedRole == 'ip_learner' ||
-                  normalizedRole == 'ip_inspector')));
+          (!isValidatedTeacher && normalizedRole == 'ip_learner'));
 
   /// Obsolète après suppression de l'auto-candidature libre.
   bool get isTeacherPending => false;
 
-  /// Compte enseignant/IP ou candidat non habilité à ouvrir les cours complets élèves.
+  /// Compte enseignant simple ou candidat non habilité à ouvrir les cours complets élèves.
   bool get isUnvalidatedTeacher =>
       !hasFullAccess &&
+      !isIpInspector &&
       (adminPreviewRole == 'ip_learner' ||
-          adminPreviewRole == 'ip_inspector' ||
           adminPreviewRole == 'role_applicant' ||
           (adminPreviewRole == null &&
               !isValidatedTeacher &&
               (normalizedRole == 'ip_learner' ||
-                  normalizedRole == 'ip_inspector' ||
                   normalizedRole == 'role_applicant')));
 
   /// Enseignant Contributeur ou DPF habilité pour le socle élèves.

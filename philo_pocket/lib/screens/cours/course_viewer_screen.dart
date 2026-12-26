@@ -602,7 +602,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
                 final userTier =
                     student.effectiveTierForDiscipline(widget.discipline);
-                final hasFullAccess = student.hasFullAccess;
+                final hasFullAccess = student.canInspectAllCourses;
                 final isConfort = hasFullAccess || userTier == SubscriptionTier.confort;
                 final isEssentiel = !hasFullAccess && userTier == SubscriptionTier.essentiel;
                 final isGratuit = !hasFullAccess && userTier == SubscriptionTier.gratuit;
@@ -996,7 +996,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           final tier = studentState
                               .effectiveTierForDiscipline(widget.discipline);
                           final canAccessTP =
-                              studentState.hasFullAccess || tier.canAccessTP;
+                              studentState.canInspectAllCourses || tier.canAccessTP;
                           final canAccessPhilosopherChat =
                               studentState.hasFullAccess ||
                                   tier.canAccessPhilosopherChat;
