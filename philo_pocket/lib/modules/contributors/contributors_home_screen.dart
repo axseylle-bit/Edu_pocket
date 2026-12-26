@@ -110,8 +110,7 @@ class _ContributorsHomeScreenState
       String? chapterAssignmentsError;
       final isAdmin = await _supabase.fetchIsAdmin() || _supabase.isCreatorOrAdmin;
       final state = ref.read(studentProvider);
-      final canManageDpf =
-          isAdmin || state.isDpfDirector || state.hasFullAccess || poleRow != null;
+      final canManageDpf = isAdmin || state.hasFullAccess || poleRow != null;
       if (state.isIpInspector || isAdmin) {
         try {
           final rpcRes =
@@ -224,10 +223,9 @@ class _ContributorsHomeScreenState
         studentState.hasFullAccess ||
         isInspectorSupervision;
     final isDpfOrAdmin =
-        studentState.isDpfDirector || studentState.hasFullAccess;
-    final isDpfDeputy = rawRole == 'dpf_deputy';
-    final isDpfPrincipal =
-        rawRole == 'dpf_director' || (isDpfOrAdmin && !isDpfDeputy);
+        studentState.hasFullAccess || _directedPole != null;
+    final isDpfDeputy = rawRole == 'dpf_deputy' && _directedPole != null;
+    final isDpfPrincipal = isDpfOrAdmin && !isDpfDeputy;
     final fallbackHomeRoute = _homeRouteFor(studentState);
     final spaceTitle = isInspectorSupervision
         ? 'Supervision DPF (IP)'
@@ -238,7 +236,13 @@ class _ContributorsHomeScreenState
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: EduAppBar(
-        title: Text(spaceTitle),
+        title: Text(
+          spaceTitle,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         centerTitle: true,
         backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
@@ -422,8 +426,7 @@ class _ContributorsHomeScreenState
                         ),
                       ),
                       const SizedBox(height: 16),
-                      if ((studentState.hasFullAccess ||
-                              studentState.isDpfDirector) &&
+                      if (isDpfOrAdmin &&
                           _dpfChapterAssignments.any(
                               (e) => e['status']?.toString() == 'REQUESTED')) ...[
                         _buildDpfChapterAssignmentsSection(context),
@@ -556,8 +559,7 @@ class _ContributorsHomeScreenState
                             },
                           ),
                         ),
-                      if (studentState.hasFullAccess ||
-                          studentState.isDpfDirector) ...[
+                      if (isDpfOrAdmin) ...[
                         const SizedBox(height: 10),
                         Card(
                           shape: RoundedRectangleBorder(
