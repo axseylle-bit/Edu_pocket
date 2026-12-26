@@ -114,8 +114,7 @@ BEGIN
         UPDATE public.utilisateurs u
            SET role = 'superadmin',
                is_admin = true,
-               is_validated_teacher = true,
-               abonne = true
+               is_validated_teacher = true
          WHERE u.id = ANY(v_admin_ids);
 
         DELETE FROM public.role_applications
