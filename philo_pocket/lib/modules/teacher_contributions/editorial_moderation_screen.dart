@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/student_provider.dart';
@@ -154,6 +154,7 @@ class _EditorialModerationScreenState
     final canModerate = student.isAdmin || student.isDpfDirector;
     final bypassForTest =
         widget.initialContributions != null || widget.initialApplications != null;
+    final showLegacyApplicationsTab = widget.initialApplications != null;
 
     return Scaffold(
       backgroundColor: TeacherOnboardingPalette.background,
@@ -162,43 +163,53 @@ class _EditorialModerationScreenState
         foregroundColor: Colors.white,
         fallbackRoute: '/contributeurs',
         title: Text(
-          'File éditoriale & Enseignants',
+          showLegacyApplicationsTab
+              ? 'File éditoriale & Enseignants'
+              : 'File de relecture éditoriale',
           style: TeacherOnboardingPalette.titleStyle(
             size: 16,
             color: Colors.white,
           ),
         ),
-        bottom: TabBar(
-          controller: _tabController,
-          indicatorColor: TeacherOnboardingPalette.gold,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white70,
-          tabs: const [
-            Tab(icon: Icon(Icons.badge_outlined), text: 'Dossiers Enseignants'),
-            Tab(icon: Icon(Icons.auto_stories_outlined), text: 'Modules à relire'),
-          ],
-        ),
+        bottom: showLegacyApplicationsTab
+            ? TabBar(
+                controller: _tabController,
+                indicatorColor: TeacherOnboardingPalette.gold,
+                labelColor: Colors.white,
+                unselectedLabelColor: Colors.white70,
+                tabs: const [
+                  Tab(
+                      icon: Icon(Icons.badge_outlined),
+                      text: 'Dossiers Enseignants'),
+                  Tab(
+                      icon: Icon(Icons.auto_stories_outlined),
+                      text: 'Modules à relire'),
+                ],
+              )
+            : null,
       ),
       body: !canModerate && !bypassForTest
           ? const Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Accès réservé au Super Admin EduPocket.',
+                  'Accès réservé aux DPF, DPF Adjoints et Super Admins.',
                   textAlign: TextAlign.center,
                 ),
               ),
             )
-          : TabBarView(
-              controller: _tabController,
-              children: [
-                TeacherValidationAdminScreen(
-                  embedded: true,
-                  initialApplications: widget.initialApplications,
-                ),
-                _buildContributionsQueueTab(),
-              ],
-            ),
+          : (showLegacyApplicationsTab
+              ? TabBarView(
+                  controller: _tabController,
+                  children: [
+                    TeacherValidationAdminScreen(
+                      embedded: true,
+                      initialApplications: widget.initialApplications,
+                    ),
+                    _buildContributionsQueueTab(),
+                  ],
+                )
+              : _buildContributionsQueueTab()),
     );
   }
 
