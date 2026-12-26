@@ -7,6 +7,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import 'dpf_team_screen.dart';
+import 'ip_dpf_intervention_service.dart';
 
 /// Espace fermé réservé exclusivement aux **Enseignants Contributeurs**
 /// recrutés par un Directeur Pédagogique de pôle (DPF) et aux **DPF**.
@@ -22,12 +23,15 @@ class ContributorsHomeScreen extends ConsumerStatefulWidget {
 class _ContributorsHomeScreenState
     extends ConsumerState<ContributorsHomeScreen> {
   final _supabase = SupabaseService();
+  final _interventionService = IpDpfInterventionService();
   bool _isLoading = true;
   String? _error;
   Map<String, dynamic>? _membership;
   Map<String, dynamic>? _directedPole;
   int _activeInPole = 0;
   Map<String, dynamic>? _ipSupervisionOverview;
+  List<Map<String, dynamic>> _myIpInterventions = const [];
+  List<Map<String, dynamic>> _dpfInterventions = const [];
 
   @override
   void initState() {
@@ -91,6 +95,8 @@ class _ContributorsHomeScreenState
       }
 
       Map<String, dynamic>? ipOverview;
+      List<Map<String, dynamic>> myInterventions = const [];
+      List<Map<String, dynamic>> dpfInterventions = const [];
       final state = ref.read(studentProvider);
       if (state.isIpInspector) {
         try {
@@ -102,6 +108,18 @@ class _ContributorsHomeScreenState
         } catch (_) {
           // Fallback silencieux si la migration SQL n'est pas encore appliquée.
         }
+        try {
+          myInterventions = await _interventionService.fetchMyInterventions();
+        } catch (_) {}
+      }
+      if (state.isDpfDirector || state.hasFullAccess) {
+        try {
+          dpfInterventions = await _interventionService.fetchForDpfPole(
+            poleKey: state.hasFullAccess
+                ? null
+                : poleRow?['pole_key']?.toString(),
+          );
+        } catch (_) {}
       }
 
       if (!mounted) return;
@@ -112,6 +130,8 @@ class _ContributorsHomeScreenState
             poleRow != null ? Map<String, dynamic>.from(poleRow) : null;
         _activeInPole = activeCount;
         _ipSupervisionOverview = ipOverview;
+        _myIpInterventions = myInterventions;
+        _dpfInterventions = dpfInterventions;
         _isLoading = false;
       });
     } catch (e) {
@@ -451,6 +471,8 @@ class _ContributorsHomeScreenState
                             onTap: () => context.push('/editorial-queue'),
                           ),
                         ),
+                        const SizedBox(height: 16),
+                        _buildDpfInterventionsApprovalSection(context),
                       ],
                     ],
                   ),
@@ -525,6 +547,31 @@ class _ContributorsHomeScreenState
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xFFD4AF37),
                         foregroundColor: const Color(0xFF0E1320),
+                      ),
+                    ),
+                    FilledButton.icon(
+                      key: const Key('ip_supervision_propose_btn'),
+                      onPressed: () async {
+                        final ok = await showIpInterventionDialog(
+                          context,
+                          availablePoles: poles,
+                        );
+                        if (ok && context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Proposition envoyée au DPF / DPF Adjoint pour approbation.',
+                              ),
+                            ),
+                          );
+                          await _loadData();
+                        }
+                      },
+                      icon: const Icon(Icons.rate_review_outlined, size: 18),
+                      label: const Text('Proposer une intervention (DPF)'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: const Color(0xFF0D223A),
                       ),
                     ),
                     OutlinedButton.icon(
@@ -660,8 +707,242 @@ class _ContributorsHomeScreenState
                 ),
               );
             }),
+          const SizedBox(height: 18),
+          const Text(
+            'Mes interventions proposées aux DPF',
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 15.5,
+              color: AppColors.textDark,
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (_myIpInterventions.isEmpty)
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Vous n’avez pas encore soumis d’intervention. Toute proposition est soumise à l’approbation du DPF ou du DPF Adjoint du pôle.',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+              ),
+            )
+          else
+            ..._myIpInterventions.map((item) {
+              final st = (item['status'] ?? 'PENDING').toString().toUpperCase();
+              final statusLabel = st == 'APPROVED'
+                  ? 'Approuvée par le DPF'
+                  : (st == 'REJECTED' ? 'Non retenue' : 'En attente DPF');
+              final statusColor = st == 'APPROVED'
+                  ? const Color(0xFF0F3D2E)
+                  : (st == 'REJECTED'
+                      ? const Color(0xFFC1121F)
+                      : const Color(0xFFD97706));
+              return Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: const BorderSide(color: AppColors.border),
+                ),
+                child: ListTile(
+                  title: Text(
+                    item['title']?.toString() ?? 'Proposition IP',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    'Pôle : ${item['pole_key']}'
+                    '${(item['notion_key'] ?? '').toString().isNotEmpty ? ' · Cours : ${item['notion_key']}' : ''}'
+                    '${(item['review_note'] ?? '').toString().isNotEmpty ? '\nRetour DPF : ${item['review_note']}' : ''}',
+                  ),
+                  trailing: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: statusColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      statusLabel,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: statusColor,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }),
         ],
       ),
+    );
+  }
+
+  Future<void> _decideIpIntervention(
+    String interventionId,
+    String decision,
+  ) async {
+    try {
+      await _interventionService.reviewIntervention(
+        interventionId: interventionId,
+        decision: decision,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            decision == 'APPROVED'
+                ? 'Intervention d’Inspecteur approuvée.'
+                : 'Intervention d’Inspecteur refusée.',
+          ),
+        ),
+      );
+      await _loadData();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.red,
+          content: Text('Erreur lors de la décision : $e'),
+        ),
+      );
+    }
+  }
+
+  Widget _buildDpfInterventionsApprovalSection(BuildContext context) {
+    final pendingCount = _dpfInterventions
+        .where((e) => (e['status'] ?? '').toString().toUpperCase() == 'PENDING')
+        .length;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Interventions d’Inspecteurs à approuver ($pendingCount)',
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 15.5,
+            color: AppColors.textDark,
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (_dpfInterventions.isEmpty)
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(14),
+              child: Text(
+                'Aucune proposition d’Inspecteur Pédagogique pour votre pôle pour le moment.',
+                style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+              ),
+            ),
+          )
+        else
+          ..._dpfInterventions.map((item) {
+            final st = (item['status'] ?? 'PENDING').toString().toUpperCase();
+            final isPending = st == 'PENDING';
+            final id = item['id'].toString();
+            return Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: const BorderSide(color: AppColors.border),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            item['title']?.toString() ?? 'Intervention IP',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14.5,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: (isPending
+                                    ? const Color(0xFFD97706)
+                                    : (st == 'APPROVED'
+                                        ? const Color(0xFF0F3D2E)
+                                        : const Color(0xFFC1121F)))
+                                .withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            isPending
+                                ? 'En attente'
+                                : (st == 'APPROVED' ? 'Approuvée' : 'Refusée'),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: isPending
+                                  ? const Color(0xFFD97706)
+                                  : (st == 'APPROVED'
+                                      ? const Color(0xFF0F3D2E)
+                                      : const Color(0xFFC1121F)),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Par ${item['inspector_name'] ?? 'Inspecteur Pédagogique'} · Pôle : ${item['pole_key']}'
+                      '${(item['notion_key'] ?? '').toString().isNotEmpty ? ' · Cours : ${item['notion_key']}' : ''}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      item['content']?.toString() ?? '',
+                      style: const TextStyle(fontSize: 13.2, height: 1.4),
+                    ),
+                    if (isPending) ...[
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 8,
+                        children: [
+                          FilledButton.icon(
+                            onPressed: () =>
+                                _decideIpIntervention(id, 'APPROVED'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFF0F3D2E),
+                              foregroundColor: Colors.white,
+                            ),
+                            icon: const Icon(Icons.check_rounded, size: 17),
+                            label: const Text('Approuver'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: () =>
+                                _decideIpIntervention(id, 'REJECTED'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: const Color(0xFFC1121F),
+                              side: const BorderSide(color: Color(0xFFC1121F)),
+                            ),
+                            icon: const Icon(Icons.close_rounded, size: 17),
+                            label: const Text('Refuser'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }),
+      ],
     );
   }
 

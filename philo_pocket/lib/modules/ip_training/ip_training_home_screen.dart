@@ -386,7 +386,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                               side: const BorderSide(color: Colors.white54),
                             ),
                           ),
-                        if (isInspectorOrAdmin) ...[
+                        if (_service.isAuthenticated && isInspectorOrAdmin) ...[
                           OutlinedButton.icon(
                             onPressed: _openStudio,
                             icon: const Icon(Icons.add_circle_outline_rounded,

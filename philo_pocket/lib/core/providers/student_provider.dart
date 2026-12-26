@@ -136,10 +136,10 @@ class StudentState {
           adminPreviewRole == 'ip_inspector' ||
           normalizedRole == 'ip_inspector');
 
-  /// Vrai pour Super Admin ou Inspecteur Pédagogique habilité :
-  /// permet de consulter l'ensemble des cours publiés (même cadenassés côté élèves)
-  /// et de superviser en lecture seule l'avancement des pôles DPF.
-  bool get canInspectAllCourses => hasFullAccess || isIpInspector;
+  /// Vrai pour Super Admin, Inspecteur Pédagogique ou DPF (Principal / Adjoint) :
+  /// permet de consulter l'ensemble des cours publiés (même cadenassés côté élèves).
+  bool get canInspectAllCourses =>
+      hasFullAccess || isIpInspector || isDpfDirector;
 
   /// Tout compte rattaché à l'espace Formation Continue (IP).
   bool get isIpAccount => isIpLearner || (adminPreviewRole == 'ip_inspector') || normalizedRole == 'ip_inspector';

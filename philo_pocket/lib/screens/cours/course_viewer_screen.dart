@@ -24,6 +24,7 @@ import '../../core/services/student_activity_trace_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/course_certification_card.dart';
+import '../../modules/contributors/ip_dpf_intervention_service.dart';
 import '../../modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
 import '../../core/services/security_service.dart';
 
@@ -736,12 +737,17 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       ],
 
                       // Éclairages modulaires des enseignants certifiés (Focus, Méthode, Analyse de texte)
-                      if (!isPlaceholder)
+                      if (!isPlaceholder) ...[
                         CourseTeacherContributionsSection(
                           disciplineCode: discipline,
                           notionKey: widget.notion,
                           defaultClassLevel: widget.niveau,
                         ),
+                        CourseIpInterventionsSection(
+                          disciplineCode: discipline,
+                          notionKey: widget.notion,
+                        ),
+                      ],
 
                       // Cartouche officiel de certification didactique
                       const CourseCertificationCard(),
