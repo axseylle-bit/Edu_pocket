@@ -314,6 +314,11 @@ class _AdminRoleApplicationsScreenState
                 runSpacing: 4,
                 children: [
                   Text('Pôle / Discipline : ${a['pole_or_discipline'] ?? '-'}'),
+                  if ((a['matricule']?.toString() ?? '').isNotEmpty)
+                    Text(
+                      'Matricule : ${a['matricule']}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                   if ((a['whatsapp_phone']?.toString() ?? '').isNotEmpty)
                     Text('WhatsApp : ${a['whatsapp_phone']}'),
                   if ((a['institution_name']?.toString() ?? '').isNotEmpty)

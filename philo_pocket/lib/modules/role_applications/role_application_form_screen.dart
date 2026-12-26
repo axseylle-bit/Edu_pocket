@@ -13,7 +13,12 @@ import 'role_application_service.dart';
 /// `dpf_director`, `ip_inspector`). Le compte reste sans privilège jusqu'à
 /// validation explicite par le supérieur hiérarchique.
 class RoleApplicationFormScreen extends ConsumerStatefulWidget {
-  const RoleApplicationFormScreen({super.key});
+  final String initialRole;
+
+  const RoleApplicationFormScreen({
+    super.key,
+    this.initialRole = 'contributor',
+  });
 
   @override
   ConsumerState<RoleApplicationFormScreen> createState() =>
@@ -24,12 +29,13 @@ class _RoleApplicationFormScreenState
     extends ConsumerState<RoleApplicationFormScreen> {
   final _service = RoleApplicationService();
   final _nameCtrl = TextEditingController();
+  final _matriculeCtrl = TextEditingController();
   final _phoneCtrl = TextEditingController();
   final _schoolCtrl = TextEditingController();
   final _cityCtrl = TextEditingController();
   final _motivationCtrl = TextEditingController();
 
-  String _requestedRole = 'contributor';
+  late String _requestedRole;
   String _poleOrDiscipline = 'philo';
   Uint8List? _proofBytes;
   String? _proofFileName;
@@ -38,15 +44,21 @@ class _RoleApplicationFormScreenState
   bool _isSubmitting = false;
   String? _error;
 
+  bool get _isDpfApplication => _requestedRole == 'dpf_director';
+
   @override
   void initState() {
     super.initState();
+    _requestedRole = widget.initialRole == 'dpf_director'
+        ? 'dpf_director'
+        : 'contributor';
     _loadExisting();
   }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
+    _matriculeCtrl.dispose();
     _phoneCtrl.dispose();
     _schoolCtrl.dispose();
     _cityCtrl.dispose();
@@ -64,11 +76,19 @@ class _RoleApplicationFormScreenState
           return;
         }
         setState(() {
-          _requestedRole = existing.requestedRole;
+          if (widget.initialRole == 'dpf_director' ||
+              widget.initialRole == 'contributor') {
+            _requestedRole = widget.initialRole;
+          } else {
+            _requestedRole = existing.requestedRole == 'dpf_director'
+                ? 'dpf_director'
+                : 'contributor';
+          }
           _poleOrDiscipline = existing.poleOrDiscipline.isNotEmpty
               ? existing.poleOrDiscipline
               : 'philo';
           _nameCtrl.text = existing.fullName;
+          _matriculeCtrl.text = existing.matricule;
           _phoneCtrl.text = existing.whatsappPhone;
           _schoolCtrl.text = existing.institutionName;
           _cityCtrl.text = existing.city;
@@ -124,6 +144,13 @@ class _RoleApplicationFormScreenState
       setState(() => _error = 'Veuillez saisir votre nom et prénom complets.');
       return;
     }
+    if (_isDpfApplication && _matriculeCtrl.text.trim().length < 3) {
+      setState(
+        () => _error =
+            'Le numéro de matricule est obligatoire pour une candidature DPF.',
+      );
+      return;
+    }
     if (_phoneCtrl.text.trim().length < 8) {
       setState(() => _error = 'Veuillez saisir votre numéro WhatsApp actif.');
       return;
@@ -150,6 +177,7 @@ class _RoleApplicationFormScreenState
         city: _cityCtrl.text,
         motivation: _motivationCtrl.text,
         proofPath: proofPath,
+        matricule: _isDpfApplication ? _matriculeCtrl.text : '',
       );
       await ref.read(studentProvider.notifier).loadStudentData();
       if (!mounted) return;
@@ -172,10 +200,12 @@ class _RoleApplicationFormScreenState
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
-      appBar: const EduAppBar(
-        title: Text('Candidature Contributeur'),
+      appBar: EduAppBar(
+        title: Text(
+          _isDpfApplication ? 'Candidature DPF' : 'Candidature Contributeur',
+        ),
         centerTitle: true,
-        backgroundColor: Color(0xFF001B2A),
+        backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
         fallbackRoute: '/equipe-pedagogique',
       ),
@@ -191,27 +221,39 @@ class _RoleApplicationFormScreenState
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0F3D2E).withValues(alpha: 0.08),
+                          color: (_isDpfApplication
+                                  ? const Color(0xFF001B2A)
+                                  : const Color(0xFF0F3D2E))
+                              .withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppColors.primary.withValues(alpha: 0.35),
+                            color: (_isDpfApplication
+                                    ? const Color(0xFF001B2A)
+                                    : AppColors.primary)
+                                .withValues(alpha: 0.35),
                           ),
                         ),
-                        child: const Column(
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Candidature Enseignant Contributeur',
+                              _isDpfApplication
+                                  ? 'Candidature Directeur de Pôle et de Filière (DPF)'
+                                  : 'Candidature Enseignant Contributeur',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.primary,
+                                color: _isDpfApplication
+                                    ? const Color(0xFF001B2A)
+                                    : AppColors.primary,
                               ),
                             ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              'Votre demande est transmise au DPF de votre pôle pour validation dans la limite du quota.',
-                              style: TextStyle(
+                              _isDpfApplication
+                                  ? 'Votre candidature DPF est transmise directement au Super Admin EduPocket pour validation (numéro de matricule obligatoire).'
+                                  : 'Votre demande est transmise au DPF de votre pôle pour validation dans la limite du quota (accès limité à votre matière).',
+                              style: const TextStyle(
                                 fontSize: 12.5,
                                 color: AppColors.textDark,
                                 height: 1.35,
@@ -223,9 +265,11 @@ class _RoleApplicationFormScreenState
                       const SizedBox(height: 14),
                       DropdownButtonFormField<String>(
                         initialValue: effectiveScope,
-                        decoration: const InputDecoration(
-                          labelText: 'Pôle pédagogique / Filière *',
-                          border: OutlineInputBorder(),
+                        decoration: InputDecoration(
+                          labelText: _isDpfApplication
+                              ? 'Pôle pédagogique / Filière à diriger *'
+                              : 'Matière / Discipline de contribution *',
+                          border: const OutlineInputBorder(),
                           filled: true,
                           fillColor: Colors.white,
                         ),
@@ -253,6 +297,20 @@ class _RoleApplicationFormScreenState
                           fillColor: Colors.white,
                         ),
                       ),
+                      if (_isDpfApplication) ...[
+                        const SizedBox(height: 12),
+                        TextField(
+                          key: const Key('role_app_matricule_field'),
+                          controller: _matriculeCtrl,
+                          decoration: const InputDecoration(
+                            labelText: 'Numéro de matricule *',
+                            hintText: 'Ex. 123456-A (obligatoire pour DPF)',
+                            border: OutlineInputBorder(),
+                            filled: true,
+                            fillColor: Colors.white,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 12),
                       TextField(
                         controller: _phoneCtrl,

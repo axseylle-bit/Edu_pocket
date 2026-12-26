@@ -211,26 +211,234 @@ class StudentState {
 
   bool get canContributeToCourse => isContributor;
 
-  /// Indique si l'Enseignant Contributeur validé peut ouvrir les outils/progressions
-  /// liés à une discipline donnée.
+  static const Map<String, Set<String>> _poleDisciplineGroups = {
+    'science': {'science', 'maths', 'pc', 'svt'},
+    'litterature': {
+      'litterature',
+      'francais',
+      'langues',
+      'anglais',
+      'espagnol',
+      'allemand',
+      'chinois',
+      'arabe',
+      'fang',
+      'punu',
+      'myene',
+    },
+    'economie': {
+      'economie',
+      'eco_shs',
+      'hg',
+      'histoire_geo',
+      'ses',
+      'eco_familiale',
+    },
+    'arts_sport': {
+      'arts_sport',
+      'arts_eps',
+      'eps',
+      'arts_plastiques',
+      'musique',
+      'theatre',
+    },
+    'philo': {'philo'},
+    'technique_pro': {
+      'technique',
+      'technique_pro',
+      'f1',
+      'f2',
+      'f3',
+      'f4',
+      'g1',
+      'g2',
+      'g3',
+      'si',
+      'bac_si',
+      'sti',
+      'sti_f1',
+      'sti_f1c',
+      'sti_f1d',
+      'sti_f2',
+      'sti_f3',
+      'sti_f4',
+      'sti_aec',
+      'sti_ere',
+      'sti_mi',
+      'stt',
+      'stt_aca',
+      'stt_cg',
+      'stt_acc',
+      'stmg',
+      'stmg_merca',
+      'stmg_rhc',
+      'stmg_gsi',
+      'stmg_cfe',
+      'stl',
+      'stl_biotech',
+      'stl_spcl',
+      'stl_bgb',
+      'stl_clpi',
+      'ti',
+      'tga',
+      'tcg',
+      'mva',
+      'mvi',
+      'isec',
+      'meh',
+      'mei',
+      'cqa',
+      'c-bat',
+      'p-bat',
+      'pl-bat',
+      'mis',
+      'ct-btp',
+      'cb-tp',
+      'sb',
+      'mt',
+      'malu',
+      'croc',
+      'maec',
+      'mef',
+      'pv',
+      'pa',
+      'biomedical',
+      'info_indus',
+      'bois',
+      'maintenance',
+      'transit',
+      'bt',
+      'bt_fc',
+      'bt_mmd',
+      'bpb',
+      'bpb_banque',
+      'denc',
+      'denc_cab_cgi',
+      'bep',
+      'bep_industriel',
+      'bep_tertiaire',
+      'cap',
+      'cap_industriel',
+      'cap_tertiaire',
+      'cet',
+    },
+  };
+
+  /// Pôles transversaux où une discipline générale est également enseignée
+  /// (ex. Mathématiques en Sciences, en Économie/SHS et en Technique & Pro ;
+  /// Français/Langues/Philo/PC/SVT/HG/Éco/EPS en Technique & Pro).
+  static const Map<String, Set<String>> _crossPoleAccessForDpfPole = {
+    'science': {'technique_pro', 'economie'},
+    'litterature': {'technique_pro'},
+    'economie': {'technique_pro'},
+    'arts_sport': {'technique_pro'},
+    'philo': {'technique_pro'},
+    'technique_pro': {
+      'science',
+      'litterature',
+      'economie',
+      'arts_sport',
+      'philo',
+    },
+  };
+
+  static String _canonicalDisciplineKey(String raw) {
+    final s = raw.trim().toLowerCase();
+    if (s.isEmpty) return '';
+    if (s.contains('philo')) return 'philo';
+    if (s.contains('math')) return 'maths';
+    if (s == 'pc' || s.contains('phys') || s.contains('chim')) return 'pc';
+    if (s.contains('svt') || s.contains('sciences de la vie')) return 'svt';
+    if (s == 'science' || s.contains('pôle sciences') || s == 'sciences') {
+      return 'science';
+    }
+    if (s.contains('fran')) return 'francais';
+    if (s.contains('litt')) return 'litterature';
+    if (s.contains('langue')) return 'langues';
+    if (s.contains('angl')) return 'anglais';
+    if (s.contains('espagn')) return 'espagnol';
+    if (s.contains('allem')) return 'allemand';
+    if (s.contains('chin')) return 'chinois';
+    if (s.contains('arab')) return 'arabe';
+    if (s == 'hg' || s.contains('hist') || s.contains('géo') || s.contains('geo')) {
+      return 'histoire_geo';
+    }
+    if (s == 'eco_shs' || s == 'economie' || s.contains('éco') || s.contains('eco')) {
+      if (s.contains('famil')) return 'eco_familiale';
+      return s == 'ses' ? 'ses' : 'economie';
+    }
+    if (s == 'arts_eps' || s == 'arts_sport' || s.contains('arts')) {
+      return s.contains('plast') ? 'arts_plastiques' : 'arts_sport';
+    }
+    if (s.contains('technique') || s.startsWith('sti') || s.startsWith('stl') || s.startsWith('stmg') || s.startsWith('stt')) {
+      return _poleDisciplineGroups['technique_pro']!.contains(s)
+          ? s
+          : 'technique_pro';
+    }
+    return s;
+  }
+
+  static Set<String> _polesContaining(String canonicalKey) {
+    if (canonicalKey.isEmpty) return const {};
+    final matched = <String>{};
+    for (final entry in _poleDisciplineGroups.entries) {
+      if (entry.key == canonicalKey || entry.value.contains(canonicalKey)) {
+        matched.add(entry.key);
+      }
+    }
+    return matched;
+  }
+
+  /// Indique si le compte pédagogique peut ouvrir les outils/progressions
+  /// liés à une discipline ou un pôle donné :
+  /// - **DPF / DPF Adjoint** : accès à **tout son pôle** ainsi qu'à tout autre
+  ///   pôle où sa discipline est enseignée (ex. Maths en Sciences, Économie et
+  ///   Technique & Pro ; Français/PC/SVT/HG/Philo en Technique & Pro).
+  /// - **Enseignant Contributeur** : accès strictement limité à **sa seule matière**.
   bool canAccessDisciplineAsTeacher(String? discipline) {
     if (hasFullAccess) return true;
     if (!isTeacherPartner) return false;
-    final target = (discipline ?? '').trim().toLowerCase();
-    final mine = teacherDiscipline.trim().toLowerCase();
-    if (target.isEmpty) return true;
-    if (mine.isEmpty) {
-      // Sécurité stricte pour PhiloPocket : un Enseignant Contributeur sans
-      // discipline Philosophie explicite ne peut pas ouvrir les cours Philo.
-      return !target.contains('philo');
+    final targetRaw = (discipline ?? '').trim().toLowerCase();
+    final mineRaw = teacherDiscipline.trim().toLowerCase();
+    if (targetRaw.isEmpty) return true;
+    if (mineRaw.isEmpty) {
+      // Sécurité stricte pour PhiloPocket : sans discipline explicite,
+      // impossible d'ouvrir les cours Philo.
+      return !targetRaw.contains('philo');
     }
-    return mine.contains(target) ||
-        target.contains(mine) ||
-        (mine.contains('philo') && target.contains('philo')) ||
-        (mine.contains('math') && target.contains('math')) ||
-        (mine.contains('fran') && target.contains('fran')) ||
-        (mine.contains('phys') && (target == 'pc' || target.contains('phys'))) ||
-        (mine.contains('svt') && target.contains('svt'));
+
+    final targetKey = _canonicalDisciplineKey(targetRaw);
+    final mineKey = _canonicalDisciplineKey(mineRaw);
+
+    // 1. Cas DPF (Principal ou Adjoint) : accès à tout son pôle + pôles
+    //    transversaux où sa discipline existe.
+    if (isDpfDirector) {
+      if (targetKey == mineKey) return true;
+      final myPoles = _polesContaining(mineKey);
+      for (final pole in myPoles) {
+        final members = _poleDisciplineGroups[pole] ?? const <String>{};
+        if (members.contains(targetKey) || members.contains(targetRaw)) {
+          return true;
+        }
+        final crossPoles = _crossPoleAccessForDpfPole[pole] ?? const <String>{};
+        for (final crossPole in crossPoles) {
+          final crossMembers =
+              _poleDisciplineGroups[crossPole] ?? const <String>{};
+          if (crossMembers.contains(targetKey) ||
+              crossMembers.contains(targetRaw)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    // 2. Cas Enseignant Contributeur : strictement limité à sa seule matière.
+    if (targetKey == mineKey) return true;
+    // Autoriser un contributeur rattaché à la clé générique `langues` ou `eco_shs`
+    // uniquement sur la clé exacte ou correspondance directe de matière.
+    if (mineRaw == targetRaw) return true;
+    return false;
   }
 
   /// Indique si un compte enseignant doit être verrouillé pour une discipline donnée :

@@ -81,24 +81,47 @@ class TeamAccessHubScreen extends StatelessWidget {
                   icon: Icons.groups_rounded,
                   title: 'Directeur de Pôle et de Filière (DPF)',
                   subtitle:
-                      'Encadre son pôle/filière, choisit et valide ses Enseignants Contributeurs dans la limite du quota, et coordonne les contenus.',
+                      'Pilote son pôle/filière (et sa discipline dans tous les pôles où elle est enseignée). Candidature validée par le Super Admin.',
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
+                FilledButton.icon(
+                  key: const Key('team_hub_apply_dpf_button'),
+                  onPressed: () {
+                    if (isAuthenticated) {
+                      context.push('/demande-habilitation?role=dpf_director');
+                    } else {
+                      context.go(
+                        '/auth?redirect=%2Fdemande-habilitation%3Frole%3Ddpf_director&mode=applicant',
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.workspace_premium_rounded),
+                  label: const Text('Candidature DPF'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF001B2A),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 _hierarchyTile(
                   icon: Icons.edit_note_rounded,
                   title: 'Enseignant Contributeur (nombre limité)',
                   subtitle:
-                      'Collabore avec le DPF de son pôle pour enrichir les contenus élèves. S’inscrit ici et attend la validation de son DPF.',
+                      'Collabore avec le DPF sur sa matière précise pour enrichir les contenus élèves. Candidature validée par le DPF du pôle.',
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 10),
                 FilledButton.icon(
                   key: const Key('team_hub_apply_button'),
                   onPressed: () {
                     if (isAuthenticated) {
-                      context.push('/demande-habilitation');
+                      context.push('/demande-habilitation?role=contributor');
                     } else {
                       context.go(
-                        '/auth?redirect=%2Fdemande-habilitation&mode=applicant',
+                        '/auth?redirect=%2Fdemande-habilitation%3Frole%3Dcontributor&mode=applicant',
                       );
                     }
                   },
@@ -107,13 +130,13 @@ class TeamAccessHubScreen extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF0F3D2E),
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 14),
                 OutlinedButton.icon(
                   key: const Key('team_hub_login_button'),
                   onPressed: () => context.go(

@@ -14,6 +14,7 @@ class RoleApplicationItem {
   final String city;
   final String motivation;
   final String proofPath;
+  final String matricule;
   final String status;
   final String? rejectionReason;
   final DateTime? updatedAt;
@@ -29,6 +30,7 @@ class RoleApplicationItem {
     this.city = '',
     this.motivation = '',
     this.proofPath = '',
+    this.matricule = '',
     required this.status,
     this.rejectionReason,
     this.updatedAt,
@@ -46,6 +48,7 @@ class RoleApplicationItem {
       city: m['city']?.toString() ?? '',
       motivation: m['motivation']?.toString() ?? '',
       proofPath: m['proof_path']?.toString() ?? '',
+      matricule: m['matricule']?.toString() ?? '',
       status: m['status']?.toString() ?? 'PENDING',
       rejectionReason: m['rejection_reason']?.toString(),
       updatedAt: DateTime.tryParse(m['updated_at']?.toString() ?? ''),
@@ -170,6 +173,7 @@ class RoleApplicationService {
     required String city,
     required String motivation,
     String proofPath = '',
+    String matricule = '',
   }) async {
     await _supabase.client.rpc(
       'submit_role_application',
@@ -182,6 +186,7 @@ class RoleApplicationService {
         'p_city': city.trim(),
         'p_motivation': motivation.trim(),
         'p_proof_path': proofPath.trim(),
+        'p_matricule': matricule.trim(),
       },
     );
   }

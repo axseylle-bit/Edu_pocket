@@ -46,6 +46,53 @@ void main() {
       expect(dpf.isIpInspector, isFalse);
     });
 
+    test('DPF accède à tout son pôle + pôles transversaux, Contributeur limité à sa seule matière', () {
+      const mathContributor = StudentState(
+        userRole: 'contributor',
+        isValidatedTeacher: true,
+        teacherDiscipline: 'maths',
+      );
+      expect(mathContributor.canAccessDisciplineAsTeacher('maths'), isTrue);
+      expect(mathContributor.canAccessDisciplineAsTeacher('pc'), isFalse);
+      expect(mathContributor.canAccessDisciplineAsTeacher('svt'), isFalse);
+      expect(mathContributor.canAccessDisciplineAsTeacher('sti'), isFalse);
+      expect(mathContributor.canAccessDisciplineAsTeacher('philo'), isFalse);
+
+      const mathDpf = StudentState(
+        userRole: 'dpf_director',
+        isValidatedTeacher: true,
+        teacherDiscipline: 'maths',
+      );
+      expect(mathDpf.canAccessDisciplineAsTeacher('science'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('maths'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('pc'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('svt'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('sti'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('stmg'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('economie'), isTrue);
+      expect(mathDpf.canAccessDisciplineAsTeacher('philo'), isFalse);
+
+      const frenchDpfDeputy = StudentState(
+        userRole: 'dpf_deputy',
+        isValidatedTeacher: true,
+        teacherDiscipline: 'francais',
+      );
+      expect(frenchDpfDeputy.canAccessDisciplineAsTeacher('litterature'), isTrue);
+      expect(frenchDpfDeputy.canAccessDisciplineAsTeacher('francais'), isTrue);
+      expect(frenchDpfDeputy.canAccessDisciplineAsTeacher('anglais'), isTrue);
+      expect(frenchDpfDeputy.canAccessDisciplineAsTeacher('sti'), isTrue);
+      expect(frenchDpfDeputy.canAccessDisciplineAsTeacher('maths'), isFalse);
+
+      const philoDpf = StudentState(
+        userRole: 'dpf_director',
+        isValidatedTeacher: true,
+        teacherDiscipline: 'philo',
+      );
+      expect(philoDpf.canAccessDisciplineAsTeacher('philo'), isTrue);
+      expect(philoDpf.canAccessDisciplineAsTeacher('stmg'), isTrue);
+      expect(philoDpf.canAccessDisciplineAsTeacher('maths'), isFalse);
+    });
+
     test('resolveAuthorizedRoute ouvre /formation-ip et verrouille /grading aux contributeurs/DPF', () {
       expect(
         resolveAuthorizedRoute(

@@ -190,7 +190,11 @@ final GoRouter appRouter = GoRouter(
     final supabase = SupabaseService();
     if (!supabase.isAuthenticated) {
       if (location == '/demande-habilitation') {
-        return '/auth?redirect=%2Fdemande-habilitation&mode=applicant';
+        final roleParam = state.uri.queryParameters['role'];
+        final target = (roleParam == 'dpf_director' || roleParam == 'contributor')
+            ? '/demande-habilitation?role=$roleParam'
+            : '/demande-habilitation';
+        return '/auth?redirect=${Uri.encodeComponent(target)}&mode=applicant';
       }
       if (location == '/contributeurs') {
         return '/auth?redirect=%2Fcontributeurs&mode=contributor';
@@ -376,7 +380,10 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/demande-habilitation',
-      builder: (context, state) => const RoleApplicationFormScreen(),
+      builder: (context, state) {
+        final role = state.uri.queryParameters['role'] ?? 'contributor';
+        return RoleApplicationFormScreen(initialRole: role);
+      },
     ),
     GoRoute(
       path: '/en-attente-validation',
