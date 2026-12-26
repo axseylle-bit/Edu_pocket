@@ -356,9 +356,7 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
                               '/auth?redirect=%2Fformation-ip&mode=ip',
                             ),
                             icon: const Icon(Icons.login_rounded, size: 18),
-                            label: const Text(
-                              'Se connecter (Enseignant / Inspecteur)',
-                            ),
+                            label: const Text('Inspecteur'),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
                               side: const BorderSide(color: Colors.white70),
