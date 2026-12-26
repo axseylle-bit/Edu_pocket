@@ -421,6 +421,13 @@ class _ContributorsHomeScreenState
                         ),
                       ),
                       const SizedBox(height: 16),
+                      if ((studentState.hasFullAccess ||
+                              studentState.isDpfDirector) &&
+                          _dpfChapterAssignments.any(
+                              (e) => e['status']?.toString() == 'REQUESTED')) ...[
+                        _buildDpfChapterAssignmentsSection(context),
+                        const SizedBox(height: 16),
+                      ],
                       if (_directedPole != null || studentState.hasFullAccess)
                         Card(
                           shape: RoundedRectangleBorder(
@@ -575,8 +582,11 @@ class _ContributorsHomeScreenState
                             onTap: () => context.push('/editorial-queue'),
                           ),
                         ),
-                        const SizedBox(height: 16),
-                        _buildDpfChapterAssignmentsSection(context),
+                        if (!_dpfChapterAssignments.any(
+                            (e) => e['status']?.toString() == 'REQUESTED')) ...[
+                          const SizedBox(height: 16),
+                          _buildDpfChapterAssignmentsSection(context),
+                        ],
                         const SizedBox(height: 16),
                         _buildDpfInterventionsApprovalSection(context),
                       ],

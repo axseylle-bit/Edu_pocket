@@ -30,12 +30,14 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
   List<Map<String, dynamic>> _poles = const [];
   List<Map<String, dynamic>> _deputies = const [];
   List<Map<String, dynamic>> _members = const [];
+  List<Map<String, dynamic>> _chapterAssignments = const [];
+  String? _chaptersError;
   Map<String, Map<String, dynamic>> _usersById = const {};
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _loadData();
   }
 
@@ -102,11 +104,29 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
         }
       }
 
+      List<Map<String, dynamic>> chapterAssignments = const [];
+      String? chaptersError;
+      try {
+        final chapRes = await _client.rpc(
+          'dpf_list_pole_chapter_assignments',
+          params: {'p_pole_key': null},
+        );
+        if (chapRes is List) {
+          chapterAssignments =
+              chapRes.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+        }
+      } catch (e) {
+        chaptersError =
+            'Impossible de charger les demandes de chapitres (vérifiez que la migration SQL 20270109 a été exécutée dans Supabase) : $e';
+      }
+
       if (!mounted) return;
       setState(() {
         _poles = poles;
         _deputies = deputies;
         _members = members;
+        _chapterAssignments = chapterAssignments;
+        _chaptersError = chaptersError;
         _usersById = usersMap;
         _isLoading = false;
       });
@@ -377,10 +397,15 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
             ),
           TabBar(
             controller: _tabController,
+            isScrollable: true,
             labelColor: AppColors.primary,
             tabs: [
               Tab(text: 'Pôles & Quotas DPF (${_poles.length})'),
               Tab(text: 'Contributeurs (${_members.length})'),
+              Tab(
+                text:
+                    'Chapitres / Notions (${_chapterAssignments.where((e) => e['status'] == 'REQUESTED').length})',
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -392,11 +417,268 @@ class _AdminContributorsScreenState extends State<AdminContributorsScreen>
                     children: [
                       _buildPolesTab(),
                       _buildMembersTab(),
+                      _buildChapterAssignmentsTab(),
                     ],
                   ),
           ),
         ],
       ),
+    );
+  }
+
+  String _formatDateFr(dynamic rawIso) {
+    if (rawIso == null) return '';
+    final dt = DateTime.tryParse(rawIso.toString())?.toLocal();
+    if (dt == null) return '';
+    final d = dt.day.toString().padLeft(2, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    return '$d/$m/${dt.year}';
+  }
+
+  bool _isOverdue(dynamic rawIso) {
+    if (rawIso == null) return false;
+    final dt = DateTime.tryParse(rawIso.toString())?.toLocal();
+    if (dt == null) return false;
+    return DateTime.now().isAfter(dt);
+  }
+
+  Future<void> _decideChapter(
+    String assignmentId,
+    String decision, {
+    int deadlineDays = 14,
+  }) async {
+    setState(() => _isBusy = true);
+    try {
+      await _client.rpc(
+        'dpf_decide_chapter_assignment',
+        params: {
+          'p_assignment_id': assignmentId,
+          'p_decision': decision,
+          'p_note': null,
+          'p_deadline_days': deadlineDays,
+        },
+      );
+      if (!mounted) return;
+      final msg = decision == 'APPROVED'
+          ? 'Chapitre ouvert (deadline : $deadlineDays jours).'
+          : (decision == 'COMPLETED'
+              ? 'Chapitre marqué validé ! Le Contributeur peut en demander un nouveau.'
+              : 'Demande de chapitre refusée.');
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      await _loadData();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          content: Text('Erreur : $e'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  Future<void> _promptApproveChapterWithDeadline(String assignmentId) async {
+    final days = await showDialog<int>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text('Fixer la deadline du chapitre'),
+        children: [
+          for (final opt in const [
+            (7, '7 jours (court)'),
+            (14, '14 jours (recommandé)'),
+            (21, '21 jours'),
+            (30, '30 jours'),
+          ])
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(ctx).pop(opt.$1),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  opt.$2,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (days == null || !mounted) return;
+    await _decideChapter(assignmentId, 'APPROVED', deadlineDays: days);
+  }
+
+  Future<void> _extendChapterDeadline(String assignmentId) async {
+    setState(() => _isBusy = true);
+    try {
+      await _client.rpc(
+        'dpf_extend_chapter_deadline',
+        params: {'p_assignment_id': assignmentId, 'p_extra_days': 7},
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Deadline majorée de +7 jours (prolongation unique 1/1).'),
+        ),
+      );
+      await _loadData();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: AppColors.error,
+          content: Text('Erreur : $e'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  Widget _buildChapterAssignmentsTab() {
+    if (_chaptersError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Text(
+            _chaptersError!,
+            style: const TextStyle(color: AppColors.error),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    if (_chapterAssignments.isEmpty) {
+      return const Center(
+        child: Text(
+          'Aucune demande de chapitre / notion en attente ou en cours pour le moment.',
+        ),
+      );
+    }
+    return ListView.separated(
+      itemCount: _chapterAssignments.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
+      itemBuilder: (_, idx) {
+        final item = _chapterAssignments[idx];
+        final st = (item['status'] ?? 'REQUESTED').toString();
+        final id = item['id'].toString();
+        final conflict = item['conflict_holder_name']?.toString() ?? '';
+        final hasConflict = conflict.trim().isNotEmpty;
+        final dueStr = _formatDateFr(item['due_at']);
+        final overdue = st == 'APPROVED' && _isOverdue(item['due_at']);
+        final extCount = (item['deadline_extended_count'] as num?)?.toInt() ?? 0;
+
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: hasConflict ? Colors.orange : AppColors.border,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${item['notion_key']} (${item['niveau']})',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                  Chip(
+                    label: Text(
+                      st == 'REQUESTED'
+                          ? 'En attente'
+                          : (st == 'APPROVED'
+                              ? 'Ouvert'
+                              : (st == 'COMPLETED' ? 'Validé' : 'Refusé')),
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Contributeur : ${item['contributor_name']} · Pôle : ${item['pole_key']}',
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
+              ),
+              if (dueStr.isNotEmpty && st == 'APPROVED') ...[
+                const SizedBox(height: 4),
+                Text(
+                  'Échéance : $dueStr${extCount >= 1 ? ' · Majorée (1/1 max)' : ''}${overdue ? ' · ⚠ Dépassée' : ''}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12.5,
+                    color: overdue ? AppColors.error : AppColors.success,
+                  ),
+                ),
+              ],
+              if (hasConflict) ...[
+                const SizedBox(height: 6),
+                Text(
+                  '⚠ Attention doublon : déjà attribué à $conflict',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12.5,
+                    color: Colors.orange.shade900,
+                  ),
+                ),
+              ],
+              if (st == 'REQUESTED' || st == 'APPROVED') ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (st == 'REQUESTED')
+                      FilledButton.icon(
+                        onPressed: _isBusy
+                            ? null
+                            : () => _promptApproveChapterWithDeadline(id),
+                        icon: const Icon(Icons.lock_open_rounded, size: 16),
+                        label: const Text('Ouvrir (avec deadline)'),
+                      ),
+                    if (st == 'APPROVED')
+                      FilledButton.icon(
+                        onPressed: _isBusy
+                            ? null
+                            : () => _decideChapter(id, 'COMPLETED'),
+                        icon: const Icon(Icons.verified_rounded, size: 16),
+                        label: const Text('Marquer validé'),
+                      ),
+                    if (st == 'APPROVED' && extCount < 1)
+                      OutlinedButton.icon(
+                        onPressed:
+                            _isBusy ? null : () => _extendChapterDeadline(id),
+                        icon: const Icon(Icons.more_time_rounded, size: 16),
+                        label: const Text('Majorer deadline (+7 j · 1×)'),
+                      ),
+                    if (st == 'REQUESTED')
+                      OutlinedButton.icon(
+                        onPressed: _isBusy
+                            ? null
+                            : () => _decideChapter(id, 'REJECTED'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.error,
+                          side: const BorderSide(color: AppColors.error),
+                        ),
+                        icon: const Icon(Icons.close_rounded, size: 16),
+                        label: const Text('Refuser'),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 
