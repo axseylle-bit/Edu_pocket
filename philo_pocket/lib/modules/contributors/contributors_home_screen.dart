@@ -847,20 +847,79 @@ class _ContributorsHomeScreenState
 
   Future<void> _decideChapterAssignment(
     String assignmentId,
-    String decision,
-  ) async {
+    String decision, {
+    int deadlineDays = 14,
+  }) async {
     try {
       await _chapterService.decideAssignment(
         assignmentId: assignmentId,
         decision: decision,
+        deadlineDays: deadlineDays,
       );
       if (!mounted) return;
       final msg = decision == 'APPROVED'
-          ? 'Chapitre ouvert pour ce Contributeur.'
+          ? 'Chapitre ouvert pour ce Contributeur (échéance : $deadlineDays jours).'
           : (decision == 'COMPLETED'
               ? 'Travail validé ! Le Contributeur peut désormais demander un nouveau chapitre.'
               : 'Demande de chapitre refusée.');
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      await _loadData();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(backgroundColor: Colors.red, content: Text('Erreur : $e')),
+      );
+    }
+  }
+
+  Future<void> _promptApproveWithDeadline(String assignmentId) async {
+    final days = await showDialog<int>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: const Text('Fixer la deadline du chapitre'),
+        children: [
+          for (final opt in const [
+            (7, '7 jours (court)'),
+            (14, '14 jours (recommandé)'),
+            (21, '21 jours'),
+            (30, '30 jours'),
+          ])
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(ctx).pop(opt.$1),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  opt.$2,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (days == null || !mounted) return;
+    await _decideChapterAssignment(
+      assignmentId,
+      'APPROVED',
+      deadlineDays: days,
+    );
+  }
+
+  Future<void> _extendChapterDeadline(String assignmentId) async {
+    try {
+      await _chapterService.extendDeadline(
+        assignmentId: assignmentId,
+        extraDays: 7,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Deadline majorée de +7 jours (prolongation unique 1/1 utilisée).',
+          ),
+        ),
+      );
       await _loadData();
     } catch (e) {
       if (!mounted) return;
@@ -971,6 +1030,22 @@ class _ContributorsHomeScreenState
                         color: AppColors.textMuted,
                       ),
                     ),
+                    if (st == 'APPROVED' &&
+                        formatDeadlineFr(item['due_at']).isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        'Échéance : ${formatDeadlineFr(item['due_at'])}'
+                        '${((item['deadline_extended_count'] as num?)?.toInt() ?? 0) >= 1 ? ' · Majorée (1/1 max)' : ''}'
+                        '${isDeadlineOverdue(item['due_at']) ? ' · ⚠ Dépassée' : ''}',
+                        style: TextStyle(
+                          fontSize: 12.2,
+                          fontWeight: FontWeight.w700,
+                          color: isDeadlineOverdue(item['due_at'])
+                              ? const Color(0xFFC1121F)
+                              : const Color(0xFF0F3D2E),
+                        ),
+                      ),
+                    ],
                     if (hasConflict) ...[
                       const SizedBox(height: 6),
                       Container(
@@ -1000,14 +1075,13 @@ class _ContributorsHomeScreenState
                         children: [
                           if (st == 'REQUESTED')
                             FilledButton.icon(
-                              onPressed: () =>
-                                  _decideChapterAssignment(id, 'APPROVED'),
+                              onPressed: () => _promptApproveWithDeadline(id),
                               style: FilledButton.styleFrom(
                                 backgroundColor: const Color(0xFF0F3D2E),
                                 foregroundColor: Colors.white,
                               ),
                               icon: const Icon(Icons.lock_open_rounded, size: 16),
-                              label: const Text('Ouvrir ce chapitre'),
+                              label: const Text('Ouvrir (avec deadline)'),
                             ),
                           if (st == 'APPROVED')
                             FilledButton.icon(
@@ -1019,6 +1093,16 @@ class _ContributorsHomeScreenState
                               ),
                               icon: const Icon(Icons.verified_rounded, size: 16),
                               label: const Text('Marquer validé'),
+                            ),
+                          if (st == 'APPROVED' &&
+                              ((item['deadline_extended_count'] as num?)
+                                          ?.toInt() ??
+                                      0) <
+                                  1)
+                            OutlinedButton.icon(
+                              onPressed: () => _extendChapterDeadline(id),
+                              icon: const Icon(Icons.more_time_rounded, size: 16),
+                              label: const Text('Majorer deadline (+7 j · 1×)'),
                             ),
                           if (st == 'REQUESTED')
                             OutlinedButton.icon(

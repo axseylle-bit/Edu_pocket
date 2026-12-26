@@ -6,8 +6,8 @@
 -- 1. Chaque Contributeur doit accepter la charte anti-copie / PI avant accès.
 -- 2. Le Contributeur ne dispose d'aucune vue panoramique sur les cours : il
 --    consulte la progression IPN et demande l'ouverture d'un chapitre précis.
--- 3. Limite stricte de 2 chapitres actifs (REQUESTED/APPROVED) simultanément :
---    sa vue ne s'élargit qu'après validation (COMPLETED) par le DPF / Super Admin.
+-- 3. Limite stricte de 3 chapitres actifs (REQUESTED/APPROVED) simultanément
+--    (2 à 3 chapitres) avec deadline fixée par le DPF et majorable 1 seule fois.
 -- 4. Seuls le DPF Principal, le DPF Adjoint du pôle et le Super Admin voient
 --    qui travaille sur quel chapitre (détection automatique des doublons).
 -- ==============================================================================
@@ -62,10 +62,18 @@ CREATE TABLE IF NOT EXISTS public.contrib_chapter_assignments (
     status TEXT NOT NULL DEFAULT 'REQUESTED'
         CHECK (status IN ('REQUESTED', 'APPROVED', 'COMPLETED', 'REJECTED')),
     assigned_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+    due_at TIMESTAMPTZ,
+    deadline_extended_count INTEGER NOT NULL DEFAULT 0,
     review_note TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
 );
+
+ALTER TABLE public.contrib_chapter_assignments
+    ADD COLUMN IF NOT EXISTS due_at TIMESTAMPTZ;
+
+ALTER TABLE public.contrib_chapter_assignments
+    ADD COLUMN IF NOT EXISTS deadline_extended_count INTEGER NOT NULL DEFAULT 0;
 
 CREATE INDEX IF NOT EXISTS idx_contrib_chapter_assign_pole_status
     ON public.contrib_chapter_assignments (pole_key, status, created_at DESC);
@@ -145,15 +153,15 @@ BEGIN
         RAISE EXCEPTION 'Vous avez déjà une demande ou une affectation active pour ce chapitre.';
     END IF;
 
-    -- Règle d'élargissement progressif : max 2 chapitres simultanés non encore validés (COMPLETED)
+    -- Règle d'élargissement progressif : max 3 chapitres simultanés non encore validés (COMPLETED)
     SELECT count(*)
       INTO v_active_slots
       FROM public.contrib_chapter_assignments
      WHERE contributor_id = v_uid
        AND status IN ('REQUESTED', 'APPROVED');
 
-    IF v_active_slots >= 2 THEN
-        RAISE EXCEPTION 'Vous avez déjà % chapitres en cours. Attendez la validation de votre DPF avant d''en demander un nouveau.', v_active_slots;
+    IF v_active_slots >= 3 THEN
+        RAISE EXCEPTION 'Vous avez déjà % chapitres en cours (maximum 3). Attendez la validation de votre DPF avant d''en demander un nouveau.', v_active_slots;
     END IF;
 
     SELECT coalesce(nullif(btrim(u.nom), ''), 'Enseignant Contributeur')
@@ -195,11 +203,13 @@ $$;
 REVOKE ALL ON FUNCTION public.request_contributor_chapter(TEXT, TEXT, TEXT, TEXT) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.request_contributor_chapter(TEXT, TEXT, TEXT, TEXT) TO authenticated;
 
--- 4. RPC : Décision du DPF / DPF Adjoint / Super Admin sur une affectation
+-- 4. RPC : Décision du DPF / DPF Adjoint / Super Admin sur une affectation (avec deadline)
+DROP FUNCTION IF EXISTS public.dpf_decide_chapter_assignment(UUID, TEXT, TEXT);
 CREATE OR REPLACE FUNCTION public.dpf_decide_chapter_assignment(
     p_assignment_id UUID,
     p_decision TEXT,
-    p_note TEXT DEFAULT NULL
+    p_note TEXT DEFAULT NULL,
+    p_deadline_days INTEGER DEFAULT 14
 )
 RETURNS JSONB
 LANGUAGE plpgsql
@@ -211,6 +221,8 @@ DECLARE
     v_row public.contrib_chapter_assignments%ROWTYPE;
     v_decision TEXT := upper(btrim(coalesce(p_decision, '')));
     v_now TIMESTAMPTZ := timezone('utc', now());
+    v_days INTEGER := greatest(3, least(coalesce(p_deadline_days, 14), 60));
+    v_due TIMESTAMPTZ;
 BEGIN
     IF v_uid IS NULL THEN
         RAISE EXCEPTION 'Authentification requise.';
@@ -234,9 +246,15 @@ BEGIN
         RAISE EXCEPTION 'Accès refusé : réservé au DPF Principal, au DPF Adjoint de ce pôle ou au Super Admin.';
     END IF;
 
+    v_due := CASE
+        WHEN v_decision = 'APPROVED' THEN v_now + make_interval(days => v_days)
+        ELSE v_row.due_at
+    END;
+
     UPDATE public.contrib_chapter_assignments
        SET status = v_decision,
            assigned_by = v_uid,
+           due_at = v_due,
            review_note = nullif(btrim(coalesce(p_note, '')), ''),
            updated_at = v_now
      WHERE id = p_assignment_id;
@@ -244,13 +262,77 @@ BEGIN
     RETURN jsonb_build_object(
         'success', true,
         'id', p_assignment_id,
-        'status', v_decision
+        'status', v_decision,
+        'due_at', v_due
     );
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.dpf_decide_chapter_assignment(UUID, TEXT, TEXT) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.dpf_decide_chapter_assignment(UUID, TEXT, TEXT) TO authenticated;
+REVOKE ALL ON FUNCTION public.dpf_decide_chapter_assignment(UUID, TEXT, TEXT, INTEGER) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.dpf_decide_chapter_assignment(UUID, TEXT, TEXT, INTEGER) TO authenticated;
+
+-- 4bis. RPC : Prolongation unique (1 seule fois max) de la deadline par le DPF / Super Admin
+CREATE OR REPLACE FUNCTION public.dpf_extend_chapter_deadline(
+    p_assignment_id UUID,
+    p_extra_days INTEGER DEFAULT 7
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public, auth
+AS $$
+DECLARE
+    v_uid UUID := auth.uid();
+    v_row public.contrib_chapter_assignments%ROWTYPE;
+    v_now TIMESTAMPTZ := timezone('utc', now());
+    v_days INTEGER := greatest(1, least(coalesce(p_extra_days, 7), 30));
+    v_new_due TIMESTAMPTZ;
+BEGIN
+    IF v_uid IS NULL THEN
+        RAISE EXCEPTION 'Authentification requise.';
+    END IF;
+
+    SELECT * INTO v_row
+      FROM public.contrib_chapter_assignments
+     WHERE id = p_assignment_id
+     FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Affectation introuvable.';
+    END IF;
+
+    IF NOT public.is_edupocket_admin(v_uid)
+       AND NOT public.is_dpf_or_deputy_for_pole(v_row.pole_key, v_uid) THEN
+        RAISE EXCEPTION 'Accès refusé : réservé au DPF Principal, au DPF Adjoint de ce pôle ou au Super Admin.';
+    END IF;
+
+    IF v_row.status <> 'APPROVED' THEN
+        RAISE EXCEPTION 'Seul un chapitre actuellement ouvert peut voir sa deadline prolongée.';
+    END IF;
+
+    IF coalesce(v_row.deadline_extended_count, 0) >= 1 THEN
+        RAISE EXCEPTION 'La deadline de ce chapitre a déjà été majorée une fois (prolongation unique autorisée).';
+    END IF;
+
+    v_new_due := greatest(coalesce(v_row.due_at, v_now), v_now) + make_interval(days => v_days);
+
+    UPDATE public.contrib_chapter_assignments
+       SET due_at = v_new_due,
+           deadline_extended_count = coalesce(deadline_extended_count, 0) + 1,
+           updated_at = v_now
+     WHERE id = p_assignment_id;
+
+    RETURN jsonb_build_object(
+        'success', true,
+        'id', p_assignment_id,
+        'due_at', v_new_due,
+        'deadline_extended_count', 1
+    );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.dpf_extend_chapter_deadline(UUID, INTEGER) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.dpf_extend_chapter_deadline(UUID, INTEGER) TO authenticated;
 
 -- 5. RPC : Vue DPF complète (qui travaille sur quoi + alerte doublon automatique)
 CREATE OR REPLACE FUNCTION public.dpf_list_pole_chapter_assignments(
@@ -291,6 +373,8 @@ BEGIN
                 'niveau', a.niveau,
                 'notion_key', a.notion_key,
                 'status', a.status,
+                'due_at', a.due_at,
+                'deadline_extended_count', coalesce(a.deadline_extended_count, 0),
                 'review_note', coalesce(a.review_note, ''),
                 'updated_at', a.updated_at,
                 'conflict_holder_name', (

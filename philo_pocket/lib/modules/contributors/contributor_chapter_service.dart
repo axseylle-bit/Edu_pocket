@@ -84,6 +84,7 @@ class ContributorChapterService {
     required String assignmentId,
     required String decision,
     String? note,
+    int deadlineDays = 14,
   }) async {
     await _supabase.client.rpc(
       'dpf_decide_chapter_assignment',
@@ -91,9 +92,39 @@ class ContributorChapterService {
         'p_assignment_id': assignmentId,
         'p_decision': decision,
         'p_note': note?.trim(),
+        'p_deadline_days': deadlineDays,
       },
     );
   }
+
+  Future<void> extendDeadline({
+    required String assignmentId,
+    int extraDays = 7,
+  }) async {
+    await _supabase.client.rpc(
+      'dpf_extend_chapter_deadline',
+      params: {
+        'p_assignment_id': assignmentId,
+        'p_extra_days': extraDays,
+      },
+    );
+  }
+}
+
+String formatDeadlineFr(dynamic rawIso) {
+  if (rawIso == null) return '';
+  final dt = DateTime.tryParse(rawIso.toString())?.toLocal();
+  if (dt == null) return '';
+  final d = dt.day.toString().padLeft(2, '0');
+  final m = dt.month.toString().padLeft(2, '0');
+  return '$d/$m/${dt.year}';
+}
+
+bool isDeadlineOverdue(dynamic rawIso) {
+  if (rawIso == null) return false;
+  final dt = DateTime.tryParse(rawIso.toString())?.toLocal();
+  if (dt == null) return false;
+  return DateTime.now().isAfter(dt);
 }
 
 /// Carte d'engagement obligatoire (confidentialité & propriété intellectuelle)
@@ -405,7 +436,7 @@ class _ContributorWorkspaceScreenState extends State<ContributorWorkspaceScreen>
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Sélectionnez un chapitre dans la progression IPN ci-dessous pour en demander l’ouverture à votre DPF ($activeCount / 2 chapitres en cours). Votre accès s’élargit uniquement après validation de vos contributions.',
+                          'Sélectionnez 2 à 3 chapitres dans la progression IPN ci-dessous pour en demander l’ouverture à votre DPF ($activeCount / 3 chapitres en cours). Chaque chapitre ouvert comporte une échéance (majorable 1 seule fois), et votre accès s’élargit après validation de vos contributions.',
                           style: const TextStyle(fontSize: 12.6, height: 1.4),
                         ),
                       ],
@@ -441,17 +472,27 @@ class _ContributorWorkspaceScreenState extends State<ContributorWorkspaceScreen>
                       final disc = a['discipline_code']?.toString() ??
                           widget.disciplineCode;
                       final isDone = a['status']?.toString() == 'COMPLETED';
+                      final dueStr = formatDeadlineFr(a['due_at']);
+                      final overdue = !isDone && isDeadlineOverdue(a['due_at']);
+                      final extCount =
+                          (a['deadline_extended_count'] as num?)?.toInt() ?? 0;
                       return Card(
                         margin: const EdgeInsets.only(bottom: 8),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
-                          side: const BorderSide(color: AppColors.border),
+                          side: BorderSide(
+                            color: overdue
+                                ? const Color(0xFFC1121F)
+                                : AppColors.border,
+                          ),
                         ),
                         child: ListTile(
                           leading: CircleAvatar(
                             backgroundColor: isDone
                                 ? const Color(0xFF0F3D2E)
-                                : const Color(0xFFD97706),
+                                : (overdue
+                                    ? const Color(0xFFC1121F)
+                                    : const Color(0xFFD97706)),
                             child: Icon(
                               isDone
                                   ? Icons.verified_rounded
@@ -465,7 +506,8 @@ class _ContributorWorkspaceScreenState extends State<ContributorWorkspaceScreen>
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           subtitle: Text(
-                            '$niv · ${isDone ? 'Contribution validée' : 'Ouvert pour rédaction'}',
+                            '$niv · ${isDone ? 'Contribution validée' : 'Ouvert pour rédaction'}'
+                            '${dueStr.isNotEmpty && !isDone ? '\nÉchéance : $dueStr${extCount > 0 ? ' (majorée 1/1)' : ''}${overdue ? ' · ⚠ Dépassée' : ''}' : ''}',
                           ),
                           trailing: FilledButton(
                             onPressed: () {
@@ -570,7 +612,7 @@ class _ContributorWorkspaceScreenState extends State<ContributorWorkspaceScreen>
                             : null,
                         trailing: status == null || status == 'REJECTED'
                             ? OutlinedButton(
-                                onPressed: (_busy || activeCount >= 2)
+                                onPressed: (_busy || activeCount >= 3)
                                     ? null
                                     : () => _requestChapter(notion),
                                 child: const Text('Demander'),
