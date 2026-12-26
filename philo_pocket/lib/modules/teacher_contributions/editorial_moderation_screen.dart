@@ -5,6 +5,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../teacher_onboarding/teacher_partner_models.dart';
 import '../teacher_onboarding/teacher_validation_admin_screen.dart';
+import 'discipline_contribution_guide.dart';
 import 'teacher_contribution_model.dart';
 import 'teacher_contribution_service.dart';
 
@@ -299,6 +300,9 @@ class _EditorialModerationScreenState
   }
 
   Widget _buildModerationCard(TeacherContribution item) {
+    final guide = DisciplineContributionGuide.forDiscipline(item.disciplineCode);
+    final hasExpress =
+        DisciplineContributionGuide.hasExpressProposal(item.contenuMarkdown);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -337,12 +341,71 @@ class _EditorialModerationScreenState
           ),
           const SizedBox(height: 6),
           Text(
-            '${item.moduleType.label} • Cours : ${item.notionKey} (${item.classeNiveau}) • Palier : ${item.tierDisplayLabel}',
+            '${guide.labelFor(item.moduleType)} • Cours : ${item.notionKey} (${item.classeNiveau}) • Palier : ${item.tierDisplayLabel}',
             style: TeacherOnboardingPalette.bodyStyle(
               size: 12,
               color: TeacherOnboardingPalette.mutedText,
             ),
           ),
+          if (item.statutEditorial.isPublished || hasExpress) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                if (item.statutEditorial.isPublished)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF0F3D2E).withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.auto_awesome_rounded,
+                            size: 14, color: Color(0xFF0F3D2E)),
+                        SizedBox(width: 5),
+                        Text(
+                          'Prêt pour régénération IA des Quiz / TD',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF0F3D2E),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (hasExpress)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFD97706).withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.assignment_turned_in_rounded,
+                            size: 14, color: Color(0xFFB45309)),
+                        SizedBox(width: 5),
+                        Text(
+                          'Proposition expresse (exercice / texte) incluse',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFFB45309),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
           if (item.authorName.isNotEmpty)
             Text(
               'Auteur : ${item.authorName}${item.authorSchool.isNotEmpty ? ' — ${item.authorSchool}' : ''} • Votes Utile : ${item.helpfulVotesCount}',

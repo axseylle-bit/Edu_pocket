@@ -106,6 +106,57 @@ class CourseContentFilter {
     return false;
   }
 
+  static final RegExp _contributorExcludedSectionRegex = RegExp(
+    r'^#{1,3}\s+(?:3\.\s+TEXTES|III[\.\s\:\-]\s*TEXTES|TEXTES\s+ANTITHÉTIQUES|TRAVAUX\s+DIRIGÉS|FICHE\s+DE\s+TRAVAUX|EXERCICES\s+D[’\x27]ENTRAÎNEMENT|TD\b|SITUATION\s+D[’\x27]ÉVALUATION|ÉPREUVE\s+D[’\x27]INTÉGRATION|❓\s*MINI[\s\-]QUIZ|💡\s*MINI[\s\-]QUIZ|QUIZ\b)',
+    caseSensitive: false,
+  );
+
+  static final RegExp _majorHeadingRegex = RegExp(r'^#{1,2}\s+');
+
+  /// Extrait uniquement le cœur du cours socle pour l'atelier Enseignant
+  /// Contributeur : retire les TD, exercices, mini-quiz et Textes Antithétiques
+  /// (générés automatiquement par l'IA après validation, sauf proposition expresse).
+  static String extractContributorCourseCore(
+    String fullMarkdown, {
+    required bool isPhilo,
+    String notionTitle = '',
+  }) {
+    if (fullMarkdown.trim().isEmpty) return fullMarkdown;
+
+    if (!isPhilo && !isPhilosophy(fullMarkdown, notionTitle)) {
+      final parsed = parse(fullMarkdown, notionTitle: notionTitle);
+      final parts = <String>[
+        if (parsed.header.trim().isNotEmpty) parsed.header.trim(),
+        if (parsed.section1.trim().isNotEmpty) parsed.section1.trim(),
+        if (parsed.section2.trim().isNotEmpty) parsed.section2.trim(),
+      ];
+      if (parts.isNotEmpty) {
+        return parts.join('\n\n');
+      }
+    }
+
+    final lines = fullMarkdown.split('\n');
+    final kept = <String>[];
+    bool skipping = false;
+
+    for (final line in lines) {
+      final trimmed = line.trim();
+      if (_contributorExcludedSectionRegex.hasMatch(trimmed)) {
+        skipping = true;
+        continue;
+      }
+      if (skipping && _majorHeadingRegex.hasMatch(trimmed)) {
+        skipping = false;
+      }
+      if (!skipping) {
+        kept.add(line);
+      }
+    }
+
+    final cleaned = kept.join('\n').trim();
+    return cleaned.isEmpty ? fullMarkdown : cleaned;
+  }
+
   /// Découpe un document markdown en sections harmonisées calquées sur le standard de la Séquence 22 :
   /// - header : Titre général, niveau, métadonnées
   /// - section1 : Cadrage & Situation-problème contextualisée (Gratuit)

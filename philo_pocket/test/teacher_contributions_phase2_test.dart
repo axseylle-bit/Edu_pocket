@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:philo_pocket/core/models/student_level.dart';
 import 'package:philo_pocket/core/providers/student_provider.dart';
+import 'package:philo_pocket/modules/teacher_contributions/discipline_contribution_guide.dart';
 import 'package:philo_pocket/modules/teacher_contributions/editorial_moderation_screen.dart';
 import 'package:philo_pocket/modules/teacher_contributions/teacher_contribution_model.dart';
 import 'package:philo_pocket/modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
 import 'package:philo_pocket/modules/teacher_onboarding/teacher_partner_models.dart';
+import 'package:philo_pocket/screens/cours/course_content_filter.dart';
 
 class _FakeStudentNotifier extends StudentNotifier {
   _FakeStudentNotifier(StudentState initial) : super() {
@@ -265,6 +267,91 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Publier en un clic'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('Atelier Contributeur — Filtrage cours socle & gabarits par discipline', () {
+    test('extractContributorCourseCore retire les Textes Antithétiques mais garde le cours et la bibliographie', () {
+      const samplePhilo = '''# La conscience
+
+## 1. Fiche pédagogique
+Objectifs du cours.
+
+## 2. Trame du Cours
+Développement complet sur la conscience.
+
+## 3. Textes Antithétiques
+Texte 1 : Descartes.
+Texte 2 : Nietzsche.
+
+## 4. Bibliographie
+- Descartes, Méditations métaphysiques.''';
+
+      final core = CourseContentFilter.extractContributorCourseCore(
+        samplePhilo,
+        isPhilo: true,
+        notionTitle: 'La conscience',
+      );
+
+      expect(core, contains('## 2. Trame du Cours'));
+      expect(core, contains('## 4. Bibliographie'));
+      expect(core, isNot(contains('Textes Antithétiques')));
+      expect(core, isNot(contains('Texte 1 : Descartes')));
+    });
+
+    test('extractContributorCourseCore retire les TD et évaluations en Sciences', () {
+      const sampleMath = '''# Théorème de Pythagore
+
+## I. Situation-problème
+Contexte de chantier à Libreville.
+
+## II. Cours structuré
+Dans un triangle rectangle, le carré de l'hypoténuse...
+
+## III. Travaux Dirigés
+Exercice 1 : calculer BC.
+
+## IV. Situation d'évaluation sommative
+Grille critériée sur 20 points.''';
+
+      final core = CourseContentFilter.extractContributorCourseCore(
+        sampleMath,
+        isPhilo: false,
+        notionTitle: 'Théorème de Pythagore',
+      );
+
+      expect(core, contains('## II. Cours structuré'));
+      expect(core, isNot(contains('Travaux Dirigés')));
+      expect(core, isNot(contains('Situation d\'évaluation sommative')));
+    });
+
+    test('DisciplineContributionGuide adapte les libellés et gabarits selon la discipline', () {
+      final philo = DisciplineContributionGuide.forDiscipline('philo');
+      final maths = DisciplineContributionGuide.forDiscipline('maths');
+      final svt = DisciplineContributionGuide.forDiscipline('svt');
+      final francais = DisciplineContributionGuide.forDiscipline('francais');
+      final ses = DisciplineContributionGuide.forDiscipline('ses');
+
+      expect(philo.labelFor(ContributionModuleType.focus), 'Autre problématique');
+      expect(maths.labelFor(ContributionModuleType.focus),
+          'Approche intuitive / Démonstration');
+      expect(svt.labelFor(ContributionModuleType.analyseTexte),
+          'Ancrage local (Gabon)');
+      expect(francais.labelFor(ContributionModuleType.methode),
+          'Méthode & Pièges de langue');
+      expect(ses.labelFor(ContributionModuleType.analyseTexte),
+          'Étude de cas (Gabon / CEMAC)');
+
+      expect(
+        DisciplineContributionGuide.hasExpressProposal(
+          'Texte\n\n$kContributorExpressProposalHeading\nUn sujet original',
+        ),
+        isTrue,
+      );
+      expect(
+        DisciplineContributionGuide.hasExpressProposal('Simple apport'),
+        isFalse,
+      );
     });
   });
 }

@@ -723,6 +723,17 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 if (isPlaceholder) {
                   displayedContent = rawContent;
                   hasLockedContent = false;
+                } else if (isContributorWorkMode) {
+                  // Mode Atelier Contributeur : uniquement le cœur du cours socle
+                  // (sans TD, mini-quiz ni Textes Antithétiques, générés par l'IA
+                  // à partir du cours validé sauf proposition expresse).
+                  displayedContent =
+                      CourseContentFilter.extractContributorCourseCore(
+                    rawContent,
+                    isPhilo: isPhilo,
+                    notionTitle: widget.notion,
+                  );
+                  hasLockedContent = false;
                 } else if (isPhilo) {
                   // Philosophie (Philo Pocket) : Philo Pocket ne vend pas les cours !
                   // Tous les cours simples et la trace écrite officielle sont 100% GRATUITS et accessibles à tous les élèves.
@@ -867,6 +878,40 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       // Cartouche officiel de certification didactique
                       const CourseCertificationCard(),
 
+                      if (isContributorWorkMode) ...[
+                        const SizedBox(height: 16),
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0F3D2E)
+                                .withValues(alpha: 0.06),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: const Color(0xFF0F3D2E)
+                                  .withValues(alpha: 0.25),
+                            ),
+                          ),
+                          child: const Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.auto_awesome_rounded,
+                                color: Color(0xFF0F3D2E),
+                                size: 20,
+                              ),
+                              SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  'Les Quiz, Travaux Dirigés, Flashcards et Textes antithétiques sont masqués en mode atelier : ils sont générés automatiquement par l’IA à partir du cours validé (sauf proposition expresse dans votre formulaire de contribution).',
+                                  style: TextStyle(fontSize: 12.5, height: 1.45),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+
+                      if (!isContributorWorkMode) ...[
                       const SizedBox(height: 20),
                       Row(
                         children: [
@@ -1337,12 +1382,13 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                           );
                         },
                       ),
+                      ], // fin du bloc masqué en mode contributeur
                       ], // fin du bloc masqué pour les introductions de segment
                       
                       const SizedBox(height: 24),
                       
                       // Bouton de validation manuelle (en complément de l'auto-validation en fin de lecture)
-                      if (!isSegmentIntro)
+                      if (!isSegmentIntro && !isContributorWorkMode)
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
@@ -1411,7 +1457,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
           ),
           const SizedBox(height: 6),
           const Text(
-            'Ce chapitre vous a été attribué par votre DPF. Relisez le cours socle ci-dessous puis proposez un Focus, une Méthode ou une Analyse de texte pour validation.',
+            'Ce chapitre vous a été attribué par votre DPF. Relisez le cours socle ci-dessous puis proposez une autre problématique, une autre façon d’aborder le cours, une méthode ou un exemple local (les Quiz, TD et Textes antithétiques sont générés par l’IA).',
             style: TextStyle(fontSize: 12.5, height: 1.4),
           ),
           const SizedBox(height: 12),

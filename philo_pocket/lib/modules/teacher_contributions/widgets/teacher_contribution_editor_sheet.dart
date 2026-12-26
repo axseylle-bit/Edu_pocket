@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/models/student_level.dart';
+import '../discipline_contribution_guide.dart';
 import '../teacher_contribution_model.dart';
 import '../teacher_contribution_service.dart';
 
@@ -73,15 +74,21 @@ class _TeacherContributionEditorSheetState
   late final TextEditingController _classController;
   late final TextEditingController _authorNameController;
   late final TextEditingController _authorSchoolController;
+  late final TextEditingController _valueAddController;
   late final TextEditingController _contentController;
+  late final TextEditingController _expressProposalController;
 
+  bool _includeExpressProposal = false;
   bool _showPreview = false;
   bool _isSaving = false;
+
+  late final DisciplineContributionGuide _guide;
 
   @override
   void initState() {
     super.initState();
     _service = widget.service ?? TeacherContributionService();
+    _guide = DisciplineContributionGuide.forDiscipline(widget.disciplineCode);
     final e = widget.existing;
     _moduleType = e?.moduleType ?? ContributionModuleType.focus;
     _tierAccess = e?.tierAccess ?? SubscriptionTier.essentiel;
@@ -108,7 +115,78 @@ class _TeacherContributionEditorSheetState
           ? e!.authorSchool
           : widget.defaultAuthorSchool,
     );
-    _contentController = TextEditingController(text: e?.contenuMarkdown ?? '');
+
+    final parsed = _splitExistingMarkdown(e?.contenuMarkdown ?? '');
+    _valueAddController = TextEditingController(text: parsed.valueAdd);
+    _contentController = TextEditingController(text: parsed.body);
+    _expressProposalController = TextEditingController(text: parsed.express);
+    _includeExpressProposal = parsed.express.trim().isNotEmpty;
+  }
+
+  ({String valueAdd, String body, String express}) _splitExistingMarkdown(
+      String raw) {
+    String remaining = raw.trim();
+    String valueAdd = '';
+    String express = '';
+
+    if (remaining.startsWith(kContributorValueAddHeading)) {
+      final afterHeader = remaining
+          .substring(kContributorValueAddHeading.length)
+          .trimLeft();
+      final sepIdx = afterHeader.indexOf('\n---\n');
+      if (sepIdx != -1) {
+        valueAdd = afterHeader.substring(0, sepIdx).trim();
+        remaining = afterHeader.substring(sepIdx + 5).trim();
+      }
+    }
+
+    final expressIdx = remaining.indexOf(kContributorExpressProposalHeading);
+    if (expressIdx != -1) {
+      express = remaining
+          .substring(expressIdx + kContributorExpressProposalHeading.length)
+          .trim();
+      remaining = remaining.substring(0, expressIdx).trim();
+      if (remaining.endsWith('---')) {
+        remaining = remaining.substring(0, remaining.length - 3).trim();
+      }
+    }
+
+    return (valueAdd: valueAdd, body: remaining, express: express);
+  }
+
+  String _composeFullMarkdown() {
+    final buffer = StringBuffer();
+    final valueAdd = _valueAddController.text.trim();
+    if (valueAdd.isNotEmpty) {
+      buffer.writeln(kContributorValueAddHeading);
+      buffer.writeln(valueAdd);
+      buffer.writeln();
+      buffer.writeln('---');
+      buffer.writeln();
+    }
+    buffer.write(_contentController.text.trim());
+    final express = _expressProposalController.text.trim();
+    if (_includeExpressProposal && express.isNotEmpty) {
+      buffer.writeln();
+      buffer.writeln();
+      buffer.writeln('---');
+      buffer.writeln();
+      buffer.writeln(kContributorExpressProposalHeading);
+      buffer.write(express);
+    }
+    return buffer.toString().trim();
+  }
+
+  void _insertDisciplineTemplate() {
+    final tpl = _guide.templateFor(_moduleType).trim();
+    if (tpl.isEmpty) return;
+    if (_contentController.text.trim().isEmpty) {
+      setState(() => _contentController.text = tpl);
+      return;
+    }
+    setState(() {
+      _contentController.text = '${_contentController.text.trim()}\n\n$tpl';
+    });
   }
 
   @override
@@ -118,17 +196,20 @@ class _TeacherContributionEditorSheetState
     _classController.dispose();
     _authorNameController.dispose();
     _authorSchoolController.dispose();
+    _valueAddController.dispose();
     _contentController.dispose();
+    _expressProposalController.dispose();
     super.dispose();
   }
 
   Future<void> _save(ContributionEditorialStatus targetStatus) async {
     if (_titleController.text.trim().length < 4 ||
+        _valueAddController.text.trim().length < 10 ||
         _contentController.text.trim().length < 40) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Veuillez saisir un titre et un contenu pédagogique suffisant.',
+            'Veuillez renseigner un titre, la valeur ajoutée pédagogique et un contenu suffisant.',
           ),
           backgroundColor: Colors.red,
         ),
@@ -138,6 +219,7 @@ class _TeacherContributionEditorSheetState
 
     setState(() => _isSaving = true);
     try {
+      final composedMarkdown = _composeFullMarkdown();
       final model = TeacherContribution(
         id: widget.existing?.id ?? '',
         enseignantId:
@@ -147,7 +229,7 @@ class _TeacherContributionEditorSheetState
         titreCours: _titleController.text.trim(),
         sectionProgression: _progressionController.text.trim(),
         classeNiveau: _classController.text.trim(),
-        contenuMarkdown: _contentController.text.trim(),
+        contenuMarkdown: composedMarkdown,
         moduleType: _moduleType,
         tierAccess: _tierAccess,
         authorName: _authorNameController.text.trim(),
@@ -254,16 +336,28 @@ class _TeacherContributionEditorSheetState
                           color: AppColors.primary.withValues(alpha: 0.25),
                         ),
                       ),
-                      child: const Text(
-                        'Consigne Concepteur pédagogique associé : traitez un seul angle non couvert '
-                        'dans le cours socle (300 à 500 mots recommandés), aligné sur le programme IPN '
-                        'sans parenthèses lourdes.',
-                        style: TextStyle(fontSize: 12, height: 1.4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Guide ${_guide.familyLabel}',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            _guide.editorialGuidance,
+                            style: const TextStyle(fontSize: 12, height: 1.4),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 14),
                     const Text(
-                      'Type de module complémentaire',
+                      'Angle pédagogique proposé',
                       style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
                     ),
                     const SizedBox(height: 6),
@@ -274,7 +368,7 @@ class _TeacherContributionEditorSheetState
                         final selected = _moduleType == t;
                         return ChoiceChip(
                           avatar: Icon(t.icon, size: 16),
-                          label: Text(t.label),
+                          label: Text(_guide.labelFor(t)),
                           selected: selected,
                           onSelected: (_) => setState(() => _moduleType = t),
                         );
@@ -283,9 +377,22 @@ class _TeacherContributionEditorSheetState
                     const SizedBox(height: 14),
                     TextField(
                       controller: _titleController,
+                      decoration: InputDecoration(
+                        labelText: 'Titre de votre apport *',
+                        hintText: _guide.titleHintFor(_moduleType),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _valueAddController,
+                      minLines: 2,
+                      maxLines: 3,
                       decoration: const InputDecoration(
-                        labelText: 'Titre du module *',
-                        hintText: 'Ex. Focus : La conscience chez Cheikh Anta Diop',
+                        labelText:
+                            'Valeur ajoutée par rapport au cours socle (en 2 lignes) *',
+                        hintText:
+                            'Ex. Propose une autre problématique / un exemple gabonais absent du cours socle…',
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -301,33 +408,35 @@ class _TeacherContributionEditorSheetState
                             ),
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: DropdownButtonFormField<SubscriptionTier>(
-                            initialValue: _tierAccess,
-                            decoration: const InputDecoration(
-                              labelText: 'Formule d\'accès',
-                              border: OutlineInputBorder(),
+                        if (widget.isAdmin) ...[
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: DropdownButtonFormField<SubscriptionTier>(
+                              initialValue: _tierAccess,
+                              decoration: const InputDecoration(
+                                labelText: 'Formule d\'accès',
+                                border: OutlineInputBorder(),
+                              ),
+                              items: const [
+                                DropdownMenuItem(
+                                  value: SubscriptionTier.gratuit,
+                                  child: Text('Socrate (Gratuit)'),
+                                ),
+                                DropdownMenuItem(
+                                  value: SubscriptionTier.essentiel,
+                                  child: Text('Platon (Essentiel)'),
+                                ),
+                                DropdownMenuItem(
+                                  value: SubscriptionTier.confort,
+                                  child: Text('Aristote (Confort)'),
+                                ),
+                              ],
+                              onChanged: (v) {
+                                if (v != null) setState(() => _tierAccess = v);
+                              },
                             ),
-                            items: const [
-                              DropdownMenuItem(
-                                value: SubscriptionTier.gratuit,
-                                child: Text('Socrate (Gratuit)'),
-                              ),
-                              DropdownMenuItem(
-                                value: SubscriptionTier.essentiel,
-                                child: Text('Platon (Essentiel)'),
-                              ),
-                              DropdownMenuItem(
-                                value: SubscriptionTier.confort,
-                                child: Text('Aristote (Confort)'),
-                              ),
-                            ],
-                            onChanged: (v) {
-                              if (v != null) setState(() => _tierAccess = v);
-                            },
                           ),
-                        ),
+                        ],
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -364,30 +473,47 @@ class _TeacherContributionEditorSheetState
                       ],
                     ),
                     const SizedBox(height: 14),
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      alignment: WrapAlignment.spaceBetween,
                       children: [
-                        Expanded(
-                          child: Text(
-                            'Contenu pédagogique ($wordCount mots)',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13,
-                              color: withinRecommended
-                                  ? Colors.green.shade700
-                                  : null,
-                            ),
+                        Text(
+                          'Contenu pédagogique ($wordCount mots)',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                            color: withinRecommended
+                                ? Colors.green.shade700
+                                : null,
                           ),
                         ),
-                        ChoiceChip(
-                          label: const Text('Rédiger'),
-                          selected: !_showPreview,
-                          onSelected: (_) => setState(() => _showPreview = false),
-                        ),
-                        const SizedBox(width: 6),
-                        ChoiceChip(
-                          label: const Text('Aperçu'),
-                          selected: _showPreview,
-                          onSelected: (_) => setState(() => _showPreview = true),
+                        Wrap(
+                          spacing: 6,
+                          children: [
+                            OutlinedButton.icon(
+                              onPressed: _insertDisciplineTemplate,
+                              icon: const Icon(Icons.auto_fix_high_rounded,
+                                  size: 16),
+                              label: const Text('Insérer le modèle'),
+                              style: OutlinedButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                              ),
+                            ),
+                            ChoiceChip(
+                              label: const Text('Rédiger'),
+                              selected: !_showPreview,
+                              onSelected: (_) =>
+                                  setState(() => _showPreview = false),
+                            ),
+                            ChoiceChip(
+                              label: const Text('Aperçu'),
+                              selected: _showPreview,
+                              onSelected: (_) =>
+                                  setState(() => _showPreview = true),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -398,10 +524,10 @@ class _TeacherContributionEditorSheetState
                         minLines: 8,
                         maxLines: 14,
                         onChanged: (_) => setState(() {}),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText:
-                              'Rédigez votre Focus, Méthode ou Analyse de texte en Markdown clair...',
-                          border: OutlineInputBorder(),
+                              'Rédigez votre apport (${_guide.labelFor(_moduleType)}) ou cliquez sur « Insérer le modèle »…',
+                          border: const OutlineInputBorder(),
                           alignLabelWithHint: true,
                         ),
                       )
@@ -417,11 +543,61 @@ class _TeacherContributionEditorSheetState
                           ),
                         ),
                         child: MarkdownBody(
-                          data: _contentController.text.trim().isEmpty
+                          data: _composeFullMarkdown().trim().isEmpty
                               ? '*Aucun contenu à prévisualiser.*'
-                              : _contentController.text,
+                              : _composeFullMarkdown(),
                         ),
                       ),
+                    const SizedBox(height: 14),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF1B2133)
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Colors.grey.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          CheckboxListTile(
+                            value: _includeExpressProposal,
+                            onChanged: (v) => setState(
+                              () => _includeExpressProposal = v ?? false,
+                            ),
+                            controlAffinity: ListTileControlAffinity.leading,
+                            title: Text(
+                              _guide.expressOptionLabel,
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: const Text(
+                              'Optionnel — par défaut, l’IA génère automatiquement les Quiz, TD et Textes antithétiques à partir du cours validé.',
+                              style: TextStyle(fontSize: 11.5),
+                            ),
+                          ),
+                          if (_includeExpressProposal)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                              child: TextField(
+                                controller: _expressProposalController,
+                                minLines: 3,
+                                maxLines: 7,
+                                decoration: InputDecoration(
+                                  labelText:
+                                      'Proposition expresse (exercice / texte)',
+                                  hintText: _guide.expressOptionHint,
+                                  border: const OutlineInputBorder(),
+                                  alignLabelWithHint: true,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                     const SizedBox(height: 18),
                     Wrap(
                       spacing: 10,
