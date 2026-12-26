@@ -49,24 +49,41 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
 
       List<Map<String, dynamic>> members = const [];
       List<RoleApplicationItem> pending = const [];
-      if (chosen != null) {
+      try {
+        pending = await _appService.fetchAllPendingContributorRequests();
+      } catch (e) {
+        debugPrint('fetchAllPendingContributorRequests indisponible: $e');
+      }
+      var effectiveChosen = chosen;
+      if (_selectedPoleKey == null &&
+          widget.initialPoleKey == null &&
+          pending.isNotEmpty) {
+        final firstPendingPole = pending.first.poleOrDiscipline;
+        if (poles.any((p) => p['pole_key'].toString() == firstPendingPole)) {
+          effectiveChosen = firstPendingPole;
+        }
+      }
+      if (effectiveChosen != null) {
         final memberRows = await _supabase.client
             .from('contrib_members')
             .select()
-            .eq('pole_key', chosen)
+            .eq('pole_key', effectiveChosen)
             .order('created_at', ascending: false);
         members = List<Map<String, dynamic>>.from(memberRows as List);
-        try {
-          pending = await _appService.fetchPendingContributorRequests(chosen);
-        } catch (e) {
-          debugPrint('fetchPendingContributorRequests indisponible: $e');
+        if (pending.isEmpty) {
+          try {
+            pending =
+                await _appService.fetchPendingContributorRequests(effectiveChosen);
+          } catch (e) {
+            debugPrint('fetchPendingContributorRequests indisponible: $e');
+          }
         }
       }
 
       if (!mounted) return;
       setState(() {
         _poles = poles;
-        _selectedPoleKey = chosen;
+        _selectedPoleKey = effectiveChosen;
         _members = members;
         _pendingRequests = pending;
         _isLoading = false;
@@ -304,6 +321,8 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
                               const SizedBox(height: 4),
                               Text(
                                 [
+                                  if (req.poleOrDiscipline.isNotEmpty)
+                                    'Pôle : ${req.poleOrDiscipline}',
                                   if (req.whatsappPhone.isNotEmpty)
                                     'WhatsApp : ${req.whatsappPhone}',
                                   if (req.institutionName.isNotEmpty)

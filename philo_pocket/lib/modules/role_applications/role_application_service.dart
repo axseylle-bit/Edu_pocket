@@ -137,6 +137,20 @@ class RoleApplicationService {
         .toList();
   }
 
+  /// Charge toutes les demandes Contributeur en attente visibles par le DPF
+  /// (filtrées par RLS sur ses pôles) ou par le Super Admin (tous les pôles).
+  Future<List<RoleApplicationItem>> fetchAllPendingContributorRequests() async {
+    final rows = await _supabase.client
+        .from('role_applications')
+        .select()
+        .eq('requested_role', 'contributor')
+        .eq('status', 'PENDING')
+        .order('created_at', ascending: true);
+    return (rows as List)
+        .map((e) => RoleApplicationItem.fromMap(Map<String, dynamic>.from(e)))
+        .toList();
+  }
+
   Future<String> uploadProof({
     required Uint8List bytes,
     required String fileName,
