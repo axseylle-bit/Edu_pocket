@@ -220,11 +220,204 @@ class _IpTrainingHomeScreenState extends ConsumerState<IpTrainingHomeScreen> {
     final externalHomeRoute = _externalHomeRouteFor(studentState);
     final filtered = _filteredContents;
 
+    if (!_service.isAuthenticated) {
+      return Scaffold(
+        backgroundColor:
+            isDark ? const Color(0xFF0E1320) : AppColors.backgroundLight,
+        appBar: const EduAppBar(
+          title: Text('Formation Continue (IP)'),
+          centerTitle: true,
+          backgroundColor: AppColors.techBlueprintDark,
+          foregroundColor: Colors.white,
+          fallbackRoute: '/welcome',
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 680),
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF0D223A), Color(0xFF1A3A5C)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFFD97706).withValues(alpha: 0.65),
+                        width: 1.3,
+                      ),
+                    ),
+                    child: const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Formation Continue (IP)',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        SizedBox(height: 6),
+                        Text(
+                          'Choisissez votre profil pour vous inscrire ou vous connecter à votre espace dédié.',
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 13.5,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      side: BorderSide(
+                        color: const Color(0xFFD97706).withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Row(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: Color(0xFFD97706),
+                                child: Icon(
+                                  Icons.school_rounded,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  'Enseignant',
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            'Inscrivez-vous ou connectez-vous librement pour suivre les formations continues, fiches méthodologiques et guides des Inspecteurs Pédagogiques.',
+                            style: TextStyle(fontSize: 13, height: 1.4),
+                          ),
+                          const SizedBox(height: 14),
+                          SizedBox(
+                            width: double.infinity,
+                            child: FilledButton.icon(
+                              key: const Key('ip_training_signup_button'),
+                              onPressed: () => context.go(
+                                '/auth?redirect=%2Fformation-ip&mode=ip',
+                              ),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFFD97706),
+                                foregroundColor: Colors.white,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 13),
+                              ),
+                              icon: const Icon(Icons.person_add_alt_1_rounded,
+                                  size: 18),
+                              label: const Text('Enseignant'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      side: BorderSide(
+                        color: AppColors.techBlueprintDark
+                            .withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Row(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: AppColors.techBlueprintDark,
+                                child: Icon(
+                                  Icons.workspace_premium_rounded,
+                                  color: Color(0xFFFDE68A),
+                                ),
+                              ),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  'Inspecteur Pédagogique',
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            'Connectez-vous avec votre compte habilité par la Direction EduPocket pour accéder à votre Studio Inspecteur et publier vos formations.',
+                            style: TextStyle(fontSize: 13, height: 1.4),
+                          ),
+                          const SizedBox(height: 14),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              key: const Key('ip_training_login_button'),
+                              onPressed: () => context.go(
+                                '/auth?redirect=%2Fformation-ip&mode=ip_inspector',
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.techBlueprintDark,
+                                side: const BorderSide(
+                                  color: AppColors.techBlueprintDark,
+                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 13),
+                              ),
+                              icon: const Icon(Icons.login_rounded, size: 18),
+                              label: const Text('Inspecteur'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor:
           isDark ? const Color(0xFF0E1320) : AppColors.backgroundLight,
       appBar: EduAppBar(
-        title: const Text('Formation Continue (IP)'),
+        title: Text(
+          isInspectorOrAdmin
+              ? 'Espace Inspecteur Pédagogique'
+              : 'Formation Continue (Enseignant)',
+        ),
         centerTitle: true,
         backgroundColor: AppColors.techBlueprintDark,
         foregroundColor: Colors.white,

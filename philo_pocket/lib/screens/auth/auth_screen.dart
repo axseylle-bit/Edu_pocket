@@ -57,15 +57,20 @@ class _AuthScreenState extends State<AuthScreen> {
   bool get _isContributorAuthFlow =>
       widget.authMode == 'contributor' || _safeRedirect == '/contributeurs';
 
+  bool get _isIpInspectorAuthFlow => widget.authMode == 'ip_inspector';
+
   bool get _isIpAuthFlow =>
-      widget.authMode == 'ip' || _safeRedirect == '/formation-ip';
+      !_isIpInspectorAuthFlow &&
+      (widget.authMode == 'ip' || _safeRedirect == '/formation-ip');
 
   bool get _isParentAuthFlow => _safeRedirect == '/parent';
 
   @override
   void initState() {
     super.initState();
-    _isLogin = _isContributorAuthFlow ? true : widget.initialIsLogin;
+    _isLogin = (_isContributorAuthFlow || _isIpInspectorAuthFlow)
+        ? true
+        : widget.initialIsLogin;
     _checkExistingAuth();
   }
 
@@ -155,9 +160,11 @@ class _AuthScreenState extends State<AuthScreen> {
       return;
     }
 
-    if (!_isLogin && _isContributorAuthFlow) {
+    if (!_isLogin && (_isContributorAuthFlow || _isIpInspectorAuthFlow)) {
       _showError(
-        'L’Espace Contributeurs est réservé aux comptes validés par un Directeur de Pôle et de Filière (DPF). Passez par « Équipe pédagogique » pour déposer une demande.',
+        _isIpInspectorAuthFlow
+            ? 'L’Espace Inspecteur Pédagogique est réservé aux comptes habilités par la Direction EduPocket. Utilisez la connexion.'
+            : 'L’Espace Contributeurs est réservé aux comptes validés par un Directeur de Pôle et de Filière (DPF). Passez par « Équipe pédagogique » pour déposer une demande.',
       );
       return;
     }
@@ -686,6 +693,41 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                     ),
                   ],
+                  if (_isIpInspectorAuthFlow) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      key: const Key('auth_ip_inspector_banner'),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.techBlueprintDark.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFFD97706).withValues(alpha: 0.7),
+                        ),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(
+                            Icons.verified_user_rounded,
+                            color: AppColors.techBlueprintDark,
+                            size: 20,
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Espace Inspecteur Pédagogique : connectez-vous avec le compte habilité par la Direction EduPocket pour accéder à votre Studio Inspecteur.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.techBlueprintDark,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   if (_isIpAuthFlow) ...[
                     const SizedBox(height: 12),
                     Container(
@@ -935,7 +977,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   ),
                   const SizedBox(height: 16),
                   */
-                if (!_isContributorAuthFlow)
+                if (!_isContributorAuthFlow && !_isIpInspectorAuthFlow)
                   TextButton(
                     key: const Key('auth_toggle_signup_button'),
                     onPressed: () {
@@ -953,6 +995,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 if (!_isContributorAuthFlow &&
                     !_isApplicantAuthFlow &&
                     !_isIpAuthFlow &&
+                    !_isIpInspectorAuthFlow &&
                     !_isParentAuthFlow) ...[
                   const SizedBox(height: 24),
                   const Divider(),
