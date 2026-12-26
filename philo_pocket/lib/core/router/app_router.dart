@@ -191,7 +191,9 @@ final GoRouter appRouter = GoRouter(
     if (!supabase.isAuthenticated) {
       if (location == '/demande-habilitation') {
         final roleParam = state.uri.queryParameters['role'];
-        final target = (roleParam == 'dpf_director' || roleParam == 'contributor')
+        final target = (roleParam == 'dpf_director' ||
+                roleParam == 'dpf_deputy' ||
+                roleParam == 'contributor')
             ? '/demande-habilitation?role=$roleParam'
             : '/demande-habilitation';
         return '/auth?redirect=${Uri.encodeComponent(target)}&mode=applicant';

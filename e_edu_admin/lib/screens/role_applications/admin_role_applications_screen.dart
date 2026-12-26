@@ -70,7 +70,11 @@ class _AdminRoleApplicationsScreenState
           (a['status']?.toString() ?? '') != _statusFilter) {
         return false;
       }
-      if (role != null && (a['requested_role']?.toString() ?? '') != role) {
+      final reqRole = a['requested_role']?.toString() ?? '';
+      if (role == 'dpf_director') {
+        return reqRole == 'dpf_director' || reqRole == 'dpf_deputy';
+      }
+      if (role != null && reqRole != role) {
         return false;
       }
       return true;
@@ -153,7 +157,8 @@ class _AdminRoleApplicationsScreenState
         .where(
           (a) =>
               a['status']?.toString() == 'PENDING' &&
-              a['requested_role']?.toString() == 'dpf_director',
+              (a['requested_role']?.toString() == 'dpf_director' ||
+                  a['requested_role']?.toString() == 'dpf_deputy'),
         )
         .length;
     final pendingIp = _apps
@@ -313,6 +318,16 @@ class _AdminRoleApplicationsScreenState
                 spacing: 14,
                 runSpacing: 4,
                 children: [
+                  if (a['requested_role']?.toString() == 'dpf_director')
+                    const Text(
+                      'Rang : DPF Principal',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  if (a['requested_role']?.toString() == 'dpf_deputy')
+                    const Text(
+                      'Rang : DPF Adjoint',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
                   Text('Pôle / Discipline : ${a['pole_or_discipline'] ?? '-'}'),
                   if ((a['matricule']?.toString() ?? '').isNotEmpty)
                     Text(

@@ -23,6 +23,10 @@ class TeamAccessHubScreen extends StatelessWidget {
         backgroundColor: Color(0xFF001B2A),
         foregroundColor: Colors.white,
         fallbackRoute: '/welcome',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil', route: '/welcome'),
+          EduBreadcrumbItem('Espace DPF & Contributeurs'),
+        ],
       ),
       body: SafeArea(
         child: Center(
@@ -79,32 +83,63 @@ class TeamAccessHubScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 _hierarchyTile(
                   icon: Icons.groups_rounded,
-                  title: 'Directeur de Pôle et de Filière (DPF)',
+                  title: 'Directeur de Pôle et de Filière (DPF Principal / Adjoint)',
                   subtitle:
-                      'Pilote son pôle/filière (et sa discipline dans tous les pôles où elle est enseignée). Candidature validée par le Super Admin.',
+                      'Pilote tout son pôle (et sa discipline dans les autres pôles). DPF Principal : matricule obligatoire (noyau dur) · DPF Adjoint : sans matricule.',
                 ),
                 const SizedBox(height: 10),
-                FilledButton.icon(
-                  key: const Key('team_hub_apply_dpf_button'),
-                  onPressed: () {
-                    if (isAuthenticated) {
-                      context.push('/demande-habilitation?role=dpf_director');
-                    } else {
-                      context.go(
-                        '/auth?redirect=%2Fdemande-habilitation%3Frole%3Ddpf_director&mode=applicant',
-                      );
-                    }
-                  },
-                  icon: const Icon(Icons.workspace_premium_rounded),
-                  label: const Text('Candidature DPF'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF001B2A),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        key: const Key('team_hub_apply_dpf_button'),
+                        onPressed: () {
+                          if (isAuthenticated) {
+                            context.push('/demande-habilitation?role=dpf_director');
+                          } else {
+                            context.go(
+                              '/auth?redirect=%2Fdemande-habilitation%3Frole%3Ddpf_director&mode=applicant',
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.workspace_premium_rounded, size: 18),
+                        label: const Text('DPF Principal'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF001B2A),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton.icon(
+                        key: const Key('team_hub_apply_dpf_deputy_button'),
+                        onPressed: () {
+                          if (isAuthenticated) {
+                            context.push('/demande-habilitation?role=dpf_deputy');
+                          } else {
+                            context.go(
+                              '/auth?redirect=%2Fdemande-habilitation%3Frole%3Ddpf_deputy&mode=applicant',
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.supervisor_account_rounded, size: 18),
+                        label: const Text('DPF Adjoint'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF1F4E5F),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 _hierarchyTile(

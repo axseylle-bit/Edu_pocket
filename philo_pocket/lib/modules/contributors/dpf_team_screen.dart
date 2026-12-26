@@ -198,6 +198,11 @@ class _DpfTeamScreenState extends State<DpfTeamScreen> {
         backgroundColor: Color(0xFF001B2A),
         foregroundColor: Colors.white,
         fallbackRoute: '/contributeurs',
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil EduPocket', route: '/hub?view=disciplines'),
+          EduBreadcrumbItem('Espace DPF', route: '/contributeurs'),
+          EduBreadcrumbItem('Équipe & Candidatures'),
+        ],
       ),
       floatingActionButton: (_selectedPoleKey != null && !quotaFull)
           ? FloatingActionButton.extended(

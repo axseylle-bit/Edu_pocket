@@ -44,13 +44,16 @@ class _RoleApplicationFormScreenState
   bool _isSubmitting = false;
   String? _error;
 
-  bool get _isDpfApplication => _requestedRole == 'dpf_director';
+  bool get _isDpfPrincipal => _requestedRole == 'dpf_director';
+  bool get _isDpfDeputy => _requestedRole == 'dpf_deputy';
+  bool get _isDpfApplication => _isDpfPrincipal || _isDpfDeputy;
 
   @override
   void initState() {
     super.initState();
-    _requestedRole = widget.initialRole == 'dpf_director'
-        ? 'dpf_director'
+    _requestedRole = (widget.initialRole == 'dpf_director' ||
+            widget.initialRole == 'dpf_deputy')
+        ? widget.initialRole
         : 'contributor';
     _loadExisting();
   }
@@ -77,12 +80,14 @@ class _RoleApplicationFormScreenState
         }
         setState(() {
           if (widget.initialRole == 'dpf_director' ||
+              widget.initialRole == 'dpf_deputy' ||
               widget.initialRole == 'contributor') {
             _requestedRole = widget.initialRole;
+          } else if (existing.requestedRole == 'dpf_director' ||
+              existing.requestedRole == 'dpf_deputy') {
+            _requestedRole = existing.requestedRole;
           } else {
-            _requestedRole = existing.requestedRole == 'dpf_director'
-                ? 'dpf_director'
-                : 'contributor';
+            _requestedRole = 'contributor';
           }
           _poleOrDiscipline = existing.poleOrDiscipline.isNotEmpty
               ? existing.poleOrDiscipline
@@ -144,10 +149,10 @@ class _RoleApplicationFormScreenState
       setState(() => _error = 'Veuillez saisir votre nom et prénom complets.');
       return;
     }
-    if (_isDpfApplication && _matriculeCtrl.text.trim().length < 3) {
+    if (_isDpfPrincipal && _matriculeCtrl.text.trim().length < 3) {
       setState(
         () => _error =
-            'Le numéro de matricule est obligatoire pour une candidature DPF.',
+            'Le numéro de matricule est obligatoire pour une candidature DPF Principal.',
       );
       return;
     }
@@ -177,7 +182,7 @@ class _RoleApplicationFormScreenState
         city: _cityCtrl.text,
         motivation: _motivationCtrl.text,
         proofPath: proofPath,
-        matricule: _isDpfApplication ? _matriculeCtrl.text : '',
+        matricule: _isDpfPrincipal ? _matriculeCtrl.text : '',
       );
       await ref.read(studentProvider.notifier).loadStudentData();
       if (!mounted) return;
@@ -202,12 +207,27 @@ class _RoleApplicationFormScreenState
       backgroundColor: AppColors.backgroundLight,
       appBar: EduAppBar(
         title: Text(
-          _isDpfApplication ? 'Candidature DPF' : 'Candidature Contributeur',
+          _isDpfPrincipal
+              ? 'Candidature DPF Principal'
+              : (_isDpfDeputy
+                  ? 'Candidature DPF Adjoint'
+                  : 'Candidature Contributeur'),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
         fallbackRoute: '/equipe-pedagogique',
+        breadcrumbs: [
+          const EduBreadcrumbItem(
+            'Espace DPF & Contributeurs',
+            route: '/equipe-pedagogique',
+          ),
+          EduBreadcrumbItem(
+            _isDpfPrincipal
+                ? 'DPF Principal'
+                : (_isDpfDeputy ? 'DPF Adjoint' : 'Contributeur'),
+          ),
+        ],
       ),
       body: SafeArea(
         child: _isLoadingExisting
@@ -218,6 +238,32 @@ class _RoleApplicationFormScreenState
                   child: ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
+                      if (_isDpfApplication) ...[
+                        SegmentedButton<String>(
+                          segments: const [
+                            ButtonSegment<String>(
+                              value: 'dpf_director',
+                              icon: Icon(Icons.workspace_premium_rounded, size: 16),
+                              label: Text('DPF Principal'),
+                            ),
+                            ButtonSegment<String>(
+                              value: 'dpf_deputy',
+                              icon: Icon(Icons.supervisor_account_rounded, size: 16),
+                              label: Text('DPF Adjoint'),
+                            ),
+                          ],
+                          selected: {_requestedRole},
+                          onSelectionChanged: (sel) {
+                            if (sel.isNotEmpty) {
+                              setState(() {
+                                _requestedRole = sel.first;
+                                _error = null;
+                              });
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                      ],
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
@@ -237,9 +283,11 @@ class _RoleApplicationFormScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              _isDpfApplication
-                                  ? 'Candidature Directeur de Pôle et de Filière (DPF)'
-                                  : 'Candidature Enseignant Contributeur',
+                              _isDpfPrincipal
+                                  ? 'Candidature DPF Principal (Noyau dur décisionnel)'
+                                  : (_isDpfDeputy
+                                      ? 'Candidature DPF Adjoint (Pilotage opérationnel)'
+                                      : 'Candidature Enseignant Contributeur'),
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -250,9 +298,11 @@ class _RoleApplicationFormScreenState
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              _isDpfApplication
-                                  ? 'Votre candidature DPF est transmise directement au Super Admin EduPocket pour validation (numéro de matricule obligatoire).'
-                                  : 'Votre demande est transmise au DPF de votre pôle pour validation dans la limite du quota (accès limité à votre matière).',
+                              _isDpfPrincipal
+                                  ? 'Transmise au Super Admin EduPocket pour validation. Numéro de matricule obligatoire. Accès à tout votre pôle et aux pôles où votre discipline existe.'
+                                  : (_isDpfDeputy
+                                      ? 'Transmise au Super Admin EduPocket pour validation. Aucun matricule exigé. Mêmes droits opérationnels sur votre pôle, hors noyau dur décisionnel.'
+                                      : 'Transmise au DPF de votre pôle pour validation dans la limite du quota (accès strictement limité à votre matière).'),
                               style: const TextStyle(
                                 fontSize: 12.5,
                                 color: AppColors.textDark,
@@ -297,14 +347,14 @@ class _RoleApplicationFormScreenState
                           fillColor: Colors.white,
                         ),
                       ),
-                      if (_isDpfApplication) ...[
+                      if (_isDpfPrincipal) ...[
                         const SizedBox(height: 12),
                         TextField(
                           key: const Key('role_app_matricule_field'),
                           controller: _matriculeCtrl,
                           decoration: const InputDecoration(
                             labelText: 'Numéro de matricule *',
-                            hintText: 'Ex. 123456-A (obligatoire pour DPF)',
+                            hintText: 'Ex. 123456-A (obligatoire pour DPF Principal)',
                             border: OutlineInputBorder(),
                             filled: true,
                             fillColor: Colors.white,

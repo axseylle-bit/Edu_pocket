@@ -153,16 +153,27 @@ class _ContributorsHomeScreenState
         studentState.hasFullAccess;
     final isDpfOrAdmin =
         studentState.isDpfDirector || studentState.hasFullAccess;
+    final rawRole = studentState.adminPreviewRole ?? studentState.normalizedRole;
+    final isDpfDeputy = rawRole == 'dpf_deputy';
+    final isDpfPrincipal =
+        rawRole == 'dpf_director' || (isDpfOrAdmin && !isDpfDeputy);
     final fallbackHomeRoute = _homeRouteFor(studentState);
+    final spaceTitle = isDpfPrincipal
+        ? 'Espace DPF Principal'
+        : (isDpfDeputy ? 'Espace DPF Adjoint' : 'Espace Contributeurs');
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: EduAppBar(
-        title: const Text('Espace Contributeurs'),
+        title: Text(spaceTitle),
         centerTitle: true,
         backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
         fallbackRoute: fallbackHomeRoute,
+        breadcrumbs: [
+          EduBreadcrumbItem('Accueil EduPocket', route: fallbackHomeRoute),
+          EduBreadcrumbItem(spaceTitle),
+        ],
         actions: [
           if (_supabase.isAuthenticated)
             IconButton(
@@ -284,9 +295,11 @@ class _ContributorsHomeScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              isDpfOrAdmin
-                                  ? 'Direction Pédagogique (DPF)'
-                                  : 'Enseignant Contributeur EduPocket',
+                              isDpfPrincipal
+                                  ? 'DPF Principal — Direction de Pôle'
+                                  : (isDpfDeputy
+                                      ? 'DPF Adjoint — Pilotage de Pôle'
+                                      : 'Enseignant Contributeur EduPocket'),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 18,
@@ -295,7 +308,11 @@ class _ContributorsHomeScreenState
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'Production de contenus pour la maison mère (EduPocket Élèves).',
+                              isDpfPrincipal
+                                  ? 'Noyau dur décisionnel · Accès complet à votre pôle et aux pôles où votre discipline existe.'
+                                  : (isDpfDeputy
+                                      ? 'Collaborateur immédiat du DPF Principal · Gestion et validation des contributeurs du pôle (hors noyau dur décisionnel).'
+                                      : 'Production de contenus pour votre matière, sous validation du DPF de votre pôle.'),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.8),
                                 fontSize: 12.8,

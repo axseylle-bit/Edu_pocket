@@ -78,7 +78,14 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
         centerTitle: true,
         backgroundColor: const Color(0xFF001B2A),
         foregroundColor: Colors.white,
-        fallbackRoute: '/welcome',
+        fallbackRoute: '/equipe-pedagogique',
+        breadcrumbs: const [
+          EduBreadcrumbItem(
+            'Espace DPF & Contributeurs',
+            route: '/equipe-pedagogique',
+          ),
+          EduBreadcrumbItem('Suivi de ma demande'),
+        ],
         actions: [
           IconButton(
             tooltip: 'Actualiser',
@@ -175,8 +182,9 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
                             SizedBox(
                               width: double.infinity,
                               child: FilledButton.icon(
-                                onPressed: () =>
-                                    context.push('/demande-habilitation'),
+                                onPressed: () => context.push(
+                                  '/demande-habilitation?role=${app?.requestedRole ?? 'contributor'}',
+                                ),
                                 icon: const Icon(Icons.edit_document),
                                 label: Text(
                                   isRejected
@@ -188,16 +196,36 @@ class _PendingApprovalScreenState extends ConsumerState<PendingApprovalScreen> {
                                   foregroundColor: Colors.white,
                                 ),
                               ),
+                            )
+                          else
+                            SizedBox(
+                              width: double.infinity,
+                              child: FilledButton.icon(
+                                onPressed: _refresh,
+                                icon: const Icon(Icons.refresh_rounded),
+                                label: const Text('Vérifier si ma demande est validée'),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: const Color(0xFF0F3D2E),
+                                  foregroundColor: Colors.white,
+                                ),
+                              ),
                             ),
                           const SizedBox(height: 10),
                           SizedBox(
                             width: double.infinity,
                             child: OutlinedButton.icon(
-                              onPressed: () => context.go('/formation-ip'),
-                              icon: const Icon(Icons.menu_book_rounded),
-                              label: const Text(
-                                'Consulter Formation Continue (IP)',
-                              ),
+                              onPressed: () => context.go('/hub?view=disciplines'),
+                              icon: const Icon(Icons.explore_rounded),
+                              label: const Text('Explorer EduPocket en attendant'),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              onPressed: () => context.go('/equipe-pedagogique'),
+                              icon: const Icon(Icons.arrow_back_rounded),
+                              label: const Text('Retour à l’espace DPF & Contributeurs'),
                             ),
                           ),
                           const SizedBox(height: 6),

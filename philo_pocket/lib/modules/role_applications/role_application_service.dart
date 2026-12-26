@@ -58,7 +58,9 @@ class RoleApplicationItem {
   String get roleLabel {
     switch (requestedRole) {
       case 'dpf_director':
-        return 'Directeur de Pôle et de Filière (DPF)';
+        return 'DPF Principal (Directeur de Pôle et de Filière)';
+      case 'dpf_deputy':
+        return 'DPF Adjoint (Directeur Adjoint de Pôle)';
       case 'ip_inspector':
         return 'Inspecteur Pédagogique';
       default:
