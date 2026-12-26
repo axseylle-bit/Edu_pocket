@@ -83,8 +83,16 @@ class CourseDetailScreen extends StatelessWidget {
               ),
               child: ElevatedButton(
                 onPressed: () {
-                  // Aller vers le Quiz
-                  context.push('/quiz');
+                  // Aller vers le Quiz de philosophie correspondant
+                  context.push(
+                    Uri(
+                      path: '/quiz',
+                      queryParameters: {
+                        'notion': title,
+                        'discipline': 'philo',
+                      },
+                    ).toString(),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 56),

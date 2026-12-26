@@ -27,6 +27,7 @@ import '../../core/widgets/course_certification_card.dart';
 import '../../modules/contributors/contributor_chapter_service.dart';
 import '../../modules/contributors/ip_dpf_intervention_service.dart';
 import '../../modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
+import '../../modules/teacher_contributions/widgets/teacher_contribution_editor_sheet.dart';
 import '../../core/services/security_service.dart';
 
 /// Découpage didactique d'un segment de connaissance de Philosophie
@@ -388,20 +389,29 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 : effectiveDiscKey == 'francais'
                     ? 'Français'
                     : 'Philosophie';
-    final discFallback = effectiveDiscKey == 'philo'
-        ? '/cours?discipline=philo'
-        : '/cours?discipline=$effectiveDiscKey';
+    final isStrictContributor =
+        student.isContributor && !student.hasFullAccess && !student.isDpfDirector;
+    final discFallback = isStrictContributor
+        ? '/contributeurs'
+        : (effectiveDiscKey == 'philo'
+            ? '/cours?discipline=philo'
+            : '/cours?discipline=$effectiveDiscKey');
     final discHomeRoute = effectiveDiscKey == 'philo'
         ? '/philo-pocket'
         : '/discipline-space?discipline=$effectiveDiscKey';
-    final viewerBreadcrumbs = <EduBreadcrumbItem>[
-      const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
-      EduBreadcrumbItem(discLabel, route: discHomeRoute),
-      EduBreadcrumbItem(widget.notion),
-    ];
+    final viewerBreadcrumbs = isStrictContributor
+        ? <EduBreadcrumbItem>[
+            const EduBreadcrumbItem('Accueil', route: '/contributeurs'),
+            const EduBreadcrumbItem('Espace Contributeurs',
+                route: '/contributeurs'),
+            EduBreadcrumbItem(widget.notion),
+          ]
+        : <EduBreadcrumbItem>[
+            const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
+            EduBreadcrumbItem(discLabel, route: discHomeRoute),
+            EduBreadcrumbItem(widget.notion),
+          ];
 
-    final isStrictContributor =
-        student.isContributor && !student.hasFullAccess && !student.isDpfDirector;
     if (isStrictContributor) {
       if (_checkingContributorLock) {
         return const Scaffold(
@@ -697,7 +707,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
 
                 final userTier =
                     student.effectiveTierForDiscipline(widget.discipline);
-                final hasFullAccess = student.canInspectAllCourses;
+                final isContributorWorkMode =
+                    isStrictContributor && _contributorChapterUnlocked;
+                final hasFullAccess =
+                    student.canInspectAllCourses || isContributorWorkMode;
                 final isConfort = hasFullAccess || userTier == SubscriptionTier.confort;
                 final isEssentiel = !hasFullAccess && userTier == SubscriptionTier.essentiel;
                 final isGratuit = !hasFullAccess && userTier == SubscriptionTier.gratuit;
@@ -762,7 +775,15 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // Badge supérieur explicatif selon la discipline et le palier
-                      if (isPlaceholder) ...[
+                      if (isContributorWorkMode) ...[
+                        _buildContributorWorkBanner(
+                          context: context,
+                          discipline: discipline,
+                          niveau: niveau,
+                          student: student,
+                        ),
+                        const SizedBox(height: 16),
+                      ] else if (isPlaceholder) ...[
                         _buildInPreparationHeaderBadge(discipline),
                         const SizedBox(height: 16),
                       ] else if (isSegmentIntro) ...[
@@ -1350,6 +1371,82 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 );
               },
             ),
+      ),
+    );
+  }
+
+  Widget _buildContributorWorkBanner({
+    required BuildContext context,
+    required String discipline,
+    required String niveau,
+    required StudentState student,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0F3D2E).withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: const Color(0xFF0F3D2E).withValues(alpha: 0.35),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.edit_note_rounded, color: Color(0xFF0F3D2E)),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Mode Enseignant Contributeur — Chapitre ouvert',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                    color: Color(0xFF0F3D2E),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Ce chapitre vous a été attribué par votre DPF. Relisez le cours socle ci-dessous puis proposez un Focus, une Méthode ou une Analyse de texte pour validation.',
+            style: TextStyle(fontSize: 12.5, height: 1.4),
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () async {
+              final saved = await showTeacherContributionEditorSheet(
+                context: context,
+                disciplineCode: discipline,
+                notionKey: widget.notion,
+                defaultClassLevel: widget.niveau ?? niveau,
+                defaultAuthorName: student.userName,
+                defaultAuthorSchool: student.etablissementPrive,
+                isAdmin: student.hasFullAccess,
+              );
+              if (saved != null && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      saved.statutEditorial.isPublished
+                          ? 'Module publié dans « Éclairages des enseignants ».'
+                          : 'Contribution envoyée au DPF (${saved.statutEditorial.label}).',
+                    ),
+                  ),
+                );
+              }
+            },
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0F3D2E),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+            ),
+            icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
+            label: const Text('Proposer une contribution sur ce chapitre'),
+          ),
+        ],
       ),
     );
   }

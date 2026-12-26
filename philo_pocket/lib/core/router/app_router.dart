@@ -575,6 +575,22 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/course-detail',
       builder: (context, state) {
+        final notion = state.uri.queryParameters['notion'];
+        if (notion != null && notion.trim().isNotEmpty) {
+          final discipline = state.uri.queryParameters['discipline'];
+          final niveau = state.uri.queryParameters['niveau'];
+          final serie = state.uri.queryParameters['serie'];
+          return TeacherValidatedAccessGate(
+            featureTitle: 'Cours complet — $notion',
+            discipline: discipline,
+            child: CourseViewerScreen(
+              notion: notion,
+              discipline: discipline,
+              niveau: niveau,
+              serie: serie,
+            ),
+          );
+        }
         final title = state.extra as String? ?? 'Cours';
         return TeacherValidatedAccessGate(
           featureTitle: title,

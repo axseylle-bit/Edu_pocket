@@ -519,7 +519,7 @@ class _ContributorWorkspaceScreenState extends State<ContributorWorkspaceScreen>
                             onPressed: () {
                               context.push(
                                 Uri(
-                                  path: '/course-detail',
+                                  path: '/course-viewer',
                                   queryParameters: {
                                     'notion': notion,
                                     'niveau': niv,
