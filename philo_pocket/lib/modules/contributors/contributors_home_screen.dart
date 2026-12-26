@@ -439,16 +439,51 @@ class _ContributorsHomeScreenState
                             child: Icon(Icons.menu_book_rounded,
                                 color: Color(0xFFFDE68A)),
                           ),
-                          title: const Text(
-                            'Accéder au catalogue des cours élèves',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                          title: Text(
+                            studentState.hasFullAccess
+                                ? 'Accéder au catalogue des cours élèves'
+                                : 'Accéder aux cours de mon pôle / ma discipline',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          subtitle: const Text(
-                            'Proposer des Focus, Méthodes ou Analyses rattachés à votre discipline.',
+                          subtitle: Text(
+                            studentState.hasFullAccess
+                                ? 'Accès global à tous les pôles et cours (Super Admin).'
+                                : 'Consulter les cours de votre discipline (même cadenassés côté élèves) et gérer les Focus, Méthodes ou Analyses.',
                           ),
                           trailing:
                               const Icon(Icons.arrow_forward_ios_rounded, size: 15),
-                          onTap: () => context.go('/hub?view=disciplines'),
+                          onTap: () {
+                            if (studentState.hasFullAccess) {
+                              context.go('/hub?view=disciplines');
+                              return;
+                            }
+                            final poleKey = _directedPole?['pole_key']
+                                    ?.toString()
+                                    .trim()
+                                    .toLowerCase() ??
+                                _membership?['pole_key']
+                                    ?.toString()
+                                    .trim()
+                                    .toLowerCase() ??
+                                resolvePoleKeyForDiscipline(
+                                    studentState.teacherDiscipline);
+                            final rawDisc = studentState.teacherDiscipline
+                                .trim()
+                                .toLowerCase();
+                            final disc = rawDisc.isNotEmpty &&
+                                    rawDisc != 'philosophie'
+                                ? rawDisc
+                                : (poleKey.isNotEmpty ? poleKey : 'philo');
+                            context.push(
+                              Uri(
+                                path: '/cours',
+                                queryParameters: {
+                                  'discipline': disc,
+                                  'pole': poleKey.isNotEmpty ? poleKey : disc,
+                                },
+                              ).toString(),
+                            );
+                          },
                         ),
                       ),
                       if (studentState.hasFullAccess ||

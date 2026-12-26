@@ -104,11 +104,16 @@ const Set<String> _parentAllowedRoutes = {
 const String _roleSelectionRoute = '/role-selection';
 
 const Set<String> _adminOnlyRoutes = {
-  '/editorial-queue',
   '/teacher-validation',
 };
+
+const Set<String> _dpfOrAdminRoutes = {
+  '/editorial-queue',
+};
+
 const Set<String> _roleRestrictedRoutes = {
   ..._adminOnlyRoutes,
+  ..._dpfOrAdminRoutes,
   ..._teacherOnlyRoutes,
   ..._contributorOnlyRoutes,
   ..._parentOnlyRoutes,
@@ -165,6 +170,19 @@ String? resolveAuthorizedRoute({
 
   if (_adminOnlyRoutes.contains(location)) {
     if (isCreatorOrAdmin) return null;
+    return '/hub?view=disciplines';
+  }
+
+  if (_dpfOrAdminRoutes.contains(location)) {
+    if (isCreatorOrAdmin ||
+        normalizedRole == 'dpf_director' ||
+        normalizedRole == 'dpf_deputy') {
+      return null;
+    }
+    if (normalizedRole == 'contributor') return '/contributeurs';
+    if (normalizedRole == 'ip_inspector' || normalizedRole == 'ip_learner') {
+      return '/formation-ip';
+    }
     return '/hub?view=disciplines';
   }
 

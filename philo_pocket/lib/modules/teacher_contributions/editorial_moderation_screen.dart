@@ -150,7 +150,8 @@ class _EditorialModerationScreenState
 
   @override
   Widget build(BuildContext context) {
-    final isAdmin = ref.watch(studentProvider).isAdmin;
+    final student = ref.watch(studentProvider);
+    final canModerate = student.isAdmin || student.isDpfDirector;
     final bypassForTest =
         widget.initialContributions != null || widget.initialApplications != null;
 
@@ -159,7 +160,7 @@ class _EditorialModerationScreenState
       appBar: EduAppBar(
         backgroundColor: TeacherOnboardingPalette.midnightBlue,
         foregroundColor: Colors.white,
-        fallbackRoute: '/hub?view=disciplines',
+        fallbackRoute: '/contributeurs',
         title: Text(
           'File éditoriale & Enseignants',
           style: TeacherOnboardingPalette.titleStyle(
@@ -178,7 +179,7 @@ class _EditorialModerationScreenState
           ],
         ),
       ),
-      body: !isAdmin && !bypassForTest
+      body: !canModerate && !bypassForTest
           ? const Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
