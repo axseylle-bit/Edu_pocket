@@ -398,6 +398,197 @@ class _IpnResourcesScreenState extends State<IpnResourcesScreen>
           'type': 'md',
           'desc': 'Sujets officiels et exercices d\'application',
         },
+        // ── Fiches APC (50 min), Livrets TD & 4 Sujets Type BEPC 2027 (6e à 3e) ──
+        {
+          'title': '3ème — 4 Sujets Type BEPC 2027 (Corrigés & Grille 100 pts)',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_4_Sujets_Type_BEPC_2027_Corriges_IPN.md',
+          'type': 'md',
+          'desc':
+              'Conformes au Nouveau Référentiel BEPC 2027 (QCM + Num + Géom + SI)',
+        },
+        {
+          'title': '3ème — Livret Complet TD & Remédiation (48 séquences)',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Complément officiel des 6 h/semaine avec corrigés (BEPC)',
+        },
+        {
+          'title': '3ème · T1 Palier 1 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T1_Palier1_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 1 à 7 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '3ème · T1 Palier 2 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T1_Palier2_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 8 à 15 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '3ème · T2 Palier 3 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 16 à 23 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '3ème · T2 Palier 4 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 24 à 31 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '3ème · T3 Palier 5 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 32 à 41 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '3ème · T3 Palier 6 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 42 à 48 + Bilan annuel BEPC',
+        },
+        {
+          'title': '4ème — Livret Complet TD & Remédiation (36 séquences)',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Complément officiel des 4 h/semaine (72 séances TD corrigées)',
+        },
+        {
+          'title': '4ème · T1 Palier 1 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T1_Palier1_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 1 à 5 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '4ème · T1 Palier 2 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T1_Palier2_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 6 à 10 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '4ème · T2 Palier 3 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 11 à 17 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '4ème · T2 Palier 4 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 18 à 24 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '4ème · T3 Palier 5 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 25 à 30 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '4ème · T3 Palier 6 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 31 à 36 + Bilan annuel 4ème',
+        },
+        {
+          'title': '5ème — Livret Complet TD & Remédiation (33 séquences)',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Complément officiel des 4 h/semaine (66 séances TD corrigées)',
+        },
+        {
+          'title': '5ème · T1 Palier 1 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T1_Palier1_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 1 à 5 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '5ème · T1 Palier 2 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T1_Palier2_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 6 à 11 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '5ème · T2 Palier 3 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 12 à 16 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '5ème · T2 Palier 4 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 17 à 21 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '5ème · T3 Palier 5 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 22 à 27 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '5ème · T3 Palier 6 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 28 à 33 + Bilan annuel 5ème',
+        },
+        {
+          'title': '6ème — Livret Complet TD & Remédiation (26 séquences)',
+          'path':
+              'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Complément officiel des 4 h/semaine (52 séances TD corrigées)',
+        },
+        {
+          'title': '6ème · T2 Palier 3 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 11, 12, 13 & 15 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '6ème · T2 Palier 4 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 16 à 19 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '6ème · T3 Palier 5 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 20 à 23 + 2 Situations d\'Intégration',
+        },
+        {
+          'title': '6ème · T3 Palier 6 — Fiches APC (50 min) & Intégration',
+          'path':
+              'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+          'type': 'md',
+          'desc': 'Séquences 24 à 27 + Bilan annuel 6ème',
+        },
       ],
     },
     {
