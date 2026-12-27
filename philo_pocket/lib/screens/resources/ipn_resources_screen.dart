@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
 
@@ -9,6 +8,7 @@ import '../legal/legal_document_viewer_screen.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../../core/widgets/responsive_markdown_body.dart';
 
 class IpnResourcesScreen extends StatefulWidget {
   final String? initialCategory;
@@ -1567,10 +1567,13 @@ class RemoteTextDocumentScreen extends StatelessWidget {
               ),
             ));
           }
-          return Markdown(
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: ResponsiveMarkdownBody(
               data: snapshot.data!,
-              padding: const EdgeInsets.all(20),
-              selectable: true);
+              selectable: true,
+            ),
+          );
         },
       ),
     );

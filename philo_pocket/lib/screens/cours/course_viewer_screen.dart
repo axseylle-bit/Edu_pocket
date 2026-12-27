@@ -23,6 +23,7 @@ import '../../core/services/orientation_service.dart';
 import '../../core/services/student_activity_trace_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../../core/widgets/responsive_markdown_body.dart';
 import '../../core/widgets/course_certification_card.dart';
 import '../../modules/contributors/contributor_chapter_service.dart';
 import '../../modules/contributors/ip_dpf_intervention_service.dart';
@@ -813,7 +814,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         const SizedBox(height: 16),
                       ],
 
-                      MarkdownBody(
+                      ResponsiveMarkdownBody(
                         data: displayedContent,
                         styleSheet: MarkdownStyleSheet(
                           h1: Theme.of(context)

@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
+import '../../core/widgets/responsive_markdown_body.dart';
 import '../teacher_contributions/discipline_contribution_guide.dart';
 import '../teacher_contributions/teacher_contribution_model.dart';
 import '../teacher_contributions/teacher_contribution_service.dart';
@@ -1372,7 +1372,7 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
                 border: Border.all(color: AppColors.border),
               ),
               child: SingleChildScrollView(
-                child: MarkdownBody(data: item.contenuMarkdown),
+                child: ResponsiveMarkdownBody(data: item.contenuMarkdown),
               ),
             ),
             const SizedBox(height: 12),
@@ -1515,7 +1515,7 @@ class _TeacherSheetMarkdownViewerState
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.border),
                     ),
-                    child: MarkdownBody(
+                    child: ResponsiveMarkdownBody(
                       data: snapshot.data ?? '',
                       selectable: true,
                     ),
