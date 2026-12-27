@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Géométrie métrique, Puissances et Nombres relatifs  
 **Semaine de l'année :** Semaine 20 (Semaine 8 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET PROPRIÉTÉS DIRECTES (DROITES PARALLÈLES)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET PROPRIÉTÉS DIRECTES (DROITES PARALLÈLES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur la ligne du chemin de fer Transgabonais entre Ndjolé et Booué, les deux rails métalliques (D1) et (D2) sont parfaitement rectilignes et strictement parallèles. Une traverse de jonction oblique (la sécante (S)) traverse les deux rails.
@@ -108,7 +108,7 @@ Soit O le milieu du segment [AB] sur la sécante. La symétrie centrale de centr
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPRIÉTÉS RÉCIPROQUES (PROUVER LE PARALLÉLISME)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPRIÉTÉS RÉCIPROQUES (PROUVER LE PARALLÉLISME)
 
 ### 1. Rappel actif (10 minutes)
 Sur une figure projetée au tableau, deux droites parallèles sont coupées par une sécante. Sachant qu'un angle aigu mesure 50°, retrouver la mesure de tous les 7 autres angles (quatre angles aigus de 50° et quatre angles obtus de 180° - 50° = 130°).

@@ -13,7 +13,7 @@
 * **Classe :** 6ème de l'Enseignement Secondaire Général
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 4 (Semaine d'intégration finale du palier et clôture officielle du 2ème Trimestre / Semaine 22 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Objectif Terminal d'Intégration (OTI 4) :**  
   Mobiliser de façon combinée et autonome les savoirs et savoir-faire relatifs aux **parallélogrammes** (propriétés, constructions, périmètre, aire B × h), aux **divisions euclidienne et décimale** (partages équitables, calculs de quotients exacts ou approchés, égalité D = d × q + r), à la **symétrie centrale** (demi-tour, milieu, propriétés de conservation, centre de symétrie) et aux **opérations sur les fractions** (addition, soustraction, multiplication et prise de fraction d'une grandeur) pour résoudre avec méthode et rigueur des situations-problèmes complexes et contextualisées de la vie économique, technique et sociale gabonaise.
@@ -36,12 +36,12 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION (4 HEURES)
+### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION (4 SÉANCES DE 50 MIN)
 
 | Séance | Durée | Phase Pédagogique | Activités des Élèves & Démarche APC |
 | :--- | :---: | :--- | :--- |
-| **Séance 1** | **2 heures (120 min)** | **Passation de la Situation d'Intégration n°1 (Évaluation bilan)** | • Lecture active et décodage du dossier documentaire contextualisé.<br>• Identification autonome des outils mathématiques pertinents (géométriques, arithmétiques et fractionnaires).<br>• Résolution individuelle et rédaction soignée des étapes de calcul avec phrases de conclusion et unités. |
-| **Séance 2** | **2 heures (120 min)** | **Correction critériée, Auto-évaluation & Ateliers de Remédiation** | • Analyse collective des critères de réussite selon la grille IPN (C1, C2, C3, C4).<br>• Travail différencié par ateliers de remédiation ciblée (par familles d'erreurs repérées).<br>• Résolution en consolidation de la Situation d'Intégration n°2 pour valider le rattrapage. |
+| **Séance 1** | **2 heures (50 min)** | **Passation de la Situation d'Intégration n°1 (Évaluation bilan)** | • Lecture active et décodage du dossier documentaire contextualisé.<br>• Identification autonome des outils mathématiques pertinents (géométriques, arithmétiques et fractionnaires).<br>• Résolution individuelle et rédaction soignée des étapes de calcul avec phrases de conclusion et unités. |
+| **Séance 2** | **2 heures (50 min)** | **Correction critériée, Auto-évaluation & Ateliers de Remédiation** | • Analyse collective des critères de réussite selon la grille IPN (C1, C2, C3, C4).<br>• Travail différencié par ateliers de remédiation ciblée (par familles d'erreurs repérées).<br>• Résolution en consolidation de la Situation d'Intégration n°2 pour valider le rattrapage. |
 
 ---
 

@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Perspective cavalière, Nombres rationnels, Distances, Écriture scientifique et Droite des milieux  
 **Semaine de l'année :** Semaine 11 (Semaine 5 du Palier 2)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un problème historique de géomètre gabonais : mesurer la largeur infranchissable d'un bras de l'Ogooué à Lambaréné sans traverser la rive. | Trace un triangle sur le sol ou sur feuille, place les milieux de deux côtés, observe l'alignement et le parallélisme. Émet des conjectures. | Schémas géométriques, règle graduée, compas. |
-| **2. Apprentissage systématique** | 90 min | Énonce et démontre géométriquement les 3 théorèmes des milieux (en utilisant les propriétés du parallélogramme et de la symétrie centrale). Structure la méthode de rédaction IPN. | Note les 3 théorèmes encadrés, identifie les hypothèses et conclusions de chacun, rédige une première démonstration modèle. | Cahier de cours : théorèmes 1, 2 et 3, figures types codées, schéma de déduction. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices d'application directe (calcul de longueurs, preuve de parallélisme) puis des figures complexes (triangles imbriqués). | Rédige des démonstrations rigoureuses (Données / Propriété / Conclusion) ; calcule les longueurs manquantes. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de charpente en bois d'un préau d'école à Mouila (Ngounié) et un mini-quiz d'auto-évaluation. | Mobilise les théorèmes des milieux pour vérifier la solidité et le parallélisme des poutres horizontales. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème historique de géomètre gabonais : mesurer la largeur infranchissable d'un bras de l'Ogooué à Lambaréné sans traverser la rive. | Trace un triangle sur le sol ou sur feuille, place les milieux de deux côtés, observe l'alignement et le parallélisme. Émet des conjectures. | Schémas géométriques, règle graduée, compas. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce et démontre géométriquement les 3 théorèmes des milieux (en utilisant les propriétés du parallélogramme et de la symétrie centrale). Structure la méthode de rédaction IPN. | Note les 3 théorèmes encadrés, identifie les hypothèses et conclusions de chacun, rédige une première démonstration modèle. | Cahier de cours : théorèmes 1, 2 et 3, figures types codées, schéma de déduction. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices d'application directe (calcul de longueurs, preuve de parallélisme) puis des figures complexes (triangles imbriqués). | Rédige des démonstrations rigoureuses (Données / Propriété / Conclusion) ; calcule les longueurs manquantes. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de charpente en bois d'un préau d'école à Mouila (Ngounié) et un mini-quiz d'auto-évaluation. | Mobilise les théorèmes des milieux pour vérifier la solidité et le parallélisme des poutres horizontales. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES DEUX PREMIERS THÉORÈMES (PARALLÉLISME ET LONGUEUR)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES DEUX PREMIERS THÉORÈMES (PARALLÉLISME ET LONGUEUR)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné** (Moyen-Ogooué), une équipe d'agents municipaux doit estimer la distance entre deux îlots A et B situés sur le fleuve Ogooué. 
@@ -90,7 +90,7 @@ Comment a-t-il pu déduire cela sans jamais traverser le fleuve ?
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LE TROISIÈME THÉORÈME (LA RÉCIPROQUE)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LE TROISIÈME THÉORÈME (LA RÉCIPROQUE)
 
 ### 1. Le Troisième Théorème des Milieux
 - **Énoncé officiel :** Dans un triangle, si une droite **passe par le milieu d'un côté** et est **parallèle à un deuxième côté**, alors elle coupe le troisième côté **en son milieu**.

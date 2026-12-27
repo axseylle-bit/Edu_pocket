@@ -14,7 +14,7 @@
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 3 (Nombres, mesures et solides de l'espace)
 * **Semaine officielle :** Semaine 2 du 2ème Trimestre (Semaine 14 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel concret : bandes de papier quadrillé ou bristol à plier et découper, disques fractionnés (gâteaux/camemberts en carton), barres de chocolat, ruban gradué.
@@ -54,7 +54,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NOTION DE FRACTION, PARTAGES ÉQUITABLES ET SIMPLIFICATION
+#### 🟢 SÉANCE 1 (50 MIN) : NOTION DE FRACTION, PARTAGES ÉQUITABLES ET SIMPLIFICATION
 *Objectif spécifique :* Comprendre le sens du numérateur et du dénominateur, représenter des fractions, reconnaître des fractions égales et simplifier une fraction.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -66,7 +66,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : FRACTION COMME QUOTIENT, ÉCRITURE DÉCIMALE ET FRACTION D'UNE QUANTITÉ
+#### 🔵 SÉANCE 2 (50 MIN) : FRACTION COMME QUOTIENT, ÉCRITURE DÉCIMALE ET FRACTION D'UNE QUANTITÉ
 *Objectif spécifique :* Associer fraction et division (a / b = a ÷ b), calculer l'écriture décimale d'une fraction, et prendre la fraction d'un nombre ou d'une somme en FCFA.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -87,7 +87,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : NOTION DE FRACTION, PARTAGES ÉQUITABLES ET SIMPLIFICATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : NOTION DE FRACTION, PARTAGES ÉQUITABLES ET SIMPLIFICATION
 
 ### 1. Qu'est-ce qu'une Fraction ?
 
@@ -183,7 +183,7 @@ Deux fractions différentes peuvent représenter **exactement la même quantité
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : FRACTION COMME QUOTIENT, ÉCRITURE DÉCIMALE ET CALCUL D'UNE FRACTION D'UNE QUANTITÉ
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : FRACTION COMME QUOTIENT, ÉCRITURE DÉCIMALE ET CALCUL D'UNE FRACTION D'UNE QUANTITÉ
 
 ---
 

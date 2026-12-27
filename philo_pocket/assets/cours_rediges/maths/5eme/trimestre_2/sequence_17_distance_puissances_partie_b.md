@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Géométrie métrique, Puissances et Nombres relatifs  
 **Semaine de l'année :** Semaine 18 (Semaine 6 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : GÉOMÉTRIE – DISTANCE D'UN POINT À UNE DROITE ET TANGENTE AU CERCLE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE – DISTANCE D'UN POINT À UNE DROITE ET TANGENTE AU CERCLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Franceville, un pipeline de la Société Gabonaise de Raffinage (SOGARA) suit une ligne droite matérialisée par la droite (D). Une nouvelle station de pompage P est située à l'écart de cette conduite.
@@ -98,7 +98,7 @@ Pour raccorder la station P au pipeline (D) avec un tuyau en acier très coûteu
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ARITHMÉTIQUE – PUISSANCES ET RÈGLES SUR LES PUISSANCES DE 10
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ARITHMÉTIQUE – PUISSANCES ET RÈGLES SUR LES PUISSANCES DE 10
 
 ### 1. Rappel actif (10 minutes)
 Calculer mentalement :

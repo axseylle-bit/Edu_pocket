@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Géométrie dans l'espace, Équations et Trapèze  
 **Semaine de l'année :** Semaine 30 (Semaine 8 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : PRISME DROIT (SITUATIONS COMPLEXES : MASSE VOLUMIQUE ET DÉBIT)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : PRISME DROIT (SITUATIONS COMPLEXES : MASSE VOLUMIQUE ET DÉBIT)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la Société des Brasseries du Gabon (SOBRAGA), une grande cuve de stockage de sirop aromatisé a la forme d'un prisme droit à base triangulaire d'aire B = 2,4 m² et de hauteur h = 3 mètres.  
@@ -76,7 +76,7 @@ Deux ouvriers ne peuvent pas la soulever seuls sans risque (charge maximale reco
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPORTIONNALITÉ – ÉCHELLES, VITESSES ET DURÉES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPORTIONNALITÉ – ÉCHELLES, VITESSES ET DURÉES
 
 ### 1. L'Échelle d'une Carte ou d'un Plan
 
@@ -314,12 +314,12 @@ Si une voiture roule à 90 km/h pendant 20 minutes (1/3 d'heure), quelle distanc
 
 ### Question 6
 Un réservoir de 6 000 litres est rempli par une pompe dont le débit est de 50 L/min. Combien de temps faut-il pour le remplir ?  
-- A) 120 minutes  
+- A) 50 min  
 - B) 300 minutes  
 - C) 60 minutes  
 - D) 200 minutes  
 > **Réponse : A**  
-> *Explication :* Temps = 6 000 ÷ 50 = 120 minutes (soit 2 heures).
+> *Explication :* Temps = 6 000 ÷ 50 = 50 min (soit 2 heures).
 
 ---
 

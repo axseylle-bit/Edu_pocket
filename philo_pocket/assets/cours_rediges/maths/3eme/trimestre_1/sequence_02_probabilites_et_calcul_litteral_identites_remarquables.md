@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
 **Semaine de l'année :** Semaine 2 (Semaine 2 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente une urne opaque contenant des jetons de couleurs pour une tombola scolaire à Lambaréné et un puzzle géométrique d'aires (a+b)². | Effectue des tirages, évalue les chances de gagner. Décompose l'aire d'un grand carré de côté (a+b) en 4 morceaux. | Urne et jetons, figures géométriques découpées. |
-| **2. Apprentissage systématique** | 135 min | Énonce la loi d'équiprobabilité P(A)=n/N. Démontre algébriquement et géométriquement les 3 identités remarquables. | Note les définitions, retient les 3 formules par cœur et s'exerce à développer sans se tromper sur le double produit. | Cahier de cours : théorèmes encadrés, formules en couleur. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une batterie de calculs de probabilités (dés, cartes, urnes) et de développements d'expressions de type (2x + 3)², (3x - 5)², (4x - 7)(4x + 7). | Résout les exercices sur ardoise et cahier, repère les erreurs fréquentes sur le double produit (2ab). | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Propose un problème d'aménagement d'un terrain à Ntoum et un jeu de tirage de billes, puis le mini-quiz PhiloPocket. | Mobilise identités remarquables et probabilités pour résoudre le problème combiné. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente une urne opaque contenant des jetons de couleurs pour une tombola scolaire à Lambaréné et un puzzle géométrique d'aires (a+b)². | Effectue des tirages, évalue les chances de gagner. Décompose l'aire d'un grand carré de côté (a+b) en 4 morceaux. | Urne et jetons, figures géométriques découpées. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la loi d'équiprobabilité P(A)=n/N. Démontre algébriquement et géométriquement les 3 identités remarquables. | Note les définitions, retient les 3 formules par cœur et s'exerce à développer sans se tromper sur le double produit. | Cahier de cours : théorèmes encadrés, formules en couleur. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie de calculs de probabilités (dés, cartes, urnes) et de développements d'expressions de type (2x + 3)², (3x - 5)², (4x - 7)(4x + 7). | Résout les exercices sur ardoise et cahier, repère les erreurs fréquentes sur le double produit (2ab). | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème d'aménagement d'un terrain à Ntoum et un jeu de tirage de billes, puis le mini-quiz PhiloPocket. | Mobilise identités remarquables et probabilités pour résoudre le problème combiné. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : INTRODUCTION AUX PROBABILITÉS (EXPÉRIENCE ALÉATOIRE ET ÉQUIPROBABILITÉ)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : INTRODUCTION AUX PROBABILITÉS (EXPÉRIENCE ALÉATOIRE ET ÉQUIPROBABILITÉ)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné**, lors de la kermesse de fin d'année du Lycée d'État Charles Mefane, la coopérative organise une loterie solidaire.
@@ -99,7 +99,7 @@ Lorsque toutes les issues ont exactement la **même chance de se produire** (on 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : CALCUL LITTÉRAL ET LES TROIS IDENTITÉS REMARQUABLES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CALCUL LITTÉRAL ET LES TROIS IDENTITÉS REMARQUABLES
 
 ### 1. Cours magistral : Les Trois Identités Remarquables
 

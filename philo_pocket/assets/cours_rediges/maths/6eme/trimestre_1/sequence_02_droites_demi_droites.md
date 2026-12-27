@@ -8,7 +8,7 @@
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — MATHÉMATIQUES 6ème |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Droites et Demi-droites : Notations, Alignement et Appartenance | **Organisation :** 2 séances de 2 heures |
+| **Titre de la leçon :** Droites et Demi-droites : Notations, Alignement et Appartenance | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 2 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Objectif Terminal d'Intégration (OTI) :** Identifier, nommer, tracer à la règle et utiliser les notions de point, de droite, de points alignés, de symboles d'appartenance (∈, ∉) et de demi-droite pour décrire, modéliser et réaliser des tracés rectilignes de la vie courante. |
 | **Matériel didactique & supports :**<br>• Tableau mural, règle plate de tableau de 1 m, craies de couleur.<br>• Matériel individuel élève : règle graduée transparente de 30 cm, crayon à papier bien taillé (HB), gomme propre, taille-crayon.<br>• Support visuel : fil tendu (cordeau de maçon), photos de rails de train (Transgabonais) ou du Boulevard Triomphal de Libreville. |
@@ -17,7 +17,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : POINTS, DROITES ET POINTS ALIGNÉS
+#### 🟢 SÉANCE 1 (50 MIN) : POINTS, DROITES ET POINTS ALIGNÉS
 *Objectif spécifique :* Savoir représenter et nommer un point et une droite, utiliser les symboles ∈ et ∉, reconnaître et justifier l'alignement de points.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -29,7 +29,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : LA DEMI-DROITE ET LES DEMI-DROITES OPPOSÉES
+#### 🔵 SÉANCE 2 (50 MIN) : LA DEMI-DROITE ET LES DEMI-DROITES OPPOSÉES
 *Objectif spécifique :* Comprendre la notion d'origine et de sens, maîtriser la notation mixte [AB), distinguer [AB) de [BA), et reconnaître des demi-droites opposées.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -56,7 +56,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : POINTS, DROITES ET POINTS ALIGNÉS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : POINTS, DROITES ET POINTS ALIGNÉS
 
 ### 1. Le Point : La Brique Élémentaire de la Géométrie
 En mathématiques, un **point** n'a ni longueur, ni largeur, ni épaisseur : c'est un emplacement exact dans l'espace.
@@ -124,7 +124,7 @@ I ∈ (d1)   et   I ∈ (d2)
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LA DEMI-DROITE ET LES DEMI-DROITES OPPOSÉES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LA DEMI-DROITE ET LES DEMI-DROITES OPPOSÉES
 
 ---
 

@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Calcul littéral, Géométrie dans l'espace, Puissances et Symétries (Semaines 01 à 05)  
 **Semaine de l'année :** Semaine 6 (Semaine 6 du 1er Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -38,7 +38,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ATELIERS DE REMÉDIATION ET MISE AU POINT DU PALIER 1
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ATELIERS DE REMÉDIATION ET MISE AU POINT DU PALIER 1
 
 ### Atelier 1 : Remédiation sur les Puissances et Priorités
 - **Erreur type :** Confondre 3⁴ avec 3 × 4 = 12, ou écrire (-5)² = -25.
@@ -71,7 +71,7 @@
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION DU PALIER 1
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION DU PALIER 1
 
 ### Situation d'évaluation complexe : Aménagement du Complexe Omnisports de Moanda (Haut-Ogooué)
 

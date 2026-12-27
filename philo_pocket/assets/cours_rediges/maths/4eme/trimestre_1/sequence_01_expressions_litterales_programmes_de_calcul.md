@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Calcul littéral, Géométrie dans l'espace et Puissances  
 **Semaine de l'année :** Semaine 1 (Semaine 1 du 1er Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : CONVENTIONS D'ÉCRITURE ET ÉVALUATION NUMÉRIQUE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : CONVENTIONS D'ÉCRITURE ET ÉVALUATION NUMÉRIQUE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Libreville, un opérateur de téléphonie mobile propose un forfait prépayé pour les étudiants :
@@ -111,7 +111,7 @@ Calculer la valeur numérique d'une expression littérale, c'est **remplacer la 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROGRAMMES DE CALCUL ET TRADUCTION ALGÉBRIQUE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROGRAMMES DE CALCUL ET TRADUCTION ALGÉBRIQUE
 
 ### 1. Qu'est-ce qu'un Programme de Calcul ?
 Un **programme de calcul** est une suite ordonnée d'instructions mathématiques à appliquer à un nombre de départ pour obtenir un résultat final.

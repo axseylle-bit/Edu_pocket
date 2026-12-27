@@ -13,7 +13,7 @@
 * **Classe :** 6ème de l'Enseignement Secondaire Général
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 5 (Semaine d'intégration du palier / Semaine 27 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Objectif Terminal d'Intégration (OTI 5) :**  
   Mobiliser de façon coordonnée et autonome les savoirs et savoir-faire relatifs aux **triangles particuliers** (propriétés, constructions, hauteurs et aire (B × h) / 2), à la **proportionnalité** (tableaux, pourcentages et échelles), au **cylindre droit** (patron, aires latérale et totale, volume π × R² × h et contenance en litres) et aux **programmes de calculs** (formulation littérale en fonction de x et substitution) pour résoudre avec méthode et rigueur des situations-problèmes complexes et contextualisées issues de la vie quotidienne, économique et technique au Gabon.
@@ -36,12 +36,12 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION (4 HEURES)
+### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION (4 SÉANCES DE 50 MIN)
 
 | Séance | Durée | Phase Pédagogique | Activités des Élèves & Démarche APC |
 | :--- | :---: | :--- | :--- |
-| **Séance 1** | **2 heures (120 min)** | **Passation de la Situation d'Intégration n°1 (Évaluation bilan)** | • Lecture autonome et décodage du dossier technique et financier.<br>• Sélection et articulation des outils géométriques, arithmétiques et algébriques pertinents.<br>• Rédaction individuelle rigoureuse des calculs, des unités et des phrases conclusives. |
-| **Séance 2** | **2 heures (120 min)** | **Correction critériée, Auto-évaluation & Ateliers de Remédiation** | • Analyse collective sur la grille critériée APC officielle (C1, C2, C3, C4).<br>• Travail par ateliers de remédiation différenciée selon les faiblesses repérées.<br>• Traitement de consolidation sur la Situation d'Intégration n°2. |
+| **Séance 1** | **2 heures (50 min)** | **Passation de la Situation d'Intégration n°1 (Évaluation bilan)** | • Lecture autonome et décodage du dossier technique et financier.<br>• Sélection et articulation des outils géométriques, arithmétiques et algébriques pertinents.<br>• Rédaction individuelle rigoureuse des calculs, des unités et des phrases conclusives. |
+| **Séance 2** | **2 heures (50 min)** | **Correction critériée, Auto-évaluation & Ateliers de Remédiation** | • Analyse collective sur la grille critériée APC officielle (C1, C2, C3, C4).<br>• Travail par ateliers de remédiation différenciée selon les faiblesses repérées.<br>• Traitement de consolidation sur la Situation d'Intégration n°2. |
 
 ---
 

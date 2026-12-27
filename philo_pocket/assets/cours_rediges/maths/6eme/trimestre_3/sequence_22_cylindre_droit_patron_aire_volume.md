@@ -14,7 +14,7 @@
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 5 (Triangles particuliers, proportionnalité, solides de révolution et calcul littéral)
 * **Semaine officielle :** Semaine 3 du 3ème Trimestre (Semaine 25 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : solides en bois ou plastique (cylindre, pavé, cube), compas de tableau, règle graduée.
@@ -55,7 +55,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : DÉFINITION, PERSPECTIVE CAVALIÈRE ET PATRON DU CYLINDRE
+#### 🟢 SÉANCE 1 (50 MIN) : DÉFINITION, PERSPECTIVE CAVALIÈRE ET PATRON DU CYLINDRE
 *Objectif spécifique :* Définir le cylindre de révolution, le représenter en perspective cavalière et comprendre comment se déploie son patron (le rectangle enroulé).
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -67,7 +67,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : AIRE LATÉRALE, AIRE TOTALE ET VOLUME DU CYLINDRE
+#### 🔵 SÉANCE 2 (50 MIN) : AIRE LATÉRALE, AIRE TOTALE ET VOLUME DU CYLINDRE
 *Objectif spécifique :* Calculer l'aire latérale, l'aire totale et le volume d'un cylindre droit, et convertir des volumes en litres.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -88,7 +88,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, PERSPECTIVE ET PATRON DU CYLINDRE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, PERSPECTIVE ET PATRON DU CYLINDRE
 
 ### 1. Qu'est-ce qu'un Cylindre Droit ?
 
@@ -156,7 +156,7 @@ Pour dessiner un cylindre droit sur une feuille plate :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : CALCULS D'AIRES ET DE VOLUME
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CALCULS D'AIRES ET DE VOLUME
 
 ---
 

@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Coordonnées de vecteurs, Fonctions affines, Équations de droites, Systèmes d'équations et Cônes de révolution (Semaines 21 à 25)  
 **Semaine de l'année :** Semaine 22 (Semaine 2 du 3ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le tracé d'un oléoduc parallèle à une route côtière à Gamba et un escalier dont on mesure la pente (marche / giron). | Calcule le rapport d'élévation verticale sur avancée horizontale. Constate que deux droites de même pente ne se coupent jamais. | Schéma topographique, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Démontre la formule m = (yB - yA) / (xB - xA) et établit la condition de parallélisme m = m'. Énonce le cas des droites verticales x = c. | Applique la formule pour déterminer m, puis calcule p en remplaçant les coordonnées d'un point. Trace les droites. | Cahier de cours : formules encadrées, tracés types de droites. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices : trouver l'équation de la droite passant par deux points, déterminer la droite parallèle passant par un point donné. | Résout les équations en deux étapes (calcul de m, puis calcul de p). Vérifie si deux droites sont sécantes ou parallèles. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le plan de raccordement de câbles sous-marins à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise équations de droites et parallélisme pour certifier le plan d'installation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le tracé d'un oléoduc parallèle à une route côtière à Gamba et un escalier dont on mesure la pente (marche / giron). | Calcule le rapport d'élévation verticale sur avancée horizontale. Constate que deux droites de même pente ne se coupent jamais. | Schéma topographique, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la formule m = (yB - yA) / (xB - xA) et établit la condition de parallélisme m = m'. Énonce le cas des droites verticales x = c. | Applique la formule pour déterminer m, puis calcule p en remplaçant les coordonnées d'un point. Trace les droites. | Cahier de cours : formules encadrées, tracés types de droites. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices : trouver l'équation de la droite passant par deux points, déterminer la droite parallèle passant par un point donné. | Résout les équations en deux étapes (calcul de m, puis calcul de p). Vérifie si deux droites sont sécantes ou parallèles. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le plan de raccordement de câbles sous-marins à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise équations de droites et parallélisme pour certifier le plan d'installation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉQUATION RÉDUITE D'UNE DROITE : PENTE ET ORDONNÉE À L'ORIGINE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉQUATION RÉDUITE D'UNE DROITE : PENTE ET ORDONNÉE À L'ORIGINE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Gamba**, la compagnie pétrolière installe un pipeline reliant un puits de forage P(1 ; 2) à une station de pompage S(5 ; 10) dans un repère cartographique orthonormé (unité : 1 km).
@@ -85,7 +85,7 @@ Son équation est de la forme :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : CONDITIONS DE PARALLÉLISME ET DROITES SÉCANTES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CONDITIONS DE PARALLÉLISME ET DROITES SÉCANTES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Port-Gentil**, l'urbanisme trace deux grandes artères rectilignes :

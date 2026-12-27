@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Vecteurs (Chasles), Statistiques, Triangles, Cercles, Prisme droit et Bilan (Semaines 28 à 32)  
 **Semaine de l'année :** Semaine 32 (Semaine 10 du 3ème Trimestre – Clôture de l'Année Scolaire)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures d'intégration et de bilan)  
+**Quota horaire :** 4 heures hebdomadaires — 4 séances de 50 min d'intégration et de bilan (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@ Au terme de cette semaine de clôture, l'apprenant de 4ème consolide l'ensemble
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Diagnostic & Bilan transversal** | 30 min | Récapitule les 6 Paliers de 4ème à travers un schéma synoptique interactif. Recueille les questions des élèves. | Participe activement au bilan réflexif, identifie les théorèmes clés à réviser pour le passage en 3ème. | Carte mentale de l'année, ardoise. |
-| **2. Remédiation ciblée Palier 6** | 90 min | Anime des ateliers d'entraînement : 1) Chasles et calcul vectoriel ; 2) Moyennes pondérées ; 3) Tangentes et triangles particuliers ; 4) Prisme droit. | Résout les exercices d'application en binôme, corrige ses réflexes de calcul et ses justifications géométriques. | Fiches de synthèse de fin d'année. |
-| **3. Épreuve type de synthèse annuelle** | 80 min | Administre l'épreuve harmonisée de fin d'année en contexte gabonais : aménagement éco-touristique à la Pointe Denis. | Rédige individuellement l'épreuve en mobilisant l'ensemble des savoirs de 4ème (Pythagore, Thalès, prisme, budget). | Cahier d'examen, compas, équerre, calculatrice. |
-| **4. Bilan final & Validation des acquis** | 40 min | Dévoile le corrigé critérié barémé sur 20 points et anime le grand mini-quiz PhiloPocket de passage en 3ème. | S'auto-évalue, valide son profil de compétences pour la 3ème et répond aux 8 questions du QCM. | Barème officiel IPN, mini-quiz QCM PhiloPocket. |
+| **1. Diagnostic & Bilan transversal** | 1 séance de 50 min | Récapitule les 6 Paliers de 4ème à travers un schéma synoptique interactif. Recueille les questions des élèves. | Participe activement au bilan réflexif, identifie les théorèmes clés à réviser pour le passage en 3ème. | Carte mentale de l'année, ardoise. |
+| **2. Remédiation ciblée Palier 6** | 1 séance de 50 min | Anime des ateliers d'entraînement : 1) Chasles et calcul vectoriel ; 2) Moyennes pondérées ; 3) Tangentes et triangles particuliers ; 4) Prisme droit. | Résout les exercices d'application en binôme, corrige ses réflexes de calcul et ses justifications géométriques. | Fiches de synthèse de fin d'année. |
+| **3. Épreuve type de synthèse annuelle** | 1 séance de 50 min | Administre l'épreuve harmonisée de fin d'année en contexte gabonais : aménagement éco-touristique à la Pointe Denis. | Rédige individuellement l'épreuve en mobilisant l'ensemble des savoirs de 4ème (Pythagore, Thalès, prisme, budget). | Cahier d'examen, compas, équerre, calculatrice. |
+| **4. Bilan final & Validation des acquis** | 1 séance de 50 min | Dévoile le corrigé critérié barémé sur 20 points et anime le grand mini-quiz PhiloPocket de passage en 3ème. | S'auto-évalue, valide son profil de compétences pour la 3ème et répond aux 8 questions du QCM. | Barème officiel IPN, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -40,7 +40,7 @@ Au terme de cette semaine de clôture, l'apprenant de 4ème consolide l'ensemble
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : CARTE DES SAVOIRS FONDAMENTAUX DE 4ÈME
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : CARTE DES SAVOIRS FONDAMENTAUX DE 4ÈME
 
 ### 1. La Grande Carte Mentale des 6 Paliers de 4ème
 
@@ -85,7 +85,7 @@ PALIER 6 (T3 S6-10) : Somme de vecteurs (Chasles, parallélogramme), Moyenne pon
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : GRAND DEVOIR D'ÉVALUATION ET D'INTÉGRATION ANNUELLE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GRAND DEVOIR D'ÉVALUATION ET D'INTÉGRATION ANNUELLE
 
 ### Énoncé du Sujet : Projet d'Écolodge Touristique à la Pointe Denis (Parc National de Pongara)
 

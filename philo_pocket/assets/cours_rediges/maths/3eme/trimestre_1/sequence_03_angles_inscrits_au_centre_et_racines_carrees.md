@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
 **Semaine de l'année :** Semaine 3 (Semaine 3 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -33,10 +33,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente un cadran circulaire d'observation maritime à Port-Gentil et un puzzle de carrés d'aires entières. | Mesure au rapporteur les angles inscrits interceptant un même arc et constate la relation de proportionnalité avec le centre. Cherche le côté d'un carré d'aire 49 cm² et 50 cm². | Cercle gradué, rapporteur, compas, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Énonce et démontre les théorèmes des angles inscrits. Formalise la définition de √a et les règles opératoires √(a×b) et √(a/b). | Note les théorèmes géométriques dans le cahier. Mémorise les carrés parfaits de 0 à 15 et applique les règles de simplification de radicaux. | Cahier de cours : théorèmes encadrés, liste des 15 carrés parfaits. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une série d'exercices géométriques de calculs d'angles et d'exercices algébriques d'écriture sous la forme a√b. | Calcule les mesures d'angles sans instrument de mesure par déduction géométrique. Simplifie des expressions comme √75 = 5√3. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un belvédère circulaire à Lambaréné et le mini-quiz PhiloPocket. | Mobilise angles au centre et calculs de radicaux pour déterminer la portée des poutres. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un cadran circulaire d'observation maritime à Port-Gentil et un puzzle de carrés d'aires entières. | Mesure au rapporteur les angles inscrits interceptant un même arc et constate la relation de proportionnalité avec le centre. Cherche le côté d'un carré d'aire 49 cm² et 50 cm². | Cercle gradué, rapporteur, compas, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce et démontre les théorèmes des angles inscrits. Formalise la définition de √a et les règles opératoires √(a×b) et √(a/b). | Note les théorèmes géométriques dans le cahier. Mémorise les carrés parfaits de 0 à 15 et applique les règles de simplification de radicaux. | Cahier de cours : théorèmes encadrés, liste des 15 carrés parfaits. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices géométriques de calculs d'angles et d'exercices algébriques d'écriture sous la forme a√b. | Calcule les mesures d'angles sans instrument de mesure par déduction géométrique. Simplifie des expressions comme √75 = 5√3. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un belvédère circulaire à Lambaréné et le mini-quiz PhiloPocket. | Mobilise angles au centre et calculs de radicaux pour déterminer la portée des poutres. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE DU CERCLE : ANGLES INSCRITS ET ANGLES AU CENTRE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE DU CERCLE : ANGLES INSCRITS ET ANGLES AU CENTRE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au port de **Port-Gentil** (Cap Lopez), la capitainerie installe un phare d'alignement maritime.
@@ -89,7 +89,7 @@ Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ALGÈBRE : RACINES CARRÉES (DÉFINITION ET PROPRIÉTÉS OPÉRATOIRES)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ALGÈBRE : RACINES CARRÉES (DÉFINITION ET PROPRIÉTÉS OPÉRATOIRES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Ntoum**, un exploitant agricole aménage deux parcelles maraîchères de forme carrée :

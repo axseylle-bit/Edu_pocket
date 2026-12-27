@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
 **Semaine de l'année :** Semaine 1 (Semaine 1 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -32,10 +32,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente une enquête sur la taille des 150 collégiens de 3ème du CES d'Akébé pour la commande d'uniformes scolaires. | Classe les données brutes, identifie les regroupements possibles, constate l'intérêt d'un tableau synthétique. | Fiche d'enquête, ardoise, calculatrice. |
-| **2. Apprentissage systématique** | 135 min | Définit population, caractère, effectifs, fréquences, ECC/ECD. Formalise la règle de proportionnalité pour le diagramme circulaire. | Note les définitions, apprend à calculer les ECC par cumuls successifs, calcule les angles en degrés. | Cahier de cours : définitions, formules et exemples types. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices d'application : construction de diagrammes circulaires, calculs d'ECC et interprétation de pourcentages. | Complète les tableaux statistiques, trace les diagrammes au compas et au rapporteur avec soin. | Fiche de TD niveaux 1 et 2, rapporteur, compas. |
-| **4. Évaluation / Intégration** | 60 min | Propose une étude de marché sur la vente de régimes de bananes au marché Mont-Bouët et le mini-quiz PhiloPocket. | Mobilise les fréquences et les ECC pour répondre aux questions d'analyse commerciale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente une enquête sur la taille des 150 collégiens de 3ème du CES d'Akébé pour la commande d'uniformes scolaires. | Classe les données brutes, identifie les regroupements possibles, constate l'intérêt d'un tableau synthétique. | Fiche d'enquête, ardoise, calculatrice. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Définit population, caractère, effectifs, fréquences, ECC/ECD. Formalise la règle de proportionnalité pour le diagramme circulaire. | Note les définitions, apprend à calculer les ECC par cumuls successifs, calcule les angles en degrés. | Cahier de cours : définitions, formules et exemples types. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices d'application : construction de diagrammes circulaires, calculs d'ECC et interprétation de pourcentages. | Complète les tableaux statistiques, trace les diagrammes au compas et au rapporteur avec soin. | Fiche de TD niveaux 1 et 2, rapporteur, compas. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une étude de marché sur la vente de régimes de bananes au marché Mont-Bouët et le mini-quiz PhiloPocket. | Mobilise les fréquences et les ECC pour répondre aux questions d'analyse commerciale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : VOCABULAIRE, EFFECTIFS, FRÉQUENCES ET EFFECTIFS CUMULÉS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : VOCABULAIRE, EFFECTIFS, FRÉQUENCES ET EFFECTIFS CUMULÉS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au collège **CES d'Akébé** à **Libreville**, l'infirmière scolaire relève le groupe sanguin de 50 élèves d'une classe de 3ème :
@@ -112,7 +112,7 @@ Total = 44 + 30 + 20 + 6 = **100 %**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : REPRÉSENTATIONS GRAPHIQUES ET DIAGRAMME CIRCULAIRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : REPRÉSENTATIONS GRAPHIQUES ET DIAGRAMME CIRCULAIRE
 
 ### 1. Cours magistral : Les Graphiques Statistiques
 

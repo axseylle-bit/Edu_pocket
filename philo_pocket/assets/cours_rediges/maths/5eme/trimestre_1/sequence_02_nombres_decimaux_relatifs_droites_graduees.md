@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Géométrie du plan et Nombres relatifs  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LA DROITE GRADUÉE, ABSCISSE ET NOMBRES OPPOSÉS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LA DROITE GRADUÉE, ABSCISSE ET NOMBRES OPPOSÉS
 
 ### 1. Introduction : Du thermomètre à la droite graduée
 Pour mesurer des grandeurs pouvant varier dans deux sens opposés (températures, altitudes par rapport au niveau de la mer, crédits et débits bancaires en FCFA), les nombres décimaux arithmétiques positifs ne suffisent plus. On introduit les **nombres relatifs** :
@@ -98,7 +98,7 @@ Deux nombres relatifs sont dits **opposés** lorsqu'ils ont :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : COMPARAISON ET RANGEMENT DES NOMBRES RELATIFS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : COMPARAISON ET RANGEMENT DES NOMBRES RELATIFS
 
 ### 1. Règle fondamentale de lecture sur la droite graduée
 Sur une droite graduée horizontale orientée de gauche à droite :

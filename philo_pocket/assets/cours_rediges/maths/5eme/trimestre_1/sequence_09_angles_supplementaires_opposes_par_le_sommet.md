@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Nombres relatifs, Distances, Angles et Géométrie  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ANGLES ADJACENTS, COMPLÉMENTAIRES ET SUPPLÉMENTAIRES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ANGLES ADJACENTS, COMPLÉMENTAIRES ET SUPPLÉMENTAIRES
 
 ### 1. Les angles adjacents
 Deux angles sont dits **adjacents** lorsqu'ils vérifient simultanément trois conditions :
@@ -80,7 +80,7 @@ Deux angles sont dits **adjacents** lorsqu'ils vérifient simultanément trois c
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ANGLES OPPOSÉS PAR LE SOMMET ET CALCUL DÉDUCTIF
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ANGLES OPPOSÉS PAR LE SOMMET ET CALCUL DÉDUCTIF
 
 ### 1. Définition des angles opposés par le sommet
 Deux angles sont dits **opposés par le sommet** lorsqu'ils vérifient deux conditions :

@@ -14,7 +14,7 @@
 * **Trimestre :** 1er Trimestre
 * **Palier :** Palier 2 (Consolidation des opérations et approfondissement arithmétique)
 * **Semaine officielle :** Semaine 7
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel des Compétences 2026-2027
 * **Matériel didactique :** Tableau, craies de couleur, règle graduée, jetons ou capsules pour manipulation concrète du partage, ardoises individuelles, calculatrices simples (pour vérification en remédiation).
 * **Prérequis exigés :**   - Maîtrise des tables de multiplication (de 1 à 10).   - Notion de multiple d'un entier naturel (acquis en Semaine 1).   - Pratique élémentaire de la division avec reste nul (sortie CM2).
@@ -33,7 +33,7 @@
 
 ---
 
-### PLAN DE DÉROULEMENT PÉDAGOGIQUE (2 SÉANCES DE 2 HEURES)
+### PLAN DE DÉROULEMENT PÉDAGOGIQUE (SÉANCES DE 50 MIN — NORME APC)
 
 | Séances | Volume | Intitulé de la Séance | Objectif Spécifique |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (50 MIN — NORME APC)
 
 ### Phase 1 : Mobilisation des prérequis & Éveil (15 minutes)
 * **Activité du Professeur :** Demande de réciter rapidement la table de 6 et de 8. Écrit au tableau : 4 	imes 7 = 28. Pose la question : « 28 est-il un multiple de 7 ? Est-il un multiple de 4 ? Que se passe-t-il si je partage 28 beignets entre 4 enfants ? »
@@ -63,7 +63,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (50 MIN — NORME APC)
 
 ### Phase 1 : Rappel & Vérification des acquis de la Séance 1 (15 minutes)
 * Interrogation rapide : « 5 est-il un diviseur de 30 ? Pourquoi ? 7 est-il un diviseur de 30 ? »

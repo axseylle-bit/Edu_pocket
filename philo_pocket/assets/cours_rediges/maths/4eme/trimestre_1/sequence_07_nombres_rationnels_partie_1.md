@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Perspective cavalière, Nombres rationnels, Distances, Écriture scientifique et Droite des milieux  
 **Semaine de l'année :** Semaine 8 (Semaine 2 du Palier 2)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le partage des parts d'une tontine familiale ou de capture de poissons entre pêcheurs de Port-Gentil comportant des dettes et des avances. | Tente d'écrire les parts sous forme fractionnaire relative (avec des signes positifs et négatifs). Découvre l'ensemble Q. | Tableau de répartition des parts, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Définit le nombre rationnel, institutionnalise les règles de signes, le produit en croix, la réduction au même dénominateur et les techniques de comparaison. | Note la définition, mémorise que le dénominateur doit toujours être rendu positif, s'exerce sur le produit en croix et les comparaisons guidées. | Cahier de cours : règles fondamentales encadrées, exemples détaillés. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose une série d'exercices progressifs : simplifications, tests d'égalité de fractions relatives, rangement par ordre croissant. | Résout les exercices individuellement puis en binôme ; vérifie ses calculs par produit en croix. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de partage de récolte de café et cacao à Makokou et un mini-quiz d'auto-évaluation. | Mobilise la comparaison et la simplification des rationnels pour déterminer les bénéficiaires majoritaires. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le partage des parts d'une tontine familiale ou de capture de poissons entre pêcheurs de Port-Gentil comportant des dettes et des avances. | Tente d'écrire les parts sous forme fractionnaire relative (avec des signes positifs et négatifs). Découvre l'ensemble Q. | Tableau de répartition des parts, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit le nombre rationnel, institutionnalise les règles de signes, le produit en croix, la réduction au même dénominateur et les techniques de comparaison. | Note la définition, mémorise que le dénominateur doit toujours être rendu positif, s'exerce sur le produit en croix et les comparaisons guidées. | Cahier de cours : règles fondamentales encadrées, exemples détaillés. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose une série d'exercices progressifs : simplifications, tests d'égalité de fractions relatives, rangement par ordre croissant. | Résout les exercices individuellement puis en binôme ; vérifie ses calculs par produit en croix. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de partage de récolte de café et cacao à Makokou et un mini-quiz d'auto-évaluation. | Mobilise la comparaison et la simplification des rationnels pour déterminer les bénéficiaires majoritaires. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, NOTATION ET GESTION DES SIGNES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, NOTATION ET GESTION DES SIGNES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Port-Gentil, trois frères pêcheurs exploitent une pirogue motorisée. À la fin du mois, ils font les comptes de la coopérative :
@@ -101,7 +101,7 @@ Les nombres rationnels **a / b** et **c / d** sont égaux si et seulement si leu
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SIMPLIFICATION ET COMPARAISON DE RATIONNELS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SIMPLIFICATION ET COMPARAISON DE RATIONNELS
 
 ### 1. Simplification et forme irréductible
 - Pour simplifier un nombre rationnel a / b, on divise son numérateur et son dénominateur par un même nombre entier non nul k :  

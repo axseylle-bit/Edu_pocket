@@ -14,7 +14,7 @@
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 5 (Triangles particuliers, proportionnalité, solides de révolution et calcul littéral)
 * **Semaine officielle :** Semaine 1 du 3ème Trimestre (Semaine 23 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : règle graduée, compas de tableau, grande équerre, rapporteur de tableau.
@@ -54,7 +54,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : LES TRIANGLES PARTICULIERS (RECTANGLE, ISOCÈLE, ÉQUILATÉRAL)
+#### 🟢 SÉANCE 1 (50 MIN) : LES TRIANGLES PARTICULIERS (RECTANGLE, ISOCÈLE, ÉQUILATÉRAL)
 *Objectif spécifique :* Définir, caractériser, coder et construire les trois familles de triangles particuliers.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -66,7 +66,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : HAUTEURS ET CALCUL DE L'AIRE DU TRIANGLE
+#### 🔵 SÉANCE 2 (50 MIN) : HAUTEURS ET CALCUL DE L'AIRE DU TRIANGLE
 *Objectif spécifique :* Identifier et tracer la hauteur relative à une base à l'aide de l'équerre, démontrer et appliquer la formule de l'aire : (Base × Hauteur) ÷ 2.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -87,7 +87,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES TRIANGLES PARTICULIERS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES TRIANGLES PARTICULIERS
 
 ### 1. Le Triangle Rectangle
 
@@ -162,7 +162,7 @@
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : HAUTEURS ET CALCUL DE L'AIRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : HAUTEURS ET CALCUL DE L'AIRE
 
 ---
 

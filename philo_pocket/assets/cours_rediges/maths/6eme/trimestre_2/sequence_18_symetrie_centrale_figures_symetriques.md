@@ -14,7 +14,7 @@
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 4 (Figures planes, division, symétrie centrale et calcul fractionnaire)
 * **Semaine officielle :** Semaine 8 du 2ème Trimestre (Semaine 20 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : règle graduée, compas de tableau, équerre, rapporteur de tableau, calque grand format ou transparents.
@@ -57,7 +57,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NOTION DE DEMI-TOUR, SYMÉTRIQUE D'UN POINT, D'UN SEGMENT ET D'UNE DROITE
+#### 🟢 SÉANCE 1 (50 MIN) : NOTION DE DEMI-TOUR, SYMÉTRIQUE D'UN POINT, D'UN SEGMENT ET D'UNE DROITE
 *Objectif spécifique :* Découvrir la symétrie centrale par la manipulation (papier calque, demi-tour), définir le symétrique d'un point comme milieu, et construire le symétrique d'un segment et d'une droite.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -69,7 +69,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : SYMÉTRIQUE D'UN ANGLE, D'UN CERCLE, CONSERVATION ET CENTRE DE SYMÉTRIE
+#### 🔵 SÉANCE 2 (50 MIN) : SYMÉTRIQUE D'UN ANGLE, D'UN CERCLE, CONSERVATION ET CENTRE DE SYMÉTRIE
 *Objectif spécifique :* Construire le symétrique d'un angle et d'un cercle, énoncer les propriétés de conservation (angles, périmètres, aires) et identifier le centre de symétrie d'une figure géométrique.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -90,7 +90,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, SYMÉTRIQUE D'UN POINT, D'UN SEGMENT ET D'UNE DROITE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, SYMÉTRIQUE D'UN POINT, D'UN SEGMENT ET D'UNE DROITE
 
 ### 1. Qu'est-ce que la Symétrie Centrale ?
 
@@ -172,7 +172,7 @@ Pour construire le symétrique d'un point A par rapport à un point O :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SYMÉTRIQUE D'UN ANGLE, D'UN CERCLE, CONSERVATION ET CENTRE DE SYMÉTRIE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SYMÉTRIQUE D'UN ANGLE, D'UN CERCLE, CONSERVATION ET CENTRE DE SYMÉTRIE
 
 ---
 

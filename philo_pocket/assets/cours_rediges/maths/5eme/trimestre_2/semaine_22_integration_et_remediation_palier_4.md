@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Géométrie métrique, Puissances, Nombres relatifs et Parallélogrammes  
 **Semaine de l'année :** Semaine 22 (Semaine 10 du 2ème Trimestre – Clôture du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -40,7 +40,7 @@ Au terme du Palier 4 et du 2ème Trimestre de la classe de 5ème, l'élève doit
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : BILAN DES RESSOURCES DU PALIER 4 ET REMÉDIATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : BILAN DES RESSOURCES DU PALIER 4 ET REMÉDIATION
 
 ### 1. Fiche synthèse des 5 piliers du Palier 4 💡
 
@@ -83,7 +83,7 @@ Au terme du Palier 4 et du 2ème Trimestre de la classe de 5ème, l'élève doit
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION ET SITUATION-PROBLÈME DE SYNTHÈSE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION ET SITUATION-PROBLÈME DE SYNTHÈSE
 
 ### Situation d'évaluation complexe : Le Terminal Logistique d'Owendo
 Au sud de Libreville, le port d'Owendo accueille un nouveau terminal logistique pour l'exportation du bois transformé et du minerai de manganèse.

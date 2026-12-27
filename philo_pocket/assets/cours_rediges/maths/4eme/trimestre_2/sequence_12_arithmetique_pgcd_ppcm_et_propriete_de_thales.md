@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Triangle rectangle, Arithmétique, Thalès, Trigonométrie, Équations et Translation (Semaines 13 à 17)  
 **Semaine de l'année :** Semaine 14 (Semaine 2 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le problème de deux navettes maritimes reliant Libreville à Port-Gentil (l'une part tous les 6 jours, l'autre tous les 8 jours) et la mesure de l'ombre d'un grand arbre. | Recherche les jours de départ simultanés (multiples) et compare les triangles formés par les rayons solaires parallèles. | Calendrier, schémas de triangles semblables, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Institutionnalise le PGCD et PPCM, détaille la méthode des facteurs premiers, puis énonce le théorème de Thalès dans le triangle et le rapport des 3 côtés. | Note les définitions, apprend à dresser l'arbre des facteurs premiers, formalise les 3 rapports égaux de Thalès avec rigueur. | Cahier de cours : définitions encadrées, égalité de Thalès mise en valeur. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices progressifs : calculs de PGCD/PPCM, simplifications de fractions, calculs de longueurs par Thalès. | S'exerce en autonomie puis en binôme, applique le produit en croix pour déterminer la 4ème proportionnelle. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'ingénierie forestière à Makokou et un mini-quiz d'auto-évaluation. | Mobilise PGCD pour le conditionnement de caisses de bois et Thalès pour mesurer la hauteur de la canopée. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le problème de deux navettes maritimes reliant Libreville à Port-Gentil (l'une part tous les 6 jours, l'autre tous les 8 jours) et la mesure de l'ombre d'un grand arbre. | Recherche les jours de départ simultanés (multiples) et compare les triangles formés par les rayons solaires parallèles. | Calendrier, schémas de triangles semblables, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Institutionnalise le PGCD et PPCM, détaille la méthode des facteurs premiers, puis énonce le théorème de Thalès dans le triangle et le rapport des 3 côtés. | Note les définitions, apprend à dresser l'arbre des facteurs premiers, formalise les 3 rapports égaux de Thalès avec rigueur. | Cahier de cours : définitions encadrées, égalité de Thalès mise en valeur. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices progressifs : calculs de PGCD/PPCM, simplifications de fractions, calculs de longueurs par Thalès. | S'exerce en autonomie puis en binôme, applique le produit en croix pour déterminer la 4ème proportionnelle. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'ingénierie forestière à Makokou et un mini-quiz d'auto-évaluation. | Mobilise PGCD pour le conditionnement de caisses de bois et Thalès pour mesurer la hauteur de la canopée. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ARITHMÉTIQUE DANS N (PGCD, PPCM ET FRACTIONS IRRÉDUCTIBLES)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ARITHMÉTIQUE DANS N (PGCD, PPCM ET FRACTIONS IRRÉDUCTIBLES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la coopérative des planteurs de cacao d'**Oyem** (Woleu-Ntem), le gérant dispose de **120 kg de cacao de première qualité** et de **180 kg de café robusta**.
@@ -80,7 +80,7 @@ Pour rendre une fraction irréductible en une seule étape, on divise son numér
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LA PROPRIÉTÉ DE THALÈS DANS LE TRIANGLE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LA PROPRIÉTÉ DE THALÈS DANS LE TRIANGLE
 
 ### 1. Théorème de Thalès (Configuration du triangle)
 - **Énoncé officiel :** Soit un triangle ABC.

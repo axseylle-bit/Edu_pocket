@@ -14,7 +14,7 @@
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 6 (Bissectrice, nombres relatifs, symétrie axiale et bilan annuel)
 * **Semaine officielle :** Semaine 8 du 3ème Trimestre (Semaine 30 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : règle graduée, grande équerre, compas de tableau, miroir plan.
@@ -54,7 +54,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NOTION DE PLIAGE, SYMÉTRIQUE D'UN POINT ET D'UN SEGMENT
+#### 🟢 SÉANCE 1 (50 MIN) : NOTION DE PLIAGE, SYMÉTRIQUE D'UN POINT ET D'UN SEGMENT
 *Objectif spécifique :* Définir la symétrie axiale par pliage/effet miroir, relier la symétrie axiale à la médiatrice d'un segment, et construire le symétrique d'un point à l'équerre et au compas.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -66,7 +66,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : PROPRIÉTÉS DE CONSERVATION ET AXES DE SYMÉTRIE DES FIGURES USUELLES
+#### 🔵 SÉANCE 2 (50 MIN) : PROPRIÉTÉS DE CONSERVATION ET AXES DE SYMÉTRIE DES FIGURES USUELLES
 *Objectif spécifique :* Énoncer les conservations géométriques (angles, périmètres, aires), construire le symétrique d'un cercle, et identifier tous les axes de symétrie des figures usuelles.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -87,7 +87,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET CONSTRUCTIONS DE BASE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET CONSTRUCTIONS DE BASE
 
 ### 1. Qu'est-ce que la Symétrie Axiale ?
 
@@ -151,7 +151,7 @@ Cela implique deux conditions géométriques simultanées :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPRIÉTÉS DE CONSERVATION ET AXES DE SYMÉTRIE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPRIÉTÉS DE CONSERVATION ET AXES DE SYMÉTRIE
 
 ---
 

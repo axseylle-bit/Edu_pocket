@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Triangle rectangle, Arithmétique, Thalès, Trigonométrie, Équations et Translation (Semaines 13 à 17)  
 **Semaine de l'année :** Semaine 15 (Semaine 3 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente la rampe d'accès du Centre Hospitalier Universitaire de Libreville (CHUL) pour fauteuils roulants (pente maximale de 5°). | Recherche le rapport entre la montée verticale, la longueur de la rampe et l'angle. Constate qu'un angle fixe impose un rapport de longueurs constant. | Schéma de pente d'accès, équerre, rapporteur. |
-| **2. Apprentissage systématique** | 90 min | Définit le cosinus d'un angle aigu, montre que 0 < cos < 1, explique l'usage de la calculatrice en mode DEG, puis institutionnalise la résolution des équations de base. | Note la formule du cosinus, s'entraîne avec la calculatrice (touches cos et arccos), applique la règle de la balance pour résoudre ax + b = c. | Calculatrice scientifique (mode DEG), cahier de cours. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de calcul de longueurs, calcul d'angles et résolutions d'équations avec vérification par substitution. | Résout les exercices individuellement puis en binôme ; rédige pas à pas la solution d'une équation. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'ingénierie solaire à Oyem et un mini-quiz d'auto-évaluation. | Mobilise le cosinus pour calculer la portée d'un panneau solaire et résout une équation budgétaire d'installation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente la rampe d'accès du Centre Hospitalier Universitaire de Libreville (CHUL) pour fauteuils roulants (pente maximale de 5°). | Recherche le rapport entre la montée verticale, la longueur de la rampe et l'angle. Constate qu'un angle fixe impose un rapport de longueurs constant. | Schéma de pente d'accès, équerre, rapporteur. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit le cosinus d'un angle aigu, montre que 0 < cos < 1, explique l'usage de la calculatrice en mode DEG, puis institutionnalise la résolution des équations de base. | Note la formule du cosinus, s'entraîne avec la calculatrice (touches cos et arccos), applique la règle de la balance pour résoudre ax + b = c. | Calculatrice scientifique (mode DEG), cahier de cours. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de calcul de longueurs, calcul d'angles et résolutions d'équations avec vérification par substitution. | Résout les exercices individuellement puis en binôme ; rédige pas à pas la solution d'une équation. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'ingénierie solaire à Oyem et un mini-quiz d'auto-évaluation. | Mobilise le cosinus pour calculer la portée d'un panneau solaire et résout une équation budgétaire d'installation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LE COSINUS D'UN ANGLE AIGU DANS LE TRIANGLE RECTANGLE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LE COSINUS D'UN ANGLE AIGU DANS LE TRIANGLE RECTANGLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au Centre Hospitalier Universitaire de Libreville (CHUL), l'architecte conçoit une rampe d'accès inclinée pour brancards.
@@ -113,7 +113,7 @@ Dans un triangle EFG rectangle en F, EF = 7 cm et l'angle FEG = 40°. Calculer E
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉQUATIONS DU PREMIER DEGRÉ À UNE INCONNUE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉQUATIONS DU PREMIER DEGRÉ À UNE INCONNUE
 
 ### 1. Qu'est-ce qu'une équation ?
 - Une **équation** est une égalité comportant un ou plusieurs nombres inconnus désignés par des lettres (souvent x).

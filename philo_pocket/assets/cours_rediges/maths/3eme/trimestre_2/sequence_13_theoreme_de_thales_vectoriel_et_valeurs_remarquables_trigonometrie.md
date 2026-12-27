@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Thalès vectoriel, Valeurs remarquables trigonométrie, Polygones réguliers, Systèmes d'inéquations, Tronc de pyramide (Semaines 16 à 20)  
 **Semaine de l'année :** Semaine 16 (Semaine 6 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -32,10 +32,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le tracé d'un axe de piste d'atterrissage à Oyem à 30° et un demi-carré de côté 1 pour mesurer la diagonale √2. | Calcule les rapports côtés adjacent/hypoténuse sur le demi-carré et sur la moitié d'un triangle équilatéral. | Équerre 30°-60°, demi-carré découpé, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Démontre rigoureusement les valeurs de 30°, 45°, 60°. Formalise la relation de colinéarité u = k×v et l'expression vectorielle de Thalès. | Remplit et mémorise le tableau des angles remarquables. Traduit le parallélisme par des égalités de vecteurs colinéaires. | Cahier de cours : tableau trigonométrique encadré, schémas de vecteurs. |
-| **3. Entraînement / Réinvestissement** | 120 min | Entraîne les élèves à calculer des longueurs exactes avec √2 et √3 sans calculatrice et à prouver l'alignement de points via des vecteurs. | Calcule les hauteurs et hypoténuses exactes en multipliant par √3/2 ou √2/2. Justifie que AB et CD sont parallèles via u = k×v. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'une grue portuaire à Owendo et le mini-quiz PhiloPocket. | Mobilise trigonométrie remarquable et vecteurs pour certifier la flèche de levage. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le tracé d'un axe de piste d'atterrissage à Oyem à 30° et un demi-carré de côté 1 pour mesurer la diagonale √2. | Calcule les rapports côtés adjacent/hypoténuse sur le demi-carré et sur la moitié d'un triangle équilatéral. | Équerre 30°-60°, demi-carré découpé, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre rigoureusement les valeurs de 30°, 45°, 60°. Formalise la relation de colinéarité u = k×v et l'expression vectorielle de Thalès. | Remplit et mémorise le tableau des angles remarquables. Traduit le parallélisme par des égalités de vecteurs colinéaires. | Cahier de cours : tableau trigonométrique encadré, schémas de vecteurs. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Entraîne les élèves à calculer des longueurs exactes avec √2 et √3 sans calculatrice et à prouver l'alignement de points via des vecteurs. | Calcule les hauteurs et hypoténuses exactes en multipliant par √3/2 ou √2/2. Justifie que AB et CD sont parallèles via u = k×v. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'une grue portuaire à Owendo et le mini-quiz PhiloPocket. | Mobilise trigonométrie remarquable et vecteurs pour certifier la flèche de levage. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE VECTORIELLE : COLINÉARITÉ ET THALÈS VECTORIEL
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE VECTORIELLE : COLINÉARITÉ ET THALÈS VECTORIEL
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au port d'**Owendo**, une grue sur rails déplace un conteneur du point A vers le point B selon un vecteur déplacement AB.
@@ -82,7 +82,7 @@ Le coefficient k est le rapport d'homothétie/réduction qui lie les deux triang
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : TRIGONOMÉTRIE : LES VALEURS REMARQUABLES (30°, 45°, 60°)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : TRIGONOMÉTRIE : LES VALEURS REMARQUABLES (30°, 45°, 60°)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Oyem**, les techniciens de l'Aviation Civile étudient l'axe de descente d'une piste inclinée de 30° par rapport à l'horizontale.

@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 22)  
 **Semaine de l'année :** Semaine 21 (Semaine 9 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le radar de la capitainerie du port de Port-Gentil qui repère la position d'un navire pétrolier et d'un récif sur une grille quadrillée. | Cherche un système de deux nombres pour localiser la position sans ambiguïté (est/ouest et nord/sud). | Grille radar, papier quadrillé, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Définit le repère orthogonal, l'axe des abscisses (horizontal) et des ordonnées (vertical), formalise la notation M(x ; y) et la formule du milieu. | Note les définitions, apprend à placer les points relatifs dans les 4 quadrants, calcule les coordonnées du milieu I. | Cahier de cours : repère type étiqueté, formules encadrées, quadrillage. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de lecture de points, placement de sommets de figures géométriques, calcul de milieux et reconnaissance de parallélogrammes. | Travaille individuellement puis en binôme, vérifie graphiquement ses calculs algébriques de milieux. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de surveillance maritime au large de Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise le repérage cartésien pour calculer la trajectoire médiane d'une patrouille navale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le radar de la capitainerie du port de Port-Gentil qui repère la position d'un navire pétrolier et d'un récif sur une grille quadrillée. | Cherche un système de deux nombres pour localiser la position sans ambiguïté (est/ouest et nord/sud). | Grille radar, papier quadrillé, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit le repère orthogonal, l'axe des abscisses (horizontal) et des ordonnées (vertical), formalise la notation M(x ; y) et la formule du milieu. | Note les définitions, apprend à placer les points relatifs dans les 4 quadrants, calcule les coordonnées du milieu I. | Cahier de cours : repère type étiqueté, formules encadrées, quadrillage. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de lecture de points, placement de sommets de figures géométriques, calcul de milieux et reconnaissance de parallélogrammes. | Travaille individuellement puis en binôme, vérifie graphiquement ses calculs algébriques de milieux. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de surveillance maritime au large de Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise le repérage cartésien pour calculer la trajectoire médiane d'une patrouille navale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LE REPÈRE ORTHOGONAL ET LES COORDONNÉES D'UN POINT
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LE REPÈRE ORTHOGONAL ET LES COORDONNÉES D'UN POINT
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la station radar de surveillance maritime du Cap Lopez près de **Port-Gentil**, l'officier de quart surveille le trafic des pétroliers et chalutiers dans la zone économique exclusive gabonaise.
@@ -98,7 +98,7 @@ Les deux axes découpent le plan en 4 zones appelées quadrants :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : COORDONNÉES DU MILIEU ET PARALLÉLOGRAMMES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : COORDONNÉES DU MILIEU ET PARALLÉLOGRAMMES
 
 ### 1. Formule des coordonnées du milieu d'un segment
 Dans un repère, soient deux points A(x_A ; y_A) et B(x_B ; y_B).

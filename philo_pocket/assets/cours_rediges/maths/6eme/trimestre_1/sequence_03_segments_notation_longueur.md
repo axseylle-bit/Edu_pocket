@@ -8,7 +8,7 @@
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — MATHÉMATIQUES 6ème |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Les Segments : Notation [AB], Longueur AB, Mesure, Report et Milieu | **Organisation :** 2 séances de 2 heures |
+| **Titre de la leçon :** Les Segments : Notation [AB], Longueur AB, Mesure, Report et Milieu | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 3 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Objectif Terminal d'Intégration (OTI) :** Identifier, nommer, mesurer et construire un segment de droite, distinguer la notation de l'objet géométrique [AB] de sa longueur numérique AB, déterminer et coder le milieu d'un segment pour résoudre des problèmes concrets de découpe, de clôture et de repérage spatial. |
 | **Matériel didactique & supports :**<br>• Tableau mural, règle plate de 1 m, grand compas de tableau.<br>• Matériel individuel élève : règle graduée transparente en centimètres et millimètres, compas scolaire à bague serrée, crayon bien taillé (HB), gomme.<br>• Objets de manipulation : bandes de papier à plier, ficelles, tasseaux de bois d'okoumé factices ou baguettes. |
@@ -17,7 +17,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NOTATION DU SEGMENT, MESURE ET UNITÉS DE LONGUEUR
+#### 🟢 SÉANCE 1 (50 MIN) : NOTATION DU SEGMENT, MESURE ET UNITÉS DE LONGUEUR
 *Objectif spécifique :* Maîtriser la notation entre crochets [AB], mesurer un segment à la règle graduée sans erreur de zéro, convertir des longueurs et distinguer l'objet géométrique de sa mesure.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -29,7 +29,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : REPORT DE LONGUEURS AU COMPAS ET MILIEU D'UN SEGMENT
+#### 🔵 SÉANCE 2 (50 MIN) : REPORT DE LONGUEURS AU COMPAS ET MILIEU D'UN SEGMENT
 *Objectif spécifique :* Savoir reporter une longueur sans la mesurer à l'aide du compas, utiliser la propriété d'addition des segments AM + MB = AB, définir et coder le milieu d'un segment.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -56,7 +56,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : NOTATION DU SEGMENT, MESURE ET UNITÉS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : NOTATION DU SEGMENT, MESURE ET UNITÉS
 
 ### 1. Qu'est-ce qu'un Segment de Droite ?
 Dans la leçon précédente, nous avons vu que la droite est infinie et ne s'arrête jamais.   Si l'on plante deux piquets A et B et qu'on ne garde que la partie de la droite comprise entre ces deux piquets, on obtient un **segment de droite**.
@@ -117,7 +117,7 @@ L'unité légale internationale de mesure de longueur est le **mètre** (noté m
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ADDITION DE SEGMENTS, REPORT AU COMPAS ET MILIEU
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ADDITION DE SEGMENTS, REPORT AU COMPAS ET MILIEU
 
 ---
 

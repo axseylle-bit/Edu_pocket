@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Calcul littéral, Géométrie dans l'espace et Puissances  
 **Semaine de l'année :** Semaine 3 (Semaine 3 du 1er Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le cas du dédoublement d'une colonie de levures au laboratoire d'Owendo ou de stockage de données à Libreville. | Énumère les étapes de dédoublement : 2, 4, 8, 16, 32... et recherche une écriture compacte. | Schéma arborescent, tableau de valeurs successives. |
-| **2. Apprentissage systématique** | 90 min | Institutionnalise la notation aⁿ, le vocabulaire (base, exposant), les cas particuliers (a⁰, a¹), la règle des signes et les formules. | Note les définitions, apprend à lire « a exposant n », mémorise et applique les propriétés opératoires sur des exemples guidés. | Cahier de cours : formules encadrées, exemples types, tableau récapitulatif des signes. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices gradués : calculs directs, simplifications d'écritures, enchaînement d'opérations avec priorités. | Travaille individuellement puis en binômes, simplifie les écritures sous forme d'une seule puissance. | Fiche de TD niveaux 1 et 2, calcul sur ardoise et cahier d'exercices. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation de synthèse contextualisée (centre de données de l'ANINF à Libreville) et un mini-quiz d'auto-évaluation. | Mobilise les propriétés pour calculer des capacités de stockage et comparer des grandeurs. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le cas du dédoublement d'une colonie de levures au laboratoire d'Owendo ou de stockage de données à Libreville. | Énumère les étapes de dédoublement : 2, 4, 8, 16, 32... et recherche une écriture compacte. | Schéma arborescent, tableau de valeurs successives. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Institutionnalise la notation aⁿ, le vocabulaire (base, exposant), les cas particuliers (a⁰, a¹), la règle des signes et les formules. | Note les définitions, apprend à lire « a exposant n », mémorise et applique les propriétés opératoires sur des exemples guidés. | Cahier de cours : formules encadrées, exemples types, tableau récapitulatif des signes. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices gradués : calculs directs, simplifications d'écritures, enchaînement d'opérations avec priorités. | Travaille individuellement puis en binômes, simplifie les écritures sous forme d'une seule puissance. | Fiche de TD niveaux 1 et 2, calcul sur ardoise et cahier d'exercices. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation de synthèse contextualisée (centre de données de l'ANINF à Libreville) et un mini-quiz d'auto-évaluation. | Mobilise les propriétés pour calculer des capacités de stockage et comparer des grandeurs. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, NOTATION ET RÈGLE DES SIGNES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, NOTATION ET RÈGLE DES SIGNES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À l'Institut de Pharmacopée et de Médecine Traditionnelle (IPHAMETRA) de Libreville, un chercheur observe une culture de micro-organismes utilisés pour tester un remède à base de plantes locales. 
@@ -100,7 +100,7 @@ Pour tout nombre relatif a non nul :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPRIÉTÉS OPÉRATOIRES ET PRIORITÉS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPRIÉTÉS OPÉRATOIRES ET PRIORITÉS
 
 ### 1. Propriétés opératoires sur les puissances
 Soient a et b deux nombres relatifs, et m et p deux entiers naturels non nuls.

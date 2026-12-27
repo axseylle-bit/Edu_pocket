@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Géométrie dans l'espace, Équations, Trapèze et Bilan Annuel  
 **Semaine de l'année :** Semaine 32 (Semaine 10 du 3ème Trimestre – Clôture de l'année scolaire)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -40,7 +40,7 @@ Au terme de l'année scolaire de 5ème, l'élève doit être capable de mobilise
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : BILAN DES RESSOURCES DU PALIER 6 ET REMÉDIATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : BILAN DES RESSOURCES DU PALIER 6 ET REMÉDIATION
 
 ### 1. Fiche synthèse des 4 piliers du Palier 6 💡
 
@@ -83,7 +83,7 @@ Au terme de l'année scolaire de 5ème, l'élève doit être capable de mobilise
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION ET SITUATION-PROBLÈME FINALE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION ET SITUATION-PROBLÈME FINALE
 
 ### Situation d'évaluation complexe : Le Complexe Énergétique et Industriel de l'Île Mandji
 À Port-Gentil, sur l'île Mandji, la zone franche industrielle abrite une centrale thermique à gaz, une station d'épuration d'eau et une base logistique d'approvisionnement maritime.

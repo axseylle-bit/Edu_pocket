@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Symétries/Translations, Nombres réels, Réciproque de Thalès, Radicaux conjugués, Valeurs absolues et Sections de pyramides (Semaines 11 à 15)  
 **Semaine de l'année :** Semaine 15 (Semaine 5 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -33,10 +33,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Diagnostic & Consignes** | 45 min | Présente le Grand Problème d'Intégration de la station d'eau de Makokou et explicite les critères C1, C2, C3. | Analyse l'énoncé, identifie les contraintes métriques et planifie ses calculs. | Fiche descriptive, grille critériée IPN. |
-| **2. Production autonome (Évaluation)** | 135 min | Administre l'épreuve sommativo-formative en conditions individuelles d'examen. | Résout les trois volets du problème, justifie avec rigueur le parallélisme et les lois de réduction. | Copie d'évaluation, calculatrice, instruments de géométrie. |
-| **3. Analyse d'erreurs & Remédiation** | 120 min | Anime 3 ateliers différenciés : Atelier 1 (Intervalles et encadrements), Atelier 2 (Radicaux conjugués et Thalès), Atelier 3 (Sections de pyramides k³). | Corrige sa copie, identifie les erreurs de méthode (inversion de bornes, oubli d'ordre dans Thalès) et résout les fiches d'exercices ciblées. | Fiches de remédiation, tableau. |
-| **4. Post-évaluation & Validation** | 60 min | Administre le mini-quiz interactif PhiloPocket pour valider le franchissement du Palier 3. | Répond aux 8 questions de contrôle pour mesurer ses progrès. | Mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Diagnostic & Consignes** | 1 séance de 50 min | Présente le Grand Problème d'Intégration de la station d'eau de Makokou et explicite les critères C1, C2, C3. | Analyse l'énoncé, identifie les contraintes métriques et planifie ses calculs. | Fiche descriptive, grille critériée IPN. |
+| **2. Production autonome (Évaluation)** | 2 séances de 50 min | Administre l'épreuve sommativo-formative en conditions individuelles d'examen. | Résout les trois volets du problème, justifie avec rigueur le parallélisme et les lois de réduction. | Copie d'évaluation, calculatrice, instruments de géométrie. |
+| **3. Analyse d'erreurs & Remédiation** | 2 séances de 50 min | Anime 3 ateliers différenciés : Atelier 1 (Intervalles et encadrements), Atelier 2 (Radicaux conjugués et Thalès), Atelier 3 (Sections de pyramides k³). | Corrige sa copie, identifie les erreurs de méthode (inversion de bornes, oubli d'ordre dans Thalès) et résout les fiches d'exercices ciblées. | Fiches de remédiation, tableau. |
+| **4. Post-évaluation & Validation** | 1 séance de 50 min | Administre le mini-quiz interactif PhiloPocket pour valider le franchissement du Palier 3. | Répond aux 8 questions de contrôle pour mesurer ses progrès. | Mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉVALUATION SOMMATIVE DU PALIER 3
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉVALUATION SOMMATIVE DU PALIER 3
 
 ### 1. Situation d'évaluation complexe (Grand Problème d'Intégration)
 **Contexte : Projet de station d'épuration et château d'eau à Makokou**  
@@ -89,7 +89,7 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ANALYSE DES ERREURS, REMÉDIATION ET CONSOLIDATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ANALYSE DES ERREURS, REMÉDIATION ET CONSOLIDATION
 
 ### 1. Grille d'analyse des erreurs fréquentes du Palier 3
 

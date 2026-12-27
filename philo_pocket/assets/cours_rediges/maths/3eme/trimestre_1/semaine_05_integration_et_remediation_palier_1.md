@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
 **Semaine de l'année :** Semaine 5 (Semaine 5 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -33,10 +33,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Diagnostic & Découverte** | 45 min | Présente le Grand Problème d'Intégration du Parc de la Lopé et explicite les critères d'évaluation C1, C2, C3. | Analyse la situation complexe, identifie les ressources mathématiques requises et planifie sa démarche. | Fiche descriptive, grille critériée IPN. |
-| **2. Production autonome (Évaluation)** | 135 min | Supervise l'épreuve d'évaluation individuelle en conditions standardisées BEPC. | Rédige la solution complète du problème d'intégration, justifie ses calculs géométriques et algébriques. | Copie d'évaluation, instruments de géométrie, calculatrice. |
-| **3. Analyse d'erreurs & Remédiation** | 120 min | Anime des ateliers différenciés : Atelier A (radicaux et identités), Atelier B (trigonométrie et Pythagore), Atelier C (statistiques et probabilités). | Corrige sa copie, analyse les causes de ses erreurs (oubli du double produit, confusion sinus/cosinus) et traite les exercices correctifs. | Fiches d'exercices de remédiation ciblée. |
-| **4. Post-évaluation & Validation** | 60 min | Administre le mini-quiz interactif PhiloPocket et valide les compétences du Palier 1. | Répond aux questions de validation rapide pour consolider ses acquis avant d'aborder le Palier 2. | Mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Diagnostic & Découverte** | 1 séance de 50 min | Présente le Grand Problème d'Intégration du Parc de la Lopé et explicite les critères d'évaluation C1, C2, C3. | Analyse la situation complexe, identifie les ressources mathématiques requises et planifie sa démarche. | Fiche descriptive, grille critériée IPN. |
+| **2. Production autonome (Évaluation)** | 2 séances de 50 min | Supervise l'épreuve d'évaluation individuelle en conditions standardisées BEPC. | Rédige la solution complète du problème d'intégration, justifie ses calculs géométriques et algébriques. | Copie d'évaluation, instruments de géométrie, calculatrice. |
+| **3. Analyse d'erreurs & Remédiation** | 2 séances de 50 min | Anime des ateliers différenciés : Atelier A (radicaux et identités), Atelier B (trigonométrie et Pythagore), Atelier C (statistiques et probabilités). | Corrige sa copie, analyse les causes de ses erreurs (oubli du double produit, confusion sinus/cosinus) et traite les exercices correctifs. | Fiches d'exercices de remédiation ciblée. |
+| **4. Post-évaluation & Validation** | 1 séance de 50 min | Administre le mini-quiz interactif PhiloPocket et valide les compétences du Palier 1. | Répond aux questions de validation rapide pour consolider ses acquis avant d'aborder le Palier 2. | Mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉVALUATION SOMMATIVE DU PALIER 1
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉVALUATION SOMMATIVE DU PALIER 1
 
 ### 1. Situation d'évaluation complexe (Grand Problème d'Intégration)
 **Contexte : Projet d'aménagement écotouristique au Parc National de la Lopé**  
@@ -97,7 +97,7 @@ Deux câbles de haubanage ont des longueurs respectives :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ANALYSE DES ERREURS, REMÉDIATION ET CONSOLIDATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ANALYSE DES ERREURS, REMÉDIATION ET CONSOLIDATION
 
 ### 1. Grille d'analyse des erreurs fréquentes du Palier 1
 

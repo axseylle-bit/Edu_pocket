@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Géométrie du plan et Nombres relatifs  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, NOTATION ET CALCULS DE PUISSANCES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, NOTATION ET CALCULS DE PUISSANCES
 
 ### 1. Du produit répété à la notation en puissance
 En arithmétique, pour raccourcir une addition de termes identiques, on utilise la multiplication :  
@@ -99,7 +99,7 @@ Le produit de **n facteurs tous égaux à a** se note **aⁿ** :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES PUISSANCES DE DIX ET PRIORITÉS OPÉRATOIRES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES PUISSANCES DE DIX ET PRIORITÉS OPÉRATOIRES
 
 ### 1. Les puissances de 10 d'exposant positif
 Pour tout entier naturel n ≥ 1 :

@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Thalès vectoriel, Valeurs remarquables trigonométrie, Polygones réguliers, Systèmes d'inéquations, Tronc de pyramide (Semaines 16 à 20)  
 **Semaine de l'année :** Semaine 17 (Semaine 7 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -36,10 +36,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le tracé d'un rond-point hexagonal à Franceville et une double contrainte de transport (budget et charge maximale). | Trace un cercle et reporte le rayon 6 fois au compas. Traduit les deux contraintes par deux inéquations simultanées. | Compas, règle, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Démontre que pour l'hexagone régulier le côté vaut exactement le rayon R (6 triangles équilatéraux). Formalise la résolution d'un système d'inéquations par l'intersection S = I1 ∩ I2. | Note les propriétés des polygones réguliers (angle au centre 360°/n). Résout les systèmes en coloriant les zones communes sur l'axe. | Cahier de cours : constructions géométriques soignées, axe gradué. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose le tracé d'octogones (médiatrices) et la résolution de systèmes avec coefficients négatifs (ex: 2x - 3 ≤ 5 et -3x + 1 < 10). | Construit les polygones au compas. Écrit l'ensemble solution sous forme d'intervalle [a ; b[. | Fiche de TD niveaux 1 et 2, compas, rapporteur. |
-| **4. Évaluation / Intégration** | 60 min | Soumet la conception d'un kiosque octogonal d'exposition à Booué et le mini-quiz PhiloPocket. | Mobilise polygones réguliers et systèmes d'inéquations pour valider le projet architectural. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le tracé d'un rond-point hexagonal à Franceville et une double contrainte de transport (budget et charge maximale). | Trace un cercle et reporte le rayon 6 fois au compas. Traduit les deux contraintes par deux inéquations simultanées. | Compas, règle, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre que pour l'hexagone régulier le côté vaut exactement le rayon R (6 triangles équilatéraux). Formalise la résolution d'un système d'inéquations par l'intersection S = I1 ∩ I2. | Note les propriétés des polygones réguliers (angle au centre 360°/n). Résout les systèmes en coloriant les zones communes sur l'axe. | Cahier de cours : constructions géométriques soignées, axe gradué. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose le tracé d'octogones (médiatrices) et la résolution de systèmes avec coefficients négatifs (ex: 2x - 3 ≤ 5 et -3x + 1 < 10). | Construit les polygones au compas. Écrit l'ensemble solution sous forme d'intervalle [a ; b[. | Fiche de TD niveaux 1 et 2, compas, rapporteur. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet la conception d'un kiosque octogonal d'exposition à Booué et le mini-quiz PhiloPocket. | Mobilise polygones réguliers et systèmes d'inéquations pour valider le projet architectural. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -48,7 +48,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE DU CERCLE : LES POLYGONES RÉGULIERS INSCRITS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE DU CERCLE : LES POLYGONES RÉGULIERS INSCRITS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Franceville**, la mairie aménage un grand carrefour giratoire fleuri en forme d'**hexagone régulier** inscrit dans un cercle de rayon R = 15 mètres :
@@ -93,7 +93,7 @@ Un **polygone régulier** est un polygone dont :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ALGÈBRE : SYSTÈMES DE DEUX INÉQUATIONS DU PREMIER DEGRÉ DANS R
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ALGÈBRE : SYSTÈMES DE DEUX INÉQUATIONS DU PREMIER DEGRÉ DANS R
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Booué**, une scierie expédie des billes de bois par wagon plat :

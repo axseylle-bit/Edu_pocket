@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Calcul littéral, Géométrie dans l'espace et Puissances  
 **Semaine de l'année :** Semaine 5 (Semaine 5 du 1er Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le bilan financier d'un transporteur de voyageurs entre Libreville et Oyem (recettes des billets, péages, carburant, imprévus). | Écrit l'expression des gains nets en utilisant des parenthèses pour séparer les dépenses des recettes. | Schéma de flux monétaire, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Énonce la règle d'or des parenthèses précédées de « - », formalise la notion de termes semblables et la distributivité simple. | Note les règles en couleur, s'exerce sur des exemples types : suppression de parenthèses puis réduction pas à pas. | Cahier de cours : règles fondamentales encadrées, exemples détaillés. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose une batterie d'expressions littérales à développer, supprimer les parenthèses et réduire (graduées du niveau 1 au niveau 2). | Travaille individuellement puis confronte ses résultats en binôme ; identifie ses erreurs de signes. | Fiche de TD niveaux 1 et 2, tableau noir pour corrections collectives. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de gestion d'une plantation de manioc dans le Woleu-Ntem et un mini-quiz d'auto-évaluation. | Traduit la situation par une expression littérale, la développe, la réduit et l'évalue pour différentes valeurs de production. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le bilan financier d'un transporteur de voyageurs entre Libreville et Oyem (recettes des billets, péages, carburant, imprévus). | Écrit l'expression des gains nets en utilisant des parenthèses pour séparer les dépenses des recettes. | Schéma de flux monétaire, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce la règle d'or des parenthèses précédées de « - », formalise la notion de termes semblables et la distributivité simple. | Note les règles en couleur, s'exerce sur des exemples types : suppression de parenthèses puis réduction pas à pas. | Cahier de cours : règles fondamentales encadrées, exemples détaillés. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose une batterie d'expressions littérales à développer, supprimer les parenthèses et réduire (graduées du niveau 1 au niveau 2). | Travaille individuellement puis confronte ses résultats en binôme ; identifie ses erreurs de signes. | Fiche de TD niveaux 1 et 2, tableau noir pour corrections collectives. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de gestion d'une plantation de manioc dans le Woleu-Ntem et un mini-quiz d'auto-évaluation. | Traduit la situation par une expression littérale, la développe, la réduit et l'évalue pour différentes valeurs de production. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : SUPPRESSION DE PARENTHÈSES ET RÈGLE DES SIGNES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : SUPPRESSION DE PARENTHÈSES ET RÈGLE DES SIGNES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 M. Ndong exploite un minibus de transport sur la ligne **Libreville – Oyem**.
@@ -97,7 +97,7 @@ Dans une somme algébrique, on peut **supprimer les parenthèses précédées du
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : DISTRIBUTIVITÉ SIMPLE ET RÉDUCTION D'EXPRESSIONS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : DISTRIBUTIVITÉ SIMPLE ET RÉDUCTION D'EXPRESSIONS
 
 ### 1. La distributivité simple de la multiplication
 Pour tous nombres relatifs k, a et b :

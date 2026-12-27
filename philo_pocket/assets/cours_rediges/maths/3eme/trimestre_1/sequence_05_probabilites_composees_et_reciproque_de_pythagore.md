@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
 **Semaine de l'année :** Semaine 6 (Semaine 6 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le contrôle d'orthogonalité d'une fondation de maison à Mouila (technique du 3-4-5) et un tirage successif avec remise dans une boîte de craies bicolores. | Mesure et compare les carrés des longueurs. Trace un schéma en arbre pour dénombrer les tirages consécutifs. | Corde à nœuds, équerre, jetons bicolores, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Démontre la réciproque de Pythagore et formalise la règle de rédaction en 3 étapes. Expose les règles de calcul sur l'arbre de probabilités (somme des branches issues d'un nœud = 1, produit sur un chemin). | Rédige rigoureusement les démonstrations de perpendicularité. Complète les arbres pondérés et applique P(Ā) = 1 - P(A). | Cahier de cours : modèle de rédaction type BEPC, schémas d'arbres. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une batterie d'exercices : triangles donnés par 3 mesures entières ou avec radicaux (ex: 3√2, √14, 4), tirages de pièces de monnaie ou de boules. | Teste l'égalité de Pythagore membre à membre sans anticiper l'égalité. Calcule les probabilités composées. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet l'évaluation du pontage d'une barge fluviale sur la Ngounié et le mini-quiz PhiloPocket. | Mobilise réciproque de Pythagore et arbre de probabilités pour valider la sécurité du franchissement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le contrôle d'orthogonalité d'une fondation de maison à Mouila (technique du 3-4-5) et un tirage successif avec remise dans une boîte de craies bicolores. | Mesure et compare les carrés des longueurs. Trace un schéma en arbre pour dénombrer les tirages consécutifs. | Corde à nœuds, équerre, jetons bicolores, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la réciproque de Pythagore et formalise la règle de rédaction en 3 étapes. Expose les règles de calcul sur l'arbre de probabilités (somme des branches issues d'un nœud = 1, produit sur un chemin). | Rédige rigoureusement les démonstrations de perpendicularité. Complète les arbres pondérés et applique P(Ā) = 1 - P(A). | Cahier de cours : modèle de rédaction type BEPC, schémas d'arbres. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie d'exercices : triangles donnés par 3 mesures entières ou avec radicaux (ex: 3√2, √14, 4), tirages de pièces de monnaie ou de boules. | Teste l'égalité de Pythagore membre à membre sans anticiper l'égalité. Calcule les probabilités composées. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet l'évaluation du pontage d'une barge fluviale sur la Ngounié et le mini-quiz PhiloPocket. | Mobilise réciproque de Pythagore et arbre de probabilités pour valider la sécurité du franchissement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE : LA RÉCIPROQUE DU THÉORÈME DE PYTHAGORE ET SA CONTRAPOSÉE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE : LA RÉCIPROQUE DU THÉORÈME DE PYTHAGORE ET SA CONTRAPOSÉE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Mouila**, un maître-maçon construit les fondations d'un dispensaire de santé.
@@ -81,7 +81,7 @@ Si, après calculs isolés, le carré du plus grand côté **n'est pas égal** �
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : PROBABILITÉS COMPOSÉES ET ARBRES PONDÉRÉS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROBABILITÉS COMPOSÉES ET ARBRES PONDÉRÉS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À l'usine de conditionnement d'huile de palme de **Kango**, un contrôle qualité automatique inspecte les bouteilles produites :

@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 22)  
 **Semaine de l'année :** Semaine 18 (Semaine 6 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un problème de partage de récolte à Bitam et fait équilibrer une plaque triangulaire en carton sur la pointe d'un crayon. | Modélise la récolte par une inconnue x ; cherche expérimentalement le point d'équilibre du triangle. | Plaque triangulaire en carton rigide, crayon, règle, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Structure la méthode de résolution de problèmes par équation en 4 étapes, définit la médiane, démontre la position du centre de gravité G aux 2/3 de chaque médiane. | Note les définitions, apprend à découper une médiane en 3 segments égaux, formalise la démarche de résolution de problèmes. | Cahier de cours : méthode des 4 étapes encadrée, figures géométriques codées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des problèmes variés (âges, périmètres, finances) et des constructions de médianes avec calculs de longueurs partielles. | Résout les problèmes individuellement, vérifie la vraisemblance des solutions trouvées, calcule AG et GA'. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de suspension d'un panneau publicitaire triangulaire à Libreville et un mini-quiz d'auto-évaluation. | Mobilise la propriété du centre de gravité pour déterminer le point d'attache d'un câble d'équilibre. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de partage de récolte à Bitam et fait équilibrer une plaque triangulaire en carton sur la pointe d'un crayon. | Modélise la récolte par une inconnue x ; cherche expérimentalement le point d'équilibre du triangle. | Plaque triangulaire en carton rigide, crayon, règle, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Structure la méthode de résolution de problèmes par équation en 4 étapes, définit la médiane, démontre la position du centre de gravité G aux 2/3 de chaque médiane. | Note les définitions, apprend à découper une médiane en 3 segments égaux, formalise la démarche de résolution de problèmes. | Cahier de cours : méthode des 4 étapes encadrée, figures géométriques codées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des problèmes variés (âges, périmètres, finances) et des constructions de médianes avec calculs de longueurs partielles. | Résout les problèmes individuellement, vérifie la vraisemblance des solutions trouvées, calcule AG et GA'. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de suspension d'un panneau publicitaire triangulaire à Libreville et un mini-quiz d'auto-évaluation. | Mobilise la propriété du centre de gravité pour déterminer le point d'attache d'un câble d'équilibre. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ÉQUATIONS ET RÉSOLUTION DE PROBLÈMES CONCRETS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉQUATIONS ET RÉSOLUTION DE PROBLÈMES CONCRETS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Bitam** (Woleu-Ntem), trois frères héritent d'une somme de **1 200 000 FCFA** issue de la vente de cacao familial.
@@ -83,7 +83,7 @@ On répond clairement à la question posée avec les unités et on vérifie la c
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES MÉDIANES ET LE CENTRE DE GRAVITÉ
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES MÉDIANES ET LE CENTRE DE GRAVITÉ
 
 ### 1. Définition d'une médiane
 Dans un triangle, une **médiane** est la droite qui passe par un sommet et par le **milieu du côté opposé** à ce sommet.

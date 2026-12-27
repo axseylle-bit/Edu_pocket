@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Géométrie du plan et Nombres relatifs (Semaines 01 à 05)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -39,7 +39,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : SYNTHÈSE MÉTHODOLOGIQUE ET REMÉDIATION DES ERREURS FRÉQUENTES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : SYNTHÈSE MÉTHODOLOGIQUE ET REMÉDIATION DES ERREURS FRÉQUENTES
 
 ### 1. Carte mentale des notions clés du Palier 1
 
@@ -94,7 +94,7 @@ GÉOMÉTRIE DU PLAN           NOMBRES RELATIFS                 ARITHMÉTIQUE
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SITUATIONS D'INTÉGRATION ET ÉVALUATION FORMATIVE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SITUATIONS D'INTÉGRATION ET ÉVALUATION FORMATIVE
 
 ### Exercice d'intégration 1 : Numérique et Calculs (Moanda et Transgabonais)
 Pour moderniser les installations de la gare de marchandises de Moanda, la Société d'Exploitation du Transgabonais (SETRAG) commande du matériel technique :

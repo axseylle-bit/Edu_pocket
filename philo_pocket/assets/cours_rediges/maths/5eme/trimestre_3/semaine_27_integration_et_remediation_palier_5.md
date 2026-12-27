@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Arithmétique avancée, Géométrie du triangle et Écritures fractionnaires  
 **Semaine de l'année :** Semaine 27 (Semaine 5 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -40,7 +40,7 @@ Au terme du Palier 5, l'élève de 5ème doit être capable d'intégrer de mani�
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : BILAN DES RESSOURCES DU PALIER 5 ET ATELIERS DE REMÉDIATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : BILAN DES RESSOURCES DU PALIER 5 ET ATELIERS DE REMÉDIATION
 
 ### 1. Fiche mémo des 5 piliers du Palier 5 💡
 
@@ -70,7 +70,7 @@ Au terme du Palier 5, l'élève de 5ème doit être capable d'intégrer de mani�
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SITUATION D'ÉVALUATION ET ÉPREUVE D'INTÉGRATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SITUATION D'ÉVALUATION ET ÉPREUVE D'INTÉGRATION
 
 ### Situation d'évaluation complexe : Le Complexe Agropastoral de Koulamoutou
 Dans la province de l'Ogooué-Lolo, près de Koulamoutou, une coopérative de jeunes diplômés crée un domaine moderne comprenant un bassin piscicole, une palmeraie et un atelier de conditionnement.

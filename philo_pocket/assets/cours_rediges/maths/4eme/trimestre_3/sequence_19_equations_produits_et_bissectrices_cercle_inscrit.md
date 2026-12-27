@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Équations-produits, Bissectrices, Inéquations, Rationnels et Réciproque de Pythagore (Semaines 23 à 27)  
 **Semaine de l'année :** Semaine 23 (Semaine 1 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un problème de carrefour triangulaire à Libreville où la municipalité souhaite planter un massif floral circulaire tangent aux trois voies. | Recherche un point équidistant des trois bordures de route. Redécouvre la bissectrice d'un angle. | Schéma de carrefour routier, compas, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Énonce la règle du produit nul et formalise la résolution de (ax+b)(cx+d)=0. Démontre la concourance des bissectrices et la construction du cercle inscrit. | Note les définitions, apprend à séparer les deux équations du premier degré, construit au compas le centre I et le rayon de tangence. | Cahier de cours : théorèmes encadrés, figures géométriques codées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose une série d'équations-produits (avec et sans factorisation préalable) et des constructions de cercles inscrits dans des triangles quelconques et rectangles. | Résout les équations en binôme, trace soigneusement les rayons perpendiculaires pour obtenir le cercle inscrit parfait. | Fiche de TD niveaux 1 et 2, compas et équerre. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'ingénierie urbaine à Lambaréné et un mini-quiz d'auto-évaluation. | Mobilise l'équation-produit et le cercle inscrit pour valider un aménagement de sécurité routière. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de carrefour triangulaire à Libreville où la municipalité souhaite planter un massif floral circulaire tangent aux trois voies. | Recherche un point équidistant des trois bordures de route. Redécouvre la bissectrice d'un angle. | Schéma de carrefour routier, compas, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce la règle du produit nul et formalise la résolution de (ax+b)(cx+d)=0. Démontre la concourance des bissectrices et la construction du cercle inscrit. | Note les définitions, apprend à séparer les deux équations du premier degré, construit au compas le centre I et le rayon de tangence. | Cahier de cours : théorèmes encadrés, figures géométriques codées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose une série d'équations-produits (avec et sans factorisation préalable) et des constructions de cercles inscrits dans des triangles quelconques et rectangles. | Résout les équations en binôme, trace soigneusement les rayons perpendiculaires pour obtenir le cercle inscrit parfait. | Fiche de TD niveaux 1 et 2, compas et équerre. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'ingénierie urbaine à Lambaréné et un mini-quiz d'auto-évaluation. | Mobilise l'équation-produit et le cercle inscrit pour valider un aménagement de sécurité routière. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES ÉQUATIONS-PRODUITS NULS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES ÉQUATIONS-PRODUITS NULS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné**, une coopérative d'artisanat fabrique des paniers en lianes tressées.
@@ -90,7 +90,7 @@ L'équation admet deux solutions : **-1/3** et **-1**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES BISSECTRICES ET LE CERCLE INSCRIT
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES BISSECTRICES ET LE CERCLE INSCRIT
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, la direction générale des travaux publics aménage un carrefour en forme de triangle délimité par trois grands axes : le Boulevard Triomphal, l'Avenue Jean-Paul II et la Voie Express.

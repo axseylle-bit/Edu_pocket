@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Nombres relatifs, Distances, Angles et Géométrie  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION DU CENTRE DE SYMÉTRIE D'UNE FIGURE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION DU CENTRE DE SYMÉTRIE D'UNE FIGURE
 
 ### 1. Notion de figure globalement invariante
 Lorsqu'on applique une symétrie centrale de centre O à une figure F :
@@ -79,7 +79,7 @@ Lorsqu'on applique une symétrie centrale de centre O à une figure F :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : CENTRES DE SYMÉTRIE DES QUADRILATÈRES ET POLYGONES USUELS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CENTRES DE SYMÉTRIE DES QUADRILATÈRES ET POLYGONES USUELS
 
 ### 1. Le parallélogramme et ses diagonales
 > **Théorème fondamental :**  

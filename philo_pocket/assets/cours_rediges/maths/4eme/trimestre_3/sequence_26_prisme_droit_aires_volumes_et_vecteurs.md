@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Vecteurs (Chasles), Statistiques, Triangles, Cercles, Prisme droit et Bilan (Semaines 28 à 32)  
 **Semaine de l'année :** Semaine 31 (Semaine 9 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un hangar de stockage de bois équarri en forme de prisme droit à base triangulaire à Ntoum. | Identifie les faces triangulaires et les trois faces rectangulaires. Déplie le patron en carton. | Solide en carton, patron déplié, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Établit les formules de l'aire latérale, de l'aire totale et du volume. Définit l'opposé d'un vecteur et la soustraction vectorielle. | Note les formules, s'exerce à calculer le périmètre de la base polygonale, réduit des écritures avec des signes moins. | Cahier de cours : formules encadrées, représentations en perspective. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des calculs d'aires et de volumes de prismes droits à base triangulaire et des simplifications vectorielles Chasles avec opposés. | Applique V = B × h, calcule les aires des bases (triangles rectangles), transforme les soustractions en additions. | Fiche de TD niveaux 1 et 2, calculatrice. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de citerne d'eau prismatique pour une scierie de Ntoum et le mini-quiz PhiloPocket. | Calcule la contenance en litres de la citerne et valide ses compétences via les 8 questions du QCM. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un hangar de stockage de bois équarri en forme de prisme droit à base triangulaire à Ntoum. | Identifie les faces triangulaires et les trois faces rectangulaires. Déplie le patron en carton. | Solide en carton, patron déplié, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Établit les formules de l'aire latérale, de l'aire totale et du volume. Définit l'opposé d'un vecteur et la soustraction vectorielle. | Note les formules, s'exerce à calculer le périmètre de la base polygonale, réduit des écritures avec des signes moins. | Cahier de cours : formules encadrées, représentations en perspective. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des calculs d'aires et de volumes de prismes droits à base triangulaire et des simplifications vectorielles Chasles avec opposés. | Applique V = B × h, calcule les aires des bases (triangles rectangles), transforme les soustractions en additions. | Fiche de TD niveaux 1 et 2, calculatrice. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de citerne d'eau prismatique pour une scierie de Ntoum et le mini-quiz PhiloPocket. | Calcule la contenance en litres de la citerne et valide ses compétences via les 8 questions du QCM. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LE PRISME DROIT (PATRON, AIRES ET VOLUME)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LE PRISME DROIT (PATRON, AIRES ET VOLUME)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Ntoum**, dans la zone industrielle d'exportation de bois, une scierie fabrique des cales de calage en bois massif pour sécuriser le transport ferroviaire de grumes d'okoumé sur la SETRAG.
@@ -98,7 +98,7 @@ Le volume d'un prisme droit est le produit de l'aire d'une base par la hauteur d
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : VECTEURS : OPPOSÉ ET DIFFÉRENCE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : VECTEURS : OPPOSÉ ET DIFFÉRENCE
 
 ### 1. Cours magistral : Opposé d'un Vecteur et Soustraction Vectorielle
 

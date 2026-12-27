@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Équations-produits, Bissectrices, Inéquations, Rationnels et Réciproque de Pythagore (Semaines 23 à 27)  
 **Semaine de l'année :** Semaine 26 (Semaine 4 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un maître charpentier à Koulamoutou vérifiant si un triangle de toiture en okoumé aux dimensions 3 m, 4 m, 5 m est parfaitement d'équerre. | Calcule les carrés des trois longueurs. Constate l'égalité 3² + 4² = 5². Redécouvre le principe de l'équerre égyptienne. | Schéma de charpente, règle, calculatrice. |
-| **2. Apprentissage systématique** | 90 min | Formalise la résolution des inéquations et la représentation sur droite graduée. Énonce le théorème réciproque de Pythagore et insiste sur la rédaction séparée. | Apprend la technique d'isolation de x et le tracé du crochet. Rédige le protocole de preuve de l'angle droit en 3 étapes. | Cahier de cours : théorèmes encadrés, modèles de rédaction. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des inéquations avec divisions par négatifs et des triangles à tester (triangles rectangles et triangles non rectangles). | Résout les inéquations, trace les droites graduées. Rédige les vérifications de Pythagore sans faire de pétition de principe. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation de contrôle qualité d'un terrain de football à Koulamoutou et le mini-quiz. | Mobilise la réciproque de Pythagore et les inéquations pour trancher le litige de chantier. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un maître charpentier à Koulamoutou vérifiant si un triangle de toiture en okoumé aux dimensions 3 m, 4 m, 5 m est parfaitement d'équerre. | Calcule les carrés des trois longueurs. Constate l'égalité 3² + 4² = 5². Redécouvre le principe de l'équerre égyptienne. | Schéma de charpente, règle, calculatrice. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Formalise la résolution des inéquations et la représentation sur droite graduée. Énonce le théorème réciproque de Pythagore et insiste sur la rédaction séparée. | Apprend la technique d'isolation de x et le tracé du crochet. Rédige le protocole de preuve de l'angle droit en 3 étapes. | Cahier de cours : théorèmes encadrés, modèles de rédaction. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des inéquations avec divisions par négatifs et des triangles à tester (triangles rectangles et triangles non rectangles). | Résout les inéquations, trace les droites graduées. Rédige les vérifications de Pythagore sans faire de pétition de principe. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation de contrôle qualité d'un terrain de football à Koulamoutou et le mini-quiz. | Mobilise la réciproque de Pythagore et les inéquations pour trancher le litige de chantier. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : RÉSOLUTION D'INÉQUATIONS ET REPRÉSENTATION SUR DROITE GRADUÉE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : RÉSOLUTION D'INÉQUATIONS ET REPRÉSENTATION SUR DROITE GRADUÉE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, un élève souscrit un forfait téléphonique mensuel pour ses recherches scolaires.
@@ -96,7 +96,7 @@ Pour représenter l'ensemble des solutions sur un axe orienté :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LA RÉCIPROQUE DU THÉORÈME DE PYTHAGORE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LA RÉCIPROQUE DU THÉORÈME DE PYTHAGORE
 
 ### 1. Cours magistral : Réciproque et Contraposée de Pythagore
 

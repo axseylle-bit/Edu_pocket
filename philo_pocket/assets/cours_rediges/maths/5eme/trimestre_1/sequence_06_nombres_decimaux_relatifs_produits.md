@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Nombres relatifs, Distances, Angles et Géométrie  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : PRODUIT DE DEUX NOMBRES RELATIFS ET RÈGLE DES SIGNES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : PRODUIT DE DEUX NOMBRES RELATIFS ET RÈGLE DES SIGNES
 
 ### 1. Découverte de la règle des signes
 Considérons une dette ou une perte d'argent de 500 FCFA, notée **-500 FCFA**.
@@ -94,7 +94,7 @@ Pour tout nombre relatif a :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PRODUIT DE PLUSIEURS FACTEURS ET CARRÉ D'UN NOMBRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PRODUIT DE PLUSIEURS FACTEURS ET CARRÉ D'UN NOMBRE
 
 ### 1. Produit de trois nombres relatifs ou plus
 Pour calculer un produit de plusieurs facteurs relatifs :

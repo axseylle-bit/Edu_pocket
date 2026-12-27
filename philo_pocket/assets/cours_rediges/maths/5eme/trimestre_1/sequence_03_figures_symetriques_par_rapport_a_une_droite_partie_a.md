@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Géométrie du plan et Nombres relatifs  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET CONSTRUCTION DU SYMÉTRIQUE D'UN POINT
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET CONSTRUCTION DU SYMÉTRIQUE D'UN POINT
 
 ### 1. La symétrie axiale : De l'intuition du pliage à la rigueur mathématique
 On dit que deux figures sont symétriques par rapport à une droite (d) si, lorsqu'on plie la feuille le long de la droite (d), les deux figures **se superposent exactement**.
@@ -84,7 +84,7 @@ Soit (d) une droite du plan et M un point quelconque.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SYMÉTRIQUE DE FIGURES ET PROPRIÉTÉS DE CONSERVATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SYMÉTRIQUE DE FIGURES ET PROPRIÉTÉS DE CONSERVATION
 
 ### 1. Symétrique d'un segment
 Le symétrique d'un segment [AB] par rapport à une droite (d) est un segment [A'B'] tel que :

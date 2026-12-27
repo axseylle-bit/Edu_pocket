@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Équations-produits, Bissectrices, Inéquations, Rationnels et Réciproque de Pythagore (Semaines 23 à 27)  
 **Semaine de l'année :** Semaine 24 (Semaine 2 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -30,10 +30,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Propose une situation budgétaire à Oyem : comparer deux devis de livraison en fonction de la distance. | Manipule les balances et traduit les écarts par des inégalités. Constate l'effet de l'addition et de la multiplication. | Balance de Roberval schématisée, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Énonce la règle liant signe de la différence et ordre. Démontre les règles d'addition et de multiplication (changement de sens avec un facteur négatif). | Note les propriétés fondamentales, surligne en rouge la règle d'inversion pour les multiplicateurs négatifs. | Cahier de cours : règles fondamentales encadrées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices gradués : transformation d'inégalités, encadrements de variables, démonstrations simples d'ordre. | Applique systématiquement les propriétés, identifie le signe du coefficient multiplicateur. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Soumet un problème de rentabilité maraîchère à Oyem et un mini-quiz de validation. | Résout le problème et répond au QCM de 8 questions avec justifications écrites. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Propose une situation budgétaire à Oyem : comparer deux devis de livraison en fonction de la distance. | Manipule les balances et traduit les écarts par des inégalités. Constate l'effet de l'addition et de la multiplication. | Balance de Roberval schématisée, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce la règle liant signe de la différence et ordre. Démontre les règles d'addition et de multiplication (changement de sens avec un facteur négatif). | Note les propriétés fondamentales, surligne en rouge la règle d'inversion pour les multiplicateurs négatifs. | Cahier de cours : règles fondamentales encadrées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices gradués : transformation d'inégalités, encadrements de variables, démonstrations simples d'ordre. | Applique systématiquement les propriétés, identifie le signe du coefficient multiplicateur. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet un problème de rentabilité maraîchère à Oyem et un mini-quiz de validation. | Résout le problème et répond au QCM de 8 questions avec justifications écrites. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -42,7 +42,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ORDRE ET OPÉRATIONS (ADDITION ET SOUSTRACTION)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ORDRE ET OPÉRATIONS (ADDITION ET SOUSTRACTION)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Oyem**, la coopérative scolaire du Lycée d'État Richard Nguema Bekale gère l'approvisionnement de sa cantine en régimes de bananes plantains.
@@ -90,7 +90,7 @@ Pour tous nombres a, b et c :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ORDRE ET MULTIPLICATION / DIVISION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ORDRE ET MULTIPLICATION / DIVISION
 
 ### 1. Cours magistral : Multiplication et Division d'une inégalité
 

@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Arithmétique avancée, Géométrie du triangle et Écritures fractionnaires  
 **Semaine de l'année :** Semaine 25 (Semaine 3 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : PROPORTIONNALITÉ – COEFFICIENT, QUATRIÈME PROPORTIONNELLE ET POURCENTAGES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : PROPORTIONNALITÉ – COEFFICIENT, QUATRIÈME PROPORTIONNELLE ET POURCENTAGES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au marché de Mont-Bouët à Libreville, un grossiste vend du café moulu de l'Ogooué-Lolo :
@@ -96,7 +96,7 @@ Appliquer un pourcentage de **p %** à une quantité **Q**, c'est multiplier cet
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : GÉOMÉTRIE – LE LOSANGE (PROPRIÉTÉS, SYMÉTRIES ET AIRE)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE – LE LOSANGE (PROPRIÉTÉS, SYMÉTRIES ET AIRE)
 
 ### 1. Définition et Propriétés du Losange
 

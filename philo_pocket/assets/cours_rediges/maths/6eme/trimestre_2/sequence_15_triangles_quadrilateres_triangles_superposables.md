@@ -14,7 +14,7 @@
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 3 (Nombres, mesures et solides de l'espace)
 * **Semaine officielle :** Semaine 4 du 2ème Trimestre (Semaine 16 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de géométrie de tableau : règle plate d'un mètre, grande équerre, grand compas à ventouse ou à craie, rapporteur de tableau.
@@ -55,7 +55,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : LES TRIANGLES ET LES TRIANGLES SUPERPOSABLES
+#### 🟢 SÉANCE 1 (50 MIN) : LES TRIANGLES ET LES TRIANGLES SUPERPOSABLES
 *Objectif spécifique :* Nommer les éléments d'un triangle, identifier les triangles particuliers (rectangle, isocèle, équilatéral), tracer au compas et caractériser les triangles superposables.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -67,7 +67,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : LES QUADRILATÈRES PARTICULIERS ET LE PÉRIMÈTRE
+#### 🔵 SÉANCE 2 (50 MIN) : LES QUADRILATÈRES PARTICULIERS ET LE PÉRIMÈTRE
 *Objectif spécifique :* Caractériser les quadrilatères usuels (losange, rectangle, carré, trapèze), analyser leurs diagonales et calculer leurs périmètres.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -88,7 +88,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES TRIANGLES ET LES TRIANGLES SUPERPOSABLES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES TRIANGLES ET LES TRIANGLES SUPERPOSABLES
 
 ### 1. Qu'est-ce qu'un Triangle ?
 
@@ -158,7 +158,7 @@ Pour construire le triangle ABC tel que **AB = 7 cm**, **AC = 5 cm** et **BC = 4
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES QUADRILATÈRES PARTICULIERS ET LE PÉRIMÈTRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES QUADRILATÈRES PARTICULIERS ET LE PÉRIMÈTRE
 
 ---
 

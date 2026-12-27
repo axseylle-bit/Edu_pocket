@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
 **Semaine de l'année :** Semaine 10 (Semaine 10 du 1er Trimestre / Bilan Trimestriel)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -34,10 +34,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Diagnostic & Instructions d'examen** | 45 min | Présente le Grand Devoir Trimestriel d'évaluation (format type BEPC) et rappelle les exigences de rigueur et de justification. | Prend connaissance des 3 parties du sujet, gère son temps et prépare ses instruments. | Sujet imprimé, grille d'évaluation officielle DGEC/IPN. |
-| **2. Passation de l'épreuve sommative** | 135 min | Administre l'épreuve en conditions d'examen blanc (durée 2h15 d'épreuve individuelle). | Traite les exercices d'algèbre, de géométrie plane, spatiale et le problème d'intégration. | Copie d'examen, instruments de géométrie complets, calculatrice. |
-| **3. Analyse d'erreurs & Régulation** | 120 min | Guide la correction participative avec barème détaillé et anime des ateliers de consolidation par compétences ciblées. | Analyse ses copies, relève les points perdus (oublis de justification, erreurs de signe, manque d'unités) et réalise les remédiations. | Grille d'auto-diagnostic, fiches de renforcement. |
-| **4. Validation & Mini-Quiz interactif** | 60 min | Valide le bilan du 1er Trimestre avec le mini-quiz interactif PhiloPocket. | Confirme l'assimilation des acquis fondamentaux du trimestre avant les congés. | Mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Diagnostic & Instructions d'examen** | 1 séance de 50 min | Présente le Grand Devoir Trimestriel d'évaluation (format type BEPC) et rappelle les exigences de rigueur et de justification. | Prend connaissance des 3 parties du sujet, gère son temps et prépare ses instruments. | Sujet imprimé, grille d'évaluation officielle DGEC/IPN. |
+| **2. Passation de l'épreuve sommative** | 2 séances de 50 min | Administre l'épreuve en conditions d'examen blanc (durée 2h15 d'épreuve individuelle). | Traite les exercices d'algèbre, de géométrie plane, spatiale et le problème d'intégration. | Copie d'examen, instruments de géométrie complets, calculatrice. |
+| **3. Analyse d'erreurs & Régulation** | 2 séances de 50 min | Guide la correction participative avec barème détaillé et anime des ateliers de consolidation par compétences ciblées. | Analyse ses copies, relève les points perdus (oublis de justification, erreurs de signe, manque d'unités) et réalise les remédiations. | Grille d'auto-diagnostic, fiches de renforcement. |
+| **4. Validation & Mini-Quiz interactif** | 1 séance de 50 min | Valide le bilan du 1er Trimestre avec le mini-quiz interactif PhiloPocket. | Confirme l'assimilation des acquis fondamentaux du trimestre avant les congés. | Mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -46,7 +46,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉVALUATION SOMMATIVE DU 1ER TRIMESTRE (TYPE BEPC BLANC)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉVALUATION SOMMATIVE DU 1ER TRIMESTRE (TYPE BEPC BLANC)
 
 ### 1. Sujet officiel du Grand Devoir Trimestriel (Noté sur 20)
 
@@ -107,7 +107,7 @@ Pour l'extension du terminal minéralier d'**Owendo**, la direction technique in
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : BARÈME OFFICIEL, CORRECTION ET REMÉDIATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : BARÈME OFFICIEL, CORRECTION ET REMÉDIATION
 
 ### 1. Barème synthétique officiel IPN
 - **Critère C1 (Pertinence des outils mathématiques) :** 8 points

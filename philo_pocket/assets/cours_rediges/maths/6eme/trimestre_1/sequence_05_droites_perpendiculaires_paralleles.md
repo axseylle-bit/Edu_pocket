@@ -8,7 +8,7 @@
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — MATHÉMATIQUES 6ème |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Droites Perpendiculaires et Droites Parallèles : Tracés, Symboles (⊥, //) et Propriétés | **Organisation :** 2 séances de 2 heures |
+| **Titre de la leçon :** Droites Perpendiculaires et Droites Parallèles : Tracés, Symboles (⊥, //) et Propriétés | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 5 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Objectif Terminal d'Intégration (OTI) :** Identifier, nommer, tracer à la règle et à l'équerre des droites perpendiculaires et parallèles, utiliser les symboles ⊥ et //, et appliquer les trois propriétés fondamentales de déduction pour justifier une position relative dans des situations concrètes de construction et d'aménagement. |
 | **Matériel didactique & supports :**<br>• Tableau mural, règle de tableau de 1 m, grande équerre de tableau à poignée.<br>• Matériel individuel élève : règle graduée, équerre d'écolier en plastique transparent, crayon bien taillé (HB), gomme.<br>• Supports visuels : photos de carrefours à angle droit de Libreville, rails de chemin de fer parallèles, encadrements de fenêtres de la classe. |
@@ -17,7 +17,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : LES DROITES PERPENDICULAIRES
+#### 🟢 SÉANCE 1 (50 MIN) : LES DROITES PERPENDICULAIRES
 *Objectif spécifique :* Définir l'orthogonalité, utiliser le symbole ⊥, coder l'angle droit, et maîtriser le geste technique de tracé de la perpendiculaire passant par un point donné.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -29,7 +29,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : LES DROITES PARALLÈLES ET LES 3 THÉORÈMES CLÉS
+#### 🔵 SÉANCE 2 (50 MIN) : LES DROITES PARALLÈLES ET LES 3 THÉORÈMES CLÉS
 *Objectif spécifique :* Définir le parallélisme, utiliser le symbole //, maîtriser le tracé par glissement de l'équerre le long de la règle, et appliquer les 3 théorèmes fondamentaux de déduction.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -56,7 +56,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES DROITES PERPENDICULAIRES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES DROITES PERPENDICULAIRES
 
 ### 1. Définition et Symbole de l'Orthogonalité
 
@@ -88,7 +88,7 @@ Pour tracer la droite (d') perpendiculaire à la droite (d) passant par un point
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES DROITES PARALLÈLES ET LES 3 THÉORÈMES CLÉS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES DROITES PARALLÈLES ET LES 3 THÉORÈMES CLÉS
 
 ---
 

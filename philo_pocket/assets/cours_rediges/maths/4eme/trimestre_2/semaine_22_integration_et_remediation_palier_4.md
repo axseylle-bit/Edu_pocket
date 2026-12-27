@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 21)  
 **Semaine de l'année :** Semaine 22 (Semaine 10 du 2ème Trimestre – Bilan Trimestriel)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -39,7 +39,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ATELIERS DE REMÉDIATION DU PALIER 4
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ATELIERS DE REMÉDIATION DU PALIER 4
 
 ### Atelier 1 : Remédiation sur les Échelles d'Agrandissement (k, k², k³)
 - **Erreur type :** Multiplier le volume par le même coefficient que les longueurs.  
@@ -66,7 +66,7 @@
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION DU 2ÈME TRIMESTRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION DU 2ÈME TRIMESTRE
 
 ### Situation d'évaluation complexe : Aménagement d'une Usine de Transformation de Bois dans la ZES de Nkok (Estuaire)
 

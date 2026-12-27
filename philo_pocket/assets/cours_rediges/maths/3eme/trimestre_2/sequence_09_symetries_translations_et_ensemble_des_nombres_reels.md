@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Symétries/Translations, Nombres réels, Réciproque de Thalès, Radicaux conjugués, Valeurs absolues et Sections de pyramides (Semaines 11 à 15)  
 **Semaine de l'année :** Semaine 11 (Semaine 1 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente une frise décorative d'un masque blanc punu combinant symétrie axiale et translation, et pose la question de l'existence de √2 dans les fractions. | Observe les symétries de la frise. Tente d'écrire la diagonale d'un carré de côté 1 sous forme de fraction a/b. | Masque et frises punu, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Schématise l'emboîtement des ensembles N, Z, D, Q, R et formalise la construction géométrique de √2 et √5 au compas. Démontre la composée de deux symétries axiales d'axes parallèles. | Note le schéma des ensembles de nombres. Construit l'escargot de Pythagore sur le cahier pour placer les irrationnels sur l'axe gradué. | Cahier de cours : diagramme d'ensembles de Venn, figures géométriques. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices de classification de nombres (ex: -15/3, √49, 1/3, √7, π) et des constructions d'images par symétries composées. | Justifie l'appartenance d'un nombre à l'aide des symboles ∈ et ∉. Trace les images de figures au compas. | Fiche de TD niveaux 1 et 2, compas, équerre. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un vitrail d'église à Mouila et le mini-quiz PhiloPocket. | Mobilise classification des réels et transformations pour valider le cahier des charges. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente une frise décorative d'un masque blanc punu combinant symétrie axiale et translation, et pose la question de l'existence de √2 dans les fractions. | Observe les symétries de la frise. Tente d'écrire la diagonale d'un carré de côté 1 sous forme de fraction a/b. | Masque et frises punu, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Schématise l'emboîtement des ensembles N, Z, D, Q, R et formalise la construction géométrique de √2 et √5 au compas. Démontre la composée de deux symétries axiales d'axes parallèles. | Note le schéma des ensembles de nombres. Construit l'escargot de Pythagore sur le cahier pour placer les irrationnels sur l'axe gradué. | Cahier de cours : diagramme d'ensembles de Venn, figures géométriques. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices de classification de nombres (ex: -15/3, √49, 1/3, √7, π) et des constructions d'images par symétries composées. | Justifie l'appartenance d'un nombre à l'aide des symboles ∈ et ∉. Trace les images de figures au compas. | Fiche de TD niveaux 1 et 2, compas, équerre. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un vitrail d'église à Mouila et le mini-quiz PhiloPocket. | Mobilise classification des réels et transformations pour valider le cahier des charges. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE : COMPARAISON DES TRANSFORMATIONS DU PLAN (SYMÉTRIES ET TRANSLATIONS)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE : COMPARAISON DES TRANSFORMATIONS DU PLAN (SYMÉTRIES ET TRANSLATIONS)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Mouila**, les artisans confectionnent des nattes cérémonielles décorées de motifs géométriques traditionnels :
@@ -70,7 +70,7 @@ Toutes ces transformations sont des **isométries** : elles conservent les dista
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ARITHMÉTIQUE ET ALGÈBRE : L'ENSEMBLE DES NOMBRES RÉELS (R)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ARITHMÉTIQUE ET ALGÈBRE : L'ENSEMBLE DES NOMBRES RÉELS (R)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur le chantier de la route Transgabonaise entre Ndjolé et Alembé, un géomètre mesure différentes grandeurs :

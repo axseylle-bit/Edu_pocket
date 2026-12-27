@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Géométrie dans l'espace, Équations et Trapèze  
 **Semaine de l'année :** Semaine 31 (Semaine 9 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -42,7 +42,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, VOCABULAIRE ET TRAPÈZES PARTICULIERS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, VOCABULAIRE ET TRAPÈZES PARTICULIERS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Franceville, sur le fleuve Ogooué, les ingénieurs du barrage hydroélectrique de Grand Poubara construisent une digue de retenue d'eau.  
@@ -105,7 +105,7 @@ La coupe transversale de cette digue de soutènement forme un quadrilatère vert
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : FORMULES DU PÉRIMÈTRE ET DE L'AIRE DU TRAPÈZE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : FORMULES DU PÉRIMÈTRE ET DE L'AIRE DU TRAPÈZE
 
 ### 1. Démonstration de la Formule de l'Aire
 Prenons un trapèze ABCD de grande base B, de petite base b et de hauteur h.  

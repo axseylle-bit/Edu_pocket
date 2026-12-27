@@ -13,7 +13,7 @@
 * **Classe :** 6ème de l'Enseignement Secondaire Général
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 3 (Semaine d'intégration finale du palier / Semaine 17 de l'année)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Objectif Terminal d'Intégration (OTI 3) :** Résoudre des situations-problèmes complexes de la vie courante nécessitant la mobilisation coordonnée des connaissances sur les solides (pavé droit, cube), les fractions (partages, calculs de proportions), les triangles et quadrilatères particuliers, ainsi que les mesures d'aires, de périmètres et de volumes.
 
 ---

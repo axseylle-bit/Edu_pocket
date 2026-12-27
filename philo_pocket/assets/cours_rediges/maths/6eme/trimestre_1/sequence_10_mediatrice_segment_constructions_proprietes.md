@@ -14,7 +14,7 @@
 * **Trimestre :** 1er Trimestre
 * **Palier :** Palier 2 (Approfondissement des figures géométriques et mesures)
 * **Semaine officielle :** Semaine 11
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel des Compétences 2026-2027
 * **Matériel didactique :** Tableau, règle graduée de tableau, équerre de tableau, grand compas de tableau, craies de couleur. Pour l'élève : règle graduée de 30 cm, équerre d'écolier, compas à pointe sèche et mine fine, crayon HB bien taillé, gomme.
 * **Prérequis exigés :**   - Notions de segment, notation [AB], longueur AB, et milieu d'un segment (acquis en Semaine 3).   - Droites perpendiculaires et usage de l'équerre (acquis en Semaine 5).   - Tracé au compas et notion de cercle/équidistance (acquis en Semaine 8).
@@ -33,7 +33,7 @@
 
 ---
 
-### PLAN DE DÉROULEMENT PÉDAGOGIQUE (2 SÉANCES DE 2 HEURES)
+### PLAN DE DÉROULEMENT PÉDAGOGIQUE (SÉANCES DE 50 MIN — NORME APC)
 
 | Séances | Volume | Intitulé de la Séance | Objectif Spécifique |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (50 MIN — NORME APC)
 
 ### Phase 1 : Mobilisation des prérequis & Éveil (15 minutes)
 * **Activité du Professeur :** Trace un segment [AB] de 12 cm au tableau. Demande à un élève de placer le milieu I de [AB]. Demande à un autre élève de tracer la droite perpendiculaire à [AB] passant par I.
@@ -62,7 +62,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (50 MIN — NORME APC)
 
 ### Phase 1 : Contrôle des acquis de la Séance 1 (15 minutes)
 * Interrogation rapide : « Quelles sont les deux conditions indispensables pour qu'une droite soit la médiatrice d'un segment ? » (Réponse : être perpendiculaire ET passer par le milieu).

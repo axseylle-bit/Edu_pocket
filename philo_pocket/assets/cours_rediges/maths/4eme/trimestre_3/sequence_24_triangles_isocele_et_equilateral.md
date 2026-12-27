@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Vecteurs (Chasles), Statistiques, Triangles, Cercles, Prisme droit et Bilan (Semaines 28 à 32)  
 **Semaine de l'année :** Semaine 29 (Semaine 7 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un fronton de case traditionnelle Kota à Makokou : un triangle avec deux montants de même longueur et un angle au sommet de 40°. | Mesure ou calcule les angles à la base. Constate la symétrie axiale par pliage de papier. | Papier calque, ciseaux, rapporteur. |
-| **2. Apprentissage systématique** | 90 min | Démontre l'égalité des angles à la base (somme = 180°) et les 60° du triangle équilatéral. Énonce la confusion des 4 droites remarquables. | Note les théorèmes et propriétés des axes de symétrie. Rédige les calculs d'angles types. | Cahier de cours : théorèmes encadrés, figures codées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de calculs d'angles déductifs et des constructions géométriques au compas et au rapporteur. | Calcule les mesures d'angles sans rapporteur, justifie par les propriétés du cours. | Fiche de TD niveaux 1 et 2, compas et règle. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation de charpente triangulée pour un centre de santé à Makokou et le mini-quiz PhiloPocket. | Résout le problème architectural et valide ses connaissances via les 8 questions du QCM. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un fronton de case traditionnelle Kota à Makokou : un triangle avec deux montants de même longueur et un angle au sommet de 40°. | Mesure ou calcule les angles à la base. Constate la symétrie axiale par pliage de papier. | Papier calque, ciseaux, rapporteur. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Démontre l'égalité des angles à la base (somme = 180°) et les 60° du triangle équilatéral. Énonce la confusion des 4 droites remarquables. | Note les théorèmes et propriétés des axes de symétrie. Rédige les calculs d'angles types. | Cahier de cours : théorèmes encadrés, figures codées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de calculs d'angles déductifs et des constructions géométriques au compas et au rapporteur. | Calcule les mesures d'angles sans rapporteur, justifie par les propriétés du cours. | Fiche de TD niveaux 1 et 2, compas et règle. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation de charpente triangulée pour un centre de santé à Makokou et le mini-quiz PhiloPocket. | Résout le problème architectural et valide ses connaissances via les 8 questions du QCM. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LE TRIANGLE ISOCÈLE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LE TRIANGLE ISOCÈLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Makokou**, dans la province de l'Ogooué-Ivindo, un maître artisan sculpte un panneau de bois décoratif triangulaire ABC pour le fronton d'une coopérative artisanale.
@@ -92,7 +92,7 @@ Dans un triangle ABC isocèle en A :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LE TRIANGLE ÉQUILATÉRAL
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LE TRIANGLE ÉQUILATÉRAL
 
 ### 1. Cours magistral : Propriétés du Triangle Équilatéral
 

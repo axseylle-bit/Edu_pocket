@@ -17,7 +17,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — SEMAINE D'INTÉGRATION N°1 |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Intégration des Ressources du Palier 1 et Remédiation Pédagogique Différenciée | **Organisation :** 2 séances de 2 heures |
+| **Titre de la leçon :** Intégration des Ressources du Palier 1 et Remédiation Pédagogique Différenciée | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 6 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Compétence visée du Palier 1 :** Traiter avec succès une situation complexe mobilisant les nombres entiers naturels, les multiples, les nombres décimaux, le repérage, ainsi que les configurations géométriques de base (droites, demi-droites, segments, droites perpendiculaires et parallèles). |
 | **Ressources intégrées (Séquences 1 à 5) :**<br>• Séquence 1 : Nombres entiers naturels, numération et multiples.<br>• Séquence 2 : Droites, demi-droites, alignement et appartenance (∈, ∉).<br>• Séquence 3 : Segments, mesure, unités de longueur et milieu.<br>• Séquence 4 : Nombres décimaux, comparaison, encadrement et demi-droite graduée.<br>• Séquence 5 : Droites perpendiculaires (⊥), droites parallèles (//) et les 3 théorèmes fondamentaux. |
@@ -26,7 +26,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ### DÉROULEMENT DIDACTIQUE DE LA SEMAINE D'INTÉGRATION (NORME IPN)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : PASSATION DE LA SITUATION D'INTÉGRATION N°1
+#### 🟢 SÉANCE 1 (50 MIN) : PASSATION DE LA SITUATION D'INTÉGRATION N°1
 *Objectif :* Évaluer individuellement la capacité des apprenants à mobiliser leurs acquis sur une situation complexe concrète.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Modalités d'Organisation |
@@ -37,7 +37,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : RESTITUTION DIAGNOSTIQUE & ATELIERS DE REMÉDIATION
+#### 🔵 SÉANCE 2 (50 MIN) : RESTITUTION DIAGNOSTIQUE & ATELIERS DE REMÉDIATION
 *Objectif :* Analyser les erreurs constatées lors de la correction et mettre en œuvre des remédiations ciblées par groupes de besoins.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Modalités d'Organisation |

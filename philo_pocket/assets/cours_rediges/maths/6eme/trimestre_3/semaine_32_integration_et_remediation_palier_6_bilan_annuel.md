@@ -13,7 +13,7 @@
 * **Classe :** 6ème de l'Enseignement Secondaire Général
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 6 (Semaine d'intégration finale du palier et clôture officielle de l'année scolaire de 6ème / Semaine 32)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Objectif Terminal d'Intégration (OTI 6) :**  
   Mobiliser de façon combinée, autonome et rigoureuse l'ensemble des ressources acquises au cours du Palier 6 (la **bissectrice d'un angle** et l'équidistance, les **nombres décimaux relatifs**, leur repérage et comparaison, les **figures symétriques par rapport à une droite** et les axes de symétrie, ainsi que la **somme des nombres entiers relatifs**) pour résoudre avec succès des situations-problèmes complexes et finaliser le profil de sortie de l'élève de 6ème du Premier Cycle du Secondaire gabonais.
@@ -36,12 +36,12 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION BILAN (4 HEURES)
+### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION BILAN (4 SÉANCES DE 50 MIN)
 
 | Séance | Durée | Phase Pédagogique | Activités des Élèves & Démarche APC |
 | :--- | :---: | :--- | :--- |
-| **Séance 1** | **2 heures (120 min)** | **Passation de la Situation d'Intégration Bilan n°1** | • Lecture active et analyse méthodique du dossier documentaire contextualisé.<br>• Sélection autonome des concepts mathématiques (lignes remarquables, relatifs, symétrie axiale, calculs algébriques).<br>• Résolution individuelle et rédaction complète avec justifications géométriques et conclusions chiffrées. |
-| **Séance 2** | **2 heures (120 min)** | **Correction critériée, Ateliers de Remédiation & Validation finale** | • Confrontation collective des démarches selon la grille critériée IPN (C1, C2, C3, C4).<br>• Répartition en ateliers de remédiation ciblée pour lever les derniers obstacles avant l'examen de passage en 5ème.<br>• Résolution en autonomie de la Situation d'Intégration n°2 pour valider les acquis. |
+| **Séance 1** | **2 heures (50 min)** | **Passation de la Situation d'Intégration Bilan n°1** | • Lecture active et analyse méthodique du dossier documentaire contextualisé.<br>• Sélection autonome des concepts mathématiques (lignes remarquables, relatifs, symétrie axiale, calculs algébriques).<br>• Résolution individuelle et rédaction complète avec justifications géométriques et conclusions chiffrées. |
+| **Séance 2** | **2 heures (50 min)** | **Correction critériée, Ateliers de Remédiation & Validation finale** | • Confrontation collective des démarches selon la grille critériée IPN (C1, C2, C3, C4).<br>• Répartition en ateliers de remédiation ciblée pour lever les derniers obstacles avant l'examen de passage en 5ème.<br>• Résolution en autonomie de la Situation d'Intégration n°2 pour valider les acquis. |
 
 ---
 

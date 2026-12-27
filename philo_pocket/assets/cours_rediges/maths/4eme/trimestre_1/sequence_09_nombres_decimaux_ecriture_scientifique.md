@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Perspective cavalière, Nombres rationnels, Distances, Écriture scientifique et Droite des milieux  
 **Semaine de l'année :** Semaine 10 (Semaine 4 du Palier 2)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente les données économiques du Gabon : production annuelle de manganèse de Comilog à Moanda (7,5 millions de tonnes en grammes) et taille d'une bactérie observée au CIRMF de Franceville. | Constate que l'écriture avec des dizaines de zéros est source d'erreurs de lecture. Cherche une écriture compacte avec les puissances de 10. | Données statistiques gabonaises, tableau de numération. |
-| **2. Apprentissage systématique** | 90 min | Définit 10ⁿ et 10⁻ⁿ, formalise la notation scientifique a × 10ⁿ (avec 1 ≤ a < 10), explicite les déplacements de la virgule et la détermination de l'ordre de grandeur. | Note les règles, s'entraîne à convertir des nombres usuels en notation scientifique et inversement, mémorise les préfixes (kilo, méga, giga, milli, micro, nano). | Cahier de cours : règles fondamentales, tableau des préfixes, exemples types. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices gradués : calculs d'expressions avec puissances de 10, écriture scientifique de résultats de produits et quotients. | Simplifie les puissances de 10 séparément des nombres décimaux, encadre les résultats entre deux puissances de 10. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de synthèse économique (exportations de bois et pétrole de Port-Gentil) et un mini-quiz d'auto-évaluation. | Mobilise la notation scientifique pour comparer et additionner des grandeurs à échelles macroscopiques. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente les données économiques du Gabon : production annuelle de manganèse de Comilog à Moanda (7,5 millions de tonnes en grammes) et taille d'une bactérie observée au CIRMF de Franceville. | Constate que l'écriture avec des dizaines de zéros est source d'erreurs de lecture. Cherche une écriture compacte avec les puissances de 10. | Données statistiques gabonaises, tableau de numération. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit 10ⁿ et 10⁻ⁿ, formalise la notation scientifique a × 10ⁿ (avec 1 ≤ a < 10), explicite les déplacements de la virgule et la détermination de l'ordre de grandeur. | Note les règles, s'entraîne à convertir des nombres usuels en notation scientifique et inversement, mémorise les préfixes (kilo, méga, giga, milli, micro, nano). | Cahier de cours : règles fondamentales, tableau des préfixes, exemples types. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices gradués : calculs d'expressions avec puissances de 10, écriture scientifique de résultats de produits et quotients. | Simplifie les puissances de 10 séparément des nombres décimaux, encadre les résultats entre deux puissances de 10. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de synthèse économique (exportations de bois et pétrole de Port-Gentil) et un mini-quiz d'auto-évaluation. | Mobilise la notation scientifique pour comparer et additionner des grandeurs à échelles macroscopiques. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES PUISSANCES DE 10 D'EXPOSANTS ENTIERS RELATIFS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES PUISSANCES DE 10 D'EXPOSANTS ENTIERS RELATIFS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au Gabon, la Compagnie Minière de l'Ogooué (COMILOG) à **Moanda** extrait environ **7 500 000 tonnes** de minerai de manganèse par an.
@@ -100,7 +100,7 @@ Pour tous entiers relatifs m et p :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LA NOTATION SCIENTIFIQUE ET ORDRE DE GRANDEUR
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LA NOTATION SCIENTIFIQUE ET ORDRE DE GRANDEUR
 
 ### 1. Définition de l'Écriture Scientifique
 Tout nombre décimal non nul peut s'écrire d'une manière unique sous la forme dite **écriture scientifique** (ou notation scientifique) :

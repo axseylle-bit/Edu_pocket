@@ -14,7 +14,7 @@
 * **Trimestre :** 1er Trimestre
 * **Palier :** Palier 2 (Consolidation des opérations et approfondissement arithmétique)
 * **Semaine officielle :** Semaine 10
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel des Compétences 2026-2027
 * **Matériel didactique :** Tableau, craies de couleur, fausse monnaie en FCFA pour jeux de rôles marchands, tickets de caisse de supermarchés locaux (Prix Import, Mbolo, Cecado), ardoises individuelles, calculatrices simples pour auto-vérification.
 * **Prérequis exigés :**   - Sens de l'addition, de la soustraction et de la multiplication sur les entiers naturels (acquis CM2 et Semaine 1).   - Écriture à virgule, parties entière et décimale, dixièmes, centièmes, millièmes (acquis en Semaine 4).   - Gestion des zéros inutiles.
@@ -33,7 +33,7 @@
 
 ---
 
-### PLAN DE DÉROULEMENT PÉDAGOGIQUE (2 SÉANCES DE 2 HEURES)
+### PLAN DE DÉROULEMENT PÉDAGOGIQUE (SÉANCES DE 50 MIN — NORME APC)
 
 | Séances | Volume | Intitulé de la Séance | Objectif Spécifique |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (50 MIN — NORME APC)
 
 ### Phase 1 : Mobilisation des prérequis & Éveil (15 minutes)
 * **Activité du Professeur :** Écrit au tableau : 245 + 38. Demande à un élève de poser l'opération au tableau. Rappel de la règle : « On aligne les unités sous les unités, les dizaines sous les dizaines ».
@@ -62,7 +62,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (50 MIN — NORME APC)
 
 ### Phase 1 : Contrôle des acquis de la Séance 1 (15 minutes)
 * Interrogation rapide : « Comment écrit-on le nombre entier 42 sous forme décimale pour lui soustraire 5,38 ? » (Réponse : 42,00).

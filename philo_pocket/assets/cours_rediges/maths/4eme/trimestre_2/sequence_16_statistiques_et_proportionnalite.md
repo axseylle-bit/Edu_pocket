@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 22)  
 **Semaine de l'année :** Semaine 19 (Semaine 7 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le relevé des passagers par classe dans un train de la SETRAG reliant Owendo à Franceville et la carte du réseau ferré à l'échelle. | Calcule les pourcentages de voyageurs et convertit une distance mesurée à la règle sur la carte en kilomètres réels. | Carte géographique du Gabon, tableau de données, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Définit population, effectif, fréquence f = n / N, formule des angles du diagramme circulaire, échelle E = d_plan / d_réelle, et v = d / t. | Note les définitions, apprend à convertir les heures décimales en heures/minutes (ex: 2,5 h = 2h 30 min), s'exerce au rapporteur. | Rapporteur, calculatrice, règle graduée, cahier de cours. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices gradués : tableaux statistiques à compléter, calculs de vitesses de pirogues, pourcentages de soldes. | Travaille individuellement puis en binôme, applique le produit en croix pour chaque grandeur proportionnelle. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation de transport maritime Libreville – Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise la vitesse v = d / t, les fréquences et l'échelle pour planifier une traversée maritime. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le relevé des passagers par classe dans un train de la SETRAG reliant Owendo à Franceville et la carte du réseau ferré à l'échelle. | Calcule les pourcentages de voyageurs et convertit une distance mesurée à la règle sur la carte en kilomètres réels. | Carte géographique du Gabon, tableau de données, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit population, effectif, fréquence f = n / N, formule des angles du diagramme circulaire, échelle E = d_plan / d_réelle, et v = d / t. | Note les définitions, apprend à convertir les heures décimales en heures/minutes (ex: 2,5 h = 2h 30 min), s'exerce au rapporteur. | Rapporteur, calculatrice, règle graduée, cahier de cours. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices gradués : tableaux statistiques à compléter, calculs de vitesses de pirogues, pourcentages de soldes. | Travaille individuellement puis en binôme, applique le produit en croix pour chaque grandeur proportionnelle. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation de transport maritime Libreville – Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise la vitesse v = d / t, les fréquences et l'échelle pour planifier une traversée maritime. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : STATISTIQUES (EFFECTIFS, FRÉQUENCES ET DIAGRAMMES)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : STATISTIQUES (EFFECTIFS, FRÉQUENCES ET DIAGRAMMES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la gare ferroviaire d'**Owendo**, le contrôleur enregistre la provenance provinciale d'un échantillon de **200 passagers** embarquant à bord de l'Express du Transgabonais :
@@ -86,7 +86,7 @@ Dans un diagramme circulaire (camembert), la mesure de l'angle de chaque secteur
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPORTIONNALITÉ (POURCENTAGES, ÉCHELLES ET VITESSE)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPORTIONNALITÉ (POURCENTAGES, ÉCHELLES ET VITESSE)
 
 ### 1. Pourcentages
 - **Prendre t % d'une quantité Q :**  

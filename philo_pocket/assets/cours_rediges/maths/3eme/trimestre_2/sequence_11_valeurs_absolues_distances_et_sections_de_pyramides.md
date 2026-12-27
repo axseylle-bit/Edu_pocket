@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Symétries/Translations, Nombres réels, Réciproque de Thalès, Radicaux conjugués, Valeurs absolues et Sections de pyramides (Semaines 11 à 15)  
 **Semaine de l'année :** Semaine 13 (Semaine 3 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -32,10 +32,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente un écart de température sur un thermomètre à mercure à Oyem et la découpe horizontale d'un cône de stockage de café. | Mesure la distance géométrique sans signe négatif. Constate la réduction proportionnelle de la maquette découpée. | Thermomètre gradué, solide découpé, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Formalise la valeur absolue |x| et la distance AB = |xB - xA|. Énonce les lois d'échelle de réduction k, k², k³ sur les pyramides. | Note la définition de la valeur absolue (toujours positive). Écrit les formules d'aire k²×B et volume k³×V pour la petite pyramide réduite. | Cahier de cours : règles de calcul et théorèmes d'agrandissement/réduction. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des calculs de distances entre abscisses négatives et positives (ex: A(-5) et B(3)) et des calculs de volumes réduits. | Résout les équations |x - 3| = 5. Calcule les volumes réduits avec k = 1/2 ou k = 2/3. | Fiche de TD niveaux 1 et 2, règle graduée. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'une trémie de dosage minier à Moanda et le mini-quiz PhiloPocket. | Mobilise sections de pyramides et lois k³ pour vérifier la capacité de la trémie. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un écart de température sur un thermomètre à mercure à Oyem et la découpe horizontale d'un cône de stockage de café. | Mesure la distance géométrique sans signe négatif. Constate la réduction proportionnelle de la maquette découpée. | Thermomètre gradué, solide découpé, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la valeur absolue |x| et la distance AB = |xB - xA|. Énonce les lois d'échelle de réduction k, k², k³ sur les pyramides. | Note la définition de la valeur absolue (toujours positive). Écrit les formules d'aire k²×B et volume k³×V pour la petite pyramide réduite. | Cahier de cours : règles de calcul et théorèmes d'agrandissement/réduction. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des calculs de distances entre abscisses négatives et positives (ex: A(-5) et B(3)) et des calculs de volumes réduits. | Résout les équations |x - 3| = 5. Calcule les volumes réduits avec k = 1/2 ou k = 2/3. | Fiche de TD niveaux 1 et 2, règle graduée. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'une trémie de dosage minier à Moanda et le mini-quiz PhiloPocket. | Mobilise sections de pyramides et lois k³ pour vérifier la capacité de la trémie. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ALGÈBRE : VALEUR ABSOLUE ET DISTANCES SUR UNE DROITE GRADUÉE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ALGÈBRE : VALEUR ABSOLUE ET DISTANCES SUR UNE DROITE GRADUÉE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur la route nationale 1 reliant Libreville à Kango, les bornes kilométriques jalonnent le trajet :
@@ -90,7 +90,7 @@ soit **x = a + r   ou   x = a - r**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE DANS L'ESPACE : SECTIONS PLANES DE PYRAMIDES ET COEFFICIENTS D'ÉCHELLE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE DANS L'ESPACE : SECTIONS PLANES DE PYRAMIDES ET COEFFICIENTS D'ÉCHELLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné**, un réservoir d'eau en béton a la forme d'une grande pyramide régulière SABCD de sommet S dirigé vers le bas, de hauteur totale SO = 6 m et de base carrée de côté 4 m.

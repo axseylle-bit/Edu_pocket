@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
 **Semaine de l'année :** Semaine 7 (Semaine 7 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -30,10 +30,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente un problème de coût de transport à Bitam (dépasser un budget plafond) et le glissement d'un motif géométrique sur un pagne traditionnel. | Traduit la contrainte de budget par une inéquation ax + b ≤ K. Observe le déplacement sans rotation ni déformation d'un motif. | Pagne à motifs géométriques, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Énonce la règle du produit nul et formalise la résolution d'inéquations avec le cas négatif critique. Définit la translation par le vecteur directeur. | Résout les équations-produits en séparant les deux branches ax+b=0 ou cx+d=0. Trace les solutions sur axe gradué et réalise des translations de figures. | Cahier de cours : théorèmes encadrés, conventions de crochets. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une batterie d'inéquations avec coefficients négatifs (ex: -3x + 7 ≥ 1) et des constructions géométriques de parallélogrammes par translation. | Manipule les règles de changement de sens de l'inégalité. Trace l'image d'un triangle par translation au compas et à la règle. | Fiche de TD niveaux 1 et 2, compas, équerre. |
-| **4. Évaluation / Intégration** | 60 min | Propose le dimensionnement d'un champ maraîcher avec contrainte de rentabilité à Mbigou et le mini-quiz PhiloPocket. | Mobilise inéquations et propriétés géométriques des translations pour optimiser l'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de coût de transport à Bitam (dépasser un budget plafond) et le glissement d'un motif géométrique sur un pagne traditionnel. | Traduit la contrainte de budget par une inéquation ax + b ≤ K. Observe le déplacement sans rotation ni déformation d'un motif. | Pagne à motifs géométriques, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la règle du produit nul et formalise la résolution d'inéquations avec le cas négatif critique. Définit la translation par le vecteur directeur. | Résout les équations-produits en séparant les deux branches ax+b=0 ou cx+d=0. Trace les solutions sur axe gradué et réalise des translations de figures. | Cahier de cours : théorèmes encadrés, conventions de crochets. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie d'inéquations avec coefficients négatifs (ex: -3x + 7 ≥ 1) et des constructions géométriques de parallélogrammes par translation. | Manipule les règles de changement de sens de l'inégalité. Trace l'image d'un triangle par translation au compas et à la règle. | Fiche de TD niveaux 1 et 2, compas, équerre. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose le dimensionnement d'un champ maraîcher avec contrainte de rentabilité à Mbigou et le mini-quiz PhiloPocket. | Mobilise inéquations et propriétés géométriques des translations pour optimiser l'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -42,7 +42,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ALGÈBRE : ÉQUATIONS-PRODUITS NULS ET INÉQUATIONS DU PREMIER DEGRÉ
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ALGÈBRE : ÉQUATIONS-PRODUITS NULS ET INÉQUATIONS DU PREMIER DEGRÉ
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Bitam**, une coopérative agricole transporte des sacs de tubercules de manioc vers Libreville :
@@ -90,7 +90,7 @@ Sur une droite graduée orientée vers la droite :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE : TRANSLATIONS ET VECTEURS DE GLISSEMENT
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE : TRANSLATIONS ET VECTEURS DE GLISSEMENT
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Mbigou**, une artisane tisse une frise de pagne traditionnel en reproduisant le même motif triangulaire ABC le long d'une bande de tissu.

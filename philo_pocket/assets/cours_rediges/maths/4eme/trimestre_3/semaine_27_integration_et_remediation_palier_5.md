@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Équations-produits, Bissectrices, Inéquations, Rationnels et Réciproque de Pythagore (Semaines 23 à 27)  
 **Semaine de l'année :** Semaine 27 (Semaine 5 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures d'intégration)  
+**Quota horaire :** 4 heures hebdomadaires — 4 séances de 50 min d'intégration et de remédiation (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -30,10 +30,10 @@ Au terme de ce Palier 5, l'apprenant de 4ème doit maîtriser et mobiliser de ma
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Diagnostic & Bilan des acquis** | 30 min | Fait le bilan des notions du Palier 5 et identifie les difficultés récurrentes via un test flash sur ardoise. | Identifie ses points forts et ses lacunes sur les équations-produits, Pythagore et inéquations. | Tableau de remédiation, ardoise. |
-| **2. Ateliers de remédiation ciblée** | 90 min | Anime 3 ateliers thématiques : 1) Équations-produits & Inéquations avec changement de sens ; 2) Encadrements de rationnels ; 3) Rédaction rigoureuse de la réciproque de Pythagore. | Travaille en petits groupes de besoin sur des exercices correctifs ciblés. Échange avec ses pairs. | Fiches d'exercices de remédiation, compas et équerre. |
-| **3. Situation d'intégration complexe** | 80 min | Présente le grand projet d'aménagement d'une ferme agropastorale à Koulamoutou combinant géométrie du terrain et budget prévisionnel. | Analyse le plan, modélise la parcelle, calcule l'équerrage, résout les inéquations budgétaires. | Cahier de devoir, énoncé du problème d'intégration. |
-| **4. Synthèse & Évaluation formative** | 40 min | Guide la mise en commun des démarches, formalise la grille critériée d'auto-évaluation et lance le mini-quiz bilan. | Corrige sa production, valide ses acquis du Palier 5 et répond aux 8 questions du QCM. | Grille d'évaluation sommative, mini-quiz PhiloPocket. |
+| **1. Diagnostic & Bilan des acquis** | 1 séance de 50 min | Fait le bilan des notions du Palier 5 et identifie les difficultés récurrentes via un test flash sur ardoise. | Identifie ses points forts et ses lacunes sur les équations-produits, Pythagore et inéquations. | Tableau de remédiation, ardoise. |
+| **2. Ateliers de remédiation ciblée** | 1 séance de 50 min | Anime 3 ateliers thématiques : 1) Équations-produits & Inéquations avec changement de sens ; 2) Encadrements de rationnels ; 3) Rédaction rigoureuse de la réciproque de Pythagore. | Travaille en petits groupes de besoin sur des exercices correctifs ciblés. Échange avec ses pairs. | Fiches d'exercices de remédiation, compas et équerre. |
+| **3. Situation d'intégration complexe** | 1 séance de 50 min | Présente le grand projet d'aménagement d'une ferme agropastorale à Koulamoutou combinant géométrie du terrain et budget prévisionnel. | Analyse le plan, modélise la parcelle, calcule l'équerrage, résout les inéquations budgétaires. | Cahier de devoir, énoncé du problème d'intégration. |
+| **4. Synthèse & Évaluation formative** | 1 séance de 50 min | Guide la mise en commun des démarches, formalise la grille critériée d'auto-évaluation et lance le mini-quiz bilan. | Corrige sa production, valide ses acquis du Palier 5 et répond aux 8 questions du QCM. | Grille d'évaluation sommative, mini-quiz PhiloPocket. |
 
 ---
 
@@ -42,7 +42,7 @@ Au terme de ce Palier 5, l'apprenant de 4ème doit maîtriser et mobiliser de ma
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ATELIERS DE REMÉDIATION ET LEVÉE DES OBSTACLES DIDACTIQUES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ATELIERS DE REMÉDIATION ET LEVÉE DES OBSTACLES DIDACTIQUES
 
 ### 1. Synthèse synoptique des notions du Palier 5
 
@@ -81,7 +81,7 @@ Au terme de ce Palier 5, l'apprenant de 4ème doit maîtriser et mobiliser de ma
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : GRAND PROBLÈME D'INTÉGRATION DU PALIER 5
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GRAND PROBLÈME D'INTÉGRATION DU PALIER 5
 
 ### Énoncé du Problème : Aménagement d'un complexe agropastoral à Koulamoutou
 

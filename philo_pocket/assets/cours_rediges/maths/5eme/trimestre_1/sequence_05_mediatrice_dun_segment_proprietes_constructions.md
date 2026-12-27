@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Géométrie du plan et Nombres relatifs  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET PROPRIÉTÉ CARACTÉRISTIQUE DE LA MÉDIATRICE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET PROPRIÉTÉ CARACTÉRISTIQUE DE LA MÉDIATRICE
 
 ### 1. Définition géométrique
 La **médiatrice d'un segment** est la droite qui vérifie simultanément deux conditions :
@@ -81,7 +81,7 @@ Pour prouver qu'une droite est la médiatrice d'un segment [AB], il suffit de tr
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : TECHNIQUES DE CONSTRUCTION ET APPLICATIONS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : TECHNIQUES DE CONSTRUCTION ET APPLICATIONS
 
 ### 1. Méthode 1 : Construction à la règle graduée et à l'équerre
 Pour tracer la médiatrice d'un segment [AB] de longueur connue :

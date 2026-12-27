@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Équations-produits, Bissectrices, Inéquations, Rationnels et Réciproque de Pythagore (Semaines 23 à 27)  
 **Semaine de l'année :** Semaine 25 (Semaine 3 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un problème de pesée industrielle à Moanda : partager 22 tonnes de manganèse entre 7 wagons de chemin de fer (SETRAG). | Effectue la division 22 ÷ 7. Constate que la division ne s'arrête jamais. S'interroge sur la précision requise. | Calculatrice ou division posée, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Définit la troncature, l'arrondi, les valeurs approchées par défaut et par excès à 10⁻ⁿ. Explique la règle de décision sur le chiffre suivant. | Complète un tableau comparatif : écriture décimale illimitée, troncature, arrondi, encadrement d'amplitude 0,01. | Cahier de cours : définitions et exemples types. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des fractions courantes (1/3, 5/7, 13/11, 25/6) à encadrer et arrondir à divers ordres. | Calcule les quotients décimaux avec plusieurs décimales, applique la règle de l'arrondi, écrit les encadrements. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de dosage de béton à Moanda et le mini-quiz PhiloPocket. | Résout le problème de chantier et répond aux 8 questions du quiz avec justifications. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de pesée industrielle à Moanda : partager 22 tonnes de manganèse entre 7 wagons de chemin de fer (SETRAG). | Effectue la division 22 ÷ 7. Constate que la division ne s'arrête jamais. S'interroge sur la précision requise. | Calculatrice ou division posée, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit la troncature, l'arrondi, les valeurs approchées par défaut et par excès à 10⁻ⁿ. Explique la règle de décision sur le chiffre suivant. | Complète un tableau comparatif : écriture décimale illimitée, troncature, arrondi, encadrement d'amplitude 0,01. | Cahier de cours : définitions et exemples types. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des fractions courantes (1/3, 5/7, 13/11, 25/6) à encadrer et arrondir à divers ordres. | Calcule les quotients décimaux avec plusieurs décimales, applique la règle de l'arrondi, écrit les encadrements. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de dosage de béton à Moanda et le mini-quiz PhiloPocket. | Résout le problème de chantier et répond aux 8 questions du quiz avec justifications. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : TRONCATURE ET VALEURS APPROCHÉES PAR DÉFAUT ET PAR EXCÈS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : TRONCATURE ET VALEURS APPROCHÉES PAR DÉFAUT ET PAR EXCÈS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la gare ferroviaire de **Moanda**, un convoi minier de la COMILOG doit répartir équitablement **22 tonnes** de manganèse purifié dans **7 conteneurs** étanches identiques.
@@ -92,7 +92,7 @@ L'**amplitude** de cet encadrement est : 3,15 - 3,14 = **0,01**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ARRONDIS ET PRÉCISION D'UN CALCUL
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ARRONDIS ET PRÉCISION D'UN CALCUL
 
 ### 1. Cours magistral : L'Arrondi d'un nombre rationnel
 

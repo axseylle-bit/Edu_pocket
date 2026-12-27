@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Thalès vectoriel, Valeurs remarquables trigonométrie, Polygones réguliers, Systèmes d'inéquations, Tronc de pyramide (Semaines 16 à 20)  
 **Semaine de l'année :** Semaine 18 (Semaine 8 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -34,10 +34,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le calcul de la hauteur d'une falaise abrupte aux chutes de Djidji par double visée théodolite et le repérage de pirogues sur une carte côtière. | Fait un schéma avec deux triangles rectangles emboîtés. Repère les déplacements horizontaux et verticaux sur quadrillage. | Carte côtière, théodolite schématisé, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Démontre la formule des coordonnées du vecteur AB(xB - xA ; yB - yA) et la condition de colinéarité x y' - x' y = 0. Formalise la méthode des deux visées trigonométriques. | Calcule les coordonnées de vecteurs sur cahier. Applique la formule de distance euclidienne et résout le système trigonométrique. | Cahier de cours : repère orthonormé (O, I, J), formules encadrées. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une série d'exercices : calcul de coordonnées, colinéarité de vecteurs, nature de quadrilatères (parallélogramme via égalité de vecteurs). | Teste la colinéarité via le déterminant x y' - x' y. Calcule les longueurs de segments et vérifie Pythagore dans le repère. | Fiche de TD niveaux 1 et 2, papier millimétré. |
-| **4. Évaluation / Intégration** | 60 min | Soumet la validation du balisage d'un chenal navigable à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise trigonométrie et coordonnées vectorielles pour valider la trajectoire de la vedette. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le calcul de la hauteur d'une falaise abrupte aux chutes de Djidji par double visée théodolite et le repérage de pirogues sur une carte côtière. | Fait un schéma avec deux triangles rectangles emboîtés. Repère les déplacements horizontaux et verticaux sur quadrillage. | Carte côtière, théodolite schématisé, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la formule des coordonnées du vecteur AB(xB - xA ; yB - yA) et la condition de colinéarité x y' - x' y = 0. Formalise la méthode des deux visées trigonométriques. | Calcule les coordonnées de vecteurs sur cahier. Applique la formule de distance euclidienne et résout le système trigonométrique. | Cahier de cours : repère orthonormé (O, I, J), formules encadrées. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices : calcul de coordonnées, colinéarité de vecteurs, nature de quadrilatères (parallélogramme via égalité de vecteurs). | Teste la colinéarité via le déterminant x y' - x' y. Calcule les longueurs de segments et vérifie Pythagore dans le repère. | Fiche de TD niveaux 1 et 2, papier millimétré. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet la validation du balisage d'un chenal navigable à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise trigonométrie et coordonnées vectorielles pour valider la trajectoire de la vedette. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -46,7 +46,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : TRIGONOMÉTRIE : VISÉES INDIRECTES ET CALCULS DE DISTANCES INACCESSIBLES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : TRIGONOMÉTRIE : VISÉES INDIRECTES ET CALCULS DE DISTANCES INACCESSIBLES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Aux **chutes de Djidji** dans le Parc National de l'Ivindo, une équipe d'éco-gardes souhaite mesurer la hauteur H d'une falaise verticale [SH] inaccessible à cause d'un canyon infranchissable :
@@ -79,7 +79,7 @@ On multiplie toute l'égalité par √3 :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE ANALYTIQUE : COORDONNÉES DE VECTEURS ET DISTANCES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE ANALYTIQUE : COORDONNÉES DE VECTEURS ET DISTANCES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur la carte de navigation maritime du port de **Port-Gentil** munie d'un repère orthonormé (O, I, J) d'unité 1 mille marin (1 852 m) :

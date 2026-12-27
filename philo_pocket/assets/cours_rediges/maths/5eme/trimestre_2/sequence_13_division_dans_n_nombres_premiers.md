@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Géométrie du plan, Nombres entiers et Fractions  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : MULTIPLES, DIVISEURS ET CRITÈRES DE DIVISIBILITÉ
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : MULTIPLES, DIVISEURS ET CRITÈRES DE DIVISIBILITÉ
 
 ### 1. Rappel : La division euclidienne
 Effectuer la division euclidienne d'un entier naturel **a** (le dividende) par un entier naturel non nul **b** (le diviseur), c'est trouver deux entiers naturels uniques **q** (le quotient) et **r** (le reste) tels que :
@@ -82,7 +82,7 @@ Pour trouver tous les diviseurs d'un nombre entier, on cherche tous les produits
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES NOMBRES PREMIERS ET LA DÉCOMPOSITION EN FACTEURS PREMIERS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES NOMBRES PREMIERS ET LA DÉCOMPOSITION EN FACTEURS PREMIERS
 
 ### 1. Définition fondamentale d'un nombre premier
 > **Un nombre entier naturel est dit PREMIER s'il possède exactement DEUX diviseurs distincts : 1 et lui-même.**

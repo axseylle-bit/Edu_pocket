@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Arithmétique avancée, Géométrie du triangle et Écritures fractionnaires  
 **Semaine de l'année :** Semaine 26 (Semaine 4 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : GÉOMÉTRIE – LE CARRÉ (PROPRIÉTÉS, SYMÉTRIES ET CRITÈRES)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE – LE CARRÉ (PROPRIÉTÉS, SYMÉTRIES ET CRITÈRES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Franceville, un menuisier d'art fabrique une table de chevet sculptée en bois de kevazingo. Le plateau supérieur ABCD doit être parfaitement carré.  
@@ -103,7 +103,7 @@ Pour un carré de côté c :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : MULTIPLICATION DE FRACTIONS ET FRACTION D'UNE QUANTITÉ
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : MULTIPLICATION DE FRACTIONS ET FRACTION D'UNE QUANTITÉ
 
 ### 1. Règle fondamentale du produit de deux fractions
 > **Théorème de la multiplication :**  

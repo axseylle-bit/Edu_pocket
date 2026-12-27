@@ -14,7 +14,7 @@
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 4 (Figures planes, division, symétrie centrale et calcul fractionnaire)
 * **Semaine officielle :** Semaine 9 du 2ème Trimestre (Semaine 21 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : bandes de papier fractionnées, disques de fractions colorés, règle graduée.
@@ -54,7 +54,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : ADDITION ET SOUSTRACTION DE FRACTIONS
+#### 🟢 SÉANCE 1 (50 MIN) : ADDITION ET SOUSTRACTION DE FRACTIONS
 *Objectif spécifique :* Maîtriser l'addition et la soustraction de fractions de même dénominateur, puis avec un dénominateur multiple, et simplifier le résultat.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -66,7 +66,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : MULTIPLICATION DE FRACTIONS ET PRISE DE FRACTION D'UNE QUANTITÉ
+#### 🔵 SÉANCE 2 (50 MIN) : MULTIPLICATION DE FRACTIONS ET PRISE DE FRACTION D'UNE QUANTITÉ
 *Objectif spécifique :* Multiplier une fraction par un entier, effectuer le produit de deux fractions simples, et calculer une fraction d'une grandeur concrète en FCFA ou unités de mesure.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -87,7 +87,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ADDITION ET SOUSTRACTION DE FRACTIONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ADDITION ET SOUSTRACTION DE FRACTIONS
 
 ### 1. Addition de Fractions de Même Dénominateur
 
@@ -173,7 +173,7 @@ Au niveau 6ème, lorsque deux fractions n'ont pas le même dénominateur, l'un d
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : MULTIPLICATION DE FRACTIONS ET FRACTION D'UNE QUANTITÉ
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : MULTIPLICATION DE FRACTIONS ET FRACTION D'UNE QUANTITÉ
 
 ---
 

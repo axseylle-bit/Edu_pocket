@@ -14,7 +14,7 @@
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 5 (Triangles particuliers, proportionnalité, solides de révolution et calcul littéral)
 * **Semaine officielle :** Semaine 2 du 3ème Trimestre (Semaine 24 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : cartes géographiques du Gabon (échelle 1 / 1 000 000), étiquettes de prix de magasins, tableau de proportionnalité.
@@ -51,7 +51,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NOTION DE PROPORTIONNALITÉ, TABLEAU ET COEFFICIENT
+#### 🟢 SÉANCE 1 (50 MIN) : NOTION DE PROPORTIONNALITÉ, TABLEAU ET COEFFICIENT
 *Objectif spécifique :* Identifier une situation de proportionnalité, calculer le coefficient de proportionnalité et compléter un tableau par diverses méthodes.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -63,7 +63,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : LES POURCENTAGES ET LES ÉCHELLES
+#### 🔵 SÉANCE 2 (50 MIN) : LES POURCENTAGES ET LES ÉCHELLES
 *Objectif spécifique :* Définir un pourcentage comme fraction décimale, appliquer un pourcentage de remise ou d'augmentation, et utiliser une échelle pour calculer des distances réelles et réduites.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -84,7 +84,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : PROPORTIONNALITÉ, TABLEAU ET COEFFICIENT
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : PROPORTIONNALITÉ, TABLEAU ET COEFFICIENT
 
 ### 1. Qu'est-ce qu'une Situation de Proportionnalité ?
 
@@ -129,7 +129,7 @@ Pour trouver une valeur manquante dans un tableau de proportionnalité, l'élèv
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES POURCENTAGES ET LES ÉCHELLES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES POURCENTAGES ET LES ÉCHELLES
 
 ---
 

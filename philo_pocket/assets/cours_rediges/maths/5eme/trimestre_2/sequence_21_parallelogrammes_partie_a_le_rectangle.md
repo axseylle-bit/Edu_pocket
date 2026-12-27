@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Géométrie métrique, Puissances et Nombres relatifs  
 **Semaine de l'année :** Semaine 21 (Semaine 9 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -47,7 +47,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, PROPRIÉTÉS ET SYMÉTRIES DU RECTANGLE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, PROPRIÉTÉS ET SYMÉTRIES DU RECTANGLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Akanda, un maître-maçon et son apprenti coulent la dalle de fondation en béton armé d'une maison d'habitation. Le plan indique un rectangle de longueur L = 8 mètres et de largeur l = 6 mètres.  
@@ -112,7 +112,7 @@ Puisque le rectangle est un parallélogramme, il possède toutes les propriété
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : CRITÈRES DE RECONNAISSANCE ET CALCULS DE PÉRIMÈTRE ET D'AIRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CRITÈRES DE RECONNAISSANCE ET CALCULS DE PÉRIMÈTRE ET D'AIRE
 
 ### 1. Rappel actif (10 minutes)
 Un élève trace au tableau un rectangle ABCD de longueur 7 cm et de largeur 4 cm. Il trace les diagonales et vérifie au compas que OA = OB = OC = OD = 4,03 cm.

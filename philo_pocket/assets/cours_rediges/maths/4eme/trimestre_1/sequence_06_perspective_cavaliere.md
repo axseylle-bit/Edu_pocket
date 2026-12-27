@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Perspective cavalière, Nombres rationnels, Distances, Écriture scientifique et Droite des milieux  
 **Semaine de l'année :** Semaine 7 (Semaine 1 du Palier 2)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente une boîte de craie ou un conteneur maritime au port d'Owendo. Demande comment dessiner un solide 3D sur la feuille plate 2D sans le déformer. | Tente de dessiner le solide ; constate que si on trace toutes les faces carrées, le dessin est incohérent. Découvre la notion de profondeur. | Solides réels, feuille blanche, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Explicite les 4 règles d'or de la perspective cavalière, définit l'angle de fuite et le coefficient de réduction k, guide le tracé pas à pas. | Note les définitions, apprend à utiliser le rapporteur pour l'angle de fuite et à multiplier les longueurs réelles par k. Trace le cube type. | Règle graduée, équerre, rapporteur, papier quadrillé et uni. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de construction : pavé droit posé sur différentes faces, prisme droit à base triangulaire, calculs de longueurs réelles/dessinées. | Réalise les tracés avec soin, distingue les traits pleins et pointillés, calcule les cotes réelles. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'évaluation contextualisée (empilement de conteneurs au port môle de Libreville) et un mini-quiz d'auto-évaluation. | Mobilise la perspective cavalière pour représenter le dispositif, vérifier le volume stocké et identifier les arêtes cachées. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente une boîte de craie ou un conteneur maritime au port d'Owendo. Demande comment dessiner un solide 3D sur la feuille plate 2D sans le déformer. | Tente de dessiner le solide ; constate que si on trace toutes les faces carrées, le dessin est incohérent. Découvre la notion de profondeur. | Solides réels, feuille blanche, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Explicite les 4 règles d'or de la perspective cavalière, définit l'angle de fuite et le coefficient de réduction k, guide le tracé pas à pas. | Note les définitions, apprend à utiliser le rapporteur pour l'angle de fuite et à multiplier les longueurs réelles par k. Trace le cube type. | Règle graduée, équerre, rapporteur, papier quadrillé et uni. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de construction : pavé droit posé sur différentes faces, prisme droit à base triangulaire, calculs de longueurs réelles/dessinées. | Réalise les tracés avec soin, distingue les traits pleins et pointillés, calcule les cotes réelles. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'évaluation contextualisée (empilement de conteneurs au port môle de Libreville) et un mini-quiz d'auto-évaluation. | Mobilise la perspective cavalière pour représenter le dispositif, vérifier le volume stocké et identifier les arêtes cachées. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LES RÈGLES FONDAMENTALES DE LA PERSPECTIVE CAVALIÈRE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES RÈGLES FONDAMENTALES DE LA PERSPECTIVE CAVALIÈRE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur les quais du port commercial d'Owendo, près de Libreville, la société d'acconage réceptionne des caisses en bois massif destinées à l'exportation de pièces d'artisanat d'art gabonais. 
@@ -93,7 +93,7 @@ C'est tout l'objet de la **perspective cavalière**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : TRACÉ PRATIQUE DE SOLIDES USUELS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : TRACÉ PRATIQUE DE SOLIDES USUELS
 
 ### 1. Protocole de tracé pas à pas d'un pavé droit
 Soit à représenter un pavé droit ABCDEFGH tel que :

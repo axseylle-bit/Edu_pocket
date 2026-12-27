@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Géométrie métrique, Puissances et Nombres relatifs  
 **Semaine de l'année :** Semaine 19 (Semaine 7 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET SIMPLIFICATION D'ÉCRITURE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET SIMPLIFICATION D'ÉCRITURE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Mouila, maman Georgette tient un commerce de vivres frais et d'épicerie. Sur son carnet de comptes, elle note les entrées d'argent (bénéfices notés avec un signe +) et les sorties d'argent (dépenses, crédits et pertes notés avec un signe -).  
@@ -104,7 +104,7 @@ Pour rendre les écritures plus courtes et plus lisibles, les mathématiciens ap
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : MÉTHODES DE CALCUL D'UNE SOMME ALGÉBRIQUE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : MÉTHODES DE CALCUL D'UNE SOMME ALGÉBRIQUE
 
 ### 1. Rappel actif (10 minutes)
 Simplifier les écritures suivantes en supprimant les parenthèses :  

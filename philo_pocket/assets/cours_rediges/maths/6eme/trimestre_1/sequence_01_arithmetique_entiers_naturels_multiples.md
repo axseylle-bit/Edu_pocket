@@ -8,7 +8,7 @@
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — MATHÉMATIQUES 6ème |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Les Nombres Entiers Naturels : Écriture, Comparaison et Multiples | **Organisation :** 2 séances de 2 heures |
+| **Titre de la leçon :** Les Nombres Entiers Naturels : Écriture, Comparaison et Multiples | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 1 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Objectif Terminal d'Intégration (OTI) :** Identifier, écrire en chiffres et en lettres, ranger les nombres entiers naturels par classe de numération et déterminer les multiples d'un entier naturel pour résoudre des situations de comptage, de groupement et de transaction financière (FCFA) de la vie courante. |
 | **Matériel didactique & supports :**<br>• Tableau mural, ardoises individuelles, craies de couleur.<br>• Tableau de numération mural grand format (unités simples, mille, millions, milliards).<br>• Billets et pièces de monnaie factices en Francs CFA (500, 1 000, 2 000, 5 000, 10 000 FCFA).<br>• Objets concrets de manipulation : jetons, capsules, bâtonnets de groupement. |
@@ -17,7 +17,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NUMÉRATION, DÉCOMPOSITION ET RANGEMENT
+#### 🟢 SÉANCE 1 (50 MIN) : NUMÉRATION, DÉCOMPOSITION ET RANGEMENT
 *Objectif spécifique :* Maîtriser le tableau de numération, l'écriture en lettres et la comparaison des entiers naturels.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -29,7 +29,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : LES MULTIPLES D'UN ENTIER ET LES GROUPEMENTS
+#### 🔵 SÉANCE 2 (50 MIN) : LES MULTIPLES D'UN ENTIER ET LES GROUPEMENTS
 *Objectif spécifique :* Comprendre et manipuler la notion de multiple, lister les premiers multiples et résoudre des situations de partage en paquets égaux.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -56,7 +56,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : NUMÉRATION, DÉCOMPOSITION ET RANGEMENT
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : NUMÉRATION, DÉCOMPOSITION ET RANGEMENT
 
 ### 1. Qu'est-ce qu'un Nombre Entier Naturel ?
 Un **nombre entier naturel** est un nombre qui sert à compter des objets, des animaux ou des personnes entières, sans virgule ni morceau :
@@ -124,7 +124,7 @@ Au Gabon, sur un chèque ou un reçu officiel, il faut savoir écrire les nombre
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES MULTIPLES D'UN NOMBRE ET LES GROUPEMENTS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES MULTIPLES D'UN NOMBRE ET LES GROUPEMENTS
 
 ---
 

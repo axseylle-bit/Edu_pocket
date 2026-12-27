@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Symétries/Translations, Nombres réels, Réciproque de Thalès, Radicaux conjugués, Valeurs absolues et Sections de pyramides (Semaines 11 à 15)  
 **Semaine de l'année :** Semaine 14 (Semaine 4 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente les normes de qualité de l'eau potable de la SEEAG (taux de pH toléré entre 6,5 et 8,5) et le gabarit des camions grumiers. | Représente les plages de tolérance sur un axe continu. Identifie les valeurs acceptées et refusées aux bornes. | Fiche de normes d'analyse d'eau, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Établit le tableau des 8 types d'intervalles avec conventions de crochets. Formalise l'intersection (éléments communs) et la réunion (tous les éléments réunis). | Note le tableau complet des intervalles. S'exerce à hachurer les zones sur l'axe gradué pour trouver A ∩ B et A ∪ B. | Cahier de cours : tableau récapitulatif des intervalles, couleurs. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une batterie d'exercices d'intersection, d'union et d'encadrements d'expressions de type 3x - 5 ou -2x + 7 sachant que 2 ≤ x ≤ 5. | Encadre étape par étape en surveillant l'inversion des bornes lors de la multiplication par un nombre négatif. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet la validation d'un cahier des charges de fabrication de blocs de béton à Libreville et le mini-quiz PhiloPocket. | Mobilise intervalles et encadrements pour attester de la conformité du matériau. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente les normes de qualité de l'eau potable de la SEEAG (taux de pH toléré entre 6,5 et 8,5) et le gabarit des camions grumiers. | Représente les plages de tolérance sur un axe continu. Identifie les valeurs acceptées et refusées aux bornes. | Fiche de normes d'analyse d'eau, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Établit le tableau des 8 types d'intervalles avec conventions de crochets. Formalise l'intersection (éléments communs) et la réunion (tous les éléments réunis). | Note le tableau complet des intervalles. S'exerce à hachurer les zones sur l'axe gradué pour trouver A ∩ B et A ∪ B. | Cahier de cours : tableau récapitulatif des intervalles, couleurs. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie d'exercices d'intersection, d'union et d'encadrements d'expressions de type 3x - 5 ou -2x + 7 sachant que 2 ≤ x ≤ 5. | Encadre étape par étape en surveillant l'inversion des bornes lors de la multiplication par un nombre négatif. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet la validation d'un cahier des charges de fabrication de blocs de béton à Libreville et le mini-quiz PhiloPocket. | Mobilise intervalles et encadrements pour attester de la conformité du matériau. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : LES INTERVALLES DANS R : DÉFINITIONS, NOTATIONS ET OPÉRATIONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES INTERVALLES DANS R : DÉFINITIONS, NOTATIONS ET OPÉRATIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À l'usine d'eau potable de **Ntoum**, le laboratoire effectue des contrôles quotidiens :
@@ -86,7 +86,7 @@ Soient I et J deux intervalles de R :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ENCADREMENTS, ORDRE ET APPROXIMATIONS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ENCADREMENTS, ORDRE ET APPROXIMATIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, un artisan métallurgiste fabrique des portails coulissants :

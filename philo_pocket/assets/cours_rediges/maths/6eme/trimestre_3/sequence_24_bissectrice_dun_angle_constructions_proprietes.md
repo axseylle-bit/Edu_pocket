@@ -14,7 +14,7 @@
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 6 (Bissectrice, nombres relatifs, symétrie axiale et bilan annuel)
 * **Semaine officielle :** Semaine 6 du 3ème Trimestre (Semaine 28 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : grand rapporteur de tableau, compas de tableau, grande règle graduée.
@@ -49,7 +49,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : DÉFINITION ET CONSTRUCTIONS (RAPPORTEUR ET COMPAS)
+#### 🟢 SÉANCE 1 (50 MIN) : DÉFINITION ET CONSTRUCTIONS (RAPPORTEUR ET COMPAS)
 *Objectif spécifique :* Définir la bissectrice, la construire au rapporteur puis au compas, et coder les angles égaux.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -61,7 +61,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : PROPRIÉTÉ D'AXE DE SYMÉTRIE ET ÉQUIDISTANCE
+#### 🔵 SÉANCE 2 (50 MIN) : PROPRIÉTÉ D'AXE DE SYMÉTRIE ET ÉQUIDISTANCE
 *Objectif spécifique :* Établir que la bissectrice est l'axe de symétrie de l'angle, énoncer la propriété d'équidistance aux côtés et explorer les bissectrices dans un triangle.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -82,7 +82,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET CONSTRUCTIONS DE LA BISSECTRICE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET CONSTRUCTIONS DE LA BISSECTRICE
 
 ### 1. Définition de la Bissectrice d'un Angle
 
@@ -147,7 +147,7 @@ Cette méthode est la plus précise en géométrie car elle ne dépend d'aucune 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPRIÉTÉS ET APPLICATIONS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPRIÉTÉS ET APPLICATIONS
 
 ---
 

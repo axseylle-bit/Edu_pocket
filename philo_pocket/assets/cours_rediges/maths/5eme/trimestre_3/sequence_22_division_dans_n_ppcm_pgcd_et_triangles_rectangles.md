@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Arithmétique avancée, Géométrie du triangle et Écritures fractionnaires  
 **Semaine de l'année :** Semaine 23 (Semaine 1 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -39,7 +39,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ARITHMÉTIQUE – PGCD, PPCM ET APPLICATIONS CONCRÈTES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ARITHMÉTIQUE – PGCD, PPCM ET APPLICATIONS CONCRÈTES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la gare ferroviaire d'Owendo, deux rames de transport de fret minéralier de la SETRAG circulent sur la ligne du Transgabonais :
@@ -98,7 +98,7 @@ Les deux trains miniers se retrouveront au départ dans exactement **36 jours** 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : GÉOMÉTRIE – LE TRIANGLE RECTANGLE ET SON CERCLE CIRCONSCRIT
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE – LE TRIANGLE RECTANGLE ET SON CERCLE CIRCONSCRIT
 
 ### 1. Vocabulaire et Propriétés angulaires du Triangle Rectangle
 - Soit un triangle ABC rectangle en A :  

@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
 **Semaine de l'année :** Semaine 9 (Semaine 9 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -30,10 +30,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le stockage d'un grenier à maïs pyramidal à Koulamoutou et la comparaison des moyennes de deux classes de 3ème au BEPC blanc. | Manipule un solide en 3D, déplie son patron. Ordonne les notes d'élèves pour trouver la note centrale (médiane). | Maquette de pyramide démontable, ardoise, règle. |
-| **2. Apprentissage systématique** | 135 min | Formalise la moyenne pondérée x̄ = (∑ n_i × x_i) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = (1/3)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices : calculs de volumes de pyramides régulières à base carrée et rectangulaire, calculs de médiane et d'étendue sur des données réelles. | Trace les patrons au compas et à la règle graduée. Rédige les calculs d'aire de base puis de volume en m³ et litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un monument commémoratif pyramidal à Libreville et le mini-quiz PhiloPocket. | Mobilise volume de pyramide et paramètres statistiques pour valider le projet d'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le stockage d'un grenier à maïs pyramidal à Koulamoutou et la comparaison des moyennes de deux classes de 3ème au BEPC blanc. | Manipule un solide en 3D, déplie son patron. Ordonne les notes d'élèves pour trouver la note centrale (médiane). | Maquette de pyramide démontable, ardoise, règle. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la moyenne pondérée x̄ = (∑ n_i × x_i) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = (1/3)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices : calculs de volumes de pyramides régulières à base carrée et rectangulaire, calculs de médiane et d'étendue sur des données réelles. | Trace les patrons au compas et à la règle graduée. Rédige les calculs d'aire de base puis de volume en m³ et litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un monument commémoratif pyramidal à Libreville et le mini-quiz PhiloPocket. | Mobilise volume de pyramide et paramètres statistiques pour valider le projet d'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -42,7 +42,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : STATISTIQUES : MOYENNE PONDÉRÉE, MÉDIANE ET ÉTENDUE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : STATISTIQUES : MOYENNE PONDÉRÉE, MÉDIANE ET ÉTENDUE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au collège public de **Koulamoutou**, le conseil d'enseignement de mathématiques analyse les notes obtenues par les 25 élèves de la classe de 3ème A lors du premier devoir trimestriel (noté sur 20) :
@@ -84,7 +84,7 @@ L'**étendue** d'une série statistique est la différence entre la valeur maxim
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE DANS L'ESPACE : LES PYRAMIDES (PATRONS ET VOLUMES)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE DANS L'ESPACE : LES PYRAMIDES (PATRONS ET VOLUMES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Oyem**, un éleveur construit un silo de stockage à grains en forme de **pyramide régulière** à base carrée :

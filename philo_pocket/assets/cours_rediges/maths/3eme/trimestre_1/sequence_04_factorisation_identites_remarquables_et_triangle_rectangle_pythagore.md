@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
 **Semaine de l'année :** Semaine 4 (Semaine 4 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -38,10 +38,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le calcul de la hauteur d'un mât de transmission à Oyem et un problème d'aire de parcelles décomposée sous forme de produit. | Utilise les rapports de longueurs sur le triangle d'ombre. Transforme une somme d'aires en produit longueur × largeur. | Schéma topographique, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Établit les règles de factorisation a²-b² = (a-b)(a+b). Démontre les rapports trigonométriques cos, sin, tan et la relation cos² + sin² = 1. | Note les formules dans le cahier. Mémorise les acronymes mnémotechniques (CAH-SOH-TOA) et applique la factorisation méthodique. | Cahier de cours : formules de trigonométrie et tableaux d'identités. |
-| **3. Entraînement / Réinvestissement** | 120 min | Entraîne les élèves sur des factorisations de type 9x² - 25, 4x² + 12x + 9 et des calculs de côtés avec cosinus et sinus (angles 30°, 45°, 60°). | Résout les exercices au tableau et sur cahier, calcule les longueurs au millimètre près. | Fiche de TD niveaux 1 et 2, calculatrice scientifique. |
-| **4. Évaluation / Intégration** | 60 min | Propose l'évaluation d'une rampe d'accès au CHU d'Angondjé et le mini-quiz PhiloPocket. | Mobilise Pythagore, trigonométrie et calcul littéral pour vérifier la conformité de la pente de la rampe. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le calcul de la hauteur d'un mât de transmission à Oyem et un problème d'aire de parcelles décomposée sous forme de produit. | Utilise les rapports de longueurs sur le triangle d'ombre. Transforme une somme d'aires en produit longueur × largeur. | Schéma topographique, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Établit les règles de factorisation a²-b² = (a-b)(a+b). Démontre les rapports trigonométriques cos, sin, tan et la relation cos² + sin² = 1. | Note les formules dans le cahier. Mémorise les acronymes mnémotechniques (CAH-SOH-TOA) et applique la factorisation méthodique. | Cahier de cours : formules de trigonométrie et tableaux d'identités. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Entraîne les élèves sur des factorisations de type 9x² - 25, 4x² + 12x + 9 et des calculs de côtés avec cosinus et sinus (angles 30°, 45°, 60°). | Résout les exercices au tableau et sur cahier, calcule les longueurs au millimètre près. | Fiche de TD niveaux 1 et 2, calculatrice scientifique. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose l'évaluation d'une rampe d'accès au CHU d'Angondjé et le mini-quiz PhiloPocket. | Mobilise Pythagore, trigonométrie et calcul littéral pour vérifier la conformité de la pente de la rampe. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -50,7 +50,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : CALCUL LITTÉRAL : TECHNIQUES AVANCÉES DE FACTORISATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : CALCUL LITTÉRAL : TECHNIQUES AVANCÉES DE FACTORISATION
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, un menuisier fabrique un panneau décoratif en bois d'ébène.
@@ -87,7 +87,7 @@ Le client demande au menuisier de fournir les dimensions des côtés du panneau 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE : THÉORÈME DE PYTHAGORE ET TRIGONOMÉTRIE DU TRIANGLE RECTANGLE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE : THÉORÈME DE PYTHAGORE ET TRIGONOMÉTRIE DU TRIANGLE RECTANGLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Dans la forêt de la **Mondah** près de Libreville, des gardes forestiers de l'ANPN (Agence Nationale des Parcs Nationaux) souhaitent estimer la hauteur d'un immense arbre okoumé sans l'abattre.

@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Géométrie du plan et Nombres relatifs  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET SYMÉTRIQUE D'UN POINT ET D'UN SEGMENT
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET SYMÉTRIQUE D'UN POINT ET D'UN SEGMENT
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au rond-point de la Démocratie à Libreville, les agents de voirie installent deux panneaux lumineux identiques. Pour des raisons d'équilibre esthétique et de sécurité routière, le second panneau (noté A') doit être exactement opposé au premier panneau (noté A) par rapport au mât central du lampadaire (noté O), de sorte que le mât O se situe pile au milieu du segment reliant les deux panneaux.
@@ -94,7 +94,7 @@ Soit un segment [EF] de longueur 6 cm et un point O situé à l'extérieur de la
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SYMÉTRIQUE D'UNE DROITE, DEMI-DROITE ET PROPRIÉTÉS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SYMÉTRIQUE D'UNE DROITE, DEMI-DROITE ET PROPRIÉTÉS
 
 ### 1. Symétrique d'une droite
 * Le symétrique d'une droite (d) par rapport à un point O est une droite (d') qui lui est **parallèle** : **(d) // (d')**.

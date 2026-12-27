@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Arithmétique, Géométrie et Écritures fractionnaires  
 **Semaine de l'année :** Semaine 17 (Semaine 5 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -39,7 +39,7 @@ Au terme du Palier 3, l'élève de 5ème doit être capable d'intégrer de mani�
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : BILAN DES CONNAISSANCES ET ATELIERS DE REMÉDIATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : BILAN DES CONNAISSANCES ET ATELIERS DE REMÉDIATION
 
 ### 1. Fiche mémo des 4 piliers du Palier 3 💡
 
@@ -78,7 +78,7 @@ Comme 8 > 7, le compas ne se recoupera jamais ! Les deux arcs de cercle sont tro
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION ET SITUATIONS-PROBLÈMES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION ET SITUATIONS-PROBLÈMES
 
 ### Situation d'évaluation complexe : L'Éco-lodge de la Lopé
 À l'entrée du Parc National de la Lopé, l'Office Gabonais des Écotouristes aménage un nouvel éco-lodge composé d'un pavillon d'accueil, d'un espace de restauration et d'un jardin botanique.

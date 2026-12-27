@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 22)  
 **Semaine de l'année :** Semaine 20 (Semaine 8 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un fût d'huile industrielle ou un bidon cylindrique au port d'Owendo. Déroule une feuille de papier entourant le cylindre pour révéler le rectangle latéral. | Observe que la longueur du rectangle déroulé épouse exactement le tour du cercle (périmètre 2πR). Émet des conjectures sur l'aire et le volume. | Cylindre réel, feuille de papier, ciseaux, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Formalise les coefficients k, k², k³ d'agrandissement/réduction, détaille le patron du cylindre droit, démontre les formules d'aire latérale et de volume. | Note les définitions, apprend à calculer la longueur déroulée 2πR, mémorise l'effet de k² sur les surfaces et de k³ sur les volumes. | Cahier de cours : patron coté, formules encadrées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de calculs d'aires et de volumes de cylindres, et de détermination de nouvelles aires/volumes après agrandissement. | Calcule en valeur exacte (avec π) puis en valeur approchée, convertit des m³ et dm³ en litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation de stockage de pétrole brut à Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise le volume du cylindre et les coefficients d'agrandissement pour dimensionner un parc de cuves. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un fût d'huile industrielle ou un bidon cylindrique au port d'Owendo. Déroule une feuille de papier entourant le cylindre pour révéler le rectangle latéral. | Observe que la longueur du rectangle déroulé épouse exactement le tour du cercle (périmètre 2πR). Émet des conjectures sur l'aire et le volume. | Cylindre réel, feuille de papier, ciseaux, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Formalise les coefficients k, k², k³ d'agrandissement/réduction, détaille le patron du cylindre droit, démontre les formules d'aire latérale et de volume. | Note les définitions, apprend à calculer la longueur déroulée 2πR, mémorise l'effet de k² sur les surfaces et de k³ sur les volumes. | Cahier de cours : patron coté, formules encadrées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de calculs d'aires et de volumes de cylindres, et de détermination de nouvelles aires/volumes après agrandissement. | Calcule en valeur exacte (avec π) puis en valeur approchée, convertit des m³ et dm³ en litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation de stockage de pétrole brut à Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise le volume du cylindre et les coefficients d'agrandissement pour dimensionner un parc de cuves. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : THALÈS, AGRANDISSEMENTS ET RÉDUCTIONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : THALÈS, AGRANDISSEMENTS ET RÉDUCTIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au port pétrolier de **Port-Gentil**, un bureau d'études fabrique une maquette d'un réservoir d'hydrocarbures à l'échelle **1 / 50** (réduction de rapport k = 1/50 = 0,02) :
@@ -77,7 +77,7 @@ Lors d'un agrandissement ou d'une réduction de rapport **k** (avec k > 0) :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LE CYLINDRE DROIT (PATRON, AIRE ET VOLUME)
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LE CYLINDRE DROIT (PATRON, AIRE ET VOLUME)
 
 ### 1. Description géométrique d'un cylindre droit
 Un **cylindre droit** (ou cylindre de révolution) est un solide composé de :

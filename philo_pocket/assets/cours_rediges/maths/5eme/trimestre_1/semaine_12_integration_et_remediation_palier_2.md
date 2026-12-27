@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Nombres relatifs, Distances, Angles et Géométrie (Semaines 07 à 11)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -45,7 +45,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : GRAND BILAN MÉTHODOLOGIQUE DU 1ER TRIMESTRE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GRAND BILAN MÉTHODOLOGIQUE DU 1ER TRIMESTRE
 
 ### 1. Synthèse complète des règles de calcul sur les nombres relatifs
 
@@ -94,7 +94,7 @@ TRANSFORMATIONS & DROITES REMARQUABLES                         ANGLES
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SUJET TYPE COMPOSITION TRIMESTRIELLE NATIONALE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SUJET TYPE COMPOSITION TRIMESTRIELLE NATIONALE
 
 ### Problème 1 : Gestion économique et logistique portuaire (Port-Gentil)
 Une société d'armement maritime basée au port de Port-Gentil gère les rotations d'une flotte de navires de servitude offshore.

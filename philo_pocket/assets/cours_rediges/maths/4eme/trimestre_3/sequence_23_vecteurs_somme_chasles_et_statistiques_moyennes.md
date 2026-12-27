@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Vecteurs (Chasles), Statistiques, Triangles, Cercles, Prisme droit et Bilan (Semaines 28 à 32)  
 **Semaine de l'année :** Semaine 28 (Semaine 6 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente une pirogue motorisée traversant le fleuve Ogooué : vitesse du moteur orientée vers la rive opposée + courant du fleuve orienté vers l'aval. | Constate que la trajectoire réelle est la composition des deux déplacements. Introduit l'addition de vecteurs. | Schéma de navigation fluviale, règle graduée. |
-| **2. Apprentissage systématique** | 90 min | Formalise la relation de Chasles et la règle du parallélogramme. Introduit la formule de la moyenne pondérée avec tableau d'effectifs. | Note les propriétés fondamentales, s'entraîne à enchaîner les vecteurs bout à bout et à calculer des moyennes pondérées. | Cahier de cours : formules encadrées, figures codées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des simplifications d'égalités vectorielles (Chasles) et des calculs de moyennes de notes avec coefficients officiels gabonais. | Réduit les sommes vectorielles, dresse les tableaux statistiques, calcule les moyennes au centième. | Fiche de TD niveaux 1 et 2, calculatrice. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème d'orientation d'un hélicoptère de secours au-dessus du parc de la Lopé et le mini-quiz. | Mobilise Chasles et la moyenne pondérée pour analyser le plan de vol et la consommation de carburant. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente une pirogue motorisée traversant le fleuve Ogooué : vitesse du moteur orientée vers la rive opposée + courant du fleuve orienté vers l'aval. | Constate que la trajectoire réelle est la composition des deux déplacements. Introduit l'addition de vecteurs. | Schéma de navigation fluviale, règle graduée. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Formalise la relation de Chasles et la règle du parallélogramme. Introduit la formule de la moyenne pondérée avec tableau d'effectifs. | Note les propriétés fondamentales, s'entraîne à enchaîner les vecteurs bout à bout et à calculer des moyennes pondérées. | Cahier de cours : formules encadrées, figures codées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des simplifications d'égalités vectorielles (Chasles) et des calculs de moyennes de notes avec coefficients officiels gabonais. | Réduit les sommes vectorielles, dresse les tableaux statistiques, calcule les moyennes au centième. | Fiche de TD niveaux 1 et 2, calculatrice. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème d'orientation d'un hélicoptère de secours au-dessus du parc de la Lopé et le mini-quiz. | Mobilise Chasles et la moyenne pondérée pour analyser le plan de vol et la consommation de carburant. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : SOMME VECTORIELLE ET RELATION DE CHASLES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : SOMME VECTORIELLE ET RELATION DE CHASLES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur le fleuve **Ogooué** à **Lambaréné**, un piroguier quitte l'embarcadère du quartier Isaac (point A) pour rejoindre l'île d'Adanhoubé (point B).
@@ -87,7 +87,7 @@ D'après la relation de Chasles : vecteur AB + vecteur BD = **vecteur AD**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : STATISTIQUES : MOYENNE ARITHMÉTIQUE ET MOYENNE PONDÉRÉE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : STATISTIQUES : MOYENNE ARITHMÉTIQUE ET MOYENNE PONDÉRÉE
 
 ### 1. Cours magistral : Calcul des Moyennes Statistiques
 

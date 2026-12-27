@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Nombres relatifs, Distances, Angles et Géométrie  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DISTANCE ENTRE DEUX POINTS SUR UNE DROITE GRADUÉE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DISTANCE ENTRE DEUX POINTS SUR UNE DROITE GRADUÉE
 
 ### 1. Règle fondamentale du calcul de distance
 Sur une droite graduée, la distance entre deux points A et B d'abscisses respectives xA et xB est toujours égale à :
@@ -79,7 +79,7 @@ Soit E(-8) et F(-2).
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LES MÉDIATRICES D'UN TRIANGLE ET LE CERCLE CIRCONSCRIT
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : LES MÉDIATRICES D'UN TRIANGLE ET LE CERCLE CIRCONSCRIT
 
 ### 1. Théorème fondamental de concours des médiatrices
 Dans tout triangle ABC :

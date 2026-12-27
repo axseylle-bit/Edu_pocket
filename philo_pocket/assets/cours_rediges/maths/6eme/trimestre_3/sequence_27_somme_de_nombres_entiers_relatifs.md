@@ -14,7 +14,7 @@
 * **Trimestre :** 3ème Trimestre
 * **Palier :** Palier 6 (Bissectrice, nombres relatifs, symétrie axiale et bilan annuel)
 * **Semaine officielle :** Semaine 9 du 3ème Trimestre (Semaine 31 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : jetons bicolores (jetons bleus pour les gains positifs (+), jetons rouges pour les dettes négatives (-)), droite graduée de sol ou de tableau.
@@ -55,7 +55,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : SOMME DE DEUX NOMBRES DE MÊME SIGNE ET OPPOSÉS
+#### 🟢 SÉANCE 1 (50 MIN) : SOMME DE DEUX NOMBRES DE MÊME SIGNE ET OPPOSÉS
 *Objectif spécifique :* Maîtriser l'addition de deux nombres positifs, de deux nombres négatifs et la propriété de la somme de deux opposés.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -67,7 +67,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : SOMME DE DEUX NOMBRES DE SIGNES CONTRAIRES ET SOMMES MULTIPLES
+#### 🔵 SÉANCE 2 (50 MIN) : SOMME DE DEUX NOMBRES DE SIGNES CONTRAIRES ET SOMMES MULTIPLES
 *Objectif spécifique :* Additionner deux nombres de signes contraires, calculer des sommes de plusieurs nombres relatifs et simplifier les écritures.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -88,7 +88,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : SOMME DE DEUX NOMBRES DE MÊME SIGNE ET OPPOSÉS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : SOMME DE DEUX NOMBRES DE MÊME SIGNE ET OPPOSÉS
 
 ### 1. Addition de Deux Nombres Positifs
 
@@ -149,7 +149,7 @@ L'addition de deux nombres positifs est exactement l'addition arithmétique habi
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : SOMME DE DEUX NOMBRES DE SIGNES CONTRAIRES ET SOMMES MULTIPLES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : SOMME DE DEUX NOMBRES DE SIGNES CONTRAIRES ET SOMMES MULTIPLES
 
 ---
 

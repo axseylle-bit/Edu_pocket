@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Perspective cavalière, Nombres rationnels, Distances, Écriture scientifique et Droite des milieux (Semaines 07 à 11)  
 **Semaine de l'année :** Semaine 12 (Semaine 12 du 1er Trimestre – Bilan Trimestriel)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -39,7 +39,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ATELIERS DE REMÉDIATION DU PALIER 2
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ATELIERS DE REMÉDIATION DU PALIER 2
 
 ### Atelier 1 : Remédiation sur les Rationnels et l'Écriture Scientifique
 - **Erreur type 1 :** Laisser un signe « - » au dénominateur : 7 / (-4) (Non conforme).
@@ -70,7 +70,7 @@
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION TRIMESTRIELLE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION TRIMESTRIELLE
 
 ### Situation d'évaluation complexe : Aménagement du Pôle Logistique Multimodal d'Owendo (Estuaire)
 

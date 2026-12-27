@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Perspective cavalière, Nombres rationnels, Distances, Écriture scientifique et Droite des milieux  
 **Semaine de l'année :** Semaine 9 (Semaine 3 du Palier 2)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un problème de raccordement au plus court d'une maison au bord d'une route nationale gabonaise (N1) ou d'un pipeline pétrolier à Port-Gentil. | Compare différentes trajectoires obliques avec la trajectoire perpendiculaire. Constate que la trajectoire perpendiculaire est la plus courte. | Schémas géométriques, règle, équerre. |
-| **2. Apprentissage systématique** | 90 min | Définit le projeté orthogonal H, démontre la propriété de la plus courte distance via le triangle rectangle, définit la tangente à un cercle et la distance entre parallèles. | Note les définitions et théorèmes, apprend à justifier qu'une droite est tangente à un cercle, trace à l'équerre le segment distance. | Cahier de cours : théorèmes encadrés, figures types codées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de construction et de démonstration : calculs de distances, démonstration de tangence, bandes de sécurité parallèles. | Travaille individuellement puis en binôme, utilise l'équerre et le compas, rédige des justifications déductives. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'aménagement du tracé du chemin de fer Transgabonais à Ndjolé et un mini-quiz d'auto-évaluation. | Mobilise la distance d'un point à une droite et la tangente au cercle pour sécuriser une zone d'habitation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de raccordement au plus court d'une maison au bord d'une route nationale gabonaise (N1) ou d'un pipeline pétrolier à Port-Gentil. | Compare différentes trajectoires obliques avec la trajectoire perpendiculaire. Constate que la trajectoire perpendiculaire est la plus courte. | Schémas géométriques, règle, équerre. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit le projeté orthogonal H, démontre la propriété de la plus courte distance via le triangle rectangle, définit la tangente à un cercle et la distance entre parallèles. | Note les définitions et théorèmes, apprend à justifier qu'une droite est tangente à un cercle, trace à l'équerre le segment distance. | Cahier de cours : théorèmes encadrés, figures types codées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de construction et de démonstration : calculs de distances, démonstration de tangence, bandes de sécurité parallèles. | Travaille individuellement puis en binôme, utilise l'équerre et le compas, rédige des justifications déductives. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'aménagement du tracé du chemin de fer Transgabonais à Ndjolé et un mini-quiz d'auto-évaluation. | Mobilise la distance d'un point à une droite et la tangente au cercle pour sécuriser une zone d'habitation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : PROJETÉ ORTHOGONAL ET DISTANCE D'UN POINT À UNE DROITE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : PROJETÉ ORTHOGONAL ET DISTANCE D'UN POINT À UNE DROITE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Ndjolé** (Moyen-Ogooué), un planteur possède une ferme située au point F, à l'écart de la Route Nationale 1 (représentée par une droite (d)).
@@ -96,7 +96,7 @@ Pour tout point M de la droite (d) distinct du point H :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : DISTANCE ENTRE DEUX DROITES PARALLÈLES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : DISTANCE ENTRE DEUX DROITES PARALLÈLES
 
 ### 1. Définition et Écartement Constant
 Soient deux droites (d₁) et (d₂) strictement parallèles : (d₁) // (d₂).

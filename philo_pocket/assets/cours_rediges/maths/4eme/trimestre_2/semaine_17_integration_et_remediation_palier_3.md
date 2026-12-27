@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Triangle rectangle, Arithmétique, Thalès, Trigonométrie, Équations et Translation (Semaines 13 à 16)  
 **Semaine de l'année :** Semaine 17 (Semaine 5 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ATELIERS DE REMÉDIATION ET MISE AU POINT
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ATELIERS DE REMÉDIATION ET MISE AU POINT
 
 ### Atelier 1 : Choisir le bon outil géométrique (Pythagore, Thalès ou Cosinus ?)
 - **Tu as un triangle RECTANGLE et tu connais 2 LONGUEURS ?**  
@@ -67,7 +67,7 @@
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION DU PALIER 3
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ÉPREUVE D'INTÉGRATION DU PALIER 3
 
 ### Situation d'évaluation complexe : Construction du Pont Haubané sur la Rivière Mpassa (Franceville)
 

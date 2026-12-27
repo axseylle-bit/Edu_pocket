@@ -8,7 +8,7 @@
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — MATHÉMATIQUES 6ème |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Les Nombres Décimaux Arithmétiques : Écriture, Virgule, Comparaison et Repérage | **Organisation :** 2 séances de 2 heures |
+| **Titre de la leçon :** Les Nombres Décimaux Arithmétiques : Écriture, Virgule, Comparaison et Repérage | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 4 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Objectif Terminal d'Intégration (OTI) :** Identifier, écrire sous forme décimale et fractionnaire, comparer, encadrer les nombres décimaux arithmétiques et les repérer par leur abscisse sur une demi-droite graduée pour résoudre des situations de pesée, de mesure et de relevé de prix de la vie quotidienne. |
 | **Matériel didactique & supports :**<br>• Tableau mural, règles graduées de tableau, craies de couleur.<br>• Matériel individuel élève : règle graduée transparente millimétrée, cahier de cours.<br>• Supports concrets : étiquettes de prix de supermarché (prix en FCFA ou au kg), tickets de caisse, photos de balances électroniques du marché de Libreville (PK8 ou Mont-Bouët), thermomètres médicaux. |
@@ -17,7 +17,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : NOTION DE DÉCIMAL, VIRGULE ET TABLEAU DE NUMÉRATION
+#### 🟢 SÉANCE 1 (50 MIN) : NOTION DE DÉCIMAL, VIRGULE ET TABLEAU DE NUMÉRATION
 *Objectif spécifique :* Distinguer partie entière et partie décimale, placer un nombre décimal dans le tableau étendu (dixièmes, centièmes, millièmes), passer de l'écriture décimale à l'écriture fractionnaire et éliminer les zéros inutiles.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -29,7 +29,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : COMPARAISON, ENCADREMENT ET DEMI-DROITE GRADUÉE
+#### 🔵 SÉANCE 2 (50 MIN) : COMPARAISON, ENCADREMENT ET DEMI-DROITE GRADUÉE
 *Objectif spécifique :* Comparer deux nombres décimaux sans tomber dans le piège de la longueur d'écriture, intercaler des décimaux, encadrer un nombre et lire/placer l'abscisse d'un point sur une demi-droite graduée.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -56,7 +56,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉCIMAUX, VIRGULE ET NUMÉRATION
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉCIMAUX, VIRGULE ET NUMÉRATION
 
 ### 1. Qu'est-ce qu'un Nombre Décimal Arithmétique ?
 Dans la vie courante, les nombres entiers ne suffisent pas toujours :
@@ -119,7 +119,7 @@ Prenons le nombre **14,75** :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : COMPARAISON, ENCADREMENT ET DEMI-DROITE GRADUÉE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : COMPARAISON, ENCADREMENT ET DEMI-DROITE GRADUÉE
 
 ---
 

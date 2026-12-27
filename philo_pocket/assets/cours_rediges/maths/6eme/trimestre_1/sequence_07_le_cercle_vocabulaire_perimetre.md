@@ -14,7 +14,7 @@
 * **Trimestre :** 1er Trimestre
 * **Palier :** Palier 2 (Approfondissement des figures géométriques et mesures)
 * **Semaine officielle :** Semaine 8
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel des Compétences 2026-2027
 * **Matériel didactique :** Tableau, compas de tableau, règle graduée de tableau, craies de couleur, pour l'élève : compas en bon état avec mine taillée, règle graduée de 30 cm, crayon HB, gomme, ficelle et objets cylindriques (boîtes de conserve, bouchons) pour l'expérimentation de π.
 * **Prérequis exigés :**   - Notion de point, de segment et de longueur d'un segment en centimètres (acquis en Semaine 2 et 3).   - Écriture et opérations sur les nombres décimaux élémentaires (acquis en Semaine 4).   - Usage de la règle graduée.
@@ -33,7 +33,7 @@
 
 ---
 
-### PLAN DE DÉROULEMENT PÉDAGOGIQUE (2 SÉANCES DE 2 HEURES)
+### PLAN DE DÉROULEMENT PÉDAGOGIQUE (SÉANCES DE 50 MIN — NORME APC)
 
 | Séances | Volume | Intitulé de la Séance | Objectif Spécifique |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 1 (50 MIN — NORME APC)
 
 ### Phase 1 : Mobilisation des prérequis & Éveil (15 minutes)
 * **Activité du Professeur :** Trace un point O au tableau. Demande à un élève de placer un point A situé exactement à 20 cm de O, puis à un autre élève de placer un point B à 20 cm de O, puis un point C, D, E...
@@ -62,7 +62,7 @@
 
 ---
 
-### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (2 HEURES)
+### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (50 MIN — NORME APC)
 
 ### Phase 1 : Contrôle des prérequis & Correction du tracé (15 minutes)
 * Vérification des cercles tracés à la maison. Contrôle du point d'ancrage de la mine et du rayon exact au double décimètre.

@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Symétries/Translations, Nombres réels, Réciproque de Thalès, Radicaux conjugués, Valeurs absolues et Sections de pyramides (Semaines 11 à 15)  
 **Semaine de l'année :** Semaine 12 (Semaine 2 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -32,10 +32,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le contrôle du parallélisme des rails du chemin de fer à Ndjolé et le calcul d'un quotient avec racine carrée au dénominateur (ex: 2 / √3). | Compare les rapports de visée sur les traverses. Constate la difficulté de diviser à la main par un nombre irrationnel infini. | Schéma de voie ferrée, ardoise, calculatrice. |
-| **2. Apprentissage systématique** | 135 min | Énonce la réciproque de Thalès et insiste sur la rédaction officielle en 3 points (calculs séparés, égalité, même ordre). Démontre la méthode du conjugué via (u - v)(u + v) = u² - v². | Applique la structure de rédaction type BEPC. Multiplie numérateur et dénominateur par l'expression conjuguée pour faire disparaître le radical en bas. | Cahier de cours : théorèmes encadrés, formules d'élimination de radicaux. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose une série d'exercices de parallélisme (triangles emboîtés et sabliers) et de rationalisation d'écritures (ex: 5 / (2 + √3)). | Rédige les justifications de parallélisme. Simplifie les quotients en exploitant l'identité remarquable (a - b)(a + b) = a² - b². | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de contrôle d'un pylône de téléphérique à Moanda et le mini-quiz PhiloPocket. | Mobilise réciproque de Thalès et calculs de radicaux pour valider la stabilité du câble. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le contrôle du parallélisme des rails du chemin de fer à Ndjolé et le calcul d'un quotient avec racine carrée au dénominateur (ex: 2 / √3). | Compare les rapports de visée sur les traverses. Constate la difficulté de diviser à la main par un nombre irrationnel infini. | Schéma de voie ferrée, ardoise, calculatrice. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la réciproque de Thalès et insiste sur la rédaction officielle en 3 points (calculs séparés, égalité, même ordre). Démontre la méthode du conjugué via (u - v)(u + v) = u² - v². | Applique la structure de rédaction type BEPC. Multiplie numérateur et dénominateur par l'expression conjuguée pour faire disparaître le radical en bas. | Cahier de cours : théorèmes encadrés, formules d'élimination de radicaux. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices de parallélisme (triangles emboîtés et sabliers) et de rationalisation d'écritures (ex: 5 / (2 + √3)). | Rédige les justifications de parallélisme. Simplifie les quotients en exploitant l'identité remarquable (a - b)(a + b) = a² - b². | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de contrôle d'un pylône de téléphérique à Moanda et le mini-quiz PhiloPocket. | Mobilise réciproque de Thalès et calculs de radicaux pour valider la stabilité du câble. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE : LA RÉCIPROQUE DU THÉORÈME DE THALÈS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : GÉOMÉTRIE : LA RÉCIPROQUE DU THÉORÈME DE THALÈS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur le réseau ferré de la **Setrag** près de **Ndjolé**, les inspecteurs de voie vérifient la parfaite géométrie de deux traverses métalliques [BC] et [DE] :
@@ -77,7 +77,7 @@ Alors les droites (MN) et (BC) **ne sont pas parallèles**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ALGÈBRE : RADICAUX CONJUGUÉS ET DÉNOMINATEURS RATIONNELS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ALGÈBRE : RADICAUX CONJUGUÉS ET DÉNOMINATEURS RATIONNELS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Port-Gentil**, un technicien de forage doit régler le débit d'une vanne haute pression. La formule d'écoulement lui donne une section de passage égale à :

@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Géométrie dans l'espace, Équations et Trapèze  
 **Semaine de l'année :** Semaine 29 (Semaine 7 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -44,7 +44,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : AIRES ET VOLUMES DU PRISME DROIT ET CONVERSIONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : AIRES ET VOLUMES DU PRISME DROIT ET CONVERSIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Ntoum, pour approvisionner une ferme maraîchère pendant la saison sèche, un agriculteur fait construire une citerne d'eau en béton armé.  
@@ -111,7 +111,7 @@ Le volume mesure l'espace intérieur occupé par le solide.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : INITIATION AUX ÉQUATIONS DU PREMIER DEGRÉ
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : INITIATION AUX ÉQUATIONS DU PREMIER DEGRÉ
 
 ### 1. Notion d'Égalité et d'Équation
 - Une **égalité** est constituée de deux membres séparés par le signe « = » (Membre de gauche = Membre de droite).  

@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Arithmétique, Géométrie et Écritures fractionnaires  
 **Semaine de l'année :** Semaine 16 (Semaine 4 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : FRACTIONS ÉGALES ET SIMPLIFICATION (FRACTIONS IRRÉDUCTIBLES)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : FRACTIONS ÉGALES ET SIMPLIFICATION (FRACTIONS IRRÉDUCTIBLES)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Port-Gentil, maman Denise prépare des bouteilles de jus d'oseille (foléré) pour la fête de l'école. Elle verse 12 verres de jus pur dans un bidon de 18 verres de capacité totale. Sa voisine, maman Blandine, prépare le même mélange en versant 2 verres de jus pur dans un récipient de 3 verres de capacité totale.
@@ -104,7 +104,7 @@ Dans l'écriture fractionnaire **a/b** (avec b ≠ 0) :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : COMPARAISON ET RANGEMENT DE FRACTIONS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : COMPARAISON ET RANGEMENT DE FRACTIONS
 
 ### 1. Rappel actif (10 minutes)
 Un élève passe au tableau et simplifie la fraction 45/60 en détaillant chaque division jusqu'à la forme irréductible (45/60 = 9/12 = 3/4).

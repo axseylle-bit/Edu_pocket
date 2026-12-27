@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 5 :** Coordonnées de vecteurs, Fonctions affines, Équations de droites, Systèmes d'équations et Cônes de révolution (Semaines 21 à 25)  
 **Semaine de l'année :** Semaine 21 (Semaine 1 du 3ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente deux grilles tarifaires de taxi à Libreville : course directe (proportionnelle à la distance) et course avec prise en charge fixe (forfait + kilométrage). | Identifie la situation de proportionnalité et la situation avec constante ajoutée. Remplit un tableau de valeurs comparatives. | Grille tarifaire, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Formalise f(x) = ax (linéaire) et f(x) = ax + b (affine). Définit image et antécédent. Démontre la règle de tracé d'une droite avec deux points. | Calcule des images par substitution et des antécédents par équation. Trace les droites dans un repère orthonormé. | Cahier de cours : définitions encadrées, représentations graphiques. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices : calculs d'images, recherche d'antécédents, lecture graphique de a et b, calculs vectoriels analytiques. | Résout les équations ax + b = k. Trace des droites passant par l'origine ou par (0 ; b) au millimètre près. | Fiche de TD niveaux 1 et 2, papier millimétré. |
-| **4. Évaluation / Intégration** | 60 min | Soumet la comparaison de deux offres d'accès internet à Libreville et le mini-quiz PhiloPocket. | Mobilise fonctions affines pour déterminer le seuil de rentabilité de chaque offre. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente deux grilles tarifaires de taxi à Libreville : course directe (proportionnelle à la distance) et course avec prise en charge fixe (forfait + kilométrage). | Identifie la situation de proportionnalité et la situation avec constante ajoutée. Remplit un tableau de valeurs comparatives. | Grille tarifaire, ardoise, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise f(x) = ax (linéaire) et f(x) = ax + b (affine). Définit image et antécédent. Démontre la règle de tracé d'une droite avec deux points. | Calcule des images par substitution et des antécédents par équation. Trace les droites dans un repère orthonormé. | Cahier de cours : définitions encadrées, représentations graphiques. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices : calculs d'images, recherche d'antécédents, lecture graphique de a et b, calculs vectoriels analytiques. | Résout les équations ax + b = k. Trace des droites passant par l'origine ou par (0 ; b) au millimètre près. | Fiche de TD niveaux 1 et 2, papier millimétré. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet la comparaison de deux offres d'accès internet à Libreville et le mini-quiz PhiloPocket. | Mobilise fonctions affines pour déterminer le seuil de rentabilité de chaque offre. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ALGÈBRE : FONCTIONS LINÉAIRES ET AFFINES (IMAGES ET ANTÉCÉDENTS)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ALGÈBRE : FONCTIONS LINÉAIRES ET AFFINES (IMAGES ET ANTÉCÉDENTS)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, une société de livraison de colis express propose deux tarifs :
@@ -82,7 +82,7 @@ Dans un repère orthonormé (O, I, J) :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE ANALYTIQUE : COORDONNÉES VECTORIELLES ET OPÉRATIONS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE ANALYTIQUE : COORDONNÉES VECTORIELLES ET OPÉRATIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Dans la zone portuaire d'**Owendo**, un chariot automatisé suit une trajectoire modélisée par le vecteur u(3 ; 4) en 1 minute.

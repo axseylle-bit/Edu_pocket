@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Géométrie dans l'espace, Équations et Trapèze  
 **Semaine de l'année :** Semaine 28 (Semaine 6 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DESCRIPTION, VOCABULAIRE ET PERSPECTIVE CAVALIÈRE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DESCRIPTION, VOCABULAIRE ET PERSPECTIVE CAVALIÈRE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Dans le Parc National de Loango, sur la côte atlantique, les éco-gardes montent des tentes de bivouac en toile renforcée pour les missions scientifiques d'observation des éléphants de plage et des tortues luth.  
@@ -117,7 +117,7 @@ Pour un prisme droit dont la base est un polygone à **n côtés** :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PATRON ET DÉVELOPPEMENT D'UN PRISME DROIT
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PATRON ET DÉVELOPPEMENT D'UN PRISME DROIT
 
 ### 1. Structure du Patron d'un Prisme Droit
 Le **patron** (ou développement) d'un prisme droit est une figure plane d'un seul tenant qui, une fois pliée, permet de construire le solide.  

@@ -5,7 +5,7 @@
 **Trimestre :** 3ème Trimestre  
 **Palier 6 :** Vecteurs (Chasles), Statistiques, Triangles, Cercles, Prisme droit et Bilan (Semaines 28 à 32)  
 **Semaine de l'année :** Semaine 30 (Semaine 8 du 3ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -31,10 +31,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le phare du Cap Lopez à Port-Gentil : son faisceau rase l'horizon maritime et éclaire un pétrolier à la limite de visibilité. | Modélise la courbure de la Terre et le rayon lumineux. Constate la perpendicularité du faisceau avec le rayon terrestre. | Schéma nautique du Cap Lopez, compas, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Formalise les 3 positions relatives (d > R, d = R, d < R) et démontre le théorème de la tangente. Introduit la relation d'angle au centre. | Note les définitions, apprend à justifier la tangence par un angle droit, trace les perpendiculaires aux rayons. | Cahier de cours : théorèmes encadrés, figures soignées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des tracés de tangentes et des calculs de longueurs combinant tangente et théorème de Pythagore. | Construit les tangentes, applique Pythagore dans le triangle rectangle formé par le centre, le point de contact et un point extérieur. | Fiche de TD niveaux 1 et 2, équerre et compas. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de radar portuaire à Port-Gentil et le mini-quiz PhiloPocket. | Résout le problème de zone de sécurité maritime et valide ses acquis via les 8 questions du QCM. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le phare du Cap Lopez à Port-Gentil : son faisceau rase l'horizon maritime et éclaire un pétrolier à la limite de visibilité. | Modélise la courbure de la Terre et le rayon lumineux. Constate la perpendicularité du faisceau avec le rayon terrestre. | Schéma nautique du Cap Lopez, compas, ardoise. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Formalise les 3 positions relatives (d > R, d = R, d < R) et démontre le théorème de la tangente. Introduit la relation d'angle au centre. | Note les définitions, apprend à justifier la tangence par un angle droit, trace les perpendiculaires aux rayons. | Cahier de cours : théorèmes encadrés, figures soignées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des tracés de tangentes et des calculs de longueurs combinant tangente et théorème de Pythagore. | Construit les tangentes, applique Pythagore dans le triangle rectangle formé par le centre, le point de contact et un point extérieur. | Fiche de TD niveaux 1 et 2, équerre et compas. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de radar portuaire à Port-Gentil et le mini-quiz PhiloPocket. | Résout le problème de zone de sécurité maritime et valide ses acquis via les 8 questions du QCM. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
 
@@ -43,7 +43,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : POSITIONS RELATIVES ET TANGENTE À UN CERCLE
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : POSITIONS RELATIVES ET TANGENTE À UN CERCLE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au large de **Port-Gentil**, la capitainerie du port pétrolier surveille la zone d'amarrage des navires.
@@ -90,7 +90,7 @@ D'après le théorème de Pythagore :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ANGLES INSCRITS ET ANGLES AU CENTRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : ANGLES INSCRITS ET ANGLES AU CENTRE
 
 ### 1. Cours magistral : Angle inscrit et Angle au centre
 

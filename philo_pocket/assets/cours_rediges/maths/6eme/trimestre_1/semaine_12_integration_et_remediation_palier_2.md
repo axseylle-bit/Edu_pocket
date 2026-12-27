@@ -13,7 +13,7 @@
 * **Trimestre :** 1er Trimestre (Clôture & Synthèse Trimestrielle)
 * **Palier :** Palier 2 (Consolidation des opérations décimales, figures planes et arithmétique élémentaire)
 * **Semaine officielle :** Semaine 12
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel des Compétences IPN 2026-2027
 * **Matériel didactique :** Règle graduée, compas d'écolier, rapporteur, équerre, calculette simple (pour auto-contrôle de remédiation), fiches d'auto-évaluation critériée APC.
 * **Prérequis mobilisés (Ressources du Palier 2) :**   - **Séquence 6 :** Diviseurs d'un entier naturel et critères de divisibilité par 2, 3, 5, 9, 10.   - **Séquence 7 :** Le cercle, vocabulaire (centre, rayon, diamètre, corde), formules du périmètre (P = π × D = 2 × π × R).   - **Séquence 8 :** Les angles, notation angle [AOB], types d'angles (aigu, droit, obtus, plat), mesure et construction au rapporteur.   - **Séquence 9 :** Opérations sur les nombres décimaux (addition, soustraction avec zéros ajoutés, multiplication, ordres de grandeur, problèmes en FCFA).   - **Séquence 10 :** Médiatrice d'un segment, propriété d'équidistance (MA = MB) et constructions géométriques.
@@ -30,7 +30,7 @@ Au terme de cette semaine d'intégration et de régulation de 4 heures, l'élèv
 
 ---
 
-### PLAN DE DÉROULEMENT PÉDAGOGIQUE (2 SÉANCES DE 2 HEURES)
+### PLAN DE DÉROULEMENT PÉDAGOGIQUE (SÉANCES DE 50 MIN — NORME APC)
 
 | Séances | Volume | Intitulé de la Séance | Activités dominantes |
 | :--- | :--- | :--- | :--- |

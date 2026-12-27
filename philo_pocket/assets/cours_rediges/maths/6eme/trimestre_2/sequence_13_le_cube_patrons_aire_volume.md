@@ -14,7 +14,7 @@
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 3 (Nombres, mesures et solides de l'espace)
 * **Semaine officielle :** Semaine 3 du 2ème Trimestre (Semaine 15 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel concret : dés à jouer, cartons cubiques de sucre de canne, cubes en bois/plastique de 1 cm d'arête, maquettes dépliables des 11 patrons du cube.
@@ -53,7 +53,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : LE SOLIDE CUBE, PERSPECTIVE CAVALIÈRE ET LES 11 PATRONS
+#### 🟢 SÉANCE 1 (50 MIN) : LE SOLIDE CUBE, PERSPECTIVE CAVALIÈRE ET LES 11 PATRONS
 *Objectif spécifique :* Caractériser le cube, le représenter en perspective cavalière avec pointillés et maîtriser la construction de ses patrons.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -65,7 +65,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : AIRE TOTALE ET VOLUME DU CUBE
+#### 🔵 SÉANCE 2 (50 MIN) : AIRE TOTALE ET VOLUME DU CUBE
 *Objectif spécifique :* Calculer l'aire d'une face, l'aire totale (6 × c²) et le volume du cube (c × c × c = c³), et convertir en litres.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -86,7 +86,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LE SOLIDE CUBE, PERSPECTIVE CAVALIÈRE ET LES 11 PATRONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LE SOLIDE CUBE, PERSPECTIVE CAVALIÈRE ET LES 11 PATRONS
 
 ### 1. Définition et Éléments du Cube
 
@@ -159,7 +159,7 @@ Pour donner l'illusion du relief 3D sur le cahier plat :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : AIRE TOTALE ET VOLUME DU CUBE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : AIRE TOTALE ET VOLUME DU CUBE
 
 ---
 

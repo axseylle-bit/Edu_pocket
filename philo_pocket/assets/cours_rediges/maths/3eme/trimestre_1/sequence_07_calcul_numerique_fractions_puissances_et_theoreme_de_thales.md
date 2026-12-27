@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
 **Semaine de l'année :** Semaine 8 (Semaine 8 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -29,10 +29,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le calcul de la largeur du fleuve Ogooué à Booué par visée optique avec des jalons et la simplification de grands nombres de fèves de cacao. | Modélise le problème par deux triangles emboîtés aux côtés parallèles. Cherche les diviseurs communs de deux grands entiers. | Ardoise, schéma topographique, calculatrice. |
-| **2. Apprentissage systématique** | 135 min | Démontre l'algorithme d'Euclide pour le PGCD et formalise le théorème de Thalès en 2 configurations (triangles emboîtés et papillon). | Note la méthode d'Euclide en tableau (dividende, diviseur, reste). Rédige l'égalité des trois rapports de Thalès. | Cahier de cours : théorèmes encadrés, tableaux de divisions. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des simplifications de fractions par le PGCD, des calculs de puissances et la résolution d'équations de Thalès avec produits en croix. | Calcule les longueurs manquantes au millimètre près en utilisant le produit en croix. Écrit des nombres en notation scientifique. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet la vérification de conformité de rampes métalliques pour grumiers à Lastourville et le mini-quiz PhiloPocket. | Mobilise Thalès et calculs de puissances pour valider les dimensions industrielles. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le calcul de la largeur du fleuve Ogooué à Booué par visée optique avec des jalons et la simplification de grands nombres de fèves de cacao. | Modélise le problème par deux triangles emboîtés aux côtés parallèles. Cherche les diviseurs communs de deux grands entiers. | Ardoise, schéma topographique, calculatrice. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre l'algorithme d'Euclide pour le PGCD et formalise le théorème de Thalès en 2 configurations (triangles emboîtés et papillon). | Note la méthode d'Euclide en tableau (dividende, diviseur, reste). Rédige l'égalité des trois rapports de Thalès. | Cahier de cours : théorèmes encadrés, tableaux de divisions. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des simplifications de fractions par le PGCD, des calculs de puissances et la résolution d'équations de Thalès avec produits en croix. | Calcule les longueurs manquantes au millimètre près en utilisant le produit en croix. Écrit des nombres en notation scientifique. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet la vérification de conformité de rampes métalliques pour grumiers à Lastourville et le mini-quiz PhiloPocket. | Mobilise Thalès et calculs de puissances pour valider les dimensions industrielles. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ARITHMÉTIQUE ET CALCUL NUMÉRIQUE : PGCD, FRACTIONS ET PUISSANCES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ARITHMÉTIQUE ET CALCUL NUMÉRIQUE : PGCD, FRACTIONS ET PUISSANCES
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Franceville**, une coopérative agricole conditionne des sacs d'arachides et de maïs pour les commerçants du marché Poto-Poto.
@@ -85,7 +85,7 @@ Pour tout nombre relatif a non nul et tous entiers relatifs m et n :
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE : LE THÉORÈME DIRECT DE THALÈS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE : LE THÉORÈME DIRECT DE THALÈS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Booué**, les agents des Travaux Publics doivent mesurer la largeur d'un bras du fleuve Ogooué entre deux rives A et B.

@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Géométrie du plan, Nombres entiers et Fractions  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION ET AXES DE SYMÉTRIE DES TRIANGLES ET DES ANGLES
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION ET AXES DE SYMÉTRIE DES TRIANGLES ET DES ANGLES
 
 ### 1. Définition générale d'un axe de symétrie
 > **Une droite (d) est un axe de symétrie d'une figure géométrique F lorsque la figure F est sa propre symétrique par rapport à la droite (d).**
@@ -76,7 +76,7 @@
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : AXES DE SYMÉTRIE DES QUADRILATÈRES ET FIGURES COMPLEXES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : AXES DE SYMÉTRIE DES QUADRILATÈRES ET FIGURES COMPLEXES
 
 ### 1. Les axes de symétrie des quadrilatères usuels
 

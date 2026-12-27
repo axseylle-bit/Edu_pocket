@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Triangle rectangle, Arithmétique, Thalès, Trigonométrie, Équations et Translation (Semaines 13 à 17)  
 **Semaine de l'année :** Semaine 13 (Semaine 1 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente un problème de charpentier gabonais : dimensionner la poutre diagonale d'un pan de toit incliné de 3 m de hauteur et 4 m de portée horizontale. | Recherche par le quadrillage ou puzzle d'aires carrées (3² + 4² = 9 + 16 = 25 = 5²). Constate la relation des carrés. | Puzzle géométrique de Pythagore, équerre, calculatrice. |
-| **2. Apprentissage systématique** | 90 min | Énonce le théorème direct de Pythagore, formalise la méthode de rédaction IPN, introduit la touche racine carrée √, puis enseigne la double distributivité en calcul littéral. | Note les définitions, apprend le modèle de rédaction obligatoire en 3 étapes (Données / Égalité de Pythagore / Calcul), s'exerce sur le développement double. | Cahier de cours : théorème encadré, modèle de rédaction type, formule de double distributivité. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices d'entraînement gradués : calculs d'hypoténuse, calculs d'un côté de l'angle droit, développements doubles et factorisations simples. | Travaille individuellement puis confronte ses résultats en binôme ; vérifie la cohérence géométrique (hypoténuse = plus grand côté). | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'aménagement d'un ponton d'accostage à Lambaréné et un mini-quiz d'auto-évaluation. | Mobilise le théorème de Pythagore et la double distributivité pour calculer des longueurs et exprimer une aire totale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de charpentier gabonais : dimensionner la poutre diagonale d'un pan de toit incliné de 3 m de hauteur et 4 m de portée horizontale. | Recherche par le quadrillage ou puzzle d'aires carrées (3² + 4² = 9 + 16 = 25 = 5²). Constate la relation des carrés. | Puzzle géométrique de Pythagore, équerre, calculatrice. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce le théorème direct de Pythagore, formalise la méthode de rédaction IPN, introduit la touche racine carrée √, puis enseigne la double distributivité en calcul littéral. | Note les définitions, apprend le modèle de rédaction obligatoire en 3 étapes (Données / Égalité de Pythagore / Calcul), s'exerce sur le développement double. | Cahier de cours : théorème encadré, modèle de rédaction type, formule de double distributivité. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices d'entraînement gradués : calculs d'hypoténuse, calculs d'un côté de l'angle droit, développements doubles et factorisations simples. | Travaille individuellement puis confronte ses résultats en binôme ; vérifie la cohérence géométrique (hypoténuse = plus grand côté). | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'aménagement d'un ponton d'accostage à Lambaréné et un mini-quiz d'auto-évaluation. | Mobilise le théorème de Pythagore et la double distributivité pour calculer des longueurs et exprimer une aire totale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LE THÉORÈME DE PYTHAGORE (CALCUL DE LONGUEURS)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LE THÉORÈME DE PYTHAGORE (CALCUL DE LONGUEURS)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné** (Moyen-Ogooué), un artisan menuisier fabrique l'ossature triangulaire en bois d'Iroko d'une toiture d'école.
@@ -95,7 +95,7 @@ Soit un triangle ABC **rectangle en A**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : CALCUL LITTÉRAL – DOUBLE DISTRIBUTIVITÉ ET FACTORISATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CALCUL LITTÉRAL – DOUBLE DISTRIBUTIVITÉ ET FACTORISATION
 
 ### 1. La règle de la double distributivité
 Pour tous nombres relatifs a, b, c et d :

@@ -5,7 +5,7 @@
 **Trimestre :** 1er Trimestre  
 **Palier 1 :** Calcul littéral, Géométrie dans l'espace et Puissances  
 **Semaine de l'année :** Semaine 4 (Semaine 4 du 1er Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente des photographies de masques blancs de l'Ogoulou (Pounou) et des motifs textiles de l'Ogooué-Ivindo. Pose le problème de la reproduction exacte. | Compare les deux types de reflets : pliage (miroir) versus demi-tour (rotation 180°). Émet des hypothèses sur la nature de chaque symétrie. | Photographies, papier calque, miroir plan. |
-| **2. Apprentissage systématique** | 90 min | Expose les définitions mathématiques précises, explicite le rôle du milieu (symétrie centrale) et de la médiatrice (symétrie orthogonale), dresse le tableau comparatif des conservations. | Note les définitions, réalise les tracés pas à pas dans le cahier, formalise les propriétés de conservation dans un tableau synoptique. | Règle graduée, compas, équerre, rapporteur, tableau comparatif. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de construction et des démonstrations guidées utilisant la conservation du parallélisme et des longueurs. | Construit les figures symétriques, rédige de courtes démonstrations déductives (Données / Propriété / Conclusion). | Fiche de TD niveaux 1 et 2, tracé géométrique précis au crayon fin. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation d'évaluation contextualisée (tracé d'un logo de coopérative artisanale à Lambaréné) et un mini-quiz d'auto-évaluation. | Mobilise les deux symétries pour compléter le motif, justifier des alignements et calculer des aires par conservation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente des photographies de masques blancs de l'Ogoulou (Pounou) et des motifs textiles de l'Ogooué-Ivindo. Pose le problème de la reproduction exacte. | Compare les deux types de reflets : pliage (miroir) versus demi-tour (rotation 180°). Émet des hypothèses sur la nature de chaque symétrie. | Photographies, papier calque, miroir plan. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Expose les définitions mathématiques précises, explicite le rôle du milieu (symétrie centrale) et de la médiatrice (symétrie orthogonale), dresse le tableau comparatif des conservations. | Note les définitions, réalise les tracés pas à pas dans le cahier, formalise les propriétés de conservation dans un tableau synoptique. | Règle graduée, compas, équerre, rapporteur, tableau comparatif. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de construction et des démonstrations guidées utilisant la conservation du parallélisme et des longueurs. | Construit les figures symétriques, rédige de courtes démonstrations déductives (Données / Propriété / Conclusion). | Fiche de TD niveaux 1 et 2, tracé géométrique précis au crayon fin. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'évaluation contextualisée (tracé d'un logo de coopérative artisanale à Lambaréné) et un mini-quiz d'auto-évaluation. | Mobilise les deux symétries pour compléter le motif, justifier des alignements et calculer des aires par conservation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITIONS GÉOMÉTRIQUES ET CONSTRUCTIONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITIONS GÉOMÉTRIQUES ET CONSTRUCTIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au Musée National des Arts et Traditions de Libreville, un groupe d'élèves de 4ème observe la structure géométrique d'un célèbre masque blanc *Okuyi* (masque Pounou) et d'un tissu ornemental en raphia :
@@ -86,7 +86,7 @@ Comment caractériser géométriquement ces deux transformations et comment cons
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPRIÉTÉS DE CONSERVATION ET FIGURES USUELLES
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPRIÉTÉS DE CONSERVATION ET FIGURES USUELLES
 
 ### 1. Tableau comparatif des propriétés de conservation
 Les deux symétries sont des isométries (elles conservent les dimensions), mais présentent une différence fondamentale sur l'orientation et les droites :

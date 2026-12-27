@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Thalès vectoriel, Valeurs remarquables trigonométrie, Polygones réguliers, Systèmes d'inéquations, Tronc de pyramide (Semaines 16 à 20)  
 **Semaine de l'année :** Semaine 19 (Semaine 9 du 2ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -33,10 +33,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente un choix d'abonnement téléphonique au Gabon (Airtel vs Moov) et un pot de fleur en terre cuite de forme pyramidale tronquée. | Traduit les tarifs par des expressions affines. Modélise le pot par une pyramide dont on a coupé le sommet. | Prospectus tarifaires, solide découpé, ardoise. |
-| **2. Apprentissage systématique** | 135 min | Formalise la démarche en 4 étapes de résolution de problème. Démontre le calcul du volume du tronc par V_tronc = V_total - V_sommet. | Rédige les étapes de résolution de problème sans sauter la vérification. Calcule les volumes de troncs en appliquant le rapport k. | Cahier de cours : protocole de résolution en 4 étapes, formules. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des problèmes d'âges, de partages d'héritage, de comparaison de devis et des calculs de contenance de seaux tronconiques. | Résout les équations en isolant l'inconnue. Calcule la capacité de réservoirs en litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un bac de décantation minier à Moanda et le mini-quiz PhiloPocket. | Mobilise mise en équation et volume de tronc pour optimiser le traitement du minerai. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un choix d'abonnement téléphonique au Gabon (Airtel vs Moov) et un pot de fleur en terre cuite de forme pyramidale tronquée. | Traduit les tarifs par des expressions affines. Modélise le pot par une pyramide dont on a coupé le sommet. | Prospectus tarifaires, solide découpé, ardoise. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la démarche en 4 étapes de résolution de problème. Démontre le calcul du volume du tronc par V_tronc = V_total - V_sommet. | Rédige les étapes de résolution de problème sans sauter la vérification. Calcule les volumes de troncs en appliquant le rapport k. | Cahier de cours : protocole de résolution en 4 étapes, formules. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des problèmes d'âges, de partages d'héritage, de comparaison de devis et des calculs de contenance de seaux tronconiques. | Résout les équations en isolant l'inconnue. Calcule la capacité de réservoirs en litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un bac de décantation minier à Moanda et le mini-quiz PhiloPocket. | Mobilise mise en équation et volume de tronc pour optimiser le traitement du minerai. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ALGÈBRE : MÉTHODOLOGIE DE RÉSOLUTION DE PROBLÈMES DU PREMIER DEGRÉ
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ALGÈBRE : MÉTHODOLOGIE DE RÉSOLUTION DE PROBLÈMES DU PREMIER DEGRÉ
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné**, un planteur d'agrumes vend sa récolte d'oranges au marché municipal :
@@ -81,7 +81,7 @@ La vente totale lui a rapporté **180 000 FCFA**.
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE DANS L'ESPACE : LE TRONC DE PYRAMIDE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE DANS L'ESPACE : LE TRONC DE PYRAMIDE
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Moanda**, un bac de décantation industrielle des boues de manganèse a la forme d'un **tronc de pyramide régulière à base carrée** :

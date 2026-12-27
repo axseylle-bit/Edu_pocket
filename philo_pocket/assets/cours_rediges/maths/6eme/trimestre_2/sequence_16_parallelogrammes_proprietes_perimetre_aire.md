@@ -14,7 +14,7 @@
 * **Trimestre :** 2ème Trimestre
 * **Palier :** Palier 4 (Figures planes, division, symétrie centrale et calcul fractionnaire)
 * **Semaine officielle :** Semaine 6 du 2ème Trimestre (Semaine 18 de l'année scolaire)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
+* **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
   - Matériel de tableau : règle graduée de tableau, grande équerre, compas de tableau.
@@ -54,7 +54,7 @@
 
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
-#### 🟢 SÉANCE 1 (2 HEURES / 120 MIN) : DÉFINITION, PROPRIÉTÉS ET CONSTRUCTIONS DU PARALLÉLOGRAMME
+#### 🟢 SÉANCE 1 (50 MIN) : DÉFINITION, PROPRIÉTÉS ET CONSTRUCTIONS DU PARALLÉLOGRAMME
 *Objectif spécifique :* Définir le parallélogramme, découvrir les propriétés des côtés, des angles et des diagonales, et maîtriser la construction au compas.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -66,7 +66,7 @@
 
 ---
 
-#### 🔵 SÉANCE 2 (2 HEURES / 120 MIN) : HAUTEUR, PÉRIMÈTRE ET CALCUL DE L'AIRE
+#### 🔵 SÉANCE 2 (50 MIN) : HAUTEUR, PÉRIMÈTRE ET CALCUL DE L'AIRE
 *Objectif spécifique :* Identifier et tracer la hauteur, calculer le périmètre et démontrer/appliquer la formule de l'aire (Base × Hauteur).
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
@@ -87,7 +87,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : DÉFINITION, PROPRIÉTÉS ET CONSTRUCTIONS
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DÉFINITION, PROPRIÉTÉS ET CONSTRUCTIONS
 
 ### 1. Définition du Parallélogramme
 
@@ -140,7 +140,7 @@ Pour construire le parallélogramme ABCD connaissant **AB = 6 cm**, **BC = 4 cm*
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : HAUTEUR, PÉRIMÈTRE ET CALCUL DE L'AIRE
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : HAUTEUR, PÉRIMÈTRE ET CALCUL DE L'AIRE
 
 ---
 

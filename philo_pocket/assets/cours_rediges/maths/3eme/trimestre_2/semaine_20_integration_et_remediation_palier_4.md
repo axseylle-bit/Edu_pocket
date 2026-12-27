@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 4 :** Thalès vectoriel, Valeurs remarquables trigonométrie, Polygones réguliers, Systèmes d'inéquations, Tronc de pyramide (Semaines 16 à 20)  
 **Semaine de l'année :** Semaine 20 (Semaine 10 du 2ème Trimestre / Bilan Trimestriel)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Quota horaire :** 6 heures hebdomadaires — 3 séances de cours de 50 min + 3 séances TD/BEPC de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -33,10 +33,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Diagnostic & Instructions d'examen** | 45 min | Distribue le sujet d'examen blanc BEPC du 2ème Trimestre et rappelle les critères de rigueur géométrique et algébrique. | Prend connaissance des trois parties (Algèbre, Géométrie, Problème d'intégration) et gère son temps. | Sujet imprimé, matériel complet d'examen. |
-| **2. Passation de l'épreuve sommative** | 135 min | Administre l'épreuve sommativo-certificative en conditions strictes de silence et d'autonomie. | Rédige les solutions, justifie les théorèmes cités, soigne la géométrie et encadre les résultats finaux. | Copie d'examen, instruments de géométrie, calculatrice. |
-| **3. Analyse d'erreurs & Régulation** | 120 min | Guide la correction participative avec barème IPN détaillé et anime des ateliers de consolidation par compétences ciblées. | Évalue sa copie, relève les points perdus (oublis de justification, erreurs de signe, manque d'unités) et réalise les remédiations. | Grille d'auto-diagnostic, fiches de renforcement. |
-| **4. Validation & Mini-Quiz interactif** | 60 min | Administre le mini-quiz interactif PhiloPocket pour valider le bilan du 2ème Trimestre. | Valide ses acquis et consolide son profil d'orientation avant les congés du 2ème Trimestre. | Mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Diagnostic & Instructions d'examen** | 1 séance de 50 min | Distribue le sujet d'examen blanc BEPC du 2ème Trimestre et rappelle les critères de rigueur géométrique et algébrique. | Prend connaissance des trois parties (Algèbre, Géométrie, Problème d'intégration) et gère son temps. | Sujet imprimé, matériel complet d'examen. |
+| **2. Passation de l'épreuve sommative** | 2 séances de 50 min | Administre l'épreuve sommativo-certificative en conditions strictes de silence et d'autonomie. | Rédige les solutions, justifie les théorèmes cités, soigne la géométrie et encadre les résultats finaux. | Copie d'examen, instruments de géométrie, calculatrice. |
+| **3. Analyse d'erreurs & Régulation** | 2 séances de 50 min | Guide la correction participative avec barème IPN détaillé et anime des ateliers de consolidation par compétences ciblées. | Évalue sa copie, relève les points perdus (oublis de justification, erreurs de signe, manque d'unités) et réalise les remédiations. | Grille d'auto-diagnostic, fiches de renforcement. |
+| **4. Validation & Mini-Quiz interactif** | 1 séance de 50 min | Administre le mini-quiz interactif PhiloPocket pour valider le bilan du 2ème Trimestre. | Valide ses acquis et consolide son profil d'orientation avant les congés du 2ème Trimestre. | Mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉVALUATION SOMMATIVE DU 2ÈME TRIMESTRE (BEPC BLANC)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉVALUATION SOMMATIVE DU 2ÈME TRIMESTRE (BEPC BLANC)
 
 ### 1. Sujet officiel du Grand Devoir Trimestriel (Noté sur 20)
 
@@ -103,7 +103,7 @@ Pour accueillir des avions gros-porteurs et sécuriser les pistes, l'Agence Nati
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : BARÈME OFFICIEL, CORRECTION ET BILAN
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : BARÈME OFFICIEL, CORRECTION ET BILAN
 
 ### 1. Barème synthétique officiel IPN
 - **Critère C1 (Pertinence des outils mathématiques) :** 8 points

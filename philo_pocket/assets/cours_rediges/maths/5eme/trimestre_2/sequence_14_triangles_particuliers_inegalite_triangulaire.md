@@ -4,7 +4,7 @@
 **Classe :** Cinquième (5ème) – Collège  
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Géométrie du plan, Nombres entiers et Fractions  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -37,7 +37,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : L'INÉGALITÉ TRIANGULAIRE ET LE TEST DE CONSTRUCTIBILITÉ
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : L'INÉGALITÉ TRIANGULAIRE ET LE TEST DE CONSTRUCTIBILITÉ
 
 ### 1. Le théorème fondamental de l'inégalité triangulaire
 Dans un triangle, la ligne droite est toujours le plus court chemin entre deux points. Par conséquent :
@@ -84,7 +84,7 @@ Comme MP = MN + NP (8 = 3 + 5), le point N est situé sur le segment [MP] et les
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : CONSTRUCTIONS ET PROPRIÉTÉS DES TRIANGLES PARTICULIERS
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : CONSTRUCTIONS ET PROPRIÉTÉS DES TRIANGLES PARTICULIERS
 
 ### 1. Protocole de construction d'un triangle au compas
 Pour construire un triangle ABC connaissant AB = 6 cm, AC = 5 cm et BC = 4 cm :

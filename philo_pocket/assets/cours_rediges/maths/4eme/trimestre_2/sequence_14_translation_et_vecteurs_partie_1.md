@@ -5,7 +5,7 @@
 **Trimestre :** 2ème Trimestre  
 **Palier 3 :** Triangle rectangle, Arithmétique, Thalès, Trigonométrie, Équations et Translation (Semaines 13 à 17)  
 **Semaine de l'année :** Semaine 16 (Semaine 4 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Quota horaire :** 4 heures hebdomadaires — 2 séances de cours de 50 min + 2 séances TD/remédiation de 50 min (norme APC IPN 2026–2027)  
 **Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
@@ -28,10 +28,10 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le mouvement d'un wagonnet minier sur les rails rectilignes de Moanda ou d'une pirogue glissant sur l'eau calme d'Omboué sans tourner ni pivoter. | Décrit le déplacement : tous les points bougent de la même distance, dans la même direction et le même sens. Découvre la translation. | Papier calque, ardoise, règles parallèles. |
-| **2. Apprentissage systématique** | 90 min | Définit formellement la translation par le parallélogramme, introduit le vecteur fléché, explicite les 3 composantes (direction, sens, norme), dresse le tableau des conservations. | Note les définitions, apprend à construire l'image d'un point au compas (4ème sommet d'un parallélogramme), mémorise le vocabulaire vectoriel. | Cahier de cours : règles fondamentales encadrées, constructions types codées. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de tracé d'images de figures complexes (triangles, cercles) et des démonstrations utilisant le parallélogramme. | Trace les figures avec précision au compas, justifie des égalités de longueurs et des parallélismes par conservation. | Fiche de TD niveaux 1 et 2, compas et règle graduée. |
-| **4. Évaluation / Intégration** | 40 min | Propose un problème de motif de pagne traditionnel à Franceville et un mini-quiz d'auto-évaluation. | Mobilise la translation pour reconstituer une frise et calculer l'aire totale couverte par conservation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le mouvement d'un wagonnet minier sur les rails rectilignes de Moanda ou d'une pirogue glissant sur l'eau calme d'Omboué sans tourner ni pivoter. | Décrit le déplacement : tous les points bougent de la même distance, dans la même direction et le même sens. Découvre la translation. | Papier calque, ardoise, règles parallèles. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Définit formellement la translation par le parallélogramme, introduit le vecteur fléché, explicite les 3 composantes (direction, sens, norme), dresse le tableau des conservations. | Note les définitions, apprend à construire l'image d'un point au compas (4ème sommet d'un parallélogramme), mémorise le vocabulaire vectoriel. | Cahier de cours : règles fondamentales encadrées, constructions types codées. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de tracé d'images de figures complexes (triangles, cercles) et des démonstrations utilisant le parallélogramme. | Trace les figures avec précision au compas, justifie des égalités de longueurs et des parallélismes par conservation. | Fiche de TD niveaux 1 et 2, compas et règle graduée. |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de motif de pagne traditionnel à Franceville et un mini-quiz d'auto-évaluation. | Mobilise la translation pour reconstituer une frise et calculer l'aire totale couverte par conservation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : LA TRANSLATION (GLISSEMENT ET PARALLÉLOGRAMME)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LA TRANSLATION (GLISSEMENT ET PARALLÉLOGRAMME)
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur le site d'extraction de manganèse de **Moanda**, un chariot de minerai se déplace sur un rail rectiligne horizontal d'un point A vers un point B distant de 5 mètres :
@@ -88,7 +88,7 @@ Pour construire le point M' image de M par la translation qui transforme A en B 
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : VECTEURS ET PROPRIÉTÉS DE CONSERVATION
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : VECTEURS ET PROPRIÉTÉS DE CONSERVATION
 
 ### 1. Introduction à la notion de vecteur
 - La translation qui transforme A en B est représentée par une flèche allant de A vers B, appelée **vecteur AB** (noté avec une flèche au-dessus des lettres AB).
