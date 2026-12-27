@@ -13,7 +13,8 @@ import '../../screens/auth/role_selection_screen.dart';
 import '../../screens/auth/profile_setup_screen.dart';
 import '../../screens/auth/progression_setup_screen.dart';
 import '../../screens/auth/subscription_choice_screen.dart';
-import '../../modules/contributors/contributors_home_screen.dart';
+import '../../modules/contributors/contributors_home_screen.dart'
+    deferred as contributors_lib;
 import '../../modules/role_applications/pending_approval_screen.dart';
 import '../../modules/role_applications/role_application_form_screen.dart';
 import '../../modules/role_applications/team_access_hub_screen.dart';
@@ -30,15 +31,19 @@ import '../../screens/cours/philo_pocket_screen.dart';
 import '../../screens/dashboard/parent_dashboard_screen.dart';
 import '../../screens/cours/cours_screen.dart';
 import '../../screens/cours/course_viewer_screen.dart';
-import '../../screens/cours/myth_3d_viewer_screen.dart';
-import '../../screens/cours/myths_3d_hub_screen.dart';
+import '../../screens/cours/myth_3d_viewer_screen.dart'
+    deferred as myth_viewer_lib;
+import '../../screens/cours/myths_3d_hub_screen.dart'
+    deferred as myths_hub_lib;
 import '../../screens/quiz/quiz_screen.dart';
 import '../../screens/quiz/advanced_qcm_screen.dart';
 import '../../screens/revision/flashcards_screen.dart';
 import '../../screens/td/td_screen.dart';
 import '../../screens/tp/tp_screen.dart';
-import '../../screens/tp/philo_projects_screen.dart';
-import '../../screens/tp/philo_project_detail_screen.dart';
+import '../../screens/tp/philo_projects_screen.dart'
+    deferred as philo_projects_lib;
+import '../../screens/tp/philo_project_detail_screen.dart'
+    deferred as philo_project_detail_lib;
 import '../../screens/citations/citations_screen.dart';
 import '../../screens/parent/parent_platform_showcase_screen.dart';
 import '../../screens/parent/rapport_detaille_screen.dart';
@@ -48,20 +53,27 @@ import '../../screens/onboarding/general_intro_screen.dart';
 import '../../screens/foyer/foyer_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
 import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
-import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
+import '../../modules/teacher_contributions/editorial_moderation_screen.dart'
+    deferred as editorial_lib;
 import '../../screens/dashboard/orientation_screen.dart';
-import '../../modules/bac_blanc/bac_blanc_hub_screen.dart';
+import '../../modules/bac_blanc/bac_blanc_hub_screen.dart'
+    deferred as bac_blanc_lib;
 import '../../modules/scientists_chat/scientist_chat_screen.dart';
 import '../../modules/scientists_chat/scientist_persona.dart';
 import '../../modules/scientists_chat/scientists_catalog.dart';
 import '../../modules/scientists_chat/scientists_hub_screen.dart';
-import '../../modules/history_stories/history_stories_hub_screen.dart';
-import '../../modules/history_stories/history_story_detail_screen.dart';
+import '../../modules/history_stories/history_stories_hub_screen.dart'
+    deferred as history_hub_lib;
+import '../../modules/history_stories/history_story_detail_screen.dart'
+    deferred as history_detail_lib;
 import '../../modules/history_stories/history_story_model.dart';
-import '../../modules/interactive_labs/interactive_labs_hub_screen.dart';
-import '../../modules/interactive_labs/interactive_lab_detail_screen.dart';
+import '../../modules/interactive_labs/interactive_labs_hub_screen.dart'
+    deferred as labs_hub_lib;
+import '../../modules/interactive_labs/interactive_lab_detail_screen.dart'
+    deferred as labs_detail_lib;
 import '../../modules/interactive_labs/interactive_lab_model.dart';
-import '../../screens/revision/rituel_du_soir_screen.dart';
+import '../../screens/revision/rituel_du_soir_screen.dart'
+    deferred as rituel_lib;
 
 const Set<String> _publicRoutes = {
   '/',
@@ -297,9 +309,13 @@ final GoRouter appRouter = GoRouter(
   routes: [
     GoRoute(
       path: '/bac-blanc',
-      builder: (context, state) => const TeacherValidatedAccessGate(
+      builder: (context, state) => TeacherValidatedAccessGate(
         featureTitle: 'Bac Blanc National',
-        child: BacBlancHubScreen(),
+        child: _DeferredRouteLoader(
+          loadLibrary: bac_blanc_lib.loadLibrary,
+          label: 'Bac Blanc National',
+          builder: () => bac_blanc_lib.BacBlancHubScreen(),
+        ),
       ),
     ),
     GoRoute(
@@ -356,9 +372,14 @@ final GoRouter appRouter = GoRouter(
             ? HistoryPeriod.fromDbKey(rawPeriod)
             : null;
         final level = state.uri.queryParameters['level'];
-        return HistoryStoriesHubScreen(
-          initialPeriod: period,
-          initialLevel: (level != null && level.trim().isNotEmpty) ? level : null,
+        return _DeferredRouteLoader(
+          loadLibrary: history_hub_lib.loadLibrary,
+          label: 'Voyages dans l’Histoire',
+          builder: () => history_hub_lib.HistoryStoriesHubScreen(
+            initialPeriod: period,
+            initialLevel:
+                (level != null && level.trim().isNotEmpty) ? level : null,
+          ),
         );
       },
     ),
@@ -366,7 +387,11 @@ final GoRouter appRouter = GoRouter(
       path: '/voyages-histoire/:slug',
       builder: (context, state) {
         final slug = state.pathParameters['slug'] ?? '';
-        return HistoryStoryDetailScreen(slug: slug);
+        return _DeferredRouteLoader(
+          loadLibrary: history_detail_lib.loadLibrary,
+          label: 'Récit historique',
+          builder: () => history_detail_lib.HistoryStoryDetailScreen(slug: slug),
+        );
       },
     ),
     GoRoute(
@@ -377,10 +402,15 @@ final GoRouter appRouter = GoRouter(
             ? LabSubject.fromDbKey(rawSubject)
             : null;
         final classId = state.uri.queryParameters['classId'];
-        return InteractiveLabsHubScreen(
-          initialSubject: subject,
-          initialClassId:
-              (classId != null && classId.trim().isNotEmpty) ? classId : null,
+        return _DeferredRouteLoader(
+          loadLibrary: labs_hub_lib.loadLibrary,
+          label: 'Laboratoires interactifs',
+          builder: () => labs_hub_lib.InteractiveLabsHubScreen(
+            initialSubject: subject,
+            initialClassId: (classId != null && classId.trim().isNotEmpty)
+                ? classId
+                : null,
+          ),
         );
       },
     ),
@@ -388,15 +418,23 @@ final GoRouter appRouter = GoRouter(
       path: '/tp-sciences/:id',
       builder: (context, state) {
         final id = state.pathParameters['id'] ?? '';
-        return InteractiveLabDetailScreen(labId: id);
+        return _DeferredRouteLoader(
+          loadLibrary: labs_detail_lib.loadLibrary,
+          label: 'Laboratoire interactif',
+          builder: () => labs_detail_lib.InteractiveLabDetailScreen(labId: id),
+        );
       },
     ),
     GoRoute(
       path: '/rituel-du-soir',
-      builder: (context, state) => const TeacherValidatedAccessGate(
+      builder: (context, state) => TeacherValidatedAccessGate(
         featureTitle: 'Rituel du soir — Philosophie',
         discipline: 'philo',
-        child: RituelDuSoirScreen(),
+        child: _DeferredRouteLoader(
+          loadLibrary: rituel_lib.loadLibrary,
+          label: 'Rituel du soir',
+          builder: () => rituel_lib.RituelDuSoirScreen(),
+        ),
       ),
     ),
     GoRoute(
@@ -468,9 +506,13 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/contributeurs',
-      builder: (context, state) => ContributorsHomeScreen(
-        forceIpSupervision:
-            state.uri.queryParameters['view'] == 'ip-supervision',
+      builder: (context, state) => _DeferredRouteLoader(
+        loadLibrary: contributors_lib.loadLibrary,
+        label: 'Espace DPF & Contributeurs',
+        builder: () => contributors_lib.ContributorsHomeScreen(
+          forceIpSupervision:
+              state.uri.queryParameters['view'] == 'ip-supervision',
+        ),
       ),
     ),
     GoRoute(
@@ -483,7 +525,11 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/editorial-queue',
-      builder: (context, state) => const EditorialModerationScreen(),
+      builder: (context, state) => _DeferredRouteLoader(
+        loadLibrary: editorial_lib.loadLibrary,
+        label: 'File de relecture éditoriale',
+        builder: () => editorial_lib.EditorialModerationScreen(),
+      ),
     ),
     GoRoute(
       path: '/profile-setup',
@@ -614,14 +660,21 @@ final GoRouter appRouter = GoRouter(
             featureTitle: 'Théâtre des Mythes 3D',
             description:
                 'Les animations immersives des grands mythes philosophiques en 3D sont réservées à la formule Aristote (Confort).',
-            child: Myth3DViewerScreen(notion: notion, mythId: mythId),
+            child: _DeferredRouteLoader(
+              loadLibrary: myth_viewer_lib.loadLibrary,
+              label: 'Théâtre des Mythes 3D',
+              builder: () => myth_viewer_lib.Myth3DViewerScreen(
+                notion: notion,
+                mythId: mythId,
+              ),
+            ),
           ),
         );
       },
     ),
     GoRoute(
       path: '/myths-3d',
-      builder: (context, state) => const TeacherValidatedAccessGate(
+      builder: (context, state) => TeacherValidatedAccessGate(
         featureTitle: 'Théâtre des Mythes 3D',
         discipline: 'philo',
         child: TierAccessGate(
@@ -629,13 +682,17 @@ final GoRouter appRouter = GoRouter(
           featureTitle: 'Théâtre des Mythes 3D',
           description:
               'Le catalogue complet des mythes philosophiques interactifs en 3D est réservé à la formule Aristote (Confort).',
-          child: Myths3DHubScreen(),
+          child: _DeferredRouteLoader(
+            loadLibrary: myths_hub_lib.loadLibrary,
+            label: 'Théâtre des Mythes 3D',
+            builder: () => myths_hub_lib.Myths3DHubScreen(),
+          ),
         ),
       ),
     ),
     GoRoute(
       path: '/projets-philo',
-      builder: (context, state) => const TeacherValidatedAccessGate(
+      builder: (context, state) => TeacherValidatedAccessGate(
         featureTitle: 'Labo Philo-Sciences',
         discipline: 'philo',
         child: TierAccessGate(
@@ -643,7 +700,11 @@ final GoRouter appRouter = GoRouter(
           featureTitle: 'Labo Philo-Sciences',
           description:
               'Les TP maquettes et ateliers pratiques de Terminale sont réservés à la formule Aristote (Confort).',
-          child: PhiloProjectsScreen(),
+          child: _DeferredRouteLoader(
+            loadLibrary: philo_projects_lib.loadLibrary,
+            label: 'Labo Philo-Sciences',
+            builder: () => philo_projects_lib.PhiloProjectsScreen(),
+          ),
         ),
       ),
     ),
@@ -659,7 +720,13 @@ final GoRouter appRouter = GoRouter(
             featureTitle: 'Labo Philo-Sciences',
             description:
                 'Les fiches détaillées et maquettes 3D des TP sont réservées à la formule Aristote (Confort).',
-            child: PhiloProjectDetailScreen(projectId: projectId),
+            child: _DeferredRouteLoader(
+              loadLibrary: philo_project_detail_lib.loadLibrary,
+              label: 'Labo Philo-Sciences',
+              builder: () => philo_project_detail_lib.PhiloProjectDetailScreen(
+                projectId: projectId,
+              ),
+            ),
           ),
         );
       },
@@ -865,6 +932,77 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
+
+/// Charge à la volée (lazy-loading `deferred as`) un module volumineux afin
+/// d'alléger le bundle initial `main.dart.js` sur mobile.
+class _DeferredRouteLoader extends StatefulWidget {
+  final Future<void> Function() loadLibrary;
+  final Widget Function() builder;
+  final String label;
+
+  const _DeferredRouteLoader({
+    required this.loadLibrary,
+    required this.builder,
+    required this.label,
+  });
+
+  @override
+  State<_DeferredRouteLoader> createState() => _DeferredRouteLoaderState();
+}
+
+class _DeferredRouteLoaderState extends State<_DeferredRouteLoader> {
+  late Future<void> _loadFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFuture = widget.loadLibrary();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _loadFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.done &&
+            !snapshot.hasError) {
+          return widget.builder();
+        }
+        if (snapshot.hasError) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.error_outline_rounded,
+                        size: 48, color: Colors.red),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Impossible de charger ${widget.label} : ${snapshot.error}',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () => setState(() {
+                        _loadFuture = widget.loadLibrary();
+                      }),
+                      child: const Text('Réessayer'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+        return const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        );
+      },
+    );
+  }
+}
 
 /// Charge à la volée (lazy-loading `deferred as`) la sous-application modulaire
 /// **Formation Continue (IP)** sans alourdir le bundle principal EduPocket.
