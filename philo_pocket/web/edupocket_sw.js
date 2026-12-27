@@ -9,7 +9,7 @@
 //   Cache-First + mise à jour en arrière-plan (Stale-While-Revalidate).
 // - Requêtes API externes (Supabase, IA, etc.) ou non-GET : jamais interceptées.
 
-const CACHE_NAME = 'edupocket-offline-v10';
+const CACHE_NAME = 'edupocket-offline-v11';
 
 // Shell léger uniquement : on ne pré-charge PAS main.dart.js ici pour éviter un double
 // téléchargement pendant l'ouverture initiale de la page d'accueil.
@@ -86,6 +86,7 @@ async function clearCompiledCodeCache() {
         const pathname = new URL(req.url).pathname;
         if (
           isCodeBundleAsset(pathname) ||
+          pathname.endsWith('.md') ||
           pathname.endsWith('/flutter_bootstrap.js') ||
           pathname.endsWith('/index.html') ||
           pathname === '/'
@@ -143,7 +144,8 @@ function isNetworkFirstAsset(pathname) {
     pathname.endsWith('/index.html') ||
     pathname.endsWith('/flutter_bootstrap.js') ||
     pathname.endsWith('/version.json') ||
-    pathname.endsWith('/manifest.json')
+    pathname.endsWith('/manifest.json') ||
+    pathname.endsWith('.md')
   );
 }
 

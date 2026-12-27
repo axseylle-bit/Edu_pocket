@@ -122,11 +122,11 @@ Angles : mes $\widehat{ABC} = 60^\circ$, l'angle A'B'C', cos(BÂC) et mes P^ = 1
 
 Racines carrées : $\sqrt{a}$, √(16 + 9) = 5, √(a / b) = √a / √b et sin 60° = √3/2.
 
-Vecteurs : vecteurs AB et AC, vecteurs u(3 ; -2) et v(-6 ; 4), vecteur(OM') = -3 × vecteur(OM).
+Vecteurs : Vecteur u, vecteurs AB et AC, vecteurs u(3 ; -2) et v(-6 ; 4), vecteur(OM') = -3 × vecteur(OM), AB(xB - xA ; yB - yA), le vecteur AB = 2 u, vecteur nul 0.
 
 Quotients : AM/AB = AN/AC, $\frac{a}{b} = 3/4$, √12 / √3 (programme 2026/2027, IPN/IGS, note 20/20 pts).
 
-Indices : S_O, S_(d), $t_{\overrightarrow{AB}}$, x_A, (d1) // (d2), A1B1 = 6 cm (Critère C1).
+Indices : S_O, S_(d), $t_{\overrightarrow{AB}}$, x_A, |xB - xA|, (d1) // (d2), A1B1 = 6 cm, n1, np, xp (Critère C1).
 ''';
 
       await tester.pumpWidget(
@@ -146,12 +146,12 @@ Indices : S_O, S_(d), $t_{\overrightarrow{AB}}$, x_A, (d1) // (d2), A1B1 = 6 cm 
       expect(find.byType(MathAngleWidget), findsNWidgets(4));
       // Racines carrées (a, 16+9, a/b, √a et √b dans fraction, √3 dans fraction, √12 et √3 dans fraction)
       expect(find.byType(MathSqrtWidget), findsNWidgets(8));
-      // Vecteurs (AB, AC, u, v, OM', OM, + AB dans t_AB)
-      expect(find.byType(MathVectorWidget), findsNWidgets(7));
+      // Vecteurs (u, AB, AC, u, v, OM', OM, AB coords, AB, u, 0, + AB dans t_AB)
+      expect(find.byType(MathVectorWidget), findsNWidgets(12));
       // Quotients (a/b sous radical, √a/√b, √3/2, AM/AB, AN/AC, a/b, 3/4, √12/√3)
       expect(find.byType(MathFractionWidget), findsNWidgets(8));
-      // Indices (S_O, S_(d), t_AB, x_A, d1, d2, A1, B1)
-      expect(find.byType(MathSubscriptWidget), findsNWidgets(8));
+      // Indices (xB, xA, yB, yA dans AB(...) + S_O, S_(d), t_AB, x_A, xB, xA, d1, d2, A1, B1, n1, np, xp)
+      expect(find.byType(MathSubscriptWidget), findsNWidgets(17));
       // Zéro faux positif sur dates, sigles, barèmes et critères C1
       expect(find.textContaining('2026/2027'), findsOneWidget);
       expect(find.textContaining('IPN/IGS'), findsOneWidget);

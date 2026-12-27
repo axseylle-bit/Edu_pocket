@@ -161,28 +161,58 @@ String _tokenizeVectors(String input) {
     (m) => '${_kOpenToken}vec:${m.group(1)!}$_kCloseToken',
   );
 
-  // b) "vecteurs AB et AC" (les deux vecteurs à 2 majuscules)
+  // b) "vecteur nul 0" -> "vecteur nul ⟦vec:0⟧"
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteurs\s+)([A-Z]{2}\x27?)(\s+et\s+)([A-Z]{2}\x27?)\b'),
-    (m) =>
-        '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken${m.group(3)}${_kOpenToken}vec:${m.group(4)!}$_kCloseToken',
+    RegExp(r'\b(vecteur\s+nul\s+)0\b', caseSensitive: false),
+    (m) => '${m.group(1)}${_kOpenToken}vec:0$_kCloseToken',
   );
 
-  // c) "vecteurs u(3 ; -2) et v(-6 ; 4)" ou "vecteurs u et v"
+  // c) "vecteurs AB et AC" (insensible à la casse sur "vecteurs")
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteurs\s+)([uvw])(\([^)]*\))?(\s+et\s+)([uvw])(\([^)]*\))?\b'),
+    RegExp(r'\b(vecteurs\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?(\s+et\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?\b',
+        caseSensitive: false),
+    (m) =>
+        '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:${m.group(3)!}$_kCloseToken${m.group(4) ?? ''}${m.group(5)}${m.group(6) ?? ''}${_kOpenToken}vec:${m.group(7)!}$_kCloseToken${m.group(8) ?? ''}',
+  );
+
+  // d) "vecteurs u(3 ; -2) et v(-6 ; 4)" ou "vecteurs u et v"
+  s = s.replaceAllMapped(
+    RegExp(
+      r'\b(vecteurs\s+)([uvw])(\([^)]*\))?(\s+et\s+)([uvw])(\([^)]*\))?\b',
+      caseSensitive: false,
+    ),
     (m) =>
         '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken${m.group(3) ?? ''}${m.group(4)}${_kOpenToken}vec:${m.group(5)!}$_kCloseToken${m.group(6) ?? ''}',
   );
 
-  // d) "vecteur AB", "vecteur OM'", "vecteur u"
+  // e) "vecteur AB = 2 u", "vecteur AE = 3 × AB", "vecteur OM = (3/4) OA"
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteurs?\s+)([A-Z]{2}\x27?)\b'),
+    RegExp(
+      r'\b(vecteurs?\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?(\s*=\s*(?:-?\d+(?:,\d+)?|\([^)]+\))\s*(?:×\s*)?)([A-Z]{2}\x27?|[uvw])\b',
+      caseSensitive: false,
+    ),
+    (m) =>
+        '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:${m.group(3)!}$_kCloseToken${m.group(4) ?? ''}${m.group(5)}${_kOpenToken}vec:${m.group(6)!}$_kCloseToken',
+  );
+
+  // f) "vecteur AB", "Vecteur OM'", "le vecteur **AB", "vecteur déplacement AB"
+  s = s.replaceAllMapped(
+    RegExp(r'\b(vecteurs?(?:\s+déplacement)?\s+)(\*\*)?([A-Z]{2}\x27?)\b',
+        caseSensitive: false),
+    (m) =>
+        '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:${m.group(3)!}$_kCloseToken',
+  );
+
+  // g) "Vecteur u", "vecteur v", "vecteur w" (insensible à la casse sur "vecteur")
+  s = s.replaceAllMapped(
+    RegExp(r'\b(vecteur\s+)([uvw])\b(?![a-z])', caseSensitive: false),
     (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
   );
+
+  // h) Coordonnées de vecteur à 2 majuscules : AB(xB - xA ; yB - yA), AB(-4 ; 7)
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteur\s+)([uvw])\b(?![a-z])'),
-    (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
+    RegExp(r'(?<![A-Za-z0-9⟦])([A-Z]{2}\x27?)(?=\s*\([^()]*;[^()]*\))'),
+    (m) => '${_kOpenToken}vec:${m.group(1)!}$_kCloseToken',
   );
 
   return s;
@@ -203,17 +233,29 @@ String _tokenizeSubscripts(String input) {
     (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
   );
 
-  // c) Points indicés collés (A1B1 -> A₁B₁, A2B2 -> A₂B₂)
+  // c) Coordonnées / abscisses / ordonnées collées sans underscore :
+  //    xA, xB, yA, yB, xM, yM, xK, yK, xN, yN, yB2, xM'
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9⟦])([xy])([A-Z][0-9\x27]?)(?![A-Za-z0-9⟧])'),
+    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+  );
+
+  // d) Points indicés collés (A1B1 -> A₁B₁, A2B2 -> A₂B₂)
   s = s.replaceAllMapped(
     RegExp(r'(?<![A-Za-z0-9⟦])([A-Z])([1-4])([A-Z])([1-4])(?![A-Za-z0-9⟧])'),
     (m) =>
         '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken${_kOpenToken}sub:${m.group(3)!}$_kPairSep${m.group(4)!}$_kCloseToken',
   );
 
-  // d) Droites, triangles, longueurs et rapports indicés collés :
-  //    d1, d2, T1, T2, T3, T4, L1, L2, k1, k2 (sans toucher à C1..C4 critères)
+  // e) Statistiques, droites, triangles, volumes, aires et points indicés collés :
+  //    x1..x4, xp, n1..n4, np, d1, d2, T1..T4, L1, L2, k1, k2, V1, V2, S1, S2, P1, P2, A1, B2
+  //    (sans toucher à C1..C4 critères)
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9⟦])([dTLkxyu])([0-4])(?![A-Za-z0-9⟧])'),
+    RegExp(r'(?<![A-Za-z0-9⟦])([dTLkxyunVSPAOBRh])([0-4])(?![A-Za-z0-9⟧])'),
+    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+  );
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9⟦])([xn])(p)(?![A-Za-z0-9⟧])'),
     (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
   );
 
