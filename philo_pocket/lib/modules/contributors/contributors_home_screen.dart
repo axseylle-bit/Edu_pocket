@@ -451,7 +451,19 @@ class _ContributorsHomeScreenState
                             ),
                             subtitle: Text(
                               _directedPole != null
-                                  ? '${_directedPole!['label']} · $_activeInPole / ${_directedPole!['max_contributors']} contributeurs actifs'
+                                  ? () {
+                                      final annexed = isDpfPrincipal
+                                          ? StudentState.annexedPoleLabelFor(
+                                              _directedPole!['pole_key']
+                                                  ?.toString(),
+                                            )
+                                          : null;
+                                      final base =
+                                          '${_directedPole!['label']} · $_activeInPole / ${_directedPole!['max_contributors']} contributeurs actifs';
+                                      return annexed != null
+                                          ? '$base\nPôle annexé : $annexed'
+                                          : base;
+                                    }()
                                   : 'Supervision globale des pôles DPF (Super Admin)',
                             ),
                             trailing:

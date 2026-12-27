@@ -328,12 +328,12 @@ class StudentState {
     },
   };
 
-  /// Pôles transversaux où une discipline générale est également enseignée
-  /// (ex. Mathématiques en Sciences, en Économie/SHS et en Technique & Pro ;
-  /// Français/Langues/Philo/PC/SVT/HG/Éco/EPS en Technique & Pro).
+  /// Pôles transversaux et pôles annexés accessibles au DPF :
+  /// - Pôle Sciences → annexe le Pôle Économique (`economie`) + Technique & Pro.
+  /// - Pôle Littérature & Langues → annexe le Pôle Sport, Art & Culture (`arts_sport`) + Technique & Pro.
   static const Map<String, Set<String>> _crossPoleAccessForDpfPole = {
     'science': {'technique_pro', 'economie'},
-    'litterature': {'technique_pro'},
+    'litterature': {'technique_pro', 'arts_sport'},
     'economie': {'technique_pro'},
     'arts_sport': {'technique_pro'},
     'philo': {'technique_pro'},
@@ -345,6 +345,18 @@ class StudentState {
       'philo',
     },
   };
+
+  /// Retourne le libellé du pôle annexé rattaché à un pôle DPF Principal, s'il existe.
+  static String? annexedPoleLabelFor(String? poleKey) {
+    final p = (poleKey ?? '').trim().toLowerCase();
+    if (p == 'science' || p == 'sciences') {
+      return 'Pôle Économique (SES & Éco-Gestion)';
+    }
+    if (p == 'litterature' || p == 'lettres' || p == 'lettres_langues') {
+      return 'Pôle Sport, Art & Culture';
+    }
+    return null;
+  }
 
   static String _canonicalDisciplineKey(String raw) {
     final s = raw.trim().toLowerCase();
