@@ -66,6 +66,10 @@ flutter:
     - assets/ipn/
     - assets/ipn/philosophie/
     - assets/ipn/maths/
+    - assets/ipn/maths/fiches_apc/6eme/
+    - assets/ipn/maths/fiches_apc/5eme/
+    - assets/ipn/maths/fiches_apc/4eme/
+    - assets/ipn/maths/fiches_apc/3eme/
     - assets/ipn/physique_chimie/
     - assets/ipn/svt/
     - assets/ipn/ses/
