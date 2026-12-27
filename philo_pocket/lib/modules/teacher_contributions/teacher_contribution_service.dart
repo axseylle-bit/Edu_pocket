@@ -66,6 +66,29 @@ class TeacherContributionService {
     }
   }
 
+  /// Récupère toutes les productions personnelles de l'enseignant / DPF connecté
+  /// (brouillons, en relecture, publiées ou à reprendre), triées de la plus récente
+  /// à la plus ancienne.
+  Future<List<TeacherContribution>> fetchMyContributions() async {
+    final user = currentUser;
+    if (user == null) return const [];
+
+    try {
+      final rows = await _client
+          .from('cours_soumis_enseignants')
+          .select()
+          .eq('enseignant_id', user.id)
+          .order('mis_a_jour_le', ascending: false);
+
+      return (rows as List)
+          .map((e) => TeacherContribution.fromMap(Map<String, dynamic>.from(e)))
+          .toList();
+    } catch (e) {
+      debugPrint('Lecture mes productions indisponible: $e');
+      rethrow;
+    }
+  }
+
   /// Enregistre un brouillon, soumet en relecture ou publie directement (Admin).
   Future<TeacherContribution> saveOrSubmitContribution({
     required TeacherContribution contribution,

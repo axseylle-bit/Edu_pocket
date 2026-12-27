@@ -7,6 +7,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import 'contributor_chapter_service.dart';
+import 'dpf_productions_screen.dart';
 import 'dpf_team_screen.dart';
 import 'ip_dpf_intervention_service.dart';
 
@@ -583,6 +584,56 @@ class _ContributorsHomeScreenState
                                 Icons.arrow_forward_ios_rounded,
                                 size: 15),
                             onTap: () => context.push('/editorial-queue'),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: const BorderSide(color: AppColors.border),
+                          ),
+                          child: ListTile(
+                            leading: const CircleAvatar(
+                              backgroundColor: Color(0xFF0F3D2E),
+                              child: Icon(Icons.folder_special_rounded,
+                                  color: Colors.white),
+                            ),
+                            title: const Text(
+                              'Mes productions',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            subtitle: const Text(
+                              'Conserver, classer et reprendre vos propres brouillons et apports publiés.',
+                            ),
+                            trailing: const Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 15),
+                            onTap: () {
+                              final poleKey = _directedPole?['pole_key']
+                                      ?.toString()
+                                      .trim()
+                                      .toLowerCase() ??
+                                  _membership?['pole_key']
+                                      ?.toString()
+                                      .trim()
+                                      .toLowerCase() ??
+                                  resolvePoleKeyForDiscipline(
+                                      studentState.teacherDiscipline);
+                              final rawDisc = studentState.teacherDiscipline
+                                  .trim()
+                                  .toLowerCase();
+                              final dpfDisc = rawDisc.isNotEmpty &&
+                                      rawDisc != 'philosophie'
+                                  ? rawDisc
+                                  : (poleKey.isNotEmpty ? poleKey : 'philo');
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => DpfProductionsScreen(
+                                    disciplineCode: dpfDisc,
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                         ),
                         if (!_dpfChapterAssignments.any(
