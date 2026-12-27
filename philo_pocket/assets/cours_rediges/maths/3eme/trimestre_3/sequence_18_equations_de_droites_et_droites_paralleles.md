@@ -1,274 +1,50 @@
-# SÉQUENCE 18 : ÉQUATIONS DE DROITES RÉDUITES ET CONDITIONS DE PARALLÉLISME
-
-**Discipline :** Mathématiques  
-**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
-**Trimestre :** 3ème Trimestre  
-**Palier 5 :** Coordonnées de vecteurs, Fonctions affines, Équations de droites, Systèmes d'équations et Cônes de révolution (Semaines 21 à 25)  
-**Semaine de l'année :** Semaine 22 (Semaine 2 du 3ème Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
-**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
+# EQUATIONS DE DROITES ET DROITES PARALLELES
+**Classe : 3ème · Trimestre 3 · Palier 5 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
 
 ---
+## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
+
+## FICHE DE LEÇON 33.1 : Équations de droite (A & B) : équation cartésienne, réduite et positions relatives
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 5 :** À la fin du palier 5, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les coordonnées d'un vecteur (milieu, distance, colinéarité xy'−x'y = 0, orthogonalité xx'+yy' = 0), les équations de droites (ax+by+c = 0 et y = mx+p, parallélisme et perpendicularité), la tangente d'un angle aigu, les applications affines f(x) = ax+b, le cône de révolution et les systèmes d'équations dans ℝ × ℝ.
+- **Séquence :** Séquences 35 & 37 : Équations de droite dans un repère.
+- **Objectifs spécifiques :** • Déterminer une équation cartésienne (ax + by + c = 0) ou réduite (y = mx + p) d'une droite passant par deux points A et B. • Caractériser deux droites parallèles (m = m') ou perpendiculaires (m × m' = −1).
+- **Termes nouveaux :** Équation cartésienne, équation réduite, coefficient directeur m, ordonnée à l'origine p, vecteur directeur (−b ; a).
+- **Matériel pédagogique :** Repère quadrillé, règle.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle la condition de colinéarité $\vec{AM}$ et $\vec{AB}$. | xy' − x'y = 0. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous déterminons l'équation d'une droite et nous prouvons le parallélisme ou la perpendicularité de deux droites — cœur de l'Exercice 3 du BEPC 2027. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité (Sujet Zéro BEPC 2027) : Soit A(−3 ; 1) et B(1 ; −3). Montrer qu'une équation de (AB) est x + y + 2 = 0, puis donner son coefficient directeur m = −1. | M(x;y) ∈ (AB) ⇔ $\vec{AM}$(x+3 ; y−1) et $\vec{AB}$(4 ; −4) colinéaires ⇔ −4(x+3) − 4(y−1) = 0 ⇔ x + y + 2 = 0 (soit y = −x − 2). |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : • **Équation cartésienne :** ax + by + c = 0 (vecteur directeur $\vec{u}$(−b ; a)). • **Équation réduite (droite non verticale) :** y = mx + p avec **m = (y_B − y_A) / (x_B − x_A)**. • **Parallèles :** (D) // (D') ⇔ **m = m'**. • **Perpendiculaires (repère orthonormé) :** (D) ⊥ (D') ⇔ **m × m' = −1**. | Recopient les 4 propriétés encadrées. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Déterminer l'équation réduite de (AB) avec A(1 ; 3) et B(3 ; 7). **Niveau 2 (Type BEPC) :** Déterminer l'équation de la droite (Δ) perpendiculaire à (D) : y = 2x − 1 passant par C(4 ; 1). | 1) m = 2 ; p = 1 → y = 2x + 1. 2) m' = −1/2 ; 1 = −2 + p' → p' = 3 → y = −(1/2)x + 3. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Les droites y = 3x − 2 et y = −(1/3)x + 5 sont-elles perpendiculaires ? » | 3 × (−1/3) = −1 → oui, perpendiculaires ! |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Trouver une équation de la droite passant par E(−2 ; 3) et parallèle à y = −3x + 4. | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquences 35 & 37 – Leçon 33.1 : Équations de droite et positions relatives. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
+## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
+## FICHE TD 18 (Séq. 35 & 37) : Équations de droites & Positions relatives (// et ⊥)
+*Trimestre 3 · Palier 5 · Activités Géométriques*
 
-### 🎯 Compétences visées de la séquence
-À l'issue de cette séquence, l'élève de 3ème sera capable de :
-1. **Identifier et écrire l'équation réduite d'une droite non verticale** dans un repère : **y = m × x + p**.
-2. **Interpréter géométriquement les coefficients** :
-   - **m** est le **coefficient directeur** (la pente de la droite).
-   - **p** est l'**ordonnée à l'origine** (ordonnée du point d'intersection de la droite avec l'axe des ordonnées).
-3. **Calculer le coefficient directeur m d'une droite** passant par deux points distincts A(xA ; yA) et B(xB ; yB) : **m = (yB - yA) / (xB - xA)** (avec xA ≠ xB).
-4. **Déterminer l'équation d'une droite verticale** parallèle à l'axe des ordonnées : **x = c**.
-5. **Appliquer la condition géométrique de parallélisme** : deux droites non verticales (d) et (d') d'équations y = mx + p et y = m'x + p' sont parallèles si et seulement si elles ont le **même coefficient directeur (m = m')**.
-6. **Résoudre des problèmes d'alignement de pipelines pétroliers et de voirie urbaine** au Gabon (raccordement d'un oléoduc à Gamba, tracé d'avenues parallèles à Port-Gentil).
+### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
+1. **Application directe :** Déterminer une équation cartésienne et l'équation réduite de (AB) avec A(2 ; 5) et B(−1 ; −1).
+2. **Entraînement guidé :** Déterminer l'équation de la droite (D₁) parallèle à y = 2x − 3 passant par C(4 ; 1).
+3. **Approfondissement / Type BEPC :** Déterminer l'équation de (D₂) perpendiculaire à y = 2x − 3 passant par C(4 ; 1).
 
----
+**Éléments de corrigé :** 1) y = 2x + 1 (soit 2x − y + 1 = 0). 2) y = 2x − 7. 3) m' = −1/2 → y = −(1/2)x + 3.
 
-### 🧭 Tableau d'organisation didactique (4 phases IPN)
+### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
+**Problème :** Dans (O ; I, J), on donne (D) : x + y + 2 = 0 et C(−3 ; −3). Donner le coefficient directeur de (D) et l'équation de la perpendiculaire à (D) passant par C.
 
-| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le tracé d'un oléoduc parallèle à une route côtière à Gamba et un escalier dont on mesure la pente (marche / giron). | Calcule le rapport d'élévation verticale sur avancée horizontale. Constate que deux droites de même pente ne se coupent jamais. | Schéma topographique, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Démontre la formule m = (yB - yA) / (xB - xA) et établit la condition de parallélisme m = m'. Énonce le cas des droites verticales x = c. | Applique la formule pour déterminer m, puis calcule p en remplaçant les coordonnées d'un point. Trace les droites. | Cahier de cours : formules encadrées, tracés types de droites. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices : trouver l'équation de la droite passant par deux points, déterminer la droite parallèle passant par un point donné. | Résout les équations en deux étapes (calcul de m, puis calcul de p). Vérifie si deux droites sont sécantes ou parallèles. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le plan de raccordement de câbles sous-marins à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise équations de droites et parallélisme pour certifier le plan d'installation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+**Corrigé détaillé :** (D) : y = −x − 2 (m = −1) ; perpendiculaire : m' = +1 → y = x.
 
----
-
-
----
-
-## II. Cours structuré et Savoirs fondamentaux
-
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉQUATION RÉDUITE D'UNE DROITE : PENTE ET ORDONNÉE À L'ORIGINE
-
-### 1. Situation-problème introductive (Contexte gabonais)
-À **Gamba**, la compagnie pétrolière installe un pipeline reliant un puits de forage P(1 ; 2) à une station de pompage S(5 ; 10) dans un repère cartographique orthonormé (unité : 1 km).
-Le bureau d'études doit déterminer l'équation mathématique de la ligne droite reliant P à S pour guider le forage souterrain automatique.
-1. De combien de kilomètres s'élève-t-on verticalement lorsqu'on avance de 4 kilomètres horizontalement de P vers S ?
-2. Quel est le taux de variation vertical par kilomètre horizontal (la pente m) ?
-3. Quelle sera l'ordonnée p du point où cette droite couperait l'axe vertical d'origine x = 0 ?
-
----
-
-### 2. Cours magistral et protocole de détermination
-
-#### A. Équation réduite d'une droite
-Dans un repère, toute droite non parallèle à l'axe des ordonnées admet une équation de la forme :
-**y = m × x + p**
-- **m** est le **coefficient directeur** (ou pente) : il indique l'inclinaison de la droite.
-  - Si m > 0, la droite « monte » de gauche à droite.
-  - Si m < 0, la droite « descend » de gauche à droite.
-  - Si m = 0, la droite est horizontale (équation y = p).
-- **p** est l'**ordonnée à l'origine** : la droite coupe l'axe vertical au point (0 ; p).
-
-#### B. Méthode pour déterminer l'équation d'une droite passant par A(xA ; yA) et B(xB ; yB)
-*Condition :* xA ≠ xB (la droite n'est pas verticale).
-1. **Étape 1 : Calcul du coefficient directeur m**
-   **m = (yB - yA) / (xB - xA)**.
-   *Pour le pipeline de Gamba avec P(1 ; 2) et S(5 ; 10) :*
-   m = (10 - 2) / (5 - 1) = 8 / 4 = **2**.
-2. **Étape 2 : Calcul de l'ordonnée à l'origine p**
-   La droite a pour équation y = 2x + p.
-   Comme le point P(1 ; 2) appartient à la droite, ses coordonnées vérifient l'équation :
-   2 = 2(1) + p => 2 = 2 + p => **p = 0**.
-   L'équation de la droite (PS) est donc : **y = 2x** (droite linéaire passant par l'origine).
-
-#### C. Cas des droites verticales
-Une droite parallèle à l'axe des ordonnées n'a pas de coefficient directeur. Tous ses points ont la même abscisse c.
-Son équation est de la forme :
-**x = c**.
-*Exemple :* La droite passant par A(3 ; 1) et B(3 ; 7) a pour équation **x = 3**.
-
----
-
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : CONDITIONS DE PARALLÉLISME ET DROITES SÉCANTES
-
-### 1. Situation-problème introductive (Contexte gabonais)
-À **Port-Gentil**, l'urbanisme trace deux grandes artères rectilignes :
-- L'Avenue Savorgnan de Brazza d'équation : **(d1) : y = 3x - 4**.
-- Le Boulevard Léon Mba passant par le point A(2 ; 7) et de coefficient directeur m = 3.
-1. Les deux avenues risquent-elles de se croiser (créer un carrefour à niveau) ?
-2. Quelle est l'équation complète du Boulevard Léon Mba ?
-3. Que peut-on affirmer de manière générale sur deux droites ayant exactement la même pente ?
-
----
-
-### 2. Cours magistral : Parallélisme et sécance
-
-#### A. Théorème fondamental du parallélisme
-Soient deux droites (d) et (d') d'équations réduites respectives :
-**(d) : y = m × x + p**  et  **(d') : y = m' × x + p'**.
-1. **Condition de parallélisme :**
-   Les droites (d) et (d') sont **parallèles** si et seulement si elles ont le **même coefficient directeur** :
-   **(d) // (d')  équivaut à  m = m'**.
-   - Si de plus p = p', les droites sont **confondues**.
-   - Si p ≠ p', les droites sont **strictement parallèles** (aucun point d'intersection).
-2. **Condition de droites sécantes :**
-   Les droites (d) et (d') sont **sécantes** (se coupent en un unique point) si et seulement si leurs coefficients directeurs sont **différents** :
-   **m ≠ m'**.
-
-#### B. Détermination de la droite parallèle passant par un point
-Pour trouver l'équation de la droite (d') parallèle à (d) : y = 3x - 4 passant par A(2 ; 7) :
-1. Comme (d') // (d), son coefficient directeur est **m' = 3**.
-2. L'équation de (d') s'écrit donc : y = 3x + p'.
-3. On remplace par les coordonnées de A(2 ; 7) :  
-   7 = 3(2) + p' => 7 = 6 + p' => **p' = 1**.  
-   L'équation de (d') est donc : **y = 3x + 1**.
-
----
-
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
-
-### 📝 Fiche de travaux dirigés (TD)
-
-### Niveau 1 : Calculs de pentes et vérifications
-1. On donne les points A(2 ; 5) et B(6 ; 13).
-   a. Calculer le coefficient directeur de la droite (AB).
-   b. Déterminer l'ordonnée à l'origine p et écrire l'équation réduite de (AB).
-2. Parmi les droites suivantes, lesquelles sont parallèles entre elles ?
-   (d1) : y = 4x - 1  
-   (d2) : y = -4x + 3  
-   (d3) : y = 4x + 7  
-   (d4) : y = 0,5x + 4
-3. Le point C(3 ; 11) appartient-il à la droite (d) d'équation y = 3x + 2 ? Justifier.
-
-### Niveau 2 : Droites parallèles et perpendiculaires simples
-1. Déterminer l'équation réduite de la droite (Δ) parallèle à la droite (D) d'équation y = -2x + 5 et passant par le point P(3 ; -1).
-2. On donne les points E(-2 ; 4) et F(4 ; -2).
-   a. Déterminer l'équation de la droite (EF).
-   b. Déterminer l'équation de la droite (d) parallèle à (EF) passant par l'origine O(0 ; 0).
-3. Donner l'équation de la droite verticale passant par le point K(-5 ; 8).
-
-### Niveau 3 : Problème d'alignement de pipelines à Gamba
-Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs coordonnées : P1(1 ; 3), P2(4 ; 9) et P3(7 ; 15).
-1. Déterminer l'équation de la conduite principale (P1P2).
-2. Prouver que le puits P3 est parfaitement aligné avec les puits P1 et P2 en utilisant l'équation de la droite.
-3. Une station de pompage annexe est située au point S(2 ; 8). On souhaite poser une conduite secondaire parallèle à (P1P2) issue de S.
-   Déterminer l'équation réduite de cette conduite secondaire.
-
----
-
-
-## Solutions détaillées des Travaux Dirigés
-
-### Niveau 1
-1. 
-   a. m = (yB - yA) / (xB - xA) = (13 - 5) / (6 - 2) = 8 / 4 = **2**.  
-   b. y = 2x + p. Avec A(2 ; 5) : 5 = 2(2) + p => 5 = 4 + p => p = 1.  
-      Équation : **y = 2x + 1**.
-2. Les droites parallèles sont celles qui ont le même coefficient directeur m.
-   (d1) a m = 4 et (d3) a m = 4. Donc **(d1) et (d3) sont parallèles**.
-3. On teste les coordonnées de C(3 ; 11) dans y = 3x + 2 :  
-   3 × 3 + 2 = 9 + 2 = 11.  
-   L'égalité est vérifiée, donc **le point C appartient bien à la droite (d)**.
-
-### Niveau 2
-1. (Δ) // (D) donc m_Δ = m_D = -2.  
-   L'équation est y = -2x + p.  
-   Comme P(3 ; -1) ∈ (Δ) : -1 = -2(3) + p => -1 = -6 + p => p = 5.  
-   L'équation de (Δ) est : **y = -2x + 5** (les deux droites sont confondues !).
-2. 
-   a. m = (-2 - 4) / (4 - (-2)) = -6 / 6 = -1.  
-      y = -x + p. Avec E(-2 ; 4) : 4 = -(-2) + p => 4 = 2 + p => p = 2.  
-      Équation : **y = -x + 2**.  
-   b. Droite parallèle à (EF) passant par O : même pente m = -1 et ordonnée à l'origine p = 0.  
-      Équation : **y = -x**.
-3. La droite verticale passant par K(-5 ; 8) a pour équation constante : **x = -5**.
-
-### Niveau 3
-1. Droite (P1P2) avec P1(1 ; 3) et P2(4 ; 9) :  
-   m = (9 - 3) / (4 - 1) = 6 / 3 = 2.  
-   y = 2x + p => 3 = 2(1) + p => p = 1.  
-   Équation de (P1P2) : **y = 2x + 1**.
-2. Pour P3(7 ; 15) : on calcule 2 × 7 + 1 = 14 + 1 = 15 = yP3.  
-   Les coordonnées de P3 vérifient l'équation de la droite (P1P2), donc **les trois puits P1, P2 et P3 sont parfaitement alignés**.
-3. La conduite secondaire est parallèle à (P1P2), donc son coefficient directeur est m = 2.  
-   Elle passe par S(2 ; 8) : 8 = 2(2) + p' => 8 = 4 + p' => p' = 4.  
-   L'équation de la conduite secondaire est : **y = 2x + 4**.
-
----
-
-
----
-
-## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
-
-### 💡 Mini-Quiz interactif (8 questions QCM)
-
-**Question 1 :** Quel est le coefficient directeur de la droite d'équation y = -5x + 7 ?  
-A. 7  
-B. -5  
-C. 5  
-D. -5/7  
-*Réponse correcte :* B  
-*Explication :* Dans y = mx + p, m est le coefficient directeur, soit -5.
-
-**Question 2 :** Quelle est l'ordonnée à l'origine de la droite y = 3x - 9 ?  
-A. 3  
-B. 9  
-C. -9  
-D. 0  
-*Réponse correcte :* C  
-*Explication :* L'ordonnée à l'origine est la constante p = -9.
-
-**Question 3 :** Comment s'exprime la condition pour que deux droites soient parallèles ?  
-A. Elles doivent avoir la même ordonnée à l'origine  
-B. Elles doivent avoir le même coefficient directeur  
-C. Le produit de leurs pentes doit être égal à 1  
-D. Elles doivent passer par l'origine  
-*Réponse correcte :* B  
-*Explication :* Deux droites sont parallèles si et seulement si elles ont la même pente (m = m').
-
-**Question 4 :** Quelle est la pente de la droite passant par A(1 ; 3) et B(3 ; 7) ?  
-A. 2  
-B. 4  
-C. 1/2  
-D. 10  
-*Réponse correcte :* A  
-*Explication :* m = (7 - 3) / (3 - 1) = 4 / 2 = 2.
-
-**Question 5 :** Quelle est l'équation de la droite verticale passant par le point A(4 ; -3) ?  
-A. y = -3  
-B. x = 4  
-C. y = 4x - 3  
-D. x = -3  
-*Réponse correcte :* B  
-*Explication :* Une droite verticale a une équation de la forme x = constante, ici x = 4.
-
-**Question 6 :** Le point M(2 ; 5) appartient-il à la droite y = 3x - 1 ?  
-A. Oui, car 3(2) - 1 = 6 - 1 = 5  
-B. Non, car 2 + 5 = 7  
-C. Seulement si x est négatif  
-D. Impossible à déterminer  
-*Réponse correcte :* A  
-*Explication :* En remplaçant x par 2, on trouve y = 5, donc M appartient à la droite.
-
-**Question 7 :** Quelle est l'équation de la droite parallèle à y = 2x - 3 passant par l'origine ?  
-A. y = 2x  
-B. y = -3x  
-C. y = x + 2  
-D. y = 2  
-*Réponse correcte :* A  
-*Explication :* Même pente m = 2 et ordonnée à l'origine p = 0 car elle passe par l'origine : y = 2x.
-
-**Question 8 :** Si une droite a pour équation y = -4, de quel type de droite s'agit-il ?  
-A. Une droite verticale  
-B. Une droite horizontale parallèle à l'axe des abscisses  
-C. Une droite oblique  
-D. L'axe des ordonnées  
-*Réponse correcte :* B  
-*Explication :* Une droite d'équation y = constante (m = 0) est une droite horizontale parallèle à l'axe des abscisses.
-
-
-### Grille critériée officielle IPN (Barème sur 20 points)
-- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
-- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
-- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
-- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
+**Erreurs fréquentes à éliminer avant le BEPC :** Vérifier le signe dans m = (y_B − y_A) / (x_B − x_A).

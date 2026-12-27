@@ -1,310 +1,78 @@
-# SÉQUENCE 8 : STATISTIQUES : MOYENNES, MÉDIANE ET GÉOMÉTRIE DANS L'ESPACE : PYRAMIDES
+# STATISTIQUES MOYENNES MEDIANES ET PYRAMIDES VOLUMES
+**Classe : 3ème · Trimestre 1 · Palier 2 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
 
-**Discipline :** Mathématiques  
-**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
-**Trimestre :** 1er Trimestre  
-**Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
-**Semaine de l'année :** Semaine 9 (Semaine 9 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
-**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
+---
+## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
+
+## FICHE DE LEÇON 14.1 : Séries statistiques (B) : effectifs et fréquences cumulés
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 2 :** À la fin du palier 2, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : le calcul de probabilités (P(A), P(Ā), P(A∪B)), la réciproque de Pythagore, les équations produit nul et x² = a, les symétries/translations en démonstration, l'encadrement numérique, la propriété de Thalès, les effectifs/fréquences cumulés et la pyramide régulière (patron, aire latérale et volume).
+- **Séquence :** Séquence 14 : Séries statistiques (Partie B).
+- **Objectifs spécifiques :** • Calculer les effectifs cumulés croissants (ECC) et fréquences cumulées croissantes (FCC). • Lire et interpréter un diagramme cumulatif (et repérer la médiane).
+- **Termes nouveaux :** Effectif cumulé croissant (ECC), fréquence cumulée croissante (FCC), diagramme cumulatif, médiane.
+- **Matériel pédagogique :** Règle, papier millimétré/quadrillé.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle comment lire un tableau d'effectifs. | Répondent. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous complétons le tableau statistique avec les effectifs et fréquences cumulés pour répondre aux questions "au moins / au plus" du BEPC. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Notes de 20 élèves : 8 (3), 10 (5), 12 (6), 14 (4), 16 (2). Calculer les ECC et FCC (%). Combien d'élèves ont au plus 12 ? Quel % a au moins 12 ? | ECC : 3 ; 8 ; 14 ; 18 ; 20. FCC : 15 % ; 40 % ; 70 % ; 90 % ; 100 %. Au plus 12 : 14 élèves. Au moins 12 : 12 élèves (60 %). |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : • **ECC d'une valeur x_i :** Somme des effectifs des valeurs **inférieures ou égales à x_i**. Le dernier ECC vaut N. • **FCC :** ECC / N (ou en %). La dernière FCC vaut 1 (100 %). • **Médiane :** Valeur qui partage la série ordonnée en deux groupes de même effectif (FCC passe par 50 %). | Recopient les définitions et tracent le diagramme cumulatif. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Compléter ECC et FCC pour : 5 (4), 10 (6), 15 (7), 20 (3). **Niveau 2 (Type BEPC) :** En déduire le pourcentage d'élèves ayant eu moins de 15, et la note médiane. | 1) ECC : 4 ; 10 ; 17 ; 20 ; FCC : 20 % ; 50 % ; 85 % ; 100 %. 2) Moins de 15 : 10/20 = 50 % ; médiane entre 10e et 11e valeur = 12,5. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Que vaut toujours le dernier effectif cumulé croissant ? » | L'effectif total N ! |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Dresser le tableau complet (effectifs, ECC, FCC %) de la série : 7 (2), 9 (5), 11 (8), 13 (6), 15 (4). | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 14 – Leçon 14.1 : Effectifs/fréquences cumulés et diagramme cumulatif. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
+
+---
+
+## FICHE DE LEÇON 15.1 : Pyramides (A) : pyramide régulière, patron, aire latérale et volume
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 2 :** À la fin du palier 2, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : le calcul de probabilités (P(A), P(Ā), P(A∪B)), la réciproque de Pythagore, les équations produit nul et x² = a, les symétries/translations en démonstration, l'encadrement numérique, la propriété de Thalès, les effectifs/fréquences cumulés et la pyramide régulière (patron, aire latérale et volume).
+- **Séquence :** Séquence 15 : Pyramides (Partie A).
+- **Objectifs spécifiques :** • Décrire une pyramide régulière (base polygone régulier, hauteur [SO], apothème [SH]) et réaliser son patron. • Calculer son aire latérale A_L = (P_base × a)/2 et son volume V = (B × h)/3.
+- **Termes nouveaux :** Pyramide régulière, sommet principal, base, hauteur, apothème, face latérale isocèle.
+- **Matériel pédagogique :** Maquette de pyramide, règle, compas.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle la formule du volume d'un prisme droit (V = B × h). | Répondent. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous étudions la pyramide régulière : patron, apothème, aire latérale et volume (au tiers du prisme). » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Pyramide régulière SABCD à base carrée ABCD de côté 6 cm et de hauteur SO = 4 cm. Calculer l'apothème SH (Pythagore dans SOH avec OH = 3 cm), puis A_L et V. | SH² = 4² + 3² = 25 → SH = 5 cm. A_L = 4 × (6×5)/2 = 60 cm². V = (36 × 4)/3 = 48 cm³. |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **Pyramide régulière (base polygone régulier, hauteur h = SO, apothème a = SH) :** • Les faces latérales sont des triangles isocèles superposables. • **Aire latérale :** **A_L = (P_base × a) / 2**. • **Volume :** **V = (B × h) / 3**. | Recopient les formules et le schéma de SOH rectangle en O. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Calculer le volume d'une pyramide à base carrée de côté 8 cm et de hauteur 9 cm. **Niveau 2 (Type BEPC) :** Une pyramide régulière SABCD (côté 10 cm, hauteur 12 cm) : calculer l'apothème SH, l'aire latérale et le volume. | 1) V = (64 × 9)/3 = 192 cm³. 2) OH = 5 → SH = 13 cm ; A_L = (40×13)/2 = 260 cm² ; V = (100×12)/3 = 400 cm³. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Combien de pyramides de même base et même hauteur faut-il pour remplir un prisme droit ? » | Exactement 3 ! |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Tracer le patron d'une pyramide régulière à base carrée de côté 4 cm et d'arêtes latérales 5 cm, puis calculer son aire latérale. | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 15 – Leçon 15.1 : Pyramide régulière : patron, aire latérale et volume. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
 
 ---
+## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
+## FICHE TD 8 (Séq. 14–15) : Effectifs cumulés & Pyramide régulière (A)
+*Trimestre 1 · Palier 2 · Activités Num. & Géom.*
 
-### 🎯 Compétences visées de la séquence
-À l'issue de cette séquence, l'élève de 3ème sera capable de :
-1. **Calculer la moyenne simple et la moyenne pondérée** d'une série statistique discrète ou regroupée en classes (en utilisant le centre des classes).
-2. **Déterminer avec précision la médiane d'une série statistique** (valeur qui partage la population ordonnée en deux groupes de même effectif).
-3. **Calculer et interpréter l'étendue** d'une série statistique (différence entre la valeur maximale et la valeur minimale).
-4. **Identifier les éléments caractéristiques d'une pyramide régulière** : sommet principal, base polygonale, faces latérales triangulaires isocèles, hauteur perpendiculaire à la base, apothème.
-5. **Construire le patron d'une pyramide régulière** à base carrée ou triangulaire (tétraèdre).
-6. **Calculer l'aire latérale et le volume d'une pyramide** à l'aide de la formule officielle : **V = (1/3) × Aire de la Base × Hauteur**.
-7. **Résoudre des problèmes d'aménagement architectural et agricole** au Gabon (modélisation d'un grenier traditionnel à maïs en forme de pyramide à Koulamoutou, analyse des rendements de café-cacao dans le Woleu-Ntem).
+### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
+1. **Application directe :** Notes : 8 (4), 10 (6), 12 (10), 14 (5). Dresser ECC, FCC (%) et déterminer la médiane.
+2. **Entraînement guidé :** Pyramide régulière à base carrée de côté 6 cm et de hauteur 4 cm : calculer apothème, aire latérale et volume.
+3. **Approfondissement / Type BEPC :** Une pyramide a un volume de 150 cm³ et une hauteur de 10 cm. Quelle est l'aire de sa base ?
 
----
+**Éléments de corrigé :** 1) ECC : 4;10;20;25 ; FCC : 16%;40%;80%;100% ; médiane = 12 (13e note). 2) a = 5 cm ; A_L = 60 cm² ; V = 48 cm³. 3) B = 450/10 = 45 cm².
 
-### 🧭 Tableau d'organisation didactique (4 phases IPN)
+### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
+**Problème :** Un monument pyramidal à Franceville a une base carrée de côté 10 m et une hauteur de 12 m. Calculer la surface de marbre latérale (m²) et le volume de béton (m³).
 
-| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le stockage d'un grenier à maïs pyramidal à Koulamoutou et la comparaison des moyennes de deux classes de 3ème au BEPC blanc. | Manipule un solide en 3D, déplie son patron. Ordonne les notes d'élèves pour trouver la note centrale (médiane). | Maquette de pyramide démontable, ardoise, règle. |
-| **2. Apprentissage systématique** | 135 min | Formalise la moyenne pondérée x̄ = (∑ n_i × x_i) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = (1/3)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
-| **3. Entraînement / Réinvestissement** | 120 min | Propose des exercices : calculs de volumes de pyramides régulières à base carrée et rectangulaire, calculs de médiane et d'étendue sur des données réelles. | Trace les patrons au compas et à la règle graduée. Rédige les calculs d'aire de base puis de volume en m³ et litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
-| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un monument commémoratif pyramidal à Libreville et le mini-quiz PhiloPocket. | Mobilise volume de pyramide et paramètres statistiques pour valider le projet d'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+**Corrigé détaillé :** OH = 5 m → a = 13 m ; A_L = (40×13)/2 = 260 m² ; V = (100×12)/3 = 400 m³.
 
----
-
-
----
-
-## II. Cours structuré et Savoirs fondamentaux
-
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : STATISTIQUES : MOYENNE PONDÉRÉE, MÉDIANE ET ÉTENDUE
-
-### 1. Situation-problème introductive (Contexte gabonais)
-Au collège public de **Koulamoutou**, le conseil d'enseignement de mathématiques analyse les notes obtenues par les 25 élèves de la classe de 3ème A lors du premier devoir trimestriel (noté sur 20) :
-6 ; 7 ; 7 ; 8 ; 8 ; 9 ; 9 ; 10 ; 10 ; 10 ; 11 ; 11 ; 12 ; 12 ; 12 ; 13 ; 14 ; 14 ; 15 ; 15 ; 16 ; 17 ; 18 ; 18 ; 19.
-1. Calculer la moyenne générale de la classe à ce devoir.
-2. Quelle note sépare la classe en deux groupes de même effectif (12 élèves en dessous, 12 élèves au-dessus) ? Comment appelle-t-on cette valeur centrale ?
-3. Quelle est la différence entre la note la plus haute et la note la plus basse ?
-
----
-
-### 2. Cours magistral et paramètres statistiques
-
-#### A. La moyenne (simple et pondérée)
-- **Moyenne simple :** C'est la somme de toutes les valeurs divisée par l'effectif total N.
-- **Moyenne pondérée :** Si une série statistique présente les valeurs x1, x2, ..., xp avec les effectifs associés n1, n2, ..., np et un effectif total N = n1 + n2 + ... + np :
-  **Moyenne = (n1×x1 + n2×x2 + ... + np×xp) / N**.
-- **Cas des séries regroupées en classes [a ; b[ :**
-  Pour chaque classe [a ; b[, on calcule d'abord son **centre de classe** : **c = (a + b) / 2**.
-  On effectue ensuite la moyenne pondérée en multipliant chaque effectif par le centre de sa classe.
-
-#### B. La médiane
-La **médiane** d'une série statistique ordonnée est un nombre qui partage cette série en deux parties de **même effectif** :
-- Au moins 50 % des valeurs sont inférieures ou égales à la médiane.
-- Au moins 50 % des valeurs sont supérieures ou égales à la médiane.
-
-*Méthode pratique pour trouver la médiane :*
-On range impérativement les valeurs dans l'**ordre croissant** :
-1. **Si l'effectif total N est impair :** N = 2k + 1.
-   La médiane est la valeur de rang **k + 1**.
-   *Exemple :* N = 25 = 2(12) + 1. La médiane est la 13ème valeur. Dans la situation de Koulamoutou, la 13ème note est **12**. La médiane est donc 12/20.
-2. **Si l'effectif total N est pair :** N = 2k.
-   La médiane est la demi-somme des valeurs de rang **k** et de rang **k + 1**.
-   *Exemple :* N = 20. La médiane est la moyenne entre la 10ème et la 11ème valeur.
-
-#### C. L'étendue
-L'**étendue** d'une série statistique est la différence entre la valeur maximale et la valeur minimale de la série :
-**Étendue = Valeur Maximale - Valeur Minimale**.
-*Exemple :* Note max = 19, note min = 6. Étendue = 19 - 6 = **13**.
-
----
-
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE DANS L'ESPACE : LES PYRAMIDES (PATRONS ET VOLUMES)
-
-### 1. Situation-problème introductive (Contexte gabonais)
-À **Oyem**, un éleveur construit un silo de stockage à grains en forme de **pyramide régulière** à base carrée :
-- Le côté de la base carrée mesure **c = 4 m**.
-- La hauteur verticale du sommet au centre de la base est **h = 6 m**.
-1. Faire un croquis en perspective cavalière de la pyramide.
-2. Calculer l'aire de la base carrée en mètres carrés.
-3. Quelle quantité maximale de grains (volume en m³) ce silo peut-il contenir ?
-
----
-
-### 2. Cours magistral : Pyramides régulières et calculs volumiques
-
-#### A. Définition et vocabulaire de la pyramide
-Une **pyramide** est un solide géométrique composé :
-- D'une **base** qui est un polygone (triangle, quadrilatère, pentagone, etc.).
-- De **faces latérales** qui sont des triangles ayant un sommet commun appelé le **sommet principal**.
-- De la **hauteur** de la pyramide : c'est le segment issu du sommet principal perpendiculaire au plan de la base (ou sa longueur).
-- D'une **pyramide régulière** : c'est une pyramide dont la base est un polygone régulier (carré, triangle équilatéral) et dont la hauteur passe exactement par le centre de la base. Toutes ses faces latérales sont alors des triangles isocèles superposables.
-
-#### B. Patron d'une pyramide à base carrée
-Le patron d'une pyramide régulière à base carrée est constitué :
-- D'un carré central de côté c (la base).
-- De 4 triangles isocèles identiques accolés aux 4 côtés du carré.
-
-#### C. Formules fondamentales d'aire et de volume
-1. **Aire de la base (B) :**
-   - Si la base est un carré de côté c : **B = c²**.
-   - Si la base est un rectangle de dimensions L et l : **B = L × l**.
-   - Si la base est un triangle de base b et hauteur relative h_t : **B = (b × h_t) / 2**.
-2. **Volume d'une pyramide (V) :**
-   Le volume d'une pyramide quelconque est égal au tiers du produit de l'aire de sa base par sa hauteur :
-   **V = (1/3) × B × h = (B × h) / 3**.
-
-*Exemple pratique d'application :*
-Pour le silo d'Oyem :
-- Aire de la base : B = 4² = 16 m².
-- Volume du silo : V = (1/3) × 16 × 6 = (16 × 6) / 3 = 96 / 3 = **32 m³**.
-Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
-
----
-
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
-
-### 📝 Fiche de travaux dirigés (TD)
-
-### Niveau 1 : Calculs directs et automatismes
-1. On donne la série ordonnée suivante représentant l'âge d'un groupe d'élèves : 13 ; 14 ; 14 ; 14 ; 15 ; 15 ; 16 ; 17 ; 18.
-   a. Calculer l'âge moyen du groupe.
-   b. Déterminer l'âge médian.
-   c. Calculer l'étendue des âges.
-2. Une pyramide régulière SABCD a pour base un carré ABCD de côté c = 5 cm et pour hauteur SO = 9 cm.
-   a. Calculer l'aire B de la base.
-   b. Calculer le volume V de cette pyramide en cm³.
-3. Une pyramide a pour base un rectangle de 8 cm sur 6 cm et une hauteur de 10 cm. Calculer son volume.
-
-### Niveau 2 : Série avec effectifs et pyramide avec Pythagore
-1. Voici le relevé des masses de 40 régimes de bananes plantains vendus au marché Mont-Bouët :
-
-| Masse (en kg) | 12 | 15 | 18 | 20 | 25 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Effectif** | 8 | 14 | 10 | 5 | 3 |
-
-   a. Vérifier l'effectif total.
-   b. Calculer la masse moyenne d'un régime de bananes.
-   c. Déterminer la masse médiane.
-   d. Calculer l'étendue de la série.
-2. Soit une pyramide régulière SABCD à base carrée ABCD de centre O telle que AB = 6 cm et SO = 4 cm.
-   Soit I le milieu de [BC].
-   a. Calculer la longueur OI.
-   b. Justifier que le triangle SOI est rectangle en O.
-   c. Calculer la longueur SI (apothème de la pyramide).
-   d. En déduire l'aire latérale totale de la pyramide.
-
-### Niveau 3 : Problème d'architecture et de logistique écolodge
-À **Nyonié**, un complexe écotouristique construit un pavillon de réception dont le toit est une pyramide régulière à base carrée de côté 12 m et de hauteur 8 m.
-1. Calculer le volume d'air intérieur sous la toiture pyramidale.
-2. Calculer la longueur de l'apothème de chaque versant de toit (triangle isocèle).
-3. Calculer l'aire totale de la toiture à recouvrir de tuiles en bois de padouk.
-4. Les coûts de construction des 30 pavillons du site sont répartis selon le tableau ci-dessous (en millions de FCFA) :
-
-| Coût (millions FCFA) | [10 ; 14[ | [14 ; 18[ | [18 ; 22[ | [22 ; 26[ |
-| :--- | :---: | :---: | :---: | :---: |
-| **Nombre de pavillons** | 6 | 12 | 8 | 4 |
-
-   a. Calculer le centre de chaque classe.
-   b. Calculer le coût moyen prévisionnel d'un pavillon.
-
----
-
-
-## Solutions détaillées des Travaux Dirigés
-
-### Niveau 1
-1. 
-   a. Somme des âges = 13 + 3(14) + 2(15) + 16 + 17 + 18 = 13 + 42 + 30 + 16 + 17 + 18 = 136.
-      Effectif = 9. Moyenne = 136 / 9 ≈ 15,11 ans.
-   b. L'effectif total N = 9 est impair (2×4 + 1). La médiane est la 5ème valeur ordonnée : Médiane = **15 ans**.
-   c. Étendue = 18 - 13 = **5 ans**.
-2. 
-   a. B = c² = 5² = **25 cm²**.
-   b. V = (1/3) × B × h = (1/3) × 25 × 9 = 25 × 3 = **75 cm³**.
-3. B = 8 × 6 = 48 cm². V = (1/3) × 48 × 10 = 16 × 10 = **160 cm³**.
-
-### Niveau 2
-1. 
-   a. Effectif total = 8 + 14 + 10 + 5 + 3 = 40.
-   b. Masse totale = (8×12) + (14×15) + (10×18) + (5×20) + (3×25) = 96 + 210 + 180 + 100 + 75 = 661 kg.
-      Moyenne = 661 / 40 = **16,525 kg**.
-   c. L'effectif total N = 40 est pair. La médiane est la moyenne entre la 20ème et la 21ème valeur.
-      Effectifs cumulés :
-      - Pour 12 kg : 8
-      - Pour 15 kg : 8 + 14 = 22.
-      La 20ème et la 21ème valeur se trouvent dans la modalité 15 kg. Donc Médiane = **15 kg**.
-   d. Étendue = 25 - 12 = **13 kg**.
-2. 
-   a. O est le centre du carré et I est le milieu de [BC], donc OI = AB / 2 = 6 / 2 = 3 cm.
-   b. La hauteur [SO] est perpendiculaire au plan de la base (ABCD), donc en particulier à la droite (OI) qui est incluse dans ce plan. Le triangle SOI est donc rectangle en O.
-   c. D'après le théorème de Pythagore dans le triangle SOI rectangle en O :
-      SI² = SO² + OI² = 4² + 3² = 16 + 9 = 25. Donc SI = √25 = 5 cm.
-   d. Chaque face latérale est un triangle de base BC = 6 cm et de hauteur SI = 5 cm.
-      Aire d'une face = (6 × 5) / 2 = 15 cm².
-      Il y a 4 faces latérales identiques : Aire latérale totale = 4 × 15 = **60 cm²**.
-
-### Niveau 3
-1. B = 12² = 144 m².
-   Volume = (1/3) × B × h = (1/3) × 144 × 8 = 48 × 8 = **384 m³**.
-2. Dans le triangle rectangle formé par le sommet, le centre de la base et le milieu d'un côté :
-   Demi-côté = 12 / 2 = 6 m. Hauteur = 8 m.
-   Apothème L = √(8² + 6²) = √(64 + 36) = √100 = **10 m**.
-3. Aire d'une face triangulaire = (12 × 10) / 2 = 60 m².
-   Aire totale de la toiture (4 versants) = 4 × 60 = **240 m²**.
-4. 
-   a. Centres des classes :
-      - [10 ; 14[ : (10+14)/2 = 12
-      - [14 ; 18[ : (14+18)/2 = 16
-      - [18 ; 22[ : (18+22)/2 = 20
-      - [22 ; 26[ : (22+26)/2 = 24
-   b. Coût total = (6×12) + (12×16) + (8×20) + (4×24) = 72 + 192 + 160 + 96 = 520 millions FCFA.
-      Coût moyen = 520 / 30 ≈ **17,33 millions FCFA**.
-
----
-
-
----
-
-## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
-
-### 💡 Mini-Quiz interactif (8 questions QCM)
-
-**Question 1 :** Quelle est la formule du volume d'une pyramide de base B et de hauteur h ?  
-A. V = B × h  
-B. V = (1/2) × B × h  
-C. V = (1/3) × B × h  
-D. V = 2 × B × h  
-*Réponse correcte :* C  
-*Explication :* Le volume d'une pyramide est le tiers du produit de l'aire de sa base par sa hauteur : V = (1/3) × B × h.
-
-**Question 2 :** Si une série statistique compte 15 valeurs ordonnées, quelle valeur correspond à la médiane ?  
-A. La 7ème valeur  
-B. La 8ème valeur  
-C. La moyenne entre la 7ème et la 8ème valeur  
-D. La 15ème valeur  
-*Réponse correcte :* B  
-*Explication :* Pour N = 15 = 2(7) + 1, la médiane est la 8ème valeur ordonnée (7 valeurs en dessous et 7 valeurs au-dessus).
-
-**Question 3 :** Comment calcule-t-on l'étendue d'une série statistique ?  
-A. Valeur maximale + Valeur minimale  
-B. Valeur maximale - Valeur minimale  
-C. Moyenne × Effectif total  
-D. Valeur maximale / Valeur minimale  
-*Réponse correcte :* B  
-*Explication :* L'étendue est la différence entre la plus grande valeur et la plus petite valeur de la série.
-
-**Question 4 :** Une pyramide a une base carrée de côté 6 cm et une hauteur de 5 cm. Quel est son volume ?  
-A. 180 cm³  
-B. 90 cm³  
-C. 60 cm³  
-D. 30 cm³  
-*Réponse correcte :* C  
-*Explication :* B = 6² = 36 cm². V = (1/3) × 36 × 5 = 12 × 5 = 60 cm³.
-
-**Question 5 :** Quel est le centre de la classe [20 ; 30[ ?  
-A. 50  
-B. 10  
-C. 25  
-D. 24  
-*Réponse correcte :* C  
-*Explication :* Le centre de classe est la demi-somme des bornes : (20 + 30) / 2 = 50 / 2 = 25.
-
-**Question 6 :** Dans une pyramide régulière à base carrée, quelle est la nature des faces latérales ?  
-A. Des carrés  
-B. Des rectangles  
-C. Des triangles isocèles superposables  
-D. Des trapèzes  
-*Réponse correcte :* C  
-*Explication :* Par définition d'une pyramide régulière, les faces latérales sont des triangles isocèles identiques.
-
-**Question 7 :** Si la note maximale à un examen est 18 et l'étendue est 11, quelle est la note minimale ?  
-A. 7  
-B. 29  
-C. 9  
-D. 3,5  
-*Réponse correcte :* A  
-*Explication :* Étendue = Max - Min => 11 = 18 - Min => Min = 18 - 11 = 7.
-
-**Question 8 :** Quelle est la médiane de la série de 6 valeurs : 4 ; 6 ; 8 ; 10 ; 12 ; 14 ?  
-A. 8  
-B. 10  
-C. 9  
-D. 8,5  
-*Réponse correcte :* C  
-*Explication :* L'effectif est 6 (pair). La médiane est la moyenne entre la 3ème valeur (8) et la 4ème valeur (10) : (8 + 10) / 2 = 9.
-
-
-### Grille critériée officielle IPN (Barème sur 20 points)
-- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
-- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
-- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
-- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
+**Erreurs fréquentes à éliminer avant le BEPC :** Ne pas oublier le facteur 1/3 dans le volume d'une pyramide.

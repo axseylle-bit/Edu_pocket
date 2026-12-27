@@ -1,285 +1,78 @@
-# Séquence 20 : Cônes de révolution, Patrons et Résolution graphique
+# CONES DE REVOLUTION PATRONS ET RESOLUTION GRAPHIQUE
+**Classe : 3ème · Trimestre 3 · Palier 5 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
 
-**Niveau :** Troisième (3ème)  
-**Discipline :** Mathématiques  
-**Trimestre :** 3  
-**Semaine IPN :** Semaine 24 (Séquences 39, 40 et 41)  
-**Domaines :** Géométrie dans l'espace / Algèbre & Fonctions  
-**Références IPN Gabon :** Programme officiel 2026-2027 – Cône de révolution (éléments, génératrice, patron, angle du secteur circulaire) et résolution graphique d'un système de deux équations à deux inconnues.
+---
+## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
+
+## FICHE DE LEÇON 39.1 : Applications affines (A & B) : f(x) = ax + b, graphique et sens de variation
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 5 :** À la fin du palier 5, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les coordonnées d'un vecteur (milieu, distance, colinéarité xy'−x'y = 0, orthogonalité xx'+yy' = 0), les équations de droites (ax+by+c = 0 et y = mx+p, parallélisme et perpendicularité), la tangente d'un angle aigu, les applications affines f(x) = ax+b, le cône de révolution et les systèmes d'équations dans ℝ × ℝ.
+- **Séquence :** Séquences 33, 38, 39 & 41 : Applications affines et résolution graphique de systèmes.
+- **Objectifs spécifiques :** • Déterminer l'expression d'une application affine f(x) = ax + b à partir de deux images, calculer image et antécédent. • Représenter graphiquement f, donner son sens de variation (signe de a) et résoudre graphiquement un système dans ℝ × ℝ.
+- **Termes nouveaux :** Application affine, image, antécédent, sens de variation (croissante/décroissante), point d'intersection.
+- **Matériel pédagogique :** Repère quadrillé, règle.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle comment tracer une droite d'équation y = 2x − 1 à l'aide de deux points. | Calculent (0 ; −1) et (2 ; 3) et tracent la droite. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous relions les équations de droites aux applications affines f(x) = ax + b et à la résolution graphique de systèmes. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Comparer deux abonnements de transport : f(x) = 500x + 3 000 et g(x) = 800x. Tracer les deux droites et lire le point d'intersection (10 ; 8 000). | Lisent que pour x = 10 trajets, les deux tarifs valent 8 000 FCFA ; au-delà, f est plus avantageux. |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : • **Application affine :** f(x) = ax + b. Si a > 0 : strictement **croissante** ; si a < 0 : strictement **décroissante** ; si a = 0 : constante. • **Calcul de a :** a = [f(x₂) − f(x₁)] / (x₂ − x₁). • **Résolution graphique d'un système :** La solution (x₀ ; y₀) est le couple de coordonnées du **point d'intersection** des deux droites. | Recopient les propriétés et l'exemple complet. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Soit f(x) = −2x + 5. Calculer f(3), l'antécédent de −1 et donner le sens de variation. **Niveau 2 (Type BEPC) :** Déterminer l'application affine g telle que g(1) = 4 et g(3) = 10. | 1) f(3) = −1 ; −2x+5 = −1 → x = 3 ; décroissante (a = −2 < 0). 2) a = (10−4)/(3−1) = 3 ; b = 4−3 = 1 → g(x) = 3x + 1. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Quel est le sens de variation de f(x) = (2 − √5)x + 3 ? » | Comme 2 < √5, a = 2 − √5 < 0 : f est strictement décroissante ! |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Déterminer h affine telle que h(−1) = 5 et h(2) = −4, puis la représenter. | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquences 33, 39 & 41 – Leçon 39.1 : Applications affines et systèmes graphiques. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
 
-## I. Situation-problème contextualisée (Gabon)
+## FICHE DE LEÇON 40.1 : Cône de révolution (A) : patron, aire latérale et volume
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 5 :** À la fin du palier 5, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les coordonnées d'un vecteur (milieu, distance, colinéarité xy'−x'y = 0, orthogonalité xx'+yy' = 0), les équations de droites (ax+by+c = 0 et y = mx+p, parallélisme et perpendicularité), la tangente d'un angle aigu, les applications affines f(x) = ax+b, le cône de révolution et les systèmes d'équations dans ℝ × ℝ.
+- **Séquence :** Séquence 40 : Cônes de révolution (Partie A).
+- **Objectifs spécifiques :** • Décrire un cône de révolution (rayon R, hauteur h, génératrice g vérifiant g² = R² + h²) et son patron (angle α = 360° × R / g). • Calculer son aire latérale A_L = πRg et son volume V = (πR²h) / 3.
+- **Termes nouveaux :** Cône de révolution, génératrice (apothème) g, secteur angulaire du patron, volume.
+- **Matériel pédagogique :** Cône en carton, compas, rapporteur.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
 
-Un artisan sculpteur et vannier du marché de Mont-Bouët à Libreville fabrique des abat-jour coniques traditionnels tressés en raphia et rotin pour décorer un complexe écotouristique situé dans le parc national de Loango.
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle le volume d'un cylindre (πR²h) et d'une pyramide ((B×h)/3). | Répondent. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous étudions le cône de révolution : génératrice par Pythagore, patron, aire latérale et volume. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Un cône a pour rayon R = 3 cm et hauteur h = 4 cm. Calculer sa génératrice g (Pythagore), l'angle α de son patron, A_L et V. | g = 5 cm ; α = 360° × (3/5) = 216° ; A_L = 15π ≈ 47,1 cm² ; V = 12π ≈ 37,68 cm³. |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite (rayon R, hauteur h, génératrice g) : • **Pythagore :** **g² = R² + h²**. • **Patron :** Disque de rayon R + secteur circulaire de rayon g et d'angle **α = (360° × R) / g**. • **Aire latérale :** **A_L = π × R × g**. • **Volume :** **V = (π × R² × h) / 3**. | Recopient les 4 formules encadrées. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Cône de rayon R = 6 cm et hauteur h = 8 cm. Calculer g, A_L et V (exact puis π ≈ 3,14). **Niveau 2 (Type BEPC) :** Un entonnoir conique de rayon 5 cm et hauteur 12 cm est rempli d'huile. Calculer sa génératrice g, l'angle du patron et sa capacité en cL. | 1) g = 10 cm ; A_L = 60π ≈ 188,4 cm² ; V = 96π ≈ 301,44 cm³. 2) g = 13 cm ; α ≈ 138,5° ; V = 100π ≈ 314 cm³ = 31,4 cL. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Quel est le lien entre le volume d'un cylindre et celui d'un cône de mêmes R et h ? » | Le volume du cône est exactement le tiers de celui du cylindre. |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Calculer g, A_L et V d'un cône de diamètre 10 cm et de hauteur 12 cm (π ≈ 3,14). | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 40 – Leçon 40.1 : Cône de révolution (patron, aire latérale, volume). » | Remplissent le cahier de texte. |
 
-1. L'abat-jour conique a la forme d'un cône de révolution dont la base circulaire a un rayon r = 12 cm et dont la hauteur verticale [SO] mesure h = 16 cm (où S est le sommet du cône et O le centre du cercle de base).
-2. Pour découper la pièce de raphia nécessaire au patron de la surface latérale du cône, l'artisan doit connaître :
-   - La longueur de la génératrice g = SA du cône.
-   - L'angle d'ouverture α (en degrés) du secteur circulaire formant le développement latéral.
-3. Par ailleurs, pour rentabiliser la fabrication, l'artisan compare deux fournisseurs de raphia :
-   - Fournisseur A : forfait de transport fixe de 3 000 FCFA plus 500 FCFA par mètre de ruban de raphia (y = 500x + 3000).
-   - Fournisseur B : aucun forfait fixe, mais 800 FCFA par mètre de raphia (y = 800x).
-
-**Défis posés aux élèves de 3ème :**
-- Calculer la génératrice g et l'angle α du patron du cône pour permettre la découpe exacte du tissu de raphia sans gaspillage.
-- Représenter graphiquement les deux tarifs dans un repère et déterminer par lecture graphique le point d'intersection correspondant au métrage pour lequel les deux fournisseurs coûtent exactement le même prix.
-
----
-
-## II. Cours structuré et Savoirs fondamentaux
-
-### A. Le Cône de révolution : Éléments et Propriétés
-
-#### 1. Définition
-Un **cône de révolution** est un solide engendré par la rotation d'un triangle SOA rectangle en O autour de l'axe vertical (SO).
-- Le point **S** est le **sommet** du cône.
-- Le segment **[SO]** est la **hauteur** du cône (notée h) ; sa droite support (SO) est **l'axe de révolution**.
-- La base est un **disque** de centre O et de rayon r = OA.
-- Tout segment [SA] reliant le sommet S à un point A du cercle de base est une **génératrice** du cône (notée g).
-
-#### 2. Relation fondamentale de la génératrice (Théorème de Pythagore)
-Dans le cône de révolution, le triangle SOA est rectangle en O. D'après le théorème de Pythagore :
-**SA² = SO² + OA²**  c'est-à-dire :
-**g² = h² + r²**  d'où  **g = √(h² + r²)**
-
-*Exemple de l'artisan de Mont-Bouët :*
-r = 12 cm et h = 16 cm.
-g² = 16² + 12² = 256 + 144 = 400.
-g = √400 = 20 cm.
-La génératrice mesure exactement 20 cm.
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
 
-### B. Patron d'un cône de révolution
-
-Le patron d'un cône de révolution est composé de deux pièces distinctes :
-1. **La base :** un disque plein de rayon r. Son périmètre est **P = 2 × π × r**.
-2. **La surface latérale :** un secteur circulaire d'un disque de rayon égal à la génératrice g, ayant pour angle au sommet α (en degrés).
-
-#### Formule de l'angle du secteur circulaire α
-La longueur de l'arc de cercle du secteur latéral doit être exactement égale au périmètre du cercle de base pour que le patron se referme parfaitement sans pli ni manque :
-Longueur de l'arc = (α / 360°) × (2 × π × g).
-Comme cette longueur vaut 2 × π × r :
-(α / 360°) × (2 × π × g) = 2 × π × r.
-En simplifiant par 2 × π :
-(α / 360°) × g = r.
-D'où la formule fondamentale :
-**α = (r / g) × 360°**
-
-*Application numérique :*
-r = 12 cm et g = 20 cm.
-α = (12 / 20) × 360° = 0,6 × 360° = 216°.
-Le patron de la surface latérale est un secteur angulaire de 216° découpé dans un disque de rayon 20 cm.
-
 ---
+## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-### C. Résolution graphique d'un système de deux équations linéaires
+## FICHE TD 20 (Séq. 33, 38, 39, 41) : Applications affines & Résolution graphique de systèmes
+*Trimestre 3 · Palier 5 · Activités Numériques*
 
-Un système de deux équations à deux inconnues :
-{ a1 x + b1 y = c1   (D1)
-{ a2 x + b2 y = c2   (D2)
+### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
+1. **Application directe :** Déterminer f affine telle que f(2) = 5 et f(5) = 14. Calculer f(−1) et l'antécédent de 20.
+2. **Entraînement guidé :** Donner le sens de variation de f(x) = −3x + 7 et g(x) = (√3 − 2)x + 1.
+3. **Approfondissement / Type BEPC :** Résoudre graphiquement le système { y = 2x − 1 ; y = −x + 5 }.
 
-Chaque équation peut être transformée en une équation réduite de droite du type y = mx + p (si le coefficient de y n'est pas nul).
-- La première équation définit une droite (D1).
-- La seconde équation définit une droite (D2).
+**Éléments de corrigé :** 1) a = 3, b = −1 → f(x) = 3x − 1 ; f(−1) = −4 ; antécédent de 20 : x = 7. 2) Toutes deux décroissantes (a < 0). 3) Intersection en (2 ; 3).
 
-#### Règle de résolution graphique
-1. On trace les deux droites (D1) et (D2) dans un même repère orthonormé en déterminant au moins deux points distincts pour chaque droite.
-2. Si les droites (D1) et (D2) ont des pentes (coefficients directeurs) différentes, elles sont sécantes en un unique point I(x0 ; y0).
-3. Les coordonnées (x0 ; y0) du point d'intersection sont la solution graphique du système : **S = {(x0 ; y0)}**.
-4. Si les droites sont strictement parallèles, il n'y a pas d'intersection : S = ∅.
-5. Si les droites sont confondues, il y a une infinité de solutions.
+### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
+**Problème :** Deux salles de cinéma à Libreville proposent : Tarif A : f(x) = 2 000x ; Tarif B : g(x) = 1 200x + 4 000. Représenter f et g et lire graphiquement à partir de combien de séances B devient plus avantageux.
 
-*Exemple de l'artisan :*
-- (D1) : y = 500x + 3000
-- (D2) : y = 800x
-Pour trouver le point d'intersection :
-800x = 500x + 3000  =>  300x = 3000  =>  x = 10 mètres.
-y = 800 × 10 = 8 000 FCFA.
-Les deux droites se coupent au point I(10 ; 8000). Pour 10 mètres de raphia, les deux fournisseurs coûtent exactement 8 000 FCFA.
+**Corrigé détaillé :** Intersection en (5 ; 10 000) : à partir de 6 séances, le tarif B est strictement plus avantageux.
 
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3)
-
-### Niveau 1 : Applications directes du cours (4 points)
-
-#### Exercice 1.1
-Un cône de révolution a pour rayon de base r = 3 cm et pour hauteur h = 4 cm.
-1. Calculer la longueur de sa génératrice g.
-2. Calculer l'angle α du secteur de disque formant sa surface latérale.
-
-#### Exercice 1.2
-Soit le système suivant :
-{ y = 2x - 1
-{ y = -x + 5
-Déterminer par le calcul les coordonnées du point d'intersection des deux droites, puis vérifier graphiquement.
-
----
-
-### Niveau 2 : Entraînement et manipulation spatiale (6 points)
-
-#### Exercice 2.1
-Un cône de révolution a une génératrice de 15 cm et son patron latéral est un demi-disque (angle α = 180°).
-1. Déterminer le rayon r de sa base.
-2. Calculer la hauteur exacte h de ce cône (sous la forme a√b avec a et b entiers).
-3. Donner la valeur arrondie de h au millimètre près.
-
-#### Exercice 2.2 : Résolution graphique
-Dans un repère orthonormé (O, I, J) d'unité 1 cm :
-1. Tracer la droite (D1) d'équation 2x - y = 3.
-2. Tracer la droite (D2) d'équation x + 2y = 4.
-3. Lire sur le graphique les coordonnées du point d'intersection I.
-4. Confirmer ce résultat par le calcul algébrique.
-
----
-
-### Niveau 3 : Approfondissement et modélisation complexe (10 points)
-
-#### Exercice 3.1 : Toiture conique d'un pavillon de l'arboretum de Raponda Walker
-Pour abriter les visiteurs du parc de la Mondah (nord de Libreville), l'Agence Nationale des Parcs Nationaux (ANPN) fait construire une paillote circulaire couverte d'un toit conique en tuiles de bardeaux de bois.
-- Le diamètre de la paillote au sol est D = 6 mètres (donc rayon r = 3 m).
-- La hauteur du cône de toiture est h = 2,25 m.
-
-1. Calculer la longueur de la génératrice g du toit au centimètre près.
-2. Calculer l'angle α du patron du toit au degré près.
-3. Calculer l'aire latérale du toit en utilisant la formule A_lat = π × r × g (prendre π ≈ 3,1416).
-4. Chaque mètre carré de toiture nécessite 45 bardeaux de bois vendus par paquets de 50 unités à 18 500 FCFA le paquet.
-   a) Combien de bardeaux faut-il commander au total en prévoyant 10% de marge de découpe ?
-   b) Combien de paquets complets faut-il acheter et quel est le coût total de la toiture ?
-
----
-
-## Solutions détaillées des Travaux Dirigés
-
-### Solution 1.1
-1. Dans le triangle rectangle formé par la hauteur, le rayon et la génératrice :
-   g² = r² + h² = 3² + 4² = 9 + 16 = 25.
-   **g = √25 = 5 cm**.
-2. α = (r / g) × 360° = (3 / 5) × 360° = 0,6 × 360° = **216°**.
-
-### Solution 1.2
-À l'intersection des deux droites :
-2x - 1 = -x + 5
-2x + x = 5 + 1
-3x = 6  =>  x = 2.
-Puis y = 2(2) - 1 = 4 - 1 = 3.
-Le point d'intersection est **I(2 ; 3)**.
-
-### Solution 2.1
-1. On sait que α = (r / g) × 360°.
-   180° = (r / 15) × 360°
-   180 / 360 = r / 15  =>  1/2 = r / 15  =>  **r = 15 / 2 = 7,5 cm**.
-2. D'après le théorème de Pythagore dans le cône :
-   g² = h² + r²  =>  h² = g² - r²
-   h² = 15² - (7,5)² = 225 - 56,25 = 168,75 = 675 / 4.
-   h = √(675) / 2 = √(225 × 3) / 2 = **(15√3) / 2 cm**.
-3. Comme √3 ≈ 1,732 :
-   h ≈ (15 × 1,732) / 2 ≈ 12,99 cm ≈ **13,0 cm** (soit 130 mm).
-
-### Solution 2.2
-1. Droite (D1) : 2x - y = 3  =>  y = 2x - 3.
-   Si x = 0, y = -3  =>  Point A(0 ; -3).
-   Si x = 2, y = 2(2) - 3 = 1  =>  Point B(2 ; 1).
-2. Droite (D2) : x + 2y = 4  =>  2y = -x + 4  =>  y = -0,5x + 2.
-   Si x = 0, y = 2  =>  Point C(0 ; 2).
-   Si x = 4, y = 0  =>  Point D(4 ; 0).
-3. Graphiquement, les deux droites se croisent au point I de coordonnées **(2 ; 1)**.
-4. Calcul de vérification :
-   2x - 3 = -0,5x + 2
-   2,5x = 5  =>  x = 5 / 2,5 = 2.
-   y = 2(2) - 3 = 1.
-   Le couple solution est bien **S = {(2 ; 1)}**.
-
-### Solution 3.1
-1. r = 3 m et h = 2,25 m.
-   g² = r² + h² = 3² + (2,25)² = 9 + 5,0625 = 14,0625.
-   **g = √14,0625 = 3,75 mètres** (exactement 3 m et 75 cm).
-2. α = (r / g) × 360° = (3 / 3,75) × 360° = 0,8 × 360° = **288°**.
-3. Aire latérale :
-   A_lat = π × r × g = 3,1416 × 3 × 3,75 = **35,343 m²** (environ 35,34 m²).
-4. a) Nombre de bardeaux de base :
-      35,343 × 45 ≈ 1 590,4 bardeaux.
-      Avec 10% de marge de découpe supplémentaire :
-      1 590,4 × 1,10 = 1 749,4 bardeaux, soit **1 750 bardeaux**.
-   b) Nombre de paquets de 50 :
-      1 750 ÷ 50 = **35 paquets**.
-      Coût total de la toiture :
-      35 × 18 500 FCFA = **647 500 FCFA**.
-
----
-
-## IV. Évaluation formative & QCM interactif (8 questions)
-
-**Question 1 :**  
-Dans un cône de révolution de rayon r, de hauteur h et de génératrice g, quelle relation métrique lie toujours ces trois longueurs ?  
-- A) g = r + h  
-- B) g² = r² + h²  
-- C) h² = g² + r²  
-- D) g² = r² - h²  
-*Réponse correcte :* B  
-*Explication :* La hauteur [SO] est perpendiculaire au plan de la base en son centre O. Le triangle SOA est donc rectangle en O, ce qui donne par le théorème de Pythagore SA² = SO² + OA², soit g² = h² + r².
-
-**Question 2 :**  
-Quelle est la formule donnant l'angle α (en degrés) du secteur de disque formant le patron de la surface latérale d'un cône ?  
-- A) α = (g / r) × 360°  
-- B) α = (r / h) × 180°  
-- C) α = (r / g) × 360°  
-- D) α = (h / g) × 360°  
-*Réponse correcte :* C  
-*Explication :* La longueur de l'arc du secteur latéral (α/360°) × 2πg doit égaler le périmètre de la base circulaire 2πr. En simplifiant, on obtient α = (r / g) × 360°.
-
-**Question 3 :**  
-Si le rayon d'un cône est r = 5 cm et sa génératrice g = 10 cm, quel est l'angle du secteur de son patron latéral ?  
-- A) 90°  
-- B) 120°  
-- C) 180°  
-- D) 240°  
-*Réponse correcte :* C  
-*Explication :* α = (5 / 10) × 360° = 0,5 × 360° = 180°. La surface latérale se déploie exactement en un demi-disque.
-
-**Question 4 :**  
-Graphiquement, la solution d'un système de deux équations du premier degré à deux inconnues correspond à :  
-- A) L'ordonnée à l'origine de la première droite.  
-- B) Les coordonnées du point d'intersection des deux droites.  
-- C) L'aire du triangle formé par les deux droites et l'axe des abscisses.  
-- D) La moyenne des deux coefficients directeurs.  
-*Réponse correcte :* B  
-*Explication :* Chaque équation linéaire correspond à une droite. Un point appartient aux deux droites si et seulement si ses coordonnées (x ; y) vérifient les deux équations. C'est le point d'intersection des droites.
-
-**Question 5 :**  
-Que peut-on affirmer si les deux droites associées à un système d'équations ont le même coefficient directeur mais des ordonnées à l'origine différentes ?  
-- A) Le système a une unique solution.  
-- B) Les droites sont confondues et le système a une infinité de solutions.  
-- C) Les droites sont strictement parallèles et le système n'admet aucune solution.  
-- D) Les droites sont perpendiculaires.  
-*Réponse correcte :* C  
-*Explication :* Des droites ayant le même coefficient directeur et des ordonnées à l'origine distinctes sont strictement parallèles. Elles ne se croisent jamais, donc le système n'a aucune solution (ensemble vide ∅).
-
-**Question 6 :**  
-Un cône de révolution a pour rayon r = 8 cm et pour génératrice g = 17 cm. Quelle est sa hauteur h ?  
-- A) 9 cm  
-- B) 15 cm  
-- C) 25 cm  
-- D) √353 cm  
-*Réponse correcte :* B  
-*Explication :* h² = g² - r² = 17² - 8² = 289 - 64 = 225. Donc h = √225 = 15 cm.
-
-**Question 7 :**  
-L'aire latérale d'un cône de révolution de rayon de base r et de génératrice g est donnée par la formule :  
-- A) A = 2 × π × r × h  
-- B) A = π × r² × h  
-- C) A = π × r × g  
-- D) A = (1/3) × π × r²  
-*Réponse correcte :* C  
-*Explication :* L'aire latérale d'un cône vaut l'aire du secteur circulaire de rayon g et d'angle α, soit (α/360°) × π × g². Comme α/360° = r/g, on a A = (r/g) × π × g² = π × r × g.
-
-**Question 8 :**  
-Les droites (D1) : y = 3x - 4 et (D2) : y = -2x + 6 se coupent au point de coordonnées :  
-- A) (2 ; 2)  
-- B) (1 ; -1)  
-- C) (0 ; -4)  
-- D) (3 ; 5)  
-*Réponse correcte :* A  
-*Explication :* On résout 3x - 4 = -2x + 6 => 5x = 10 => x = 2. Puis y = 3(2) - 4 = 2. Le point d'intersection est (2 ; 2).
+**Erreurs fréquentes à éliminer avant le BEPC :** Toujours vérifier graphiquement ET par le calcul le point d'intersection.

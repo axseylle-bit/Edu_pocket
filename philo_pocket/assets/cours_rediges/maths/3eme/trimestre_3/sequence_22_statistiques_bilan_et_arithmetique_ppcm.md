@@ -1,288 +1,76 @@
-# Séquence 22 : Arithmétique (PPCM) et Bilan de Statistiques
+# STATISTIQUES BILAN ET ARITHMETIQUE PPCM
+**Classe : 3ème · Trimestre 3 · Palier 6 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
 
-**Niveau :** Troisième (3ème)  
-**Discipline :** Mathématiques  
-**Trimestre :** 3  
-**Semaine IPN :** Semaine 27 (Séquences 44 et 45)  
-**Domaines :** Arithmétique & Nombres / Organisation et gestion de données (Statistiques)  
-**Références IPN Gabon :** Programme officiel 2026-2027 – PPCM et problèmes de périodicité/synchronisation, séries statistiques continues (classes, effectifs cumulés, moyenne pondérée, médiane, étendue et diagrammes).
+---
+## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
+
+## FICHE DE LEÇON 42.1 : Cône de révolution (B) : section plane et tronc de cône (k, k², k³)
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 6 :** À la fin du palier 6 (Bilan terminal de 3ème), l'élève doit pouvoir mobiliser de manière intégrée l'ensemble des ressources du collège : section plane d'un cône de révolution, arithmétique (PGCD, nombres premiers entre eux), statistiques regroupées en classes (moyenne, classe modale, polygone ECC), résolution algébrique de systèmes dans ℝ × ℝ (substitution et combinaison), applications linéaires, ainsi que les homothéties et rotations.
+- **Séquence :** Séquence 42 : Cônes de révolution (Partie B).
+- **Objectifs spécifiques :** • Déterminer la nature et le rayon de la section d'un cône par un plan parallèle à sa base (disque de rayon R' = kR). • Calculer l'aire de la section (× k²), le volume du cône réduit (× k³) et le volume d'un tronc de cône — Sujet Zéro BEPC 2027 !
+- **Termes nouveaux :** Section circulaire, rapport de réduction k, tronc de cône.
+- **Matériel pédagogique :** Maquette de cône coupé, calculatrice.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle la règle k, k², k³ vue pour la pyramide. | Longueurs × k ; aires × k² ; volumes × k³. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous appliquons la section plane au cône de révolution, directement évaluée au QCM du Sujet Zéro BEPC 2027. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité (Sujet Zéro BEPC 2027) : Un cône d'aire de base 36π cm² est coupé par un plan parallèle à sa base au milieu de sa hauteur (k = 1/2). Quelle est l'aire du disque de section ? | A' = (1/2)² × 36π = (1/4) × 36π = 9π cm² ! |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : Section d'un cône (rayon R, hauteur h, volume V) à la distance h' = k·h du sommet : • Disque de rayon **R' = k·R** et d'aire **A' = k²·A**. • Volume réduit : **V' = k³·V** ; Volume du tronc de cône : **V_tronc = V − V' = V(1 − k³)**. | Recopient les formules encadrées. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Cône de rayon 6 cm, hauteur 12 cm coupé à 8 cm du sommet. Calculer k, R' et V_tronc. **Niveau 2 (Type BEPC) :** Un verre conique de hauteur 12 cm est rempli aux 3/4 de sa hauteur. Quel pourcentage du volume total contient-il ? | 1) k = 2/3 ; R' = 4 cm ; V = 144π ; V' = (8/27)×144π = 128π/3 → V_tronc = 304π/3 ≈ 318,2 cm³. 2) (3/4)³ = 27/64 ≈ 42,2 %. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Si un verre conique est rempli à mi-hauteur, est-il à moitié plein ? » | Non ! Il ne contient que (1/2)³ = 1/8 = 12,5 % de son volume total. |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Un seau en forme de tronc de cône provient d'un cône de hauteur 40 cm et rayon 15 cm coupé à 20 cm du sommet. Calculer sa capacité en litres. | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 42 – Leçon 42.1 : Section plane d'un cône et tronc de cône. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
 
-## I. Situation-problème contextualisée (Gabon)
+## FICHE DE LEÇON 44.1 : Statistiques (B) : séries regroupées en classes et polygone des ECC
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 6 :** À la fin du palier 6 (Bilan terminal de 3ème), l'élève doit pouvoir mobiliser de manière intégrée l'ensemble des ressources du collège : section plane d'un cône de révolution, arithmétique (PGCD, nombres premiers entre eux), statistiques regroupées en classes (moyenne, classe modale, polygone ECC), résolution algébrique de systèmes dans ℝ × ℝ (substitution et combinaison), applications linéaires, ainsi que les homothéties et rotations.
+- **Séquence :** Séquence 44 : Statistiques (Partie B).
+- **Objectifs spécifiques :** • Identifier l'amplitude, le centre de chaque classe [a ; b[ et la classe modale. • Calculer la moyenne approchée à l'aide des centres de classes et lire la médiane sur le polygone des ECC.
+- **Termes nouveaux :** Classe [a ; b[, amplitude b − a, centre (a+b)/2, classe modale, polygone des ECC.
+- **Matériel pédagogique :** Règle, papier millimétré, calculatrice.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
 
-À Makokou (province de l'Ogooué-Ivindo), un centre hospitalier régional et un complexe forestier gèrent deux aspects clés de leurs opérations :
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle comment calculer la moyenne d'une série discrète. | M = (∑ n_i x_i) / N. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous traitons les séries regroupées en classes (tailles, notes par tranches) et le polygone des effectifs cumulés croissants. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Notes de 40 candidats au BEPC blanc : [0;5[ (4), [5;10[ (10), [10;15[ (18), [15;20[ (8). Calculer les centres, la classe modale, la moyenne et les ECC. | Centres : 2,5 ; 7,5 ; 12,5 ; 17,5. Classe modale : [10;15[. Moyenne = (10+75+225+140)/40 = 11,25. ECC : 4 ; 14 ; 32 ; 40. |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : • **Amplitude** de [a ; b[ : b − a ; **Centre** c_i = (a + b) / 2. • **Classe modale :** Classe de plus grand effectif (à amplitudes égales). • **Moyenne :** M = (∑ n_i c_i) / N. • **Polygone des ECC :** On relie les points (borne supérieure ; ECC) en partant de (borne min ; 0) ; la médiane se lit pour y = N/2. | Recopient les définitions et tracent le polygone des ECC. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Donner les centres et la classe modale de : [140;150[ (5), [150;160[ (12), [160;170[ (8). **Niveau 2 (Type BEPC) :** Calculer la moyenne des tailles ci-dessus et le pourcentage d'élèves mesurant au moins 150 cm. | 1) Centres 145, 155, 165 ; classe modale [150;160[. 2) M = 3 905 / 25 = 156,2 cm ; ≥ 150 cm : 20/25 = 80 %. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Sur le polygone des ECC, à quelle ordonnée lit-on la médiane ? » | À l'ordonnée N / 2 (50 % des effectifs). |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Calculer moyenne, ECC et tracer le polygone pour : [0;10[ (6), [10;20[ (14), [20;30[ (10). | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 44 – Leçon 44.1 : Séries regroupées en classes et polygone des ECC. » | Remplissent le cahier de texte. |
 
-1. **La ronde de surveillance et la navette médicale (Arithmétique - PPCM) :**
-   Deux véhicules tout-terrain partent ensemble du centre de Makokou à 6h00 du matin :
-   - Le véhicule A effectue une tournée de contrôle sanitaire des postes forestiers qui dure exactement 45 minutes par boucle.
-   - Le véhicule B assure une navette de transport des personnels soignants vers l'hôpital de district qui dure exactement 60 minutes par boucle.
-   Le chef de parc souhaite savoir au bout de combien de temps les deux véhicules se retrouveront simultanément au point de départ pour la première fois, et à quelle heure exacte cela se produira.
-
-2. **Étude statistique des naissances (Statistiques) :**
-   La maternité du centre hospitalier de Makokou a enregistré la masse à la naissance (en kg) de 80 nouveau-nés au cours d'un trimestre. Les données ont été regroupées en classes de masses :
-   - Classe [2,0 ; 2,5[ : 8 bébés
-   - Classe [2,5 ; 3,0[ : 24 bébés
-   - Classe [3,0 ; 3,5[ : 32 bébés
-   - Classe [3,5 ; 4,0[ : 12 bébés
-   - Classe [4,0 ; 4,5[ : 4 bébés
-
-**Défis posés aux élèves de 3ème :**
-- Calculer le PPCM des durées 45 et 60 pour déterminer l'heure de synchronisation des deux véhicules.
-- Dresser le tableau complet des effectifs et fréquences cumulés croissants, calculer la masse moyenne des nouveau-nés et déterminer la classe médiane.
-
----
-
-## II. Cours structuré et Savoirs fondamentaux
-
-### A. Le PPCM (Plus Petit Commun Multiple)
-
-#### 1. Définition
-Le **PPCM** de deux entiers naturels non nuls a et b, noté PPCM(a ; b), est le plus petit entier naturel non nul qui est multiple à la fois de a et de b.
-
-#### 2. Détermination par décomposition en facteurs premiers
-Pour calculer le PPCM de deux entiers naturels a et b :
-1. On décompose chaque nombre en produit de facteurs premiers.
-2. Le PPCM est le produit de **tous les facteurs premiers** (communs et non communs) figurant dans les décompositions, affectés chacun de son **plus grand exposant**.
-
-*Exemple didactique (le problème de Makokou) :*
-- 45 = 9 × 5 = 3² × 5.
-- 60 = 4 × 15 = 2² × 3 × 5.
-Facteurs présents : 2, 3 et 5.
-Plus grands exposants respectifs : 2 pour le facteur 2, 2 pour le facteur 3, 1 pour le facteur 5.
-**PPCM(45 ; 60) = 2² × 3² × 5 = 4 × 9 × 5 = 180**.
-Les deux véhicules se retrouveront donc après 180 minutes (soit 3 heures), c'est-à-dire à 9h00 du matin.
-
-#### 3. Relation fondamentale entre PGCD et PPCM
-Pour tous entiers naturels non nuls a et b :
-**PGCD(a ; b) × PPCM(a ; b) = a × b**
-
-*Vérification :*
-PGCD(45 ; 60) = 15.
-15 × 180 = 2 700.
-45 × 60 = 2 700. La propriété est vérifiée !
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
+## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-### B. Bilan de Statistiques : Séries continues et caractéristiques
+## FICHE TD 22 (Séq. 43 & 45) : Arithmétique : PGCD, soustractions successives et problèmes BEPC
+*Trimestre 3 · Palier 6 · Activités Numériques*
 
-#### 1. Vocabulaire des données groupées en classes
-Lorsque le caractère étudié est quantitatif continu (masse, taille, durée), on regroupe les données en intervalles semi-ouverts appelés **classes**, notés [a ; b[.
-- L'**amplitude** de la classe [a ; b[ est la différence : **L = b - a**.
-- Le **centre** de la classe [a ; b[ est la demi-somme : **c = (a + b) / 2**.
+### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
+1. **Application directe :** Calculer PGCD(165 ; 105) par soustractions successives puis vérifier par Euclide.
+2. **Entraînement guidé :** Rendre 105/165 irréductible et justifier pourquoi le numérateur et le dénominateur obtenus sont premiers entre eux.
+3. **Approfondissement / Type BEPC :** Trouver tous les diviseurs communs à 48 et 72.
 
-#### 2. Effectifs Cumulés Croissants (ECC) et Fréquences Cumulées (FCC)
-- L'**effectif cumulé croissant** d'une valeur ou d'une classe est la somme des effectifs de cette classe et de toutes les classes précédentes.
-- La **fréquence** d'une classe est le rapport : f = (effectif / Effectif total).
-- La **fréquence cumulée croissante** est la somme des fréquences de la classe et des classes précédentes.
+**Éléments de corrigé :** 1) PGCD = 15. 2) 105/165 = 7/11 ; PGCD(7 ; 11) = 1. 3) Diviseurs de PGCD(48;72)=24 : {1;2;3;4;6;8;12;24}.
 
-#### 3. Moyenne pondérée d'une série groupée en classes
-Pour calculer la moyenne d'une série groupée en classes :
-On multiplie le **centre de chaque classe** (ci) par l'**effectif correspondant** (ni), on additionne tous ces produits, puis on divise par l'effectif total N :
-**Moyenne = (Σ ni × ci) / N = (n1 × c1 + n2 × c2 + ... + nk × ck) / N**
+### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
+**Problème :** Une boulangerie de Mouila prépare 315 pains au chocolat et 225 croissants pour composer le maximum de paniers identiques vendus 3 500 FCFA pièce. Calculer la recette totale.
 
-#### 4. Médiane et Classe médiane
-- La **médiane** d'une série statistique est une valeur qui partage la population ordonnée en deux groupes de même effectif : 50% des individus ont une valeur inférieure ou égale à la médiane et 50% ont une valeur supérieure ou égale.
-- Pour une série groupée en classes, la **classe médiane** est la première classe dont l'effectif cumulé croissant atteint ou dépasse la moitié de l'effectif total (N / 2).
+**Corrigé détaillé :** PGCD(315 ; 225) = 45 paniers (7 pains + 5 croissants) → Recette = 45 × 3 500 = 157 500 FCFA.
 
-#### 5. Étendue
-L'**étendue** d'une série est la différence entre la plus grande valeur et la plus petite valeur de la série :
-**Étendue = Valeur maximale - Valeur minimale**
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3)
-
-### Niveau 1 : Applications directes du cours (4 points)
-
-#### Exercice 1.1
-1. Décomposer 24 et 36 en produit de facteurs premiers.
-2. En déduire PPCM(24 ; 36).
-3. Vérifier que PGCD(24 ; 36) × PPCM(24 ; 36) = 24 × 36.
-
-#### Exercice 1.2
-Soit la classe [10 ; 16[ :
-1. Déterminer son amplitude.
-2. Déterminer son centre.
-
----
-
-### Niveau 2 : Entraînement et calculs statistiques (6 points)
-
-#### Exercice 2.1 : Problème d'engrenage
-Une roue dentée A de 28 dents engrène avec une roue B de 42 dents.
-1. Calculer le PPCM de 28 et 42.
-2. Combien de tours complets chaque roue doit-elle effectuer avant que les dents initialement en contact ne se retrouvent à nouveau en contact pour la première fois ?
-
-#### Exercice 2.2 : Étude statistique des notes
-Les notes obtenues à un devoir de mathématiques par 30 élèves d'une classe de 3ème à Oyem sont résumées ci-dessous :
-- Note 8 : 4 élèves
-- Note 10 : 8 élèves
-- Note 12 : 10 élèves
-- Note 15 : 6 élèves
-- Note 18 : 2 élèves
-1. Déterminer la moyenne pondérée de la classe.
-2. Déterminer la note médiane.
-3. Déterminer l'étendue des notes.
-
----
-
-### Niveau 3 : Approfondissement et modélisation complexe (10 points)
-
-#### Exercice 3.1 : Étude complète des naissances à l'hôpital de Makokou
-Reprenons les données de la situation-problème des 80 nouveau-nés :
-- [2,0 ; 2,5[ : 8 bébés
-- [2,5 ; 3,0[ : 24 bébés
-- [3,0 ; 3,5[ : 32 bébés
-- [3,5 ; 4,0[ : 12 bébés
-- [4,0 ; 4,5[ : 4 bébés
-
-1. Recopier et compléter le tableau suivant :
-   - Colonne 1 : Classes de masses (en kg)
-   - Colonne 2 : Centres de classes ci
-   - Colonne 3 : Effectifs ni
-   - Colonne 4 : Effectifs cumulés croissants (ECC)
-   - Colonne 5 : Produits ni × ci
-2. Calculer la masse moyenne d'un nouveau-né dans cette maternité.
-3. Déterminer la classe médiane en justifiant clairement votre démarche.
-4. Calculer le pourcentage de nouveau-nés ayant une masse strictement inférieure à 3,0 kg.
-5. Déterminer l'étendue de cette distribution statistique.
-
----
-
-## Solutions détaillées des Travaux Dirigés
-
-### Solution 1.1
-1. 24 = 2³ × 3 et 36 = 2² × 3².
-2. PPCM(24 ; 36) = 2³ × 3² = 8 × 9 = **72**.
-3. PGCD(24 ; 36) = 2² × 3 = 12.
-   PGCD × PPCM = 12 × 72 = 864.
-   24 × 36 = 864. La relation est exacte.
-
-### Solution 1.2
-1. Amplitude : L = 16 - 10 = **6**.
-2. Centre : c = (10 + 16) / 2 = 26 / 2 = **13**.
-
-### Solution 2.1
-1. 28 = 2² × 7 et 42 = 2 × 3 × 7.
-   PPCM(28 ; 42) = 2² × 3 × 7 = 4 × 3 × 7 = **84 dents**.
-2. Nombre de tours :
-   Roue A : 84 ÷ 28 = **3 tours**.
-   Roue B : 84 ÷ 42 = **2 tours**.
-
-### Solution 2.2
-1. Moyenne pondérée :
-   M = (4×8 + 8×10 + 10×12 + 6×15 + 2×18) / 30
-   M = (32 + 80 + 120 + 90 + 36) / 30 = 358 / 30 ≈ **11,93 / 20**.
-2. Médiane :
-   Effectif total N = 30. N/2 = 15.
-   Effectifs cumulés :
-   - Jusqu'à 8 : 4 élèves
-   - Jusqu'à 10 : 4 + 8 = 12 élèves
-   - Jusqu'à 12 : 12 + 10 = 22 élèves.
-   Le 15ème et le 16ème élève ont tous deux la note 12.
-   La note médiane est donc **12 / 20**.
-3. Étendue : E = 18 - 8 = **10 points**.
-
-### Solution 3.1
-1. Tableau statistique complet :
-   - Classe [2,0 ; 2,5[ : Centre = 2,25 | ni = 8  | ECC = 8  | ni × ci = 8 × 2,25 = 18,0
-   - Classe [2,5 ; 3,0[ : Centre = 2,75 | ni = 24 | ECC = 32 | ni × ci = 24 × 2,75 = 66,0
-   - Classe [3,0 ; 3,5[ : Centre = 3,25 | ni = 32 | ECC = 64 | ni × ci = 32 × 3,25 = 104,0
-   - Classe [3,5 ; 4,0[ : Centre = 3,75 | ni = 12 | ECC = 76 | ni × ci = 12 × 3,75 = 45,0
-   - Classe [4,0 ; 4,5[ : Centre = 4,25 | ni = 4  | ECC = 80 | ni × ci = 4 × 4,25 = 17,0
-   - Total : Effectif = 80 | Somme ni × ci = 250,0.
-
-2. Masse moyenne :
-   Moyenne = 250,0 / 80 = **3,125 kg** (soit environ 3 kg et 125 g).
-
-3. Classe médiane :
-   Effectif total N = 80. La moitié de l'effectif est N / 2 = 40.
-   En regardant la colonne des ECC :
-   - Pour [2,0 ; 2,5[, ECC = 8 < 40.
-   - Pour [2,5 ; 3,0[, ECC = 32 < 40.
-   - Pour [3,0 ; 3,5[, ECC = 64 ≥ 40.
-   La classe médiane est donc la classe **[3,0 ; 3,5[**.
-
-4. Pourcentage < 3,0 kg :
-   Nombre de nouveau-nés concernés : 8 + 24 = 32 bébés.
-   Pourcentage = (32 / 80) × 100 = **40%**.
-
-5. Étendue :
-   Étendue = 4,5 - 2,0 = **2,5 kg**.
-
----
-
-## IV. Évaluation formative & QCM interactif (8 questions)
-
-**Question 1 :**  
-Quel est le PPCM des nombres 12 et 18 ?  
-- A) 6  
-- B) 24  
-- C) 36  
-- D) 72  
-*Réponse correcte :* C  
-*Explication :* 12 = 2² × 3 et 18 = 2 × 3². PPCM = 2² × 3² = 4 × 9 = 36.
-
-**Question 2 :**  
-Sachant que PGCD(a ; b) = 6 et a × b = 540, quelle est la valeur de PPCM(a ; b) ?  
-- A) 30  
-- B) 60  
-- C) 90  
-- D) 120  
-*Réponse correcte :* C  
-*Explication :* On utilise la formule PGCD × PPCM = a × b. Donc PPCM = (a × b) / PGCD = 540 / 6 = 90.
-
-**Question 3 :**  
-Dans une série statistique continue, quel est le centre de la classe [15 ; 25[ ?  
-- A) 10  
-- B) 18  
-- C) 20  
-- D) 22  
-*Réponse correcte :* C  
-*Explication :* Le centre est c = (15 + 25) / 2 = 40 / 2 = 20.
-
-**Question 4 :**  
-Si l'effectif total d'une série statistique est N = 50, quel rang de l'effectif cumulé permet d'identifier la classe médiane ?  
-- A) 20  
-- B) 25  
-- C) 30  
-- D) 50  
-*Réponse correcte :* B  
-*Explication :* La médiane sépare la série ordonnée en deux groupes d'égal effectif, correspondant à N / 2 = 50 / 2 = 25.
-
-**Question 5 :**  
-Trois lampes clignotent respectivement toutes les 4 secondes, toutes les 6 secondes et toutes les 8 secondes. Si elles s'allument ensemble, au bout de combien de secondes se rallumeront-elles simultanément ?  
-- A) 12 secondes  
-- B) 18 secondes  
-- C) 24 secondes  
-- D) 48 secondes  
-*Réponse correcte :* C  
-*Explication :* On cherche PPCM(4 ; 6 ; 8). 4 = 2², 6 = 2 × 3, 8 = 2³. Le PPCM est 2³ × 3 = 8 × 3 = 24 secondes.
-
-**Question 6 :**  
-Quelle est l'étendue de la série de données { 3 ; 7 ; 12 ; 15 ; 24 ; 31 } ?  
-- A) 15  
-- B) 28  
-- C) 31  
-- D) 34  
-*Réponse correcte :* B  
-*Explication :* Étendue = Valeur maximale - Valeur minimale = 31 - 3 = 28.
-
-**Question 7 :**  
-Si les effectifs cumulés croissants successifs de quatre classes sont 5, 17, 32 et 40, quel est l'effectif de la troisième classe ?  
-- A) 12  
-- B) 15  
-- C) 17  
-- D) 32  
-*Réponse correcte :* B  
-*Explication :* L'effectif d'une classe est la différence entre son ECC et l'ECC précédent : 32 - 17 = 15.
-
-**Question 8 :**  
-Un diagramme circulaire représente une population de 120 élèves où 30 d'entre eux pratiquent le football. Quel est l'angle en degrés du secteur circulaire correspondant ?  
-- A) 60°  
-- B) 75°  
-- C) 90°  
-- D) 120°  
-*Réponse correcte :* C  
-*Explication :* La proportion est de 30 / 120 = 1/4. L'angle correspondant est (1/4) × 360° = 90°.
+**Erreurs fréquentes à éliminer avant le BEPC :** Les diviseurs communs à a et b sont exactement les diviseurs de PGCD(a ; b).

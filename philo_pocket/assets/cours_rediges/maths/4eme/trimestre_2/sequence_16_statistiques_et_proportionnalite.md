@@ -1,335 +1,99 @@
-# SÉQUENCE 16 : ORGANISATION DE DONNÉES – STATISTIQUES ET PROPORTIONNALITÉ (POURCENTAGES, ÉCHELLES, VITESSE)
+# STATISTIQUES ET PROPORTIONNALITE
+**Classe : 4ème · Trimestre 2 · Palier 4 · Quota officiel : 4 h/semaine (2 leçons de 50 min + 2 séances TD/remédiation de 50 min)**
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
 
-**Discipline :** Mathématiques  
-**Classe :** Quatrième (4ème) – Collège  
-**Trimestre :** 2ème Trimestre  
-**Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 22)  
-**Semaine de l'année :** Semaine 19 (Semaine 7 du 2ème Trimestre)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
-**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
+---
+## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
+
+## FICHE DE LEÇON 20.1 : Statistiques (1) : vocabulaire et tableau des effectifs
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
+- **Classe :** 4ème | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 4 :** À la fin du palier 4, l'élève doit pouvoir résoudre une situation problème faisant intervenir : les équations x + a = b et ax = b dans ℚ, les médianes et le centre de gravité d'un triangle, le vocabulaire statistique, la proportionnalité (produits en croix), l'utilisation de la propriété de Thalès pour calculer des longueurs, le cylindre droit (aire latérale et volume), ainsi que le repérage dans le plan.
+- **Séquence :** Séquence 20 : Statistiques (1).
+- **Objectifs spécifiques :** • Identifier la population, l'individu, le caractère (qualitatif ou quantitatif), les modalités, les effectifs et l'effectif total. • Organiser des données brutes dans un tableau des effectifs et identifier le mode.
+- **Termes nouveaux :** Population, individu, caractère qualitatif/quantitatif, modalité, effectif, effectif total, mode.
+- **Matériel pédagogique :** Tableau, craies de couleur.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 4ème, Progression & Curriculum Maths 4ème (IPN/IGS Gabon 2026–2027).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Sonde rapidement 20 élèves de la classe sur leur sport préféré ou leur âge. | Participent au relevé. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous introduisons le vocabulaire officiel des statistiques pour analyser des enquêtes réelles. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : On relève les notes sur 20 de 16 élèves de 4ème : 12 ; 10 ; 14 ; 12 ; 8 ; 10 ; 12 ; 16 ; 14 ; 10 ; 12 ; 14 ; 8 ; 12 ; 16 ; 10. Faire classer dans un tableau. | Dressent le tableau (8:2 ; 10:4 ; 12:5 ; 14:3 ; 16:2), vérifient N = 16 et repèrent le mode (12). |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : • **Population :** Ensemble étudié (ex. les élèves de la classe). • **Individu :** Un élément de la population. • **Caractère :** Propriété observée (**quantitatif** si numérique, **qualitatif** sinon). • **Modalités :** Valeurs prises par le caractère. • **Effectif :** Nombre d'individus ayant une modalité ; **Effectif total N** = somme des effectifs. • **Mode :** Modalité ayant le plus grand effectif. | Recopient les définitions et le tableau. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application directe) :** Identifier population, caractère (nature) et mode sur l'enquête des moyens de transport à Libreville (bus 14, taxi 8, marche 18, voiture 5). **Niveau 2 (Raisonnement) :** Dans un tableau d'effectif total N = 40, une case manque : 7 ; 12 ; ? ; 9. Trouver l'effectif manquant et le mode. | 1) Caractère qualitatif ; N = 45 ; mode : marche (18). 2) 40 − 28 = 12 (deux modes ex æquo : 12). |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « La couleur des yeux est-elle un caractère quantitatif ou qualitatif ? » | Qualitatif (non numérique). |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Organiser dans un tableau les âges de 15 élèves (13 ; 14 ; 13 ; 15 ; 14 ; 14 ; 13 ; 14 ; 15 ; 13 ; 14 ; 14 ; 15 ; 13 ; 14) et donner N et le mode. | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 20 – Leçon 20.1 : Vocabulaire statistique et effectifs. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
 
----
+## FICHE DE LEÇON 21.1 : Proportionnalité : tableaux et propriété des produits en croix
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
+- **Classe :** 4ème | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 4 :** À la fin du palier 4, l'élève doit pouvoir résoudre une situation problème faisant intervenir : les équations x + a = b et ax = b dans ℚ, les médianes et le centre de gravité d'un triangle, le vocabulaire statistique, la proportionnalité (produits en croix), l'utilisation de la propriété de Thalès pour calculer des longueurs, le cylindre droit (aire latérale et volume), ainsi que le repérage dans le plan.
+- **Séquence :** Séquence 21 : Proportionnalité.
+- **Objectifs spécifiques :** • Reconnaître un tableau de proportionnalité par les quotients ou les produits en croix. • Calculer une quatrième proportionnelle par le produit en croix.
+- **Termes nouveaux :** Coefficient de proportionnalité, quatrième proportionnelle, produits en croix.
+- **Matériel pédagogique :** Tableau, calculatrice.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 4ème, Progression & Curriculum Maths 4ème (IPN/IGS Gabon 2026–2027).
 
-## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle : si 3 cahiers coûtent 1 350 FCFA, combien coûtent 5 cahiers ? | 450 × 5 = 2 250 FCFA. |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous utilisons la propriété des produits en croix pour vérifier une proportionnalité et calculer une quatrième proportionnelle. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Comparer 3/5 et 9/15 puis les produits 3 × 15 et 5 × 9. Généraliser à a/b = c/d. | Constatent : a/b = c/d ⇔ a × d = b × c. |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **Propriété des produits en croix :** Dans un tableau à 4 cases (a, c en haut ; b, d en bas), il y a proportionnalité si et seulement si **a × d = b × c**. **Quatrième proportionnelle :** Si a/b = c/x, alors **x = (b × c) / a**. | Recopient la propriété encadrée. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application directe) :** Calculer x dans le tableau de proportionnalité : (4 ; 7) et (10 ; x). **Niveau 2 (Raisonnement) :** Une voiture consomme 6,5 L aux 100 km. Combien consomme-t-elle sur les 380 km Libreville–Mouila ? Avec 39 L, quelle distance parcourt-elle ? | 1) x = (10 × 7)/4 = 17,5. 2) (6,5 × 380)/100 = 24,7 L ; (39 × 100)/6,5 = 600 km. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Les fractions 5/8 et 7/11 sont-elles égales ? » | 5 × 11 = 55 ≠ 56 = 8 × 7 → non. |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** 8 m de câble SEEG pèsent 3,6 kg. Quelle est la masse de 15 m ? Quelle longueur pèse 9 kg ? | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 21 – Leçon 21.1 : Proportionnalité et produits en croix. » | Remplissent le cahier de texte. |
 
-### 🎯 Compétences visées de la séquence
-À l'issue de cette séquence, l'apprenant de 4ème sera capable de :
-1. **Organiser des données statistiques** dans un tableau avec valeurs, effectifs, fréquences et pourcentages.
-2. **Construire et interpréter** un diagramme en bâtons et un diagramme circulaire (calcul des angles proportionnels : Angle = Fréquence × 360°).
-3. **Appliquer et calculer des pourcentages** d'augmentation ou de réduction dans des situations financières.
-4. **Utiliser une échelle cartographique** pour convertir des distances réelles et des distances sur plan.
-5. **Calculer une vitesse moyenne, une distance ou une durée** à l'aide de la formule v = d / t et convertir entre km/h et m/s.
-6. **Résoudre des problèmes économiques et géographiques** en contexte gabonais (fréquentation du Transgabonais, carte routière Libreville–Franceville, navigation maritime à Port-Gentil).
-
----
-
-### 🧭 Tableau d'organisation didactique (4 phases IPN)
-
-| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 30 min | Présente le relevé des passagers par classe dans un train de la SETRAG reliant Owendo à Franceville et la carte du réseau ferré à l'échelle. | Calcule les pourcentages de voyageurs et convertit une distance mesurée à la règle sur la carte en kilomètres réels. | Carte géographique du Gabon, tableau de données, ardoise. |
-| **2. Apprentissage systématique** | 90 min | Définit population, effectif, fréquence f = n / N, formule des angles du diagramme circulaire, échelle E = d_plan / d_réelle, et v = d / t. | Note les définitions, apprend à convertir les heures décimales en heures/minutes (ex: 2,5 h = 2h 30 min), s'exerce au rapporteur. | Rapporteur, calculatrice, règle graduée, cahier de cours. |
-| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices gradués : tableaux statistiques à compléter, calculs de vitesses de pirogues, pourcentages de soldes. | Travaille individuellement puis en binôme, applique le produit en croix pour chaque grandeur proportionnelle. | Fiche de TD niveaux 1 et 2. |
-| **4. Évaluation / Intégration** | 40 min | Propose une situation de transport maritime Libreville – Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise la vitesse v = d / t, les fréquences et l'échelle pour planifier une traversée maritime. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
-
----
-
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
+## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## II. Cours structuré et Savoirs fondamentaux
+## FICHE TD – SÉQUENCE 20 : Statistiques (1) : vocabulaire et tableau des effectifs
+*Trimestre 2 · Palier 4 · Activités Numériques*
 
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : STATISTIQUES (EFFECTIFS, FRÉQUENCES ET DIAGRAMMES)
+### SÉANCE 3 (50 min) — Travaux Dirigés & Exercices gradués (Niveau 4ème)
+1. **Application directe :** Classer chaque caractère (qualitatif ou quantitatif) : taille des élèves, province d'origine, nombre de frères, matière préférée.
+2. **Entraînement guidé :** Dresser le tableau des effectifs de la série : 10 ; 12 ; 14 ; 12 ; 10 ; 12 ; 16 ; 14 ; 12 ; 8 ; 10 ; 14. Donner N et le mode.
+3. **Approfondissement / Raisonnement :** Trouver l'effectif manquant si N = 35 et les autres effectifs sont 6 ; 11 ; 9.
 
-### 1. Situation-problème introductive (Contexte gabonais)
-À la gare ferroviaire d'**Owendo**, le contrôleur enregistre la provenance provinciale d'un échantillon de **200 passagers** embarquant à bord de l'Express du Transgabonais :
-- Estuaire (Libreville/Owendo) : 80 passagers.
-- Moyen-Ogooué (Ndjolé) : 30 passagers.
-- Ogooué-Ivindo (Booué) : 40 passagers.
-- Haut-Ogooué (Franceville/Moanda) : 50 passagers.
+**Éléments de corrigé (Séance 3) :** 1) Quantitatif ; qualitatif ; quantitatif ; qualitatif. 2) 8:1 ; 10:3 ; 12:4 ; 14:3 ; 16:1 ; N = 12 ; mode = 12. 3) 35 − 26 = 9.
 
-Comment synthétiser ces données dans un tableau clair et réaliser un diagramme circulaire représentatif pour le rapport d'activité annuel ?
+### SÉANCE 4 (50 min) — Problème de transfert (contexte gabonais) & Remédiation ciblée
+**Problème :** Une enquête dans un collège de Lambaréné porte sur le temps de trajet (en min) de 30 élèves : 10 min (8), 20 min (12), 30 min (6), 45 min (4). Préciser la population, l'individu, le caractère (et sa nature) et le mode.
 
----
+**Corrigé détaillé (Séance 4) :** Population : les 30 élèves ; individu : un élève ; caractère : temps de trajet (quantitatif) ; mode : 20 min (effectif 12).
 
-### 2. Cours magistral : Vocabulaire Statistique et Calculs
+**Erreurs fréquentes à anticiper & Remédiation :** Donner l'effectif maximal (12) comme mode au lieu de la modalité correspondante (20 min).
 
-#### A. Vocabulaire de base
-- **Population :** Ensemble des individus ou éléments étudiés (ici, les 200 passagers).
-- **Caractère :** Propriété étudiée sur chaque individu (ici, la province de provenance).
-- **Effectif d'une valeur :** Nombre de fois où cette valeur apparaît dans la série.
-- **Effectif total (N) :** Somme de tous les effectifs de la série (N = 80 + 30 + 40 + 50 = 200).
-
-#### B. La Fréquence
-La **fréquence** d'une valeur est le quotient de son effectif par l'effectif total :
-**Fréquence = Effectif / Effectif total = n / N**
-- La fréquence est un nombre compris entre 0 et 1 : **0 ≤ f ≤ 1**.
-- La somme de toutes les fréquences d'une série statistique est toujours **égale à 1**.
-- Pour exprimer la fréquence en **pourcentage** :  
-  **Fréquence en % = Fréquence × 100** (la somme des pourcentages vaut 100%).
-
-*Tableau statistique d'Owendo :*
-
-| Province | Effectif (n) | Fréquence (décimale) | Fréquence en % | Angle du secteur circulaire |
-| :--- | :--- | :--- | :--- | :--- |
-| Estuaire | 80 | 80 / 200 = 0,40 | 40 % | 0,40 × 360° = **144°** |
-| Moyen-Ogooué | 30 | 30 / 200 = 0,15 | 15 % | 0,15 × 360° = **54°** |
-| Ogooué-Ivindo | 40 | 40 / 200 = 0,20 | 20 % | 0,20 × 360° = **72°** |
-| Haut-Ogooué | 50 | 50 / 200 = 0,25 | 25 % | 0,25 × 360° = **90°** |
-| **Total** | **200** | **1,00** | **100 %** | **360°** |
-
-#### C. Construction du diagramme circulaire
-Dans un diagramme circulaire (camembert), la mesure de l'angle de chaque secteur est proportionnelle à l'effectif ou à la fréquence correspondante :
-**Angle en degrés = Fréquence × 360°** (ou Angle = (Effectif / Effectif total) × 360°).
+**Observations / Suivi des acquis de la semaine :** ___________________________________________
 
 ---
 
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : PROPORTIONNALITÉ (POURCENTAGES, ÉCHELLES ET VITESSE)
+## FICHE TD – SÉQUENCE 21 : Proportionnalité : tableaux et produits en croix
+*Trimestre 2 · Palier 4 · Activités Numériques*
 
-### 1. Pourcentages
-- **Prendre t % d'une quantité Q :**  
-  Valeur = Q × (t / 100)  
-  *Exemple :* Dans un collège de Libreville de 850 élèves, 60% sont des filles.  
-  Nombre de filles = 850 × (60 / 100) = 850 × 0,60 = **510 filles**.
-- **Calculer une réduction :**  
-  Un sac de riz coûte 15 000 FCFA. Il bénéficie d'une remise de 20%.  
-  Montant remise = 15 000 × 0,20 = 3 000 FCFA.  
-  Nouveau prix = 15 000 - 3 000 = **12 000 FCFA**.
+### SÉANCE 3 (50 min) — Travaux Dirigés & Exercices gradués (Niveau 4ème)
+1. **Application directe :** Vérifier par les produits en croix si les tableaux suivants sont de proportionnalité : (6 ; 9) / (10 ; 15) et (4 ; 7) / (6 ; 10).
+2. **Entraînement guidé :** Calculer x dans : 5 / 8 = x / 20 ; 12 / x = 9 / 15.
+3. **Approfondissement / Raisonnement :** Un plan est à l'échelle 1/250 000. Quelle distance réelle (km) sépare deux villes distantes de 6,4 cm sur le plan ?
 
----
+**Éléments de corrigé (Séance 3) :** 1) 6×15 = 90 = 9×10 (oui) ; 4×10 = 40 ≠ 42 (non). 2) x = 12,5 ; x = 20. 3) 6,4 × 250 000 = 1 600 000 cm = 16 km.
 
-### 2. Échelles de cartes et plans
-L'**échelle (E)** d'un plan ou d'une carte est le coefficient de proportionnalité qui permet de passer des dimensions réelles aux dimensions représentées, **exprimées dans la même unité** :
-**Échelle = Distance sur le plan / Distance réelle**
-- *Exemple :* Une carte est à l'échelle **1 / 1 000 000** (un millionième).
-  Cela signifie que 1 cm sur la carte représente 1 000 000 cm dans la réalité, soit **10 kilomètres** (car 1 km = 100 000 cm = 10⁵ cm).
-  Si la distance Libreville – Lambaréné mesure 24 cm sur cette carte, la distance réelle vaut :  
-  Distance réelle = 24 × 10 km = **240 km**.
+### SÉANCE 4 (50 min) — Problème de transfert (contexte gabonais) & Remédiation ciblée
+**Problème :** Une moto consomme 4,5 L de carburant pour 150 km. Quelle quantité lui faut-il pour parcourir 240 km entre Libreville et Lambaréné ? Combien cela coûte-t-il à 600 FCFA/L ?
 
----
+**Corrigé détaillé (Séance 4) :** Consommation : (4,5 × 240) / 150 = 7,2 L. Coût : 7,2 × 600 = 4 320 FCFA.
 
-### 3. Vitesse moyenne et conversion
-La vitesse moyenne **v** d'un mobile parcourant une distance **d** pendant une durée **t** est donnée par :
-**v = d / t**
-- **Distance :** d = v × t
-- **Durée :** t = d / v
+**Erreurs fréquentes à anticiper & Remédiation :** Diviser au lieu de multiplier dans le produit en croix.
 
-#### Conversions indispensables :
-1. **Heures décimales et minutes :**  
-   - 2,5 h = 2h + 0,5 h = 2h + (0,5 × 60 min) = **2h 30 min** (et non 2h 50 min !).  
-   - 1h 45 min = 1h + 45/60 h = 1h + 0,75 h = **1,75 heure**.
-2. **Entre km/h et m/s :**  
-   - 1 km/h = 1 000 m / 3 600 s = (1 / 3,6) m/s.  
-   - Pour passer de **m/s à km/h**, on **multiplie par 3,6**.  
-   - Pour passer de **km/h à m/s**, on **divise par 3,6**.  
-   *Exemple :* 20 m/s = 20 × 3,6 = **72 km/h**.
-
----
-
-### 4. Astuces PhiloPocket 💡 & Pièges à éviter ⚠️
-
-> 💡 **Astuce PhiloPocket : Le triangle de la vitesse v = d / t !**
-> Mets ton doigt sur la lettre que tu cherches :
-> - Tu veux **d** ? v et t sont côte à côte : **d = v × t**.
-> - Tu veux **v** ? d est au-dessus de t : **v = d / t**.
-> - Tu veux **t** ? d est au-dessus de v : **t = d / v**.
-> 
-> ⚠️ **Piège classique : 3,2 heures ne fait JAMAIS 3 heures et 20 minutes !**
-> La partie décimale 0,2 représente 0,2 × 60 = 12 minutes. Donc 3,2 h = 3 heures et 12 minutes.
-
----
-
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
-
-### 📝 Fiche de Travaux Dirigés (TD) à 3 niveaux
-
-### Niveau 1 : Application directe et automatismes (Socle fondamental)
-
-**Exercice 1 : Calculs statistiques simples**
-Une classe de 4ème compte 30 élèves. Le professeur de mathématiques relève le nombre de frères et sœurs de chaque élève :
-- 0 frère/sœur : 6 élèves.
-- 1 frère/sœur : 9 élèves.
-- 2 frères/sœurs : 12 élèves.
-- 3 frères/sœurs ou plus : 3 élèves.
-1. Calculer la fréquence de chaque valeur sous forme décimale et en pourcentage.
-2. Vérifier que la somme des fréquences est égale à 100%.
-3. Calculer l'angle du secteur circulaire correspondant aux élèves ayant 2 frères et sœurs.
-
-**Exercice 2 : Calculs de vitesse et d'échelle**
-1. Un train minier parcourt 180 km en 2 heures et 30 minutes.
-   a) Convertir 2h 30 min en heures décimales.
-   b) Calculer la vitesse moyenne du train en km/h.
-2. Sur une carte au 1 / 50 000, la distance entre deux carrefours de Libreville est de 8 cm.
-   Quelle est la distance réelle sur le terrain en mètres puis en kilomètres ?
-
----
-
-### Niveau 2 : Entraînement et consolidation (Analyse et justification)
-
-**Exercice 3 : Soldes et pourcentages dans un grand magasin de Libreville**
-Lors d'une promotion commerciale à Mbolo (Libreville) :
-1. Un ordinateur portable affiché à 320 000 FCFA bénéficie d'une remise de 15%.
-   Quel est le nouveau prix de l'ordinateur ?
-2. Le prix d'une imprimante passe de 80 000 FCFA à 68 000 FCFA.
-   a) Quel est le montant de la réduction en FCFA ?
-   b) Calculer le pourcentage de réduction appliqué.
-
-**Exercice 4 : Traversée maritime et conversion m/s**
-Une vedette rapide effectue la liaison maritime entre Libreville et Port-Gentil (distance maritime d = 150 km) à la vitesse moyenne de 50 km/h.
-1. Calculer la durée de la traversée en heures.
-2. Convertir la vitesse de 50 km/h en mètres par seconde (arrondir au dixième).
-3. Si la vedette appareille à 8h45 du port môle de Libreville, à quelle heure exacte arrive-t-elle à Port-Gentil ?
-
----
-
-### Niveau 3 : Problème de synthèse en contexte gabonais (Compétence intégrée)
-
-**Exercice 5 : Logistique de transport sur la Route Nationale 1 (Libreville – Ndjolé – Franceville)**
-Un camion gros porteur transportant des denrées alimentaires effectue le trajet entre Libreville et Franceville (distance totale D = 700 km).
-1. Le trajet se décompose en deux tronçons :
-   - Tronçon 1 (Libreville – Ndjolé) : 240 km parcourus à la vitesse moyenne de 60 km/h.  
-   - Tronçon 2 (Ndjolé – Franceville) : 460 km parcourus en 7 heures et 40 minutes.
-   a) Calculer la durée du Tronçon 1 en heures.  
-   b) Calculer la durée totale du voyage (en heures et minutes).  
-   c) Calculer la vitesse moyenne globale du camion sur l'ensemble des 700 km (arrondir au km/h près).
-2. Sur la carte routière nationale utilisée par le chauffeur, la distance de 700 km est représentée par un tracé de 35 cm.
-   Déterminer l'échelle exacte de cette carte sous la forme d'une fraction 1 / N.
-
----
-
-
-## Solutions détaillées des Travaux Dirigés
-
-### Corrigé Niveau 1
-**Exercice 1 :** (2 pts)
-1. Effectif total = 30 élèves.  
-   - 0 : 6 / 30 = **0,20** = **20 %**  
-   - 1 : 9 / 30 = **0,30** = **30 %**  
-   - 2 : 12 / 30 = **0,40** = **40 %**  
-   - 3 ou plus : 3 / 30 = **0,10** = **10 %**. (1 pt)
-2. Somme : 20% + 30% + 40% + 10% = **100 %**. (0,5 pt)
-3. Angle pour 2 frères/sœurs : 0,40 × 360° = **144°**. (0,5 pt)
-
-**Exercice 2 :** (2 pts)
-1. a) 2h 30 min = 2 + 30/60 = **2,5 heures**. (0,5 pt)  
-   b) v = d / t = 180 / 2,5 = **72 km/h**. (0,5 pt)
-2. Distance réelle = 8 cm × 50 000 = 400 000 cm.  
-   400 000 cm = **4 000 mètres** = **4 kilomètres**. (1 pt)
-
----
-
-### Corrigé Niveau 2
-**Exercice 3 :** (2,5 pts)
-1. Remise = 320 000 × 0,15 = 48 000 FCFA.  
-   Nouveau prix = 320 000 - 48 000 = **272 000 FCFA**. (1 pt)
-2. a) Réduction = 80 000 - 68 000 = **12 000 FCFA**. (0,5 pt)  
-   b) Taux = (12 000 / 80 000) × 100 = 0,15 × 100 = **15 %**. (1 pt)
-
-**Exercice 4 :** (2,5 pts)
-1. t = d / v = 150 / 50 = **3 heures**. (0,75 pt)
-2. Vitesse en m/s = 50 / 3,6 ≈ **13,9 m/s**. (0,75 pt)
-3. Départ à 8h45 + 3h00 = **11h45**. (1 pt)
-
----
-
-### Corrigé Niveau 3 (Logistique Libreville – Franceville) (3 pts)
-1. a) Tronçon 1 : t₁ = 240 / 60 = **4 heures**. (0,5 pt)  
-   b) Durée totale = 4h + 7h 40 min = **11 heures et 40 minutes**. (0,75 pt)  
-   c) En heures décimales : 11h 40 min = 11 + 40/60 = 11 + 2/3 ≈ 11,667 heures.  
-   Vitesse moyenne globale = 700 / 11,667 ≈ **60 km/h**. (0,75 pt)
-2. Distance réelle = 700 km = 700 000 m = 70 000 000 cm.  
-   Échelle = 35 / 70 000 000 = (35 ÷ 35) / (70 000 000 ÷ 35) = **1 / 2 000 000**.  
-   L'échelle de la carte est de **1 / 2 000 000** (1 cm représente 20 km). (1 pt)
-
----
-
-
----
-
-## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
-
-### ❓ Mini-Quiz PhiloPocket (8 questions interactives QCM)
-
-### Question 1
-Dans une série statistique d'effectif total 50, une valeur a un effectif de 15. Quelle est sa fréquence en pourcentage ?
-- A) 15 %
-- B) 30 %
-- C) 50 %
-- D) 3,3 %
-*Réponse correcte :* **B**  
-*Explication :* Fréquence = 15 / 50 = 0,30 = 30 %.
-
-### Question 2
-Dans un diagramme circulaire, quelle est la formule pour calculer l'angle correspondant à une fréquence f ?
-- A) Angle = f × 100°
-- B) Angle = f × 180°
-- C) Angle = f × 360°
-- D) Angle = f / 360°
-*Réponse correcte :* **C**  
-*Explication :* Le cercle entier mesurant 360°, chaque secteur angulaire est donné par Angle = Fréquence × 360°.
-
-### Question 3
-Combien font 3,5 heures en heures et minutes ?
-- A) 3 heures et 5 minutes
-- B) 3 heures et 50 minutes
-- C) 3 heures et 30 minutes
-- D) 3 heures et 15 minutes
-*Réponse correcte :* **C**  
-*Explication :* 0,5 heure = 0,5 × 60 minutes = 30 minutes. Donc 3,5 h = 3 heures et 30 minutes.
-
-### Question 4
-Une voiture roule à 90 km/h. Quelle est sa vitesse en mètres par seconde (m/s) ?
-- A) 25 m/s
-- B) 324 m/s
-- C) 90 m/s
-- D) 15 m/s
-*Réponse correcte :* **A**  
-*Explication :* Pour convertir des km/h en m/s, on divise par 3,6 : 90 / 3,6 = 25 m/s.
-
-### Question 5
-Sur une carte à l'échelle 1 / 100 000, quelle distance réelle représente un segment de 5 cm ?
-- A) 500 m
-- B) 5 km
-- C) 50 km
-- D) 500 km
-*Réponse correcte :* **B**  
-*Explication :* 5 cm × 100 000 = 500 000 cm = 5 000 m = 5 km.
-
-### Question 6
-Un article coûte 20 000 FCFA. Quel est son prix après une augmentation de 10% ?
-- A) 22 000 FCFA
-- B) 21 000 FCFA
-- C) 18 000 FCFA
-- D) 20 100 FCFA
-*Réponse correcte :* **A**  
-*Explication :* Augmentation = 20 000 × 0,10 = 2 000 FCFA. Nouveau prix = 20 000 + 2 000 = 22 000 FCFA.
-
-### Question 7
-Quelle est la formule correcte pour calculer la durée t en fonction de la distance d et de la vitesse v ?
-- A) t = d × v
-- B) t = v / d
-- C) t = d / v
-- D) t = d + v
-*Réponse correcte :* **C**  
-*Explication :* Comme v = d / t, en isolant t on obtient t = d / v.
-
-### Question 8
-Si la somme de toutes les fréquences calculées dans un tableau ne fait pas 1 (ou 100%), que peut-on en déduire ?
-- A) C'est normal si les nombres sont impairs
-- B) Il y a obligatoirement une erreur de calcul
-- C) La population est infinie
-- D) C'est un diagramme en bâtons
-*Réponse correcte :* **B**  
-*Explication :* Par théorème fondamental, la somme des fréquences d'une série statistique complète est rigoureusement égale à 1 (ou 100%).
-
-
-### Grille critériée officielle IPN (Barème sur 20 points)
-- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
-- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
-- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
-- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
+**Observations / Suivi des acquis de la semaine :** ___________________________________________

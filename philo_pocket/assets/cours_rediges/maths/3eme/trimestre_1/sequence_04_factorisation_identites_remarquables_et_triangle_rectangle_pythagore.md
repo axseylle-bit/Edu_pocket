@@ -1,297 +1,78 @@
-# SÉQUENCE 4 : FACTORISATION PAR IDENTITÉS REMARQUABLES ET TRIANGLE RECTANGLE
+# FACTORISATION IDENTITES REMARQUABLES ET TRIANGLE RECTANGLE PYTHAGORE
+**Classe : 3ème · Trimestre 1 · Palier 1 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
 
-**Discipline :** Mathématiques  
-**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
-**Trimestre :** 1er Trimestre  
-**Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
-**Semaine de l'année :** Semaine 4 (Semaine 4 du 1er Trimestre)  
-**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
-**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
+---
+## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
+
+## FICHE DE LEÇON 6.1 : Calcul littéral (B) : développement, factorisation et priorités (BEPC)
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 1 :** À la fin du palier 1, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les statistiques (diagramme circulaire, mode, moyenne), le vocabulaire des probabilités, le calcul littéral (quotients, développement, factorisation), les angles au centre et arcs interceptés, les racines carrées et le théorème de Pythagore.
+- **Séquence :** Séquence 6 : Calcul littéral (Partie B).
+- **Objectifs spécifiques :** • Développer, réduire et ordonner des expressions complexes avec produits et identités remarquables. • Factoriser par facteur commun apparent ou caché (expression type BEPC).
+- **Termes nouveaux :** Développer, réduire, ordonner, facteur commun, factoriser.
+- **Matériel pédagogique :** Tableau, craies de couleur.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Corrige l'exo maison : B = 6√5 − 3√5 + 8√5 = 11√5. Rappelle les 3 identités remarquables. | Récitent (a+b)², (a−b)², (a+b)(a−b). |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous entraînons le développement et la factorisation au niveau exact du BEPC. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : On donne E = (2x − 3)² − (2x − 3)(x + 1). Faire développer E, puis repérer le facteur commun (2x − 3) pour factoriser E. | Développée : (4x²−12x+9) − (2x²−x−3) = 2x² − 11x + 12. Factorisée : (2x−3)[(2x−3)−(x+1)] = (2x−3)(x−4). |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **Méthode BEPC :** 1) **Développer :** Garder les parenthèses après un « − » jusqu'à la fin du développement. 2) **Factoriser :** Chercher d'abord un facteur commun (attention au 1 caché : (x+2)² + (x+2) = (x+2)(x+3)), sinon reconnaître une identité remarquable. 3) **Contrôle :** Vérifier en calculant pour x = 0 ou x = 1. | Recopient les deux méthodes et testent x = 1 : E(1) = (−1)(−3) = 3 et 2 − 11 + 12 = 3. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Développer A = (2x − 3)(x + 5) + 6x². **Niveau 2 (Type BEPC) :** On pose F = (3x + 2)² − (x − 1)(3x + 2). Développer F, factoriser F, puis calculer F pour x = √2. | 1) A = 8x² + 7x − 15. 2) F = 6x² + 13x + 6 = (3x+2)(2x+3) ; F(√2) = 18 + 13√2. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Que donne la factorisation de (x − 5)² − (x − 5) ? » | (x − 5)(x − 6). |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Développer et factoriser G = (4x − 1)² − (4x − 1)(2x + 3). | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 6 – Leçon 6.1 : Développement et factorisation (niveau BEPC). » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
+
+---
+
+## FICHE DE LEÇON 7.1 : Triangle rectangle (A) : théorème de Pythagore et racines carrées
+- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
+- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
+- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
+- **Compétence du Palier 1 :** À la fin du palier 1, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les statistiques (diagramme circulaire, mode, moyenne), le vocabulaire des probabilités, le calcul littéral (quotients, développement, factorisation), les angles au centre et arcs interceptés, les racines carrées et le théorème de Pythagore.
+- **Séquence :** Séquence 7 : Triangle rectangle (Partie A).
+- **Objectifs spécifiques :** • Calculer une longueur exacte (sous forme a√b) et approchée grâce au théorème de Pythagore. • Calculer la diagonale d'un carré (c√2) et la hauteur d'un triangle équilatéral (c√3 / 2).
+- **Termes nouveaux :** Valeur exacte a√b, valeur approchée, diagonale c√2, hauteur c√3/2.
+- **Matériel pédagogique :** Équerre, règle, calculatrice.
+- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+
+| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
+| :--- | :--- | :--- | :--- |
+| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle l'énoncé du théorème de Pythagore. | Si ABC est rectangle en A, alors BC² = AB² + AC². |
+| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « En 3ème, grâce aux racines carrées, nous donnons désormais les valeurs EXACTES (a√b) des longueurs calculées par Pythagore. » | Notent le titre. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Calculer la valeur exacte de la diagonale d'un carré de côté c = 4 cm, puis la hauteur d'un triangle équilatéral de côté c = 6 cm. | d = √(16+16) = √32 = 4√2 cm ; h = √(36−9) = √27 = 3√3 cm. |
+| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **Résultats remarquables (à savoir redémontrer par Pythagore) :** • Diagonale d'un carré de côté c : **d = c√2**. • Hauteur d'un triangle équilatéral de côté c : **h = (c√3) / 2**. • Toujours distinguer **valeur exacte** (avec √) et **valeur approchée**. | Recopient les deux démonstrations types. |
+| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** ABC rectangle en A avec AB = 4 cm, AC = 6 cm. Donner la valeur exacte de BC sous forme a√b puis son arrondi au dixième. **Niveau 2 (Type BEPC) :** EFG est rectangle en E avec EF = 2√3 cm et EG = 4 cm. Calculer la valeur exacte de FG. | 1) BC = √52 = 2√13 ≈ 7,2 cm. 2) FG² = (2√3)² + 4² = 12 + 16 = 28 → FG = 2√7 cm. |
+| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Quelle est la valeur exacte de la diagonale d'un carré de côté 5 cm ? » | 5√2 cm. |
+| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Calculer la hauteur et l'aire exactes d'un triangle équilatéral de côté 8 cm. | Notent l'exercice. |
+| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 7 – Leçon 7.1 : Pythagore et calculs de longueurs exactes. » | Remplissent le cahier de texte. |
+
+**Observations / Bilan de séance :** ___________________________________________
 
 ---
 
 ---
+## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
+## FICHE TD 4 (Séq. 6–7) : Calcul littéral (B) & Pythagore (valeurs exactes)
+*Trimestre 1 · Palier 1 · Activités Num. & Géom.*
 
-### 🎯 Compétences visées de la séquence
-À l'issue de cette séquence, l'élève de 3ème sera capable de :
-1. **Reconnaître et factoriser une expression algébrique** en utilisant les 3 identités remarquables :
-   - a² + 2ab + b² = **(a + b)²**
-   - a² - 2ab + b² = **(a - b)²**
-   - a² - b² = **(a - b)(a + b)**
-2. **Identifier un facteur commun** évident ou complexe pour transformer une somme algébrique en produit de facteurs du premier degré.
-3. **Appliquer le théorème direct de Pythagore** pour calculer la longueur d'un côté dans un triangle rectangle lorsque deux côtés sont connus.
-4. **Définir les rapports trigonométriques dans un triangle rectangle** pour un angle aigu α :
-   - Cosinus : **cos(α) = Côté Adjacent / Hypoténuse** (CAH)
-   - Sinus : **sin(α) = Côté Opposé / Hypoténuse** (SOH)
-   - Tangente : **tan(α) = Côté Opposé / Côté Adjacent** (TOA)
-5. **Utiliser les relations trigonométriques remarquables** :
-   - cos²(α) + sin²(α) = 1
-   - tan(α) = sin(α) / cos(α)
-   - Pour tout angle aigu α : 0 < cos(α) < 1 et 0 < sin(α) < 1.
-6. **Résoudre des situations professionnelles de construction et de topographie** au Gabon (inclinaison d'une toiture à Oyem, hauteur d'un arbre d'okoumé mesurée au théodolite dans la forêt de la Mondah).
+### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
+1. **Application directe :** Développer et réduire : A = (3x − 2)(2x + 5) − (x − 4)².
+2. **Entraînement guidé :** Factoriser : B = (2x + 5)² − (2x + 5)(x − 1) ; C = 9x² − 25.
+3. **Approfondissement / Type BEPC :** ABC rectangle en A avec AB = 3√2 cm et AC = √7 cm. Calculer la valeur exacte de BC.
 
----
+**Éléments de corrigé :** 1) A = 5x² + 19x − 26. 2) B = (2x+5)(x+6) ; C = (3x−5)(3x+5). 3) BC² = 18 + 7 = 25 → BC = 5 cm.
 
-### 🧭 Tableau d'organisation didactique (4 phases IPN)
+### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
+**Problème :** Un terrain carré de côté 6 m est traversé par une allée diagonale. Calculer la longueur exacte (a√2) puis approchée (au centième) de cette allée, et le coût de pavage à 8 000 FCFA/m (avec √2 ≈ 1,414).
 
-| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 45 min | Présente le calcul de la hauteur d'un mât de transmission à Oyem et un problème d'aire de parcelles décomposée sous forme de produit. | Utilise les rapports de longueurs sur le triangle d'ombre. Transforme une somme d'aires en produit longueur × largeur. | Schéma topographique, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 135 min | Établit les règles de factorisation a²-b² = (a-b)(a+b). Démontre les rapports trigonométriques cos, sin, tan et la relation cos² + sin² = 1. | Note les formules dans le cahier. Mémorise les acronymes mnémotechniques (CAH-SOH-TOA) et applique la factorisation méthodique. | Cahier de cours : formules de trigonométrie et tableaux d'identités. |
-| **3. Entraînement / Réinvestissement** | 120 min | Entraîne les élèves sur des factorisations de type 9x² - 25, 4x² + 12x + 9 et des calculs de côtés avec cosinus et sinus (angles 30°, 45°, 60°). | Résout les exercices au tableau et sur cahier, calcule les longueurs au millimètre près. | Fiche de TD niveaux 1 et 2, calculatrice scientifique. |
-| **4. Évaluation / Intégration** | 60 min | Propose l'évaluation d'une rampe d'accès au CHU d'Angondjé et le mini-quiz PhiloPocket. | Mobilise Pythagore, trigonométrie et calcul littéral pour vérifier la conformité de la pente de la rampe. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+**Corrigé détaillé :** d = 6√2 ≈ 8,48 m ; Coût ≈ 8,484 × 8 000 ≈ 67 872 FCFA.
 
----
-
-
----
-
-## II. Cours structuré et Savoirs fondamentaux
-
-### 🟢 PREMIÈRE SÉANCE (3 HEURES) : CALCUL LITTÉRAL : TECHNIQUES AVANCÉES DE FACTORISATION
-
-### 1. Situation-problème introductive (Contexte gabonais)
-À **Libreville**, un menuisier fabrique un panneau décoratif en bois d'ébène.
-L'aire totale du panneau en fonction de x est modélisée par l'expression :
-**A(x) = (2x + 3)² - (x - 1)²**.
-Le client demande au menuisier de fournir les dimensions des côtés du panneau sous forme d'un produit de deux facteurs simples du premier degré afin de faciliter la découpe des baguettes d'encadrement.
-1. Reconnaître la forme de l'expression A(x) : s'agit-il d'un carré de somme, d'un carré de différence ou d'une différence de deux carrés ?
-2. Factoriser A(x) en utilisant l'identité remarquable adaptée.
-3. Si x = 4 cm, calculer l'aire numérique exacte du panneau décoratif.
-
----
-
-### 2. Cours magistral et méthodes de factorisation
-
-#### A. Principe de la factorisation
-**Factoriser** une expression algébrique, c'est la transformer d'une **somme** (ou différence) en un **produit** de facteurs. C'est l'opération inverse du développement.
-
-#### B. Les trois techniques fondamentales de 3ème
-1. **Recherche d'un facteur commun :**
-   - k×a + k×b = **k(a + b)**
-   - *Exemple :* 5x² - 15x = **5x(x - 3)**.
-   - *Exemple avec bloc commun :* (2x + 1)(x - 3) + (2x + 1)(4x + 5) = (2x + 1)[(x - 3) + (4x + 5)] = **(2x + 1)(5x + 2)**.
-2. **Utilisation des trois identités remarquables :**
-   - **a² + 2ab + b² = (a + b)²**  
-     *Exemple :* x² + 6x + 9 = x² + 2(x)(3) + 3² = **(x + 3)²**.
-   - **a² - 2ab + b² = (a - b)²**  
-     *Exemple :* 4x² - 20x + 25 = (2x)² - 2(2x)(5) + 5² = **(2x - 5)²**.
-   - **a² - b² = (a - b)(a + b)** (Différence de deux carrés, la plus fréquente au BEPC !)  
-     *Exemple :* 9x² - 49 = (3x)² - 7² = **(3x - 7)(3x + 7)**.
-3. **Cas complexe : Différence de carrés avec expressions composées :**
-   - A = (3x + 2)² - 16 = (3x + 2)² - 4² = [(3x + 2) - 4][(3x + 2) + 4] = **(3x - 2)(3x + 6)**.
-   - B = (4x + 1)² - (2x - 3)² = [(4x + 1) - (2x - 3)][(4x + 1) + (2x - 3)]  
-     B = (4x + 1 - 2x + 3)(4x + 1 + 2x - 3) = **(2x + 4)(6x - 2)**.
-
----
-
-### 🔵 DEUXIÈME SÉANCE (3 HEURES) : GÉOMÉTRIE : THÉORÈME DE PYTHAGORE ET TRIGONOMÉTRIE DU TRIANGLE RECTANGLE
-
-### 1. Situation-problème introductive (Contexte gabonais)
-Dans la forêt de la **Mondah** près de Libreville, des gardes forestiers de l'ANPN (Agence Nationale des Parcs Nationaux) souhaitent estimer la hauteur d'un immense arbre okoumé sans l'abattre.
-- Le garde se place à une distance horizontale **d = 40 m** du pied de l'arbre.
-- À l'aide d'un clinomètre placé au sol, il vise la cime de l'arbre et mesure un angle d'élévation **α = 30°**.
-1. Faire un schéma géométrique modélisant la situation par un triangle rectangle.
-2. Quel rapport trigonométrique relie le côté opposé (hauteur de l'arbre) et le côté adjacent (distance au sol) ?
-3. Calculer la hauteur exacte de cet okoumé sachant que tan(30°) = √3 / 3 ≈ 0,577.
-
----
-
-### 2. Cours magistral : Rapports trigonométriques
-
-#### A. Triangle rectangle et vocabulaire
-Soit ABC un triangle rectangle en A :
-- Le côté [BC] opposé à l'angle droit est l'**hypoténuse** (le plus grand côté).
-- Pour l'angle aigu ABC (noté B) :
-  - Le côté [AB] est le **côté adjacent** à l'angle B.
-  - Le côté [AC] est le **côté opposé** à l'angle B.
-
-#### B. Théorème de Pythagore (Rappel et consolidation)
-Dans un triangle ABC rectangle en A :
-**BC² = AB² + AC²**
-*Application :* Si AB = 3 cm et AC = 4 cm, alors BC² = 3² + 4² = 9 + 16 = 25, donc BC = √25 = 5 cm.
-
-#### C. Les trois rapports trigonométriques
-Pour un angle aigu α dans un triangle rectangle :
-1. **Cosinus :** **cos(α) = (Longueur du côté adjacent) / (Longueur de l'hypoténuse)**
-2. **Sinus :** **sin(α) = (Longueur du côté opposé) / (Longueur de l'hypoténuse)**
-3. **Tangente :** **tan(α) = (Longueur du côté opposé) / (Longueur du côté adjacent)**
-
-*Moyen mnémotechnique universel :* **CAH - SOH - TOA**
-- **C**osinus = **A**djacent / **H**ypoténuse
-- **S**inus = **O**pposé / **H**ypoténuse
-- **T**angente = **O**pposé / **A**djacent
-
-#### D. Propriétés et relations fondamentales
-1. Comme l'hypoténuse est le plus long côté, pour tout angle aigu α :
-   **0 < cos(α) < 1**  et  **0 < sin(α) < 1**.
-2. **Relation de Pythagore trigonométrique :**
-   **cos²(α) + sin²(α) = 1**
-   *Démonstration :* cos²(α) + sin²(α) = (adj/hyp)² + (opp/hyp)² = (adj² + opp²) / hyp² = hyp² / hyp² = 1.
-3. **Lien entre tangente, sinus et cosinus :**
-   **tan(α) = sin(α) / cos(α)**
-
----
-
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
-
-### 📝 Fiche de travaux dirigés (TD)
-
-### Niveau 1 : Automatismes et calculs directs
-1. Factoriser les expressions suivantes :
-   A(x) = 25x² - 36  
-   B(x) = x² + 10x + 25  
-   C(x) = 16x² - 24x + 9  
-   D(x) = 7x² - 21x
-2. Soit EFG un triangle rectangle en E tel que EF = 6 cm et EG = 8 cm.
-   a. Calculer la longueur de l'hypoténuse FG.
-   b. Donner les valeurs exactes sous forme de fractions irréductibles de cos(EFG), sin(EFG) et tan(EFG).
-
-### Niveau 2 : Développements et factorisations complexes
-1. On donne l'expression littérale : E = (3x - 2)² - (x + 4)².
-   a. Développer, réduire et ordonner E selon les puissances décroissantes de x.
-   b. Factoriser E en un produit de facteurs du premier degré.
-   c. Calculer la valeur numérique de E pour x = 0 puis pour x = 3.
-2. Un avion en phase d'atterrissage à l'aéroport Léon Mba de Libreville se trouve à une altitude de 1 200 m. Sa distance oblique le séparant du début de piste est de 4 000 m.
-   a. Calculer le sinus de l'angle de descente α de l'avion.
-   b. En déduire la valeur approchée au degré près de l'angle α.
-
-### Niveau 3 : Problème d'intégration géométrique et algébrique
-Pour réaménager la toiture d'un entrepôt commercial à **Owendo**, un charpentier construit une ferme de toit triangulaire isocèle ABC telle que AB = AC = 10 m et BC = 12 m.
-La hauteur issue de A coupe la base [BC] perpendiculairement en son milieu H.
-1. Justifier que le triangle ABH est rectangle en H et calculer la longueur BH.
-2. Calculer la hauteur AH de la charpente en appliquant le théorème de Pythagore.
-3. Calculer cos(ABH). En déduire une valeur approchée au degré près de l'angle d'inclinaison de la toiture.
-4. L'aire du toit à couvrir est modélisée par T(x) = (2x + 5)² - 9.
-   Factoriser T(x) et déterminer la valeur de x pour laquelle l'aire T(x) vaut 0 (avec x > 0).
-
----
-
-
-## Solutions détaillées des Travaux Dirigés
-
-### Niveau 1
-1. 
-   - A(x) = (5x)² - 6² = (5x - 6)(5x + 6).
-   - B(x) = x² + 2(x)(5) + 5² = (x + 5)².
-   - C(x) = (4x)² - 2(4x)(3) + 3² = (4x - 3)².
-   - D(x) = 7x(x - 3).
-2. 
-   a. Dans le triangle EFG rectangle en E, d'après le théorème de Pythagore :
-      FG² = EF² + EG² = 6² + 8² = 36 + 64 = 100. Donc FG = √100 = 10 cm.
-   b. 
-      - cos(EFG) = Côté adjacent / Hypoténuse = EF / FG = 6 / 10 = 3/5 = 0,6.
-      - sin(EFG) = Côté opposé / Hypoténuse = EG / FG = 8 / 10 = 4/5 = 0,8.
-      - tan(EFG) = Côté opposé / Côté adjacent = EG / EF = 8 / 6 = 4/3.
-
-### Niveau 2
-1. 
-   a. Développement :  
-      E = (9x² - 12x + 4) - (x² + 8x + 16) = 9x² - 12x + 4 - x² - 8x - 16 = 8x² - 20x - 12.
-   b. Factorisation (forme a² - b²) :  
-      E = [(3x - 2) - (x + 4)][(3x - 2) + (x + 4)] = (3x - 2 - x - 4)(3x - 2 + x + 4) = (2x - 6)(4x + 2) = 4(x - 3)(2x + 1).
-   c. Calculs :  
-      Pour x = 0 : E = 8(0)² - 20(0) - 12 = -12.  
-      Pour x = 3 : E = (2(3) - 6)(4(3) + 2) = (6 - 6)(14) = 0 × 14 = 0.
-2. 
-   a. Dans le triangle rectangle formé par l'avion, le sol et la piste :  
-      sin(α) = Hauteur / Distance oblique = 1 200 / 4 000 = 12 / 40 = 3/10 = 0,3.
-   b. Avec la calculatrice, arcsin(0,3) ≈ 17,45°, soit environ 17° d'angle de descente.
-
-### Niveau 3
-1. Le triangle ABC est isocèle en A, donc la hauteur issue du sommet principal A est aussi la médiatrice de la base [BC].
-   Par conséquent, H est le milieu de [BC], donc BH = BC / 2 = 12 / 2 = 6 m.
-   De plus, par définition de la hauteur, (AH) est perpendiculaire à (BC), donc ABH est rectangle en H.
-2. Dans le triangle ABH rectangle en H, d'après le théorème de Pythagore :  
-   AB² = AH² + BH² => 10² = AH² + 6² => 100 = AH² + 36 => AH² = 100 - 36 = 64.  
-   Donc AH = √64 = 8 m.
-3. cos(ABH) = BH / AB = 6 / 10 = 0,6.  
-   À la calculatrice : arccos(0,6) ≈ 53,13°, soit environ 53° d'inclinaison.
-4. T(x) = (2x + 5)² - 3² = [(2x + 5) - 3][(2x + 5) + 3] = (2x + 2)(2x + 8) = 4(x + 1)(x + 4).  
-   T(x) = 0 équivaut à 2x + 2 = 0 ou 2x + 8 = 0, soit x = -1 ou x = -4.  
-   Il n'y a donc pas de valeur strictement positive annulant T(x).
-
----
-
-
----
-
-## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
-
-### 💡 Mini-Quiz interactif (8 questions QCM)
-
-**Question 1 :** Quelle est la forme factorisée de 4x² - 49 ?  
-A. (2x - 7)²  
-B. (4x - 7)(4x + 7)  
-C. (2x - 7)(2x + 7)  
-D. (2x + 7)²  
-*Réponse correcte :* C  
-*Explication :* C'est une différence de carrés a² - b² = (a - b)(a + b) avec a = 2x et b = 7, donc (2x - 7)(2x + 7).
-
-**Question 2 :** Dans un triangle rectangle, comment calcule-t-on le cosinus d'un angle aigu ?  
-A. Côté Opposé / Hypoténuse  
-B. Côté Adjacent / Hypoténuse  
-C. Côté Opposé / Côté Adjacent  
-D. Hypoténuse / Côté Adjacent  
-*Réponse correcte :* B  
-*Explication :* D'après l'acronyme CAH, Cosinus = Côté Adjacent / Hypoténuse.
-
-**Question 3 :** Quelle est la forme factorisée de x² - 12x + 36 ?  
-A. (x - 6)²  
-B. (x + 6)²  
-C. (x - 6)(x + 6)  
-D. x(x - 12) + 36  
-*Réponse correcte :* A  
-*Explication :* C'est l'identité a² - 2ab + b² = (a - b)² avec a = x et b = 6, soit (x - 6)².
-
-**Question 4 :** Si pour un angle aigu α on a cos(α) = 0,6, quelle est la valeur exacte de sin(α) ?  
-A. 0,4  
-B. 0,8  
-C. 1  
-D. 0,36  
-*Réponse correcte :* B  
-*Explication :* cos²(α) + sin²(α) = 1 => 0,6² + sin²(α) = 1 => 0,36 + sin²(α) = 1 => sin²(α) = 0,64 => sin(α) = √0,64 = 0,8.
-
-**Question 5 :** Soit un triangle ABC rectangle en B avec AB = 5 cm et BC = 12 cm. Quelle est la longueur de l'hypoténuse AC ?  
-A. 17 cm  
-B. 13 cm  
-C. 15 cm  
-D. √119 cm  
-*Réponse correcte :* B  
-*Explication :* AC² = AB² + BC² = 5² + 12² = 25 + 144 = 169. AC = √169 = 13 cm.
-
-**Question 6 :** Que vaut tan(α) si sin(α) = 3/5 et cos(α) = 4/5 ?  
-A. 7/5  
-B. 12/25  
-C. 3/4  
-D. 4/3  
-*Réponse correcte :* C  
-*Explication :* tan(α) = sin(α) / cos(α) = (3/5) / (4/5) = 3/4.
-
-**Question 7 :** Quelle est la factorisation de (x + 3)² - 25 ?  
-A. (x - 2)(x + 8)  
-B. (x + 3)(x - 5)  
-C. (x - 2)²  
-D. (x + 8)²  
-*Réponse correcte :* A  
-*Explication :* (x + 3)² - 5² = [(x + 3) - 5][(x + 3) + 5] = (x - 2)(x + 8).
-
-**Question 8 :** Quelle est la valeur maximale possible du sinus ou du cosinus d'un angle aigu dans un triangle rectangle ?  
-A. 0  
-B. Strictement inférieure à 1  
-C. Égale à 2  
-D. Illimitée  
-*Réponse correcte :* B  
-*Explication :* Comme le côté adjacent ou opposé est strictement inférieur à l'hypoténuse, le rapport est toujours strictement inférieur à 1 (et supérieur à 0).
-
-
-### Grille critériée officielle IPN (Barème sur 20 points)
-- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
-- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
-- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
-- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
+**Erreurs fréquentes à éliminer avant le BEPC :** Garder les parenthèses après un signe « − » devant un développement.

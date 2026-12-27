@@ -1,241 +1,274 @@
-# SEMAINE 32 : INTÉGRATION ET REMÉDIATION DU PALIER 6 — BILAN DU 3ÈME TRIMESTRE ET CLÔTURE DE L'ANNÉE SCOLAIRE
+#
 
 ---
+##
+
+      | Semaine | Séquence | Activités | Leçons de 50 minutes prévues |
+
+      | Sem. 1 | Séquence 24 : Bissectrice d’un angle | Géométriques | Leçon 24.1 : Définition et reconnaissance de la bissectrice Leçon 24.2 : Construction au rapporteur et à la règle |
+
+      | Sem. 2 | Séquence 25 : Nombres décimaux relatifs | Numériques | Leçon 25.1 : Ensemble ℤ des nombres entiers relatifs Leçon 25.2 : Ensemble 𝔻 des décimaux relatifs et comparaison |
+
+      | Sem. 3 | Séquence 26 : Figures symétriques par rapport à une droite | Géométriques | Leçon 26.1 : Symétrique d’un point et propriétés de conservation Leçon 26.2 : Axes de symétrie (cercle, triangle isocèle et équilatéral) |
+
+      | Sem. 4 | Séquence 27 : Somme de nombres entiers relatifs | Numériques | Leçon 27.1 : Droite graduée et repérage d’un point Leçon 27.2 : Somme de deux nombres entiers relatifs |
+
+      | Sem. 5 | Intégration et remédiation (Bilan annuel) | Transversales | Situation d’intégration 6A (Formative) & Remédiation Situation d’intégration 6B (Sommative / 20 pts) |
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 24 : Bissectrice d’un angle — Leçons : 24.1 Définition ; 24.2 Construction de la bissectrice au rapporteur et à la règle. |
+
+      | Objectifs spécifiques de la leçon | • Définir la bissectrice d’un angle comme la demi-droite qui le partage en deux angles adjacents de même mesure. • Reconnaître une bissectrice sur une figure codée et calculer des mesures d’angles associés. |
+
+      | Termes nouveaux à expliquer | Bissectrice d’un angle, angles adjacents de même mesure, codage d’angles égaux. |
+
+      | Matériel pédagogique | Feuille de papier (angle découpé pour pliage), rapporteur de tableau, règle, craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, matériel de géométrie, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon 2026–2027). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Trace un angle AÔB = 80° et demande : « Quelle est la moitié de 80° ? Que signifie deux angles adjacents ? » | Répondent : 40° ; deux angles adjacents ont même sommet, un côté commun et sont de part et d’autre de ce côté. |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons découvrir la bissectrice d’un angle, sa définition rigoureuse et son codage. » | Notent le titre de la leçon 24.1. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Activité : Fait tracer un angle AÔB sur une feuille, plier la feuille pour superposer les deux côtés [OA) et [OB), puis repasser le pli en rouge : on obtient une demi-droite [OM). Demande de mesurer AÔM et MÔB au rapporteur. | Constatent que mes AÔM = mes MÔB = (mes AÔB) ÷ 2. Découvrent que la demi-droite [OM) partage exactement l’angle en deux parties égales. |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite avec figure codée : 1. Définition : La bissectrice d’un angle AÔB est la demi-droite [OM) d’origine O qui partage cet angle en deux angles adjacents de même mesure. 2. Égalités : Si [OM) est la bissectrice de AÔB, alors : mes AÔM = mes MÔB = (mes AÔB) ÷ 2   et   mes AÔB = 2 × mes AÔM. 3. Codage : On place le même arc codé (simple ou double trait) sur les deux demi-angles. | Recopient la définition, les égalités et le codage. Erreur : oublier le crochet de la demi-droite [OM). |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : 1) [OK) est la bissectrice de l’angle xÔy de mesure 114°. Calculer mes xÔK et mes KÔy. 2) [OI) est la bissectrice de l’angle MÔN tel que mes MÔI = 37°. Calculer mes MÔN. 3) Quelle est la mesure de chacun des deux angles formés par la bissectrice d’un angle droit ? D’un angle plat ? | Calculent : 1) 114° ÷ 2 = 57°. 2) 2 × 37° = 74°. 3) Angle droit : 90° ÷ 2 = 45° ; angle plat : 180° ÷ 2 = 90°. |
+
+        | 3. Synthétiser (suite) | Étape 6 : Appropriation (3 min) | Question flash : « Si mes AÔC = 30° et mes CÔB = 35° (adjacents), [OC) est-elle la bissectrice de AÔB ? » | Répondent : non, car 30° ≠ 35°. |
+
+        | 4. Réinvestir | Étape 7 : Clôture (2 min) | Exercice à la maison : [OE) est la bissectrice de l’angle PÔQ. Si mes PÔQ = 136°, calculer mes PÔE. Si mes PÔE = 28°, calculer mes PÔQ. | Notent l’exercice à faire. |
+
+        | 4. Réinvestir (suite) | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 24 – Leçon 24.1 : Définition et reconnaissance de la bissectrice d’un angle. » | Rangent leurs instruments. |
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 24 : Bissectrice d’un angle — Leçon 24.2 : Construction de la bissectrice. |
+
+      | Objectifs spécifiques de la leçon | • Construire avec précision la bissectrice d’un angle donné à l’aide du rapporteur et de la règle. • Vérifier et coder correctement la figure construite. |
+
+      | Termes nouveaux à expliquer | Programme de construction, rapporteur, demi-mesure, vérification. |
+
+      | Matériel pédagogique | Rapporteur de tableau, règle plate, craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, rapporteur, règle, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison (68° ; 56°). Rappel rapide de lecture sur le rapporteur (centre sur le sommet, 0° aligné sur un côté). | Vérifient le placement du rapporteur. |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons apprendre à construire proprement la bissectrice de tout angle à l’aide du rapporteur et de la règle. » | Notent le titre de la leçon 24.2. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Activité : Fait tracer un angle AÔB de mesure 76°. Demande : « Comment trouver la mesure de chaque moitié ? Où marquer le point M sur la graduation du rapporteur ? » | Calculent 76° ÷ 2 = 38°, marquent le repère à 38° à partir de [OA), tracent [OM) à la règle et codent. |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : Programme de construction (au rapporteur et à la règle) : (1) Mesurer l’angle AÔB au rapporteur. (2) Diviser cette mesure par 2. (3) Sans déplacer le rapporteur (centre en O, 0° sur [OA)), marquer un point M en face de la demi-mesure. (4) Tracer la demi-droite [OM) à la règle et coder les deux angles égaux. | Recopient les 4 étapes et exécutent un exemple complet (angle obtus de 124° → 62°). |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : 1) Construire un angle EÎF de mesure 64°, puis sa bissectrice [IK). 2) Construire un angle obtus RŜT de mesure 130°, puis sa bissectrice [SU). 3) Tracer un triangle ABC et construire la bissectrice de son angle Â. | Exécutent les 3 constructions (demi-mesures : 32° et 65°). L’enseignant vérifie le choix de la bonne graduation sur le rapporteur. |
+
+        | 3. Synthétiser (suite) | Étape 6 : Appropriation (3 min) | Question flash : « Pour un angle de 95°, à quelle graduation place-t-on le repère de la bissectrice ? » | Répondent : 95° ÷ 2 = 47,5° (entre 47° et 48°). |
+
+        | 4. Réinvestir | Étape 7 : Clôture (2 min) | Exercice à la maison : Construire un angle MÔN de 84° et un angle PÔQ de 146°, puis construire la bissectrice de chacun d’eux avec codage. | Notent l’exercice à faire. |
+
+        | 4. Réinvestir (suite) | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 24 – Leçon 24.2 : Construction de la bissectrice au rapporteur et à la règle. » | Rangent leurs instruments. |
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 25 : Nombres décimaux relatifs — Leçons : 25.1 Ensemble ℤ des entiers relatifs ; 25.2 Ensemble 𝔻 des décimaux relatifs. |
+
+      | Objectifs spécifiques de la leçon | • Reconnaître et utiliser les nombres entiers positifs et négatifs dans des contextes réels (températures, altitudes, bilans financiers). • Connaître l’ensemble ℤ, la notion d’opposé et la notation ∈ / ∉. |
+
+      | Termes nouveaux à expliquer | Nombre relatif, nombre positif (+), nombre négatif (−), ensemble ℤ, nombres opposés, zéro (0). |
+
+      | Matériel pédagogique | Thermomètre gradué (avec valeurs au-dessus et en dessous de 0 °C), schéma d’un ascenseur avec sous-sols, craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, cahier d’exercices, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige les constructions maison. Demande : « Dans un immeuble avec rez-de-chaussée (0), étages au-dessus et parkings en sous-sol, comment note-t-on le 2e sous-sol ? » | Répondent : −2 (moins 2). |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons découvrir de nouveaux nombres : les entiers relatifs (positifs et négatifs) qui forment l’ensemble ℤ. » | Notent le titre de la leçon 25.1. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Situation : « Traduire par un nombre avec un signe + ou − : a) un gain de 5 000 FCFA ; b) une perte de 3 000 FCFA ; c) une profondeur marine de 12 m au large de Port-Gentil ; d) une altitude de 900 m au Mont Bengoué ; e) 4 °C en dessous de zéro dans une chambre froide. » | Écrivent : +5 000 ; −3 000 ; −12 ; +900 ; −4. Découvrent que le signe indique le sens par rapport à la référence 0. |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : 1. Entiers relatifs : Un entier relatif est un entier précédé d’un signe + (entier positif) ou d’un signe − (entier négatif). 2. Ensemble ℤ : ℤ = {… ; −3 ; −2 ; −1 ; 0 ; +1 ; +2 ; +3 ; …}. Remarques : 0 est à la fois positif et négatif. On peut omettre le signe + devant un positif (+7 = 7). Tout entier naturel est un entier relatif (ℕ est contenu dans ℤ). 3. Nombres opposés : Deux entiers relatifs qui ont la même distance à zéro mais des signes contraires (ex. : +5 et −5 ; l’opposé de −9 est +9). | Recopient les définitions et la notation ℤ. Erreur : croire que −5 ∈ ℕ. Remédiation : −5 ∈ ℤ mais −5 ∉ ℕ. |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : 1) Compléter par ∈ ou ∉ : −8 … ℕ ; −8 … ℤ ; +14 … ℤ ; 0 … ℤ ; −2,5 … ℤ. 2) Donner l’opposé de : +12 ; −7 ; 0 ; −45. 3) Traduire par un entier relatif : une dette de 15 000 FCFA ; 3e sous-sol ; un bénéfice de 8 500 FCFA. | Répondent : −8 ∉ ℕ ; −8 ∈ ℤ ; +14 ∈ ℤ ; 0 ∈ ℤ ; −2,5 ∉ ℤ. Opposés : −12 ; +7 ; 0 ; +45. Relatifs : −15 000 ; −3 ; +8 500. |
+
+        | 3. Synthétiser (suite) | Étape 6 : Appropriation (3 min) | Question flash : « Quel est le seul nombre qui est égal à son propre opposé ? » | Répondent : zéro (0). |
+
+        | 4. Réinvestir | Étape 7 : Clôture (2 min) | Exercice à la maison : Classer les nombres suivants en entiers positifs et entiers négatifs : −15 ; +4 ; −1 ; 0 ; 23 ; −100. Donner l’opposé de chacun. | Notent l’exercice à faire. |
+
+        | 4. Réinvestir (suite) | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 25 – Leçon 25.1 : Ensemble ℤ des nombres entiers relatifs et opposés. » | Rangent leurs affaires. |
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 25 : Nombres décimaux relatifs — Leçon 25.2 : Ensemble 𝔻 des décimaux relatifs. |
+
+      | Objectifs spécifiques de la leçon | • Identifier l’ensemble 𝔻 des nombres décimaux relatifs (signe et partie numérique / distance à zéro). • Comparer et ranger des nombres décimaux relatifs (positifs et négatifs). |
+
+      | Termes nouveaux à expliquer | Nombre décimal relatif, ensemble 𝔻, signe, distance à zéro, ordre croissant/décroissant. |
+
+      | Matériel pédagogique | Thermomètre gradué au dixième, frise graduée au tableau, craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, cahier d’exercices, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison. Demande : « Quelle température est la plus froide : −2 °C ou −8 °C ? » | Répondent : −8 °C est plus froid que −2 °C, donc −8  −7,1). | Recopient les 3 règles. Erreur classique : écrire −7,1 > −2,4. Remédiation : utiliser l’image du thermomètre ou des dettes. |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : 1) Compléter par : −5,2 … +1,3 ; −4,8 … −4,2 ; −0,5 … 0 ; −12,4 … −9,8. 2) Ranger dans l’ordre croissant : +3,4 ; −2,5 ; −2,08 ; 0 ; −5,1 ; +1,9. | Résolvent : 1)
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 26 : Figures symétriques par rapport à une droite — Leçons : 26.1 Symétrique d’un point et conservation ; 26.2 Axes de symétrie. |
+
+      | Objectifs spécifiques de la leçon | • Construire le symétrique d’un point et d’une figure simple par rapport à une droite (d) à l’équerre et au compas. • Utiliser les propriétés de conservation (alignement, distances, mesures d’angles). |
+
+      | Termes nouveaux à expliquer | Symétrie orthogonale (axiale), axe de symétrie (d), médiatrice du segment [MM’], pliage. |
+
+      | Matériel pédagogique | Équerre, règle, compas, feuille de papier pour pliage, craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, matériel de géométrie, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison. Rappel : « Quelle est la définition de la médiatrice d’un segment [AB] ? » | Répondent : la droite perpendiculaire à (AB) qui passe par son milieu. |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons apprendre à construire le symétrique d’un point par rapport à une droite (symétrie orthogonale) et à utiliser ses propriétés. » | Notent le titre de la leçon 26.1. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Activité : Fait plier une feuille selon une droite (d), marquer un point A d’un côté et percer au compas pour obtenir son empreinte A’ de l’autre côté. Déplie et fait tracer [AA’]. Demande : « Que représente la droite (d) pour [AA’] ? » | Vérifient à l’équerre et à la règle que (d) ⊥ (AA’) et passe par le milieu de [AA’] : (d) est la médiatrice de [AA’] ! |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite avec figure codée : 1. Définition : Deux points A et A’ sont symétriques par rapport à la droite (d) lorsque (d) est la médiatrice du segment [AA’]. Cas particulier : Si A ∈ (d), son symétrique est A lui-même. 2. Construction : Tracer la perpendiculaire à (d) passant par A (qui coupe (d) en H), puis reporter AH au compas de l’autre côté de H pour placer A’ (HA = HA’). 3. Propriétés de conservation : La symétrie orthogonale conserve l’alignement, les distances (longueurs), les mesures d’angles et les aires. | Recopient la définition, la construction et les propriétés de conservation. Codent l’angle droit et HA = HA’. |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : Tracer une droite (d) oblique et un triangle ABC d’un côté de (d) avec AB = 5 cm et mes Â = 48°. 1) Construire le triangle A’B’C’ symétrique de ABC par rapport à (d). 2) Sans mesurer, donner A’B’ et mes Â’ en justifiant. | Construisent A’, B’, C’ à l’équerre et au compas. Justifient : par conservation de la symétrie orthogonale, A’B’ = AB = 5 cm et mes Â’ = mes Â = 48°. |
+
+        | 3. Synthétiser (suite) | Étape 6 : Appropriation (3 min) | Question flash : « Quelle différence existe-t-il entre symétrie centrale et symétrie orthogonale ? » | Répondent : la symétrie centrale se fait par rapport à un point (demi-tour) ; la symétrie orthogonale se fait par rapport à une droite (pliage / miroir). |
+
+        | 4. Réinvestir | Étape 7 : Clôture (2 min) | Exercice à la maison : Tracer une droite (Δ) et un segment [MN] de 4 cm qui ne coupe pas (Δ). Construire son symétrique [M’N’] par rapport à (Δ) et coder la figure. | Notent l’exercice à faire. |
+
+        | 4. Réinvestir (suite) | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 26 – Leçon 26.1 : Symétrie orthogonale et propriétés de conservation. » | Rangent leurs instruments. |
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 26 : Figures symétriques par rapport à une droite — Leçon 26.2 : Axes de symétrie. |
+
+      | Objectifs spécifiques de la leçon | • Identifier et tracer les axes de symétrie d’un cercle, d’un triangle isocèle et d’un triangle équilatéral. • Compléter une figure par symétrie axiale. |
+
+      | Termes nouveaux à expliquer | Axe de symétrie d’une figure, infinité d’axes (cercle), médiatrice de la base (triangle isocèle). |
+
+      | Matériel pédagogique | Figures découpées en papier (cercle, triangle isocèle, triangle équilatéral, rectangle, carré), règle, équerre. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, matériel de géométrie, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison. Demande : « Si on plie un cercle le long d’un diamètre, que se passe-t-il ? » | Répondent : les deux demi-cercles se superposent exactement. |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons déterminer et tracer les axes de symétrie du cercle, du triangle isocèle et du triangle équilatéral. » | Notent le titre de la leçon 26.2. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Activité (pliage) : Fait plier successivement un triangle isocèle, un triangle équilatéral et un disque pour trouver tous les plis qui superposent exactement la figure sur elle-même. | Trouvent : 1 axe pour le triangle isocèle (médiatrice de la base), 3 axes pour le triangle équilatéral, une infinité d’axes (toutes les droites passant par le centre) pour le cercle. |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite avec figures codées : Une droite (d) est un axe de symétrie d’une figure lorsque la symétrique de cette figure par rapport à (d) est elle-même. • Cercle C(O ; r) : Toute droite passant par le centre O est un axe de symétrie (une infinité d’axes). • Triangle isocèle (en A) : Possède 1 axe de symétrie : la médiatrice de la base [BC] (qui passe par A et est aussi la bissectrice de Â). • Triangle équilatéral : Possède 3 axes de symétrie (les médiatrices de ses trois côtés). Rappel utile : Segment → 2 axes (support + médiatrice) ; Rectangle → 2 axes ; Carré → 4 axes. | Recopient le tableau des axes de symétrie avec des figures soigneusement codées en rouge. |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : 1) Tracer un triangle équilatéral ABC de côté 5 cm et tracer en rouge ses 3 axes de symétrie. 2) Tracer un triangle MNP isocèle en M (MN = MP = 5 cm, NP = 4 cm) et tracer son axe de symétrie (d). 3) Un parallélogramme quelconque possède-t-il un axe de symétrie ? | Réalisent les constructions. Répondent pour 3) : non, un parallélogramme quelconque a un centre de symétrie, mais aucun axe de symétrie ! |
+
+        | 3. Synthétiser (suite) | Étape 6 : Appropriation (3 min) | Question flash : « Combien d’axes de symétrie possède un cercle ? » | Répondent : une infinité (toutes les droites passant par son centre). |
+
+        | 4. Réinvestir | Étape 7 : Clôture (2 min) | Exercice à la maison : Tracer un cercle C(O ; 3 cm) avec deux axes de symétrie perpendiculaires. Tracer un rectangle de 5 cm × 3 cm et ses 2 axes de symétrie. | Notent l’exercice à faire. |
+
+        | 4. Réinvestir (suite) | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 26 – Leçon 26.2 : Axes de symétrie du cercle, du triangle isocèle et du triangle équilatéral. » | Rangent leurs instruments. |
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 27 : Somme de nombres entiers relatifs — Leçons : 27.1 Droite graduée et repérage ; 27.2 Somme de deux entiers relatifs. |
+
+      | Objectifs spécifiques de la leçon | • Graduer une droite à l’aide des nombres relatifs (origine O, sens positif, unité). • Lire l’abscisse relative d’un point et placer un point d’abscisse donnée. |
+
+      | Termes nouveaux à expliquer | Droite graduée, origine O (abscisse 0), sens positif, abscisse relative, symétrique par rapport à O. |
+
+      | Matériel pédagogique | Règle graduée de tableau, craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, règle graduée, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison. Trace une demi-droite graduée de 0 à 5 et demande : « Comment prolonger cette graduation pour placer −1, −2 et −3 ? » | Proposent de prolonger la droite à gauche de 0 avec la même unité. |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons apprendre à repérer des points sur une droite graduée à l’aide des nombres relatifs. » | Notent le titre de la leçon 27.1. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Activité : Trace une droite graduée (unité 1 cm) d’origine O(0) de −6 à +6. Place A(+4), B(−4), C(−2,5) et D(+1,5). Demande : « Que remarquez-vous pour A et B ? Quel point est le plus à gauche ? » | Constatent que A(+4) et B(−4) sont symétriques par rapport à l’origine O (abscisses opposées) et que plus un point est à droite, plus son abscisse est grande. |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite avec schéma gradué : 1. Droite graduée : Droite munie d’une origine O (d’abscisse 0), d’un sens (flèche vers la droite) et d’une unité de longueur (point I d’abscisse +1). 2. Abscisse d’un point : Chaque point M de la droite est repéré par un unique nombre relatif appelé son abscisse. On note M(−3). 3. Propriétés : • Les positifs sont à droite de O, les négatifs à gauche de O. • Deux points d’abscisses opposées (ex. −3 et +3) sont symétriques par rapport à O. | Tracent soigneusement la droite graduée à la règle et placent plusieurs points positifs et négatifs. |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : Sur une droite graduée d’unité 1 cm (de −6 à +6) : 1) Placer les points A(+3), B(−5), C(−1,5), D(+4,5) et E(−3). 2) Quels points ont des abscisses opposées ? 3) Ranger les abscisses de ces 5 points dans l’ordre croissant. | Placent les 5 points. Repèrent A(+3) et E(−3) comme symétriques par rapport à O. Ordre : −5
+
+      | Compétence du Palier 6 | À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : la bissectrice d'un angle (définition et construction au rapporteur et à la règle), les nombres entiers et décimaux relatifs (ensembles ℤ et 𝔻, repérage sur une droite graduée et somme de deux entiers relatifs), ainsi que la symétrie orthogonale (symétrique d'un point, propriétés de conservation et axes de symétrie). |
+
+      | N° et titre de la séquence | Séquence 27 : Somme de nombres entiers relatifs — Leçon 27.2 : Somme de deux entiers relatifs. |
+
+      | Objectifs spécifiques de la leçon | • Additionner deux nombres entiers relatifs de même signe. • Additionner deux nombres entiers relatifs de signes contraires (et vérifier que la somme de deux opposés vaut 0). |
+
+      | Termes nouveaux à expliquer | Somme de relatifs, même signe, signes contraires, bilan (gain/perte). |
+
+      | Matériel pédagogique | Droite graduée au tableau, jetons de deux couleurs (vert = +1, rouge = −1), craies de couleur. |
+
+      | Documents élèves / Bibliographie | Cahier de cours, cahier d’exercices, CIAM 6ème. / Progression & Curriculum Maths 6ème (IPN Gabon). |
+
+        | Moments d'apprentissage | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs éventuelles / Remédiation |
+
+        | 1. Explorer | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison. Demande : « Si je gagne 500 FCFA puis je gagne encore 300 FCFA, quel est mon bilan ? Et si je gagne 500 FCFA puis je perds 800 FCFA ? » | Répondent : +800 FCFA ; puis −300 FCFA (une perte de 300 FCFA). |
+
+        | 1. Explorer (suite) | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous allons établir les deux règles d’addition des nombres entiers relatifs. » | Notent le titre de la leçon 27.2. |
+
+        | 2. Analyser | Étape 3 : Activité de découverte (10 min) | Activité (jeu de billes / bilans) : Calcule le bilan de deux manches : a) (+4) + (+3) ; b) (−5) + (−2) ; c) (+7) + (−4) ; d) (−9) + (+3) ; e) (+6) + (−6). | Trouvent intuitivement : +7 ; −7 ; +3 ; −6 ; 0. Formulent ensemble les deux règles selon les signes. |
+
+        | 3. Synthétiser | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : 1. Même signe : Pour additionner deux entiers relatifs de même signe, on garde le signe commun et on additionne les distances à zéro. Exemples : (+5) + (+8) = +13  |  (−4) + (−6) = −10. 2. Signes contraires : Pour additionner deux entiers relatifs de signes contraires, on garde le signe de celui qui a la plus grande distance à zéro et on soustrait la plus petite distance de la plus grande. Exemples : (+9) + (−4) = +5  |  (−11) + (+3) = −8. 3. Opposés : La somme de deux nombres opposés est toujours égale à 0 : (+7) + (−7) = 0. | Recopient les règles encadrées et s’entraînent à dire : « même signe → j’additionne ; signes contraires → je soustrais ». |
+
+        | 3. Synthétiser (suite) | Étape 5 : Application (11 min) | Exercice : Calculer : A = (−7) + (−5)  ;  B = (+12) + (−8)  ;  C = (−15) + (+6)  ;  D = (+9) + (−9)  ;  E = (−4) + (+11) + (−7). | Résolvent : A = −12 ; B = +4 ; C = −9 ; D = 0 ; E = (+7) + (−7) = 0. Erreur : faire (−7) + (−5) = +12. Remédiation : 2 pertes font une plus grande perte (−12). |
+
+        | 3. Synthétiser (suite) | Étape 6 : Appropriation (3 min) | Question flash : « Combien vaut (−10) + (+4) ? Et (−3) + (−8) ? » | Répondent : −6 et −11. |
+
+        | 4. Réinvestir | Étape 7 : Clôture (2 min) | Exercice à la maison : Calculer : (−6) + (−9) ; (+14) + (−20) ; (−8) + (+13) ; (+5) + (−12) + (+7). | Notent l’exercice à faire. |
+
+        | 4. Réinvestir (suite) | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 27 – Leçon 27.2 : Somme de deux nombres entiers relatifs. Fin du Palier 6 et du programme de 6ème. » | Rangent leurs affaires. |
+
+        -
+
+        -
+
+        -
 
 ---
+##
 
-## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
+        | Critères | Indicateurs de réussite attendus | Pistes de remédiation (en cas d'erreur) |
 
-### I. FICHE SIGNALÉTIQUE & CADRE DIDACTIQUE (IPN GABON)
+        | C1 : Pertinence | Mobilisation de la définition/construction de la bissectrice, de la symétrie orthogonale, de la comparaison des décimaux relatifs, du repérage et de la somme d’entiers relatifs. | Identifier clairement chaque outil attendu par consigne. |
 
-* **Discipline :** Mathématiques
-* **Domaines mobilisés :** Géométrie plane, Transformations du plan, Arithmétique des nombres relatifs, Organisation et gestion de données
-* **Classe :** 6ème de l'Enseignement Secondaire Général
-* **Trimestre :** 3ème Trimestre
-* **Palier :** Palier 6 (Semaine d'intégration finale du palier et clôture officielle de l'année scolaire de 6ème / Semaine 32)
-* **Volume horaire officiel :** 4 heures (réparties en 2 séances de 2 heures)
-* **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
-* **Objectif Terminal d'Intégration (OTI 6) :**  
-  Mobiliser de façon combinée, autonome et rigoureuse l'ensemble des ressources acquises au cours du Palier 6 (la **bissectrice d'un angle** et l'équidistance, les **nombres décimaux relatifs**, leur repérage et comparaison, les **figures symétriques par rapport à une droite** et les axes de symétrie, ainsi que la **somme des nombres entiers relatifs**) pour résoudre avec succès des situations-problèmes complexes et finaliser le profil de sortie de l'élève de 6ème du Premier Cycle du Secondaire gabonais.
+        | C2 : Utilisation correcte des outils | 1) mes AÔM = mes MÔB = 116° ÷ 2 = 58° ; construction précise au rapporteur avec codage. 2) Construction exacte de EFG, axe (d) médiatrice de [FG], P’ symétrique de P ; PP’ = 2 × 2,5 = 5 cm car (d) est la médiatrice de [PP’]. 3) Ordre croissant : −6,2 < −4,5 < −1,5 < +0,8 < +2,0. Droite graduée propre. Bilan 1 : (−8) + (+5) = −3 °C ; Bilan 2 : (−6) + (−4) = −10 °C. | Revoir la comparaison entre nombres négatifs (−6,2
 
----
+        -
 
-### SYNTHÈSE DES RESSOURCES MOBILISÉES DANS LE PALIER 6
+        -
 
-| Séquence | Notions & Savoirs Associés | Savoir-faire & Outils Mathématiques Clés |
-| :--- | :--- | :--- |
-| **Séquence 24 : Bissectrice d'un angle** | Demi-droite partageant l'angle en deux angles de même mesure, axe de symétrie de l'angle, équidistance aux deux côtés. | Tracé au rapporteur (mesure ÷ 2)<br>Construction précise au compas (méthode des arcs)<br>Point de concours des bissectrices d'un triangle. |
-| **Séquence 25 : Nombres décimaux relatifs** | Nombres positifs (+), nombres négatifs (-), zéro (0), droite graduée, abscisse d'un point, nombres opposés, comparaison (< et >). | Graduer un axe orienté et placer des points<br>Règles de comparaison : tout positif > tout négatif ; entre négatifs, le plus proche de 0 est le plus grand. |
-| **Séquence 26 : Figures symétriques (Symétrie axiale)** | Pliage le long d'une droite (d), la droite (d) est la médiatrice du segment [AA'], conservations géométriques (longueurs, angles, aires). | Construction à la règle et à l'équerre / au compas<br>Axes de symétrie des figures usuelles (carré : 4, rectangle : 2, losange : 2, triangle équilatéral : 3). |
-| **Séquence 27 : Somme d'entiers relatifs** | Addition de même signe (garde le signe et additionne distances), addition de signes contraires (signe du plus fort et soustraction des distances), somme de deux opposés = 0. | Calculer mentalement et par écrit des sommes de relatifs<br>Regroupement astucieux des positifs et des négatifs<br>Écritures simplifiées sans parenthèses. |
+        -
 
 ---
+##
 
+        | Consigne | Éléments de corrigé attendus | Critères | Barème |
 
----
+        | Consigne 1 | mes xÔK = mes KÔy = 128° ÷ 2 = 64°. Construction exacte de xÔy (128°) et de [OK) au rapporteur et à la règle avec codage des deux angles égaux. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | 6 points |
 
-## II. Cours structuré et Savoirs fondamentaux
+        | Consigne 2 | Triangle équilatéral RST (5 cm) construit au compas (arcs visibles) + 3 axes de symétrie tracés. AA’ = 2 × 3 = 6 cm car (Δ) est la médiatrice du segment [AA’]. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | 6 points |
 
-### II. DÉROULEMENT PÉDAGOGIQUE DE LA SEMAINE D'INTÉGRATION BILAN (4 HEURES)
+        | Consigne 3 | Ordre croissant : −7,4 < −3,8 < −3,2 < 0 < +1,5. Droite graduée exacte (origine O, sens, unité). S₁ = (−12) + (+7) = −5 °C ; S₂ = (−5) + (−9) = −14 °C. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | 6 points |
 
-| Séance | Durée | Phase Pédagogique | Activités des Élèves & Démarche APC |
-| :--- | :---: | :--- | :--- |
-| **Séance 1** | **2 heures (120 min)** | **Passation de la Situation d'Intégration Bilan n°1** | • Lecture active et analyse méthodique du dossier documentaire contextualisé.<br>• Sélection autonome des concepts mathématiques (lignes remarquables, relatifs, symétrie axiale, calculs algébriques).<br>• Résolution individuelle et rédaction complète avec justifications géométriques et conclusions chiffrées. |
-| **Séance 2** | **2 heures (120 min)** | **Correction critériée, Ateliers de Remédiation & Validation finale** | • Confrontation collective des démarches selon la grille critériée IPN (C1, C2, C3, C4).<br>• Répartition en ateliers de remédiation ciblée pour lever les derniers obstacles avant l'examen de passage en 5ème.<br>• Résolution en autonomie de la Situation d'Intégration n°2 pour valider les acquis. |
-
----
-
-# III. GRANDES SITUATIONS D'INTÉGRATION DU PALIER 6
+        | Critère de perfectionnement (CP) : Précision des tracés géométriques (rapporteur/compas), propreté de la droite graduée, unités et rédaction soignée. | CP : 2 pts | 2 points |
 
 ---
-
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
-
-### Niveau 1 : Socle et Automatismes (gammes méthodologiques)
-Exercices d'application directe des formules et règles de calcul fondamentales pour ancrer les mécanismes de base.
-
-### Niveau 2 : Entraînement et Consolidation (synthèse)
-Exercices d'approfondissement mobilisant plusieurs étapes de raisonnement et de calcul dans des contextes variés.
-
-### Niveau 3 : Approfondissement et Modélisation (contexte gabonais)
-Problèmes de synthèse complexes contextualisés au Gabon (analyse de données, calculs de dimensionnement, études de cas réels).
-
-## Solutions détaillées des Travaux Dirigés
-
-Corrigés exhaustifs pas-à-pas rédigés selon les exigences académiques de l'IPN avec barème indicatif.
-
-
----
-
-## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
-
-### SITUATION D'INTÉGRATION 1 : L'Aménagement de la Station Écotouristique et Fluviale de Booué (Province de l'Ogooué-Ivindo)
-
-*Contexte :*  
-Dans le département de la Lopé, à proximité de Booué, l'Agence Nationale des Parcs Nationaux (ANPN) aménage une nouvelle station d'accueil et d'observation fluviale au bord de l'Ogooué. Le projet combine la protection des éléphants de forêt, le balisage des pirogues et la gestion de l'énergie solaire.
-
-La direction générale de l'ANPN sollicite les élèves de 6ème pour valider les relevés topographiques, l'implantation des miradors et la comptabilité des excursions.
-
-```text
-Plan et infrastructures du Centre de Booué :
-1. Confluent rocheux : Deux berges rectilignes formant un angle [xOy] de 72°
-   - Un phare de signalisation est implanté sur la bissectrice de cet angle à 50 m du sommet O
-2. Relevés altimétriques et bathymétriques le long du fleuve (niveau d'eau = 0 m) :
-   - Plateau d'accueil des touristes : +15 mètres
-   - Grotte des chauves-souris : +8,5 mètres
-   - Fosse aquatique des lamantins : -6 mètres
-   - Banc de roche sous-marin : -2,5 mètres
-3. Bâtiment d'accueil : Façade symétrique par rapport à un axe vertical (d)
-4. Bilan financier hebdomadaire des excursions en pirogue
-```
-
-*Dossier technique et financier :*
-
-1. **Balisage nautique au confluent rocheux :**  
-   * Pour assurer un guidage équitable des embarcations venant des deux rives, la tour d'observation et de balisage P est construite sur la **bissectrice de l'angle [xOy] de 72°**.  
-   * Quelle est la mesure exacte des deux angles formés par la bissectrice avec chaque rive ?  
-   * Si la tour P se trouve à 28 mètres de distance perpendiculaire de la rive Nord [Ox), à quelle distance exacte se trouve-t-elle de la rive Sud [Oy) ? Justifier rigoureusement par une propriété géométrique.
-
-2. **Topographie et bathymétrie (Nombres relatifs) :**  
-   * Ranger les 4 repères d'altitude et de profondeur de la zone par ordre croissant (du point le plus bas au point le plus élevé).  
-   * Une sonde de mesure descend d'abord à -2,5 m sur le banc de roche, puis plonge encore de 3,5 mètres plus bas (-3,5 m). À quelle profondeur finale se trouve-t-elle ? Poser et calculer l'addition des nombres relatifs correspondante.
-
-3. **Façade symétrique du bâtiment d'accueil :**  
-   * La façade du pavillon d'accueil est un polygone symétrique par rapport à un **axe vertical (d)**.  
-   * L'aile gauche du bâtiment comprend une verrière triangulaire d'aire **16,5 m²** dont l'angle de pointe mesure **48°**.  
-   * Sans faire de nouvelle mesure, donner l'aire de la verrière de l'aile droite et la mesure de son angle de pointe. Justifier par les propriétés de conservation de la symétrie axiale.
-
-4. **Comptabilité des excursions touristiques (Somme de relatifs) :**  
-   Le gérant note les mouvements financiers de la caisse durant les 4 jours du week-end (en FCFA) :  
-   * Jeudi : Vente de billets de safari : **+140 000 FCFA** ; Achat de gilets de sauvetage : **-80 000 FCFA**.  
-   * Vendredi : Approvisionnement en carburant pirogue : **-50 000 FCFA** ; Billets d'entrée : **+95 000 FCFA**.  
-   * Samedi : Visite guidée d'un groupe scolaire : **+180 000 FCFA** ; Réparation du moteur hors-bord : **-140 000 FCFA**.  
-   * Dimanche : Location de jumelles et guides : **+65 000 FCFA** ; Frais de repas des écogardes : **-45 000 FCFA**.  
-   * Écrire l'expression globale et calculer le bénéfice net total réalisé par le centre touristique sur les 4 jours.
-
----
-
-### SITUATION D'INTÉGRATION 2 : La Coopérative Maraîchère et Piscicole de Mayumba (Province de la Nyanga)
-
-*Contexte :*  
-À Mayumba, entre l'océan Atlantique et la lagune Banio, un groupement de jeunes exploitants gère des bassins piscicoles de tilapias et des serres maraîchères solaires.
-
-*Données d'exploitation :*
-1. **Orientation des capteurs solaires :**  
-   Les panneaux photovoltaïques sont inclinés de manière à partager en deux parties égales l'angle formé par la trajectoire du Soleil entre 8h du matin et 16h de l'après-midi (angle d'ouverture de 116°).
-2. **Gestion thermique de la chambre froide de conservation :**  
-   Le thermomètre de la chambre froide indique **-14 °C**.  
-   Suite à une coupure de courant nocturne de 2 heures, la température remonte de **+6 °C**. Puis, lors de la remise en marche des générateurs à l'aube, la température baisse de nouveau de **-8 °C**.
-3. **Parcelle maraîchère en forme de cerf-volant symétrique :**  
-   Le domaine est délimité par une figure à axe de symétrie (d). La moitié gauche du champ a un périmètre de 180 m et une superficie de 1 450 m².
-
-*Tâches attendues de l'élève :*
-1. Calculer l'angle d'inclinaison de la bissectrice des panneaux solaires. Décrire la construction de cette bissectrice au compas.
-2. Écrire le calcul complet de la température de la chambre froide après les deux variations sous forme d'une somme de nombres relatifs et déterminer la température finale.
-3. Déterminer la superficie totale et le périmètre complet de la parcelle maraîchère en utilisant les propriétés de la symétrie axiale.
-
----
-
-# IV. GRILLE D'ÉVALUATION CRITÉRIÉE OFFICIELLE (NORME APC IPN GABON — 20 POINTS)
-
-| Critères d'Évaluation | Poids | Indicateurs Observables de Maîtrise |
-| :--- | :---: | :--- |
-| **C1 : Pertinence de la production** *(Compréhension du problème)* | **6 points** | • Identification de la bissectrice et de la division de l'angle 72° par 2.<br>• Mobilisation correcte de la droite graduée et de la relation d'équidistance de la tour P aux deux rives.<br>• Traduction exacte des données financières en nombres relatifs positifs (+) et négatifs (-). |
-| **C2 : Utilisation correcte des outils mathématiques** *(Rigueur des calculs et théorèmes)* | **8 points** | • Calcul exact des demi-angles : 72° ÷ 2 = 36°.<br>• Énoncé précis du théorème d'équidistance : distance à la rive Sud = distance à la rive Nord = 28 mètres.<br>• Rangement exact des altitudes : -6 m < -2,5 m < +8,5 m < +15 m.<br>• Addition exacte des profondeurs : (-2,5) + (-3,5) = -6 mètres.<br>• Propriété de conservation de la symétrie axiale : aire = 16,5 m² et angle = 48°.<br>• Somme des relatifs : Recettes = +480 000 FCFA ; Dépenses = -315 000 FCFA ; Solde net = +165 000 FCFA (avec élimination astucieuse des opposés +140 000 et -140 000). |
-| **C3 : Cohérence interne de la démarche** *(Logique et articulation)* | **4 points** | • Enchaînement chronologique sans rupture.<br>• Unités conformes à chaque étape (° pour les angles, m pour les distances et altitudes, m² pour les aires, FCFA pour l'argent).<br>• Phrases de conclusion claires et rigoureuses. |
-| **C4 : Perfectionnement & Qualité de la présentation** *(Soin et rigueur)* | **2 points** | • Clarté de la copie, lisibilité des calculs algébriques, résultats mis en valeur. |
-
----
-
-# V. FICHES D'ATELIERS DE REMÉDIATION DIFFÉRENCIÉE (SÉANCE 2)
-
-### Atelier A : Consolidation Bissectrice & Équidistance
-* **Obstacle :** Confusion entre bissectrice (demi-droite pour un angle) et médiatrice (droite pour un segment).
-* **Remède :**  
-  - Segment -> Milieu + Perpendiculaire = Médiatrice.  
-  - Angle -> Sommet + Partage en deux angles égaux = Bissectrice.  
-  - Tout point de la bissectrice est à égale distance des deux côtés de l'angle.
-* **Exercice :** Si un angle mesure 104°, que mesure chaque demi-angle ? *(Réponse : 52°).*
-
-### Atelier B : Consolidation Nombres Relatifs & Ordre
-* **Obstacle :** Écrire que -6 est plus grand que -2 parce que 6 > 2.
-* **Remède :** Penser à la température : il fait plus chaud à -2 °C qu'à -6 °C. Sur la droite graduée, le plus grand est le plus à droite ! Règle : **-2 > -6**.
-* **Exercice :** Ranger par ordre croissant : +3 ; -8 ; -1 ; 0 ; +5 ; -4. *(Réponse : -8 < -4 < -1 < 0 < +3 < +5).*
-
-### Atelier C : Consolidation Symétrie Axiale & Axes
-* **Obstacle :** Croire que les diagonales d'un rectangle sont des axes de symétrie.
-* **Remède :** Le pliage le long de la diagonale d'un rectangle ne superpose pas les côtés. Le rectangle a 2 axes (médiatrices) ; le losange a 2 axes (diagonales) ; le carré a 4 axes (les deux réunis).
-* **Exercice :** Combien d'axes possède un cercle ? *(Réponse : une infinité).*
-
-### Atelier D : Consolidation Somme de Nombres Relatifs
-* **Obstacle :** Dire que (-5) + (-4) = +9 (erreur de règle des signes de la multiplication).
-* **Remède :** Quand on ajoute deux dettes, on a une dette plus grande : **(-5) + (-4) = -9**.
-* **Exercice :** Calculer (+12) + (-15) et (-7) + (-8). *(Réponses : -3 et -15).*
-
----
-
-# VI. CORRIGÉ INTÉGRAL DE LA SITUATION D'INTÉGRATION 1 (BOOUÉ)
-
-### Tâche 1 : Balisage au confluent rocheux (Angle de 72°)
-1. **Mesure des deux demi-angles :**  
-   La tour P est sur la bissectrice de l'angle [xOy].  
-   Elle partage donc l'angle de 72° en deux angles adjacents de même mesure :  
-   Mesure = 72° ÷ 2 = **36°** pour chacun des deux angles.
-2. **Distance de la tour P à la rive Sud [Oy) :**  
-   * **Distance = 28 mètres.**  
-   * *Justification géométrique :* D'après le théorème fondamental du cours, tout point appartenant à la bissectrice d'un angle est situé à égale distance des deux côtés de cet angle. Comme la tour P appartient à la bissectrice de l'angle [xOy] et qu'elle est située à 28 mètres de la rive Nord [Ox), elle est obligatoirement située à la même distance de 28 mètres de la rive Sud [Oy).
-
----
-
-### Tâche 2 : Topographie et bathymétrie fluviale (Nombres relatifs)
-1. **Rangement des 4 niveaux par ordre croissant (du plus bas au plus haut) :**  
-   - Fosse des lamantins : -6 m  
-   - Banc de roche : -2,5 m  
-   - Grotte : +8,5 m  
-   - Plateau d'accueil : +15 m  
-   *Rangement :* **-6 m < -2,5 m < +8,5 m < +15 m**.
-2. **Calcul de la profondeur finale de la sonde :**  
-   La sonde est à -2,5 m et descend encore de 3,5 m (vers le bas, donc négatif -3,5 m) :  
-   Profondeur finale = (-2,5) + (-3,5)  
-   Comme les deux nombres sont de même signe négatif, on conserve le signe moins et on additionne leurs distances à zéro :  
-   -(2,5 + 3,5) = **-6 mètres**.  
-   La sonde a atteint exactement la fosse aquatique des lamantins située à **6 mètres sous l'eau**.
-
----
-
-### Tâche 3 : Façade symétrique du pavillon d'accueil
-1. **Aire de la verrière de l'aile droite :**  
-   D'après la propriété de conservation des aires par symétrie axiale, deux figures symétriques par rapport à une droite ont exactement la même aire :  
-   Aire de la verrière droite = **16,5 m²**.
-2. **Mesure de l'angle de pointe :**  
-   D'après la propriété de conservation des mesures d'angles par symétrie axiale :  
-   Mesure de l'angle de pointe droit = **48°**.
-
----
-
-### Tâche 4 : Comptabilité des excursions touristiques
-1. **Expression globale des opérations financières de la semaine :**  
-   S = (+140 000) + (-80 000) + (-50 000) + (+95 000) + (+180 000) + (-140 000) + (+65 000) + (-45 000)
-2. **Simplification par les termes opposés :**  
-   On observe immédiatement les termes opposés **(+140 000)** le jeudi et **(-140 000)** le samedi :  
-   (+140 000) + (-140 000) = 0. On les élimine !
-3. **Regroupement des recettes positives (+) :**  
-   Recettes = (+95 000) + (+180 000) + (+65 000) = **+340 000 FCFA**.  
-   *(En ajoutant les 140 000 FCFA initiaux : Total recettes = 140 000 + 340 000 = 480 000 FCFA).*
-4. **Regroupement des dépenses négatives (-) :**  
-   Dépenses = (-80 000) + (-50 000) + (-45 000) = **-175 000 FCFA**.  
-   *(Avec les 140 000 FCFA de moteur : Total dépenses = -175 000 - 140 000 = -315 000 FCFA).*
-5. **Résultat net global du week-end :**  
-   Bénéfice net = (+340 000) + (-175 000) = **+165 000 FCFA**.  
-   *(Ou 480 000 - 315 000 = +165 000 FCFA).*  
-   Le centre écotouristique de Booué a réalisé un **bénéfice net positif de 165 000 FCFA** sur son week-end d'activité.
-
-
-### Grille critériée officielle IPN (Barème sur 20 points)
-- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
-- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
-- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
-- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

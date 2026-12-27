@@ -1,275 +1,52 @@
-# SEMAINE 22 : INTÉGRATION ET REMÉDIATION – BILAN COMPLET DU PALIER 4 ET DU 2ÈME TRIMESTRE
+# Fiches de Leçons APC (50 min) – Mathématiques 4ème
+**Trimestre 2 · Palier 4** — Séquences 18 à 24 (7 leçons, niveau 4ème) & Situations d'Intégration (Formative et Sommative)
+*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression 2026–2027*
 
-**Discipline :** Mathématiques  
-**Classe :** Quatrième (4ème) – Collège  
-**Trimestre :** 2ème Trimestre  
-**Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 21)  
-**Semaine de l'année :** Semaine 22 (Semaine 10 du 2ème Trimestre – Bilan Trimestriel)  
-**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
-**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
+> **Compétence du Palier 4 :** « À la fin du palier 4, l'élève doit pouvoir résoudre une situation problème faisant intervenir : les équations x + a = b et ax = b dans ℚ, les médianes et le centre de gravité d'un triangle, le vocabulaire statistique, la proportionnalité (produits en croix), l'utilisation de la propriété de Thalès pour calculer des longueurs, le cylindre droit (aire latérale et volume), ainsi que le repérage dans le plan. »
 
----
+## Planification du Palier 4 (5 semaines – 4 h/semaine : 2 leçons de 50 min + 2 séances TD/remédiation)
 
----
-
-## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
-
-### 🎯 Compétences du Palier 4 et du Trimestre 2 à valider
-À l'issue de ce second trimestre d'apprentissage, l'élève de 4ème doit être capable de mobiliser conjointement les ressources suivantes :
-1. **Résolution de problèmes par équation :** Suivre la démarche rigoureuse en 4 étapes pour traduire des situations concrètes.
-2. **Médianes et centre de gravité :** Exploiter la propriété de position de G aux deux tiers d'une médiane pour calculer des segments ou déterminer des équilibres mécaniques.
-3. **Statistiques et représentations :** Calculer des fréquences décimales et pourcentages, et construire un diagramme circulaire d'angles proportionnels.
-4. **Proportionnalité et vitesse :** Résoudre des problèmes de pourcentages d'évolution, d'échelles cartographiques et de cinématique (v = d / t).
-5. **Agrandissements, réductions et cylindre droit :** Maîtriser l'action des puissances de k (k pour les longueurs, k² pour les aires, k³ pour les volumes) et calculer l'aire latérale et le volume d'un cylindre (V = π × R² × h).
-6. **Repérage dans le plan cartésien :** Lire et placer des coordonnées relatives (x ; y) dans les 4 quadrants, calculer les coordonnées du milieu d'un segment et reconnaître un parallélogramme.
+| Semaine | Séquence | Activités | Leçons de 50 minutes prévues |
+| :--- | :--- | :--- | :--- |
+| **Sem. 1** | Séquence 18 : Équations (2) Séquence 19 : Triangle (1) | Num. & Géom. | Leçon 18.1 : Résolution dans ℚ de x + a = b et ax = b Leçon 19.1 : Médianes et centre de gravité G d'un triangle |
+| **Sem. 2** | Séquence 20 : Statistiques (1) Séquence 21 : Proportionnalité | Numériques | Leçon 20.1 : Vocabulaire statistique (population, caractère, effectifs) Leçon 21.1 : Proportionnalité, tableaux et propriété des produits en croix |
+| **Sem. 3** | Séquence 22 : Propriété de Thalès (2) Séquence 23 : Cylindre droit | Géométriques | Leçon 22.1 : Transformation de quotients et calculs par Thalès Leçon 23.1 : Cylindre droit : description, aire latérale et volume |
+| **Sem. 4** | Séquence 24 : Repérage dans le plan | Géométriques | Leçon 24.1 : Repère orthogonal/orthonormé, coordonnées M(x ; y) |
+| **Sem. 5** | Intégration et remédiation | Transversales | Situation d'Intégration 4A (Formative) & Remédiation Situation d'Intégration 4B (Sommative / 20 pts) |
 
 ---
+## FIN DE PALIER 4 : SITUATIONS D'INTÉGRATION
+Les deux situations ci-dessous mobilisent exactement les mêmes ressources du **Palier 4 (4ème)** : Thalès (calculs de longueurs), cylindre droit (aire et volume), médianes et centre de gravité, proportionnalité / équations dans ℚ et repérage dans le plan.
 
-### 🧭 Tableau d'organisation didactique de la semaine d'intégration
+### 1. Situation d'Intégration Formative (4A) : « Forage cylindrique et relevé topographique à Oyem »
+**Contexte :** Une équipe technique d'Oyem installe un château d'eau cylindrique, mesure la largeur d'une parcelle grâce à Thalès et repère les bornes dans un repère orthonormé.
+- Le réservoir cylindrique a un rayon R = 2 m et une hauteur h = 5 m (π ≈ 3,14). La consommation est proportionnelle au nombre de jours : 15 700 L pour 5 jours.
+- Pour mesurer la largeur CD d'un ruisseau, on utilise une configuration papillon en O avec (AB)//(CD), OA = 4 m, OD = 10 m et AB = 5,6 m.
+- Dans un repère orthonormé (O ; I, J), trois bornes sont placées en A(−2 ; 0), B(4 ; 0) et C(1 ; 6) ; la médiane issue de C mesure 6 unités.
+**Consignes :**
+1. Calcule l'aire latérale et le volume (en m³ puis en litres) du réservoir cylindrique, puis détermine par proportionnalité le nombre de jours d'autonomie.
+2. Calcule la largeur CD du ruisseau en rédigeant rigoureusement la propriété de Thalès.
+3. Calcule la distance CG du sommet C au centre de gravité G du triangle ABC et donne les coordonnées du milieu C' de [AB].
 
-| Séances | Objectif pédagogique | Activités de l'enseignant | Activités des élèves | Supports |
-| :--- | :--- | :--- | :--- | :--- |
-| **Séance 1 (2h) : Diagnostic & Remédiation ciblée** | Identifier et lever les obstacles conceptuels du Palier 4 avant l'épreuve trimestrielle. | Anime 3 ateliers ciblés : 1) Statistiques & Vitesse ; 2) Cylindre & Agrandissements ; 3) Repérage & Médianes. | Travail en ateliers coopératifs, reprise d'exercices pièges, auto-correction guidée sur ardoise. | Fiches d'exercices de remédiation, tableau synoptique. |
-| **Séance 2 (2h) : Épreuve sommative du 2ème Trimestre** | Évaluer l'intégration des compétences du trimestre dans une situation d'ingénierie globale. | Administre l'épreuve d'intégration individuelle (Projet ZES de Nkok) ; anime le débriefing et le mini-quiz QCM. | Rédige individuellement la résolution sur 20 points, puis valide ses acquis via le mini-quiz PhiloPocket. | Épreuve d'intégration IPN, mini-quiz QCM PhiloPocket (8 questions). |
+| Critères | Indicateurs de réussite attendus | Pistes de remédiation |
+| :--- | :--- | :--- |
+| **C1 : Pertinence** | Formules du cylindre, produits en croix, Thalès papillon, centre de gravité. | Vérifier la conversion 1 m³ = 1 000 L. |
+| **C2 : Utilisation correcte des outils** | 1) A_L = **62,8 m²** ; V = 3,14×4×5 = **62,8 m³ = 62 800 L** ; autonomie = (62 800 × 5)/15 700 = **20 jours**. 2) OA/OD = AB/CD → 4/10 = 5,6/CD → **CD = 14 m**. 3) CG = (2/3)×6 = **4 unités** ; milieu C' de [AB] : **C'(1 ; 0)**. | Rappeler que G est aux 2/3 à partir du sommet. |
+| **C3 : Cohérence & Présentation** | Rédaction en 4 étapes pour Thalès, unités, propreté. | Soigner la justification du parallélisme. |
 
----
+### 2. Situation d'Intégration Sommative (4B) : « Citerne d'huile, pont et enquête scolaire à Mouila »
+**Contexte :** Une coopérative de Mouila installe une cuve cylindrique, mesure la portée d'une passerelle par Thalès et analyse la répartition des élèves de 4ème.
+- La cuve cylindrique a un diamètre de 2 m (R = 1 m) et une hauteur de 3 m (π ≈ 3,14). Elle se remplit au débit proportionnel de 314 L toutes les 4 minutes.
+- Sur le plan du pont, (EF)//(GH) avec E ∈ [OG], F ∈ [OH], OE = 6 m, OG = 15 m et GH = 12,5 m.
+- Dans un triangle MNP, la médiane [MM'] mesure 7,5 cm (centre de gravité G). On résout l'équation (3/5)x = 12 pour trouver le budget mensuel (en milliers de FCFA).
+**Consignes :**
+1. Calcule le volume (en m³ puis en litres) de la cuve cylindrique, puis la durée (en min puis en h) nécessaire pour la remplir entièrement.
+2. Calcule la longueur EF en appliquant rigoureusement la propriété de Thalès.
+3. Calcule MG et GM' sur la médiane [MM'], puis résous dans ℚ l'équation (3/5)x = 12.
 
-
----
-
-## II. Cours structuré et Savoirs fondamentaux
-
-### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ATELIERS DE REMÉDIATION DU PALIER 4
-
-### Atelier 1 : Remédiation sur les Échelles d'Agrandissement (k, k², k³)
-- **Erreur type :** Multiplier le volume par le même coefficient que les longueurs.  
-  Si une maquette est 10 fois plus petite (k = 0,1), son volume est divisé par 10³ = 1 000 (et non par 10 !).
-- **Exercice flash 1 :** Un flacon de parfum cylindrique de 50 cm³ est agrandi d'un rapport k = 2. Quel est le volume du grand flacon ?  
-  *Solution flash :* Volume' = 50 × 2³ = 50 × 8 = **400 cm³**.
-
----
-
-### Atelier 2 : Remédiation sur la Conversion des Heures et Vitesses
-- **Erreur type :** Confondre 1,4 heure avec 1 heure et 40 minutes (FAUX).  
-  0,4 h = 0,4 × 60 min = 24 min. Donc 1,4 h = 1h 24 min.
-- **Exercice flash 2 :** Une voiture met 1h 15 min pour parcourir 100 km. Quelle est sa vitesse moyenne ?  
-  *Solution flash :* 1h 15 min = 1 + 15/60 = 1,25 h.  
-  v = 100 / 1,25 = **80 km/h**.
-
----
-
-### Atelier 3 : Remédiation sur le Milieu dans un Repère
-- **Erreur type :** Soustraire les coordonnées au lieu de les additionner dans la formule du milieu.  
-  Formule correcte : x_I = (x_A + x_B) / 2 et y_I = (y_A + y_B) / 2.
-- **Exercice flash 3 :** A(-4 ; 7) et B(2 ; -3). Coordonnées de I milieu de [AB] ?  
-  *Solution flash :* x_I = (-4 + 2) / 2 = -2 / 2 = **-1** ; y_I = (7 + (-3)) / 2 = 4 / 2 = **2** => **I(-1 ; 2)**.
-
----
-
-### 🔵 DEUXIÈME SÉANCE (2 HEURES) : ÉPREUVE D'INTÉGRATION DU 2ÈME TRIMESTRE
-
-### Situation d'évaluation complexe : Aménagement d'une Usine de Transformation de Bois dans la ZES de Nkok (Estuaire)
-
-Dans la Zone Économique Spéciale (ZES) de **Nkok**, à 27 km de Libreville, une entreprise industrielle gabonaise modernise ses installations d'usinage et de déroulage du bois d'Okoumé.
-Le directeur des opérations techniques vous soumet le dossier d'extension pour validation des paramètres mathématiques et logistiques.
-
-#### Partie A : Stockage de résines industrielles en cuves cylindriques (5 points)
-Pour coller les panneaux de contreplaqué, l'usine stocke de la colle polymère dans deux grandes cuves cylindriques identiques en acier inoxydable :
-- Le diamètre de chaque cuve est D = 4 mètres (rayon R = 2 m).
-- La hauteur de chaque cuve est h = 5 mètres.
-1. Calculer l'aire latérale exacte de chaque cuve en fonction de π, puis en donner une valeur approchée au m² près (prendre π ≈ 3,14). *(1,5 point)*
-2. Calculer le volume intérieur d'une cuve en m³ (en fonction de π), puis arrondir au millier de litres près (rappel : 1 m³ = 1 000 litres). *(2 points)*
-3. Si la consommation journalière de colle est de 4 000 litres, combien de jours de production les deux cuves remplies permettent-elles d'assurer ? *(1,5 point)*
-
-#### Partie B : Logistique de transport et vitesse moyenne (5 points)
-Les grumes d'Okoumé sont acheminées depuis une exploitation forestière située près de Ndjolé jusqu'à l'usine de Nkok par grumiers :
-- La distance totale par la route nationale est de **d = 210 kilomètres**.
-- Le camion part de Ndjolé à 6h30 du matin et arrive à l'entrée de la ZES de Nkok à 10h00.
-1. Calculer la durée totale du trajet en heures et minutes, puis convertir cette durée en heures décimales. *(1,5 point)*
-2. Calculer la vitesse moyenne du grumier en km/h sur ce trajet. *(1,5 point)*
-3. La vitesse réglementaire maximale autorisée pour les poids lourds au Gabon est de 70 km/h. Le chauffeur a-t-il respecté la vitesse moyenne autorisée ? *(1 point)*
-4. Convertir cette vitesse moyenne en mètres par seconde (m/s) en arrondissant au dixième. *(1 point)*
-
-#### Partie C : Cartographie GPS et repérage des bâtiments dans l'usine (5 points)
-Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés dans un repère orthonormé (O, I, J) où l'unité graphique représente 10 mètres sur le terrain :
-- Le poste de contrôle d'entrée est situé à l'origine **O(0 ; 0)**.
-- Le hangar de sciage principal est au point **S(4 ; 6)**.
-- Le magasin de stockage des produits finis est au point **P(8 ; 2)**.
-- L'atelier d'affûtage des lames est au point **A(0 ; 4)**.
-1. Placer les points O, S, P et A dans un repère soigné. *(1 point)*
-2. Calculer les coordonnées du milieu K du segment [SP] reliant le hangar de sciage au magasin de stockage. *(1,5 point)*
-3. Un nouvel atelier de vernissage V doit être positionné de telle sorte que le quadrilatère OSVP soit un parallélogramme.  
-   Calculer les coordonnées du point V. *(2,5 points)*
-
-#### Partie D : Statistiques de production et bilan financier (5 points)
-1. Le responsable qualité relève le classement des 500 panneaux de contreplaqué usinés lors d'une journée type :
-   - Choix 1 (Qualité supérieure ébénisterie) : 250 panneaux.
-   - Choix 2 (Qualité menuiserie standard) : 150 panneaux.
-   - Choix 3 (Qualité coffrage bâtiment) : 100 panneaux.
-   a) Dresser un tableau statistique indiquant l'effectif, la fréquence décimale et le pourcentage de chaque catégorie. *(1,5 point)*
-   b) Calculer l'angle du secteur circulaire correspondant à la catégorie Choix 2 pour la réalisation d'un diagramme circulaire. *(1 point)*
-2. Pour l'entretien annuel des scies rubans, le coût total C facturé par l'artisan s'exprime par l'équation :  
-   **12 000x + 80 000 = 200 000** (en FCFA), où x représente le nombre d'heures de main-d'œuvre spécialisée.  
-   Résoudre cette équation pour déterminer le nombre d'heures travaillées. *(2,5 points)*
-
----
-
-### 🔑 Barème officiel IPN et Corrigé de l'Épreuve Trimestrielle (Sur 20 points)
-
-### Grille d'évaluation par compétences IPN
-- **C1 : Pertinence du modèle mathématique** (6 pts) : Choix correct des formules de cylindre, de cinématique (v = d/t), de coordonnées de milieu et d'équations.
-- **C2 : Exactitude des calculs et conversions** (8 pts) : Calculs d'aires, volumes, durées décimales, pourcentages et coordonnées.
-- **C3 : Rigueur du raisonnement et justification** (4 pts) : Propriétés géométriques explicites (parallélogramme par les milieux, interprétation physique).
-- **C4 : Présentation générale** (2 pts) : Clarté rédactionnelle, respect des unités.
-
----
-
-### Corrigé détaillé et distribution des points
-
-#### Partie A : Cuves cylindriques (5 points)
-1. Aire latérale d'une cuve = 2 × π × R × h = 2 × π × 2 × 5 = **20π m²** (valeur exacte). *(0,75 pt)*  
-   Valeur approchée : 20 × 3,14 = **62,8 m²** (soit environ 63 m²). *(0,75 pt)*
-2. Volume d'une cuve = π × R² × h = π × 2² × 5 = π × 4 × 5 = **20π m³** (valeur exacte). *(1 pt)*  
-   Valeur approchée : 20 × 3,14159... ≈ 62,83 m³ = **62 830 litres** (soit 63 000 L au millier près). *(1 pt)*
-3. Capacité totale des 2 cuves = 2 × 62 830 = 125 660 litres.  
-   Autonomie = 125 660 / 4 000 ≈ 31,4 jours.  
-   Les cuves assurent **31 jours complets** de production. *(1,5 pt)*
-
-#### Partie B : Transport et vitesse (5 points)
-1. Durée = 10h00 - 6h30 = **3 heures et 30 minutes**. (0,75 pt)  
-   En heures décimales : 3h 30 min = 3 + 30/60 = **3,5 heures**. (0,75 pt)
-2. v = d / t = 210 / 3,5 = **60 km/h**. (1,5 pt)
-3. 60 km/h < 70 km/h : le chauffeur a parfaitement **respecté la vitesse maximale autorisée**. (1 pt)
-4. En m/s : 60 / 3,6 ≈ **16,7 m/s**. (1 pt)
-
-#### Partie C : Repérage et parallélogramme (5 points)
-1. Tracé du repère et placement des points O, S, P, A (1 pt).
-2. Coordonnées du milieu K de [SP] :  
-   x_K = (4 + 8) / 2 = 12 / 2 = **6**  
-   y_K = (6 + 2) / 2 = 8 / 2 = **4**  
-   Donc **K(6 ; 4)**. (1,5 pt)
-3. OSVP est un parallélogramme, donc ses diagonales [OP] et [SV] ont le même milieu commun.  
-   Milieu de [OP] : ((0+8)/2 ; (0+2)/2) = (4 ; 1).  
-   Pour le point V :  
-   (x_S + x_V) / 2 = 4 => 4 + x_V = 8 => **x_V = 4**  
-   (y_S + y_V) / 2 = 1 => 6 + y_V = 2 => **y_V = -4**  
-   Le sommet V a pour coordonnées **V(4 ; -4)**. (2,5 pts)
-
-#### Partie D : Statistiques et équation (5 points)
-1. a) Tableau statistique (Effectif total N = 500) : (1,5 pt)
-   - Choix 1 : Effectif = 250 ; Fréquence = 250/500 = **0,50** ; Pourcentage = **50 %**.  
-   - Choix 2 : Effectif = 150 ; Fréquence = 150/500 = **0,30** ; Pourcentage = **30 %**.  
-   - Choix 3 : Effectif = 100 ; Fréquence = 100/500 = **0,20** ; Pourcentage = **20 %**.  
-   b) Angle pour Choix 2 : 0,30 × 360° = **108°**. (1 pt)
-2. Équation d'entretien :  
-   12 000x + 80 000 = 200 000  
-   12 000x = 200 000 - 80 000  
-   12 000x = 120 000  
-   x = 120 000 / 12 000 = **10 heures**.  
-   L'artisan a travaillé pendant exactement **10 heures**. (2,5 pts)
-
----
-
-
----
-
-## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
-
-### Niveau 1 : Socle et Automatismes (gammes méthodologiques)
-Exercices d'application directe des formules et règles de calcul fondamentales pour ancrer les mécanismes de base.
-
-### Niveau 2 : Entraînement et Consolidation (synthèse)
-Exercices d'approfondissement mobilisant plusieurs étapes de raisonnement et de calcul dans des contextes variés.
-
-### Niveau 3 : Approfondissement et Modélisation (contexte gabonais)
-Problèmes de synthèse complexes contextualisés au Gabon (analyse de données, calculs de dimensionnement, études de cas réels).
-
-## Solutions détaillées des Travaux Dirigés
-
-Corrigés exhaustifs pas-à-pas rédigés selon les exigences académiques de l'IPN avec barème indicatif.
-
-
----
-
-## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
-
-### ❓ Mini-Quiz PhiloPocket (8 questions interactives QCM de synthèse)
-
-### Question 1
-Quelle est l'aire latérale d'un cylindre de rayon 3 cm et de hauteur 5 cm ?
-- A) 15π cm²
-- B) 30π cm²
-- C) 45π cm²
-- D) 90π cm²
-*Réponse correcte :* **B**  
-*Explication :* Aire latérale = 2 × π × R × h = 2 × π × 3 × 5 = 30π cm².
-
-### Question 2
-Si un solide de volume 15 dm³ est réduit d'un rapport k = 0,5, quel est le nouveau volume ?
-- A) 7,5 dm³
-- B) 3,75 dm³
-- C) 1,875 dm³
-- D) 0,5 dm³
-*Réponse correcte :* **C**  
-*Explication :* Le volume est multiplié par k³ : 15 × (0,5)³ = 15 × 0,125 = 1,875 dm³.
-
-### Question 3
-Combien vaut 2 heures et 45 minutes en heures décimales ?
-- A) 2,45 h
-- B) 2,75 h
-- C) 2,3 h
-- D) 2,5 h
-*Réponse correcte :* **B**  
-*Explication :* 45 min = 45 / 60 h = 0,75 h. Donc 2h 45 min = 2,75 heures.
-
-### Question 4
-Quelle est la vitesse en km/h d'un véhicule roulant à 20 m/s ?
-- A) 20 km/h
-- B) 36 km/h
-- C) 72 km/h
-- D) 5,55 km/h
-*Réponse correcte :* **C**  
-*Explication :* 20 × 3,6 = 72 km/h.
-
-### Question 5
-Où se coupent les trois médianes d'un triangle ?
-- A) Au centre du cercle circonscrit
-- B) À l'orthocentre
-- C) Au centre de gravité G
-- D) Au milieu de l'hypoténuse
-*Réponse correcte :* **C**  
-*Explication :* Les trois médianes se coupent au centre de gravité G du triangle.
-
-### Question 6
-Quelles sont les coordonnées du milieu du segment joignant A(-2 ; 4) et B(6 ; -8) ?
-- A) (2 ; -2)
-- B) (4 ; -4)
-- C) (-4 ; 6)
-- D) (2 ; 2)
-*Réponse correcte :* **A**  
-*Explication :* x = (-2 + 6) / 2 = 2 ; y = (4 + (-8)) / 2 = -2 => (2 ; -2).
-
-### Question 7
-Dans un diagramme circulaire représentant 100 individus, quel angle correspond à un effectif de 25 ?
-- A) 25°
-- B) 50°
-- C) 90°
-- D) 180°
-*Réponse correcte :* **C**  
-*Explication :* 25 / 100 = 0,25 (un quart). Angle = 0,25 × 360° = 90°.
-
-### Question 8
-Quelle est la solution de l'équation 4x - 15 = 25 ?
-- A) 5
-- B) 10
-- C) 2,5
-- D) 40
-*Réponse correcte :* **B**  
-*Explication :* 4x = 25 + 15 = 40 => x = 40 / 4 = 10.
-
-
-### Grille critériée officielle IPN (Barème sur 20 points)
-- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
-- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
-- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
-- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
+| Consigne | Éléments de corrigé attendus | Critères | Barème |
+| :--- | :--- | :--- | :---: |
+| **Consigne 1** | V = 3,14 × 1² × 3 = **9,42 m³ = 9 420 L**. Durée : (9 420 × 4) / 314 = **120 min = 2 h**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
+| **Consigne 2** | Thalès dans OGH avec (EF)//(GH) : OE/OG = EF/GH → 6/15 = EF/12,5 → **EF = 5 m**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
+| **Consigne 3** | MG = (2/3)×7,5 = **5 cm** et GM' = **2,5 cm**. Équation : x = 12 × 5/3 = **20** (S = {20}, soit 20 000 FCFA). | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
+| **Critère de perfectionnement (CP) : Rédaction de Thalès, conversions exactes, soin.** |  | CP : 2 pts | **2 points** |
