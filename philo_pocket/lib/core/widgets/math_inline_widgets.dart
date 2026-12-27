@@ -643,7 +643,7 @@ class _VectorArrowPainter extends CustomPainter {
 }
 
 /// Racine carrée avec vrai radical et barre horizontale supérieure (vinculum)
-/// couvrant l'intégralité du radicande (\sqrt{a}, \sqrt{a + b}).
+/// couvrant l'intégralité du radicande (\sqrt{a}, \sqrt{a + b}, \sqrt{\frac{a}{b}}).
 class MathSqrtWidget extends StatelessWidget {
   const MathSqrtWidget({
     super.key,
@@ -654,11 +654,29 @@ class MathSqrtWidget extends StatelessWidget {
   final String radicand;
   final TextStyle style;
 
+  static final RegExp _kInnerQuotientRegex = RegExp(
+    r'^([^/+−]+?)\s*/\s*([^/+−]+?)$',
+  );
+
   @override
   Widget build(BuildContext context) {
     final fontSize = style.fontSize ?? 15.0;
     final color = style.color ?? const Color(0xFF1F2937);
     final radicalWidth = math.max(8.5, fontSize * 0.62);
+
+    final trimmed = radicand.trim();
+    final quotientMatch = _kInnerQuotientRegex.firstMatch(trimmed);
+    final Widget innerChild = quotientMatch != null
+        ? MathFractionWidget(
+            numerator: quotientMatch.group(1)!.trim(),
+            denominator: quotientMatch.group(2)!.trim(),
+            style: style,
+          )
+        : Text(
+            trimmed,
+            style: style.copyWith(height: 1.1),
+          );
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1.5),
       child: CustomPaint(
@@ -673,10 +691,7 @@ class MathSqrtWidget extends StatelessWidget {
             top: fontSize * 0.18,
             right: 2.5,
           ),
-          child: Text(
-            radicand,
-            style: style.copyWith(height: 1.1),
-          ),
+          child: innerChild,
         ),
       ),
     );

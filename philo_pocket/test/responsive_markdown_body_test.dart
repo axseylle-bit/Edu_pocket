@@ -120,7 +120,7 @@ void main() {
       const mathSample = r'''
 Angles : mes $\widehat{ABC} = 60^\circ$, l'angle A'B'C', cos(BÂC) et mes P^ = 102°.
 
-Racines carrées : $\sqrt{a}$, √(16 + 9) = 5 et sin 60° = √3/2.
+Racines carrées : $\sqrt{a}$, √(16 + 9) = 5, √(a / b) = √a / √b et sin 60° = √3/2.
 
 Vecteurs : vecteurs AB et AC, vecteurs u(3 ; -2) et v(-6 ; 4), vecteur(OM') = -3 × vecteur(OM).
 
@@ -144,12 +144,12 @@ Indices : S_O, S_(d), t_$\vec{AB}$, x_A, (d1) // (d2), A1B1 = 6 cm (Critère C1)
       expect(tester.takeException(), isNull);
       // 4 angles (ABC, A'B'C', BAC, P)
       expect(find.byType(MathAngleWidget), findsNWidgets(4));
-      // Racines carrées (a, 16+9, √3 dans fraction, √12 et √3 dans fraction)
-      expect(find.byType(MathSqrtWidget), findsNWidgets(5));
+      // Racines carrées (a, 16+9, a/b, √a et √b dans fraction, √3 dans fraction, √12 et √3 dans fraction)
+      expect(find.byType(MathSqrtWidget), findsNWidgets(8));
       // Vecteurs (AB, AC, u, v, OM', OM, + AB dans t_AB)
       expect(find.byType(MathVectorWidget), findsNWidgets(7));
-      // Quotients (√3/2, AM/AB, AN/AC, a/b, 3/4, √12/√3)
-      expect(find.byType(MathFractionWidget), findsNWidgets(6));
+      // Quotients (a/b sous radical, √a/√b, √3/2, AM/AB, AN/AC, a/b, 3/4, √12/√3)
+      expect(find.byType(MathFractionWidget), findsNWidgets(8));
       // Indices (S_O, S_(d), t_AB, x_A, d1, d2, A1, B1)
       expect(find.byType(MathSubscriptWidget), findsNWidgets(8));
       // Zéro faux positif sur dates, sigles, barèmes et critères C1
