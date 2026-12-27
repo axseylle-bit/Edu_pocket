@@ -18,7 +18,7 @@
 À l'issue de cette séquence, l'élève de 3ème sera capable de :
 1. **Calculer le PGCD (Plus Grand Commun Diviseur)** de deux entiers naturels par l'algorithme des soustractions successives ou l'algorithme d'Euclide (divisions euclidiennes successives).
 2. **Rendre une fraction irréductible** en divisant le numérateur et le dénominateur par leur PGCD.
-3. **Maîtriser les règles de calcul sur les puissances entières relatives** : a^n × a^p = a^(n+p), a^n / a^p = a^(n-p), (a^n)^p = a^(n×p), et donner l'**écriture scientifique** d'un nombre (a × 10^p avec 1 ≤ a < 10).
+3. **Maîtriser les règles de calcul sur les puissances entières relatives** : $a^{n}$ × $a^{p}$ = $a^{n+p}$, $a^{n}$ / $a^{p}$ = $a^{n-p}$, ($a^{n}$$)^{p}$ = $a^{n×p}$, et donner l'**écriture scientifique** d'un nombre (a × 10^p avec 1 ≤ a < 10).
 4. **Énoncer et appliquer le théorème direct de Thalès** dans un triangle pour calculer des longueurs inconnues lorsque deux droites sont parallèles.
 5. **Utiliser la configuration de Thalès dite « papillon »** (droites sécantes en un sommet commun) en respectant l'ordre des rapports de proportionnalité.
 6. **Résoudre des problèmes d'arpentage et de topographie forestière** au Gabon (largeur infranchissable du fleuve Ogooué à Booué, calcul de la hauteur d'un château d'eau à Franceville).
@@ -49,7 +49,7 @@ Elle dispose de **840 kg** d'arachides et de **1 176 kg** de maïs.
 Le gérant veut préparer le plus grand nombre possible de cartons identiques contenant chacun le même nombre entier de kilos d'arachides et de maïs, sans qu'il ne reste rien.
 1. Que représente le nombre maximal de cartons pour les nombres 840 et 1 176 ?
 2. Utiliser l'algorithme d'Euclide pour calculer le PGCD de 840 et 1 176.
-3. Déterminer la composition exacte de chaque carton et rendre la fraction 840 / 1 176 irréductible.
+3. Déterminer la composition exacte de chaque carton et rendre la fraction $\dfrac{840}{1}$ 176 irréductible.
 
 ---
 
@@ -70,16 +70,16 @@ Le gérant veut préparer le plus grand nombre possible de cartons identiques co
 Le dernier reste non nul est 168, donc **PGCD(1 176 ; 840) = 168**.
 
 #### B. Fractions irréductibles
-Une fraction a/b est dite **irréductible** lorsque son numérateur et son dénominateur sont premiers entre eux.
+Une fraction $\dfrac{a}{b}$ est dite **irréductible** lorsque son numérateur et son dénominateur sont premiers entre eux.
 Pour simplifier une fraction au maximum en une seule étape, on divise le numérateur et le dénominateur par leur PGCD :
-840 / 1 176 = (840 ÷ 168) / (1 176 ÷ 168) = **5 / 7**.
+$\dfrac{840}{1}$ 176 = (840 ÷ 168) / (1 176 ÷ 168) = **$\dfrac{5}{7}$**.
 
 #### C. Puissances et écriture scientifique
 Pour tout nombre relatif a non nul et tous entiers relatifs m et n :
-1. **a^m × a^n = a^(m + n)**
-2. **a^m / a^n = a^(m - n)**
-3. **(a^m)^n = a^(m × n)**
-4. **a^(-n) = 1 / a^n** (avec a^0 = 1).
+1. **$a^{m}$ × $a^{n}$ = $a^{m + n}$**
+2. **$a^{m}$ / $a^{n}$ = $a^{m - n}$**
+3. **($a^{m}$$)^{n}$ = $a^{m × n}$**
+4. **$a^{-n}$ = 1 / $a^{n}$** (avec $a^{0}$ = 1).
 - **Écriture scientifique :** C'est l'écriture d'un nombre sous la forme **a × 10^p** où a est un nombre décimal ayant un seul chiffre non nul avant la virgule (1 ≤ a < 10 ou -10 < a ≤ -1) et p est un entier relatif.
   *Exemples :* 45 600 000 = **4,56 × 10^7** ; 0,000 38 = **3,8 × 10^(-4)**.
 
@@ -107,7 +107,7 @@ Soient (d) et (d') deux droites sécantes en un point A.
 Soient B et M deux points de (d), distincts de A.
 Soient C et N deux points de (d'), distincts de A.
 Si les droites **(BC) et (MN) sont parallèles**, alors les longueurs des côtés du triangle ABC sont proportionnelles à celles du triangle AMN :
-**AM / AB = AN / AC = MN / BC**.
+**$\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$**.
 
 #### B. Les deux configurations classiques
 1. **Configuration 1 : Triangles emboîtés**
@@ -116,11 +116,11 @@ Si les droites **(BC) et (MN) sont parallèles**, alors les longueurs des côté
    A est situé entre B et M sur (d), et A est situé entre C et N sur (d').
    Les triangles ABC et AMN sont opposés par le sommet A.
    L'égalité des rapports reste rigoureusement identique :
-   **AM / AB = AN / AC = MN / BC**.
+   **$\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$**.
 
 #### C. Méthode de calcul d'une longueur manquante (Produit en croix)
-Dans une égalité de rapports a/b = c/d, le produit en croix donne **a × d = b × c**, d'où l'inconnue se déduit immédiatement.
-*Exemple :* Si AM / 6 = 3 / 5, alors AM = (6 × 3) / 5 = 18 / 5 = 3,6 cm.
+Dans une égalité de rapports $\dfrac{a}{b}$ = $\dfrac{c}{d}$, le produit en croix donne **a × d = b × c**, d'où l'inconnue se déduit immédiatement.
+*Exemple :* Si $\dfrac{AM}{6}$ = $\dfrac{3}{5}$, alors AM = (6 × 3) / 5 = $\dfrac{18}{5}$ = 3,6 cm.
 
 ---
 
@@ -132,7 +132,7 @@ Dans une égalité de rapports a/b = c/d, le produit en croix donne **a × d = b
 ### 📝 Fiche de travaux dirigés (TD)
 
 ### Niveau 1 : Calculs directs et automatismes
-1. Calculer le PGCD de 315 et 210 par l'algorithme d'Euclide. En déduire la forme irréductible de la fraction 210 / 315.
+1. Calculer le PGCD de 315 et 210 par l'algorithme d'Euclide. En déduire la forme irréductible de la fraction $\dfrac{210}{315}$.
 2. Écrire sous forme d'une seule puissance d'un entier :
    A = 2³ × 2⁵  
    B = 5⁷ / 5⁴  
@@ -174,30 +174,30 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
    - 315 = 210 × 1 + 105
    - 210 = 105 × 2 + 0
    Dernier reste non nul = 105, donc PGCD(315 ; 210) = 105.
-   Fraction irréductible : 210 / 315 = (210 ÷ 105) / (315 ÷ 105) = 2/3.
+   Fraction irréductible : $\dfrac{210}{315}$ = (210 ÷ 105) / (315 ÷ 105) = $\dfrac{2}{3}$.
 2. 
-   - A = 2^(3+5) = 2⁸.
-   - B = 5^(7-4) = 5³.
-   - C = 3^(2×4) = 3⁸.
+   - A = $2^{3+5}$ = 2⁸.
+   - B = $5^{7-4}$ = 5³.
+   - C = $3^{2×4}$ = 3⁸.
    - D = 10^(-3+8) / 10² = 10⁵ / 10² = 10^(5-2) = 10³.
 3. X = 7,45 × 10⁷ ; Y = 5,2 × 10^(-5).
 4. Dans le triangle ABC, M ∈ [AB], N ∈ [AC] et (MN) // (BC).
-   D'après le théorème de Thalès : AM / AB = AN / AC = MN / BC.
-   Soit : 3 / 8 = AN / 10 = MN / 12.
-   - AN = (3 × 10) / 8 = 30 / 8 = 3,75 cm.
-   - MN = (3 × 12) / 8 = 36 / 8 = 4,5 cm.
+   D'après le théorème de Thalès : $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
+   Soit : $\dfrac{3}{8}$ = $\dfrac{AN}{10}$ = $\dfrac{MN}{12}$.
+   - AN = (3 × 10) / 8 = $\dfrac{30}{8}$ = 3,75 cm.
+   - MN = (3 × 12) / 8 = $\dfrac{36}{8}$ = 4,5 cm.
 
 ### Niveau 2
 1. 
    a. Les droites (AB) et (CD) sont sécantes en O et (AC) // (BD).
       D'après le théorème de Thalès (configuration papillon) :
-      OA / OB = OC / OD = AC / BD.
+      $\dfrac{OA}{OB}$ = $\dfrac{OC}{OD}$ = $\dfrac{AC}{BD}$.
    b. Calcul de OD :  
-      5 / 7,5 = 4 / OD => OD = (7,5 × 4) / 5 = 30 / 5 = 6 cm.
+      $\dfrac{5}{7}$,5 = $\dfrac{4}{OD}$ => OD = (7,5 × 4) / 5 = $\dfrac{30}{5}$ = 6 cm.
    c. Calcul de AC :  
-      5 / 7,5 = AC / 6 => AC = (5 × 6) / 7,5 = 30 / 7,5 = 4 cm.
+      $\dfrac{5}{7}$,5 = $\dfrac{AC}{6}$ => AC = (5 × 6) / 7,5 = $\dfrac{30}{7}$,5 = 4 cm.
 2. 
-   K = (3 × 1,2 / 15) × (10² × 10^(-5) / 10^(-2)) = (3,6 / 15) × (10^(-3) / 10^(-2))  
+   K = (3 × 1,$\dfrac{2}{15}$) × (10² × 10^(-5) / 10^(-2)) = (3,$\dfrac{6}{15}$) × (10^(-3) / 10^(-2))  
    K = 0,24 × 10^(-1) = 0,024.  
    a. Écriture décimale : K = 0,024.  
    b. Écriture scientifique : K = 2,4 × 10^(-2).
@@ -206,14 +206,14 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
 1. Les droites (HP) et (AD) sont toutes les deux perpendiculaires à la droite horizontale au sol (SA).
    Deux droites perpendiculaires à une même troisième sont parallèles entre elles, donc (HP) // (AD).
 2. Dans le triangle SAD, H ∈ [SA], P ∈ [SD] et (HP) // (AD).
-   D'après le théorème de Thalès : SH / SA = SP / SD = HP / AD.
+   D'après le théorème de Thalès : $\dfrac{SH}{SA}$ = $\dfrac{SP}{SD}$ = $\dfrac{HP}{AD}$.
 3. On a SH = 80 m, HP = 30 m et AD = 90 m.
-   80 / SA = 30 / 90 = 1 / 3.
+   $\dfrac{80}{SA}$ = $\dfrac{30}{90}$ = $\dfrac{1}{3}$.
    Donc SA = 80 × 3 = 240 m.
 4. HA = SA - SH = 240 - 80 = 160 m.
 5. Dans le triangle SHP rectangle en H :  
-   SP² = SH² + HP² = 80² + 30² = 6 400 + 900 = 7 300, donc SP = √7 300 ≈ 85,44 m.  
-   Comme SP / SD = 1 / 3, la longueur totale du câble est SD = 3 × SP = 3√7 300 = 3√(100 × 73) = 30√73 m ≈ 256,32 m.
+   SP² = SH² + HP² = 80² + 30² = 6 400 + 900 = 7 300, donc SP = $\sqrt{7}$ 300 ≈ 85,44 m.  
+   Comme $\dfrac{SP}{SD}$ = $\dfrac{1}{3}$, la longueur totale du câble est SD = 3 × SP = 3$\sqrt{7}$ 300 = 3$\sqrt{100 × 73}$ = 30$\sqrt{73}$ m ≈ 256,32 m.
 
 ---
 
@@ -232,13 +232,13 @@ D. 4
 *Réponse correcte :* B  
 *Explication :* 84 = 36 × 2 + 12 ; 36 = 12 × 3 + 0. Le dernier reste non nul est 12, donc PGCD = 12.
 
-**Question 2 :** Quelle est la forme irréductible de la fraction 36 / 84 ?  
-A. 18 / 42  
-B. 9 / 21  
-C. 3 / 7  
-D. 6 / 14  
+**Question 2 :** Quelle est la forme irréductible de la fraction $\dfrac{36}{84}$ ?  
+A. $\dfrac{18}{42}$  
+B. $\dfrac{9}{21}$  
+C. $\dfrac{3}{7}$  
+D. $\dfrac{6}{14}$  
 *Réponse correcte :* C  
-*Explication :* En divisant numérateur et dénominateur par leur PGCD 12 : 36/12 = 3 et 84/12 = 7, soit 3/7.
+*Explication :* En divisant numérateur et dénominateur par leur PGCD 12 : $\dfrac{36}{12}$ = 3 et $\dfrac{84}{12}$ = 7, soit $\dfrac{3}{7}$.
 
 **Question 3 :** Quelle est l'écriture scientifique du nombre 0,004 05 ?  
 A. 40,5 × 10^(-4)  
@@ -262,7 +262,7 @@ B. 15 cm
 C. 20 cm  
 D. 8 cm  
 *Réponse correcte :* B  
-*Explication :* AB / AD = AC / AE => 4 / 10 = 6 / AE => AE = (10 × 6) / 4 = 60 / 4 = 15 cm.
+*Explication :* $\dfrac{AB}{AD}$ = $\dfrac{AC}{AE}$ => $\dfrac{4}{10}$ = $\dfrac{6}{AE}$ => AE = (10 × 6) / 4 = $\dfrac{60}{4}$ = 15 cm.
 
 **Question 6 :** Deux nombres dont le PGCD est égal à 1 sont dits :  
 A. Nombres pairs  
@@ -278,7 +278,7 @@ B. 2⁶ = 64
 C. 2⁹ = 512  
 D. 12  
 *Réponse correcte :* B  
-*Explication :* (a^m)^n = a^(m×n), donc (2³)² = 2^(3×2) = 2⁶ = 64.
+*Explication :* ($a^{m}$$)^{n}$ = $a^{m×n}$, donc (2³)² = $2^{3×2}$ = 2⁶ = 64.
 
 **Question 8 :** Dans le théorème de Thalès, quelle condition géométrique indispensable doit être vérifiée pour écrire l'égalité des rapports ?  
 A. Les droites doivent être perpendiculaires  

@@ -43,7 +43,7 @@
 ### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : THALÈS, AGRANDISSEMENTS ET RÉDUCTIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
-Au port pétrolier de **Port-Gentil**, un bureau d'études fabrique une maquette d'un réservoir d'hydrocarbures à l'échelle **1 / 50** (réduction de rapport k = 1/50 = 0,02) :
+Au port pétrolier de **Port-Gentil**, un bureau d'études fabrique une maquette d'un réservoir d'hydrocarbures à l'échelle **$\dfrac{1}{50}$** (réduction de rapport k = $\dfrac{1}{50}$ = 0,02) :
 - Le réservoir réel a une hauteur de 15 mètres.
 - La surface du toit réel est de 600 m².
 - La capacité du réservoir réel est de 9 000 m³.
@@ -70,10 +70,10 @@ Lors d'un agrandissement ou d'une réduction de rapport **k** (avec k > 0) :
 3. **Les volumes sont multipliés par k³** :  
    Volume' = k³ × Volume
 
-#### Application à la maquette de Port-Gentil (k = 1/50) :
-- Hauteur maquette = 15 m × (1/50) = 0,3 m = **30 cm**.
-- Aire du toit maquette = 600 m² × (1/50)² = 600 / 2 500 = **0,24 m²** = **2 400 cm²** (et non 600 / 50 = 12 m² !).
-- Volume maquette = 9 000 m³ × (1/50)³ = 9 000 / 125 000 = **0,072 m³** = **72 litres**.
+#### Application à la maquette de Port-Gentil (k = $\dfrac{1}{50}$) :
+- Hauteur maquette = 15 m × ($\dfrac{1}{50}$) = 0,3 m = **30 cm**.
+- Aire du toit maquette = 600 m² × ($\dfrac{1}{50}$)² = $\dfrac{600}{2}$ 500 = **0,24 m²** = **2 400 cm²** (et non $\dfrac{600}{50}$ = 12 m² !).
+- Volume maquette = 9 000 m³ × ($\dfrac{1}{50}$)³ = 9 $\dfrac{000}{125}$ 000 = **0,072 m³** = **72 litres**.
 
 ---
 
@@ -123,7 +123,7 @@ Lorsque l'on « découpe » et met à plat la surface latérale d'un cylindre, o
 > Lis toujours bien la consigne pour savoir ce qui est demandé !
 > 
 > ⚠️ **Piège classique : Ne pas confondre rayon et diamètre !**
-> Si l'énoncé donne un diamètre D = 10 cm, le rayon vaut R = D / 2 = 5 cm. Utiliser 10 cm dans la formule du volume fausserait le résultat par un facteur 4 (car 10² = 100 au lieu de 5² = 25).
+> Si l'énoncé donne un diamètre D = 10 cm, le rayon vaut R = $\dfrac{D}{2}$ = 5 cm. Utiliser 10 cm dans la formule du volume fausserait le résultat par un facteur 4 (car 10² = 100 au lieu de 5² = 25).
 
 ---
 
@@ -164,7 +164,7 @@ Au dépôt pétrolier d'Owendo, le carburant est stocké dans des fûts cylindri
 **Exercice 4 : Cube et rapport de réduction**
 Un cube C₁ a une arête de 6 cm.
 1. Calculer l'aire totale de ses 6 faces, ainsi que son volume.
-2. On construit un cube C₂ réduit de rapport k = 1/3 :
+2. On construit un cube C₂ réduit de rapport k = $\dfrac{1}{3}$ :
    a) Quelle est l'arête du cube C₂ ?
    b) Calculer l'aire totale de C₂ en utilisant le coefficient k².
    c) Calculer le volume de C₂ en utilisant le coefficient k³.
@@ -203,7 +203,7 @@ Pour alimenter un internat scolaire à Makokou, la mairie installe une grande cu
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (3 pts)
-1. Rayon R = 60 / 2 = 30 cm = **3 dm**. (0,5 pt)
+1. Rayon R = $\dfrac{60}{2}$ = 30 cm = **3 dm**. (0,5 pt)
 2. Hauteur h = 90 cm = **9 dm**. (0,5 pt)
 3. Volume = π × R² × h = π × 3² × 9 = π × 9 × 9 = **81π dm³**.  
    Valeur approchée : 81 × 3,14159... ≈ **254,47 dm³** = **254 litres**. (1 pt)
@@ -213,10 +213,10 @@ Pour alimenter un internat scolaire à Makokou, la mairie installe une grande cu
 1. Cube C₁ : Arête = 6 cm.  
    Aire totale = 6 × 6² = 6 × 36 = **216 cm²**.  
    Volume = 6³ = **216 cm³**. (0,5 pt)
-2. Cube C₂ (k = 1/3) :  
-   a) Arête = 6 × (1/3) = **2 cm**. (0,5 pt)  
-   b) Aire = 216 × (1/3)² = 216 × (1/9) = **24 cm²**. (0,5 pt)  
-   c) Volume = 216 × (1/3)³ = 216 × (1/27) = **8 cm³**. (0,5 pt)
+2. Cube C₂ (k = $\dfrac{1}{3}$) :  
+   a) Arête = 6 × ($\dfrac{1}{3}$) = **2 cm**. (0,5 pt)  
+   b) Aire = 216 × ($\dfrac{1}{3}$)² = 216 × ($\dfrac{1}{9}$) = **24 cm²**. (0,5 pt)  
+   c) Volume = 216 × ($\dfrac{1}{3}$)³ = 216 × ($\dfrac{1}{27}$) = **8 cm³**. (0,5 pt)
 
 ---
 
@@ -226,7 +226,7 @@ Pour alimenter un internat scolaire à Makokou, la mairie installe une grande cu
 2. Volume = π × R² × h = π × 1² × 3,5 = **3,5π m³**.  
    En m³ approché : 3,5 × 3,14159... ≈ **11,0 m³** (10,995 m³).  
    En litres : 10,995 × 1 000 ≈ **11 000 litres**. (1 pt)
-3. Nombre de jours d'autonomie = 11 000 / 1 500 ≈ 7,33 jours.  
+3. Nombre de jours d'autonomie = 11 $\dfrac{000}{1}$ 500 ≈ 7,33 jours.  
    La cuve assure **7 jours complets** d'autonomie d'eau potable. (1 pt)
 
 ---
@@ -260,7 +260,7 @@ Quelle est la nature de la surface latérale développée d'un cylindre droit ?
 Quelle est la formule du volume d'un cylindre de rayon R et de hauteur h ?
 - A) 2 × π × R × h
 - B) π × R² × h
-- C) (4/3) × π × R³
+- C) ($\dfrac{4}{3}$) × π × R³
 - D) π × R × h²
 *Réponse correcte :* **B**  
 *Explication :* Volume = Aire de la base × Hauteur = π × R² × h.
@@ -290,7 +290,7 @@ Un cylindre a un diamètre de 10 cm et une hauteur de 7 cm. Quel rayon R doit-on
 - C) 20 cm
 - D) 2,5 cm
 *Réponse correcte :* **B**  
-*Explication :* Le rayon est la moitié du diamètre : R = 10 / 2 = 5 cm.
+*Explication :* Le rayon est la moitié du diamètre : R = $\dfrac{10}{2}$ = 5 cm.
 
 ### Question 7
 Combien de litres contient exactement un volume de 1 dm³ ?
@@ -302,7 +302,7 @@ Combien de litres contient exactement un volume de 1 dm³ ?
 *Explication :* 1 dm³ équivaut exactement à 1 litre d'eau liquide.
 
 ### Question 8
-Si une maquette est réalisée à l'échelle k = 1 / 100, comment obtient-on la longueur réelle à partir de la longueur de la maquette ?
+Si une maquette est réalisée à l'échelle k = $\dfrac{1}{100}$, comment obtient-on la longueur réelle à partir de la longueur de la maquette ?
 - A) On divise par 100
 - B) On multiplie par 100
 - C) On multiplie par 10 000

@@ -239,7 +239,7 @@ Calculons la valeur de A pour **x = 2** :
 ### NIVEAU 1 : EXÉCUTION DE PROGRAMMES ET SIMPLIFICATIONS (APPLICATION DU COURS)
 
 #### Exercice 1 : Exécution directe
-On considère le programme de calcul P1 suivant :
+On considère le programme de calcul $P_1$ suivant :
 * Choisir un nombre.
 * Le multiplier par 6.
 * Ajouter 15 au résultat.
@@ -261,7 +261,7 @@ Simplifier les écritures suivantes en supprimant les signes de multiplication i
 ### NIVEAU 2 : EXPRESSIONS LITTÉRALES ET SUBSTITUTION (MAÎTRISE MÉTHODOLOGIQUE)
 
 #### Exercice 3 : Exprimer en fonction de x
-On considère le programme de calcul P2 :
+On considère le programme de calcul $P_2$ :
 * Choisir un nombre.
 * Lui soustraire 7.
 * Multiplier le résultat obtenu par 5.
@@ -333,7 +333,7 @@ Madame Obone voyage de nuit avec ses 5 enfants (soit un groupe de **6 personnes 
   1. Test avec 10 : 10 - 7 = 3 ; 3 × 5 = 15 ; 15 + 12 = **27**.  
      Test avec 8 : 8 - 7 = 1 ; 1 × 5 = 5 ; 5 + 12 = **17**.
   2. Expression littérale en fonction de x :  
-     **P2 = 5(x - 7) + 12**   *(ou (x - 7) × 5 + 12)*.
+     **$P_2$ = 5(x - 7) + 12**   *(ou (x - 7) × 5 + 12)*.
   3. Pour x = 10 : 5(10 - 7) + 12 = 5 × 3 + 12 = 15 + 12 = **27**. On retrouve exactement le même résultat !
 * **Exercice 4 :**
   1. Pour x = 3 :  

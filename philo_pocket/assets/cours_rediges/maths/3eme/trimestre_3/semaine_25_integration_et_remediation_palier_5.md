@@ -27,7 +27,7 @@ Trois points clés sont repérés sur le plan de la ZES :
 ### Partie A : Géométrie repérée, vecteurs et voies de circulation (7 points)
 
 1. **Repérage et calculs vectoriels :**
-   a) Déterminer les coordonnées des vecteurs AB et AC.
+   a) Déterminer les coordonnées des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
    b) Calculer les longueurs réelles en mètres des tronçons [AB] et [AC].
    c) Démontrer que le triangle ABC est isocèle en A.
 
@@ -51,8 +51,8 @@ Pour acheminer les grumes depuis la forêt d'Ikoy jusqu'à la plate-forme de Nko
 - **Offre 2 (Logistique Ogooué) :** Aucun forfait fixe, mais un tarif de 30 000 FCFA par tonne de bois transportée.
 
 1. Soit x la masse de bois transportée (en tonnes) et y le coût total (en FCFA).
-   a) Exprimer le coût y1 de l'Offre 1 en fonction de x.
-   b) Exprimer le coût y2 de l'Offre 2 en fonction de x.
+   a) Exprimer le coût $y_1$ de l'Offre 1 en fonction de x.
+   b) Exprimer le coût $y_2$ de l'Offre 2 en fonction de x.
 2. Écrire le système d'équations permettant de trouver la masse x pour laquelle les deux transporteurs facturent exactement le même montant.
 3. Résoudre ce système algébriquement par substitution ou combinaison linéaire.
 4. Interpréter ce résultat : pour quel tonnage l'Offre 1 devient-elle plus avantageuse que l'Offre 2 ?
@@ -88,14 +88,14 @@ La hauteur verticale de la cuve est SO = 4 mètres.
 ## III. Fiches de Remédiation ciblée
 
 ### Atelier 1 : Remédiation sur les coordonnées de vecteurs et équations de droites
-- **Erreur fréquente :** Confondre les coordonnées d'un vecteur AB(xB - xA ; yB - yA) avec celles du milieu M((xA + xB)/2 ; (yA + yB)/2).
-- **Rappel :** Pour une droite y = ax + b passant par A(xA ; yA), on remplace x et y par les coordonnées de A pour trouver l'ordonnée à l'origine b : b = yA - a × xA.
+- **Erreur fréquente :** Confondre les coordonnées d'un vecteur $\overrightarrow{AB}$($x_B$ - $x_A$ ; $y_B$ - $y_A$) avec celles du milieu M(($x_A$ + $x_B$)/2 ; ($y_A$ + $y_B$)/2).
+- **Rappel :** Pour une droite y = ax + b passant par A($x_A$ ; $y_A$), on remplace x et y par les coordonnées de A pour trouver l'ordonnée à l'origine b : b = $y_A$ - a × $x_A$.
 
 ### Atelier 2 : Remédiation sur la résolution de systèmes et l'interprétation de tarifs
 - **Méthode sûre :** Dans un système { y = a1 x + b1 ; y = a2 x }, on égalise directement les deux expressions : a1 x + b1 = a2 x  =>  (a2 - a1)x = b1.
 
 ### Atelier 3 : Remédiation sur le patron et les grandeurs du cône
-- **Formule clé :** L'angle du secteur est α = (r / g) × 360°. Ne jamais confondre le rayon r de la base et la génératrice g ! On a toujours r < g, donc α < 360°.
+- **Formule clé :** L'angle du secteur est α = ($\dfrac{r}{g}$) × 360°. Ne jamais confondre le rayon r de la base et la génératrice g ! On a toujours r < g, donc α < 360°.
 
 ---
 
@@ -114,8 +114,8 @@ La hauteur verticale de la cuve est SO = 4 mètres.
    c) Comme AB = AC = 50 m, le triangle **ABC est isocèle en A**.
 
 2. a) Coordonnées du milieu M de [BC] :
-      xM = (xB + xC) / 2 = (5 + 5) / 2 = 10 / 2 = 5.
-      yM = (yB + yC) / 2 = (1 + 7) / 2 = 8 / 2 = 4.
+      $x_M$ = ($x_B$ + $x_C$) / 2 = (5 + 5) / 2 = $\dfrac{10}{2}$ = 5.
+      $y_M$ = ($y_B$ + $y_C$) / 2 = (1 + 7) / 2 = $\dfrac{8}{2}$ = 4.
       Donc **M(5 ; 4)**.
    b) On a A(1 ; 4) et M(5 ; 4). Les points A et M ont la même ordonnée y = 4.
       La droite (AM) est donc horizontale (équation y = 4).
@@ -129,17 +129,17 @@ La hauteur verticale de la cuve est SO = 4 mètres.
    b) L'équation de (D) s'écrit y = -0,75x + b.
       Comme A(1 ; 4) ∈ (D) :
       4 = -0,75(1) + b  =>  b = 4 + 0,75 = 4,75.
-      L'équation réduite de (D) est **y = -0,75x + 4,75** (ou y = -3/4 x + 19/4).
+      L'équation réduite de (D) est **y = -0,75x + 4,75** (ou y = -$\dfrac{3}{4}$ x + $\dfrac{19}{4}$).
    c) Testons si B(5 ; 1) appartient à (D) :
       -0,75 × 5 + 4,75 = -3,75 + 4,75 = 1.
-      On trouve exactement l'ordonnée de B (yB = 1).
+      On trouve exactement l'ordonnée de B ($y_B$ = 1).
       Donc **le quai B appartient bien à la voie (D)**.
 
 ---
 
 ### Solution Partie B
-1. a) Offre 1 : **y1 = 25 000x + 40 000**.
-   b) Offre 2 : **y2 = 30 000x**.
+1. a) Offre 1 : **$y_1$ = 25 000x + 40 000**.
+   b) Offre 2 : **$y_2$ = 30 000x**.
 2. Système :
    { y = 25 000x + 40 000
    { y = 30 000x
@@ -147,7 +147,7 @@ La hauteur verticale de la cuve est SO = 4 mètres.
    30 000x = 25 000x + 40 000
    30 000x - 25 000x = 40 000
    5 000x = 40 000
-   x = 40 000 / 5 000 = **8 tonnes**.
+   x = 40 $\dfrac{000}{5}$ 000 = **8 tonnes**.
    Coût correspondant : y = 30 000 × 8 = **240 000 FCFA**.
 4. Interprétation :
    - Pour moins de 8 tonnes de bois, l'Offre 2 est plus économique.
@@ -159,16 +159,16 @@ La hauteur verticale de la cuve est SO = 4 mètres.
 ### Solution Partie C
 1. Dans le triangle SOA rectangle en O :
    g² = SO² + OA² = 4² + 3² = 16 + 9 = 25.
-   **g = √25 = 5 mètres**.
+   **g = $\sqrt{25}$ = 5 mètres**.
 2. Angle du patron latéral :
-   α = (r / g) × 360° = (3 / 5) × 360° = 0,6 × 360° = **216°**.
-3. a) Dans le triangle SOA rectangle en O, pour l'angle ASO :
+   α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{5}$) × 360° = 0,6 × 360° = **216°**.
+3. a) Dans le triangle SOA rectangle en O, pour l'angle $\widehat{ASO}$ :
       Le côté opposé est [OA] (longueur r = 3) et le côté adjacent est [SO] (hauteur h = 4).
-      **tan(ASO) = OA / SO = 3 / 4 = 0,75**.
+      **tan(ASO) = $\dfrac{OA}{SO}$ = $\dfrac{3}{4}$ = 0,75**.
    b) Mesure de l'angle : arctan(0,75) ≈ 36,869°.
-      L'angle ASO mesure environ **36,9°**.
+      L'angle $\widehat{ASO}$ mesure environ **36,9°**.
 4. Volume du réservoir conique :
-   V = (1/3) × π × r² × h = (1/3) × 3,14 × 3² × 4 = (1/3) × 3,14 × 9 × 4 = 3,14 × 3 × 4 = **37,68 m³** (soit 37 680 litres d'eau).
+   V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × 3,14 × 3² × 4 = ($\dfrac{1}{3}$) × 3,14 × 9 × 4 = 3,14 × 3 × 4 = **37,68 m³** (soit 37 680 litres d'eau).
 
 ---
 
@@ -178,10 +178,10 @@ La hauteur verticale de la cuve est SO = 4 mètres.
 Dans un repère orthonormé, si E(2 ; -1) et F(6 ; 2), quelle est la longueur exacte EF ?  
 - A) 4  
 - B) 5  
-- C) √7  
+- C) $\sqrt{7}$  
 - D) 7  
 *Réponse correcte :* B  
-*Explication :* EF² = (6 - 2)² + (2 - (-1))² = 4² + 3² = 16 + 9 = 25, d'où EF = √25 = 5.
+*Explication :* EF² = (6 - 2)² + (2 - (-1))² = 4² + 3² = 16 + 9 = 25, d'où EF = $\sqrt{25}$ = 5.
 
 **Question 2 :**  
 Quelle est l'équation de la droite passant par le point P(0 ; 3) et ayant pour coefficient directeur a = -2 ?  
@@ -217,16 +217,16 @@ Dans un cône de révolution dont la base a un rayon de 6 cm et la génératrice
 - C) 120°  
 - D) 180°  
 *Réponse correcte :* C  
-*Explication :* α = (r / g) × 360° = (6 / 18) × 360° = (1/3) × 360° = 120°.
+*Explication :* α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{6}{18}$) × 360° = ($\dfrac{1}{3}$) × 360° = 120°.
 
 **Question 6 :**  
 Si dans un triangle rectangle le côté opposé à un angle aigu mesure 5 cm et le côté adjacent mesure 12 cm, que vaut la tangente de cet angle ?  
-- A) 5/13  
-- B) 12/13  
-- C) 5/12  
-- D) 12/5  
+- A) $\dfrac{5}{13}$  
+- B) $\dfrac{12}{13}$  
+- C) $\dfrac{5}{12}$  
+- D) $\dfrac{12}{5}$  
 *Réponse correcte :* C  
-*Explication :* Par définition, tan(angle) = côté opposé / côté adjacent = 5/12.
+*Explication :* Par définition, tan(angle) = côté opposé / côté adjacent = $\dfrac{5}{12}$.
 
 **Question 7 :**  
 Le point M milieu du segment [AB] avec A(-3 ; 4) et B(5 ; -2) a pour coordonnées :  
@@ -235,13 +235,13 @@ Le point M milieu du segment [AB] avec A(-3 ; 4) et B(5 ; -2) a pour coordonnée
 - C) (4 ; 3)  
 - D) (-4 ; 3)  
 *Réponse correcte :* A  
-*Explication :* xM = (-3 + 5)/2 = 2/2 = 1 et yM = (4 + (-2))/2 = 2/2 = 1. Donc M(1 ; 1).
+*Explication :* $x_M$ = (-3 + 5)/2 = $\dfrac{2}{2}$ = 1 et $y_M$ = (4 + (-2))/2 = $\dfrac{2}{2}$ = 1. Donc M(1 ; 1).
 
 **Question 8 :**  
-Quel est le volume d'un cône de rayon r = 3 cm et de hauteur h = 7 cm (prendre π ≈ 22/7) ?  
+Quel est le volume d'un cône de rayon r = 3 cm et de hauteur h = 7 cm (prendre π ≈ $\dfrac{22}{7}$) ?  
 - A) 22 cm³  
 - B) 44 cm³  
 - C) 66 cm³  
 - D) 198 cm³  
 *Réponse correcte :* C  
-*Explication :* V = (1/3) × π × r² × h = (1/3) × (22/7) × 9 × 7 = (1/3) × 22 × 9 = 22 × 3 = 66 cm³.
+*Explication :* V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × ($\dfrac{22}{7}$) × 9 × 7 = ($\dfrac{1}{3}$) × 22 × 9 = 22 × 3 = 66 cm³.

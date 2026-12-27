@@ -105,7 +105,7 @@ La translation est une transformation qui conserve les dimensions. Elle conserve
 | :--- | :--- | :--- |
 | **Conservation des longueurs** | Si M' et N' sont les images de M et N, alors M'N' = MN. | La figure image a exactement les mêmes dimensions. |
 | **Conservation du parallélisme** | L'image d'une droite (d) est une droite (d') qui lui est strictement parallèle : **(d') // (d)**. | Aucune rotation de la droite. |
-| **Conservation des angles** | L'image d'un angle ABC est un angle A'B'C' de même mesure. | Les angles droits restent droits (90°). |
+| **Conservation des angles** | L'image d'un angle $\widehat{ABC}$ est un angle A'B'C' de même mesure. | Les angles droits restent droits (90°). |
 | **Conservation de l'alignement** | Si trois points sont alignés, leurs images sont alignées. | Les segments restent des segments. |
 | **Conservation des aires** | L'aire de la figure image F' est rigoureusement égale à l'aire de la figure initiale F. | Aire(F') = Aire(F). |
 | **Image d'un cercle** | L'image d'un cercle C(O, R) est un cercle C'(O', R) de même rayon R, dont le centre O' est l'image de O. | Rayon identique R. |
@@ -125,11 +125,11 @@ La translation est une transformation qui conserve les dimensions. Elle conserve
 1. Soit un parallélogramme ROSE de centre I.
    a) Quelle est l'image du point R par la translation qui transforme O en S ?
    b) Quelle est l'image du point O par la translation qui transforme R en E ?
-   c) Compléter : Le vecteur RO est égal au vecteur ............
-2. Un triangle EFG a pour périmètre 24 cm et pour aire 20 cm². On lui applique une translation de vecteur u.
+   c) Compléter : Le vecteur $\overrightarrow{RO}$ est égal au vecteur ............
+2. Un triangle EFG a pour périmètre 24 cm et pour aire 20 cm². On lui applique une translation de vecteur $\vec{u}$.
    a) Quel est le périmètre du triangle image E'F'G' ? Justifier.
    b) Quelle est l'aire du triangle image E'F'G' ? Justifier.
-   c) Si l'angle EFG mesure 65°, que mesure l'angle image E'F'G' ?
+   c) Si l'angle $\widehat{EFG}$ mesure 65°, que mesure l'angle image E'F'G' ?
 
 **Exercice 2 : Constructions géométriques**
 Placer trois points non alignés A, B et C :
@@ -159,8 +159,8 @@ Le motif de base est un triangle isocèle T₁ de sommets A₁B₁C₁ :
 - La base est A₁B₁ = 4 cm.
 - La hauteur issue de C₁ mesure h = 3 cm.
 Pour créer la frise, la créatrice applique successivement 5 translations identiques de vecteur horizontal u, de longueur 4 cm vers la droite (dans la direction de la base) :
-- Le motif T₂ est l'image de T₁ par la translation de vecteur u.
-- Le motif T₃ est l'image de T₂ par la translation de vecteur u, et ainsi de suite jusqu'à T₆.
+- Le motif T₂ est l'image de T₁ par la translation de vecteur $\vec{u}$.
+- Le motif T₃ est l'image de T₂ par la translation de vecteur $\vec{u}$, et ainsi de suite jusqu'à T₆.
 1. Calculer l'aire du triangle de base T₁.
 2. Quelle est l'aire de chacun des motifs T₂, T₃, T₄, T₅ et T₆ ? Justifier à l'aide d'une propriété de cours.
 3. Quelle est la longueur totale de la frise décorative formée par la juxtaposition de ces 6 triangles ?
@@ -175,7 +175,7 @@ Pour créer la frise, la créatrice applique successivement 5 translations ident
 **Exercice 1 :** (2 pts)
 1. a) Dans le parallélogramme ROSE, les côtés [OS] et [RE] sont parallèles et de même longueur, dans le même sens. L'image de R par la translation de O vers S est le point **E**. (0,5 pt)  
    b) De même, l'image de O par la translation de R vers E est le point **S**. (0,5 pt)  
-   c) Vecteur RO = Vecteur **ES**. (0,5 pt)
+   c) Vecteur $\overrightarrow{RO}$ = Vecteur **$\overrightarrow{ES}$**. (0,5 pt)
 2. a) Périmètre = **24 cm** car la translation conserve les longueurs. (0,5 pt)  
    b) Aire = **20 cm²** car la translation conserve les aires. (0,5 pt)  
    c) Angle E'F'G' = **65°** car la translation conserve les mesures d'angles. (0,5 pt)
@@ -191,14 +191,14 @@ Pour créer la frise, la créatrice applique successivement 5 translations ident
 **Exercice 3 :** (3 pts)
 1. Tracé de la figure (0,75 pt).
 2. D' et C' sont les images de D et C par la translation qui transforme A en D. Par définition, le quadrilatère **DCC'D' est un parallélogramme**. (0,75 pt)
-3. Dans le rectangle initial ABCD, l'angle ADC est droit (mesure 90°). La translation conserve les mesures d'angles, donc l'angle image C'D'D mesure aussi 90°. Un parallélogramme qui a un angle droit est un rectangle. Donc **DCC'D' est un rectangle**. (1 pt)
+3. Dans le rectangle initial ABCD, l'angle $\widehat{ADC}$ est droit (mesure 90°). La translation conserve les mesures d'angles, donc l'angle image C'D'D mesure aussi 90°. Un parallélogramme qui a un angle droit est un rectangle. Donc **DCC'D' est un rectangle**. (1 pt)
 4. La translation conserve les longueurs : DC = AB = 8 cm et DD' = AD = BC = 5 cm.  
    Aire = 8 cm × 5 cm = **40 cm²**. (0,5 pt)
 
 ---
 
 ### Corrigé Niveau 3 (Frise de Franceville) (3 pts)
-1. Aire(T₁) = (Base × Hauteur) / 2 = (4 × 3) / 2 = 12 / 2 = **6 cm²**. (0,75 pt)
+1. Aire(T₁) = (Base × Hauteur) / 2 = (4 × 3) / 2 = $\dfrac{12}{2}$ = **6 cm²**. (0,75 pt)
 2. La translation conserve les longueurs et les aires. Chacun des 6 triangles images a exactement la même aire de **6 cm²**. (0,75 pt)
 3. Chaque motif a une base de 4 cm. Pour 6 motifs juxtaposés : Longueur totale = 6 × 4 cm = **24 cm**. (0,75 pt)
 4. Chaque sommet supérieur Cₙ₊₁ est l'image du précédent Cₙ par la translation de vecteur horizontal u. La droite joignant les images est obtenue par translation de la direction horizontale : elle est donc **strictement parallèle à la droite des bases**. (0,75 pt)
@@ -240,13 +240,13 @@ Par une translation, quelle est l'image d'une droite (d) ?
 *Explication :* La translation conserve les directions et transforme toute droite en une droite qui lui est parallèle.
 
 ### Question 4
-Si deux vecteurs AB et CD sont égaux, quel quadrilatère est un parallélogramme ?
+Si deux vecteurs $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont égaux, quel quadrilatère est un parallélogramme ?
 - A) ABCD
 - B) ABDC
 - C) ACBD
 - D) ADBC
 *Réponse correcte :* **B**  
-*Explication :* L'égalité vectorielle vecteur(AB) = vecteur(CD) équivaut au parallélogramme ABDC (l'ordre des lettres alterne origine et extrémité).
+*Explication :* L'égalité vectorielle $\overrightarrow{AB}$ = $\overrightarrow{CD}$ équivaut au parallélogramme ABDC (l'ordre des lettres alterne origine et extrémité).
 
 ### Question 5
 Si un disque a une aire de 50 cm², quelle est l'aire de son image par une translation ?

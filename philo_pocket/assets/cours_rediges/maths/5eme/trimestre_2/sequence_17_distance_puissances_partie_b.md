@@ -128,7 +128,7 @@ Pour tous entiers naturels m et p :
 
 2. **Règle du Quotient (avec m ≥ p) :**  
    **10ᵐ / 10ᵖ = 10ᵐ⁻ᵖ**  
-   *Preuve :* 10⁵ / 10² = 100 000 / 100 = 1 000 = 10³ (5 - 2 = 3).
+   *Preuve :* 10⁵ / 10² = 100 $\dfrac{000}{100}$ = 1 000 = 10³ (5 - 2 = 3).
 
 3. **Règle de la Puissance de puissance :**  
    **(10ᵐ)ᵖ = 10ᵐˣᵖ**  
@@ -158,18 +158,18 @@ Pour tous entiers naturels m et p :
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Distance d'un point à une droite**  
+**Exercice $1{,}1$ : Distance d'un point à une droite**  
 Sur une feuille quadrillée :  
 1. Tracer une droite horizontale (D). Placer un point S situé à 4 cm au-dessus de (D).  
 2. Construire à l'équerre le projeté orthogonal H de S sur la droite (D). Quelle est la distance du point S à la droite (D) ?  
 3. Placer sur (D) un point M situé à 3 cm de H. Mesurer SM à la règle graduée. Vérifier si SM > SH.  
 
-**Exercice 1.2 : Tangente au cercle**  
+**Exercice $1{,}2$ : Tangente au cercle**  
 1. Tracer un cercle (C) de centre O et de rayon r = 3 cm.  
 2. Placer un point B sur le cercle. Tracer la droite (T) tangente au cercle en B.  
 3. Quelle est la mesure de l'angle formé par la droite (OB) et la droite (T) ?  
 
-**Exercice 1.3 : Calculs de puissances de 10**  
+**Exercice $1{,}3$ : Calculs de puissances de 10**  
 Écrire sous la forme 10ⁿ (où n est un entier) :  
 A = 10⁴ × 10⁵  
 B = 10⁷ × 10²  
@@ -182,20 +182,20 @@ F = (10⁴)⁵
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Simplification d'expressions combinées**  
+**Exercice $2{,}1$ : Simplification d'expressions combinées**  
 Écrire chaque expression sous la forme d'une seule puissance de 10 :  
 G = (10³ × 10⁴) / 10²  
 H = (10²)⁴ × 10³  
 K = (10⁵ / 10²) × (10³)²  
 
-**Exercice 2.2 : Écriture scientifique**  
+**Exercice $2{,}2$ : Écriture scientifique**  
 Donner l'écriture scientifique de chacun des nombres suivants :  
 a) 75 000  
 b) 3 800 000  
 c) 425 × 10³  
 d) 0,08 × 10⁶  
 
-**Exercice 2.3 : Raisonnement géométrique**  
+**Exercice $2{,}3$ : Raisonnement géométrique**  
 Soit un triangle ABC rectangle en B tel que AB = 4 cm et BC = 3 cm.  
 1. Quelle est la distance du point A à la droite (BC) ? Justifier.  
 2. Quelle est la distance du point C à la droite (AB) ? Justifier.  
@@ -237,16 +237,16 @@ Dans la province du Woleu-Ntem, l'Agence Nationale des Infrastructures Numériqu
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   1. Tracé soigné. (0,5 pt)  
   2. Par construction, (SH) est perpendiculaire à (D). La distance de S à (D) est égale à la longueur SH = **4 cm**. (1 pt)  
   3. Dans le triangle SHM rectangle en H, l'hypoténuse est [SM]. On mesure SM = 5 cm. On constate bien que 5 cm > 4 cm, donc **SM > SH**. (1 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   1. et 2. Tracé du cercle de rayon 3 cm et de la perpendiculaire en B au rayon [OB]. (1 pt)  
   3. Par définition de la tangente, la droite (T) est perpendiculaire au rayon [OB] en son point de contact B. L'angle mesure donc exactement **90°**. (1 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   - A = 10⁴ × 10⁵ = 10⁴⁺⁵ = **10⁹**. (0,5 pt)  
   - B = 10⁷ × 10² = 10⁷⁺² = **10⁹**. (0,5 pt)  
   - C = 10⁸ / 10³ = 10⁸⁻³ = **10⁵**. (0,5 pt)  
@@ -257,18 +257,18 @@ Dans la province du Woleu-Ntem, l'Agence Nationale des Infrastructures Numériqu
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   - G = (10³ × 10⁴) / 10² = 10⁷ / 10² = 10⁷⁻² = **10⁵**. (1 pt)  
   - H = (10²)⁴ × 10³ = 10⁸ × 10³ = 10⁸⁺³ = **10¹¹**. (1 pt)  
   - K = (10⁵ / 10²) × (10³)² = 10³ × 10⁶ = 10³⁺⁶ = **10⁹**. (1 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   a) 75 000 = **7,5 × 10⁴**. (0,5 pt)  
   b) 3 800 000 = **3,8 × 10⁶**. (0,5 pt)  
   c) 425 × 10³ = 4,25 × 10² × 10³ = **4,25 × 10⁵**. (1 pt)  
   d) 0,08 × 10⁶ = 8 × 10⁻² × 10⁶ = **8 × 10⁴** (ou 80 000 = 8 × 10⁴). (1 pt)  
 
-- **Exercice 2.3 :**  
+- **Exercice $2{,}3$ :**  
   1. Comme le triangle ABC est rectangle en B, la droite (AB) est perpendiculaire à la droite (BC) au point B. Le pied de la perpendiculaire de A sur (BC) est donc B. La distance de A à (BC) est la longueur AB = **4 cm**. (1 pt)  
   2. De même, la droite (BC) est perpendiculaire à (AB) en B. La distance de C à (AB) est la longueur BC = **3 cm**. (1 pt)  
   3. Le cercle de centre A et passant par B a pour rayon R = AB = 4 cm. La droite (BC) passe par le point B du cercle et est perpendiculaire au rayon [AB] en B. Par définition, la droite (BC) est donc **tangente** à ce cercle au point B. (1 pt)  

@@ -20,7 +20,7 @@
   - Matériel de tableau : grand rapporteur de tableau, compas de tableau, grande règle graduée.
   - Matériel individuel élève : règle graduée, compas, rapporteur transparent, crayons bien taillés, gomme, papier calque.
 * **Prérequis exigés :**
-  - Notion d'angle, vocabulaire (sommet, côtés) et mesure en degrés (Semaine 9 / Séquence 8).
+  - Notion d'angle, vocabulaire (sommet, côtés) et mesure en degrés (Semaine $\dfrac{9}{S}$équence 8).
   - Demi-droite et notation [Ox) (Semaine 2).
   - Médiatrice d'un segment et axe de symétrie (Semaine 11).
 
@@ -282,11 +282,11 @@ Pour éclairer équitablement les deux voies navigables pendant les nuits de bru
    * Sur quelle ligne géométrique remarquable issue du sommet O le phare P doit-il impérativement être construit pour respecter la contrainte d'équidistance aux deux rives ? Justifier par une propriété du cours.
    * Quelle est la mesure exacte en degrés des deux angles formés par cette ligne et les deux rives rocheuses ?
 2. **Plan à l'échelle pour le chantier :**  
-   * L'ingénieur réalise le plan du promontoire à l'échelle **1 / 500** (où 1 cm sur le plan représente 500 cm = 5 m dans la réalité).  
+   * L'ingénieur réalise le plan du promontoire à l'échelle **$\dfrac{1}{500}$** (où 1 cm sur le plan représente 500 cm = 5 m dans la réalité).  
    * À quelle distance en centimètres du sommet O doit-on placer le point P sur le plan ?
    * Décrire la méthode au compas et à la règle pour positionner le phare P sur le plan sans utiliser de rapporteur.
 3. **Vérification de la zone de sécurité :**  
-   * Sur le plan à l'échelle 1 / 500, la distance mesurée à l'équerre entre le point P et la rive [Ox) est de **5,8 cm**.  
+   * Sur le plan à l'échelle $\dfrac{1}{500}$, la distance mesurée à l'équerre entre le point P et la rive [Ox) est de **5,8 cm**.  
    * Calculer la distance réelle correspondante sur le terrain en mètres.  
    * La contrainte de sécurité d'au moins 25 mètres est-elle respectée ? La construction du phare à cet endroit est-elle validée ?
 
@@ -319,7 +319,7 @@ Pour éclairer équitablement les deux voies navigables pendant les nuits de bru
    * Pour être situé à égale distance des deux rives [Ox) et [Oy), le phare P doit obligatoirement être situé sur la **bissectrice de l'angle [xOy]**.  
      *Propriété :* L'ensemble des points équidistants des deux côtés d'un angle est la bissectrice de cet angle.
    * Mesure des angles : L'angle initial mesure 80°. La bissectrice forme deux angles de 80° ÷ 2 = **40°**.
-2. **Plan à l'échelle 1 / 500 :**
+2. **Plan à l'échelle $\dfrac{1}{500}$ :**
    * Distance réelle = 45 mètres = 4 500 cm.  
      Distance sur le plan = 4 500 ÷ 500 = **9 cm**. Le point P sera placé à 9 cm du point O.
    * *Procédure au compas :* Piquer en O, tracer un arc coupant les deux rives en A et B. Piquer en A et B avec le même écartement pour tracer deux arcs sécants en I. Tracer la demi-droite [OI). Mesurer à la règle graduée 9 cm depuis O sur cette demi-droite pour marquer l'emplacement exact du phare P.

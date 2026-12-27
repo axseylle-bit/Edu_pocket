@@ -297,22 +297,22 @@ Les dimensions de ce terrain sont :
 # V. CORRIGÉ DÉTAILLÉ DU TD (POUR L'ENSEIGNANT)
 
 ### Corrigé Niveau 1 :
-* **Ex 1.1 :** 1. Parallèles, même longueur. 2. Milieu commun. 3. Mesure.
-* **Ex 1.2 :** 
+* **Ex $1{,}1$ :** 1. Parallèles, même longueur. 2. Milieu commun. 3. Mesure.
+* **Ex $1{,}2$ :** 
   1. P = 2 × (7 + 4) = 2 × 11 = **22 cm**.
   2. P = 2 × (15 + 8,5) = 2 × 23,5 = **47 m**.
-* **Ex 1.3 :** 
+* **Ex $1{,}3$ :** 
   1. Aire = 9 × 6 = **54 cm²**.
   2. Aire = 14 × 5,5 = **77 m²**.
 
 ### Corrigé Niveau 2 :
-* **Ex 2.1 :**
+* **Ex $2{,}1$ :**
   1. Périmètre = 2 × (12 + 8) = 2 × 20 = **40 cm**.
   2. Aire = Base × Hauteur = 12 × 5 = **60 cm²**.
   3. La longueur de 8 cm (côté oblique) n'a pas servi pour l'aire, car la formule exige la hauteur perpendiculaire (5 cm) et non le côté incliné.
-* **Ex 2.2 :**
+* **Ex $2{,}2$ :**
   h = Aire ÷ Base = 72 ÷ 9 = **8 cm**.
-* **Ex 2.3 :**
+* **Ex $2{,}3$ :**
   1. O est le milieu de [EG], donc OE = 12 ÷ 2 = **6 cm**.
   2. O est le milieu de [FH], donc FH = 2 × OF = 2 × 4 = **8 cm**.
 

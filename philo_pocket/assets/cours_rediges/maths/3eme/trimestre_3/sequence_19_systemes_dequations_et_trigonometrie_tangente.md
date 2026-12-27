@@ -4,7 +4,7 @@
 **Discipline :** Mathématiques  
 **Trimestre :** 3  
 **Semaine IPN :** Semaine 23 (Séquences 36, 37 et 38)  
-**Domaines :** Algèbre & Organisation de données / Géométrie du triangle  
+**Domaines :** Algèbre & Organisation de donné$\dfrac{es}{G}$éométrie du triangle  
 **Références IPN Gabon :** Programme officiel 2026-2027 – Résolution algébrique des systèmes linéaires (substitution et combinaison) et rapport trigonométrique tangente d'un angle aigu.
 
 ---
@@ -47,7 +47,7 @@ Soit le système :
   3(1 + 2y) + 4y = 23
   3 + 6y + 4y = 23
   10y = 23 - 3
-  10y = 20  =>  y = 20 / 10 = 2.
+  10y = 20  =>  y = $\dfrac{20}{10}$ = 2.
 - On calcule x en remplaçant y par 2 :
   x = 1 + 2(2) = 1 + 4 = 5.
 - Conclusion : L'unique solution du système est le couple S = {(5 ; 2)}.
@@ -72,7 +72,7 @@ On reporte la valeur y = 20 dans (E1) :
 3x + 2(20) = 115
 3x + 40 = 115
 3x = 115 - 40 = 75
-x = 75 / 3 = 25.
+x = $\dfrac{75}{3}$ = 25.
 
 Vérification dans (E2) : 2(25) + 5(20) = 50 + 100 = 150 (correct !).
 Un sac d'arachides pèse 25 kg et un carton de manioc pèse 20 kg.
@@ -89,7 +89,7 @@ Pour l'un quelconque des deux angles aigus (par exemple l'angle B) :
 - L'hypoténuse est [BC].
 
 Par définition :
-**tan(B) = (longueur du côté opposé à l'angle B) / (longueur du côté adjacent à l'angle B) = AC / AB**
+**tan(B) = (longueur du côté opposé à l'angle B) / (longueur du côté adjacent à l'angle B) = $\dfrac{AC}{AB}$**
 
 *Remarque essentielle :*
 Contrairement au cosinus et au sinus qui sont toujours strictement compris entre 0 et 1 pour un angle aigu, la tangente peut être supérieure à 1 (lorsque le côté opposé est plus long que le côté adjacent, c'est-à-dire quand l'angle est supérieur à 45°).
@@ -101,13 +101,13 @@ Pour tout angle aigu de mesure α :
 3. **1 + tan²(α) = 1 / cos²(α)**
 
 *Démonstration de tan(α) = sin(α) / cos(α) :*
-sin(B) = AC / BC et cos(B) = AB / BC.
-Donc sin(B) / cos(B) = (AC / BC) ÷ (AB / BC) = (AC / BC) × (BC / AB) = AC / AB = tan(B).
+sin(B) = $\dfrac{AC}{BC}$ et cos(B) = $\dfrac{AB}{BC}$.
+Donc sin(B) / cos(B) = ($\dfrac{AC}{BC}$) ÷ ($\dfrac{AB}{BC}$) = ($\dfrac{AC}{BC}$) × ($\dfrac{BC}{AB}$) = $\dfrac{AC}{AB}$ = tan(B).
 
 #### 3. Valeurs remarquables de la tangente
-- tan(30°) = sin(30°) / cos(30°) = (1/2) / (√3/2) = 1 / √3 = √3 / 3 ≈ 0,577
-- tan(45°) = sin(45°) / cos(45°) = (√2/2) / (√2/2) = 1
-- tan(60°) = sin(60°) / cos(60°) = (√3/2) / (1/2) = √3 ≈ 1,732
+- tan(30°) = sin(30°) / cos(30°) = ($\dfrac{1}{2}$) / ($\sqrt{3}$/2) = 1 / $\sqrt{3}$ = $\sqrt{3}$ / 3 ≈ 0,577
+- tan(45°) = sin(45°) / cos(45°) = ($\sqrt{2}$/2) / ($\sqrt{2}$/2) = 1
+- tan(60°) = sin(60°) / cos(60°) = ($\sqrt{3}$/2) / ($\dfrac{1}{2}$) = $\sqrt{3}$ ≈ 1,732
 
 ---
 
@@ -123,7 +123,7 @@ Résoudre dans ℝ² par substitution :
 #### Exercice 1.2
 Soit EFG un triangle rectangle en E tel que EF = 8 cm et EG = 6 cm.
 1. Calculer tan(EFG).
-2. En déduire la mesure arrondie au degré de l'angle EFG.
+2. En déduire la mesure arrondie au degré de l'angle $\widehat{EFG}$.
 
 ---
 
@@ -135,7 +135,7 @@ Résoudre dans ℝ² le système suivant :
 { 5x + 2y = 8
 
 #### Exercice 2.2 : Propriété algébrique de la tangente
-Un angle aigu β a pour cosinus cos(β) = 4/5.
+Un angle aigu β a pour cosinus cos(β) = $\dfrac{4}{5}$.
 1. Sans utiliser la calculatrice, calculer la valeur exacte de sin(β).
 2. En déduire la valeur exacte de tan(β).
 
@@ -169,10 +169,10 @@ Puis y = 3(4) - 5 = 12 - 5 = 7.
 Le couple solution est **S = {(4 ; 7)}**.
 
 ### Solution 1.2
-1. Dans le triangle EFG rectangle en E, le côté opposé à l'angle EFG est [EG] et le côté adjacent est [EF].
-   tan(EFG) = EG / EF = 6 / 8 = 3 / 4 = **0,75**.
+1. Dans le triangle EFG rectangle en E, le côté opposé à l'angle $\widehat{EFG}$ est [EG] et le côté adjacent est [EF].
+   tan(EFG) = $\dfrac{EG}{EF}$ = $\dfrac{6}{8}$ = $\dfrac{3}{4}$ = **0,75**.
 2. À la calculatrice, arctan(0,75) ≈ 36,87°.
-   L'angle EFG mesure environ **37°**.
+   L'angle $\widehat{EFG}$ mesure environ **37°**.
 
 ### Solution 2.1
 Système :
@@ -193,17 +193,17 @@ Solution : **S = {(2 ; -1)}**.
 
 ### Solution 2.2
 1. On sait que cos²(β) + sin²(β) = 1.
-   (4/5)² + sin²(β) = 1
-   16/25 + sin²(β) = 1
-   sin²(β) = 1 - 16/25 = 9/25.
-   Comme β est un angle aigu, sin(β) > 0, donc **sin(β) = √(9/25) = 3/5**.
-2. tan(β) = sin(β) / cos(β) = (3/5) / (4/5) = (3/5) × (5/4) = **3/4 = 0,75**.
+   ($\dfrac{4}{5}$)² + sin²(β) = 1
+   $\dfrac{16}{25}$ + sin²(β) = 1
+   sin²(β) = 1 - $\dfrac{16}{25}$ = $\dfrac{9}{25}$.
+   Comme β est un angle aigu, sin(β) > 0, donc **sin(β) = $\sqrt{\dfrac{9}{25}}$ = $\dfrac{3}{5}$**.
+2. tan(β) = sin(β) / cos(β) = ($\dfrac{3}{5}$) / ($\dfrac{4}{5}$) = ($\dfrac{3}{5}$) × ($\dfrac{5}{4}$) = **$\dfrac{3}{4}$ = 0,75**.
 
 ### Solution 3.1
 1. Dans le triangle SAH rectangle en H :
-   tan(28°) = SH / AH = h / AH  =>  **AH = h / tan(28°)**.
+   tan(28°) = $\dfrac{SH}{AH}$ = $\dfrac{h}{AH}$  =>  **AH = h / tan(28°)**.
 2. Dans le triangle SBH rectangle en H :
-   tan(42°) = SH / BH = h / BH  =>  **BH = h / tan(42°)**.
+   tan(42°) = $\dfrac{SH}{BH}$ = $\dfrac{h}{BH}$  =>  **BH = h / tan(42°)**.
 3. On a AH - BH = 15, soit :
    (h / tan(28°)) - (h / tan(42°)) = 15
    h × [(1 / tan(28°)) - (1 / tan(42°))] = 15.
@@ -211,7 +211,7 @@ Solution : **S = {(2 ; -1)}**.
    tan(28°) ≈ 0,5317  =>  1 / tan(28°) ≈ 1,8807.
    tan(42°) ≈ 0,9004  =>  1 / tan(42°) ≈ 1,1106.
    Différence : 1,8807 - 1,1106 = 0,7701.
-   Donc h = 15 / 0,7701 ≈ 19,477 m.
+   Donc h = $\dfrac{15}{0}$,7701 ≈ 19,477 m.
    La hauteur du pylône de surveillance est d'environ **19,48 mètres** (soit 19 m et 48 cm).
 
 ---
@@ -237,13 +237,13 @@ Quel est le couple solution du système { 2x + y = 7 ; x - y = 2 } ?
 *Explication :* En additionnant membre à membre les deux équations : (2x + x) + (y - y) = 7 + 2 => 3x = 9 => x = 3. Puis y = x - 2 = 3 - 2 = 1. Le couple solution est (3 ; 1).
 
 **Question 3 :**  
-Dans un triangle RST rectangle en R, la tangente de l'angle RST est égale à :  
-- A) RS / ST  
-- B) RT / ST  
-- C) RT / RS  
-- D) RS / RT  
+Dans un triangle RST rectangle en R, la tangente de l'angle $\widehat{RST}$ est égale à :  
+- A) $\dfrac{RS}{ST}$  
+- B) $\dfrac{RT}{ST}$  
+- C) $\dfrac{RT}{RS}$  
+- D) $\dfrac{RS}{RT}$  
 *Réponse correcte :* C  
-*Explication :* Par définition, la tangente est le rapport du côté opposé sur le côté adjacent. Le côté opposé à l'angle S est [RT] et le côté adjacent est [RS]. Donc tan(RST) = RT / RS.
+*Explication :* Par définition, la tangente est le rapport du côté opposé sur le côté adjacent. Le côté opposé à l'angle S est [RT] et le côté adjacent est [RS]. Donc tan(RST) = $\dfrac{RT}{RS}$.
 
 **Question 4 :**  
 Sachant que sin(x) = 0,6 et cos(x) = 0,8 pour un angle aigu x, que vaut tan(x) ?  
@@ -252,25 +252,25 @@ Sachant que sin(x) = 0,6 et cos(x) = 0,8 pour un angle aigu x, que vaut tan(x) ?
 - C) 0,75  
 - D) 1,33  
 *Réponse correcte :* C  
-*Explication :* On utilise la formule tan(x) = sin(x) / cos(x) = 0,6 / 0,8 = 6 / 8 = 3 / 4 = 0,75.
+*Explication :* On utilise la formule tan(x) = sin(x) / cos(x) = 0,$\dfrac{6}{0}$,8 = $\dfrac{6}{8}$ = $\dfrac{3}{4}$ = 0,75.
 
 **Question 5 :**  
 Quelle est la valeur exacte de tan(45°) ?  
 - A) 0,5  
 - B) 1  
-- C) √2  
-- D) √3 / 3  
+- C) $\sqrt{2}$  
+- D) $\sqrt{3}$ / 3  
 *Réponse correcte :* B  
-*Explication :* Dans un triangle rectangle isocèle, les angles aigus mesurent 45° et les deux côtés de l'angle droit ont la même longueur c. Ainsi tan(45°) = c / c = 1.
+*Explication :* Dans un triangle rectangle isocèle, les angles aigus mesurent 45° et les deux côtés de l'angle droit ont la même longueur c. Ainsi tan(45°) = $\dfrac{c}{c}$ = 1.
 
 **Question 6 :**  
-Si tan(α) = √3, quelle est la mesure de l'angle aigu α en degrés ?  
+Si tan(α) = $\sqrt{3}$, quelle est la mesure de l'angle aigu α en degrés ?  
 - A) 30°  
 - B) 45°  
 - C) 60°  
 - D) 90°  
 *Réponse correcte :* C  
-*Explication :* Pour α = 60°, sin(60°) = √3/2 et cos(60°) = 1/2. On a donc tan(60°) = (√3/2) / (1/2) = √3.
+*Explication :* Pour α = 60°, sin(60°) = $\sqrt{3}$/2 et cos(60°) = $\dfrac{1}{2}$. On a donc tan(60°) = ($\sqrt{3}$/2) / ($\dfrac{1}{2}$) = $\sqrt{3}$.
 
 **Question 7 :**  
 Un mât vertical de pirogue à Port-Gentil mesure 4 mètres de haut et projette au sol une ombre horizontale de 4 mètres de long. Quel est l'angle d'élévation du soleil par rapport au sol ?  
@@ -279,7 +279,7 @@ Un mât vertical de pirogue à Port-Gentil mesure 4 mètres de haut et projette 
 - C) 60°  
 - D) 90°  
 *Réponse correcte :* B  
-*Explication :* Soit θ l'angle formé avec le sol : tan(θ) = hauteur / ombre = 4 / 4 = 1. Or tan(45°) = 1, donc le soleil forme un angle de 45° avec le sol.
+*Explication :* Soit θ l'angle formé avec le sol : tan(θ) = hauteur / ombre = $\dfrac{4}{4}$ = 1. Or tan(45°) = 1, donc le soleil forme un angle de 45° avec le sol.
 
 **Question 8 :**  
 Si un système de deux équations linéaires a pour équations deux droites strictement parallèles, combien admet-il de solutions ?  

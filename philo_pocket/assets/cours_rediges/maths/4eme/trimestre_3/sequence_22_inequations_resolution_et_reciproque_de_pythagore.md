@@ -63,7 +63,7 @@ Pour résoudre l'inéquation du forfait : **2 500 + 50x ≤ 7 000**
    50x ≤ 4 500
 2. **Isoler x :**  
    On divise les deux membres par 50. Comme 50 > 0, **le sens est conservé** :  
-   x ≤ 4 500 / 50  
+   x ≤ 4 $\dfrac{500}{50}$  
    **x ≤ 90**
 3. **Conclusion :**  
    L'élève peut consommer au maximum **90 Mo** de dépassement.
@@ -155,8 +155,8 @@ Soit un triangle EFG tel que EF = 4 cm, FG = 5 cm et EG = 6 cm.
    5(2x - 3) - 2(x + 1) ≥ 4x + 7.  
 5. Un artisan menuisier de Koulamoutou fabrique une table triangulaire dont les côtés mesurent 48 cm, 55 cm et 73 cm.  
    Cette table possède-t-elle un angle droit ? Justifier rigoureusement par un calcul séparé.  
-6. Soit un triangle RST tel que RS = 2√5 cm, ST = 4 cm et RT = 6 cm.  
-   (On rappelle que (2√5)² = 2² × 5 = 20).  
+6. Soit un triangle RST tel que RS = 2$\sqrt{5}$ cm, ST = 4 cm et RT = 6 cm.  
+   (On rappelle que (2$\sqrt{5}$)² = 2² × 5 = 20).  
    Le triangle RST est-il rectangle ?
 
 ### Niveau 3 : Approfondissement & Contextualisation gabonaise
@@ -208,17 +208,17 @@ Comme 73² = 48² + 55², d'après la réciproque de Pythagore, la table possèd
 
 ### Exercice 6 (2 points)
 Plus grand côté RT = 6 cm : RT² = 6² = 36.  
-RS² + ST² = (2√5)² + 4² = 20 + 16 = 36.  
+RS² + ST² = (2$\sqrt{5}$)² + 4² = 20 + 16 = 36.  
 RT² = RS² + ST², donc le triangle RST est **rectangle en S**. (2 pts)
 
 ### Exercice 7 (4 points)
 a) Plus grand côté BC : BC² = 8,00² = 64.  
    AB² + AC² = 4,80² + 6,40² = 23,04 + 40,96 = 64.  
    Comme BC² = AB² + AC², d'après la réciproque de Pythagore, le triangle ABC est **rectangle en A** : l'angle en A est droit (90°). (1,5 pt)  
-b) Aire = (AB × AC) / 2 = (4,80 × 6,40) / 2 = 30,72 / 2 = **15,36 m²**. (1 pt)  
+b) Aire = (AB × AC) / 2 = (4,80 × 6,40) / 2 = 30,$\dfrac{72}{2}$ = **15,36 m²**. (1 pt)  
 c) Inéquation : 30 000 + 4 000S ≤ 150 000  
    4 000S ≤ 120 000  
-   S ≤ 120 000 / 4 000  
+   S ≤ 120 $\dfrac{000}{4}$ 000  
    **S ≤ 30 m²**.  
    Le planteur peut bâcher au maximum **30 m²** de toiture. (1,5 pt)
 

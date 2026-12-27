@@ -45,7 +45,7 @@ Deux angles sont dits **adjacents** lorsqu'ils vérifient simultanément trois c
 2. Ils ont un **côté commun**.
 3. Ils sont situés de **part et d'autre** de ce côté commun (ils ne se chevauchent pas).
 
-*Exemple :* Si une demi-droite [OB) est située à l'intérieur de l'angle AÔC, les angles AÔB et BÔC sont adjacents.
+*Exemple :* Si une demi-droite [OB) est située à l'intérieur de l'angle $\widehat{AOC}$, les angles $\widehat{AOB}$ et $\widehat{BOC}$ sont adjacents.
 
 ---
 
@@ -98,16 +98,16 @@ Deux angles sont dits **opposés par le sommet** lorsqu'ils vérifient deux cond
   Soient deux droites (AB) et (CD) sécantes en O. Le point O est le centre d'une symétrie centrale.  
   Le symétrique de la demi-droite [OA) est la demi-droite opposée [OB).  
   Le symétrique de la demi-droite [OC) est la demi-droite opposée [OD).  
-  L'angle BÔD est donc le symétrique de l'angle AÔC par rapport à O.  
+  L'angle $\widehat{BOD}$ est donc le symétrique de l'angle $\widehat{AOC}$ par rapport à O.  
   Or, **la symétrie centrale conserve la mesure des angles**.  
-  Donc : **mesure de BÔD = mesure de AÔC**.
+  Donc : **mesure de $\widehat{BOD}$ = mesure de $\widehat{AOC}$**.
 
 * **Méthode 2 (par les angles supplémentaires) :**  
-  Les angles AÔC et AÔD sont adjacents et forment la droite (CD), donc :  
-  AÔC + AÔD = 180°  =>  AÔC = 180° - AÔD.  
-  Les angles BÔD et AÔD sont adjacents et forment la droite (AB), donc :  
-  BÔD + AÔD = 180°  =>  BÔD = 180° - AÔD.  
-  Les deux angles ont le même supplément (180° - AÔD), ils sont donc **égaux**.
+  Les angles $\widehat{AOC}$ et $\widehat{AOD}$ sont adjacents et forment la droite (CD), donc :  
+  $\widehat{AOC}$ + $\widehat{AOD}$ = 180°  =>  $\widehat{AOC}$ = 180° - $\widehat{AOD}$.  
+  Les angles $\widehat{BOD}$ et $\widehat{AOD}$ sont adjacents et forment la droite (AB), donc :  
+  $\widehat{BOD}$ + $\widehat{AOD}$ = 180°  =>  $\widehat{BOD}$ = 180° - $\widehat{AOD}$.  
+  Les deux angles ont le même supplément (180° - $\widehat{AOD}$), ils sont donc **égaux**.
 
 ---
 
@@ -151,15 +151,15 @@ Deux droites (xy) et (zt) se coupent en un point O. L'angle xÔz mesure 58°.
 
 #### Exercice 3
 Sur la figure ci-dessous, trois droites (AB), (CD) et (EF) se coupent en un même point O :
-* L'angle AÔC mesure 45°.
-* L'angle CÔE mesure 60°.
-1. Calculer la mesure de l'angle AÔE.
-2. Calculer la mesure de l'angle BÔD. Justifier.
-3. Calculer la mesure de l'angle EÔB en justifiant à l'aide de l'angle plat formé par la droite (AB).
-4. En déduire la mesure de l'angle FÔA.
+* L'angle $\widehat{AOC}$ mesure 45°.
+* L'angle $\widehat{COE}$ mesure 60°.
+1. Calculer la mesure de l'angle $\widehat{AOE}$.
+2. Calculer la mesure de l'angle $\widehat{BOD}$. Justifier.
+3. Calculer la mesure de l'angle $\widehat{EOB}$ en justifiant à l'aide de l'angle plat formé par la droite (AB).
+4. En déduire la mesure de l'angle $\widehat{FOA}$.
 
 #### Exercice 4
-Soit un triangle ABC isocèle en A tel que l'angle au sommet BÂC mesure 40°.
+Soit un triangle ABC isocèle en A tel que l'angle au sommet $\widehat{BAC}$ mesure 40°.
 1. Rappeler la somme des angles d'un triangle (180°). Calculer la mesure des deux angles à la base A-B-C et A-C-B.
 2. On prolonge le segment [BC] au-delà de C par une demi-droite [Cx). Calculer la mesure de l'angle extérieur A-C-x.
 
@@ -170,14 +170,14 @@ Soit un triangle ABC isocèle en A tel que l'angle au sommet BÂC mesure 40°.
 #### Exercice 5 (Situation problème)
 À l'Aéroport International Léon Mba de Libreville, le tracé de la piste principale d'atterrissage (modélisée par la droite AB) et d'une voie de raccordement d'urgence pour gros porteurs (modélisée par la droite CD) se croisent au point d'intersection O.
 Pour des raisons de balisage lumineux et de visibilité radar :
-* L'angle d'approche sud-ouest AÔC est mesuré par le théodolite des géomètres et vaut exactement **68°**.
-* Une zone de sécurité réservée aux pompiers d'aérodrome est délimitée par la bissectrice [OM) de l'angle obtus AÔD.
-* Un technicien de navigation affirme : *« L'angle opposé BÔD mesurera 112° car les pistes sont inclinées »*.
+* L'angle d'approche sud-ouest $\widehat{AOC}$ est mesuré par le théodolite des géomètres et vaut exactement **68°**.
+* Une zone de sécurité réservée aux pompiers d'aérodrome est délimitée par la bissectrice [OM) de l'angle obtus $\widehat{AOD}$.
+* Un technicien de navigation affirme : *« L'angle opposé $\widehat{BOD}$ mesurera 112° car les pistes sont inclinées »*.
 
-1. Démontrer sans instrument de mesure que l'affirmation du technicien est fausse et déterminer la mesure exacte de l'angle BÔD.
-2. Calculer la mesure exacte de l'angle obtus AÔD.
-3. La demi-droite [OM) étant la bissectrice de l'angle AÔD, calculer la mesure de l'angle AÔM.
-4. Démontrer que les angles AÔM et BÔC ne sont pas supplémentaires.
+1. Démontrer sans instrument de mesure que l'affirmation du technicien est fausse et déterminer la mesure exacte de l'angle $\widehat{BOD}$.
+2. Calculer la mesure exacte de l'angle obtus $\widehat{AOD}$.
+3. La demi-droite [OM) étant la bissectrice de l'angle $\widehat{AOD}$, calculer la mesure de l'angle $\widehat{AOM}$.
+4. Démontrer que les angles $\widehat{AOM}$ et $\widehat{BOC}$ ne sont pas supplémentaires.
 
 ---
 
@@ -198,11 +198,11 @@ Pour des raisons de balisage lumineux et de visibilité radar :
 4. L'angle yÔz est opposé par le sommet à l'angle xÔt, donc **yÔz = xÔt = 122°**.
 
 ### Corrigé Exercice 3
-1. Comme [OC) est entre [OA) et [OE), AÔE = AÔC + CÔE = 45° + 60° = **105°**.  
-2. L'angle BÔD est opposé par le sommet à AÔC, donc **BÔD = AÔC = 45°**.  
+1. Comme [OC) est entre [OA) et [OE), $\widehat{AOE}$ = $\widehat{AOC}$ + $\widehat{COE}$ = 45° + 60° = **105°**.  
+2. L'angle $\widehat{BOD}$ est opposé par le sommet à $\widehat{AOC}$, donc **$\widehat{BOD}$ = $\widehat{AOC}$ = 45°**.  
 3. La droite (AB) forme un angle plat de 180° :  
-   AÔE + EÔB = 180° => EÔB = 180° - 105° = **75°**.  
-4. L'angle FÔA est opposé par le sommet à l'angle EÔB, donc **FÔA = EÔB = 75°**.
+   $\widehat{AOE}$ + $\widehat{EOB}$ = 180° => $\widehat{EOB}$ = 180° - 105° = **75°**.  
+4. L'angle $\widehat{FOA}$ est opposé par le sommet à l'angle $\widehat{EOB}$, donc **$\widehat{FOA}$ = $\widehat{EOB}$ = 75°**.
 
 ### Corrigé Exercice 4
 1. La somme des angles d'un triangle vaut 180°.  
@@ -211,16 +211,16 @@ Pour des raisons de balisage lumineux et de visibilité radar :
    Angle A-C-x = 180° - 70° = **110°**.
 
 ### Corrigé Exercice 5 (Situation gabonaise)
-1. **Erreur du technicien :** Les angles AÔC et BÔD sont formés par les deux droites sécantes (AB) et (CD). Ils ont le même sommet O et leurs côtés sont dans le prolongement l'un de l'autre : ce sont des **angles opposés par le sommet**.  
+1. **Erreur du technicien :** Les angles $\widehat{AOC}$ et $\widehat{BOD}$ sont formés par les deux droites sécantes (AB) et (CD). Ils ont le même sommet O et leurs côtés sont dans le prolongement l'un de l'autre : ce sont des **angles opposés par le sommet**.  
    Or, deux angles opposés par le sommet ont exactement la même mesure.  
-   Donc **BÔD = AÔC = 68°** (et non 112°). Le technicien a tort.  
-2. **Angle AÔD :** Les angles AÔC et AÔD sont supplémentaires car ils forment la droite (CD) :  
-   AÔD = 180° - 68° = **112°**.  
-3. **Angle AÔM :** [OM) est la bissectrice de l'angle AÔD, elle partage l'angle en deux angles de même mesure :  
-   AÔM = AÔD ÷ 2 = 112° ÷ 2 = **56°**.  
-4. **Somme AÔM + BÔC :**  
-   L'angle BÔC est opposé par le sommet à AÔD, donc BÔC = 112°.  
-   AÔM + BÔC = 56° + 112° = **168°**.  
+   Donc **$\widehat{BOD}$ = $\widehat{AOC}$ = 68°** (et non 112°). Le technicien a tort.  
+2. **Angle $\widehat{AOD}$ :** Les angles $\widehat{AOC}$ et $\widehat{AOD}$ sont supplémentaires car ils forment la droite (CD) :  
+   $\widehat{AOD}$ = 180° - 68° = **112°**.  
+3. **Angle $\widehat{AOM}$ :** [OM) est la bissectrice de l'angle $\widehat{AOD}$, elle partage l'angle en deux angles de même mesure :  
+   $\widehat{AOM}$ = $\widehat{AOD}$ ÷ 2 = 112° ÷ 2 = **56°**.  
+4. **Somme $\widehat{AOM}$ + $\widehat{BOC}$ :**  
+   L'angle $\widehat{BOC}$ est opposé par le sommet à $\widehat{AOD}$, donc $\widehat{BOC}$ = 112°.  
+   $\widehat{AOM}$ + $\widehat{BOC}$ = 56° + 112° = **168°**.  
    Comme 168° ≠ 180°, ces deux angles ne sont **pas supplémentaires**.
 
 ---

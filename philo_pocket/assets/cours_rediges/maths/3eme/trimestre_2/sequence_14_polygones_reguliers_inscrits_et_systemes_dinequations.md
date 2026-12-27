@@ -167,7 +167,7 @@ Résoudre dans R le système :
 
 ### Niveau 3 : Problème d'aménagement d'un pavillon d'exposition
 À **Booué**, on construit un pavillon artisanal dont la base au sol est un **octogone régulier** inscrit dans un cercle de rayon R = 6 m :
-1. Calculer la mesure de l'angle au centre AÔB interceptant un côté de l'octogone.
+1. Calculer la mesure de l'angle au centre $\widehat{AOB}$ interceptant un côté de l'octogone.
 2. En considérant le triangle isocèle OAB et en traçant la hauteur [OH], exprimer la demi-longueur AH en fonction de sin(22,5°).
 3. Le budget total B (en milliers de FCFA) pour l'éclairage et la menuiserie dépend d'un paramètre technique x et doit respecter le cahier des charges :
    { 4x + 20 ≥ 80 (norme d'intensité lumineuse minimale)  
@@ -204,13 +204,13 @@ Résoudre dans R le système :
       S = **[-1 ; 5]**.
 2. 
    a et b. Les diagonales [AC] et [BD] sont des diamètres, donc elles ont la même longueur (2R = 10 cm) et se coupent en leur milieu O. Un quadrilatère dont les diagonales se coupent en leur milieu avec la même longueur et sont perpendiculaires est un **carré**.  
-   c. Le carré est constitué de 4 triangles rectangles isocèles d'aire (R × R) / 2 = 25 / 2 = 12,5 cm².  
-      Aire(ABCD) = 4 × 12,5 = **50 cm²** (ou côté c = √(5² + 5²) = √50, c² = 50 cm²).
+   c. Le carré est constitué de 4 triangles rectangles isocèles d'aire (R × R) / 2 = $\dfrac{25}{2}$ = 12,5 cm².  
+      Aire(ABCD) = 4 × 12,5 = **50 cm²** (ou côté c = $\sqrt{5^{2} + 5^{2}}$ = $\sqrt{50}$, c² = 50 cm²).
 
 ### Niveau 3
-1. Octogone (n = 8) : Angle au centre AÔB = 360° / 8 = **45°**.
-2. [OH] est la hauteur du triangle isocèle OAB, donc c'est aussi la bissectrice de l'angle au centre. L'angle AÔH mesure 45° / 2 = 22,5°.  
-   Dans le triangle OAH rectangle en H : sin(22,5°) = AH / OA = AH / 6.  
+1. Octogone (n = 8) : Angle au centre $\widehat{AOB}$ = 360° / 8 = **45°**.
+2. [OH] est la hauteur du triangle isocèle OAB, donc c'est aussi la bissectrice de l'angle au centre. L'angle $\widehat{AOH}$ mesure 45° / 2 = 22,5°.  
+   Dans le triangle OAH rectangle en H : sin(22,5°) = $\dfrac{AH}{OA}$ = $\dfrac{AH}{6}$.  
    Donc **AH = 6 sin(22,5°) m**. Le côté complet de l'octogone est AB = 2 × AH = **12 sin(22,5°) m** ≈ 4,59 m.
 3. 
    a. Résolution du système :  
@@ -240,7 +240,7 @@ D. 45°
 A. 14 cm  
 B. 3,5 cm  
 C. 7 cm  
-D. 7√3 cm  
+D. 7$\sqrt{3}$ cm  
 *Réponse correcte :* C  
 *Explication :* Les 6 triangles formés par le centre et les côtés sont équilatéraux, donc le côté est égal au rayon : c = R = 7 cm.
 

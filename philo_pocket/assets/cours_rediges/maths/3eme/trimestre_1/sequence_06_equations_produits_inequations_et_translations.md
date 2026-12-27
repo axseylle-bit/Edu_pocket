@@ -64,8 +64,8 @@
   (ax + b)(cx + d) = 0
   équivaut à :  ax + b = 0   ou   cx + d = 0
   équivaut à :  ax = -b      ou   cx = -d
-  équivaut à :  **x = -b / a   ou   x = -d / c**.
-  L'ensemble des solutions est S = {-b/a ; -d/c}.
+  équivaut à :  **x = -$\dfrac{b}{a}$   ou   x = -$\dfrac{d}{c}$**.
+  L'ensemble des solutions est S = {-$\dfrac{b}{a}$ ; -$\dfrac{d}{c}$}.
 * **Équations nécessitant une factorisation préalable :**
   Pour résoudre (2x + 1)² - 9 = 0 :
   On factorise : [(2x + 1) - 3][(2x + 1) + 3] = 0 => (2x - 2)(2x + 4) = 0.
@@ -170,7 +170,7 @@ Le prix du mètre carré est de 1 500 FCFA.
    a. (2x - 8)(3x + 15) = 0 équivaut à 2x - 8 = 0 ou 3x + 15 = 0.  
       2x = 8 => x = 4. 3x = -15 => x = -5. S = {-5 ; 4}.
    b. (5x + 1)(4 - x) = 0 équivaut à 5x + 1 = 0 ou 4 - x = 0.  
-      5x = -1 => x = -1/5 = -0,2. 4 = x. S = {-1/5 ; 4}.
+      5x = -1 => x = -$\dfrac{1}{5}$ = -0,2. 4 = x. S = {-$\dfrac{1}{5}$ ; 4}.
    c. x(7x - 21) = 0 équivaut à x = 0 ou 7x = 21 (x = 3). S = {0 ; 3}.
 2. 
    a. 3x - 5 ≤ 10 => 3x ≤ 15 => x ≤ 5. Crochet fermé en 5 tourné vers la gauche (vers les solutions).
@@ -181,7 +181,7 @@ Le prix du mètre carré est de 1 500 FCFA.
 ### Niveau 2
 1. 
    a. A(x) = [(3x + 2) - (x - 4)][(3x + 2) + (x - 4)] = (3x + 2 - x + 4)(3x + 2 + x - 4) = (2x + 6)(4x - 2) = 4(x + 3)(2x - 1).
-   b. A(x) = 0 équivaut à 2x + 6 = 0 (x = -3) ou 4x - 2 = 0 (x = 2/4 = 1/2). S = {-3 ; 1/2}.
+   b. A(x) = 0 équivaut à 2x + 6 = 0 (x = -3) ou 4x - 2 = 0 (x = $\dfrac{2}{4}$ = $\dfrac{1}{2}$). S = {-3 ; $\dfrac{1}{2}$}.
 2. 4(2x - 3) - 5x > 3x - 2  
    8x - 12 - 5x > 3x - 2  
    3x - 12 > 3x - 2  
@@ -199,8 +199,8 @@ Le prix du mètre carré est de 1 500 FCFA.
    Condition budgétaire :  
    90 000x + 300 000 ≤ 3 600 000  
    90 000x ≤ 3 300 000  
-   x ≤ 3 300 000 / 90 000 = 330 / 9 = 110 / 3 ≈ 36,67 m.  
-   La valeur maximale de x est 110/3 m (soit environ 36,66 m).
+   x ≤ 3 300 $\dfrac{000}{90}$ 000 = $\dfrac{330}{9}$ = $\dfrac{110}{3}$ ≈ 36,67 m.  
+   La valeur maximale de x est $\dfrac{110}{3}$ m (soit environ 36,66 m).
 3. (2x - 30)(x + 5) = 0 équivaut à 2x - 30 = 0 (x = 15) ou x + 5 = 0 (x = -5).  
    La valeur positive est x = 15 m.
 

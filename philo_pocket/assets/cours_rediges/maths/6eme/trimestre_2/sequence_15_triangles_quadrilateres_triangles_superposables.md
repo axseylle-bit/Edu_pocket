@@ -296,20 +296,20 @@ Schéma du terrain :
 # V. CORRIGÉ DÉTAILLÉ DU TD (POUR L'ENSEIGNANT)
 
 ### Corrigé Niveau 1 :
-* **Ex 1.1 :** 1. Rectangle, hypoténuse. 2. Isocèle. 3. Équilatéral. 4. Superposables.
-* **Ex 1.2 :** 1. Losange. 2. Rectangle. 3. Carré.
-* **Ex 1.3 :** 
+* **Ex $1{,}1$ :** 1. Rectangle, hypoténuse. 2. Isocèle. 3. Équilatéral. 4. Superposables.
+* **Ex $1{,}2$ :** 1. Losange. 2. Rectangle. 3. Carré.
+* **Ex $1{,}3$ :** 
   1. Triangle équilatéral : P = 3 × 8 = **24 cm**.
   2. Rectangle : P = 2 × (14 + 9) = 2 × 23 = **46 cm**.
   3. Losange : P = 4 × 6,5 = **26 cm**.
 
 ### Corrigé Niveau 2 :
-* **Ex 2.1 :** Tracé respectant le segment de 8 cm et l'intersection des arcs de 6 cm et 5 cm. Périmètre = 8 + 6 + 5 = **19 cm**.
-* **Ex 2.2 :** 
+* **Ex $2{,}1$ :** Tracé respectant le segment de 8 cm et l'intersection des arcs de 6 cm et 5 cm. Périmètre = 8 + 6 + 5 = **19 cm**.
+* **Ex $2{,}2$ :** 
   1. ABCD est un rectangle, donc ses côtés opposés sont de même longueur : AB = CD et BC = DA.
   2. Le segment [AC] est commun aux deux triangles.
   3. Les 3 côtés des triangles ABC et CDA sont respectivement égaux deux à deux : ils sont donc **superposables**.
-* **Ex 2.3 :**
+* **Ex $2{,}3$ :**
   Demi-périmètre (L + l) = 120 ÷ 2 = 60 m.  
   Largeur l = 60 − 40 = **20 mètres**.
 

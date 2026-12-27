@@ -46,7 +46,7 @@
 - **Tu as un triangle RECTANGLE et tu connais 2 LONGUEURS ?**  
   -> Utilise **PYTHAGORE** : BC² = AB² + AC².
 - **Tu as des DROITES PARALLÈLES coupant deux sécantes ?**  
-  -> Utilise **THALÈS** : AM / AB = AN / AC = MN / BC.
+  -> Utilise **THALÈS** : $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
 - **Tu as un triangle RECTANGLE et tu as un ANGLE et une LONGUEUR ?**  
   -> Utilise le **COSINUS** : cos(angle) = Adjacent / Hypoténuse.
 
@@ -54,15 +54,15 @@
 
 ### Atelier 2 : Remédiation sur la Double Distributivité et les Équations
 - **Erreur type en algèbre :** Oublier la règle des signes : (-3x) × (-5) = -15x (FAUX ! Deux négatifs multipliés donnent un positif : +15x).
-- **Erreur type en équations :** Changer le signe lors de la division : 4x = -12 => x = -12 / (-4) (FAUX ! Le coefficient multiplicateur 4 ne change pas de signe lorsqu'on divise : x = -12 / 4 = -3).
+- **Erreur type en équations :** Changer le signe lors de la division : 4x = -12 => x = -12 / (-4) (FAUX ! Le coefficient multiplicateur 4 ne change pas de signe lorsqu'on divise : x = -$\dfrac{12}{4}$ = -3).
 - **Exercice flash 1 :** Résoudre 5x - 8 = 2x + 7.  
-  *Solution flash :* 5x - 2x = 7 + 8 => 3x = 15 => x = 15 / 3 = **5**.
+  *Solution flash :* 5x - 2x = 7 + 8 => 3x = 15 => x = $\dfrac{15}{3}$ = **5**.
 
 ---
 
 ### Atelier 3 : Remédiation sur la Translation et les Vecteurs
-- **Rappel :** Si vecteur AB = vecteur CD, alors ABDC est un parallélogramme.
-- **Exercice flash 2 :** Soit un triangle ABC d'aire 18 cm². Quel est l'aire de son image par la translation de vecteur AB ?  
+- **Rappel :** Si vecteur $\overrightarrow{AB}$ = vecteur $\overrightarrow{CD}$, alors ABDC est un parallélogramme.
+- **Exercice flash 2 :** Soit un triangle ABC d'aire 18 cm². Quel est l'aire de son image par la translation de vecteur $\overrightarrow{AB}$ ?  
   *Solution flash :* La translation conserve les aires, donc l'aire reste exactement égale à **18 cm²**.
 
 ---
@@ -81,7 +81,7 @@ Le pylône central vertical [SH] est ancré au milieu du tablier horizontal de l
 - Le premier hauban métallique relie le sommet S à un point d'ancrage A sur le tablier, situé à **HA = 18 mètres** du pied du pylône (le triangle SHA est rectangle en H).
 1. Calculer la longueur exacte du câble haubané [SA]. *(2 points)*
 2. Calculer la valeur exacte du cosinus de l'angle d'inclinaison SAH que forme le câble avec le tablier horizontal. En déduire la mesure au degré près de cet angle. *(2 points)*
-3. Un second hauban [SB] plus long est fixé plus loin sur le tablier au point B. L'angle SBH avec le tablier mesure exactement **30°**.  
+3. Un second hauban [SB] plus long est fixé plus loin sur le tablier au point B. L'angle $\widehat{SBH}$ avec le tablier mesure exactement **30°**.  
    Calculer la longueur du câble SB arrondie au décimètre (à 0,1 m près). *(2 points)*
 
 #### Partie B : Équation de commande des poutrelles et double distributivité (5 points)
@@ -127,13 +127,13 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
 #### Partie A : Haubans (Pythagore et Cosinus) (6 points)
 1. Dans le triangle SHA rectangle en H, d'après Pythagore :  
    SA² = SH² + HA² = 24² + 18² = 576 + 324 = 900.  
-   SA = √900 = **30 mètres**. (2 pts)
-2. cos(SAH) = Côté adjacent / Hypoténuse = HA / SA = 18 / 30 = **0,6**. (1 pt)  
+   SA = $\sqrt{900}$ = **30 mètres**. (2 pts)
+2. cos(SAH) = Côté adjacent / Hypoténuse = $\dfrac{HA}{SA}$ = $\dfrac{18}{30}$ = **0,6**. (1 pt)  
    Angle SAH = arccos(0,6) ≈ **53°** (53,13°). (1 pt)
 3. Dans le triangle SHB rectangle en H :  
-   sin(30°) = SH / SB ou cos(SBH) avec l'angle BSH = 60° :  
-   cos(BSH) = SH / SB => cos(60°) = 24 / SB  
-   SB = 24 / cos(60°) = 24 / 0,5 = **48 mètres**. (2 pts)
+   sin(30°) = $\dfrac{SH}{SB}$ ou cos(SBH) avec l'angle $\widehat{BSH}$ = 60° :  
+   cos(BSH) = $\dfrac{SH}{SB}$ => cos(60°) = $\dfrac{24}{SB}$  
+   SB = 24 / cos(60°) = $\dfrac{24}{0}$,5 = **48 mètres**. (2 pts)
 
 #### Partie B : Double distributivité et équation (5 points)
 1. A(x) = (3x + 5)(2x - 4) = 3x × 2x + 3x × (-4) + 5 × 2x + 5 × (-4)  
@@ -141,7 +141,7 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
 2. 80 000x + 600 000 = 30 000x + 1 850 000  
    80 000x - 30 000x = 1 850 000 - 600 000  
    50 000x = 1 250 000  
-   x = 1 250 000 / 50 000 = **25**.  
+   x = 1 250 $\dfrac{000}{50}$ 000 = **25**.  
    Il y a exactement **25 kits de serrage** commandés. (3 pts)
 
 #### Partie C : Arithmétique (PGCD) (4 points)
@@ -149,14 +149,14 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
 2. PGCD(144, 96) = 2⁴ × 3¹ = 16 × 3 = **48**. (1,5 pt)
 3. On peut équiper au maximum **48 travées identiques**.  
    Chaque travée recevra :  
-   - 144 / 48 = **3 dalles de béton**.  
-   - 96 / 48 = **2 barrières de sécurité**. (1,5 pt)
+   - $\dfrac{144}{48}$ = **3 dalles de béton**.  
+   - $\dfrac{96}{48}$ = **2 barrières de sécurité**. (1,5 pt)
 
 #### Partie D : Thalès et Translation (5 points)
 1. Dans le triangle SHA, D appartient à [HA], C appartient à [SA] et (CD) // (SH).  
-   D'après Thalès : AD / AH = AC / AS = CD / SH.  
-   6 / 18 = CD / 24  
-   CD = (6 × 24) / 18 = 144 / 18 = **8 mètres**. (2,5 pts)
+   D'après Thalès : $\dfrac{AD}{AH}$ = $\dfrac{AC}{AS}$ = $\dfrac{CD}{SH}$.  
+   $\dfrac{6}{18}$ = $\dfrac{CD}{24}$  
+   CD = (6 × 24) / 18 = $\dfrac{144}{18}$ = **8 mètres**. (2,5 pts)
 2. a) La translation conserve la forme des figures ainsi que leurs aires. La section T₂ est donc un rectangle identique de 20 m × 8 m, et son aire vaut : Aire = 20 × 8 = **160 m²**. (1,5 pt)  
    b) La translation transforme toute droite en une droite qui lui est **strictement parallèle**. (1 pt)
 
@@ -194,7 +194,7 @@ Dans un triangle rectangle dont les côtés de l'angle droit mesurent 6 cm et 8 
 - C) 100 cm
 - D) 48 cm
 *Réponse correcte :* **B**  
-*Explication :* 6² + 8² = 36 + 64 = 100, et √100 = 10 cm.
+*Explication :* 6² + 8² = 36 + 64 = 100, et $\sqrt{100}$ = 10 cm.
 
 ### Question 2
 Quelle est la forme développée et réduite de (2x + 1)(x - 3) ?
@@ -216,12 +216,12 @@ Quel est le PGCD de 60 et 90 ?
 
 ### Question 4
 Dans un triangle ABC, M est sur [AB], N est sur [AC], et (MN) // (BC). Quelle est l'égalité de Thalès ?
-- A) AM / AN = AB / AC = MN / BC
-- B) AM / AB = AN / AC = MN / BC
-- C) AB / AM = AC / BC = MN / AN
+- A) $\dfrac{AM}{AN}$ = $\dfrac{AB}{AC}$ = $\dfrac{MN}{BC}$
+- B) $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$
+- C) $\dfrac{AB}{AM}$ = $\dfrac{AC}{BC}$ = $\dfrac{MN}{AN}$
 - D) AM × AB = AN × AC
 *Réponse correcte :* **B**  
-*Explication :* L'égalité correcte de Thalès est AM / AB = AN / AC = MN / BC.
+*Explication :* L'égalité correcte de Thalès est $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
 
 ### Question 5
 Si dans un triangle rectangle l'adjacent mesure 4 cm et l'hypoténuse 5 cm, que vaut le cosinus de l'angle ?
@@ -230,7 +230,7 @@ Si dans un triangle rectangle l'adjacent mesure 4 cm et l'hypoténuse 5 cm, que 
 - C) 0,6
 - D) 20
 *Réponse correcte :* **B**  
-*Explication :* cos(angle) = Adjacent / Hypoténuse = 4 / 5 = 0,8.
+*Explication :* cos(angle) = Adjacent / Hypoténuse = $\dfrac{4}{5}$ = 0,8.
 
 ### Question 6
 Quelle est la solution de l'équation 5x - 4 = 21 ?
@@ -239,7 +239,7 @@ Quelle est la solution de l'équation 5x - 4 = 21 ?
 - C) 17
 - D) 25
 *Réponse correcte :* **B**  
-*Explication :* 5x = 21 + 4 = 25 => x = 25 / 5 = 5.
+*Explication :* 5x = 21 + 4 = 25 => x = $\dfrac{25}{5}$ = 5.
 
 ### Question 7
 Quelle transformation géométrique déplace une figure en ligne droite sans la faire pivoter ni la déformer ?
@@ -251,13 +251,13 @@ Quelle transformation géométrique déplace une figure en ligne droite sans la 
 *Explication :* C'est la translation, définie par une direction, un sens et une longueur.
 
 ### Question 8
-Si vecteur AB = vecteur CD, alors le quadrilatère formé est un parallélogramme qui se nomme :
+Si vecteur $\overrightarrow{AB}$ = vecteur $\overrightarrow{CD}$, alors le quadrilatère formé est un parallélogramme qui se nomme :
 - A) ABCD
 - B) ABDC
 - C) ACBD
 - D) ADBC
 *Réponse correcte :* **B**  
-*Explication :* Par convention et propriété vectorielle, vecteur(AB) = vecteur(CD) équivaut au parallélogramme ABDC.
+*Explication :* Par convention et propriété vectorielle, $\overrightarrow{AB}$ = $\overrightarrow{CD}$ équivaut au parallélogramme ABDC.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

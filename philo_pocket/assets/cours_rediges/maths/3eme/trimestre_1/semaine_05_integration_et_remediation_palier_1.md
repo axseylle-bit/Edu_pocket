@@ -20,7 +20,7 @@
    - Traitement et analyse de séries statistiques (effectifs, fréquences, ECC, diagrammes circulaires).
    - Calculs de probabilités élémentaires dans une expérience aléatoire à une épreuve.
    - Développement et factorisation d'expressions algébriques à l'aide des identités remarquables.
-   - Manipulation rigoureuse des racines carrées et écriture sous forme simplifiée a√b.
+   - Manipulation rigoureuse des racines carrées et écriture sous forme simplifiée a$\sqrt{b}$.
    - Calculs métriques dans le triangle rectangle (théorème de Pythagore, cosinus, sinus, tangente).
    - Détermination des mesures d'angles inscrits et au centre dans un cercle.
 2. **Identifier ses erreurs conceptuelles ou procédurales** grâce à une grille d'auto-évaluation diagnostique guidée.
@@ -71,7 +71,7 @@ Le pavillon d'accueil est couvert par une charpente dont la coupe transversale f
 - La portée horizontale au sol est AB = 12 m.
 - Le poteau vertical central a pour hauteur BC = 5 m.
 1. Calculer la longueur exacte de la poutre inclinée [AC] (l'hypoténuse).
-2. Calculer le cosinus et le sinus de l'angle d'inclinaison BÂC. En déduire la mesure approchée au degré près de cet angle.
+2. Calculer le cosinus et le sinus de l'angle d'inclinaison $\widehat{BAC}$. En déduire la mesure approchée au degré près de cet angle.
 3. La surface de toiture en tôles d'aluminium est modélisée par l'expression algébrique :
    **S(x) = (3x + 4)² - (x - 2)²** où x est une variable d'ajustement métrique (en mètres).
    a. Développer, réduire et ordonner S(x).
@@ -80,10 +80,10 @@ Le pavillon d'accueil est couvert par une charpente dont la coupe transversale f
 
 #### Volet C : Calculs de structures et radicaux
 Deux câbles de haubanage ont des longueurs respectives :
-- L1 = 3√48 - 2√75 + √108 (en mètres)
-- L2 = √32 × √2 - (√12 / √3) (en mètres)
-1. Écrire L1 sous la forme a√3 où a est un nombre entier relatif.
-2. Calculer la valeur exacte du nombre entier L2.
+- $L_1$ = 3$\sqrt{48}$ - 2$\sqrt{75}$ + $\sqrt{108}$ (en mètres)
+- $L_2$ = $\sqrt{32}$ × $\sqrt{2}$ - ($\sqrt{12}$ / $\sqrt{3}$) (en mètres)
+1. Écrire $L_1$ sous la forme a$\sqrt{3}$ où a est un nombre entier relatif.
+2. Calculer la valeur exacte du nombre entier $L_2$.
 
 ---
 
@@ -105,7 +105,7 @@ Deux câbles de haubanage ont des longueurs respectives :
 | :--- | :--- | :--- | :--- |
 | **Calcul littéral** | Écrire (a + b)² = a² + b² | Oubli systématique du double produit 2ab | Toujours écrire : (a + b)² = a² + **2ab** + b² avec des parenthèses de contrôle. |
 | **Calcul littéral** | Signe moins devant parenthèses : -(x - 3)² = -x² - 6x + 9 | Erreur de distribution du signe moins | Développer d'abord l'intérieur entre crochets : -[x² - 6x + 9] = **-x² + 6x - 9**. |
-| **Radicaux** | Écrire √(a + b) = √a + √b | Confusion avec la multiplication | Seules les règles sur le produit et quotient sont valables : √(a×b) = √a × √b. |
+| **Radicaux** | Écrire $\sqrt{a + b}$ = $\sqrt{a}$ + $\sqrt{b}$ | Confusion avec la multiplication | Seules les règles sur le produit et quotient sont valables : $\sqrt{a×b}$ = $\sqrt{a}$ × $\sqrt{b}$. |
 | **Trigonométrie** | Inversion cosinus et sinus | Mauvaise mémorisation des côtés adjacent/opposé | Se repérer à l'angle droit et mémoriser l'acronyme **CAH - SOH - TOA**. |
 | **Angles cercle** | Confondre angle au centre et angle inscrit | Non-identification du sommet (centre O ou point du cercle) | Si sommet = centre O => angle au centre. Si sommet sur le cercle => angle inscrit (moitié de l'angle au centre). |
 
@@ -115,8 +115,8 @@ Deux câbles de haubanage ont des longueurs respectives :
 
 #### Atelier 1 : Entraînement ciblé sur les radicaux et identités
 1. Simplifier au maximum :
-   - A = √28 + √63 - 2√112
-   - B = (3 + 2√5)² - (3 - 2√5)²
+   - A = $\sqrt{28}$ + $\sqrt{63}$ - 2$\sqrt{112}$
+   - B = (3 + 2$\sqrt{5}$)² - (3 - 2$\sqrt{5}$)²
 2. Factoriser complètement :
    - F1(x) = (5x - 1)² - 64
    - F2(x) = 25x² - 30x + 9
@@ -124,8 +124,8 @@ Deux câbles de haubanage ont des longueurs respectives :
 #### Atelier 2 : Consolidation de la géométrie du triangle rectangle et du cercle
 1. Soit un triangle MNP rectangle en N avec MN = 9 cm et MP = 15 cm.
    Calculer NP, cos(NMP) et mes(NMP) à 1° près.
-2. Soit un cercle de centre O. L'angle au centre BÔC mesure 130°.
-   Calculer la mesure de l'angle inscrit BÂC interceptant le même arc BC.
+2. Soit un cercle de centre O. L'angle au centre $\widehat{BOC}$ mesure 130°.
+   Calculer la mesure de l'angle inscrit $\widehat{BAC}$ interceptant le même arc BC.
 
 ---
 
@@ -137,8 +137,8 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
 1. Le point A est situé à 20 m du sol et le point B à 35 m. La distance horizontale entre les deux pieds des tours est de 20 m.
    Modéliser la passerelle par l'hypoténuse d'un triangle rectangle et calculer sa longueur exacte.
 2. Pour sécuriser l'installation contre le vent, un système d'ancrage en acier nécessite des tiges de longueurs :
-   T = 4√12 - √27 + √300.
-   Exprimer T sous la forme k√3 où k est un entier relatif.
+   T = 4$\sqrt{12}$ - $\sqrt{27}$ + $\sqrt{300}$.
+   Exprimer T sous la forme k$\sqrt{3}$ où k est un entier relatif.
 3. La tension maximale admissible de l'ancrage est donnée par P(x) = 16x² - 81.
    a. Factoriser P(x).
    b. Pour quelle valeur de x la tension P(x) est-elle nulle ?
@@ -157,10 +157,10 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
 ### Volet A : Statistiques et probabilités
 1. Tableau complété :
    - Fréquences :
-     - [1 ; 3[ : (50/200) × 100 = 25 % ; Angle : 0,25 × 360° = 90°
-     - [3 ; 5[ : (80/200) × 100 = 40 % ; Angle : 0,40 × 360° = 144°
-     - [5 ; 7[ : (46/200) × 100 = 23 % ; Angle : 0,23 × 360° = 82,8°
-     - [7 ; 9[ : (24/200) × 100 = 12 % ; Angle : 0,12 × 360° = 43,2°
+     - [1 ; 3[ : ($\dfrac{50}{200}$) × 100 = 25 % ; Angle : 0,25 × 360° = 90°
+     - [3 ; 5[ : ($\dfrac{80}{200}$) × 100 = 40 % ; Angle : 0,40 × 360° = 144°
+     - [5 ; 7[ : ($\dfrac{46}{200}$) × 100 = 23 % ; Angle : 0,23 × 360° = 82,8°
+     - [7 ; 9[ : ($\dfrac{24}{200}$) × 100 = 12 % ; Angle : 0,12 × 360° = 43,2°
    - Effectifs cumulés croissants (ECC) :
      - Pour [1 ; 3[ : 50
      - Pour [3 ; 5[ : 50 + 80 = 130
@@ -168,16 +168,16 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
      - Pour [7 ; 9[ : 176 + 24 = 200
 2. Les touristes ayant séjourné moins de 5 jours correspondent aux classes [1 ; 3[ et [3 ; 5[, soit un effectif de 130 touristes, soit 25 % + 40 % = **65 %**.
 3. Les touristes ayant séjourné au moins 7 jours correspondent à la dernière classe (24 touristes).
-   La probabilité est P = 24 / 200 = 12 / 100 = **0,12** (soit 3/25).
+   La probabilité est P = $\dfrac{24}{200}$ = $\dfrac{12}{100}$ = **0,12** (soit $\dfrac{3}{25}$).
 
 ### Volet B : Géométrie et calcul littéral
 1. Le triangle ABC est rectangle en B. D'après le théorème de Pythagore :
    AC² = AB² + BC² = 12² + 5² = 144 + 25 = 169.
-   Donc AC = √169 = **13 m**.
+   Donc AC = $\sqrt{169}$ = **13 m**.
 2. Rapports trigonométriques :
-   - cos(BÂC) = AB / AC = 12 / 13 ≈ 0,923.
-   - sin(BÂC) = BC / AC = 5 / 13 ≈ 0,385.
-   - Mesure de l'angle : BÂC = arcsin(5/13) ≈ **23°**.
+   - cos($\widehat{BAC}$) = $\dfrac{AB}{AC}$ = $\dfrac{12}{13}$ ≈ 0,923.
+   - sin($\widehat{BAC}$) = $\dfrac{BC}{AC}$ = $\dfrac{5}{13}$ ≈ 0,385.
+   - Mesure de l'angle : $\widehat{BAC}$ = arcsin($\dfrac{5}{13}$) ≈ **23°**.
 3. Étude algébrique de S(x) :
    a. Développement :  
       S(x) = (9x² + 24x + 16) - (x² - 4x + 4) = 9x² + 24x + 16 - x² + 4x - 4 = **8x² + 28x + 12**.
@@ -187,8 +187,8 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
       S(2) = 4(2 + 3)(2(2) + 1) = 4 × 5 × 5 = **100 m²**.
 
 ### Volet C : Radicaux
-1. L1 = 3√(16 × 3) - 2√(25 × 3) + √(36 × 3) = 3(4√3) - 2(5√3) + 6√3 = 12√3 - 10√3 + 6√3 = **8√3 m**.
-2. L2 = √(32 × 2) - √(12 / 3) = √64 - √4 = 8 - 2 = **6 m**.
+1. $L_1$ = 3$\sqrt{16 × 3}$ - 2$\sqrt{25 × 3}$ + $\sqrt{36 × 3}$ = 3(4$\sqrt{3}$) - 2(5$\sqrt{3}$) + 6$\sqrt{3}$ = 12$\sqrt{3}$ - 10$\sqrt{3}$ + 6$\sqrt{3}$ = **8$\sqrt{3}$ m**.
+2. $L_2$ = $\sqrt{32 × 2}$ - $\sqrt{\dfrac{12}{3}}$ = $\sqrt{64}$ - $\sqrt{4}$ = 8 - 2 = **6 m**.
 
 ---
 
@@ -231,7 +231,7 @@ B. 0,6
 C. 1,66  
 D. 0,36  
 *Réponse correcte :* B  
-*Explication :* cos(α) = Côté adjacent / Hypoténuse = 6 / 10 = 0,6.
+*Explication :* cos(α) = Côté adjacent / Hypoténuse = $\dfrac{6}{10}$ = 0,6.
 
 **Question 3 :** Si un angle au centre mesure 70°, que mesure l'angle inscrit qui intercepte le même arc ?  
 A. 140°  
@@ -241,21 +241,21 @@ D. 20°
 *Réponse correcte :* B  
 *Explication :* L'angle inscrit mesure la moitié de l'angle au centre : 70° / 2 = 35°.
 
-**Question 4 :** Que vaut l'expression √72 simplifiée au maximum ?  
-A. 8√3  
-B. 6√2  
-C. 3√8  
-D. 2√18  
+**Question 4 :** Que vaut l'expression $\sqrt{72}$ simplifiée au maximum ?  
+A. 8$\sqrt{3}$  
+B. 6$\sqrt{2}$  
+C. 3$\sqrt{8}$  
+D. 2$\sqrt{18}$  
 *Réponse correcte :* B  
-*Explication :* √72 = √(36 × 2) = √36 × √2 = 6√2.
+*Explication :* $\sqrt{72}$ = $\sqrt{36 × 2}$ = $\sqrt{36}$ × $\sqrt{2}$ = 6$\sqrt{2}$.
 
 **Question 5 :** On lance un dé équilibré à 6 faces numérotées de 1 à 6. Quelle est la probabilité d'obtenir un nombre premier (2, 3 ou 5) ?  
-A. 1/6  
-B. 1/3  
-C. 1/2  
-D. 2/3  
+A. $\dfrac{1}{6}$  
+B. $\dfrac{1}{3}$  
+C. $\dfrac{1}{2}$  
+D. $\dfrac{2}{3}$  
 *Réponse correcte :* C  
-*Explication :* Il y a 3 issues favorables (2, 3, 5) sur 6 issues possibles, donc P = 3/6 = 1/2.
+*Explication :* Il y a 3 issues favorables (2, 3, 5) sur 6 issues possibles, donc P = $\dfrac{3}{6}$ = $\dfrac{1}{2}$.
 
 **Question 6 :** Dans une série statistique de 50 valeurs, la fréquence d'une modalité est 0,28. Quel est son effectif ?  
 A. 14  

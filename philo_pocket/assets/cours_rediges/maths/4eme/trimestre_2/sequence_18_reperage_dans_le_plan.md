@@ -109,8 +109,8 @@ Les coordonnées du point I sont les moyennes arithmétiques des coordonnées de
 
 #### Exemple guidé pas à pas :
 Soient les points A(-3 ; 5) et B(7 ; -1). Calculer les coordonnées du milieu I de [AB].
-- x_I = (-3 + 7) / 2 = 4 / 2 = **2**
-- y_I = (5 + (-1)) / 2 = (5 - 1) / 2 = 4 / 2 = **2**
+- x_I = (-3 + 7) / 2 = $\dfrac{4}{2}$ = **2**
+- y_I = (5 + (-1)) / 2 = (5 - 1) / 2 = $\dfrac{4}{2}$ = **2**
 - Les coordonnées du milieu sont **I(2 ; 2)**.
 
 ---
@@ -207,7 +207,7 @@ La marine marchande gabonaise sécurise le chenal d'accès pétrolier de Port-Ge
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
 1. Diagonale [KM] : x_I = (-2 + 5) / 2 = **1,5** ; y_I = (1 + 1) / 2 = **1** => **I(1,5 ; 1)**. (0,75 pt)
-2. Diagonale [LN] : x_J = (3 + 0) / 2 = **1,5** ; y_J = (4 + (-2)) / 2 = 2 / 2 = **1** => **J(1,5 ; 1)**. (0,75 pt)
+2. Diagonale [LN] : x_J = (3 + 0) / 2 = **1,5** ; y_J = (4 + (-2)) / 2 = $\dfrac{2}{2}$ = **1** => **J(1,5 ; 1)**. (0,75 pt)
 3. Les coordonnées de I et J sont identiques, donc les diagonales [KM] et [LN] ont le même milieu commun.  
    Conclusion : **KLMN est un parallélogramme**. (1 pt)
 
@@ -225,8 +225,8 @@ La marine marchande gabonaise sécurise le chenal d'accès pétrolier de Port-Ge
    - Distance horizontale au phare : |-2| = 2 unités × 2 km = **4 km vers l'Ouest**. (0,5 pt)  
    - Distance verticale au phare : 4 unités × 2 km = **8 km vers le Nord**. (0,5 pt)
 2. a) Milieu M de [PB] :  
-   x_M = (6 + (-2)) / 2 = 4 / 2 = **2**  
-   y_M = (8 + 4) / 2 = 12 / 2 = **6**  
+   x_M = (6 + (-2)) / 2 = $\dfrac{4}{2}$ = **2**  
+   y_M = (8 + 4) / 2 = $\dfrac{12}{2}$ = **6**  
    Donc **M(2 ; 6)**. (1 pt)  
    b) L'abscisse de M est 2 unités. La distance à l'axe vertical est 2 × 2 km = **4 kilomètres**. (0,5 pt)
 3. OPBR est un parallélogramme, donc ses diagonales [OB] et [PR] ont le même milieu.  
@@ -287,7 +287,7 @@ Si A(2 ; 6) et B(6 ; 10), quelles sont les coordonnées du milieu I de [AB] ?
 - C) I(2 ; 2)
 - D) I(3 ; 5)
 *Réponse correcte :* **A**  
-*Explication :* x_I = (2 + 6) / 2 = 8 / 2 = 4, et y_I = (6 + 10) / 2 = 16 / 2 = 8. Donc I(4 ; 8).
+*Explication :* x_I = (2 + 6) / 2 = $\dfrac{8}{2}$ = 4, et y_I = (6 + 10) / 2 = $\dfrac{16}{2}$ = 8. Donc I(4 ; 8).
 
 ### Question 6
 Si les diagonales [AC] et [BD] d'un quadrilatère ont le même milieu dans un repère, que peut-on affirmer avec certitude ?
@@ -314,7 +314,7 @@ Si un segment relie A(-5 ; 2) et B(5 ; -2), quel est son milieu ?
 - C) (-10 ; 4)
 - D) (1 ; 1)
 *Réponse correcte :* **B**  
-*Explication :* x_I = (-5 + 5) / 2 = 0 / 2 = 0, et y_I = (2 + (-2)) / 2 = 0 / 2 = 0. Le milieu est l'origine O(0 ; 0).
+*Explication :* x_I = (-5 + 5) / 2 = $\dfrac{0}{2}$ = 0, et y_I = (2 + (-2)) / 2 = $\dfrac{0}{2}$ = 0. Le milieu est l'origine O(0 ; 0).
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

@@ -41,12 +41,12 @@ Un **cône de révolution** est un solide engendré par la rotation d'un triangl
 #### 2. Relation fondamentale de la génératrice (Théorème de Pythagore)
 Dans le cône de révolution, le triangle SOA est rectangle en O. D'après le théorème de Pythagore :
 **SA² = SO² + OA²**  c'est-à-dire :
-**g² = h² + r²**  d'où  **g = √(h² + r²)**
+**g² = h² + r²**  d'où  **g = $\sqrt{h^{2} + r^{2}}$**
 
 *Exemple de l'artisan de Mont-Bouët :*
 r = 12 cm et h = 16 cm.
 g² = 16² + 12² = 256 + 144 = 400.
-g = √400 = 20 cm.
+g = $\sqrt{400}$ = 20 cm.
 La génératrice mesure exactement 20 cm.
 
 ---
@@ -65,11 +65,11 @@ Comme cette longueur vaut 2 × π × r :
 En simplifiant par 2 × π :
 (α / 360°) × g = r.
 D'où la formule fondamentale :
-**α = (r / g) × 360°**
+**α = ($\dfrac{r}{g}$) × 360°**
 
 *Application numérique :*
 r = 12 cm et g = 20 cm.
-α = (12 / 20) × 360° = 0,6 × 360° = 216°.
+α = ($\dfrac{12}{20}$) × 360° = 0,6 × 360° = 216°.
 Le patron de la surface latérale est un secteur angulaire de 216° découpé dans un disque de rayon 20 cm.
 
 ---
@@ -86,8 +86,8 @@ Chaque équation peut être transformée en une équation réduite de droite du 
 
 #### Règle de résolution graphique
 1. On trace les deux droites (D1) et (D2) dans un même repère orthonormé en déterminant au moins deux points distincts pour chaque droite.
-2. Si les droites (D1) et (D2) ont des pentes (coefficients directeurs) différentes, elles sont sécantes en un unique point I(x0 ; y0).
-3. Les coordonnées (x0 ; y0) du point d'intersection sont la solution graphique du système : **S = {(x0 ; y0)}**.
+2. Si les droites (D1) et (D2) ont des pentes (coefficients directeurs) différentes, elles sont sécantes en un unique point I($x_0$ ; $y_0$).
+3. Les coordonnées ($x_0$ ; $y_0$) du point d'intersection sont la solution graphique du système : **S = {($x_0$ ; $y_0$)}**.
 4. Si les droites sont strictement parallèles, il n'y a pas d'intersection : S = ∅.
 5. Si les droites sont confondues, il y a une infinité de solutions.
 
@@ -123,7 +123,7 @@ Déterminer par le calcul les coordonnées du point d'intersection des deux droi
 #### Exercice 2.1
 Un cône de révolution a une génératrice de 15 cm et son patron latéral est un demi-disque (angle α = 180°).
 1. Déterminer le rayon r de sa base.
-2. Calculer la hauteur exacte h de ce cône (sous la forme a√b avec a et b entiers).
+2. Calculer la hauteur exacte h de ce cône (sous la forme a$\sqrt{b}$ avec a et b entiers).
 3. Donner la valeur arrondie de h au millimètre près.
 
 #### Exercice 2.2 : Résolution graphique
@@ -156,8 +156,8 @@ Pour abriter les visiteurs du parc de la Mondah (nord de Libreville), l'Agence N
 ### Solution 1.1
 1. Dans le triangle rectangle formé par la hauteur, le rayon et la génératrice :
    g² = r² + h² = 3² + 4² = 9 + 16 = 25.
-   **g = √25 = 5 cm**.
-2. α = (r / g) × 360° = (3 / 5) × 360° = 0,6 × 360° = **216°**.
+   **g = $\sqrt{25}$ = 5 cm**.
+2. α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{5}$) × 360° = 0,6 × 360° = **216°**.
 
 ### Solution 1.2
 À l'intersection des deux droites :
@@ -168,14 +168,14 @@ Puis y = 2(2) - 1 = 4 - 1 = 3.
 Le point d'intersection est **I(2 ; 3)**.
 
 ### Solution 2.1
-1. On sait que α = (r / g) × 360°.
-   180° = (r / 15) × 360°
-   180 / 360 = r / 15  =>  1/2 = r / 15  =>  **r = 15 / 2 = 7,5 cm**.
+1. On sait que α = ($\dfrac{r}{g}$) × 360°.
+   180° = ($\dfrac{r}{15}$) × 360°
+   $\dfrac{180}{360}$ = $\dfrac{r}{15}$  =>  $\dfrac{1}{2}$ = $\dfrac{r}{15}$  =>  **r = $\dfrac{15}{2}$ = 7,5 cm**.
 2. D'après le théorème de Pythagore dans le cône :
    g² = h² + r²  =>  h² = g² - r²
-   h² = 15² - (7,5)² = 225 - 56,25 = 168,75 = 675 / 4.
-   h = √(675) / 2 = √(225 × 3) / 2 = **(15√3) / 2 cm**.
-3. Comme √3 ≈ 1,732 :
+   h² = 15² - (7,5)² = 225 - 56,25 = 168,75 = $\dfrac{675}{4}$.
+   h = $\sqrt{675}$ / 2 = $\sqrt{225 × 3}$ / 2 = **(15$\sqrt{3}$) / 2 cm**.
+3. Comme $\sqrt{3}$ ≈ 1,732 :
    h ≈ (15 × 1,732) / 2 ≈ 12,99 cm ≈ **13,0 cm** (soit 130 mm).
 
 ### Solution 2.2
@@ -188,15 +188,15 @@ Le point d'intersection est **I(2 ; 3)**.
 3. Graphiquement, les deux droites se croisent au point I de coordonnées **(2 ; 1)**.
 4. Calcul de vérification :
    2x - 3 = -0,5x + 2
-   2,5x = 5  =>  x = 5 / 2,5 = 2.
+   2,5x = 5  =>  x = $\dfrac{5}{2}$,5 = 2.
    y = 2(2) - 3 = 1.
    Le couple solution est bien **S = {(2 ; 1)}**.
 
 ### Solution 3.1
 1. r = 3 m et h = 2,25 m.
    g² = r² + h² = 3² + (2,25)² = 9 + 5,0625 = 14,0625.
-   **g = √14,0625 = 3,75 mètres** (exactement 3 m et 75 cm).
-2. α = (r / g) × 360° = (3 / 3,75) × 360° = 0,8 × 360° = **288°**.
+   **g = $\sqrt{14{,}0625}$ = 3,75 mètres** (exactement 3 m et 75 cm).
+2. α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{3}$,75) × 360° = 0,8 × 360° = **288°**.
 3. Aire latérale :
    A_lat = π × r × g = 3,1416 × 3 × 3,75 = **35,343 m²** (environ 35,34 m²).
 4. a) Nombre de bardeaux de base :
@@ -223,12 +223,12 @@ Dans un cône de révolution de rayon r, de hauteur h et de génératrice g, que
 
 **Question 2 :**  
 Quelle est la formule donnant l'angle α (en degrés) du secteur de disque formant le patron de la surface latérale d'un cône ?  
-- A) α = (g / r) × 360°  
-- B) α = (r / h) × 180°  
-- C) α = (r / g) × 360°  
-- D) α = (h / g) × 360°  
+- A) α = ($\dfrac{g}{r}$) × 360°  
+- B) α = ($\dfrac{r}{h}$) × 180°  
+- C) α = ($\dfrac{r}{g}$) × 360°  
+- D) α = ($\dfrac{h}{g}$) × 360°  
 *Réponse correcte :* C  
-*Explication :* La longueur de l'arc du secteur latéral (α/360°) × 2πg doit égaler le périmètre de la base circulaire 2πr. En simplifiant, on obtient α = (r / g) × 360°.
+*Explication :* La longueur de l'arc du secteur latéral (α/360°) × 2πg doit égaler le périmètre de la base circulaire 2πr. En simplifiant, on obtient α = ($\dfrac{r}{g}$) × 360°.
 
 **Question 3 :**  
 Si le rayon d'un cône est r = 5 cm et sa génératrice g = 10 cm, quel est l'angle du secteur de son patron latéral ?  
@@ -237,7 +237,7 @@ Si le rayon d'un cône est r = 5 cm et sa génératrice g = 10 cm, quel est l'an
 - C) 180°  
 - D) 240°  
 *Réponse correcte :* C  
-*Explication :* α = (5 / 10) × 360° = 0,5 × 360° = 180°. La surface latérale se déploie exactement en un demi-disque.
+*Explication :* α = ($\dfrac{5}{10}$) × 360° = 0,5 × 360° = 180°. La surface latérale se déploie exactement en un demi-disque.
 
 **Question 4 :**  
 Graphiquement, la solution d'un système de deux équations du premier degré à deux inconnues correspond à :  
@@ -262,18 +262,18 @@ Un cône de révolution a pour rayon r = 8 cm et pour génératrice g = 17 cm. Q
 - A) 9 cm  
 - B) 15 cm  
 - C) 25 cm  
-- D) √353 cm  
+- D) $\sqrt{353}$ cm  
 *Réponse correcte :* B  
-*Explication :* h² = g² - r² = 17² - 8² = 289 - 64 = 225. Donc h = √225 = 15 cm.
+*Explication :* h² = g² - r² = 17² - 8² = 289 - 64 = 225. Donc h = $\sqrt{225}$ = 15 cm.
 
 **Question 7 :**  
 L'aire latérale d'un cône de révolution de rayon de base r et de génératrice g est donnée par la formule :  
 - A) A = 2 × π × r × h  
 - B) A = π × r² × h  
 - C) A = π × r × g  
-- D) A = (1/3) × π × r²  
+- D) A = ($\dfrac{1}{3}$) × π × r²  
 *Réponse correcte :* C  
-*Explication :* L'aire latérale d'un cône vaut l'aire du secteur circulaire de rayon g et d'angle α, soit (α/360°) × π × g². Comme α/360° = r/g, on a A = (r/g) × π × g² = π × r × g.
+*Explication :* L'aire latérale d'un cône vaut l'aire du secteur circulaire de rayon g et d'angle α, soit (α/360°) × π × g². Comme α/360° = $\dfrac{r}{g}$, on a A = ($\dfrac{r}{g}$) × π × g² = π × r × g.
 
 **Question 8 :**  
 Les droites (D1) : y = 3x - 4 et (D2) : y = -2x + 6 se coupent au point de coordonnées :  

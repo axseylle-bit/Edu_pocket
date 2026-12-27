@@ -53,11 +53,11 @@
 #### PARTIE A : ACTIVITÉS NUMÉRIQUES ET ALGÉBRIQUES (8 points)
 1. **Exercice 1 : Arithmétique et puissances (2,5 points)**  
    On donne les nombres A et B :  
-   A = (7/5) - (4/5) × (1/3)  
+   A = ($\dfrac{7}{5}$) - ($\dfrac{4}{5}$) × ($\dfrac{1}{3}$)  
    B = (3 × 10⁵ × 4 × 10^(-2)) / (6 × 10²)  
    a. Calculer A et donner le résultat sous forme d'une fraction irréductible.  
    b. Donner l'écriture décimale puis l'écriture scientifique de B.  
-   c. Calculer le PGCD de 540 et 360 par l'algorithme d'Euclide et simplifier la fraction 360 / 540.
+   c. Calculer le PGCD de 540 et 360 par l'algorithme d'Euclide et simplifier la fraction $\dfrac{360}{540}$.
 2. **Exercice 2 : Calcul littéral et inéquations (3 points)**  
    On considère l'expression algébrique : E(x) = (3x - 1)² - (2x + 5)(3x - 1).  
    a. Développer, réduire et ordonner E(x).  
@@ -82,7 +82,7 @@
    On donne : OA = 4 cm, OB = 6 cm, OD = 5 cm, AD = 4,8 cm et OC = 7,5 cm.  
    a. Démontrer que le triangle OAD est rectangle en D sachant que OA = 5 cm, OD = 4 cm et AD = 3 cm (cas particulier de contrôle).  
    b. En utilisant le théorème de Thalès, calculer la longueur exacte du segment [BC].  
-   c. Calculer cos(DÂO) dans le triangle OAD rectangle en D.
+   c. Calculer cos($\widehat{DAO}$) dans le triangle OAD rectangle en D.
 2. **Exercice 2 : Géométrie dans l'espace (Pyramide) (2,5 points)**  
    Un monument à l'entrée du port a la forme d'une pyramide régulière SABCD de sommet S et de base carrée ABCD de côté a = 6 m.  
    La hauteur de la pyramide est SO = 4 m.  
@@ -98,7 +98,7 @@ Pour l'extension du terminal minéralier d'**Owendo**, la direction technique in
 1. Le tapis roulant forme une rampe inclinée modélisée par un triangle rectangle ABC rectangle en B.  
    La longueur au sol est AB = 48 m et la hauteur de chargement au-dessus du quai est BC = 20 m.  
    a. Calculer la longueur exacte AC de la bande transporteuse.  
-   b. Calculer tan(BÂC). En déduire l'angle d'inclinaison de la rampe à 1° près.  
+   b. Calculer tan($\widehat{BAC}$). En déduire l'angle d'inclinaison de la rampe à 1° près.  
 2. Une poutre de renfort intermédiaire [MN] est fixée verticalement sous la rampe telle que (MN) soit parallèle à (BC). Le point M est situé sur [AB] à 36 m du point A.  
    Calculer la hauteur MN de cette poutre de soutien en utilisant le théorème de Thalès.  
 3. Le coût total d'installation de la rampe est modélisé par l'inéquation :  
@@ -132,24 +132,24 @@ Le terminal logistique d'Owendo stocke le manganèse sous deux hangars pyramidau
 
 ### PARTIE A : Activités numériques et algébriques
 1. 
-   a. A = 7/5 - (4/5)×(1/3) = 7/5 - 4/15 = 21/15 - 4/15 = **17/15**.  
-   b. B = (3 × 4 / 6) × (10⁵ × 10^(-2) / 10²) = (12/6) × (10³ / 10²) = 2 × 10¹ = 20.  
+   a. A = $\dfrac{7}{5}$ - ($\dfrac{4}{5}$)×($\dfrac{1}{3}$) = $\dfrac{7}{5}$ - $\dfrac{4}{15}$ = $\dfrac{21}{15}$ - $\dfrac{4}{15}$ = **$\dfrac{17}{15}$**.  
+   b. B = (3 × $\dfrac{4}{6}$) × (10⁵ × 10^(-2) / 10²) = ($\dfrac{12}{6}$) × (10³ / 10²) = 2 × 10¹ = 20.  
       Écriture décimale : **20**. Écriture scientifique : **2,0 × 10¹**.  
    c. Algorithme d'Euclide pour 540 et 360 :  
       540 = 360 × 1 + 180  
       360 = 180 × 2 + 0  
-      Le PGCD est 180. Fraction irréductible : 360 / 540 = (360 ÷ 180) / (540 ÷ 180) = **2/3**.
+      Le PGCD est 180. Fraction irréductible : $\dfrac{360}{540}$ = (360 ÷ 180) / (540 ÷ 180) = **$\dfrac{2}{3}$**.
 2. 
    a. E(x) = (9x² - 6x + 1) - (6x² - 2x + 15x - 5) = 9x² - 6x + 1 - (6x² + 13x - 5)  
       E(x) = 9x² - 6x + 1 - 6x² - 13x + 5 = **3x² - 19x + 6**.  
    b. Facteur commun (3x - 1) :  
       E(x) = (3x - 1)[(3x - 1) - (2x + 5)] = (3x - 1)(3x - 1 - 2x - 5) = **(3x - 1)(x - 6)**.  
-   c. (3x - 1)(x - 6) = 0 équivaut à 3x - 1 = 0 (x = 1/3) ou x - 6 = 0 (x = 6). S = **{1/3 ; 6}**.  
+   c. (3x - 1)(x - 6) = 0 équivaut à 3x - 1 = 0 (x = $\dfrac{1}{3}$) ou x - 6 = 0 (x = 6). S = **{$\dfrac{1}{3}$ ; 6}**.  
    d. -2x + 7 ≤ 15 => -2x ≤ 8 => division par -2 (inversion de sens !) => **x ≥ -4**.  
       Sur la droite graduée : crochet fermé en -4 orienté vers la droite (vers les solutions).
 3. 
-   a. Total = 12 + 10 + 8 = 30. P(Manganèse) = 10 / 30 = **1/3**.  
-   b. Événement contraire : P(Non-Bois) = 1 - P(Bois) = 1 - (12/30) = 18/30 = **3/5 = 0,6**.  
+   a. Total = 12 + 10 + 8 = 30. P(Manganèse) = $\dfrac{10}{30}$ = **$\dfrac{1}{3}$**.  
+   b. Événement contraire : P(Non-Bois) = 1 - P(Bois) = 1 - ($\dfrac{12}{30}$) = $\dfrac{18}{30}$ = **$\dfrac{3}{5}$ = 0,6**.  
    c. N = 11 valeurs ordonnées (impair). La médiane est la 6ème valeur : Médiane = **18 tonnes**.  
       Étendue = 25 - 14 = **11 tonnes**.
 
@@ -159,26 +159,26 @@ Le terminal logistique d'Owendo stocke le manganèse sous deux hangars pyramidau
       OD² + AD² = 4² + 3² = 16 + 9 = 25.  
       Comme OA² = OD² + AD², d'après la réciproque de Pythagore, OAD est rectangle en D.  
    b. Configuration papillon : (AD) // (BC).  
-      OA / OB = OD / OC = AD / BC => 4 / 6 = 4,8 / BC => BC = (6 × 4,8) / 4 = 28,8 / 4 = **7,2 cm**.  
-   c. cos(DÂO) = Côté adjacent / Hypoténuse = AD / OA = 3 / 5 = **0,6**.
+      $\dfrac{OA}{OB}$ = $\dfrac{OD}{OC}$ = $\dfrac{AD}{BC}$ => $\dfrac{4}{6}$ = 4,$\dfrac{8}{BC}$ => BC = (6 × 4,8) / 4 = 28,$\dfrac{8}{4}$ = **7,2 cm**.  
+   c. cos($\widehat{DAO}$) = Côté adjacent / Hypoténuse = $\dfrac{AD}{OA}$ = $\dfrac{3}{5}$ = **0,6**.
 2. 
    a. B = a² = 6² = **36 m²**.  
-   b. V = (1/3) × B × h = (1/3) × 36 × 4 = 12 × 4 = **48 m³**.  
-   c. O est le centre du carré et M est le milieu de [AB], donc OM = a / 2 = 6 / 2 = 3 m.  
+   b. V = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 36 × 4 = 12 × 4 = **48 m³**.  
+   c. O est le centre du carré et M est le milieu de [AB], donc OM = $\dfrac{a}{2}$ = $\dfrac{6}{2}$ = 3 m.  
       Le triangle SOM est rectangle en O. D'après Pythagore :  
-      SM² = SO² + OM² = 4² + 3² = 16 + 9 = 25. Donc SM = √25 = **5 m**.
+      SM² = SO² + OM² = 4² + 3² = 16 + 9 = 25. Donc SM = $\sqrt{25}$ = **5 m**.
 
 ### PARTIE C : Grand problème d'intégration
 1. 
    a. Triangle ABC rectangle en B : AC² = AB² + BC² = 48² + 20² = 2 304 + 400 = 2 704.  
-      AC = √2 704 = **52 m**.  
-   b. tan(BÂC) = BC / AB = 20 / 48 = 5 / 12 ≈ 0,4167.  
-      À la calculatrice : arctan(5/12) ≈ **23°**.
+      AC = $\sqrt{2}$ 704 = **52 m**.  
+   b. tan($\widehat{BAC}$) = $\dfrac{BC}{AB}$ = $\dfrac{20}{48}$ = $\dfrac{5}{12}$ ≈ 0,4167.  
+      À la calculatrice : arctan($\dfrac{5}{12}$) ≈ **23°**.
 2. M ∈ [AB], N ∈ [AC] et (MN) // (BC). D'après Thalès :  
-   AM / AB = MN / BC => 36 / 48 = MN / 20 => MN = (36 × 20) / 48 = 720 / 48 = **15 m**.
+   $\dfrac{AM}{AB}$ = $\dfrac{MN}{BC}$ => $\dfrac{36}{48}$ = $\dfrac{MN}{20}$ => MN = (36 × 20) / 48 = $\dfrac{720}{48}$ = **15 m**.
 3. 150 000x + 2 500 000 ≤ 10 000 000  
    150 000x ≤ 7 500 000  
-   x ≤ 7 500 000 / 150 000 = 750 / 15 = **50 journées**.  
+   x ≤ 7 500 $\dfrac{000}{150}$ 000 = $\dfrac{750}{15}$ = **50 journées**.  
    Le nombre maximal de journées de travail est de 50.
 
 ---
@@ -238,7 +238,7 @@ B. 12
 C. 20  
 D. 24  
 *Réponse correcte :* A  
-*Explication :* AM / AB = MN / BC => 4 / 10 = 6 / BC => BC = (10 × 6) / 4 = 60 / 4 = 15.
+*Explication :* $\dfrac{AM}{AB}$ = $\dfrac{MN}{BC}$ => $\dfrac{4}{10}$ = $\dfrac{6}{BC}$ => BC = (10 × 6) / 4 = $\dfrac{60}{4}$ = 15.
 
 **Question 5 :** Quel est le volume d'une pyramide dont la base carrée mesure 9 m² et la hauteur 4 m ?  
 A. 36 m³  
@@ -246,7 +246,7 @@ B. 12 m³
 C. 18 m³  
 D. 108 m³  
 *Réponse correcte :* B  
-*Explication :* V = (1/3) × B × h = (1/3) × 9 × 4 = 3 × 4 = 12 m³.
+*Explication :* V = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 9 × 4 = 3 × 4 = 12 m³.
 
 **Question 6 :** Si la probabilité d'un retard de train est de 0,15, quelle est la probabilité que le train soit à l'heure ?  
 A. 0,15  

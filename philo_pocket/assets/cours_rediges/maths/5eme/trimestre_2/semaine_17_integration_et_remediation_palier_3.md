@@ -59,7 +59,7 @@ Au terme du Palier 3, l'élève de 5ème doit être capable d'intégrer de mani�
   - Rectangle : 1 angle droit (90°), côté opposé = hypoténuse.
 
 #### Pilier 4 : Fractions (Égalité, Simplification, Comparaison)
-- **Règle fondamentale :** a/b = (a × k)/(b × k) et a/b = (a ÷ k)/(b ÷ k) avec k ≠ 0.
+- **Règle fondamentale :** $\dfrac{a}{b}$ = (a × k)/(b × k) et $\dfrac{a}{b}$ = (a ÷ k)/(b ÷ k) avec k ≠ 0.
 - **Fraction irréductible :** Plus de diviseur commun autre que 1.
 - **Comparaison :** Même dénominateur (comparer les numérateurs), ou même numérateur (ordre inverse des dénominateurs), ou réduction au même dénominateur commun.
 
@@ -73,8 +73,8 @@ Au terme du Palier 3, l'élève de 5ème doit être capable d'intégrer de mani�
 Comme 8 > 7, le compas ne se recoupera jamais ! Les deux arcs de cercle sont trop courts. La construction est **impossible**.
 
 #### Atelier Remédiation B : Simplification de fractions
-*Erreur fréquente :* Confondre diviseur et soustraction : « 15/25 = (15 - 5) / (25 - 5) = 10/20 ».  
-*Remédiation :* Insister sur le fait que la division préserve la part de gâteau, la soustraction détruit la proportion. Pour 15/25, on divise par 5 : 15/25 = (15 ÷ 5) / (25 ÷ 5) = 3/5.
+*Erreur fréquente :* Confondre diviseur et soustraction : « $\dfrac{15}{25}$ = (15 - 5) / (25 - 5) = 10/20 ».  
+*Remédiation :* Insister sur le fait que la division préserve la part de gâteau, la soustraction détruit la proportion. Pour $\dfrac{15}{25}$, on divise par 5 : $\dfrac{15}{25}$ = (15 ÷ 5) / (25 ÷ 5) = $\dfrac{3}{5}$.
 
 ---
 
@@ -112,10 +112,10 @@ Il veut confectionner le plus grand nombre possible de paniers identiques conten
 
 #### Étape 3 : Gestion de l'eau solaire (Fractions)
 La réserve d'eau de pluie du complexe est alimentée par une citerne de 1 800 litres. Pendant une journée d'excursion :
-- La cuisine utilise **2/9** du volume total de la citerne.
-- Les douches et sanitaires utilisent **5/18** du volume total de la citerne.
-- L'arrosage du potager biologique consomme **1/6** du volume total de la citerne.
-1. Réduire les fractions 2/9, 5/18 et 1/6 au même dénominateur 18.
+- La cuisine utilise **$\dfrac{2}{9}$** du volume total de la citerne.
+- Les douches et sanitaires utilisent **$\dfrac{5}{18}$** du volume total de la citerne.
+- L'arrosage du potager biologique consomme **$\dfrac{1}{6}$** du volume total de la citerne.
+1. Réduire les fractions $\dfrac{2}{9}$, $\dfrac{5}{18}$ et $\dfrac{1}{6}$ au même dénominateur 18.
 2. Ranger ces trois consommations par ordre croissant. Quelle activité a consommé le plus d'eau ?
 3. Calculer en litres le volume d'eau consommé par chaque poste.
 4. Calculer le volume d'eau restant dans la citerne à la fin de la journée. Exprimer ce volume restant sous la forme d'une fraction irréductible de la citerne totale.
@@ -143,11 +143,11 @@ c) Longueurs : 5 cm, 5 cm, 5 cm.
 d) Longueurs : 12 cm, 5 cm, 7 cm.  
 
 ### Exercice 3 : Simplification et Rangement de fractions
-1. Rendre irréductibles les fractions : 48/60 ; 63/105 ; 75/125.  
+1. Rendre irréductibles les fractions : $\dfrac{48}{60}$ ; $\dfrac{63}{105}$ ; $\dfrac{75}{125}$.  
 2. Comparer :  
-   a) 5/8 et 7/12 (en réduisant au dénominateur 24).  
+   a) $\dfrac{5}{8}$ et $\dfrac{7}{12}$ (en réduisant au dénominateur 24).  
    b) 13/11 et 9/10 (sans réduire au même dénominateur, en justifiant par rapport à 1).  
-   c) 8/15 et 8/21.  
+   c) $\dfrac{8}{15}$ et $\dfrac{8}{21}$.  
 
 ---
 
@@ -178,21 +178,21 @@ d) Longueurs : 12 cm, 5 cm, 7 cm.
 
 #### Étape 3 : Gestion de l'eau (7 points)
 1. **Réduction au même dénominateur 18 :**  
-   - Cuisine : 2/9 = (2 × 2) / (9 × 2) = **4/18**. (0,5 pt)  
-   - Douches et sanitaires : **5/18**. (0,5 pt)  
-   - Arrosage : 1/6 = (1 × 3) / (6 × 3) = **3/18**. (0,5 pt)  
+   - Cuisine : $\dfrac{2}{9}$ = (2 × 2) / (9 × 2) = **$\dfrac{4}{18}$**. (0,5 pt)  
+   - Douches et sanitaires : **$\dfrac{5}{18}$**. (0,5 pt)  
+   - Arrosage : $\dfrac{1}{6}$ = (1 × 3) / (6 × 3) = **$\dfrac{3}{18}$**. (0,5 pt)  
 2. **Comparaison et ordre croissant :**  
-   3/18 < 4/18 < 5/18, ce qui donne : **1/6 < 2/9 < 5/18**.  
-   L'activité qui consomme le plus d'eau est le poste **douches et sanitaires** (5/18). (1,5 pt)  
+   $\dfrac{3}{18}$ < $\dfrac{4}{18}$ < $\dfrac{5}{18}$, ce qui donne : **$\dfrac{1}{6}$ < $\dfrac{2}{9}$ < $\dfrac{5}{18}$**.  
+   L'activité qui consomme le plus d'eau est le poste **douches et sanitaires** ($\dfrac{5}{18}$). (1,5 pt)  
 3. **Calcul des volumes en litres (pour 1 800 L) :**  
-   - Cuisine : (1 800 × 4) ÷ 18 = **400 litres** (ou 1 800 × 2/9). (1 pt)  
+   - Cuisine : (1 800 × 4) ÷ 18 = **400 litres** (ou 1 800 × $\dfrac{2}{9}$). (1 pt)  
    - Douches : (1 800 × 5) ÷ 18 = **500 litres**. (1 pt)  
-   - Arrosage : (1 800 × 3) ÷ 18 = **300 litres** (ou 1 800 × 1/6). (1 pt)  
+   - Arrosage : (1 800 × 3) ÷ 18 = **300 litres** (ou 1 800 × $\dfrac{1}{6}$). (1 pt)  
 4. **Volume restant et fraction irréductible :**  
    - Volume total consommé : 400 + 500 + 300 = 1 200 litres.  
    - Volume restant : 1 800 - 1 200 = **600 litres**. (0,5 pt)  
-   - Fraction restante : 600 / 1 800 = (600 ÷ 600) / (1 800 ÷ 600) = **1/3**.  
-   Il reste exactement 1/3 de la citerne. (0,5 pt)  
+   - Fraction restante : $\dfrac{600}{1}$ 800 = (600 ÷ 600) / (1 800 ÷ 600) = **$\dfrac{1}{3}$**.  
+   Il reste exactement $\dfrac{1}{3}$ de la citerne. (0,5 pt)  
 
 ---
 
@@ -237,13 +237,13 @@ La décomposition en produit de facteurs premiers de 72 est :
 ---
 
 ### Question 4
-Quelle est la forme irréductible de la fraction 45/105 ?  
-- A) 9/21  
-- B) 15/35  
-- C) 3/7  
-- D) 5/11  
+Quelle est la forme irréductible de la fraction $\dfrac{45}{105}$ ?  
+- A) $\dfrac{9}{21}$  
+- B) $\dfrac{15}{35}$  
+- C) $\dfrac{3}{7}$  
+- D) $\dfrac{5}{11}$  
 > **Réponse : C**  
-> *Explication :* En divisant par 15 (qui est le PGCD de 45 et 105), on obtient 45 ÷ 15 = 3 et 105 ÷ 15 = 7, soit 3/7.
+> *Explication :* En divisant par 15 (qui est le PGCD de 45 et 105), on obtient 45 ÷ 15 = 3 et 105 ÷ 15 = 7, soit $\dfrac{3}{7}$.
 
 ---
 
@@ -259,13 +259,13 @@ Si le triangle ABC a pour symétrique le triangle A'B'C' par rapport à une droi
 ---
 
 ### Question 6
-Quelle fraction est la plus petite : 7/12 ou 7/15 ?  
-- A) 7/12  
-- B) 7/15  
+Quelle fraction est la plus petite : $\dfrac{7}{12}$ ou $\dfrac{7}{15}$ ?  
+- A) $\dfrac{7}{12}$  
+- B) $\dfrac{7}{15}$  
 - C) Elles sont égales  
 - D) Cela dépend de l'unité  
 > **Réponse : B**  
-> *Explication :* Avec un numérateur identique (7), la fraction qui a le plus grand dénominateur représente des parts plus petites : 15 > 12, donc 7/15 < 7/12.
+> *Explication :* Avec un numérateur identique (7), la fraction qui a le plus grand dénominateur représente des parts plus petites : 15 > 12, donc $\dfrac{7}{15}$ < $\dfrac{7}{12}$.
 
 ---
 

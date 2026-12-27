@@ -96,25 +96,25 @@ D'après le théorème de Pythagore :
 
 #### A. Définitions
 Soit (C) un cercle de centre O :
-- Un **angle au centre** est un angle dont le sommet est le **centre O** du cercle. Ses côtés coupent le cercle en deux points A et B. Il intercepte l'arc de cercle AB. (Exemple : angle AOB).
-- Un **angle inscrit** est un angle dont le sommet M est un point situé **sur le cercle**, et dont les côtés [MA] et [MB] coupent le cercle en A et B. Il intercepte l'arc de cercle AB. (Exemple : angle AMB).
+- Un **angle au centre** est un angle dont le sommet est le **centre O** du cercle. Ses côtés coupent le cercle en deux points A et B. Il intercepte l'arc de cercle AB. (Exemple : angle $\widehat{AOB}$).
+- Un **angle inscrit** est un angle dont le sommet M est un point situé **sur le cercle**, et dont les côtés [MA] et [MB] coupent le cercle en A et B. Il intercepte l'arc de cercle AB. (Exemple : angle $\widehat{AMB}$).
 
 #### B. Théorème de l'Angle au Centre
 **Théorème fondamental :**  
 Dans un cercle, la mesure d'un angle au centre est égale au **double** de la mesure de tout angle inscrit qui intercepte le même arc.  
-**angle AOB = 2 × angle AMB**  
+**angle $\widehat{AOB}$ = 2 × angle $\widehat{AMB}$**  
 ou de façon équivalente :  
-**angle AMB = angle AOB / 2**.
+**angle $\widehat{AMB}$ = angle $\widehat{AOB}$ / 2**.
 
 *Exemple pratique :*  
-Si l'angle au centre angle AOB mesure 80°, alors tout angle inscrit angle AMB interceptant le même arc mesure :  
-angle AMB = 80° / 2 = **40°**.
+Si l'angle au centre angle $\widehat{AOB}$ mesure 80°, alors tout angle inscrit angle $\widehat{AMB}$ interceptant le même arc mesure :  
+angle $\widehat{AMB}$ = 80° / 2 = **40°**.
 
 #### C. Deux angles inscrits interceptant le même arc
 **Corollaire :**  
 Deux angles inscrits qui interceptent le **même arc** de cercle ont la **même mesure**.  
 Si M et N sont deux points du cercle situés du même côté de la corde [AB] :  
-**angle AMB = angle ANB**.
+**angle $\widehat{AMB}$ = angle $\widehat{ANB}$**.
 
 ---
 
@@ -133,9 +133,9 @@ Si M et N sont deux points du cercle situés du même côté de la corde [AB] :
    c) d = 4,5 cm  
 2. Soit un cercle de centre O et de rayon 4 cm. Soit A un point de ce cercle et (T) la tangente en A à ce cercle.  
    Quelle est la nature du triangle OAM pour un point M situé sur (T) à 3 cm de A ? Calculer la distance OM.  
-3. Dans un cercle de centre O, un angle inscrit angle AMB intercepte un arc AB.  
-   a) Si angle AMB = 34°, calculer la mesure de l'angle au centre angle AOB.  
-   b) Si l'angle au centre angle AOB = 110°, calculer la mesure de l'angle inscrit angle AMB.  
+3. Dans un cercle de centre O, un angle inscrit angle $\widehat{AMB}$ intercepte un arc AB.  
+   a) Si angle $\widehat{AMB}$ = 34°, calculer la mesure de l'angle au centre angle $\widehat{AOB}$.  
+   b) Si l'angle au centre angle $\widehat{AOB}$ = 110°, calculer la mesure de l'angle inscrit angle $\widehat{AMB}$.  
 
 ### Niveau 2 : Entraînement & Consolidation (synthèse)
 4. Soit un cercle (C) de centre O et de rayon R = 5 cm. Soit M un point situé à l'extérieur du cercle tel que OM = 13 cm.  
@@ -144,7 +144,7 @@ Si M et N sont deux points du cercle situés du même côté de la corde [AB] :
    b) Calculer la longueur MT du segment de tangente.  
 5. Soit un triangle ABC inscrit dans un cercle de centre O tel que [BC] soit un diamètre du cercle.  
    a) Quel est l'angle au centre interceptant le diamètre [BC] ? Quelle est sa mesure ?  
-   b) En déduire la mesure de l'angle inscrit angle BAC. Quel théorème de 4ème retrouve-t-on ainsi ?  
+   b) En déduire la mesure de l'angle inscrit angle $\widehat{BAC}$. Quel théorème de 4ème retrouve-t-on ainsi ?  
 6. Démontrer que si une droite (D) est tangente en A à un cercle (C) et qu'une droite (D') est tangente en B au même cercle, avec [AB] étant un diamètre, alors les droites (D) et (D') sont parallèles.  
 
 ### Niveau 3 : Approfondissement & Contextualisation gabonaise
@@ -174,24 +174,24 @@ c) d = 4,5 cm < R => la droite est **sécante** au cercle (2 points d'intersecti
 (T) étant la tangente en A, la droite (T) est perpendiculaire au rayon [OA]. Le triangle OAM est donc **rectangle en A**. (1,5 pt)  
 D'après le théorème de Pythagore dans OAM :  
 OM² = OA² + AM² = 4² + 3² = 16 + 9 = 25  
-OM = √25 = **5 cm**. (1,5 pt)
+OM = $\sqrt{25}$ = **5 cm**. (1,5 pt)
 
 ### Exercice 3 (3 points)
 a) L'angle au centre vaut le double de l'angle inscrit :  
-   angle AOB = 2 × angle AMB = 2 × 34° = **68°**. (1,5 pt)  
+   angle $\widehat{AOB}$ = 2 × angle $\widehat{AMB}$ = 2 × 34° = **68°**. (1,5 pt)  
 b) L'angle inscrit vaut la moitié de l'angle au centre :  
-   angle AMB = angle AOB / 2 = 110° / 2 = **55°**. (1,5 pt)
+   angle $\widehat{AMB}$ = angle $\widehat{AOB}$ / 2 = 110° / 2 = **55°**. (1,5 pt)
 
 ### Exercice 4 (3 points)
 a) La droite (MT) étant tangente en T au cercle de centre O, elle est perpendiculaire au rayon [OT]. Donc le triangle OTM est **rectangle en T**. (1,5 pt)  
 b) D'après Pythagore dans OTM rectangle en T :  
    OM² = OT² + MT² => 13² = 5² + MT²  
    169 = 25 + MT² => MT² = 169 - 25 = 144  
-   MT = √144 = **12 cm**. (1,5 pt)
+   MT = $\sqrt{144}$ = **12 cm**. (1,5 pt)
 
 ### Exercice 5 (2 points)
-a) L'angle au centre associé au diamètre [BC] est l'angle plat angle BOC, qui mesure **180°**. (1 pt)  
-b) L'angle inscrit angle BAC vaut la moitié : 180° / 2 = **90°**. On retrouve le théorème : tout triangle inscrit dans un cercle dont un côté est un diamètre est rectangle ! (1 pt)
+a) L'angle au centre associé au diamètre [BC] est l'angle plat angle $\widehat{BOC}$, qui mesure **180°**. (1 pt)  
+b) L'angle inscrit angle $\widehat{BAC}$ vaut la moitié : 180° / 2 = **90°**. On retrouve le théorème : tout triangle inscrit dans un cercle dont un côté est un diamètre est rectangle ! (1 pt)
 
 ### Exercice 6 (2 points)
 (D) tangente en A => (D) ⊥ (AB).  
@@ -202,7 +202,7 @@ Deux droites perpendiculaires à une même troisième droite sont parallèles en
 a) La ligne de visée (PH) étant tangente au cercle en H, elle est perpendiculaire au rayon terrestre [OH]. Le triangle OPH est donc **rectangle en H**. (1 pt)  
 b) D'après Pythagore : OP² = OH² + PH² = R² + PH². (1 pt)  
 c) OP² = 6 400² + 32² = 40 960 000 + 1 024 = **40 961 024 km²**. (0,5 pt)  
-d) OP = √40 961 024 ≈ **6 400,0800 km**. (0,5 pt)  
+d) OP = $\sqrt{40}$ 961 024 ≈ **6 400,0800 km**. (0,5 pt)  
 e) Hauteur h = OP - R = 6 400,0800 - 6 400 = 0,0800 km.  
    Conversion en mètres : 0,0800 × 1 000 = **80 mètres**. (1 pt)
 
@@ -263,7 +263,7 @@ D. Une infinité
 *Réponse correcte :* C  
 *Explication :* Une droite sécante coupe le cercle en exactement deux points distincts (la distance d < R).
 
-**Question 7 :** Si [AB] est un diamètre d'un cercle et M un point quelconque de ce cercle (distinct de A et B), quelle est la mesure de l'angle angle AMB ?  
+**Question 7 :** Si [AB] est un diamètre d'un cercle et M un point quelconque de ce cercle (distinct de A et B), quelle est la mesure de l'angle angle $\widehat{AMB}$ ?  
 A. 60°  
 B. 90°  
 C. 45°  

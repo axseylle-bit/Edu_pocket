@@ -72,7 +72,7 @@ La vente totale lui a rapporté **180 000 FCFA**.
    - Équation totale : **12 000x + 24 000x = 180 000**.
 3. **Étape 3 : Résolution de l'équation**  
    36 000x = 180 000  
-   x = 180 000 / 36 000 = **5**.
+   x = 180 $\dfrac{000}{36}$ 000 = **5**.
 4. **Étape 4 : Vérification et conclusion**  
    - Vérification : 5 caisses d'oranges donnent 5 × 12 000 = 60 000 FCFA.  
      15 caisses de mandarines donnent 15 × 8 000 = 120 000 FCFA.  
@@ -110,10 +110,10 @@ Par conséquent :
 **V_tronc = V_total × (1 - k³)**.
 
 *Application numérique au bac de Moanda :*
-- Rapport k = c / C = 4 / 8 = **1/2 = 0,5**.
+- Rapport k = $\dfrac{c}{C}$ = $\dfrac{4}{8}$ = **$\dfrac{1}{2}$ = 0,5**.
 - Comme k = h_s / H = 0,5, la hauteur du sommet coupé est égale à la hauteur du tronc : h_s = 6 m, et la hauteur totale est H = 6 + 6 = 12 m.
-- Volume grande pyramide : V_total = (1/3) × 8² × 12 = (1/3) × 64 × 12 = 64 × 4 = **256 m³**.
-- Volume petite pyramide coupée : V_sommet = k³ × V_total = (1/2)³ × 256 = (1/8) × 256 = **32 m³**.
+- Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × 8² × 12 = ($\dfrac{1}{3}$) × 64 × 12 = 64 × 4 = **256 m³**.
+- Volume petite pyramide coupée : V_sommet = k³ × V_total = ($\dfrac{1}{2}$)³ × 256 = ($\dfrac{1}{8}$) × 256 = **32 m³**.
 - **Volume du tronc : V_tronc = 256 - 32 = 224 m³**.  
   En litres : 224 × 1 000 = **224 000 litres**.
 
@@ -171,9 +171,9 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
       4x + 12 = 52 => 4x = 40 => x = 10 cm.
       Conclusion : Largeur = **10 cm** et Longueur = **16 cm**.
 2. 
-   a. k = 1/2 = 0,5.  
-   b. V_total = (1/3) × 6² × 9 = (1/3) × 36 × 9 = 36 × 3 = **108 cm³**.  
-   c. V_sommet = (1/2)³ × 108 = (1/8) × 108 = 13,5 cm³.  
+   a. k = $\dfrac{1}{2}$ = 0,5.  
+   b. V_total = ($\dfrac{1}{3}$) × 6² × 9 = ($\dfrac{1}{3}$) × 36 × 9 = 36 × 3 = **108 cm³**.  
+   c. V_sommet = ($\dfrac{1}{2}$)³ × 108 = ($\dfrac{1}{8}$) × 108 = 13,5 cm³.  
       V_tronc = 108 - 13,5 = **94,5 cm³**.
 
 ### Niveau 2
@@ -184,23 +184,23 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
    Coût A < Coût B  
    40 000 + 1 500x < 25 000 + 2 000x  
    40 000 - 25 000 < 2 000x - 1 500x  
-   15 000 < 500x => x > 15 000 / 500 = **30**.  
+   15 000 < 500x => x > 15 $\dfrac{000}{500}$ = **30**.  
    Le Tarif A est strictement plus avantageux dès **31 cartons transportés**.
-2. k = c / C = 10 / 20 = 1/2.
+2. k = $\dfrac{c}{C}$ = $\dfrac{10}{20}$ = $\dfrac{1}{2}$.
    Hauteur sommet coupé h_s = 24 cm, hauteur totale H = 48 cm.
-   V_total = (1/3) × 20² × 48 = (1/3) × 400 × 48 = 400 × 16 = 6 400 cm³.
-   V_tronc = V_total × (1 - (1/2)³) = 6 400 × (7/8) = 800 × 7 = **5 600 cm³** = **5,6 litres**.
+   V_total = ($\dfrac{1}{3}$) × 20² × 48 = ($\dfrac{1}{3}$) × 400 × 48 = 400 × 16 = 6 400 cm³.
+   V_tronc = V_total × (1 - ($\dfrac{1}{2}$)³) = 6 400 × ($\dfrac{7}{8}$) = 800 × 7 = **5 600 cm³** = **5,6 litres**.
 
 ### Niveau 3
 1. Soit m le nombre de mois.
    Achat plus rentable que location équivaut à :  
    1 200 000 + 15 000m < 45 000m  
-   1 200 000 < 30 000m => m > 1 200 000 / 30 000 = **40 mois**.  
+   1 200 000 < 30 000m => m > 1 200 $\dfrac{000}{30}$ 000 = **40 mois**.  
    L'achat devient rentable à partir du 41ème mois (environ 3 ans et demi).
-2. k = 1,5 / 3 = 0,5 = 1/2.
+2. k = 1,$\dfrac{5}{3}$ = 0,5 = $\dfrac{1}{2}$.
    Hauteur totale H = 6 m.
-   V_total = (1/3) × 3² × 6 = (1/3) × 9 × 6 = 18 m³.
-   V_tronc = 18 × (1 - 1/8) = 18 × 7/8 = 126 / 8 = **15,75 m³**.  
+   V_total = ($\dfrac{1}{3}$) × 3² × 6 = ($\dfrac{1}{3}$) × 9 × 6 = 18 m³.
+   V_tronc = 18 × (1 - $\dfrac{1}{8}$) = 18 × $\dfrac{7}{8}$ = $\dfrac{126}{8}$ = **15,75 m³**.  
    En litres : 15,75 × 1 000 = **15 750 litres**.
 
 ---
@@ -244,13 +244,13 @@ D. n³ = 48
 *Réponse correcte :* B  
 *Explication :* Trois entiers consécutifs s'écrivent n, n+1 et n+2, leur somme est n + (n+1) + (n+2) = 48 (soit 3n + 3 = 48, n = 15).
 
-**Question 5 :** Si le rapport de réduction entre la petite et la grande base d'une pyramide est k = 1/2, que vaut le volume du sommet en fonction de V_total ?  
-A. (1/2) V_total  
-B. (1/4) V_total  
-C. (1/8) V_total  
-D. (1/16) V_total  
+**Question 5 :** Si le rapport de réduction entre la petite et la grande base d'une pyramide est k = $\dfrac{1}{2}$, que vaut le volume du sommet en fonction de V_total ?  
+A. ($\dfrac{1}{2}$) V_total  
+B. ($\dfrac{1}{4}$) V_total  
+C. ($\dfrac{1}{8}$) V_total  
+D. ($\dfrac{1}{16}$) V_total  
 *Réponse correcte :* C  
-*Explication :* Le volume du sommet coupé est multiplié par k³ = (1/2)³ = 1/8 du volume total.
+*Explication :* Le volume du sommet coupé est multiplié par k³ = ($\dfrac{1}{2}$)³ = $\dfrac{1}{8}$ du volume total.
 
 **Question 6 :** Quel est le nombre dont le triple augmenté de 5 est égal à 26 ?  
 A. 5  

@@ -249,10 +249,10 @@ Aire = (8 × 6) ÷ 2 = 48 ÷ 2 = **24 cm²**.
 
 #### Exercice 1 : Reconnaissance et vocabulaire
 Pour chaque triangle décrit, préciser sa nature exacte (rectangle, isocèle ou équilatéral) et justifier :
-1. Triangle T1 : ses côtés mesurent 8 cm, 8 cm et 8 cm.
-2. Triangle T2 : son angle en A mesure 90°, AB = 5 cm et AC = 12 cm.
-3. Triangle T3 : deux de ses côtés mesurent 9 cm et son troisième côté mesure 6 cm.
-4. Triangle T4 : ses trois angles mesurent chacun 60°.
+1. Triangle $T_1$ : ses côtés mesurent 8 cm, 8 cm et 8 cm.
+2. Triangle $T_2$ : son angle en A mesure 90°, AB = 5 cm et AC = 12 cm.
+3. Triangle $T_3$ : deux de ses côtés mesurent 9 cm et son troisième côté mesure 6 cm.
+4. Triangle $T_4$ : ses trois angles mesurent chacun 60°.
 
 #### Exercice 2 : Calcul direct d'aires et de périmètres
 1. Calculer le périmètre et l'aire d'un triangle ABC dont la base BC mesure 10 cm, la hauteur relative AH mesure 4 cm, et les côtés AB et AC mesurent respectivement 6 cm et 7 cm.
@@ -317,10 +317,10 @@ Pour protéger ce pignon des pluies équatoriales battantes, Monsieur Moussounda
 
 ### Corrigé Niveau 1
 * **Exercice 1 :**
-  1. T1 a trois côtés égaux (8 cm) : c'est un **triangle équilatéral**.
-  2. T2 a un angle droit en A (90°) : c'est un **triangle rectangle en A** (côtés de l'angle droit AB = 5 cm et AC = 12 cm).
-  3. T3 a deux côtés égaux (9 cm) : c'est un **triangle isocèle**.
-  4. T4 a trois angles égaux à 60° : c'est un **triangle équilatéral**.
+  1. $T_1$ a trois côtés égaux (8 cm) : c'est un **triangle équilatéral**.
+  2. $T_2$ a un angle droit en A (90°) : c'est un **triangle rectangle en A** (côtés de l'angle droit AB = 5 cm et AC = 12 cm).
+  3. $T_3$ a deux côtés égaux (9 cm) : c'est un **triangle isocèle**.
+  4. $T_4$ a trois angles égaux à 60° : c'est un **triangle équilatéral**.
 * **Exercice 2 :**
   1. Périmètre = AB + BC + AC = 6 + 10 + 7 = **23 cm**.  
      Aire = (Base × Hauteur) ÷ 2 = (10 × 4) ÷ 2 = 40 ÷ 2 = **20 cm²**.

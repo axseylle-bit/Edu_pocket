@@ -12,7 +12,7 @@
 ## 🎯 Compétence globale du 1er Trimestre
 À l'issue du 1er Trimestre de la classe de 5ème, l'élève doit maîtriser de façon coordonnée :
 1. **Les calculs sur les nombres décimaux relatifs :**
-   * Repérage et calcul de distance sur la droite graduée : Distance = xB - xA.
+   * Repérage et calcul de distance sur la droite graduée : Distance = $x_B$ - $x_A$.
    * Somme de deux nombres relatifs (même signe / signes contraires).
    * Soustraction de deux nombres relatifs (ajouter l'opposé : a - b = a + (-b)).
    * Produit de deux ou plusieurs facteurs relatifs (règle des signes, carrés (-a)² vs -a²).
@@ -155,7 +155,7 @@ Les trois sommets de cette zone triangulaire sont notés **A, B et C** :
    * Solde final = 1 025 000 - 430 000 = **+595 000 FCFA**.  
    * La société réalise un **bénéfice net de 595 000 FCFA**.  
 5. **Distance CR sur la droite graduée :**  
-   * xR = +10 et xC = -3,6. La plus grande abscisse est +10.  
+   * $x_R$ = +10 et $x_C$ = -3,6. La plus grande abscisse est +10.  
    * Distance CR = (+10) - (-3,6) = 10 + 3,6 = **13,6 unités**.  
    * En FCFA réels : 13,6 × 100 000 = 1 360 000 FCFA.
 

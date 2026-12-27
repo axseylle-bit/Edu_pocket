@@ -56,7 +56,7 @@ La conduite principale d'adduction suit une configuration géométrique modélis
 - Sur la ligne de refoulement nord, les regards de contrôle A et B sont situés à SA = 18 m et SB = 45 m.
 - Sur la ligne de refoulement est, les regards C et D sont situés à SC = 24 m et SD = 60 m.
 - Les points S, A, B sont alignés dans le même ordre que S, C, D.
-1. Calculer séparément les rapports SA / SB et SC / SD sous forme de fractions irréductibles.
+1. Calculer séparément les rapports $\dfrac{SA}{SB}$ et $\dfrac{SC}{SD}$ sous forme de fractions irréductibles.
 2. Démontrer que les conduites de dérivation (AC) et (BD) sont rigoureusement parallèles.
 3. Si la vanne de sécurité au regard E vérifie SE = 12 m sur [SA], la dérivation passant par E coupe [SC] en F avec SF = 15 m. Les conduites (EF) et (AC) sont-elles parallèles ? Justifier.
 
@@ -70,12 +70,12 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 4. En déduire le volume utile d'eau claire restante (le tronc de pyramide) en mètres cubes et en litres.
 
 #### Volet C : Tolérance physico-chimique et radicaux
-1. La teneur en sulfate x (en mg/L) doit appartenir à l'intervalle I = [150 ; 250] et la teneur en calcium y à l'intervalle J = [80 ; 180].
+1. La teneur en sulfate x (en $\dfrac{mg}{L}$) doit appartenir à l'intervalle I = [150 ; 250] et la teneur en calcium y à l'intervalle J = [80 ; 180].
    Déterminer I ∩ J et I ∪ J.
 2. Le débit instantané à la sortie de la pompe dépend de l'expression :
-   **D = 10 / (√3 - 1)** m³/h.
+   **D = 10 / ($\sqrt{3}$ - 1)** m³/h.
    Rendre rationnel le dénominateur de D et donner sa valeur exacte simplifiée.
-3. Sachant que 1,732 < √3 < 1,733, encadrer le débit D par deux décimaux d'amplitude 0,01.
+3. Sachant que 1,732 < $\sqrt{3}$ < 1,733, encadrer le débit D par deux décimaux d'amplitude 0,01.
 
 ---
 
@@ -85,7 +85,7 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 - **Critère C2 (Justesse mathématique et rigueur des calculs) :** 8 points  
   - Calculs numériques exacts, respect de la condition d'ordre dans Thalès, encadrement correct avec amplitude 0,01.
 - **Critère C3 (Qualité de la rédaction et communication) :** 4 points  
-  - Phrases de conclusion argumentées, présence des unités (m, m³, L, mg/L).
+  - Phrases de conclusion argumentées, présence des unités (m, m³, L, $\dfrac{mg}{L}$).
 
 ---
 
@@ -95,8 +95,8 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 
 | Domaine | Erreur typique observée | Cause de l'erreur | Règle de remédiation immédiate |
 | :--- | :--- | :--- | :--- |
-| **Thalès (Réciproque)** | Conclure au parallélisme sans vérifier l'ordre des points | Oubli de la condition géométrique d'alignement dans le même ordre | Toujours écrire : « Les points ..., ... et ..., ... sont alignés dans le même ordre, et comme rapport 1 = rapport 2, alors (d1) // (d2) ». |
-| **Radicaux conjugués** | Multiplier par (a + √b) seulement au numérateur ou oublier de changer le signe | Confusion avec la réduction au même dénominateur | Multiplier numérateur **ET** dénominateur par le conjugué exact (a - √b) pour former a² - b². |
+| **Thalès (Réciproque)** | Conclure au parallélisme sans vérifier l'ordre des points | Oubli de la condition géométrique d'alignement dans le même ordre | Toujours écrire : « Les points ..., ... et ..., ... sont alignés dans le même ordre, et comme rapport 1 = rapport 2, alors ($d_1$) // ($d_2$) ». |
+| **Radicaux conjugués** | Multiplier par (a + $\sqrt{b}$) seulement au numérateur ou oublier de changer le signe | Confusion avec la réduction au même dénominateur | Multiplier numérateur **ET** dénominateur par le conjugué exact (a - $\sqrt{b}$) pour former a² - b². |
 | **Réduction géométrique** | Multiplier le volume par k au lieu de k³ | Oubli des dimensions (longueur = 1D, aire = 2D, volume = 3D) | Retenir : Longueur × k ; Aire × **k²** ; Volume × **k³**. |
 | **Intervalles & Inégalités** | Multiplier par -1 sans inverser les bornes : si 2 ≤ x ≤ 5 alors -2 ≤ -x ≤ -5 | Incompréhension de l'ordre sur les négatifs | Multiplier par un négatif inverse les inégalités : **-5 ≤ -x ≤ -2**. |
 | **Valeur absolue** | Écrire |-8| = -8 ou |x - 3| = -2 a pour solution x = 1 | Oubli qu'une valeur absolue est toujours positive ou nulle | Une valeur absolue ne peut jamais être égale à un nombre strictement négatif (équation impossible). |
@@ -107,13 +107,13 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 
 #### Atelier 1 : Entraînement intensif sur les radicaux et fractions
 1. Rendre rationnels les dénominateurs :
-   A = 8 / (√5 + 1)  
-   B = (√3 + 2) / (√3 - 2)
+   A = 8 / ($\sqrt{5}$ + 1)  
+   B = ($\sqrt{3}$ + 2) / ($\sqrt{3}$ - 2)
 2. Résoudre dans R l'équation : |3x - 9| = 6.
 
 #### Atelier 2 : Consolidation de la géométrie de Thalès et des pyramides
 1. Soit un triangle ABC avec AB = 10 cm, AC = 15 cm. M est sur [AB] à 4 cm de A et N sur [AC] à 6 cm de A. Prouver que (MN) // (BC).
-2. Une pyramide de 500 cm³ subit une réduction d'échelle k = 1/5. Quel est le volume de la pyramide réduite ?
+2. Une pyramide de 500 cm³ subit une réduction d'échelle k = $\dfrac{1}{5}$. Quel est le volume de la pyramide réduite ?
 
 ---
 
@@ -122,14 +122,14 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 ### Énoncé complet du problème de synthèse
 Dans la province de l'Ogooué-Ivindo, un campement écotouristique installe une toiture d'observation panoramique et un circuit d'eau :
 1. Une tour d'observation a la forme d'une pyramide de base carrée de côté 8 m et de hauteur 12 m.
-   Une plate-forme intermédiaire de sécurité est installée à mi-hauteur (k = 1/2) parallèlement au sol.
+   Une plate-forme intermédiaire de sécurité est installée à mi-hauteur (k = $\dfrac{1}{2}$) parallèlement au sol.
    a. Calculer l'aire de la plate-forme intermédiaire.
    b. Calculer le volume de la partie supérieure de la tour située au-dessus de la plate-forme.
 2. Deux passerelles d'accès suspendues [MN] et [PQ] sont reliées à un mât central O :
    OM = 12 m, OP = 20 m, ON = 15 m et OQ = 25 m.
    Les points O, M, P et O, N, Q sont alignés dans cet ordre.
    Démontrer que les passerelles [MN] et [PQ] sont parallèles.
-3. Le débit d'alimentation de la cascade artificielle est D = 4 / (√5 - √3) m³/h.
+3. Le débit d'alimentation de la cascade artificielle est D = 4 / ($\sqrt{5}$ - $\sqrt{3}$) m³/h.
    Simplifier D en rendant rationnel son dénominateur.
 4. Le nombre de touristes x par groupe doit satisfaire : x ∈ [4 ; 12] et x ∈ [8 ; 18[.
    Déterminer l'intervalle correspondant au nombre de touristes permis.
@@ -140,20 +140,20 @@ Dans la province de l'Ogooué-Ivindo, un campement écotouristique installe une 
 
 ### Volet A : Géométrie du réseau
 1. 
-   - SA / SB = 18 / 45 = (18 ÷ 9) / (45 ÷ 9) = **2/5 = 0,4**.
-   - SC / SD = 24 / 60 = (24 ÷ 12) / (60 ÷ 12) = **2/5 = 0,4**.
-2. On constate que SA / SB = SC / SD.  
+   - $\dfrac{SA}{SB}$ = $\dfrac{18}{45}$ = (18 ÷ 9) / (45 ÷ 9) = **$\dfrac{2}{5}$ = 0,4**.
+   - $\dfrac{SC}{SD}$ = $\dfrac{24}{60}$ = (24 ÷ 12) / (60 ÷ 12) = **$\dfrac{2}{5}$ = 0,4**.
+2. On constate que $\dfrac{SA}{SB}$ = $\dfrac{SC}{SD}$.  
    De plus, les points S, A, B d'une part et S, C, D d'autre part sont alignés dans le même ordre.  
    D'après la réciproque du théorème de Thalès, les droites (AC) et (BD) sont rigoureusement parallèles.
-3. SE / SA = 12 / 18 = 2/3 ≈ 0,667.  
-   SF / SC = 15 / 24 = 5/8 = 0,625.  
-   Comme 2/3 ≠ 5/8, les rapports ne sont pas égaux. D'après la contraposée de Thalès, les droites (EF) et (AC) ne sont pas parallèles.
+3. $\dfrac{SE}{SA}$ = $\dfrac{12}{18}$ = $\dfrac{2}{3}$ ≈ 0,667.  
+   $\dfrac{SF}{SC}$ = $\dfrac{15}{24}$ = $\dfrac{5}{8}$ = 0,625.  
+   Comme $\dfrac{2}{3}$ ≠ $\dfrac{5}{8}$, les rapports ne sont pas égaux. D'après la contraposée de Thalès, les droites (EF) et (AC) ne sont pas parallèles.
 
 ### Volet B : Réservoir pyramidal
 1. Base = 6² = 36 m².  
-   V_total = (1/3) × 36 × 9 = 12 × 9 = **108 m³**.
-2. k = h / H = 3 / 9 = **1/3**.
-3. V_boues = k³ × V_total = (1/3)³ × 108 = (1/27) × 108 = **4 m³**.
+   V_total = ($\dfrac{1}{3}$) × 36 × 9 = 12 × 9 = **108 m³**.
+2. k = $\dfrac{h}{H}$ = $\dfrac{3}{9}$ = **$\dfrac{1}{3}$**.
+3. V_boues = k³ × V_total = ($\dfrac{1}{3}$)³ × 108 = ($\dfrac{1}{27}$) × 108 = **4 m³**.
 4. Volume d'eau claire (tronc) : V_eau = V_total - V_boues = 108 - 4 = **104 m³**.  
    En litres : 104 × 1 000 = **104 000 litres**.
 
@@ -161,10 +161,10 @@ Dans la province de l'Ogooué-Ivindo, un campement écotouristique installe une 
 1. I = [150 ; 250] et J = [80 ; 180].  
    - I ∩ J = **[150 ; 180]**.  
    - I ∪ J = **[80 ; 250]**.
-2. D = [10(√3 + 1)] / [(√3 - 1)(√3 + 1)] = [10(√3 + 1)] / (3 - 1) = [10(√3 + 1)] / 2 = **5(√3 + 1) = 5√3 + 5 m³/h**.
-3. 1,732 < √3 < 1,733  
-   5 × 1,732 < 5√3 < 5 × 1,733 => 8,66 < 5√3 < 8,665  
-   8,66 + 5 < 5√3 + 5 < 8,665 + 5 => **13,66 < D < 13,67 m³/h** (amplitude 0,01).
+2. D = [10($\sqrt{3}$ + 1)] / [($\sqrt{3}$ - 1)($\sqrt{3}$ + 1)] = [10($\sqrt{3}$ + 1)] / (3 - 1) = [10($\sqrt{3}$ + 1)] / 2 = **5($\sqrt{3}$ + 1) = 5$\sqrt{3}$ + 5 m³/h**.
+3. 1,732 < $\sqrt{3}$ < 1,733  
+   5 × 1,732 < 5$\sqrt{3}$ < 5 × 1,733 => 8,66 < 5$\sqrt{3}$ < 8,665  
+   8,66 + 5 < 5$\sqrt{3}$ + 5 < 8,665 + 5 => **13,66 < D < 13,67 m³/h** (amplitude 0,01).
 
 ---
 
@@ -193,13 +193,13 @@ Corrigés exhaustifs pas-à-pas rédigés selon les exigences académiques de l'
 
 ### 💡 Mini-Quiz interactif (8 questions QCM)
 
-**Question 1 :** Quelle est l'expression simplifiée de 10 / (√5 + √3) sans radical au dénominateur ?  
-A. 5(√5 - √3)  
-B. 10(√5 - √3)  
-C. 5(√5 + √3)  
+**Question 1 :** Quelle est l'expression simplifiée de 10 / ($\sqrt{5}$ + $\sqrt{3}$) sans radical au dénominateur ?  
+A. 5($\sqrt{5}$ - $\sqrt{3}$)  
+B. 10($\sqrt{5}$ - $\sqrt{3}$)  
+C. 5($\sqrt{5}$ + $\sqrt{3}$)  
 D. 2  
 *Réponse correcte :* A  
-*Explication :* En multipliant par le conjugué (√5 - √3), le dénominateur devient 5 - 3 = 2. Donc 10(√5 - √3) / 2 = 5(√5 - √3).
+*Explication :* En multipliant par le conjugué ($\sqrt{5}$ - $\sqrt{3}$), le dénominateur devient 5 - 3 = 2. Donc 10($\sqrt{5}$ - $\sqrt{3}$) / 2 = 5($\sqrt{5}$ - $\sqrt{3}$).
 
 **Question 2 :** Dans un agrandissement de rapport k = 3, par quel facteur est multiplié le volume d'une pyramide ?  
 A. 3  
@@ -209,7 +209,7 @@ D. 81
 *Réponse correcte :* C  
 *Explication :* Le volume est multiplié par k³ : 3³ = 27.
 
-**Question 3 :** Quelle condition indispensable garantit que (MN) // (BC) lorsque AM/AB = AN/AC ?  
+**Question 3 :** Quelle condition indispensable garantit que (MN) // (BC) lorsque $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ ?  
 A. Les points doivent être alignés dans le même ordre  
 B. Le triangle doit être rectangle  
 C. Les distances doivent être des nombres entiers  
@@ -241,13 +241,13 @@ D. [8 ; 12[
 *Réponse correcte :* B  
 *Explication :* Les éléments communs aux deux intervalles sont ceux compris entre 5 et 8 inclus : [5 ; 8].
 
-**Question 7 :** Une pyramide a un volume de 64 cm³. Si on effectue une réduction de rapport k = 1/2, quel est le volume de la petite pyramide ?  
+**Question 7 :** Une pyramide a un volume de 64 cm³. Si on effectue une réduction de rapport k = $\dfrac{1}{2}$, quel est le volume de la petite pyramide ?  
 A. 32 cm³  
 B. 16 cm³  
 C. 8 cm³  
 D. 4 cm³  
 *Réponse correcte :* C  
-*Explication :* V' = k³ × V = (1/2)³ × 64 = (1/8) × 64 = 8 cm³.
+*Explication :* V' = k³ × V = ($\dfrac{1}{2}$)³ × 64 = ($\dfrac{1}{8}$) × 64 = 8 cm³.
 
 **Question 8 :** L'équation |x + 5| = -3 admet :  
 A. Une solution unique x = -8  

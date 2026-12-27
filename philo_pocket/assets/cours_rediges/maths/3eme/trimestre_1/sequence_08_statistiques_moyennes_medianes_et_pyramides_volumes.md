@@ -21,7 +21,7 @@
 3. **Calculer et interpréter l'étendue** d'une série statistique (différence entre la valeur maximale et la valeur minimale).
 4. **Identifier les éléments caractéristiques d'une pyramide régulière** : sommet principal, base polygonale, faces latérales triangulaires isocèles, hauteur perpendiculaire à la base, apothème.
 5. **Construire le patron d'une pyramide régulière** à base carrée ou triangulaire (tétraèdre).
-6. **Calculer l'aire latérale et le volume d'une pyramide** à l'aide de la formule officielle : **V = (1/3) × Aire de la Base × Hauteur**.
+6. **Calculer l'aire latérale et le volume d'une pyramide** à l'aide de la formule officielle : **V = ($\dfrac{1}{3}$) × Aire de la Base × Hauteur**.
 7. **Résoudre des problèmes d'aménagement architectural et agricole** au Gabon (modélisation d'un grenier traditionnel à maïs en forme de pyramide à Koulamoutou, analyse des rendements de café-cacao dans le Woleu-Ntem).
 
 ---
@@ -31,7 +31,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le stockage d'un grenier à maïs pyramidal à Koulamoutou et la comparaison des moyennes de deux classes de 3ème au BEPC blanc. | Manipule un solide en 3D, déplie son patron. Ordonne les notes d'élèves pour trouver la note centrale (médiane). | Maquette de pyramide démontable, ardoise, règle. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la moyenne pondérée x̄ = (∑ n_i × x_i) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = (1/3)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la moyenne pondérée x̄ = (∑ n_i × x_i) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = ($\dfrac{1}{3}$)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
 | **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices : calculs de volumes de pyramides régulières à base carrée et rectangulaire, calculs de médiane et d'étendue sur des données réelles. | Trace les patrons au compas et à la règle graduée. Rédige les calculs d'aire de base puis de volume en m³ et litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un monument commémoratif pyramidal à Libreville et le mini-quiz PhiloPocket. | Mobilise volume de pyramide et paramètres statistiques pour valider le projet d'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
@@ -57,8 +57,8 @@ Au collège public de **Koulamoutou**, le conseil d'enseignement de mathématiqu
 
 #### A. La moyenne (simple et pondérée)
 - **Moyenne simple :** C'est la somme de toutes les valeurs divisée par l'effectif total N.
-- **Moyenne pondérée :** Si une série statistique présente les valeurs x1, x2, ..., xp avec les effectifs associés n1, n2, ..., np et un effectif total N = n1 + n2 + ... + np :
-  **Moyenne = (n1×x1 + n2×x2 + ... + np×xp) / N**.
+- **Moyenne pondérée :** Si une série statistique présente les valeurs $x_1$, $x_2$, ..., $x_p$ avec les effectifs associés $n_1$, $n_2$, ..., $n_p$ et un effectif total N = $n_1$ + $n_2$ + ... + $n_p$ :
+  **Moyenne = ($n_1$×$x_1$ + $n_2$×$x_2$ + ... + $n_p$×$x_p$) / N**.
 - **Cas des séries regroupées en classes [a ; b[ :**
   Pour chaque classe [a ; b[, on calcule d'abord son **centre de classe** : **c = (a + b) / 2**.
   On effectue ensuite la moyenne pondérée en multipliant chaque effectif par le centre de sa classe.
@@ -117,12 +117,12 @@ Le patron d'une pyramide régulière à base carrée est constitué :
    - Si la base est un triangle de base b et hauteur relative h_t : **B = (b × h_t) / 2**.
 2. **Volume d'une pyramide (V) :**
    Le volume d'une pyramide quelconque est égal au tiers du produit de l'aire de sa base par sa hauteur :
-   **V = (1/3) × B × h = (B × h) / 3**.
+   **V = ($\dfrac{1}{3}$) × B × h = (B × h) / 3**.
 
 *Exemple pratique d'application :*
 Pour le silo d'Oyem :
 - Aire de la base : B = 4² = 16 m².
-- Volume du silo : V = (1/3) × 16 × 6 = (16 × 6) / 3 = 96 / 3 = **32 m³**.
+- Volume du silo : V = ($\dfrac{1}{3}$) × 16 × 6 = (16 × 6) / 3 = $\dfrac{96}{3}$ = **32 m³**.
 Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
 
 ---
@@ -184,19 +184,19 @@ Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
 ### Niveau 1
 1. 
    a. Somme des âges = 13 + 3(14) + 2(15) + 16 + 17 + 18 = 13 + 42 + 30 + 16 + 17 + 18 = 136.
-      Effectif = 9. Moyenne = 136 / 9 ≈ 15,11 ans.
+      Effectif = 9. Moyenne = $\dfrac{136}{9}$ ≈ 15,11 ans.
    b. L'effectif total N = 9 est impair (2×4 + 1). La médiane est la 5ème valeur ordonnée : Médiane = **15 ans**.
    c. Étendue = 18 - 13 = **5 ans**.
 2. 
    a. B = c² = 5² = **25 cm²**.
-   b. V = (1/3) × B × h = (1/3) × 25 × 9 = 25 × 3 = **75 cm³**.
-3. B = 8 × 6 = 48 cm². V = (1/3) × 48 × 10 = 16 × 10 = **160 cm³**.
+   b. V = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 25 × 9 = 25 × 3 = **75 cm³**.
+3. B = 8 × 6 = 48 cm². V = ($\dfrac{1}{3}$) × 48 × 10 = 16 × 10 = **160 cm³**.
 
 ### Niveau 2
 1. 
    a. Effectif total = 8 + 14 + 10 + 5 + 3 = 40.
    b. Masse totale = (8×12) + (14×15) + (10×18) + (5×20) + (3×25) = 96 + 210 + 180 + 100 + 75 = 661 kg.
-      Moyenne = 661 / 40 = **16,525 kg**.
+      Moyenne = $\dfrac{661}{40}$ = **16,525 kg**.
    c. L'effectif total N = 40 est pair. La médiane est la moyenne entre la 20ème et la 21ème valeur.
       Effectifs cumulés :
       - Pour 12 kg : 8
@@ -204,20 +204,20 @@ Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
       La 20ème et la 21ème valeur se trouvent dans la modalité 15 kg. Donc Médiane = **15 kg**.
    d. Étendue = 25 - 12 = **13 kg**.
 2. 
-   a. O est le centre du carré et I est le milieu de [BC], donc OI = AB / 2 = 6 / 2 = 3 cm.
+   a. O est le centre du carré et I est le milieu de [BC], donc OI = $\dfrac{AB}{2}$ = $\dfrac{6}{2}$ = 3 cm.
    b. La hauteur [SO] est perpendiculaire au plan de la base (ABCD), donc en particulier à la droite (OI) qui est incluse dans ce plan. Le triangle SOI est donc rectangle en O.
    c. D'après le théorème de Pythagore dans le triangle SOI rectangle en O :
-      SI² = SO² + OI² = 4² + 3² = 16 + 9 = 25. Donc SI = √25 = 5 cm.
+      SI² = SO² + OI² = 4² + 3² = 16 + 9 = 25. Donc SI = $\sqrt{25}$ = 5 cm.
    d. Chaque face latérale est un triangle de base BC = 6 cm et de hauteur SI = 5 cm.
       Aire d'une face = (6 × 5) / 2 = 15 cm².
       Il y a 4 faces latérales identiques : Aire latérale totale = 4 × 15 = **60 cm²**.
 
 ### Niveau 3
 1. B = 12² = 144 m².
-   Volume = (1/3) × B × h = (1/3) × 144 × 8 = 48 × 8 = **384 m³**.
+   Volume = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 144 × 8 = 48 × 8 = **384 m³**.
 2. Dans le triangle rectangle formé par le sommet, le centre de la base et le milieu d'un côté :
-   Demi-côté = 12 / 2 = 6 m. Hauteur = 8 m.
-   Apothème L = √(8² + 6²) = √(64 + 36) = √100 = **10 m**.
+   Demi-côté = $\dfrac{12}{2}$ = 6 m. Hauteur = 8 m.
+   Apothème L = $\sqrt{8^{2} + 6^{2}}$ = $\sqrt{64 + 36}$ = $\sqrt{100}$ = **10 m**.
 3. Aire d'une face triangulaire = (12 × 10) / 2 = 60 m².
    Aire totale de la toiture (4 versants) = 4 × 60 = **240 m²**.
 4. 
@@ -227,7 +227,7 @@ Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
       - [18 ; 22[ : (18+22)/2 = 20
       - [22 ; 26[ : (22+26)/2 = 24
    b. Coût total = (6×12) + (12×16) + (8×20) + (4×24) = 72 + 192 + 160 + 96 = 520 millions FCFA.
-      Coût moyen = 520 / 30 ≈ **17,33 millions FCFA**.
+      Coût moyen = $\dfrac{520}{30}$ ≈ **17,33 millions FCFA**.
 
 ---
 
@@ -240,11 +240,11 @@ Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
 
 **Question 1 :** Quelle est la formule du volume d'une pyramide de base B et de hauteur h ?  
 A. V = B × h  
-B. V = (1/2) × B × h  
-C. V = (1/3) × B × h  
+B. V = ($\dfrac{1}{2}$) × B × h  
+C. V = ($\dfrac{1}{3}$) × B × h  
 D. V = 2 × B × h  
 *Réponse correcte :* C  
-*Explication :* Le volume d'une pyramide est le tiers du produit de l'aire de sa base par sa hauteur : V = (1/3) × B × h.
+*Explication :* Le volume d'une pyramide est le tiers du produit de l'aire de sa base par sa hauteur : V = ($\dfrac{1}{3}$) × B × h.
 
 **Question 2 :** Si une série statistique compte 15 valeurs ordonnées, quelle valeur correspond à la médiane ?  
 A. La 7ème valeur  
@@ -268,7 +268,7 @@ B. 90 cm³
 C. 60 cm³  
 D. 30 cm³  
 *Réponse correcte :* C  
-*Explication :* B = 6² = 36 cm². V = (1/3) × 36 × 5 = 12 × 5 = 60 cm³.
+*Explication :* B = 6² = 36 cm². V = ($\dfrac{1}{3}$) × 36 × 5 = 12 × 5 = 60 cm³.
 
 **Question 5 :** Quel est le centre de la classe [20 ; 30[ ?  
 A. 50  
@@ -276,7 +276,7 @@ B. 10
 C. 25  
 D. 24  
 *Réponse correcte :* C  
-*Explication :* Le centre de classe est la demi-somme des bornes : (20 + 30) / 2 = 50 / 2 = 25.
+*Explication :* Le centre de classe est la demi-somme des bornes : (20 + 30) / 2 = $\dfrac{50}{2}$ = 25.
 
 **Question 6 :** Dans une pyramide régulière à base carrée, quelle est la nature des faces latérales ?  
 A. Des carrés  

@@ -20,7 +20,7 @@
 2. **Rendre une fraction irréductible** en divisant numérateur et dénominateur par leur PGCD.
 3. **Résoudre des problèmes concrets d'arithmétique** (répartition équitable de lots sans reste, périodicité de rencontres d'horaires de transport gabonais).
 4. **Énoncer la propriété de Thalès dans un triangle** découpé par une droite parallèle à l'un de ses côtés.
-5. **Écrire les trois rapports égaux de Thalès** : AM / AB = AN / AC = MN / BC.
+5. **Écrire les trois rapports égaux de Thalès** : $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
 6. **Calculer des longueurs inaccessibles** par produit en croix (hauteur d'un arbre d'Okoumé ou d'un phare côtier à Port-Gentil).
 
 ---
@@ -63,11 +63,11 @@ Il souhaite composer des colis cadeaux identiques contenant chacun le même nomb
   - 180 = 2² × 3² × 5¹
   - Facteurs communs avec les plus petits exposants : 2² × 3¹ × 5¹ = 4 × 3 × 5 = **60**.
   - **PGCD(120, 180) = 60**.
-  - Le gérant peut confectionner au maximum **60 colis** (chacun avec 120/60 = 2 sacs de cacao et 180/60 = 3 sacs de café).
+  - Le gérant peut confectionner au maximum **60 colis** (chacun avec $\dfrac{120}{60}$ = 2 sacs de cacao et $\dfrac{180}{60}$ = 3 sacs de café).
 
 #### B. Application fondamentale : Rendre une fraction irréductible
 Pour rendre une fraction irréductible en une seule étape, on divise son numérateur et son dénominateur par leur PGCD :
-- 120 / 180 = (120 ÷ 60) / (180 ÷ 60) = **2 / 3**.
+- $\dfrac{120}{180}$ = (120 ÷ 60) / (180 ÷ 60) = **$\dfrac{2}{3}$**.
 
 #### C. Le PPCM (Plus Petit Commun Multiple)
 - **Définition :** Le **PPCM(a, b)** est le plus petit entier naturel non nul qui est multiple à la fois de a et de b.
@@ -88,7 +88,7 @@ Pour rendre une fraction irréductible en une seule étape, on divise son numér
   **Si la droite (MN) est parallèle à la droite (BC)**,
   alors les longueurs des côtés du petit triangle AMN sont proportionnelles aux longueurs des côtés du grand triangle ABC.
 - **Égalité des trois rapports :**
-  **AM / AB = AN / AC = MN / BC**
+  **$\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$**
 
 ---
 
@@ -102,12 +102,12 @@ Calculer les longueurs AN et MN.
 - **Rédaction type :**
   1. **Données :** Dans le triangle ABC, le point M appartient à [AB], le point N appartient à [AC], et les droites (MN) et (BC) sont parallèles.
   2. **Propriété :** D'après le théorème de Thalès, on a l'égalité des rapports :  
-     **AM / AB = AN / AC = MN / BC**
+     **$\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$**
   3. **Remplacement par les valeurs numériques :**  
-     4 / 10 = AN / 15 = MN / 12
+     $\dfrac{4}{10}$ = $\dfrac{AN}{15}$ = $\dfrac{MN}{12}$
   4. **Calculs par produit en croix :**  
-     - Pour AN : AN = (4 × 15) / 10 = 60 / 10 = **6 cm**.  
-     - Pour MN : MN = (4 × 12) / 10 = 48 / 10 = **4,8 cm**.
+     - Pour AN : AN = (4 × 15) / 10 = $\dfrac{60}{10}$ = **6 cm**.  
+     - Pour MN : MN = (4 × 12) / 10 = $\dfrac{48}{10}$ = **4,8 cm**.
 
 ---
 
@@ -120,7 +120,7 @@ Calculer les longueurs AN et MN.
 > Le sommet commun A doit toujours figurer dans les deux premiers rapports !
 > 
 > ⚠️ **Piège classique : Ne jamais utiliser Thalès sans prouver ou vérifier le parallélisme !**
-> L'égalité AM / AB = AN / AC n'est valable que si (MN) est rigoureusement parallèle à (BC).
+> L'égalité $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ n'est valable que si (MN) est rigoureusement parallèle à (BC).
 
 ---
 
@@ -136,7 +136,7 @@ Calculer les longueurs AN et MN.
 **Exercice 1 : Calculs de PGCD et simplifications**
 1. Décomposer en produits de facteurs premiers les nombres 84 et 126.
 2. En déduire PGCD(84, 126).
-3. Rendre la fraction 84 / 126 irréductible.
+3. Rendre la fraction $\dfrac{84}{126}$ irréductible.
 4. Calculer PPCM(15, 20).
 
 **Exercice 2 : Application directe de Thalès**
@@ -188,14 +188,14 @@ En se couchant au sol au point O, son œil aligne parfaitement le sommet du bât
 1. 84 = 2² × 3 × 7  
    126 = 2 × 3² × 7. (0,5 pt)
 2. PGCD(84, 126) = 2¹ × 3¹ × 7¹ = **42**. (0,5 pt)
-3. 84 / 126 = (84 ÷ 42) / (126 ÷ 42) = **2 / 3**. (0,5 pt)
+3. $\dfrac{84}{126}$ = (84 ÷ 42) / (126 ÷ 42) = **$\dfrac{2}{3}$**. (0,5 pt)
 4. 15 = 3 × 5 ; 20 = 2² × 5. PPCM(15, 20) = 2² × 3 × 5 = **60**. (0,5 pt)
 
 **Exercice 2 :** (2 pts)
-1. Comme (DE) // (BC), d'après Thalès : AD / AB = AE / AC = DE / BC. (0,5 pt)
-2. 3 / 9 = 4 / AC => AC = (9 × 4) / 3 = 36 / 3 = **12 cm**.  
+1. Comme (DE) // (BC), d'après Thalès : $\dfrac{AD}{AB}$ = $\dfrac{AE}{AC}$ = $\dfrac{DE}{BC}$. (0,5 pt)
+2. $\dfrac{3}{9}$ = $\dfrac{4}{AC}$ => AC = (9 × 4) / 3 = $\dfrac{36}{3}$ = **12 cm**.  
    EC = AC - AE = 12 - 4 = **8 cm**. (0,75 pt)
-3. 3 / 9 = DE / 12 => DE = (3 × 12) / 9 = 36 / 9 = **4 cm**. (0,75 pt)
+3. $\dfrac{3}{9}$ = $\dfrac{DE}{12}$ => DE = (3 × 12) / 9 = $\dfrac{36}{9}$ = **4 cm**. (0,75 pt)
 
 ---
 
@@ -207,10 +207,10 @@ En se couchant au sol au point O, son œil aligne parfaitement le sommet du bât
 
 **Exercice 4 :** (2,5 pts)
 1. Le point S est sur [PQ], donc PS = PQ - QS = 8 - 2 = **6 cm**. (0,5 pt)
-2. (ST) // (QR), d'après Thalès : PS / PQ = PT / PR = ST / QR.  
-   6 / 8 = PT / 10 = ST / 6.  
-   - PT = (6 × 10) / 8 = 60 / 8 = **7,5 cm**. (1 pt)  
-   - ST = (6 × 6) / 8 = 36 / 8 = **4,5 cm**. (1 pt)
+2. (ST) // (QR), d'après Thalès : $\dfrac{PS}{PQ}$ = $\dfrac{PT}{PR}$ = $\dfrac{ST}{QR}$.  
+   $\dfrac{6}{8}$ = $\dfrac{PT}{10}$ = $\dfrac{ST}{6}$.  
+   - PT = (6 × 10) / 8 = $\dfrac{60}{8}$ = **7,5 cm**. (1 pt)  
+   - ST = (6 × 6) / 8 = $\dfrac{36}{8}$ = **4,5 cm**. (1 pt)
 
 ---
 
@@ -221,9 +221,9 @@ En se couchant au sol au point O, son œil aligne parfaitement le sommet du bât
 2. La distance OB = OD + DB = 3 m + 18 m = **21 mètres**. (0,5 pt)
 3. Dans le triangle OAB, D appartient à [OB], C appartient à [OA], et (CD) // (AB).  
    D'après le théorème de Thalès :  
-   OD / OB = OC / OA = CD / AB  
-   3 / 21 = 2 / AB  
-   AB = (21 × 2) / 3 = 42 / 3 = **14 mètres**.  
+   $\dfrac{OD}{OB}$ = $\dfrac{OC}{OA}$ = $\dfrac{CD}{AB}$  
+   $\dfrac{3}{21}$ = $\dfrac{2}{AB}$  
+   AB = (21 × 2) / 3 = $\dfrac{42}{3}$ = **14 mètres**.  
    L'arbre d'Okoumé mesure exactement **14 mètres de haut**. (1,5 pt)
 
 ---
@@ -272,7 +272,7 @@ Que permet d'obtenir immédiatement la division du numérateur et du dénominate
 *Explication :* En simplifiant par le PGCD, on élimine tous les diviseurs communs, ce qui donne la fraction irréductible.
 
 ### Question 5
-Quelle condition géométrique est INDISPENSABLE pour appliquer les rapports de Thalès AM/AB = AN/AC = MN/BC ?
+Quelle condition géométrique est INDISPENSABLE pour appliquer les rapports de Thalès $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$ ?
 - A) Un angle droit
 - B) Que les droites (MN) et (BC) soient parallèles
 - C) Que le triangle soit isocèle
@@ -287,16 +287,16 @@ Dans un triangle ABC, M est sur [AB] et N sur [AC] avec (MN) // (BC). Si AM = 2 
 - C) 10 cm
 - D) 30 cm
 *Réponse correcte :* **A**  
-*Explication :* Rapport : AM / AB = MN / BC => 2 / 6 = MN / 15 => MN = (2 × 15) / 6 = 30 / 6 = 5 cm.
+*Explication :* Rapport : $\dfrac{AM}{AB}$ = $\dfrac{MN}{BC}$ => $\dfrac{2}{6}$ = $\dfrac{MN}{15}$ => MN = (2 × 15) / 6 = $\dfrac{30}{6}$ = 5 cm.
 
 ### Question 7
-Si AM / AB = 1 / 3, que peut-on dire des longueurs des côtés du triangle AMN par rapport à ABC ?
+Si $\dfrac{AM}{AB}$ = $\dfrac{1}{3}$, que peut-on dire des longueurs des côtés du triangle AMN par rapport à ABC ?
 - A) Elles sont trois fois plus grandes
-- B) Elles sont divisées par 3 (réduction de rapport 1/3)
+- B) Elles sont divisées par 3 (réduction de rapport $\dfrac{1}{3}$)
 - C) Elles sont égales
 - D) On ne peut pas savoir
 *Réponse correcte :* **B**  
-*Explication :* Le triangle AMN est une réduction du triangle ABC de rapport k = 1/3.
+*Explication :* Le triangle AMN est une réduction du triangle ABC de rapport k = $\dfrac{1}{3}$.
 
 ### Question 8
 Deux entiers sont dits premiers entre eux si :

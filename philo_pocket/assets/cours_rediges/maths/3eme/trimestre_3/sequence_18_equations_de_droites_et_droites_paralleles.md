@@ -20,7 +20,7 @@
 2. **Interpréter géométriquement les coefficients** :
    - **m** est le **coefficient directeur** (la pente de la droite).
    - **p** est l'**ordonnée à l'origine** (ordonnée du point d'intersection de la droite avec l'axe des ordonnées).
-3. **Calculer le coefficient directeur m d'une droite** passant par deux points distincts A(xA ; yA) et B(xB ; yB) : **m = (yB - yA) / (xB - xA)** (avec xA ≠ xB).
+3. **Calculer le coefficient directeur m d'une droite** passant par deux points distincts A($x_A$ ; $y_A$) et B($x_B$ ; $y_B$) : **m = ($y_B$ - $y_A$) / ($x_B$ - $x_A$)** (avec $x_A$ ≠ $x_B$).
 4. **Déterminer l'équation d'une droite verticale** parallèle à l'axe des ordonnées : **x = c**.
 5. **Appliquer la condition géométrique de parallélisme** : deux droites non verticales (d) et (d') d'équations y = mx + p et y = m'x + p' sont parallèles si et seulement si elles ont le **même coefficient directeur (m = m')**.
 6. **Résoudre des problèmes d'alignement de pipelines pétroliers et de voirie urbaine** au Gabon (raccordement d'un oléoduc à Gamba, tracé d'avenues parallèles à Port-Gentil).
@@ -32,7 +32,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le tracé d'un oléoduc parallèle à une route côtière à Gamba et un escalier dont on mesure la pente (marche / giron). | Calcule le rapport d'élévation verticale sur avancée horizontale. Constate que deux droites de même pente ne se coupent jamais. | Schéma topographique, ardoise, règle graduée. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la formule m = (yB - yA) / (xB - xA) et établit la condition de parallélisme m = m'. Énonce le cas des droites verticales x = c. | Applique la formule pour déterminer m, puis calcule p en remplaçant les coordonnées d'un point. Trace les droites. | Cahier de cours : formules encadrées, tracés types de droites. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la formule m = ($y_B$ - $y_A$) / ($x_B$ - $x_A$) et établit la condition de parallélisme m = m'. Énonce le cas des droites verticales x = c. | Applique la formule pour déterminer m, puis calcule p en remplaçant les coordonnées d'un point. Trace les droites. | Cahier de cours : formules encadrées, tracés types de droites. |
 | **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices : trouver l'équation de la droite passant par deux points, déterminer la droite parallèle passant par un point donné. | Résout les équations en deux étapes (calcul de m, puis calcul de p). Vérifie si deux droites sont sécantes ou parallèles. | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le plan de raccordement de câbles sous-marins à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise équations de droites et parallélisme pour certifier le plan d'installation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
@@ -65,12 +65,12 @@ Dans un repère, toute droite non parallèle à l'axe des ordonnées admet une �
   - Si m = 0, la droite est horizontale (équation y = p).
 - **p** est l'**ordonnée à l'origine** : la droite coupe l'axe vertical au point (0 ; p).
 
-#### B. Méthode pour déterminer l'équation d'une droite passant par A(xA ; yA) et B(xB ; yB)
-*Condition :* xA ≠ xB (la droite n'est pas verticale).
+#### B. Méthode pour déterminer l'équation d'une droite passant par A($x_A$ ; $y_A$) et B($x_B$ ; $y_B$)
+*Condition :* $x_A$ ≠ $x_B$ (la droite n'est pas verticale).
 1. **Étape 1 : Calcul du coefficient directeur m**
-   **m = (yB - yA) / (xB - xA)**.
+   **m = ($y_B$ - $y_A$) / ($x_B$ - $x_A$)**.
    *Pour le pipeline de Gamba avec P(1 ; 2) et S(5 ; 10) :*
-   m = (10 - 2) / (5 - 1) = 8 / 4 = **2**.
+   m = (10 - 2) / (5 - 1) = $\dfrac{8}{4}$ = **2**.
 2. **Étape 2 : Calcul de l'ordonnée à l'origine p**
    La droite a pour équation y = 2x + p.
    Comme le point P(1 ; 2) appartient à la droite, ses coordonnées vérifient l'équation :
@@ -89,7 +89,7 @@ Son équation est de la forme :
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Port-Gentil**, l'urbanisme trace deux grandes artères rectilignes :
-- L'Avenue Savorgnan de Brazza d'équation : **(d1) : y = 3x - 4**.
+- L'Avenue Savorgnan de Brazza d'équation : **($d_1$) : y = 3x - 4**.
 - Le Boulevard Léon Mba passant par le point A(2 ; 7) et de coefficient directeur m = 3.
 1. Les deux avenues risquent-elles de se croiser (créer un carrefour à niveau) ?
 2. Quelle est l'équation complète du Boulevard Léon Mba ?
@@ -133,10 +133,10 @@ Pour trouver l'équation de la droite (d') parallèle à (d) : y = 3x - 4 passan
    a. Calculer le coefficient directeur de la droite (AB).
    b. Déterminer l'ordonnée à l'origine p et écrire l'équation réduite de (AB).
 2. Parmi les droites suivantes, lesquelles sont parallèles entre elles ?
-   (d1) : y = 4x - 1  
-   (d2) : y = -4x + 3  
-   (d3) : y = 4x + 7  
-   (d4) : y = 0,5x + 4
+   ($d_1$) : y = 4x - 1  
+   ($d_2$) : y = -4x + 3  
+   ($d_3$) : y = 4x + 7  
+   ($d_4$) : y = 0,5x + 4
 3. Le point C(3 ; 11) appartient-il à la droite (d) d'équation y = 3x + 2 ? Justifier.
 
 ### Niveau 2 : Droites parallèles et perpendiculaires simples
@@ -147,10 +147,10 @@ Pour trouver l'équation de la droite (d') parallèle à (d) : y = 3x - 4 passan
 3. Donner l'équation de la droite verticale passant par le point K(-5 ; 8).
 
 ### Niveau 3 : Problème d'alignement de pipelines à Gamba
-Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs coordonnées : P1(1 ; 3), P2(4 ; 9) et P3(7 ; 15).
-1. Déterminer l'équation de la conduite principale (P1P2).
-2. Prouver que le puits P3 est parfaitement aligné avec les puits P1 et P2 en utilisant l'équation de la droite.
-3. Une station de pompage annexe est située au point S(2 ; 8). On souhaite poser une conduite secondaire parallèle à (P1P2) issue de S.
+Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs coordonnées : $P_1$(1 ; 3), $P_2$(4 ; 9) et $P_3$(7 ; 15).
+1. Déterminer l'équation de la conduite principale ($P_1P_2$).
+2. Prouver que le puits $P_3$ est parfaitement aligné avec les puits $P_1$ et $P_2$ en utilisant l'équation de la droite.
+3. Une station de pompage annexe est située au point S(2 ; 8). On souhaite poser une conduite secondaire parallèle à ($P_1P_2$) issue de S.
    Déterminer l'équation réduite de cette conduite secondaire.
 
 ---
@@ -160,11 +160,11 @@ Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs c
 
 ### Niveau 1
 1. 
-   a. m = (yB - yA) / (xB - xA) = (13 - 5) / (6 - 2) = 8 / 4 = **2**.  
+   a. m = ($y_B$ - $y_A$) / ($x_B$ - $x_A$) = (13 - 5) / (6 - 2) = $\dfrac{8}{4}$ = **2**.  
    b. y = 2x + p. Avec A(2 ; 5) : 5 = 2(2) + p => 5 = 4 + p => p = 1.  
       Équation : **y = 2x + 1**.
 2. Les droites parallèles sont celles qui ont le même coefficient directeur m.
-   (d1) a m = 4 et (d3) a m = 4. Donc **(d1) et (d3) sont parallèles**.
+   ($d_1$) a m = 4 et ($d_3$) a m = 4. Donc **($d_1$) et ($d_3$) sont parallèles**.
 3. On teste les coordonnées de C(3 ; 11) dans y = 3x + 2 :  
    3 × 3 + 2 = 9 + 2 = 11.  
    L'égalité est vérifiée, donc **le point C appartient bien à la droite (d)**.
@@ -175,7 +175,7 @@ Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs c
    Comme P(3 ; -1) ∈ (Δ) : -1 = -2(3) + p => -1 = -6 + p => p = 5.  
    L'équation de (Δ) est : **y = -2x + 5** (les deux droites sont confondues !).
 2. 
-   a. m = (-2 - 4) / (4 - (-2)) = -6 / 6 = -1.  
+   a. m = (-2 - 4) / (4 - (-2)) = -$\dfrac{6}{6}$ = -1.  
       y = -x + p. Avec E(-2 ; 4) : 4 = -(-2) + p => 4 = 2 + p => p = 2.  
       Équation : **y = -x + 2**.  
    b. Droite parallèle à (EF) passant par O : même pente m = -1 et ordonnée à l'origine p = 0.  
@@ -183,13 +183,13 @@ Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs c
 3. La droite verticale passant par K(-5 ; 8) a pour équation constante : **x = -5**.
 
 ### Niveau 3
-1. Droite (P1P2) avec P1(1 ; 3) et P2(4 ; 9) :  
-   m = (9 - 3) / (4 - 1) = 6 / 3 = 2.  
+1. Droite ($P_1P_2$) avec $P_1$(1 ; 3) et $P_2$(4 ; 9) :  
+   m = (9 - 3) / (4 - 1) = $\dfrac{6}{3}$ = 2.  
    y = 2x + p => 3 = 2(1) + p => p = 1.  
-   Équation de (P1P2) : **y = 2x + 1**.
-2. Pour P3(7 ; 15) : on calcule 2 × 7 + 1 = 14 + 1 = 15 = yP3.  
-   Les coordonnées de P3 vérifient l'équation de la droite (P1P2), donc **les trois puits P1, P2 et P3 sont parfaitement alignés**.
-3. La conduite secondaire est parallèle à (P1P2), donc son coefficient directeur est m = 2.  
+   Équation de ($P_1P_2$) : **y = 2x + 1**.
+2. Pour $P_3$(7 ; 15) : on calcule 2 × 7 + 1 = 14 + 1 = 15 = $y_{$P_3$}$.  
+   Les coordonnées de $P_3$ vérifient l'équation de la droite ($P_1P_2$), donc **les trois puits $P_1$, $P_2$ et $P_3$ sont parfaitement alignés**.
+3. La conduite secondaire est parallèle à ($P_1P_2$), donc son coefficient directeur est m = 2.  
    Elle passe par S(2 ; 8) : 8 = 2(2) + p' => 8 = 4 + p' => p' = 4.  
    L'équation de la conduite secondaire est : **y = 2x + 4**.
 
@@ -206,7 +206,7 @@ Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs c
 A. 7  
 B. -5  
 C. 5  
-D. -5/7  
+D. -$\dfrac{5}{7}$  
 *Réponse correcte :* B  
 *Explication :* Dans y = mx + p, m est le coefficient directeur, soit -5.
 
@@ -229,10 +229,10 @@ D. Elles doivent passer par l'origine
 **Question 4 :** Quelle est la pente de la droite passant par A(1 ; 3) et B(3 ; 7) ?  
 A. 2  
 B. 4  
-C. 1/2  
+C. $\dfrac{1}{2}$  
 D. 10  
 *Réponse correcte :* A  
-*Explication :* m = (7 - 3) / (3 - 1) = 4 / 2 = 2.
+*Explication :* m = (7 - 3) / (3 - 1) = $\dfrac{4}{2}$ = 2.
 
 **Question 5 :** Quelle est l'équation de la droite verticale passant par le point A(4 ; -3) ?  
 A. y = -3  

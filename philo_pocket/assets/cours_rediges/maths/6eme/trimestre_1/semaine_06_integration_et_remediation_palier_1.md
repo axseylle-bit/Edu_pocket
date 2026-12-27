@@ -60,10 +60,10 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 > - La clôture grillagée coûte **240 000 FCFA** et le système d'irrigation **110 000 FCFA**.
 > 
 > **Document 2 : Le Plan Géométrique des Allées et Clôtures**
-> - L'Allée Principale est modélisée par une droite (d1).
-> - L'Allée des Serres est modélisée par une droite (d2) qui a été tracée de façon à être rigoureusement parallèle à l'Allée Principale : **(d1) // (d2)**.
-> - Le canal d'arrosage (C_1) traverse l'Allée Principale à angle droit : **(C_1) ⊥ (d1)**.
-> - Un second canal (C_2) est creusé perpendiculairement à l'Allée des Serres : **(C_2) ⊥ (d2)**.
+> - L'Allée Principale est modélisée par une droite ($d_1$).
+> - L'Allée des Serres est modélisée par une droite ($d_2$) qui a été tracée de façon à être rigoureusement parallèle à l'Allée Principale : **($d_1$) // ($d_2$)**.
+> - Le canal d'arrosage (C_1) traverse l'Allée Principale à angle droit : **(C_1) ⊥ ($d_1$)**.
+> - Un second canal (C_2) est creusé perpendiculairement à l'Allée des Serres : **(C_2) ⊥ ($d_2$)**.
 > - La clôture principale est représentée par un segment rectiligne [AB] mesurant **16 mètres** de long.
 > - Le portail d'entrée principal P est placé exactement au milieu du segment [AB].
 > - Deux abreuvoirs pour les volailles sont installés aux points M (milieu de [AP]) et N (milieu de [PB]).
@@ -91,8 +91,8 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 4. Sur une latte en bois de la clôture, un ouvrier repère un point K situé à 45 cm du piquet A.   Convertis cette distance en millimètres puis en mètres.
 
 #### Tâche 3 : Analyse et Démonstrations Géométriques (5 points)
-1. Réalise un schéma clair à la règle et à l'équerre illustrant les allées (d1), (d2) et les canaux (C_1), (C_2) en respectant les codages d'angles droits.
-2. Démontre rigoureusement que le canal (C_1) est également perpendiculaire à l'Allée des Serres (d2). *(Utilise la rédaction en 3 étapes : On sait que / Or / Donc).*
+1. Réalise un schéma clair à la règle et à l'équerre illustrant les allées ($d_1$), ($d_2$) et les canaux (C_1), (C_2) en respectant les codages d'angles droits.
+2. Démontre rigoureusement que le canal (C_1) est également perpendiculaire à l'Allée des Serres ($d_2$). *(Utilise la rédaction en 3 étapes : On sait que / Or / Donc).*
 3. Démontre que les deux canaux (C_1) et (C_2) sont strictement parallèles entre eux.
 
 #### Tâche 4 : Nombres Décimaux et Pesées Agricoles (5 points)
@@ -113,7 +113,7 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 | **C2 : Utilisation correcte des outils mathématiques** | • Exactitude des calculs arithmétiques (180 ÷ 15 = 12 ; 16 × 12 500 = 200 000).<br>• Respect absolu des notations : crochets [AB] pour l'objet, lettres sans crochets AB pour la mesure.<br>• Calcul exact des milieux : AP = 8 m, AM = 4 m.<br>• Énoncé exact des théorèmes de géométrie (Théorème 2 puis Théorème 1).<br>• Rangement croissant exact des décimaux : 12,09 < 12,375 < 12,4 < 12,85. | **40 %** | **8,0 pts** |
 | **C3 : Cohérence interne du raisonnement** | • Enchaînement déductif sans rupture (*On sait que / Or / Donc*).<br>• Réutilisation logique des résultats intermédiaires dans la tâche suivante.<br>• Présence des unités appropriées à chaque étape (FCFA, m, cm, mm, kg).<br>• Conclusion explicite répondant à chaque question du problème. | **25 %** | **5,0 pts** |
 | **C4 : Critère de perfectionnement & Rigueur** | • Propreté irréprochable de la copie et des tracés à l'équerre/règle.<br>• Orthographe exacte des montants en lettres (*Cinquante mille francs CFA*).<br>• Clarté de la mise en page et mise en valeur soignée des résultats finaux. | **10 %** | **2,0 pts** |
-| **TOTAL GÉNÉRAL** | **Évaluation Complète du Palier 1** | **100 %** | **20,0 / 20,0 pts** |
+| **TOTAL GÉNÉRAL** | **Évaluation Complète du Palier 1** | **100 %** | **20,$\dfrac{0}{20}$,0 pts** |
 
 ---
 
@@ -128,7 +128,7 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 
 ### Corrigé Tâche 2 : Notations et Longueurs (5 points)
 1. **Différence fondamentale :**   - **[AB]** (avec crochets) représente le **segment physique de clôture**, c'est une figure géométrique formée d'une infinité de points.   - **AB** (sans crochets) représente la **longueur numérique** mesurée entre A et B (16 m). *(1,0 pt)*
-2. **Distance AP :** Comme P est le milieu de [AB], on a :   AP = AB / 2 = \frac{16 m}{2} = 8 mètres *(1,0 pt)*
+2. **Distance AP :** Comme P est le milieu de [AB], on a :   AP = $\dfrac{AB}{2}$ = \frac{16 m}{2} = 8 mètres *(1,0 pt)*
 3. **Distances intermédiaires :**   - M est le milieu de [AP] ⇒ AM = MP = \frac{8 m}{2} = 4 mètres.   - N est le milieu de [PB] ⇒ PN = NB = \frac{8 m}{2} = 4 mètres.   *Constat :* Les 4 intervalles ont la **même longueur exacte de 4 mètres chacun**. *(1,5 pt)*
 4. **Conversions de la distance AK = 45 cm :**   - En millimètres : 45 cm = **450 mm**.   - En mètres : 45 cm = **0,45 m**. *(1,5 pt)*
 
@@ -136,13 +136,13 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 
 ### Corrigé Tâche 3 : Analyse et Démonstrations Géométriques (5 points)
 1. *(Figure soignée à la règle et à l'équerre avec codages des angles droits et tracé parallèle)*. *(1,0 pt)*
-2. **Démonstration de (C_1) ⊥ (d2) :**   - **On sait que :** (d1) // (d2) et (C_1) ⊥ (d1).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(C_1) ⊥ (d2)**. *(2,0 pts)*
-3. **Démonstration de (C_1) // (C_2) :**   - **On sait que :** (C_1) ⊥ (d2) *(d'après la question précédente)* et (C_2) ⊥ (d2) *(d'après le document 2)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(C_1) // (C_2)**. *(2,0 pts)*
+2. **Démonstration de (C_1) ⊥ ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (C_1) ⊥ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(C_1) ⊥ ($d_2$)**. *(2,0 pts)*
+3. **Démonstration de (C_1) // (C_2) :**   - **On sait que :** (C_1) ⊥ ($d_2$) *(d'après la question précédente)* et (C_2) ⊥ ($d_2$) *(d'après le document 2)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(C_1) // (C_2)**. *(2,0 pts)*
 
 ---
 
 ### Corrigé Tâche 4 : Nombres Décimaux et Pesées (5 points)
-1. Pour la Caisse n°2 (12,375 kg) :   a. Chiffre des dixièmes : **3** ; Chiffre des millièmes : **5**.   b. Fraction décimale : **12 375 / 1 000**. *(1,5 pt)*
+1. Pour la Caisse n°2 (12,375 kg) :   a. Chiffre des dixièmes : **3** ; Chiffre des millièmes : **5**.   b. Fraction décimale : **12 $\dfrac{375}{1}$ 000**. *(1,5 pt)*
 2. **Ordre croissant des masses :**   En équilibrant avec des zéros : 12,090 < 12,375 < 12,400 < 12,850.   D'où : ****12,09 kg** < 12,375 kg < 12,4 kg < 12,85 kg**   *(Caisse 4 < Caisse 2 < Caisse 1 < Caisse 3)*. *(1,5 pt)*
 3. **Écart de masse :**   Écart = 12,85 - 12,09 = 12,850 - 12,090 = **0,76 kg**   (soit  760 grammes) *(1,0 pt)*
 4. **Encadrement à l'unité de 12,85 :**   **12 < 12,85 < 13**   Le point se situe entre les graduations entières 12 et 13. *(1,0 pt)*
@@ -157,25 +157,25 @@ Conformément au **Document 4 IPN (Confection des épreuves & Remédiation)**, l
 | :--- | :--- | :--- |
 | **Erreur n°1 : Confusion sur les notations géométriques** ([AB] vs AB) | L'élève confond l'objet matériel (crochets) et sa mesure chiffrée. | **Atelier Flash « Le Mur et la Règle » :** Dictée de symboles sur ardoise (crochets = dessin fermé, rien = nombre à mesurer). |
 | **Erreur n°2 : Erreur de comparaison des décimaux** (12,375 > 12,4) | L'élève regarde la longueur de la partie décimale au lieu de comparer les rangs (dixièmes). | **Atelier Flash « Les Zéros d'Équilibrage » :** Obligation d'écrire le même nombre de chiffres après la virgule avant de comparer (12,400 vs 12,375). |
-| **Erreur n°3 : Démonstration géométrique incomplète** | L'élève conclut directement sans citer le théorème intermédiaire (*« Ça se voit sur le dessin »*). | **Atelier Flash « Les 3 Marches de la Preuve » :** Entraînement au squelette obligatoire : *1. On sait que / 2. Or / 3. Donc*. |
+| **Erreur n°3 : Démonstration géométrique incomplète** | L'élève conclut directement sans citer le théorème intermédiaire (*« Ça se voit sur le dessin »*). | **Atelier Flash « Les 3 Marches de la Preuve » :** Entraînement au squelette obligatoire : *1. On sait que / 2. $\dfrac{Or}{3}$. Donc*. |
 
 ---
 
 ### EXERCICES CORRECTIFS DE REMÉDIATION IMMÉDIATE (POUR LES ÉLÈVES EN DIFFICULTÉ)
 
-#### Exercice R1 (Remédiation Notations) :
+#### Exercice $R_1$ (Remédiation Notations) :
 Remplace les pointillés par [EF], (EF), [EF) ou EF :
 1. La distance qui sépare E et F vaut ................ = 7,5 cm.
 2. Le cordeau tendu qui s'arrête exactement en E et F est le segment ................ .
 3. La ligne qui se prolonge sans fin des deux côtés est la droite ................ .
 
-#### Exercice R2 (Remédiation Comparaison de Décimaux) :
+#### Exercice $R_2$ (Remédiation Comparaison de Décimaux) :
 Complète par < ou > en utilisant l'astuce des zéros :
 1. 7,8   ......   7,65 *(Aide : compare 7,80 et 7,65)*
 2. 0,45   ......   0,409 *(Aide : compare 0,450 et 0,409)*
 3. 15,99   ......   16,01
 
-#### Exercice R3 (Remédiation Théorème) :
+#### Exercice $R_3$ (Remédiation Théorème) :
 Complète la démonstration suivante :
 - **On sait que :** (AB) ⊥ (d) et (CD) ⊥ (d).
 - **Or :** Si deux droites sont ................................... à une même droite, alors elles sont ................................... entre elles.
@@ -191,7 +191,7 @@ Complète la démonstration suivante :
 ---
 
 ### Question 2
-**Énoncé :** Combien de chiffres après la virgule y a-t-il dans un nombre décimal donné en centièmes ?   - **A)** Un chiffre   - **B)** Deux chiffres   - **C)** Trois chiffres   - **D)** Cent chiffres   * **Bonne réponse :** B   * **Explication :** Les centièmes correspondent au 2ème rang après la virgule (1 / 100 = 0,01).
+**Énoncé :** Combien de chiffres après la virgule y a-t-il dans un nombre décimal donné en centièmes ?   - **A)** Un chiffre   - **B)** Deux chiffres   - **C)** Trois chiffres   - **D)** Cent chiffres   * **Bonne réponse :** B   * **Explication :** Les centièmes correspondent au 2ème rang après la virgule ($\dfrac{1}{100}$ = 0,01).
 
 ---
 
@@ -216,7 +216,7 @@ Complète la démonstration suivante :
 ---
 
 ### Question 7
-**Énoncé :** Si (d1) ⊥ (d) et (d2) ⊥ (d), que peut-on affirmer pour (d1) et (d2) ?   - **A)** (d1) ⊥ (d2)   - **B)** (d1) // (d2)   - **C)** Elles sont sécantes   - **D)** On ne peut pas savoir   * **Bonne réponse :** B   * **Explication :** Deux perpendiculaires à une même troisième droite sont toujours parallèles entre elles (Théorème 1).
+**Énoncé :** Si ($d_1$) ⊥ (d) et ($d_2$) ⊥ (d), que peut-on affirmer pour ($d_1$) et ($d_2$) ?   - **A)** ($d_1$) ⊥ ($d_2$)   - **B)** ($d_1$) // ($d_2$)   - **C)** Elles sont sécantes   - **D)** On ne peut pas savoir   * **Bonne réponse :** B   * **Explication :** Deux perpendiculaires à une même troisième droite sont toujours parallèles entre elles (Théorème 1).
 
 ---
 

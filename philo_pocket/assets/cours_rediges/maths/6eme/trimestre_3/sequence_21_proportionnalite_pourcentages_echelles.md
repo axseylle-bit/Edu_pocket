@@ -17,7 +17,7 @@
 * **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel APC 2026-2027
 * **Matériel didactique & supports :**
-  - Matériel de tableau : cartes géographiques du Gabon (échelle 1 / 1 000 000), étiquettes de prix de magasins, tableau de proportionnalité.
+  - Matériel de tableau : cartes géographiques du Gabon (échelle $\dfrac{1}{1}$ 000 000), étiquettes de prix de magasins, tableau de proportionnalité.
   - Matériel individuel élève : règle graduée, calculatrice simple (ou brouillon de calcul), cartes routières simplifiées, emballages d'aliments avec pourcentages (ex. chocolat, lait, savon).
 * **Prérequis exigés :**
   - Multiplication et division des nombres entiers et décimaux (Semaines 9 et 19).
@@ -33,7 +33,7 @@
 1. **Savoirs (Connaissances théoriques) :**
    - Définir une situation de **proportionnalité** : deux grandeurs sont proportionnelles si l'on passe de l'une à l'autre en multipliant ou divisant toujours par un même nombre appelé **coefficient de proportionnalité**.
    - Reconnaître un tableau de proportionnalité en vérifiant que les quotients des nombres de la deuxième ligne par ceux de la première ligne sont tous égaux.
-   - Définir la notion de **pourcentage** comme une fraction de dénominateur 100 : **t % = t / 100**.
+   - Définir la notion de **pourcentage** comme une fraction de dénominateur 100 : **t % = $\dfrac{t}{100}$**.
    - Énoncer la règle de calcul pour appliquer un pourcentage à une grandeur : **Résultat = (Grandeur × t) ÷ 100**.
    - Définir l'**échelle** d'une carte ou d'un plan comme le quotient : **Échelle = Distance sur le plan ÷ Distance réelle sur le terrain** (exprimées dans la même unité).
 
@@ -68,10 +68,10 @@
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
-| **1. Motivation / Situation de départ** *(15 min)* | • Montre une affiche publicitaire d'un magasin de Mbolo à Libreville : « Grande Braderie : -20 % sur tous les téléviseurs ! » et une carte du Gabon portant l'indication : « Échelle : 1 / 5 000 000 ».<br>• Demande : « Que signifie concrètement 20 % ? Que signifie l'échelle 1 / 5 000 000 ? » | • Expliquent : 20 % signifie 20 FCFA de réduction pour chaque tranche de 100 FCFA dépensée.<br>• Comprennent que l'échelle est une réduction proportionnelle de la réalité sur le papier. | **Problématique 2 :**<br>Comment calculer un pourcentage d'une grandeur ? Comment calculer un prix soldé ? Comment utiliser une échelle pour mesurer la distance entre deux villes gabonaises ? |
-| **2. Recherche & Découverte** *(35 min)* | • Propose de calculer 20 % de remise sur un article de 50 000 FCFA.<br>  Fait écrire 20 % = 20 / 100.<br>  Fait calculer : (50 000 × 20) ÷ 100 ou 50 000 × 0,20 = 10 000 FCFA.<br>  Puis le nouveau prix : 50 000 - 10 000 = 40 000 FCFA.<br>• Propose une carte à l'échelle 1 / 100 000 (1 cm sur la carte représente 100 000 cm = 1 km en réalité). Si la distance Libreville-Ntoum mesure 38 cm sur cette carte, quelle est la distance réelle ? | • Découvrent la formule du pourcentage : (Montant × t) ÷ 100.<br>• Constatent qu'une réduction se soustrait et qu'une taxe s'ajoute.<br>• Calculent la distance réelle : 38 × 1 km = 38 km.<br>• Comprennent que l'échelle est un coefficient de proportionnalité avec des unités identiques. | **Découverte fondamentale 2 :**<br>• **t % = t / 100**.<br>• Pourcentage d'une quantité = (Quantité × t) ÷ 100.<br>• **Nouveau prix soldé = Prix initial - Réduction**.<br>• **Échelle = Distance carte ÷ Distance réelle** (dans la même unité). |
+| **1. Motivation / Situation de départ** *(15 min)* | • Montre une affiche publicitaire d'un magasin de Mbolo à Libreville : « Grande Braderie : -20 % sur tous les téléviseurs ! » et une carte du Gabon portant l'indication : « Échelle : $\dfrac{1}{5}$ 000 000 ».<br>• Demande : « Que signifie concrètement 20 % ? Que signifie l'échelle $\dfrac{1}{5}$ 000 000 ? » | • Expliquent : 20 % signifie 20 FCFA de réduction pour chaque tranche de 100 FCFA dépensée.<br>• Comprennent que l'échelle est une réduction proportionnelle de la réalité sur le papier. | **Problématique 2 :**<br>Comment calculer un pourcentage d'une grandeur ? Comment calculer un prix soldé ? Comment utiliser une échelle pour mesurer la distance entre deux villes gabonaises ? |
+| **2. Recherche & Découverte** *(35 min)* | • Propose de calculer 20 % de remise sur un article de 50 000 FCFA.<br>  Fait écrire 20 % = $\dfrac{20}{100}$.<br>  Fait calculer : (50 000 × 20) ÷ 100 ou 50 000 × 0,20 = 10 000 FCFA.<br>  Puis le nouveau prix : 50 000 - 10 000 = 40 000 FCFA.<br>• Propose une carte à l'échelle $\dfrac{1}{100}$ 000 (1 cm sur la carte représente 100 000 cm = 1 km en réalité). Si la distance Libreville-Ntoum mesure 38 cm sur cette carte, quelle est la distance réelle ? | • Découvrent la formule du pourcentage : (Montant × t) ÷ 100.<br>• Constatent qu'une réduction se soustrait et qu'une taxe s'ajoute.<br>• Calculent la distance réelle : 38 × 1 km = 38 km.<br>• Comprennent que l'échelle est un coefficient de proportionnalité avec des unités identiques. | **Découverte fondamentale 2 :**<br>• **t % = $\dfrac{t}{100}$**.<br>• Pourcentage d'une quantité = (Quantité × t) ÷ 100.<br>• **Nouveau prix soldé = Prix initial - Réduction**.<br>• **Échelle = Distance carte ÷ Distance réelle** (dans la même unité). |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement le pourcentage et la formule de calcul.<br>• Traite les cas classiques : 50 % (la moitié), 25 % (le quart), 75 % (les trois quarts), 10 % (diviser par 10).<br>• Formalise la règle des échelles avec tableau de conversions de longueurs (cm, m, km). | • Notent les règles, les pourcentages remarquables et les exemples de cartes.<br>• Encadrent les formules. | **Trace écrite Séance 2 :**<br>• Définition et calcul des pourcentages.<br>• Réductions et augmentations.<br>• Définition et utilisation des échelles.<br>• Tableau de conversion cm en km. |
-| **4. Évaluation Formative 2** *(25 min)* | • Deux applications rapides :<br>  1. Calculer 15 % de 80 000 FCFA.<br>  2. Sur une carte à l'échelle 1 / 2 000 000, deux villes sont distantes de 6 cm. Quelle est la distance réelle en kilomètres ? | • Calculent :<br>  1. (80 000 × 15) ÷ 100 = 800 × 15 = 12 000 FCFA.<br>  2. Distance réelle = 6 × 2 000 000 cm = 12 000 000 cm = 120 km. | **Validation & Remédiation :**<br>Insister sur la conversion finale des centimètres en kilomètres (enlever 5 zéros : 1 km = 100 000 cm). |
+| **4. Évaluation Formative 2** *(25 min)* | • Deux applications rapides :<br>  1. Calculer 15 % de 80 000 FCFA.<br>  2. Sur une carte à l'échelle $\dfrac{1}{2}$ 000 000, deux villes sont distantes de 6 cm. Quelle est la distance réelle en kilomètres ? | • Calculent :<br>  1. (80 000 × 15) ÷ 100 = 800 × 15 = 12 000 FCFA.<br>  2. Distance réelle = 6 × 2 000 000 cm = 12 000 000 cm = 120 km. | **Validation & Remédiation :**<br>Insister sur la conversion finale des centimètres en kilomètres (enlever 5 zéros : 1 km = 100 000 cm). |
 
 ---
 
@@ -138,14 +138,14 @@ Pour trouver une valeur manquante dans un tableau de proportionnalité, l'élèv
 > [!IMPORTANT]
 > **Définition :**  
 > Un **pourcentage** est une façon d'exprimer une proportion par une fraction dont le **dénominateur est égal à 100**.  
-> La notation **t %** (qui se lit « t pour cent ») représente la fraction **t / 100**.
+> La notation **t %** (qui se lit « t pour cent ») représente la fraction **$\dfrac{t}{100}$**.
 
 #### Les pourcentages remarquables à connaître par cœur :
-* **50 %** = 50 / 100 = 1 / 2 : c'est la **moitié** (on divise par 2).
-* **25 %** = 25 / 100 = 1 / 4 : c'est le **quart** (on divise par 4).
-* **75 %** = 75 / 100 = 3 / 4 : ce sont les **trois quarts**.
-* **10 %** = 10 / 100 = 1 / 10 : c'est le **dixième** (on divise par 10).
-* **100 %** = 100 / 100 = 1 : c'est la **totalité** de la grandeur.
+* **50 %** = $\dfrac{50}{100}$ = $\dfrac{1}{2}$ : c'est la **moitié** (on divise par 2).
+* **25 %** = $\dfrac{25}{100}$ = $\dfrac{1}{4}$ : c'est le **quart** (on divise par 4).
+* **75 %** = $\dfrac{75}{100}$ = $\dfrac{3}{4}$ : ce sont les **trois quarts**.
+* **10 %** = $\dfrac{10}{100}$ = $\dfrac{1}{10}$ : c'est le **dixième** (on divise par 10).
+* **100 %** = $\dfrac{100}{100}$ = 1 : c'est la **totalité** de la grandeur.
 
 ---
 
@@ -180,9 +180,9 @@ Sur une carte géographique ou le plan d'une maison, les distances représentée
 > **Définition de l'échelle :**  
 > L'**échelle** d'un plan ou d'une carte est le quotient de la distance sur le plan par la distance réelle correspondante, **exprimées dans la même unité de longueur** :  
 > **Échelle = Distance sur le plan ÷ Distance réelle**  
-> Elle s'écrit généralement sous la forme d'une fraction dont le numérateur est 1 : **1 / N**.
+> Elle s'écrit généralement sous la forme d'une fraction dont le numérateur est 1 : **$\dfrac{1}{N}$**.
 
-* **Que signifie une échelle de 1 / 50 000 ?**  
+* **Que signifie une échelle de $\dfrac{1}{50}$ 000 ?**  
   Cela signifie que **1 cm sur la carte représente 50 000 cm en réalité** (soit 500 m, ou 0,5 km sur le terrain). Toutes les dimensions réelles ont été réduites 50 000 fois.
 
 #### Tableau de rappel des conversions utiles :
@@ -251,7 +251,7 @@ Une voiture roule à vitesse constante sur la route nationale RN1 entre Librevil
 3. Combien de kilomètres la voiture peut-elle parcourir avec un plein de 42 litres ?
 
 #### Exercice 4 : Utilisation d'une carte à l'échelle
-Sur une carte touristique du Gabon à l'échelle **1 / 2 500 000** :
+Sur une carte touristique du Gabon à l'échelle **$\dfrac{1}{2}$ 500 000** :
 1. Que signifie concrètement cette échelle ?
 2. La distance mesurée à la règle entre Libreville et Oyem sur cette carte est de **12 cm**. Quelle est la distance réelle sur le terrain en centimètres, puis en kilomètres ?
 3. La distance réelle entre Libreville et Lambaréné est d'environ **240 km**. Quelle sera la longueur en centimètres du segment représentant ce trajet sur la carte ?
@@ -274,7 +274,7 @@ Madame la gestionnaire présente aux élèves les données suivantes :
    La coopérative décide de revendre les cahiers aux élèves en appliquant une marge bénéficiaire modérée de **10 % par rapport au prix d'achat net unitaire remisé**.
 
 3. **Plan de la nouvelle salle de vente :**  
-   Pour installer la boutique, l'intendant trace le plan d'un local rectangulaire à l'échelle **1 / 50**.  
+   Pour installer la boutique, l'intendant trace le plan d'un local rectangulaire à l'échelle **$\dfrac{1}{50}$**.  
    Sur le plan, la salle mesure **16 cm de long** et **10 cm de large**.
 
 **Consignes pour l'élève de 6ème :**
@@ -312,11 +312,11 @@ Madame la gestionnaire présente aux élèves les données suivantes :
      - Pour 50 km (la moitié de 100 km) : 7 ÷ 2 = **3,5 litres**.
      - Pour 250 km : (250 × 7) ÷ 100 = **17,5 litres**.
      - Pour 400 km : 4 × 7 = **28 litres**.
-     - Pour 42 litres : 42 ÷ (7 / 100) = (42 ÷ 7) × 100 = 6 × 100 = **600 km**.
-  2. Le coefficient pour passer de la distance au carburant est : 7 ÷ 100 = **0,07 L/km**.
+     - Pour 42 litres : 42 ÷ ($\dfrac{7}{100}$) = (42 ÷ 7) × 100 = 6 × 100 = **600 km**.
+  2. Le coefficient pour passer de la distance au carburant est : 7 ÷ 100 = **0,07 $\dfrac{L}{km}$**.
   3. Avec 42 litres, la voiture parcourt **600 kilomètres**.
 * **Exercice 4 :**
-  1. L'échelle 1 / 2 500 000 signifie que 1 cm sur la carte représente 2 500 000 cm dans la réalité (soit 25 km).
+  1. L'échelle $\dfrac{1}{2}$ 500 000 signifie que 1 cm sur la carte représente 2 500 000 cm dans la réalité (soit 25 km).
   2. Distance réelle = 12 cm × 2 500 000 = 30 000 000 cm.  
      Or 100 000 cm = 1 km, donc 30 000 000 cm = **300 km**.
   3. 240 km = 24 000 000 cm.  
@@ -333,8 +333,8 @@ Madame la gestionnaire présente aux élèves les données suivantes :
    * Prix de vente unitaire aux élèves = 510 + 51 = **561 FCFA**.
    * Bénéfice total = 800 cahiers × 51 FCFA = **40 800 FCFA**  
      *(ou recette totale = 800 × 561 = 448 800 FCFA, d'où bénéfice = 448 800 - 408 000 = 40 800 FCFA)*.
-3. **Dimensions et aire réelles du local (échelle 1 / 50) :**
-   * Échelle 1 / 50 signifie que les dimensions réelles sont 50 fois plus grandes que sur le plan.
+3. **Dimensions et aire réelles du local (échelle $\dfrac{1}{50}$) :**
+   * Échelle $\dfrac{1}{50}$ signifie que les dimensions réelles sont 50 fois plus grandes que sur le plan.
    * Longueur réelle = 16 cm × 50 = 800 cm = **8 mètres**.
    * Largeur réelle = 10 cm × 50 = 500 cm = **5 mètres**.
    * Aire réelle au sol = 8 m × 5 m = **40 m²**.
@@ -371,12 +371,12 @@ Si 3 ananas coûtent 1 500 FCFA, combien coûtent 7 ananas au même tarif unitai
 
 #### Question 3
 Quelle fraction représente le pourcentage 25 % ?
-- [ ] A) 1 / 2
-- [x] B) 1 / 4
-- [ ] C) 2 / 5
-- [ ] D) 1 / 25
+- [ ] A) $\dfrac{1}{2}$
+- [x] B) $\dfrac{1}{4}$
+- [ ] C) $\dfrac{2}{5}$
+- [ ] D) $\dfrac{1}{25}$
 > **Explication didactique :**  
-> *Bonne réponse : B.* 25 % = 25 / 100. En simplifiant par 25 au numérateur et au dénominateur : 25 ÷ 25 = 1 et 100 ÷ 25 = 4, soit 1 / 4 (le quart).
+> *Bonne réponse : B.* 25 % = $\dfrac{25}{100}$. En simplifiant par 25 au numérateur et au dénominateur : 25 ÷ 25 = 1 et 100 ÷ 25 = 4, soit $\dfrac{1}{4}$ (le quart).
 
 ---
 
@@ -403,7 +403,7 @@ Un pantalon coûte 20 000 FCFA. Pendant les soldes, il bénéficie d'une réduct
 ---
 
 #### Question 6
-Sur une carte à l'échelle 1 / 100 000, que représente 1 cm mesuré sur le papier ?
+Sur une carte à l'échelle $\dfrac{1}{100}$ 000, que représente 1 cm mesuré sur le papier ?
 - [ ] A) 100 mètres
 - [x] B) 1 kilomètre
 - [ ] C) 10 kilomètres
@@ -415,13 +415,13 @@ Sur une carte à l'échelle 1 / 100 000, que représente 1 cm mesuré sur le pap
 
 #### Question 7
 Deux villes distantes de 80 km dans la réalité sont représentées sur une carte par un segment de 4 cm. Quelle est l'échelle de cette carte ?
-- [ ] A) 1 / 20 000
-- [ ] B) 1 / 200 000
-- [x] C) 1 / 2 000 000
-- [ ] D) 1 / 80 000
+- [ ] A) $\dfrac{1}{20}$ 000
+- [ ] B) $\dfrac{1}{200}$ 000
+- [x] C) $\dfrac{1}{2}$ 000 000
+- [ ] D) $\dfrac{1}{80}$ 000
 > **Explication didactique :**  
 > *Bonne réponse : C.* Convertissons la distance réelle en centimètres : 80 km = 8 000 000 cm.  
-> L'échelle est le rapport : 4 / 8 000 000 = (4 ÷ 4) / (8 000 000 ÷ 4) = 1 / 2 000 000.
+> L'échelle est le rapport : $\dfrac{4}{8}$ 000 000 = (4 ÷ 4) / (8 000 000 ÷ 4) = $\dfrac{1}{2}$ 000 000.
 
 ---
 

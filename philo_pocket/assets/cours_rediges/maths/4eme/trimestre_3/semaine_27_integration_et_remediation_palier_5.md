@@ -76,7 +76,7 @@ Au terme de ce Palier 5, l'apprenant de 4ème doit maîtriser et mobiliser de ma
 - 💡 *Remède PhiloPocket :* On ne sait pas encore si le triangle est rectangle ! On doit impérativement calculer **séparément** d'un côté BC² = 100, et d'un autre côté AB² + AC² = 36 + 64 = 100, puis constater l'égalité.
 
 #### Piège n°4 : Confondre troncature et arrondi
-- ⚠️ *Erreur classique :* Donner 3,66 comme arrondi de 11 / 3 = 3,6666...
+- ⚠️ *Erreur classique :* Donner 3,66 comme arrondi de $\dfrac{11}{3}$ = 3,6666...
 - 💡 *Remède PhiloPocket :* 3,66 est la troncature. Pour l'arrondi au centième, on regarde le 3ème chiffre (6 ≥ 5), donc on arrondit au centième supérieur : **3,67**.
 
 ---
@@ -132,13 +132,13 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
    - On constate que **BC² = AB² + AC²**.  
      D'après la **réciproque du théorème de Pythagore**, le triangle ABC est **rectangle en A**. (1 pt)  
 2. **Aire de la parcelle :**  
-   Aire = (AB × AC) / 2 = (75 × 100) / 2 = 7 500 / 2 = **3 750 m²**. (2 pts)
+   Aire = (AB × AC) / 2 = (75 × 100) / 2 = 7 $\dfrac{500}{2}$ = **3 750 m²**. (2 pts)
 
 ### Partie B : Cercle inscrit & Bissectrices (5 points)
 1. Le centre I du bassin est le **centre du cercle inscrit**, qui est le **point de concours des trois bissectrices intérieures** du triangle ABC. (2 pts)  
 2. Elle doit tracer les **bissectrices** des angles au sommet A, B et C (à l'aide d'un théodolite ou au ruban et piquet). (1 pt)  
 3. Calcul du rayon r :  
-   r = (75 + 100 - 125) / 2 = (175 - 125) / 2 = 50 / 2 = **25 mètres**. (2 pts)
+   r = (75 + 100 - 125) / 2 = (175 - 125) / 2 = $\dfrac{50}{2}$ = **25 mètres**. (2 pts)
 
 ### Partie C : Inéquations & Seuil de rentabilité (5 points)
 1. Coût total : C(x) = 800x + 120 000.  
@@ -147,7 +147,7 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
 3. Condition de bénéfice strictement positif :  
    B(x) > 0 <=> 1 200x - 120 000 > 0  
    1 200x > 120 000  
-   x > 120 000 / 1 200  (comme 1 200 > 0, le sens est conservé)  
+   x > 120 $\dfrac{000}{1}$ 200  (comme 1 200 > 0, le sens est conservé)  
    **x > 100**. (2 pts)  
    L'agronome doit vendre au minimum **101 paniers** pour dégager un bénéfice net. (1 pt)
 
@@ -155,7 +155,7 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
 Résolution de M(x) = 0 :  
 (3x - 6)(10 - 2x) = 0  
 D'après la propriété du produit nul, un produit de facteurs est nul si et seulement si l'un au moins des facteurs est nul. (1 pt)  
-- Soit 3x - 6 = 0 => 3x = 6 => x = 6 / 3 = **2**. (2 pts)  
+- Soit 3x - 6 = 0 => 3x = 6 => x = $\dfrac{6}{3}$ = **2**. (2 pts)  
 - Soit 10 - 2x = 0 => -2x = -10 => x = -10 / (-2) = **5**. (2 pts)  
 La marge est nulle si le prix unitaire est fixé à **2 000 FCFA** (x = 2) ou à **5 000 FCFA** (x = 5).
 
@@ -192,7 +192,7 @@ B. x = -4 et x = 5
 C. x = 8 et x = -15  
 D. x = 2 et x = 3  
 *Réponse correcte :* A  
-*Explication :* 2x - 8 = 0 donne x = 4, et 3x + 15 = 0 donne x = -15 / 3 = -5.
+*Explication :* 2x - 8 = 0 donne x = 4, et 3x + 15 = 0 donne x = -$\dfrac{15}{3}$ = -5.
 
 **Question 2 :** Dans un triangle, le centre du cercle inscrit est le point d'intersection des :  
 A. Trois médianes  
@@ -218,7 +218,7 @@ D. On ne peut pas savoir
 *Réponse correcte :* B  
 *Explication :* 29² = 841 et 20² + 21² = 400 + 441 = 841. D'après la réciproque de Pythagore, il est rectangle.
 
-**Question 5 :** Quel est l'arrondi au centième du quotient rationnel 19 / 7 = 2,71428... ?  
+**Question 5 :** Quel est l'arrondi au centième du quotient rationnel $\dfrac{19}{7}$ = 2,71428... ?  
 A. 2,71  
 B. 2,72  
 C. 2,714  

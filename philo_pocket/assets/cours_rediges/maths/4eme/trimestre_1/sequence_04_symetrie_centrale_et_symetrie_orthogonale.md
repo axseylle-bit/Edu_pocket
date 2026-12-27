@@ -167,9 +167,9 @@ On construit les points E' et F' symétriques respectifs de E et F par rapport a
 ### Niveau 3 : Problème de synthèse en contexte gabonais (Compétence intégrée)
 
 **Exercice 4 : Aménagement d'un parc floral à Franceville (Haut-Ogooué)**
-La mairie de Franceville souhaite aménager un jardin public ornemental en bordure de la rivière Mpassa. Le parterre central a la forme d'un parallélogramme ABCD de centre O, tel que AB = 12 m, BC = 8 m et l'angle ABC = 60°.
+La mairie de Franceville souhaite aménager un jardin public ornemental en bordure de la rivière Mpassa. Le parterre central a la forme d'un parallélogramme ABCD de centre O, tel que AB = 12 m, BC = 8 m et l'angle $\widehat{ABC}$ = 60°.
 1. Justifier que le point O est le centre de symétrie du parterre ABCD.
-2. En déduire, sans instrument de mesure direct, la longueur du côté opposé [CD] et la mesure de l'angle ADC.
+2. En déduire, sans instrument de mesure direct, la longueur du côté opposé [CD] et la mesure de l'angle $\widehat{ADC}$.
 3. Pour l'arrosage automatique, un tuyau rectiligne relie le point A au milieu I du segment [BC].
    Par la symétrie centrale de centre O, quelle est l'image du point C ? Quelle est l'image de la droite (BC) ?
    En déduire l'aménagement symétrique exact prévu pour la seconde moitié du parc.
@@ -211,7 +211,7 @@ La mairie de Franceville souhaite aménager un jardin public ornemental en bordu
 ### Corrigé Niveau 3 (Parc de Franceville) (2,5 pts)
 1. Dans un parallélogramme, les diagonales se coupent en leur milieu commun O. Par conséquent, O est le milieu de [AC] et de [BD], ce qui prouve que **le point O est le centre de symétrie du parallélogramme ABCD**. (0,75 pt)
 2. - Par symétrie de centre O, le segment symétrique de [AB] est [CD]. La symétrie centrale conservant les longueurs, **CD = AB = 12 m**. (0,5 pt)  
-   - Les angles consécutifs dans un parallélogramme sont supplémentaires : l'angle ADC = 180° - 60° = **120°**. (0,5 pt)
+   - Les angles consécutifs dans un parallélogramme sont supplémentaires : l'angle $\widehat{ADC}$ = 180° - 60° = **120°**. (0,5 pt)
 3. L'image du point C par rapport à O est le point A. L'image de la droite (BC) est la droite parallèle passant par son image A, c'est-à-dire la droite **(AD)**. Le tuyau symétrique reliera donc le sommet C au milieu du côté [AD]. (0,75 pt)
 
 ---

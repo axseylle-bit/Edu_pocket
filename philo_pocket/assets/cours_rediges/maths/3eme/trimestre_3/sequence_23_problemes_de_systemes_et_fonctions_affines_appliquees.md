@@ -80,7 +80,7 @@ Le seuil de rentabilité est la valeur de x pour laquelle deux offres ont exacte
 **f(x) = g(x)**  c'est-à-dire :
 250x = 100x + 4 500
 250x - 100x = 4 500
-150x = 4 500  =>  **x = 4 500 / 150 = 30 Go**.
+150x = 4 500  =>  **x = 4 $\dfrac{500}{150}$ = 30 Go**.
 
 #### 3. Interprétation graphique et prise de décision
 - Pour une consommation **inférieure à 30 Go** : la droite de la Formule A est en dessous de celle de la Formule B, donc la Formule A est la moins chère.
@@ -119,7 +119,7 @@ Si on augmente sa longueur de 5 mètres et qu'on diminue sa largeur de 3 mètres
 Un imprimeur de Libreville propose deux tarifs pour les livrets scolaires :
 - Tarif 1 : 35 FCFA la page sans abonnement.
 - Tarif 2 : Carte annuelle de 3 000 FCFA, puis 20 FCFA la page.
-1. Exprimer le prix payé P1(x) et P2(x) en fonction du nombre de pages x.
+1. Exprimer le prix payé $P_1$(x) et $P_2$(x) en fonction du nombre de pages x.
 2. À partir de combien de pages le Tarif 2 devient-il plus rentable que le Tarif 1 ?
 
 ---
@@ -183,7 +183,7 @@ Un jus de bissap coûte **350 FCFA** et un beignet coûte **200 FCFA**.
    La longueur initiale est **42 m** et la largeur initiale est **26 m**.
 
 ### Solution 2.2
-1. P1(x) = **35x** et P2(x) = **20x + 3 000**.
+1. $P_1$(x) = **35x** et $P_2$(x) = **20x + 3 000**.
 2. Seuil : 35x = 20x + 3 000  =>  15x = 3 000  =>  x = 200 pages.
    À partir de **201 pages**, le Tarif 2 devient strictement plus économique.
 
@@ -206,7 +206,7 @@ Un jus de bissap coûte **350 FCFA** et un beignet coûte **200 FCFA**.
       Donc **C2(t) = 5 400t + 18 000**.
    b) Seuil de rentabilité :
       9 000t = 5 400t + 18 000
-      3 600t = 18 000  =>  **t = 18 000 / 3 600 = 5 heures**.
+      3 600t = 18 000  =>  **t = 18 $\dfrac{000}{3}$ 600 = 5 heures**.
       À partir de **5 heures de navigation**, le moteur Éco-Performant devient plus rentable.
 
 ---
@@ -254,7 +254,7 @@ Si le coût fixe d'une salle des fêtes à Moanda est de 50 000 FCFA et le trait
 - A) C(n) = 53 500n  
 - B) C(n) = 3 500n + 50 000  
 - C) C(n) = 50 000n + 3 500  
-- D) C(n) = n / 3 500 + 50 000  
+- D) C(n) = $\dfrac{n}{3}$ 500 + 50 000  
 *Réponse correcte :* B  
 *Explication :* La dépense totale est la somme de la part variable proportionnelle aux invités (3 500n) et de la part fixe (50 000).
 

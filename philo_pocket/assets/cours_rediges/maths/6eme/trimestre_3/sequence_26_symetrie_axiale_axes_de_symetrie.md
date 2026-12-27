@@ -21,8 +21,8 @@
   - Matériel individuel élève : règle graduée, équerre, compas, papier calque transparent, ciseaux, petits miroirs de poche.
 * **Prérequis exigés :**
   - Droites perpendiculaires et angles droits (Semaine 5).
-  - Médiatrice d'un segment et son tracé (Semaine 11 / Séquence 10).
-  - Symétrie centrale (Semaine 20 / Séquence 18) pour bien différencier pliage et demi-tour.
+  - Médiatrice d'un segment et son tracé (Semaine $\dfrac{11}{S}$équence 10).
+  - Symétrie centrale (Semaine $\dfrac{20}{S}$équence 18) pour bien différencier pliage et demi-tour.
 
 ---
 

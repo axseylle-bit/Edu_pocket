@@ -46,7 +46,7 @@
 Au Centre Hospitalier Universitaire de Libreville (CHUL), l'architecte conçoit une rampe d'accès inclinée pour brancards.
 La rampe forme un triangle ABC rectangle en B :
 - La rampe elle-même est le segment [AC] (l'hypoténuse), de longueur **AC = 12 mètres**.
-- L'angle d'inclinaison avec le sol horizontal est l'angle CAB, mesurant **15°**.
+- L'angle d'inclinaison avec le sol horizontal est l'angle $\widehat{CAB}$, mesurant **15°**.
 Pour poser les dalles de fondation au sol [AB], le maçon a besoin de connaître la longueur exacte de l'emprise au sol AB.
 Comment relier l'angle aigu de 15° et les longueurs des côtés du triangle rectangle ?
 
@@ -58,7 +58,7 @@ Comment relier l'angle aigu de 15° et les longueurs des côtés du triangle rec
 Soit un triangle ABC rectangle en B :
 - Le côté [AC] opposé à l'angle droit est l'**hypoténuse**.
 - Pour l'angle aigu BAC :
-  - Le côté [AB] qui forme cet angle avec l'hypoténuse est appelé le **côté adjacent à l'angle BAC**.
+  - Le côté [AB] qui forme cet angle avec l'hypoténuse est appelé le **côté adjacent à l'angle $\widehat{BAC}$**.
   - Le côté [BC] situé en face est le côté opposé.
 
 #### B. Définition du cosinus d'un angle aigu
@@ -66,7 +66,7 @@ Dans un triangle rectangle, le **cosinus d'un angle aigu** est le quotient de la
 **cos(Angle) = Côté adjacent / Hypoténuse**
 
 Dans le triangle ABC rectangle en B :
-**cos(BAC) = AB / AC**
+**cos(BAC) = $\dfrac{AB}{AC}$**
 
 #### C. Propriété fondamentale
 Comme dans tout triangle rectangle, l'hypoténuse est le côté le plus long (Côté adjacent < Hypoténuse), pour tout angle aigu :
@@ -88,16 +88,16 @@ Comme dans tout triangle rectangle, l'hypoténuse est le côté le plus long (C�
 ### 3. Les deux calculs types avec le cosinus
 
 #### Type 1 : Calculer la longueur du côté adjacent
-Dans un triangle ABC rectangle en B, AC = 10 cm et l'angle BAC = 30°. Calculer AB.
-- cos(BAC) = AB / AC
-- cos(30°) = AB / 10
+Dans un triangle ABC rectangle en B, AC = 10 cm et l'angle $\widehat{BAC}$ = 30°. Calculer AB.
+- cos(BAC) = $\dfrac{AB}{AC}$
+- cos(30°) = $\dfrac{AB}{10}$
 - **AB = 10 × cos(30°)** ≈ 10 × 0,866 = **8,66 cm**.
 
 #### Type 2 : Calculer la longueur de l'hypoténuse
-Dans un triangle EFG rectangle en F, EF = 7 cm et l'angle FEG = 40°. Calculer EG.
-- cos(FEG) = EF / EG
-- cos(40°) = 7 / EG
-- **EG = 7 / cos(40°)** ≈ 7 / 0,766 = **9,14 cm**.
+Dans un triangle EFG rectangle en F, EF = 7 cm et l'angle $\widehat{FEG}$ = 40°. Calculer EG.
+- cos(FEG) = $\dfrac{EF}{EG}$
+- cos(40°) = $\dfrac{7}{EG}$
+- **EG = 7 / cos(40°)** ≈ $\dfrac{7}{0}$,766 = **9,14 cm**.
 
 ---
 
@@ -135,8 +135,8 @@ On ne change pas les solutions d'une équation si l'on **ajoute ou retranche le 
 
 #### Règle 2 : Multiplication et division
 On ne change pas les solutions d'une équation si l'on **multiplie ou divise par un même nombre non nul** ses deux membres :
-- Si **a × x = b** (avec a ≠ 0), alors **x = b / a**.
-  - Exemple : 4x = 28 => x = 28 / 4 = **7**.
+- Si **a × x = b** (avec a ≠ 0), alors **x = $\dfrac{b}{a}$**.
+  - Exemple : 4x = 28 => x = $\dfrac{28}{4}$ = **7**.
   - Exemple : -3x = 15 => x = 15 / (-3) = **-5**.
 
 ---
@@ -153,7 +153,7 @@ Pour résoudre une équation du type **ax + b = c** :
 Résoudre l'équation : **5x - 7 = 18**
 - 5x = 18 + 7
 - 5x = 25
-- x = 25 / 5 = **5**
+- x = $\dfrac{25}{5}$ = **5**
 - *Vérification :* 5 × 5 - 7 = 25 - 7 = 18 (Exact ! La solution est 5).
 
 ---
@@ -172,7 +172,7 @@ Résoudre l'équation : **5x - 7 = 18**
    a) cos(25°) ; b) cos(60°) ; c) cos(80°).
 2. Déterminer la mesure au degré près de l'angle dont le cosinus vaut :
    a) 0,5 ; b) 0,866 ; c) 0,707.
-3. Soit un triangle ABC rectangle en B tel que AC = 8 cm et l'angle BAC = 45°.
+3. Soit un triangle ABC rectangle en B tel que AC = 8 cm et l'angle $\widehat{BAC}$ = 45°.
    Calculer la longueur du côté AB.
 
 **Exercice 2 : Résolution d'équations simples**
@@ -191,9 +191,9 @@ Résoudre dans l'ensemble des nombres relatifs les équations suivantes :
 **Exercice 3 : Calcul d'angle et d'hypoténuse par trigonométrie**
 1. Soit un triangle MNP rectangle en N tel que MN = 6 cm et NP = 8 cm.
    a) Calculer la longueur de l'hypoténuse MP grâce au théorème de Pythagore.
-   b) Exprimer le cosinus de l'angle NMP.
-   c) En déduire la mesure au degré près de l'angle NMP.
-2. Soit un triangle DEF rectangle en D tel que DE = 5 cm et l'angle DEF = 35°.
+   b) Exprimer le cosinus de l'angle $\widehat{NMP}$.
+   c) En déduire la mesure au degré près de l'angle $\widehat{NMP}$.
+2. Soit un triangle DEF rectangle en D tel que DE = 5 cm et l'angle $\widehat{DEF}$ = 35°.
    Calculer la longueur de l'hypoténuse EF arrondie au millimètre.
 
 **Exercice 4 : Équations avec des termes en x des deux côtés**
@@ -224,42 +224,42 @@ Une entreprise d'énergie solaire installe des panneaux photovoltaïques sur le 
 **Exercice 1 :** (2 pts)
 1. a) cos(25°) ≈ **0,91** ; b) cos(60°) = **0,5** ; c) cos(80°) ≈ **0,17**. (0,75 pt)
 2. a) arccos(0,5) = **60°** ; b) arccos(0,866) ≈ **30°** ; c) arccos(0,707) ≈ **45°**. (0,75 pt)
-3. Dans ABC rectangle en B : cos(45°) = AB / 8 => AB = 8 × cos(45°) ≈ 8 × 0,707 = **5,66 cm**. (0,5 pt)
+3. Dans ABC rectangle en B : cos(45°) = $\dfrac{AB}{8}$ => AB = 8 × cos(45°) ≈ 8 × 0,707 = **5,66 cm**. (0,5 pt)
 
 **Exercice 2 :** (0,5 pt par équation = 3 pts)
 1. x = 9 - 14 = **-5**
 2. x = -15 + 8 = **-7**
-3. x = 42 / 6 = **7**
+3. x = $\dfrac{42}{6}$ = **7**
 4. x = 35 / (-5) = **-7**
-5. 3x = 19 - 4 = 15 => x = 15 / 3 = **5**
-6. 2x = 5 + 11 = 16 => x = 16 / 2 = **8**
+5. 3x = 19 - 4 = 15 => x = $\dfrac{15}{3}$ = **5**
+6. 2x = 5 + 11 = 16 => x = $\dfrac{16}{2}$ = **8**
 
 ---
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
-1. a) MP² = MN² + NP² = 6² + 8² = 36 + 64 = 100 => MP = √100 = **10 cm**. (0,75 pt)  
-   b) cos(NMP) = MN / MP = 6 / 10 = **0,6**. (0,5 pt)  
+1. a) MP² = MN² + NP² = 6² + 8² = 36 + 64 = 100 => MP = $\sqrt{100}$ = **10 cm**. (0,75 pt)  
+   b) cos(NMP) = $\dfrac{MN}{MP}$ = $\dfrac{6}{10}$ = **0,6**. (0,5 pt)  
    c) Angle NMP = arccos(0,6) ≈ **53°** (53,13°). (0,5 pt)
-2. cos(DEF) = DE / EF => cos(35°) = 5 / EF => EF = 5 / cos(35°) ≈ 5 / 0,819 = **6,1 cm**. (0,75 pt)
+2. cos(DEF) = $\dfrac{DE}{EF}$ => cos(35°) = $\dfrac{5}{EF}$ => EF = 5 / cos(35°) ≈ $\dfrac{5}{0}$,819 = **6,1 cm**. (0,75 pt)
 
 **Exercice 4 :** (2,5 pts)
-1. 7x - 4x = 10 + 5 => 3x = 15 => x = 15 / 3 = **5**. (0,75 pt)
-2. 6x - 3 = 4x + 7 => 6x - 4x = 7 + 3 => 2x = 10 => x = 10 / 2 = **5**. (1 pt)
+1. 7x - 4x = 10 + 5 => 3x = 15 => x = $\dfrac{15}{3}$ = **5**. (0,75 pt)
+2. 6x - 3 = 4x + 7 => 6x - 4x = 7 + 3 => 2x = 10 => x = $\dfrac{10}{2}$ = **5**. (1 pt)
 3. 5 - x - 2 = 3x - 9 => 3 - x = 3x - 9 => -x - 3x = -9 - 3 => -4x = -12 => x = -12 / (-4) = **3**. (0,75 pt)
 
 ---
 
 ### Corrigé Niveau 3 (Installation solaire à Oyem) (2,5 pts)
 1. Dans le triangle ABC rectangle en C :  
-   cos(20°) = AC / AB = AC / 2  
+   cos(20°) = $\dfrac{AC}{AB}$ = $\dfrac{AC}{2}$  
    AC = 2 × cos(20°) ≈ 2 × 0,9397 ≈ **1,88 mètre** (soit 188 cm). (1 pt)
 2. a) L'équation traduisant la facture est :  
    **150 000n + 250 000 = 1 450 000**. (0,75 pt)  
    b) Résolution :  
    150 000n = 1 450 000 - 250 000  
    150 000n = 1 200 000  
-   n = 1 200 000 / 150 000 = **8**.  
+   n = 1 200 $\dfrac{000}{150}$ 000 = **8**.  
    L'installation comprend exactement **8 panneaux solaires**. (0,75 pt)
 
 ---
@@ -285,9 +285,9 @@ Quelle est la valeur exacte de cos(60°) ?
 - A) 0
 - B) 0,5
 - C) 1
-- D) √2
+- D) $\sqrt{2}$
 *Réponse correcte :* **B**  
-*Explication :* Le cosinus d'un angle de 60° vaut exactement 1/2 = 0,5.
+*Explication :* Le cosinus d'un angle de 60° vaut exactement $\dfrac{1}{2}$ = 0,5.
 
 ### Question 3
 Le cosinus d'un angle aigu peut-il être égal à 1,4 ?
@@ -323,7 +323,7 @@ Quelle est la solution de l'équation 4x = -24 ?
 - C) -20
 - D) -28
 *Réponse correcte :* **B**  
-*Explication :* x = -24 / 4 = -6.
+*Explication :* x = -$\dfrac{24}{4}$ = -6.
 
 ### Question 7
 Quelle est la solution de l'équation 3x - 5 = 16 ?
@@ -332,13 +332,13 @@ Quelle est la solution de l'équation 3x - 5 = 16 ?
 - C) 3
 - D) 21
 *Réponse correcte :* **A**  
-*Explication :* 3x = 16 + 5 = 21 => x = 21 / 3 = 7.
+*Explication :* 3x = 16 + 5 = 21 => x = $\dfrac{21}{3}$ = 7.
 
 ### Question 8
 Quelle opération permet de résoudre l'équation 2x + 1 = x + 6 ?
 - A) 2x - x = 6 - 1, d'où x = 5
 - B) 2x + x = 6 + 1, d'où 3x = 7
-- C) x = 6 / 2
+- C) x = $\dfrac{6}{2}$
 - D) x = 1 + 6
 *Réponse correcte :* **A**  
 *Explication :* On regroupe les termes en x à gauche (2x - x = x) et les constantes à droite (6 - 1 = 5), d'où x = 5.

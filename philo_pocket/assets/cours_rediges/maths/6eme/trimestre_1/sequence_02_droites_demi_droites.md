@@ -119,8 +119,8 @@ Pour dire qu'un point se trouve sur une droite, les mathématiciens utilisent de
 
 * Deux droites qui se coupent en un seul point sont appelées des **droites sécantes**.
 * Le point commun où elles se croisent s'appelle leur **point d'intersection**.
-* *Exemple :* Si la droite (d1) et la droite (d2) se coupent au point I, on dit que I est le point d'intersection :
-I ∈ (d1)   et   I ∈ (d2)
+* *Exemple :* Si la droite ($d_1$) et la droite ($d_2$) se coupent au point I, on dit que I est le point d'intersection :
+I ∈ ($d_1$)   et   I ∈ ($d_2$)
 
 ---
 
@@ -327,7 +327,7 @@ On place sur une feuille **4 points distincts** A, B, C et D. On suppose qu'aucu
 | **C2 : Utilisation des outils géométriques** | • Écriture exacte des notations avec crochet et parenthèse : [TD) et [TE).<br>• Énoncé précis et exact des 3 critères caractérisant les demi-droites opposées.<br>• Justification rigoureuse de l'alignement des balises (B_1, T, B_2 ∈ (d)). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement déductif fluide sans contradiction.<br>• Phrases de conclusion claires validant ou infirmant chaque propos.<br>• Vocabulaire géométrique employé avec exactitude (origine, sens, support, intersection). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Clarté de la rédaction, soin apporté aux notations, mise en valeur des justifications. | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
 
 ---
 

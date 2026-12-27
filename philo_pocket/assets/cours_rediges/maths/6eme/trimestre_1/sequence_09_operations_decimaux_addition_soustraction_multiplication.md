@@ -70,7 +70,7 @@
 ### Phase 2 : Découverte de la multiplication décimale (45 minutes)
 * **Situation concrète :**   > *À la station-service d'Owendo, le litre de gasoil coûte 575 FCFA. Un chauffeur de taxi achète 14,5 litres de carburant.*   > *Combien doit-il payer ?*
 * **Activité des Élèves :**   - On pose 575 × 14,5. Faut-il aligner les virgules comme pour l'addition ?   - Le professeur montre qu'on pose l'opération comme 575 × 145 sans s'occuper de la virgule pendant le calcul intermédiaire !   - À la fin, 14,5 a un seul chiffre après la virgule, donc le résultat aura un chiffre après la virgule.
-* **Expérimentation avec deux nombres à virgule :**   - 2,3 × 1,4 = 23 / 10 × 14 / 10 = 322 / 100 = 3,22.   - Constat : 1 chiffre après la virgule + 1 chiffre après la virgule = 2 chiffres après la virgule dans le produit !
+* **Expérimentation avec deux nombres à virgule :**   - 2,3 × 1,4 = $\dfrac{23}{10}$ × $\dfrac{14}{10}$ = $\dfrac{322}{100}$ = 3,22.   - Constat : 1 chiffre après la virgule + 1 chiffre après la virgule = 2 chiffres après la virgule dans le produit !
 
 ### Phase 3 : Multiplications rapides par 10, 100, 1 000 et ordres de grandeur (30 minutes)
 * Institutionnalisation du déplacement de la virgule.
@@ -457,7 +457,7 @@ Prix net de l'huile = 5 450 - 750 = **4 700 FCFA**
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Multiplication correcte décimal × entier (3,6 × 3 500 et 8,5 × 600).<br>- Addition correcte des 4 termes de la facture.<br>- Soustraction finale posée sans erreur de retenue (50 000 - 37 150). | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Tous les résultats numériques sont exacts (12 600 ; 5 100 ; 4 700 ; 37 150 ; 12 850).<br>- Les calculs s'enchaînent de façon logique et structurée. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable de l'unité FCFA sur tous les résultats monétaires.<br>- Clarté de la présentation de la facture finale. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
 
 
 ## Solutions détaillées des Travaux Dirigés

@@ -111,7 +111,7 @@ Soient a et b deux nombres relatifs, et m et p deux entiers naturels non nuls.
 | **Puissance d'une puissance** | **(aᵐ)ᵖ = aᵐˣᵖ** | (5²)³ = 5²ˣ³ = 5⁶ = 15 625 | 5² × 5² × 5² = 5²⁺²⁺² = 5⁶ |
 | **Puissance d'un produit** | **(a × b)ᵐ = aᵐ × bᵐ** | (2 × 3)³ = 2³ × 3³ = 8 × 27 = 216 | (2×3)×(2×3)×(2×3) = (2×2×2)×(3×3×3) |
 | **Quotient de puissances de même base (a ≠ 0, m ≥ p)** | **aᵐ / aᵖ = aᵐ⁻ᵖ** | 7⁵ / 7² = 7⁵⁻² = 7³ = 343 | Simplification de 2 facteurs 7 au numérateur |
-| **Puissance d'un quotient (b ≠ 0)** | **(a / b)ᵐ = aᵐ / bᵐ** | (4 / 5)² = 4² / 5² = 16 / 25 = 0,64 | (4/5) × (4/5) = (4×4) / (5×5) |
+| **Puissance d'un quotient (b ≠ 0)** | **($\dfrac{a}{b}$)ᵐ = aᵐ / bᵐ** | ($\dfrac{4}{5}$)² = 4² / 5² = $\dfrac{16}{25}$ = 0,64 | ($\dfrac{4}{5}$) × ($\dfrac{4}{5}$) = (4×4) / (5×5) |
 
 ---
 
@@ -214,7 +214,7 @@ L'Agence Nationale des Infrastructures Numériques et des Fréquences (ANINF) au
   F = 2 × 27 - 16 + 15 = 54 - 16 + 15 = 38 + 15 = **53**.
 - G = (2 + 3)² × 2 - 10² / 4  
   (2 + 3) = 5 ; 5² = 25 ; 10² = 100  
-  G = 25 × 2 - 100 / 4 = 50 - 25 = **25**.
+  G = 25 × 2 - $\dfrac{100}{4}$ = 50 - 25 = **25**.
 - H = 7 × (-2)⁴ - 3 × (-4)² + (-1)⁷  
   (-2)⁴ = +16 ; (-4)² = +16 ; (-1)⁷ = -1 (exposant impair)  
   H = 7 × 16 - 3 × 16 + (-1) = 112 - 48 - 1 = **63**.

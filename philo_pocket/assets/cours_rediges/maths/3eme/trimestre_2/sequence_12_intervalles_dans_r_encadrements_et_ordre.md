@@ -48,7 +48,7 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 À l'usine d'eau potable de **Ntoum**, le laboratoire effectue des contrôles quotidiens :
 - Le pH de l'eau distribuée doit vérifier la double inégalité : **6,5 ≤ pH ≤ 8,5**.
-- La teneur en résidus de chlore libre x (en mg/L) doit vérifier : **x > 0,2** et **x ≤ 0,8**.
+- La teneur en résidus de chlore libre x (en $\dfrac{mg}{L}$) doit vérifier : **x > 0,2** et **x ≤ 0,8**.
 1. Comment noter ces ensembles de nombres à l'aide de crochets appelés intervalles ?
 2. Les valeurs 6,5 et 8,5 font-elles partie des valeurs autorisées pour le pH ?
 3. La valeur 0,2 est-elle admise pour le chlore ? Comment orienter les crochets pour inclure ou exclure une borne ?
@@ -156,9 +156,9 @@ Pour encadrer **-3x + 10** sachant que **1 ≤ x ≤ 4** :
    a. E1 = 2x + 5  
    b. E2 = -3x + 4  
    c. E3 = 5 - x
-3. On donne : 1,414 < √2 < 1,415.
+3. On donne : 1,414 < $\sqrt{2}$ < 1,415.
    a. Quelle est l'amplitude de cet encadrement ?
-   b. Donner un encadrement de 3√2 - 2.
+   b. Donner un encadrement de 3$\sqrt{2}$ - 2.
 
 ### Niveau 3 : Situation de contrôle qualité du ciment
 À la cimenterie de **Ntoum**, la masse m (en kg) d'un sac de ciment doit respecter la norme : **m ∈ [49,5 ; 50,5]**.
@@ -202,8 +202,8 @@ Le poids à vide du camion est de 4 500 kg avec une incertitude de 50 kg : **P_v
       5 - 3 ≤ 5 - x ≤ 5 + 2 => **2 ≤ 5 - x ≤ 7**.
 3. 
    a. Amplitude = 1,415 - 1,414 = **0,001 = 10^(-3)**.  
-   b. 3 × 1,414 < 3√2 < 3 × 1,415 => 4,242 < 3√2 < 4,245.  
-      4,242 - 2 < 3√2 - 2 < 4,245 - 2 => **2,242 < 3√2 - 2 < 2,245**.
+   b. 3 × 1,414 < 3$\sqrt{2}$ < 3 × 1,415 => 4,242 < 3$\sqrt{2}$ < 4,245.  
+      4,242 - 2 < 3$\sqrt{2}$ - 2 < 4,245 - 2 => **2,242 < 3$\sqrt{2}$ - 2 < 2,245**.
 
 ### Niveau 3
 1. 49,5 ≤ m ≤ 50,5. Pour 80 sacs :  

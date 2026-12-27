@@ -20,7 +20,7 @@
   - Matériel de tableau : solides en bois ou plastique (cylindre, pavé, cube), compas de tableau, règle graduée.
   - Matériel individuel élève : objets cylindriques usuels apportés en classe (boîte de conserve de sardines ou de lait concentré, tube de colle, pile ronde, rouleau de carton), compas, règle, ciseaux, papier cartonné.
 * **Prérequis exigés :**
-  - Le cercle et le disque : rayon, diamètre, périmètre P = 2 × π × R et aire π × R² (Semaine 8 / Séquence 7).
+  - Le cercle et le disque : rayon, diamètre, périmètre P = 2 × π × R et aire π × R² (Semaine $\dfrac{8}{S}$équence 7).
   - Le pavé droit et le cube : faces, patrons, notion de volume V = Aire de base × Hauteur (Semaines 13 et 15).
   - Équivalence de contenance : 1 dm³ = 1 litre = 1 000 cm³ (Semaine 13).
 

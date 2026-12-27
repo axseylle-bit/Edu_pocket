@@ -17,7 +17,7 @@
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'élève de 3ème sera capable de :
 1. **Définir la valeur absolue d'un nombre réel x**, notée |x| : |x| = x si x ≥ 0, et |x| = -x si x < 0.
-2. **Calculer la distance entre deux points d'une droite graduée** à l'aide de la valeur absolue : d(A, B) = AB = |xB - xA| = |xA - xB|.
+2. **Calculer la distance entre deux points d'une droite graduée** à l'aide de la valeur absolue : d(A, B) = AB = |$x_B$ - $x_A$| = |$x_A$ - $x_B$|.
 3. **Résoudre des équations et inéquations simples avec valeur absolue** : |x - a| = r (distance égale à r) et |x - a| ≤ r (distance inférieure ou égale à r).
 4. **Comprendre et caractériser la section d'une pyramide par un plan parallèle à la base** : la section est un polygone de même nature que la base, et ses côtés sont parallèles à ceux de la base.
 5. **Appliquer les coefficients d'agrandissement et de réduction k (0 < k < 1)** :
@@ -33,8 +33,8 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un écart de température sur un thermomètre à mercure à Oyem et la découpe horizontale d'un cône de stockage de café. | Mesure la distance géométrique sans signe négatif. Constate la réduction proportionnelle de la maquette découpée. | Thermomètre gradué, solide découpé, ardoise. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la valeur absolue |x| et la distance AB = |xB - xA|. Énonce les lois d'échelle de réduction k, k², k³ sur les pyramides. | Note la définition de la valeur absolue (toujours positive). Écrit les formules d'aire k²×B et volume k³×V pour la petite pyramide réduite. | Cahier de cours : règles de calcul et théorèmes d'agrandissement/réduction. |
-| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des calculs de distances entre abscisses négatives et positives (ex: A(-5) et B(3)) et des calculs de volumes réduits. | Résout les équations |x - 3| = 5. Calcule les volumes réduits avec k = 1/2 ou k = 2/3. | Fiche de TD niveaux 1 et 2, règle graduée. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la valeur absolue |x| et la distance AB = |$x_B$ - $x_A$|. Énonce les lois d'échelle de réduction k, k², k³ sur les pyramides. | Note la définition de la valeur absolue (toujours positive). Écrit les formules d'aire k²×B et volume k³×V pour la petite pyramide réduite. | Cahier de cours : règles de calcul et théorèmes d'agrandissement/réduction. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des calculs de distances entre abscisses négatives et positives (ex: A(-5) et B(3)) et des calculs de volumes réduits. | Résout les équations |x - 3| = 5. Calcule les volumes réduits avec k = $\dfrac{1}{2}$ ou k = $\dfrac{2}{3}$. | Fiche de TD niveaux 1 et 2, règle graduée. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'une trémie de dosage minier à Moanda et le mini-quiz PhiloPocket. | Mobilise sections de pyramides et lois k³ pour vérifier la capacité de la trémie. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
@@ -49,8 +49,8 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur la route nationale 1 reliant Libreville à Kango, les bornes kilométriques jalonnent le trajet :
 - L'origine 0 est fixée au PK 12 (péage de Nkok).
-- La station A de contrôle est située à xA = -8 km (vers Owendo).
-- La station B de pesage est située à xB = +15 km (vers Kango).
+- La station A de contrôle est située à $x_A$ = -8 km (vers Owendo).
+- La station B de pesage est située à $x_B$ = +15 km (vers Kango).
 1. Quelle est la distance réelle séparant la station A de l'origine 0 ?
 2. Quelle est la distance réelle séparant la station A de la station B ?
 3. Une distance peut-elle être un nombre négatif ? Comment noter mathématiquement une grandeur débarrassée de son signe ?
@@ -63,7 +63,7 @@ Sur la route nationale 1 reliant Libreville à Kango, les bornes kilométriques 
 Soit x un nombre réel.
 La **valeur absolue** de x, notée **|x|**, est la distance entre le point d'abscisse x et l'origine 0 sur une droite graduée :
 - Si **x ≥ 0**, alors **|x| = x**.  
-  *Exemples :* |+7| = 7 ; |0| = 0 ; |√3| = √3.
+  *Exemples :* |+7| = 7 ; |0| = 0 ; |$\sqrt{3}$| = $\sqrt{3}$.
 - Si **x < 0**, alors **|x| = -x** (l'opposé de x, qui est donc positif !).  
   *Exemples :* |-5| = -(-5) = 5 ; |-12,4| = 12,4.
 - **Règle d'or :** Pour tout nombre réel x, **|x| ≥ 0** (une valeur absolue n'est jamais strictement négative).
@@ -71,15 +71,15 @@ La **valeur absolue** de x, notée **|x|**, est la distance entre le point d'abs
 #### B. Propriétés fondamentales
 1. |-x| = |x| (deux nombres opposés ont la même valeur absolue).
 2. |x| = 0 équivaut à x = 0.
-3. √(x²) = |x| (fondamental : si x est négatif, √(x²) = -x).
-   *Exemple :* √((-7)²) = √49 = 7 = |-7|.
-4. |x × y| = |x| × |y| et |x / y| = |x| / |y| (avec y ≠ 0).
+3. $\sqrt{x^{2}}$ = |x| (fondamental : si x est négatif, $\sqrt{x^{2}}$ = -x).
+   *Exemple :* $\sqrt{(-7)^{2}}$ = $\sqrt{49}$ = 7 = |-7|.
+4. |x × y| = |x| × |y| et |$\dfrac{x}{y}$| = |x| / |y| (avec y ≠ 0).
 
 #### C. Distance entre deux points sur une droite graduée
-Soient A et B deux points d'une droite graduée d'abscisses respectives xA et xB.
+Soient A et B deux points d'une droite graduée d'abscisses respectives $x_A$ et $x_B$.
 La distance entre A et B est égale à la valeur absolue de la différence de leurs abscisses :
-**AB = d(A, B) = |xB - xA| = |xA - xB|**.
-*Exemple :* xA = -8 et xB = 15.  
+**AB = d(A, B) = |$x_B$ - $x_A$| = |$x_A$ - $x_B$|**.
+*Exemple :* $x_A$ = -8 et $x_B$ = 15.  
 AB = |15 - (-8)| = |15 + 8| = |23| = **23**.
 
 #### D. Équations de type |x - a| = r (avec r ≥ 0)
@@ -120,11 +120,11 @@ Dans un agrandissement ou une réduction de rapport k :
 3. Tout **volume** est multiplié par **k³** : Volume' = **k³ × Volume**.
 
 *Application numérique au réservoir de Lambaréné :*
-- Rapport de réduction : k = SO' / SO = 3 / 6 = **1/2** = 0,5.
-- Côté de la surface d'eau : c' = k × c = (1/2) × 4 = **2 m**.
-- Aire de la section d'eau : Aire' = k² × Aire = (1/2)² × 16 = (1/4) × 16 = **4 m²**.
-- Volume d'eau restant : V' = k³ × V = (1/2)³ × 32 = (1/8) × 32 = **4 m³**.
-*Conclusion remarquable :* Bien que la hauteur soit divisée par 2, le volume d'eau restant n'est pas la moitié, mais seulement le **huitième (1/8)** du volume initial !
+- Rapport de réduction : k = SO' / SO = $\dfrac{3}{6}$ = **$\dfrac{1}{2}$** = 0,5.
+- Côté de la surface d'eau : c' = k × c = ($\dfrac{1}{2}$) × 4 = **2 m**.
+- Aire de la section d'eau : Aire' = k² × Aire = ($\dfrac{1}{2}$)² × 16 = ($\dfrac{1}{4}$) × 16 = **4 m²**.
+- Volume d'eau restant : V' = k³ × V = ($\dfrac{1}{2}$)³ × 32 = ($\dfrac{1}{8}$) × 32 = **4 m³**.
+*Conclusion remarquable :* Bien que la hauteur soit divisée par 2, le volume d'eau restant n'est pas la moitié, mais seulement le **huitième ($\dfrac{1}{8}$)** du volume initial !
 
 ---
 
@@ -136,7 +136,7 @@ Dans un agrandissement ou une réduction de rapport k :
 ### 📝 Fiche de travaux dirigés (TD)
 
 ### Niveau 1 : Calculs directs et automatismes
-1. Calculer : |-15| ; |+8,4| ; |0| ; |3 - 7| ; |2√3 - 5| (sachant que 2√3 ≈ 3,46).
+1. Calculer : |-15| ; |+8,4| ; |0| ; |3 - 7| ; |2$\sqrt{3}$ - 5| (sachant que 2$\sqrt{3}$ ≈ 3,46).
 2. Sur une droite graduée, on donne les points E(-6), F(-1) et G(5).
    Calculer les distances EF, EG et FG.
 3. Résoudre dans R les équations :
@@ -150,11 +150,11 @@ Dans un agrandissement ou une réduction de rapport k :
 ### Niveau 2 : Propriétés des radicaux et volumes tronqués
 1. Simplifier l'écriture sans valeur absolue :
    A = |π - 4|  
-   B = |√2 - 1|  
-   C = |3 - 2√5|
-2. Soit une pyramide régulière de sommet S et de volume V = 270 cm³. On la coupe par un plan parallèle à la base situé aux 2/3 de la hauteur à partir du sommet (k = 2/3).
-   a. Calculer le volume V1 de la petite pyramide obtenue au sommet.
-   b. Calculer le volume V2 du tronc de pyramide restant à la base.
+   B = |$\sqrt{2}$ - 1|  
+   C = |3 - 2$\sqrt{5}$|
+2. Soit une pyramide régulière de sommet S et de volume V = 270 cm³. On la coupe par un plan parallèle à la base situé aux $\dfrac{2}{3}$ de la hauteur à partir du sommet (k = $\dfrac{2}{3}$).
+   a. Calculer le volume $V_1$ de la petite pyramide obtenue au sommet.
+   b. Calculer le volume $V_2$ du tronc de pyramide restant à la base.
 3. Résoudre l'équation : |2x - 6| = 10.
 
 ### Niveau 3 : Problème d'ingénierie minière à Moanda
@@ -175,7 +175,7 @@ Une trémie industrielle d'évacuation de manganèse a la forme d'un tronc de py
 ### Niveau 1
 1. 
    - |-15| = 15 ; |+8,4| = 8,4 ; |0| = 0 ; |3 - 7| = |-4| = 4.
-   - 2√3 ≈ 3,46 < 5, donc (2√3 - 5) est négatif. Par conséquent : |2√3 - 5| = -(2√3 - 5) = **5 - 2√3**.
+   - 2$\sqrt{3}$ ≈ 3,46 < 5, donc (2$\sqrt{3}$ - 5) est négatif. Par conséquent : |2$\sqrt{3}$ - 5| = -(2$\sqrt{3}$ - 5) = **5 - 2$\sqrt{3}$**.
 2. 
    - EF = |-1 - (-6)| = |-1 + 6| = |5| = **5**.
    - EG = |5 - (-6)| = |5 + 6| = |11| = **11**.
@@ -186,24 +186,24 @@ Une trémie industrielle d'évacuation de manganèse a la forme d'un tronc de py
    b. |x - 2| = 5 => x - 2 = 5 (x = 7) ou x - 2 = -5 (x = -3). S = {-3 ; 7}.  
    c. |x + 3| = 4 => x + 3 = 4 (x = 1) ou x + 3 = -4 (x = -7). S = {-7 ; 1}.
 4. 
-   a. k = Hauteur réduite / Hauteur totale = 3 / 12 = **1/4 = 0,25**.  
-   b. Côté réduit = k × Côté total = (1/4) × 8 = **2 cm**.
+   a. k = Hauteur réduite / Hauteur totale = $\dfrac{3}{12}$ = **$\dfrac{1}{4}$ = 0,25**.  
+   b. Côté réduit = k × Côté total = ($\dfrac{1}{4}$) × 8 = **2 cm**.
 
 ### Niveau 2
 1. 
    - A = |π - 4| : comme π ≈ 3,14 < 4, π - 4 < 0, donc |π - 4| = -(π - 4) = **4 - π**.
-   - B = |√2 - 1| : comme √2 ≈ 1,414 > 1, √2 - 1 > 0, donc |√2 - 1| = **√2 - 1**.
-   - C = |3 - 2√5| : 3² = 9 et (2√5)² = 20. Comme 9 < 20, 3 < 2√5, donc |3 - 2√5| = **2√5 - 3**.
+   - B = |$\sqrt{2}$ - 1| : comme $\sqrt{2}$ ≈ 1,414 > 1, $\sqrt{2}$ - 1 > 0, donc |$\sqrt{2}$ - 1| = **$\sqrt{2}$ - 1**.
+   - C = |3 - 2$\sqrt{5}$| : 3² = 9 et (2$\sqrt{5}$)² = 20. Comme 9 < 20, 3 < 2$\sqrt{5}$, donc |3 - 2$\sqrt{5}$| = **2$\sqrt{5}$ - 3**.
 2. 
-   a. V1 = k³ × V = (2/3)³ × 270 = (8/27) × 270 = 8 × 10 = **80 cm³**.  
-   b. V2 = V - V1 = 270 - 80 = **190 cm³**.
+   a. $V_1$ = k³ × V = ($\dfrac{2}{3}$)³ × 270 = ($\dfrac{8}{27}$) × 270 = 8 × 10 = **80 cm³**.  
+   b. $V_2$ = V - $V_1$ = 270 - 80 = **190 cm³**.
 3. |2x - 6| = 10 équivaut à 2x - 6 = 10 (2x = 16 => x = 8) ou 2x - 6 = -10 (2x = -4 => x = -2). S = {-2 ; 8}.
 
 ### Niveau 3
 1. Base = 6² = 36 m².  
-   V_total = (1/3) × 36 × 10 = 12 × 10 = **120 m³**.
-2. k = h / H = 4 / 10 = **2/5 = 0,4**.
-3. V_petit = k³ × V_total = (0,4)³ × 120 = 0,064 × 120 = **7,68 m³** (ou (8/125) × 120 = 48/5 = 9,6 m³ si k = 4/10 simplifié : attention (4/10)³ = 64/1000 = 0,064 ; 0,064 × 120 = 7,68 m³).
+   V_total = ($\dfrac{1}{3}$) × 36 × 10 = 12 × 10 = **120 m³**.
+2. k = $\dfrac{h}{H}$ = $\dfrac{4}{10}$ = **$\dfrac{2}{5}$ = 0,4**.
+3. V_petit = k³ × V_total = (0,4)³ × 120 = 0,064 × 120 = **7,68 m³** (ou ($\dfrac{8}{125}$) × 120 = $\dfrac{48}{5}$ = 9,6 m³ si k = 4/10 simplifié : attention (4/10)³ = 64/1000 = 0,064 ; 0,064 × 120 = 7,68 m³).
 4. V_trémie = V_total - V_petit = 120 - 7,68 = **112,32 m³**.  
    En litres : 112,32 × 1 000 = **112 320 litres**.
 5. |T - 45| ≤ 3 équivaut à la distance entre T et 45 inférieure ou égale à 3 :  
@@ -234,13 +234,13 @@ D. -12
 *Réponse correcte :* C  
 *Explication :* AB = |5 - (-7)| = |5 + 7| = |12| = 12.
 
-**Question 3 :** Dans une réduction de rapport k = 1/3, par quel coefficient est multiplié le volume d'un solide ?  
-A. 1/3  
-B. 1/9  
-C. 1/27  
+**Question 3 :** Dans une réduction de rapport k = $\dfrac{1}{3}$, par quel coefficient est multiplié le volume d'un solide ?  
+A. $\dfrac{1}{3}$  
+B. $\dfrac{1}{9}$  
+C. $\dfrac{1}{27}$  
 D. 3  
 *Réponse correcte :* C  
-*Explication :* Le volume est multiplié par k³ : (1/3)³ = 1/27.
+*Explication :* Le volume est multiplié par k³ : ($\dfrac{1}{3}$)³ = $\dfrac{1}{27}$.
 
 **Question 4 :** Quelles sont les solutions de l'équation |x - 5| = 2 ?  
 A. S = {3 ; 7}  
@@ -266,21 +266,21 @@ D. Une droite
 *Réponse correcte :* B  
 *Explication :* La section est une réduction exacte de la base, donc un polygone de même nature.
 
-**Question 7 :** Si l'aire de la base d'une pyramide est 36 cm² et qu'on effectue une réduction de rapport k = 1/2, quelle est l'aire de la section ?  
+**Question 7 :** Si l'aire de la base d'une pyramide est 36 cm² et qu'on effectue une réduction de rapport k = $\dfrac{1}{2}$, quelle est l'aire de la section ?  
 A. 18 cm²  
 B. 9 cm²  
 C. 6 cm²  
 D. 4,5 cm²  
 *Réponse correcte :* B  
-*Explication :* L'aire est multipliée par k² : (1/2)² × 36 = (1/4) × 36 = 9 cm².
+*Explication :* L'aire est multipliée par k² : ($\dfrac{1}{2}$)² × 36 = ($\dfrac{1}{4}$) × 36 = 9 cm².
 
-**Question 8 :** Que vaut √(x²) lorsque x est un nombre négatif ?  
+**Question 8 :** Que vaut $\sqrt{x^{2}}$ lorsque x est un nombre négatif ?  
 A. x  
 B. -x  
 C. x²  
 D. 0  
 *Réponse correcte :* B  
-*Explication :* Pour tout réel x, √(x²) = |x|. Si x est négatif, |x| = -x (qui est positif).
+*Explication :* Pour tout réel x, $\sqrt{x^{2}}$ = |x|. Si x est négatif, |x| = -x (qui est positif).
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

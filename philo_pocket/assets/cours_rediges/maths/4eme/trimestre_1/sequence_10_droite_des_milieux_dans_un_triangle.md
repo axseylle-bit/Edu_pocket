@@ -18,7 +18,7 @@
 À l'issue de cette séquence, l'apprenant de 4ème sera capable de :
 1. **Énoncer avec précision** les trois théorèmes de la droite des milieux dans un triangle (parallélisme, longueur et réciproque).
 2. **Démontrer qu'une droite est parallèle** au côté d'un triangle grâce au premier théorème des milieux.
-3. **Calculer une longueur inconnue** ou la doubler à l'aide du deuxième théorème (IJ = BC / 2).
+3. **Calculer une longueur inconnue** ou la doubler à l'aide du deuxième théorème (IJ = $\dfrac{BC}{2}$).
 4. **Démontrer qu'un point est le milieu** d'un segment à l'aide du troisième théorème (théorème de la droite issue d'un milieu et parallèle à une base).
 5. **Résoudre des problèmes d'arpentage et de charpenterie** en contexte gabonais (dimensionnement d'une toiture en bois d'Okoumé à Mouila, mesure indirecte de la largeur du fleuve Ogooué sans franchir l'eau).
 
@@ -68,13 +68,13 @@ Comment a-t-il pu déduire cela sans jamais traverser le fleuve ?
 - **Énoncé officiel :** Dans un triangle, la longueur du segment joignant les milieux de deux côtés est égale à **la moitié de la longueur du troisième côté**.
 - **Formulation mathématique :**  
   Dans le même triangle ABC avec I milieu de [AB] et J milieu de [AC] :  
-  **IJ = BC / 2**  (ou de manière équivalente : **BC = 2 × IJ**).
+  **IJ = $\dfrac{BC}{2}$**  (ou de manière équivalente : **BC = 2 × IJ**).
 
 #### C. Modèle de rédaction d'une démonstration en 4ème (Méthode IPN)
 *Exemple :* Soit un triangle RST tel que RS = 8 cm, RT = 10 cm et ST = 12 cm. Soient M le milieu de [RS] et N le milieu de [RT].
 - **Données :** Dans le triangle RST, M est le milieu de [RS] et N est le milieu de [RT].
 - **Propriété utilisée :** D'après le théorème des milieux, si un segment joint les milieux de deux côtés d'un triangle, alors il est parallèle au troisième côté et sa longueur est égale à la moitié de ce troisième côté.
-- **Conclusion :** Donc **(MN) // (ST)** et **MN = ST / 2 = 12 / 2 = 6 cm**.
+- **Conclusion :** Donc **(MN) // (ST)** et **MN = $\dfrac{ST}{2}$ = $\dfrac{12}{2}$ = 6 cm**.
 
 ---
 
@@ -114,7 +114,7 @@ Soit un triangle EFG. Soit M le milieu de [EF]. La droite parallèle à (FG) pas
 | Théorème | Ce que l'on sait au départ (Hypothèses) | Ce que l'on démontre (Conclusion) |
 | :--- | :--- | :--- |
 | **Théorème 1** | I milieu de [AB] ET J milieu de [AC] | **(IJ) est parallèle à (BC)** |
-| **Théorème 2** | I milieu de [AB] ET J milieu de [AC] | **IJ = BC / 2** |
+| **Théorème 2** | I milieu de [AB] ET J milieu de [AC] | **IJ = $\dfrac{BC}{2}$** |
 | **Théorème 3** | I milieu de [AB] ET (d) // (BC) passant par I | **Le point d'intersection K est le milieu de [AC]** |
 
 ---
@@ -184,27 +184,27 @@ Pour rigidifier la structure et supporter le faux-plafond, le charpentier pose d
 2. Dans le triangle ABC, I est le milieu de [AB] et J est le milieu de [AC].  
    D'après le théorème des milieux, la droite passant par les milieux de deux côtés est parallèle au troisième côté.  
    Donc **(IJ) // (BC)**. (0,75 pt)
-3. D'après le théorème des milieux : IJ = BC / 2 = 11 / 2 = **5,5 cm**. (0,5 pt)
-4. AI = AB / 2 = 3,5 cm ; AJ = AC / 2 = 4,5 cm ; IJ = 5,5 cm.  
+3. D'après le théorème des milieux : IJ = $\dfrac{BC}{2}$ = $\dfrac{11}{2}$ = **5,5 cm**. (0,5 pt)
+4. AI = $\dfrac{AB}{2}$ = 3,5 cm ; AJ = $\dfrac{AC}{2}$ = 4,5 cm ; IJ = 5,5 cm.  
    Périmètre(AIJ) = 3,5 + 4,5 + 5,5 = 13,5 cm.  
    Périmètre(ABC) = 7 + 9 + 11 = 27 cm.  
    On constate que **Périmètre(AIJ) = Périmètre(ABC) / 2**. (0,75 pt)
 
 **Exercice 2 :** (2 pts)
 1. Dans le triangle KLM, P est le milieu de [KL] et la droite (PQ) est parallèle à (LM). D'après le 3ème théorème des milieux (la réciproque), la droite coupe [KM] en son milieu, donc **Q est le milieu de [KM]**. (1 pt)
-2. Comme P et Q sont les milieux respectifs de [KL] et [KM], d'après le théorème 2 : PQ = LM / 2 = 15 / 2 = **7,5 cm**. (1 pt)
+2. Comme P et Q sont les milieux respectifs de [KL] et [KM], d'après le théorème 2 : PQ = $\dfrac{LM}{2}$ = $\dfrac{15}{2}$ = **7,5 cm**. (1 pt)
 
 ---
 
 ### Corrigé Niveau 2
 **Exercice 3 : Quadrilatère des milieux (Varignon)** (3 pts)
 1. Dans le triangle ABC, I est milieu de [AB] et J est milieu de [BC].  
-   D'après le théorème des milieux : **(IJ) // (AC)** et **IJ = AC / 2**. (1 pt)
+   D'après le théorème des milieux : **(IJ) // (AC)** et **IJ = $\dfrac{AC}{2}$**. (1 pt)
 2. Dans le triangle ADC, L est milieu de [DA] et K est milieu de [CD].  
-   D'après le théorème des milieux : **(KL) // (AC)** et **KL = AC / 2**. (1 pt)
+   D'après le théorème des milieux : **(KL) // (AC)** et **KL = $\dfrac{AC}{2}$**. (1 pt)
 3. Déduction :  
    - (IJ) // (AC) et (KL) // (AC), donc **(IJ) // (KL)**.  
-   - De plus, IJ = AC / 2 et KL = AC / 2, donc **IJ = KL**.  
+   - De plus, IJ = $\dfrac{AC}{2}$ et KL = $\dfrac{AC}{2}$, donc **IJ = KL**.  
    Un quadrilatère non croisé qui a deux côtés opposés parallèles et de même longueur est un parallélogramme.  
    Conclusion : **IJKL est un parallélogramme**. (1 pt)
 
@@ -212,9 +212,9 @@ Pour rigidifier la structure et supporter le faux-plafond, le charpentier pose d
 
 ### Corrigé Niveau 3 (Charpente du Lycée de Mouila) (2,5 pts)
 1. a) Dans le triangle ABC, M est le milieu de [AB] et N est le milieu de [AC]. D'après le premier théorème des milieux, **(MN) est parallèle à (BC)** (la poutre est donc parfaitement horizontale). (0,5 pt)  
-   b) D'après le deuxième théorème des milieux : MN = BC / 2 = 8,4 / 2 = **4,2 mètres**. (0,5 pt)
+   b) D'après le deuxième théorème des milieux : MN = $\dfrac{BC}{2}$ = 8,$\dfrac{4}{2}$ = **4,2 mètres**. (0,5 pt)
 2. a) Dans le triangle AMN, R est milieu de [AM] et S est milieu de [AN], donc (RS) // (MN). Comme (MN) // (BC), alors par transitivité **(RS) // (BC)**. (0,5 pt)  
-   b) RS = MN / 2 = 4,2 / 2 = **2,1 mètres**. (0,5 pt)
+   b) RS = $\dfrac{MN}{2}$ = 4,$\dfrac{2}{2}$ = **2,1 mètres**. (0,5 pt)
 3. Longueur totale de bois = MN + RS = 4,2 m + 2,1 m = 6,3 mètres.  
    Coût total = 6,3 × 4 500 = **28 350 FCFA**. (0,5 pt)
 
@@ -243,7 +243,7 @@ Si la base [BC] d'un triangle mesure 16 cm, que vaut la longueur du segment reli
 - C) 8 cm
 - D) 4 cm
 *Réponse correcte :* **C**  
-*Explication :* D'après le deuxième théorème des milieux, la longueur du segment joignant les milieux vaut la moitié du troisième côté : 16 / 2 = 8 cm.
+*Explication :* D'après le deuxième théorème des milieux, la longueur du segment joignant les milieux vaut la moitié du troisième côté : $\dfrac{16}{2}$ = 8 cm.
 
 ### Question 3
 Dans un triangle ABC, le segment [IJ] joignant les milieux de [AB] et [AC] mesure 4,5 cm. Quelle est la longueur du côté [BC] ?
@@ -270,7 +270,7 @@ Si un triangle a pour périmètre 30 cm, quel est le périmètre du triangle for
 - C) 15 cm
 - D) 7,5 cm
 *Réponse correcte :* **C**  
-*Explication :* Chaque côté du nouveau triangle mesure exactement la moitié d'un côté du grand triangle. Le périmètre est donc divisé par 2 : 30 / 2 = 15 cm.
+*Explication :* Chaque côté du nouveau triangle mesure exactement la moitié d'un côté du grand triangle. Le périmètre est donc divisé par 2 : $\dfrac{30}{2}$ = 15 cm.
 
 ### Question 6
 Soit un quadrilatère quelconque ABCD. Quelle est la nature de la figure obtenue en reliant les milieux de ses quatre côtés ?
@@ -297,7 +297,7 @@ Dans un triangle rectangle dont l'hypoténuse mesure 10 cm, quelle est la longue
 - C) 5 cm
 - D) 2,5 cm
 *Réponse correcte :* **C**  
-*Explication :* Le segment joint les milieux des deux côtés adjacents à l'angle droit, son troisième côté opposé est l'hypoténuse. Sa longueur vaut donc la moitié de l'hypoténuse : 10 / 2 = 5 cm.
+*Explication :* Le segment joint les milieux des deux côtés adjacents à l'angle droit, son troisième côté opposé est l'hypoténuse. Sa longueur vaut donc la moitié de l'hypoténuse : $\dfrac{10}{2}$ = 5 cm.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

@@ -23,9 +23,9 @@
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Affiche au tableau : *« Au marché du PK8 à Libreville, un régime de bananes pèse 14,75 kg sur la balance électronique. »*<br>• Demande : « Est-ce un nombre entier naturel ? Que sépare la virgule ? Que représentent les chiffres 7 et 5 après la virgule ? » | • Constatent la présence de la virgule.<br>• Répondent : « Non, ce n'est pas un entier car il y a des morceaux de kilos ! »<br>• Comprennent que 14 est le nombre de kilos entiers et 75 représente les grammes ou fractions de kilo. | **Problématique 1 :**<br>Qu'est-ce qu'un nombre décimal ? Comment fonctionne la numération après la virgule (dixièmes, centièmes, millièmes) ? |
-| **2. Recherche & Découverte** *(35 min)* | • Fait observer un segment de 1 dm partagé en 10 centimètres (1 cm = 1 / 10 dm = 0,1 dm).<br>• Fait observer 1 cm partagé en 10 millimètres (1 mm = 1 / 100 dm = 0,01 dm).<br>• Introduit le tableau de numération étendu à droite des unités simples. | • Découvrent qu'une unité se partage en 10 dixièmes, 100 centièmes, 1 000 millièmes.<br>• Remplissent le tableau avec 14,75 et 0,408.<br>• Remarquent que 0,7 = 7 / 10 et 0,05 = 5 / 100. | **Découverte fondamentale :**<br>1. La virgule sépare la **partie entière** (à gauche) de la **partie décimale** (à droite).<br>2. Rang des chiffres après la virgule : 1^{er} chiffre = dixièmes, 2^{ème} = centièmes, 3^{ème} = millièmes. |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement le nombre décimal arithmétique.<br>• Présente le tableau de numération décimale avec la virgule.<br>• Montre la décomposition : 14,75 = 14 + 0,7 + 0,05 = 14 + 7 / 10 + 5 / 100 = 1 475 / 100.<br>• Traite la règle des **zéros inutiles** (014,750 = 14,75). | • Copient le tableau et les définitions dans leur cahier de cours.<br>• Pratiquent le passage écriture décimale \leftrightarrow fraction décimale.<br>• Barrent les zéros inutiles sur leur ardoise. | **Trace écrite de la Séance 1 :**<br>• Partie entière et partie décimale.<br>• Décomposition : 3,45 = 3 + 4 / 10 + 5 / 100.<br>• Zéros inutiles : 05,40 = 5,4. |
-| **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  1. Donner la partie entière et la partie décimale de 208,075.<br>  2. Écrire sous forme d'une fraction décimale : 4,25.<br>  3. Éliminer les zéros inutiles dans 007,500. | • Répondent sur ardoise :<br>  1. Partie entière : 208, partie décimale : 0,075.<br>  2. 4,25 = 425 / 100.<br>  3. 7,5. | **Validation & Remédiation :**<br>Correction de la confusion fréquente entre la partie décimale 0,75 et le nombre entier 75. |
+| **2. Recherche & Découverte** *(35 min)* | • Fait observer un segment de 1 dm partagé en 10 centimètres (1 cm = $\dfrac{1}{10}$ dm = 0,1 dm).<br>• Fait observer 1 cm partagé en 10 millimètres (1 mm = $\dfrac{1}{100}$ dm = 0,01 dm).<br>• Introduit le tableau de numération étendu à droite des unités simples. | • Découvrent qu'une unité se partage en 10 dixièmes, 100 centièmes, 1 000 millièmes.<br>• Remplissent le tableau avec 14,75 et 0,408.<br>• Remarquent que 0,7 = $\dfrac{7}{10}$ et 0,05 = $\dfrac{5}{100}$. | **Découverte fondamentale :**<br>1. La virgule sépare la **partie entière** (à gauche) de la **partie décimale** (à droite).<br>2. Rang des chiffres après la virgule : 1^{er} chiffre = dixièmes, 2^{ème} = centièmes, 3^{ème} = millièmes. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement le nombre décimal arithmétique.<br>• Présente le tableau de numération décimale avec la virgule.<br>• Montre la décomposition : 14,75 = 14 + 0,7 + 0,05 = 14 + $\dfrac{7}{10}$ + $\dfrac{5}{100}$ = 1 $\dfrac{475}{100}$.<br>• Traite la règle des **zéros inutiles** (014,750 = 14,75). | • Copient le tableau et les définitions dans leur cahier de cours.<br>• Pratiquent le passage écriture décimale \leftrightarrow fraction décimale.<br>• Barrent les zéros inutiles sur leur ardoise. | **Trace écrite de la Séance 1 :**<br>• Partie entière et partie décimale.<br>• Décomposition : 3,45 = 3 + $\dfrac{4}{10}$ + $\dfrac{5}{100}$.<br>• Zéros inutiles : 05,40 = 5,4. |
+| **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  1. Donner la partie entière et la partie décimale de 208,075.<br>  2. Écrire sous forme d'une fraction décimale : 4,25.<br>  3. Éliminer les zéros inutiles dans 007,500. | • Répondent sur ardoise :<br>  1. Partie entière : 208, partie décimale : 0,075.<br>  2. 4,25 = $\dfrac{425}{100}$.<br>  3. 7,5. | **Validation & Remédiation :**<br>Correction de la confusion fréquente entre la partie décimale 0,75 et le nombre entier 75. |
 
 ---
 
@@ -83,7 +83,7 @@ Pour comprendre la valeur des chiffres après la virgule, on prolonge le tableau
 
 | Tranche des Mille | Tranche des Unités Simples | , | Rangs de la Partie Décimale |
 | :---: | :---: | :---: | :---: |
-| C | D | U | C | D | U | **VIRGULE** | **Dixièmes** (1 / 10) | **Centièmes** (1 / 100) | **Millièmes** (1 / 1000) |
+| C | D | U | C | D | U | **VIRGULE** | **Dixièmes** ($\dfrac{1}{10}$) | **Centièmes** ($\dfrac{1}{100}$) | **Millièmes** ($\dfrac{1}{1000}$) |
 | | 1 | 4 | **,** | 7 | 5 |
 | | 2 | 0 | 8 | **,** | 0 | 7 | 5 |
 | | 0 | **,** | 4 | 0 | 8 |
@@ -95,15 +95,15 @@ Pour comprendre la valeur des chiffres après la virgule, on prolonge le tableau
 ### 3. Lien entre Écriture Décimale et Fractions Décimales
 
 Une **fraction décimale** est une fraction dont le dénominateur est 10, 100, 1 000...   Tout nombre décimal peut s'écrire sous la forme d'une fraction décimale :
-* 1 dixième = 1 / 10 = 0,1
-* 1 centième = 1 / 100 = 0,01
-* 1 millième = 1 / 1 000 = 0,001
+* 1 dixième = $\dfrac{1}{10}$ = 0,1
+* 1 centième = $\dfrac{1}{100}$ = 0,01
+* 1 millième = $\dfrac{1}{1}$ 000 = 0,001
 
 #### Les 3 Façons d'Écrire le Même Nombre Décimal :
 Prenons le nombre **14,75** :
 1. **Écriture décimale à virgule :** 14,75
-2. **décomposition d'un nombre :**   14,75 = (1 × 10) + 4 + 7 / 10 + 5 / 100 = 14 + 0,7 + 0,05
-3. **Écriture sous forme d'une seule fraction décimale :**   14,75 = 1 475 / 100   *(On écrit tout le nombre sans virgule au numérateur, et on met au dénominateur 1 suivi d'autant de zéros qu'il y a de chiffres après la virgule).*
+2. **décomposition d'un nombre :**   14,75 = (1 × 10) + 4 + $\dfrac{7}{10}$ + $\dfrac{5}{100}$ = 14 + 0,7 + 0,05
+3. **Écriture sous forme d'une seule fraction décimale :**   14,75 = 1 $\dfrac{475}{100}$   *(On écrit tout le nombre sans virgule au numérateur, et on met au dénominateur 1 suivi d'autant de zéros qu'il y a de chiffres après la virgule).*
 
 ---
 
@@ -175,7 +175,7 @@ Une **demi-droite graduée** est une demi-droite sur laquelle on choisit :
 2. Réécris les nombres suivants en supprimant tous les zéros inutiles :   045,60   ;   008,070   ;   120,400   ;   03,050
 
 #### Exercice 1.2 : Fractions et Décimaux (3 points)
-1. Écris sous forme d'un nombre décimal à virgule :   a. 45 / 10 = ................   b. 825 / 100 = ................   c. 7 / 1 000 = ................   d. 12 + 3 / 10 + 8 / 100 = ................
+1. Écris sous forme d'un nombre décimal à virgule :   a. $\dfrac{45}{10}$ = ................   b. $\dfrac{825}{100}$ = ................   c. $\dfrac{7}{1}$ 000 = ................   d. 12 + $\dfrac{3}{10}$ + $\dfrac{8}{100}$ = ................
 2. Écris chaque nombre sous la forme d'une seule fraction décimale :   a. 5,4   b. 0,85   c. 12,04
 
 ---
@@ -226,7 +226,7 @@ Une **demi-droite graduée** est une demi-droite sur laquelle on choisit :
 ---
 
 ### Question 3
-**Énoncé :** Quelle est l'écriture décimale de la fraction 34 / 100 ?   - **A)** 3,4   - **B)** 0,34   - **C)** 0,034   - **D)** 34,0   * **Bonne réponse :** B   * **Explication :** Diviser par 100 décale la virgule de deux rangs vers la gauche : 34 / 100 = 0,34.
+**Énoncé :** Quelle est l'écriture décimale de la fraction $\dfrac{34}{100}$ ?   - **A)** 3,4   - **B)** 0,34   - **C)** 0,034   - **D)** 34,0   * **Bonne réponse :** B   * **Explication :** Diviser par 100 décale la virgule de deux rangs vers la gauche : $\dfrac{34}{100}$ = 0,34.
 
 ---
 
@@ -264,8 +264,8 @@ Une **demi-droite graduée** est une demi-droite sur laquelle on choisit :
 2. Suppression des zéros inutiles :   - 045,60 = **45,6**   - 008,070 = **8,07**   - 120,400 = **120,4**   - 03,050 = **3,05**
 
 ### Corrigé Exercice 1.2 (Fractions et Décimaux)
-1. Écriture décimale :   a. 45 / 10 = **4,5**   b. 825 / 100 = **8,25**   c. 7 / 1 000 = **0,007**   d. 12 + 3 / 10 + 8 / 100 = **12,38**
-2. Écriture en fractions décimales :   a. 5,4 = **54 / 10**   b. 0,85 = **85 / 100**   c. 12,04 = **1 204 / 100**
+1. Écriture décimale :   a. $\dfrac{45}{10}$ = **4,5**   b. $\dfrac{825}{100}$ = **8,25**   c. $\dfrac{7}{1}$ 000 = **0,007**   d. 12 + $\dfrac{3}{10}$ + $\dfrac{8}{100}$ = **12,38**
+2. Écriture en fractions décimales :   a. 5,4 = **$\dfrac{54}{10}$**   b. 0,85 = **$\dfrac{85}{100}$**   c. 12,04 = **1 $\dfrac{204}{100}$**
 
 ---
 
@@ -284,7 +284,7 @@ Une **demi-droite graduée** est une demi-droite sur laquelle on choisit :
 ### Corrigé Exercice 3 & Grille d'Évaluation Critériée IPN (Barème sur 7 points)
 
 #### Solution détaillée :
-1. **Écriture du poids de Lambaréné (18,275 kg) :**   - Décomposition :   18,275 = 18 + 2 / 10 + 7 / 100 + 5 / 1 000 = 18 + 0,2 + 0,07 + 0,005   - Fraction décimale :   18,275 = 18 275 / 1 000
+1. **Écriture du poids de Lambaréné (18,275 kg) :**   - Décomposition :   18,275 = 18 + $\dfrac{2}{10}$ + $\dfrac{7}{100}$ + $\dfrac{5}{1}$ 000 = 18 + 0,2 + 0,07 + 0,005   - Fraction décimale :   18,275 = 18 $\dfrac{275}{1}$ 000
 2. **Erreur du secrétaire du jury :**   Le secrétaire a **tort**.   Il a comparé 275 et 4 comme s'il s'agissait de nombres entiers.   Or, en ajoutant des zéros pour égaliser le nombre de décimales :   18,4 = 18,400 kg   Comme 4 dixièmes est strictement supérieur à 2 dixièmes (400 > 275), on a :   **18,4 kg** > 18,275 kg   Le régime de Kango est donc plus lourd que celui de Lambaréné.
 3. **Classement officiel (ordre décroissant) :**   Équilibrons toutes les masses à trois décimales :   - Oyem : 18,750 kg   - Kango : 18,400 kg   - Lambaréné : 18,275 kg   - Bitam : 18,080 kg   **18,75 kg** > 18,4 kg > 18,275 kg > 18,08 kg   - **1^{er} (Médaille d'Or) : Coopérative d'Oyem (18,75 kg)**   - 2^{ème} (Médaille d'Argent) : Coopérative de Kango (18,4 kg)   - 3^{ème} (Médaille de Bronze) : Coopérative de Lambaréné (18,275 kg)   - 4^{ème} : Coopérative de Bitam (18,08 kg)
 4. **Écart de masse :**   Écart = 18,75 - 18,08 = 18,750 - 18,080 = **0,67 kg**   (soit  670 grammes)
@@ -299,7 +299,7 @@ Une **demi-droite graduée** est une demi-droite sur laquelle on choisit :
 | **C2 : Utilisation des outils mathématiques** | • Égalisation correcte des décimales par zéros (18,400 vs 18,275).<br>• Rangement décroissant sans aucune faute de signe (>).<br>• Calcul exact de l'écart : 18,75 - 18,08 = 0,67 kg. | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Réfutation argumentée de l'erreur du secrétaire.<br>• Présentation claire du podium et des médailles.<br>• Présence des unités de masse (kg, grammes) à chaque étape. | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Rigueur de la justification, propreté de la copie, mise en valeur des résultats finaux. | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
 
 ---
 

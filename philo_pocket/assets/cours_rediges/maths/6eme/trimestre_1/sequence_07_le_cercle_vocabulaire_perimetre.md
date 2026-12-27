@@ -27,7 +27,7 @@
 
 1. **Savoirs (Connaissances théoriques) :**   - Définir le cercle de centre O et de rayon R comme l'ensemble de tous les points du plan situés à la distance R du point O.   - Définir et distinguer rigoureusement les notions : centre, rayon (segment et longueur), diamètre (segment et longueur), corde, arc de cercle.   - Différencier sans ambiguïté le **cercle** (la ligne frontière fermée) et le **disque** (la surface pleine délimitée par le cercle).   - Connaître la formule du périmètre du cercle : P = 2 × π × R = π × D, ainsi que la valeur approchée courante π \approx 3,14.
 
-2. **Savoir-faire (Habiletés opératoires) :**   - Utiliser correctement et avec précision le compas pour tracer un cercle connaissant son centre et son rayon, ou son diamètre.   - Repérer et caractériser la position d'un point par rapport à un cercle : intérieur (OM < R), sur le cercle (OM = R), extérieur (OM > R).   - Calculer la longueur du diamètre connaissant le rayon (D = 2 × R) et inversement le rayon connaissant le diamètre (R = D / 2).   - Calculer le périmètre (longueur de la circonférence) d'un cercle à partir de son rayon ou de son diamètre.
+2. **Savoir-faire (Habiletés opératoires) :**   - Utiliser correctement et avec précision le compas pour tracer un cercle connaissant son centre et son rayon, ou son diamètre.   - Repérer et caractériser la position d'un point par rapport à un cercle : intérieur (OM < R), sur le cercle (OM = R), extérieur (OM > R).   - Calculer la longueur du diamètre connaissant le rayon (D = 2 × R) et inversement le rayon connaissant le diamètre (R = $\dfrac{D}{2}$).   - Calculer le périmètre (longueur de la circonférence) d'un cercle à partir de son rayon ou de son diamètre.
 
 3. **Savoir-être & Attitudes :**   - Développer le soin, la précision instrumentale et la propreté des tracés géométriques.   - Prendre conscience de la présence des formes circulaires dans le quotidien et l'artisanat gabonais (cases traditionnelles, poteries, roues de pirogues à rouleaux, ronds-points urbains).
 
@@ -68,7 +68,7 @@
 * Vérification des cercles tracés à la maison. Contrôle du point d'ancrage de la mine et du rayon exact au double décimètre.
 
 ### Phase 2 : Activité de découverte de π & Notion de périmètre (45 minutes)
-* **Expérience de terrain :**   - Le professeur présente une boîte cylindrique de conserve ou de lait concentré (diamètre D = 10 cm).   - Il enroule une ficelle exactement un tour autour du bord, coupe la ficelle et la déroule le long de la règle graduée : elle mesure environ 31,4 cm.   - On calcule le rapport : 31,4 / 10 = 3,14.   - Il répète l'expérience avec un rouleau de ruban adhésif (D = 6 cm, tour \approx 18,8 cm, 18,8 / 6 \approx 3,133).
+* **Expérience de terrain :**   - Le professeur présente une boîte cylindrique de conserve ou de lait concentré (diamètre D = 10 cm).   - Il enroule une ficelle exactement un tour autour du bord, coupe la ficelle et la déroule le long de la règle graduée : elle mesure environ 31,4 cm.   - On calcule le rapport : 31,$\dfrac{4}{10}$ = 3,14.   - Il répète l'expérience avec un rouleau de ruban adhésif (D = 6 cm, tour \approx 18,8 cm, 18,$\dfrac{8}{6}$ \approx 3,133).
 * **Observation guidée :** Le tour du cercle est toujours un peu plus de 3 fois plus grand que son diamètre ! Ce nombre magique s'appelle π (prononcé « pi »), et vaut environ 3,14.
 * **Formule déduite :**   Périmètre  P = π × D = 2 × π × R
 
@@ -117,7 +117,7 @@ Une **corde** est un segment qui relie deux points distincts situés sur le cerc
 ### C. Le diamètre
 Un **diamètre** est une corde particulière qui **passe par le centre O** du cercle.
 1. **Un diamètre (segment) :** C'est un segment reliant deux points du cercle et contenant le centre O.   *Exemple :* Si A, O, C sont alignés, [AC] est un diamètre.
-2. **Le diamètre (longueur) :** C'est la longueur de ce segment, notée D.   Le centre O est le **milieu** de tout diamètre.   Par conséquent, la longueur du diamètre est égale au **double du rayon** :   D = 2 × R   et   R = D / 2
+2. **Le diamètre (longueur) :** C'est la longueur de ce segment, notée D.   Le centre O est le **milieu** de tout diamètre.   Par conséquent, la longueur du diamètre est égale au **double du rayon** :   D = 2 × R   et   R = $\dfrac{D}{2}$
 
 ### D. L'arc de cercle
 Un **arc de cercle** est une portion ou un morceau de la ligne du cercle comprise entre deux points du cercle.
@@ -152,7 +152,7 @@ C'est un nombre infini qui ne se termine jamais :
 π = 3,1415926535...
 
 En classe de 6ème selon le programme IPN Gabon, on utilise toujours la **valeur approchée au centième** :
-π \approx 3,14   (ou la fraction  22 / 7 )
+π \approx 3,14   (ou la fraction  $\dfrac{22}{7}$ )
 
 ### B. Formule du Périmètre (ou Longueur de la circonférence)
 Le **périmètre** d'un cercle, noté P, correspond à la longueur totale de la ligne arrondie lorsqu'on la déroule en ligne droite.
@@ -315,7 +315,7 @@ Si le diamètre d'un cercle mesure 15 cm, que mesure son rayon ?
 * C) 7,5 cm
 * D) 5 cm
 * **Bonne réponse : C**
-* *Justification didactique :* Le rayon est la moitié du diamètre : R = D / 2 = 15 / 2 = 7,5 cm.
+* *Justification didactique :* Le rayon est la moitié du diamètre : R = $\dfrac{D}{2}$ = $\dfrac{15}{2}$ = 7,5 cm.
 
 ---
 
@@ -381,7 +381,7 @@ Pour tracer un cercle dont le diamètre mesure 12 cm, quel écartement doit-on d
 * C) 6 cm
 * D) 3,14 cm
 * **Bonne réponse : C**
-* *Justification didactique :* L'écartement du compas correspond TOUJOURS au rayon du cercle. Or R = D / 2 = 12 / 2 = 6 cm.
+* *Justification didactique :* L'écartement du compas correspond TOUJOURS au rayon du cercle. Or R = $\dfrac{D}{2}$ = $\dfrac{12}{2}$ = 6 cm.
 
 ---
 
@@ -440,7 +440,7 @@ Le rayon du cercle est R = 4,5 cm.
 ### Étape 1 : Rayon extérieur du rond-point
 Le diamètre du rond-point est D = 14 m.
 Le rayon extérieur est :
-R = D / 2 = 14 / 2 = **7 mètres**
+R = $\dfrac{D}{2}$ = $\dfrac{14}{2}$ = **7 mètres**
 
 ### Étape 2 : Longueur de la bordure extérieure (Périmètre)
 La bordure extérieure suit exactement la circonférence du cercle de diamètre D = 14 m.
@@ -471,7 +471,7 @@ Le montant total à prévoir par la mairie d'Akanda est de **197 820 FCFA**.
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Application exacte des formules P = π × D et P = 2 × π × R.<br>- Remplacement rigoureux de π par 3,14.<br>- Multiplication correcte par le prix unitaire (4 500 FCFA). | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Calculs numériques sans erreur : P_1 = 43,96 m, Coût = 197 820 FCFA, R_2 = 5 m, P_2 = 31,4 m.<br>- Enchaînement logique des étapes de résolution. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable des unités de mesure (mètres, FCFA).<br>- Clarté de la mise en page et phrases de conclusion bien formulées. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
 
 
 ## Solutions détaillées des Travaux Dirigés

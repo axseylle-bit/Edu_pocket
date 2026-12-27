@@ -88,10 +88,10 @@ Puisque le rectangle est un parallélogramme, il possède toutes les propriété
    > **Théorème :**  
    > Les diagonales d'un rectangle **ont la même longueur** et **se coupent en leur milieu**.  
    > Si ABCD est un rectangle de centre O, alors :  
-   > **AC = BD** et **OA = OB = OC = OD = AC / 2**.
+   > **AC = BD** et **OA = OB = OC = OD = $\dfrac{AC}{2}$**.
 
 3. **Cercle circonscrit :**  
-   Comme OA = OB = OC = OD, les quatre sommets d'un rectangle sont situés sur un même cercle de centre O et de rayon R = AC / 2. On dit que le rectangle est inscriptible dans un cercle.
+   Comme OA = OB = OC = OD, les quatre sommets d'un rectangle sont situés sur un même cercle de centre O et de rayon R = $\dfrac{AC}{2}$. On dit que le rectangle est inscriptible dans un cercle.
 
 #### C. Éléments de symétrie du rectangle
 - **Centre de symétrie :** Le point d'intersection des diagonales O est le **centre de symétrie** du rectangle (symétrie centrale de demi-tour).
@@ -155,19 +155,19 @@ Pour un rectangle de Longueur L et de largeur l :
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Propriétés des diagonales**  
+**Exercice $1{,}1$ : Propriétés des diagonales**  
 ABCD est un rectangle de centre O tel que AC = 8 cm.  
 1. Quelle est la longueur de la diagonale [BD] ? Justifier par une propriété du cours.  
 2. Que vaut la longueur OA ? En déduire les longueurs OB, OC et OD.  
 3. Quelle est la nature exacte du triangle OAB ? Justifier.  
 
-**Exercice 1.2 : Calculs de périmètre et d'aire**  
+**Exercice $1{,}2$ : Calculs de périmètre et d'aire**  
 Calculer le périmètre et l'aire des rectangles suivants :  
 a) Rectangle 1 : L = 12 cm et l = 5 cm.  
 b) Rectangle 2 : L = 8,5 m et l = 4 m.  
 c) Rectangle 3 : L = 150 m et demi-périmètre = 220 m.  
 
-**Exercice 1.3 : Construction géométrique simple**  
+**Exercice $1{,}3$ : Construction géométrique simple**  
 Construire avec précision à la règle graduée et au compas :  
 Un rectangle EFGH tel que EF = 6 cm et la diagonale EG = 7,5 cm. (Indiquer les étapes de construction).  
 
@@ -175,17 +175,17 @@ Un rectangle EFGH tel que EF = 6 cm et la diagonale EG = 7,5 cm. (Indiquer les �
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Démonstrations déductives de rectangles**  
+**Exercice $2{,}1$ : Démonstrations déductives de rectangles**  
 1. Un quadrilatère MNPQ a ses côtés opposés parallèles deux à deux et son angle ang(MNP) mesure 90°. Démontrer que MNPQ est un rectangle.  
 2. Un parallélogramme RSTU a des diagonales qui mesurent RT = 9,4 cm et SU = 9,4 cm. Démontrer que RSTU est un rectangle.  
 3. Dans un cercle de centre O, on trace deux diamètres distincts [AB] et [CD]. Démontrer que le quadrilatère ACBD est un rectangle.  
 
-**Exercice 2.2 : Axes de symétrie et repérage**  
+**Exercice $2{,}2$ : Axes de symétrie et repérage**  
 Soit un rectangle KLMN tel que KL = 8 cm et LM = 4 cm.  
 1. Combien d'axes de symétrie possède cette figure ? Les nommer et les tracer en pointillés rouges.  
 2. Les diagonales [KM] et [LN] sont-elles des axes de symétrie ? Justifier clairement la réponse.  
 
-**Exercice 2.3 : Problème à une inconnue**  
+**Exercice $2{,}3$ : Problème à une inconnue**  
 Le périmètre d'un terrain rectangulaire est de 140 mètres. Sa longueur mesure 20 mètres de plus que sa largeur.  
 1. Calculer le demi-périmètre.  
 2. Déterminer la largeur l et la longueur L de ce terrain.  
@@ -228,19 +228,19 @@ La mairie de Franceville entreprend la réfection du plateau sportif du gymnase 
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   1. Les diagonales d'un rectangle ont la même longueur. Comme AC = 8 cm, alors **BD = 8 cm**. (1 pt)  
-  2. Les diagonales d'un rectangle se coupent en leur milieu O. Donc OA = AC / 2 = 8 / 2 = **4 cm**.  
+  2. Les diagonales d'un rectangle se coupent en leur milieu O. Donc OA = $\dfrac{AC}{2}$ = $\dfrac{8}{2}$ = **4 cm**.  
      On en déduit que **OA = OB = OC = OD = 4 cm**. (1 pt)  
   3. Dans le triangle OAB, on a OA = OB = 4 cm. Le triangle OAB possède deux côtés de même longueur, c'est donc un triangle **isocèle en O**. (1 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   a) P = 2 × (12 + 5) = 2 × 17 = **34 cm** ; Aire = 12 × 5 = **60 cm²**. (1 pt)  
   b) P = 2 × (8,5 + 4) = 2 × 12,5 = **25 m** ; Aire = 8,5 × 4 = **34 m²**. (1 pt)  
   c) Demi-périmètre = L + l = 220 m. Donc l = 220 - 150 = **70 m**.  
      P = 2 × 220 = **440 m** ; Aire = 150 × 70 = **10 500 m²**. (1 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   Étapes de construction :  
   1. Tracer le segment [EF] de 6 cm.  
   2. En F, construire la perpendiculaire à (EF) à l'équerre.  
@@ -250,16 +250,16 @@ La mairie de Franceville entreprend la réfection du plateau sportif du gymnase 
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. MNPQ a ses côtés opposés parallèles deux à deux, c'est donc un parallélogramme. De plus, il possède un angle droit en N (90°). Or, un parallélogramme qui a un angle droit est un **rectangle**. Donc MNPQ est un rectangle. (1 pt)  
   2. RSTU est un parallélogramme dont les diagonales sont de même longueur (RT = SU = 9,4 cm). Or, un parallélogramme dont les diagonales ont la même longueur est un **rectangle**. Donc RSTU est un rectangle. (1 pt)  
   3. [AB] et [CD] sont deux diamètres du cercle de centre O. Ils ont la même longueur (égaux à deux fois le rayon) et ils ont le même milieu O (le centre du cercle). Le quadrilatère ACBD a ses diagonales qui se coupent en leur milieu et ont la même longueur : c'est donc un **rectangle**. (1,5 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   1. Un rectangle possède exactement **2 axes de symétrie** : la médiatrice de [KL] (et [MN]) et la médiatrice de [LM] (et [KN]). (1 pt)  
   2. Non, les diagonales ne sont pas des axes de symétrie car les côtés consécutifs ne sont pas de même longueur (8 cm ≠ 4 cm). Le pliage selon la diagonale ne superpose pas les côtés. (1 pt)  
 
-- **Exercice 2.3 :**  
+- **Exercice $2{,}3$ :**  
   1. Demi-périmètre : p = 140 ÷ 2 = **70 m**. (0,5 pt)  
   2. On a L = l + 20 et L + l = 70.  
      Donc (l + 20) + l = 70, soit 2 × l = 70 - 20 = 50 m.  

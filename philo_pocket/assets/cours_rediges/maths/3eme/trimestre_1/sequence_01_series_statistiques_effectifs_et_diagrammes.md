@@ -81,10 +81,10 @@ Le principal du collège souhaite publier ces résultats dans le journal de l'é
   La somme de toutes les fréquences vaut toujours **1** (ou **100 %**).
 
 *Exemple pour le CES d'Akébé :*
-- Groupe O : f = 22 / 50 = 0,44, soit **44 %**.
-- Groupe A : f = 15 / 50 = 0,30, soit **30 %**.
-- Groupe B : f = 10 / 50 = 0,20, soit **20 %**.
-- Groupe AB : f = 3 / 50 = 0,06, soit **6 %**.
+- Groupe O : f = $\dfrac{22}{50}$ = 0,44, soit **44 %**.
+- Groupe A : f = $\dfrac{15}{50}$ = 0,30, soit **30 %**.
+- Groupe B : f = $\dfrac{10}{50}$ = 0,20, soit **20 %**.
+- Groupe AB : f = $\dfrac{3}{50}$ = 0,06, soit **6 %**.
 Total = 44 + 30 + 20 + 6 = **100 %**.
 
 #### C. Effectifs cumulés croissants (ECC) et décroissants (ECD)
@@ -125,10 +125,10 @@ Dans un diagramme circulaire :
 **αᵢ = (nᵢ / N) × 360° = fᵢ × 360°**
 
 *Calcul des angles pour les 50 élèves du CES d'Akébé :*
-- Groupe O (n = 22) : α₁ = (22 / 50) × 360° = 0,44 × 360° = **158,4°**.
-- Groupe A (n = 15) : α₂ = (15 / 50) × 360° = 0,30 × 360° = **108°**.
-- Groupe B (n = 10) : α₃ = (10 / 50) × 360° = 0,20 × 360° = **72°**.
-- Groupe AB (n = 3) : α₄ = (3 / 50) × 360° = 0,06 × 360° = **21,6°**.  
+- Groupe O (n = 22) : α₁ = ($\dfrac{22}{50}$) × 360° = 0,44 × 360° = **158,4°**.
+- Groupe A (n = 15) : α₂ = ($\dfrac{15}{50}$) × 360° = 0,30 × 360° = **108°**.
+- Groupe B (n = 10) : α₃ = ($\dfrac{10}{50}$) × 360° = 0,20 × 360° = **72°**.
+- Groupe AB (n = 3) : α₄ = ($\dfrac{3}{50}$) × 360° = 0,06 × 360° = **21,6°**.  
 Vérification de la somme : 158,4° + 108° + 72° + 21,6° = **360°**.
 
 #### B. Le Diagramme semi-circulaire
@@ -207,9 +207,9 @@ a) Population : les élèves du collège. Individu : un élève. Caractère : no
 b) Population : les enseignants du lycée. Individu : un enseignant. Caractère : marque de téléphone (qualitatif). (1 pt)
 
 ### Exercice 2 (4 points)
-- Espagnol : f = 72/120 = **0,60** (60 %) ; Angle = 0,60 × 360° = **216°**. (1,5 pt)  
-- Allemand : f = 36/120 = **0,30** (30 %) ; Angle = 0,30 × 360° = **108°**. (1,5 pt)  
-- Arabe : f = 12/120 = **0,10** (10 %) ; Angle = 0,10 × 360° = **36°**. (1 pt)  
+- Espagnol : f = $\dfrac{72}{120}$ = **0,60** (60 %) ; Angle = 0,60 × 360° = **216°**. (1,5 pt)  
+- Allemand : f = $\dfrac{36}{120}$ = **0,30** (30 %) ; Angle = 0,30 × 360° = **108°**. (1,5 pt)  
+- Arabe : f = $\dfrac{12}{120}$ = **0,10** (10 %) ; Angle = 0,10 × 360° = **36°**. (1 pt)  
 Totaux : f = 1,00 (100 %) ; somme des angles = 216° + 108° + 36° = 360°.
 
 ### Exercice 3 (3 points)
@@ -222,7 +222,7 @@ a) Total N = 40 élèves.
    Fréquences en % : 6 (5 %), 8 (7,5 %), 9 (10 %), 10 (22,5 %), 11 (20 %), 12 (15 %), 14 (10 %), 15 (7,5 %), 17 (2,5 %).  
    ECC : 2, 5, 9, 18, 26, 32, 36, 39, 40.  
    ECD : 40, 38, 35, 31, 22, 14, 8, 4, 1. (2 pts)  
-b) Note ≥ 10 : ECD de 10 = 31 élèves. Pourcentage = (31 / 40) × 100 = **77,5 %**. (1 pt)  
+b) Note ≥ 10 : ECD de 10 = 31 élèves. Pourcentage = ($\dfrac{31}{40}$) × 100 = **77,5 %**. (1 pt)  
 c) Note strictement inférieure à 12 : note ≤ 11, soit l'ECC de 11 = **26 élèves**. (1 pt)
 
 ### Exercice 5 (2 points)
@@ -230,9 +230,9 @@ Tracé soigné du diagramme en bâtons : axes gradués étiquetés, bâtons vert
 
 ### Exercice 6 (5 points)
 a) Amplitude = 10 - 0 = 20 - 10 = **10 milliers de FCFA** (soit 10 000 FCFA). (0,5 pt)  
-b) Fréquences en % : 30/200 = 15 % ; 70/200 = 35 % ; 60/200 = 30 % ; 30/200 = 15 % ; 10/200 = 5 %.  
+b) Fréquences en % : $\dfrac{30}{200}$ = 15 % ; $\dfrac{70}{200}$ = 35 % ; $\dfrac{60}{200}$ = 30 % ; $\dfrac{30}{200}$ = 15 % ; $\dfrac{10}{200}$ = 5 %.  
    ECC : 30 ; 100 ; 160 ; 190 ; 200. (1,5 pt)  
-c) Moins de 30 000 FCFA (classe [0;10[, [10;20[, [20;30[) : ECC de 30 = 160 ménages, soit 160/200 = **80 %**. (1 pt)  
+c) Moins de 30 000 FCFA (classe [0;10[, [10;20[, [20;30[) : ECC de 30 = 160 ménages, soit $\dfrac{160}{200}$ = **80 %**. (1 pt)  
 d) Au moins 20 000 FCFA (classes de 20 à 50) : 60 + 30 + 10 = **100 ménages** (soit 50 %). (1 pt)  
 e) Angles : 15 % × 360° = **54°** ; 35 % × 360° = **126°** ; 30 % × 360° = **108°** ; 15 % × 360° = **54°** ; 5 % × 360° = **18°**.  
    Tracé précis au rapporteur du cercle avec les 5 secteurs légendés. (1 pt)
@@ -260,7 +260,7 @@ B. 20 %
 C. 25 %  
 D. 30 %  
 *Réponse correcte :* B  
-*Explication :* Fréquence = (30 / 150) × 100 = 0,20 × 100 = 20 %.
+*Explication :* Fréquence = ($\dfrac{30}{150}$) × 100 = 0,20 × 100 = 20 %.
 
 **Question 3 :** Dans un diagramme circulaire, quel angle au centre correspond à une fréquence de 25 % ?  
 A. 25°  

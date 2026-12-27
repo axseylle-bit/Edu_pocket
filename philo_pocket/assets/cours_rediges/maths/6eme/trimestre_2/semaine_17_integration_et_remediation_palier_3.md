@@ -85,10 +85,10 @@ Schéma du réfectoire et de ses équipements :
 
 *Données chiffrées du projet :*
 * **1. La Peinture du réfectoire :** Le maçon doit peindre les 4 murs verticaux (aire latérale). La pièce possède une porte de 2 m² et 4 fenêtres de 1,5 m² chacune qui ne sont pas peintes. Un pot de peinture recouvre 20 m² et coûte **18 000 FCFA**.
-* **2. L'Approvisionnement en eau potable :** La cuve cubique de 2 m d'arête est remplie d'eau potable. Chaque jour de cantine, les cuisinières utilisent les **3/8** de la contenance totale de la cuve pour la préparation des repas et le nettoyage.
+* **2. L'Approvisionnement en eau potable :** La cuve cubique de 2 m d'arête est remplie d'eau potable. Chaque jour de cantine, les cuisinières utilisent les **$\dfrac{3}{8}$** de la contenance totale de la cuve pour la préparation des repas et le nettoyage.
 * **3. Le Budget total :** La subvention totale allouée par la coopérative est de **600 000 FCFA**. Les dépenses prévues sont :
-  - Les **2/5** du budget sont consacrés à l'achat des tables et bancs en bois.
-  - Le **tiers (1/3)** du budget restant est consacré à la peinture et aux fournitures.
+  - Les **$\dfrac{2}{5}$** du budget sont consacrés à l'achat des tables et bancs en bois.
+  - Le **tiers ($\dfrac{1}{3}$)** du budget restant est consacré à la peinture et aux fournitures.
   - Le reste est gardé en réserve pour l'achat de denrées alimentaires.
 
 *Tâches demandées :*
@@ -117,7 +117,7 @@ Le terrain comprend :
 
 *Données complémentaires :*
 * **Répartition des cultures sur la parcelle rectangulaire :**
-  - Les **3/4** de la surface sont plantés en tomates et piments.
+  - Les **$\dfrac{3}{4}$** de la surface sont plantés en tomates et piments.
   - Le **reste** de la surface est planté en concombres et gombos.
 * **Clôture de sécurité :** On installe un grillage protecteur tout autour du périmètre extérieur du domaine complet (sans clôture sur la séparation intérieure).
 * **Arrosage :** L'association dispose d'un bac de stockage d'eau parallélépipédique de dimensions intérieures : L = 4 m, l = 2,5 m et h = 1,5 m.
@@ -159,14 +159,14 @@ Le terrain comprend :
 1. **Volume de la cuve cubique :**  
    V = c × c × c = 2 × 2 × 2 = **8 m³**.  
    En litres d'eau : 8 m³ = 8 000 dm³ = **8 000 litres**.
-2. **Consommation quotidienne (les 3/8) :**  
+2. **Consommation quotidienne (les $\dfrac{3}{8}$) :**  
    Consommation = (8 000 ÷ 8) × 3 = 1 000 × 3 = **3 000 litres par jour**.
 3. **Autonomie :**  
    8 000 ÷ 3 000 = 2,66 jours.  
    La cuve permet de couvrir **2 jours entiers** de cantine (il ne restera que 2 000 L le 3ème jour).
 
 ### Étape 3 : Répartition budgétaire
-1. **Mobilier en bois (les 2/5 de 600 000 FCFA) :**  
+1. **Mobilier en bois (les $\dfrac{2}{5}$ de 600 000 FCFA) :**  
    (600 000 ÷ 5) × 2 = 120 000 × 2 = **240 000 FCFA**.
 2. **Budget restant intermédiaire :**  
    600 000 − 240 000 = 360 000 FCFA.  

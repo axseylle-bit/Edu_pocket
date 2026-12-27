@@ -157,6 +157,12 @@ Indices : S_O, S_(d), $t_{\overrightarrow{AB}}$, x_A, |xB - xA|, (d1) // (d2), A
       expect(find.textContaining('IPN/IGS'), findsOneWidget);
       expect(find.textContaining('20/20 pts'), findsOneWidget);
       expect(find.textContaining('Critère C1'), findsOneWidget);
+
+      // Zéro flèche de vecteur sur les mots français ("vecteurs et", "vecteur de", "vecteur en", "vecteurs ET")
+      final frenchProbe = prepareRichMathMarkdown(
+        'Les vecteurs et les translations, un vecteur de longueur 4, un vecteur en géométrie, vecteurs ET points.',
+      );
+      expect(frenchProbe, isNot(contains('⟦vec:')));
     },
   );
 }

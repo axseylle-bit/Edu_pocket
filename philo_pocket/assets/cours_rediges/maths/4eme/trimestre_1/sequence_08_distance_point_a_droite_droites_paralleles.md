@@ -197,9 +197,9 @@ La Société d'Exploitation du Transgabonais (SETRAG) entretient les voies ferr�
 ### Corrigé Niveau 3 (Voie ferrée de Ndjolé) (2,5 pts)
 1. Cette mesure de 1,435 m représente la **distance entre les deux droites parallèles** (r₁) et (r₂). (0,5 pt)
 2. a) La distance de la case à l'axe est CH = 22,8 m. Comme 22,8 m < 25 m, la case se situe à l'intérieur de la zone d'interdiction. Sa construction est donc **strictement interdite / non autorisée**. (1 pt)  
-   b) Soit H le projeté orthogonal du pylône P sur la voie ferrée. Le triangle PGH est rectangle en H avec l'angle PGH = 30° et l'hypoténuse PG = 40 m.  
+   b) Soit H le projeté orthogonal du pylône P sur la voie ferrée. Le triangle PGH est rectangle en H avec l'angle $\widehat{PGH}$ = 30° et l'hypoténuse PG = 40 m.  
    Le côté opposé à l'angle de 30° est PH, qui vaut la moitié de l'hypoténuse :  
-   PH = PG / 2 = 40 / 2 = **20 mètres**.  
+   PH = $\dfrac{PG}{2}$ = $\dfrac{40}{2}$ = **20 mètres**.  
    La distance du pylône à la voie est de 20 m. Comme 20 m < 25 m, **le pylône ne respecte pas la zone de sécurité** (il est trop proche de la voie ferrée). (1 pt)
 
 ---
@@ -232,7 +232,7 @@ Soit H le projeté orthogonal de A sur (d), et M un point quelconque de (d) dist
 ### Question 3
 Une droite (T) est tangente à un cercle de centre O et de rayon R en un point A. Que vaut la distance de O à (T) ?
 - A) 2R
-- B) R / 2
+- B) $\dfrac{R}{2}$
 - C) R
 - D) 0
 *Réponse correcte :* **C**  

@@ -160,7 +160,7 @@ Pour 5 : 5 + 12 = 17. Pour -2 : -2 + 12 = 10. Le calcul littéral permet de perc
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Simplification d'écriture**  
+**Exercice $1{,}1$ : Simplification d'écriture**  
 Réécrire les expressions suivantes en supprimant les signes × inutiles :  
 A = 7 × x  
 B = a × b × 4  
@@ -168,7 +168,7 @@ C = 2 × (x + 3)
 D = y × y + 5 × y  
 E = 1 × t - 8  
 
-**Exercice 1.2 : Calcul de valeurs numériques**  
+**Exercice $1{,}2$ : Calcul de valeurs numériques**  
 Soit l'expression E = 4x - 9.  
 Calculer la valeur numérique de E pour :  
 a) x = 5  
@@ -176,7 +176,7 @@ b) x = 0
 c) x = -2  
 d) x = 3,5  
 
-**Exercice 1.3 : Exécution d'un programme de calcul**  
+**Exercice $1{,}3$ : Exécution d'un programme de calcul**  
 On considère le programme suivant :  
 - Choisir un nombre.  
 - Multiplier par 5.  
@@ -189,20 +189,20 @@ On considère le programme suivant :
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Traduction géométrique en fonction de x**  
+**Exercice $2{,}1$ : Traduction géométrique en fonction de x**  
 On considère un rectangle de largeur x et dont la longueur mesure 3 cm de plus que sa largeur.  
 1. Exprimer la longueur L en fonction de x.  
 2. Exprimer le périmètre P du rectangle en fonction de x sous forme développée et réduite.  
 3. Exprimer l'aire A du rectangle en fonction de x.  
 4. Calculer le périmètre et l'aire si x = 4 cm.  
 
-**Exercice 2.2 : Évaluation avec des puissances et relatifs**  
+**Exercice $2{,}2$ : Évaluation avec des puissances et relatifs**  
 Soit l'expression F = 2x² - 3x + 5.  
 1. Calculer F pour x = 3.  
 2. Calculer F pour x = -4. Détailler toutes les étapes de calcul.  
-3. Calculer F pour x = 1/2.  
+3. Calculer F pour x = $\dfrac{1}{2}$.  
 
-**Exercice 2.3 : Comparaison de deux programmes de calcul**  
+**Exercice $2{,}3$ : Comparaison de deux programmes de calcul**  
 - **Programme A :** Choisir un nombre, ajouter 3, multiplier le tout par 2.  
 - **Programme B :** Choisir un nombre, le multiplier par 2, ajouter 6.  
 1. Tester les deux programmes avec le nombre 4, puis avec le nombre -5. Que remarque-t-on ?  
@@ -237,20 +237,20 @@ On désigne par **n** le nombre de courses effectuées par un commerçant au cou
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   - A = **7x**. (0,5 pt)  
   - B = **4ab**. (0,5 pt)  
   - C = **2(x + 3)**. (0,5 pt)  
   - D = **y² + 5y**. (0,5 pt)  
   - E = **t - 8**. (0,5 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   a) Pour x = 5 : E = 4 × 5 - 9 = 20 - 9 = **11**. (0,5 pt)  
   b) Pour x = 0 : E = 4 × 0 - 9 = **-9**. (0,5 pt)  
   c) Pour x = -2 : E = 4 × (-2) - 9 = -8 - 9 = **-17**. (1 pt)  
   d) Pour x = 3,5 : E = 4 × 3,5 - 9 = 14 - 9 = **5**. (0,5 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   1. Pour 4 : 4 × 5 - 8 = 20 - 8 = **12**. (0,5 pt)  
   2. Pour -3 : (-3) × 5 - 8 = -15 - 8 = **-23**. (1 pt)  
   3. En fonction de x : **5x - 8**. (0,5 pt)  
@@ -258,18 +258,18 @@ On désigne par **n** le nombre de courses effectuées par un commerçant au cou
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. Longueur : L = **x + 3**. (0,5 pt)  
   2. Périmètre : P = 2 × (L + l) = 2(x + 3 + x) = 2(2x + 3) = **4x + 6**. (1 pt)  
   3. Aire : A = l × L = **x(x + 3)** ou **x² + 3x**. (1 pt)  
   4. Pour x = 4 cm : P = 4 × 4 + 6 = 16 + 6 = **22 cm** ; A = 4² + 3 × 4 = 16 + 12 = **28 cm²**. (1 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   1. Pour x = 3 : F = 2 × 3² - 3 × 3 + 5 = 2 × 9 - 9 + 5 = 18 - 9 + 5 = **14**. (1 pt)  
   2. Pour x = -4 : F = 2 × (-4)² - 3 × (-4) + 5 = 2 × 16 + 12 + 5 = 32 + 12 + 5 = **49**. (1,5 pt)  
-  3. Pour x = 1/2 : F = 2 × (1/4) - 3/2 + 5 = 1/2 - 3/2 + 5 = -2/2 + 5 = -1 + 5 = **4**. (1 pt)  
+  3. Pour x = $\dfrac{1}{2}$ : F = 2 × ($\dfrac{1}{4}$) - $\dfrac{3}{2}$ + 5 = $\dfrac{1}{2}$ - $\dfrac{3}{2}$ + 5 = -$\dfrac{2}{2}$ + 5 = -1 + 5 = **4**. (1 pt)  
 
-- **Exercice 2.3 :**  
+- **Exercice $2{,}3$ :**  
   1. Pour 4 : Prog A = (4 + 3) × 2 = 14 ; Prog B = 4 × 2 + 6 = 14.  
      Pour -5 : Prog A = (-5 + 3) × 2 = -4 ; Prog B = -5 × 2 + 6 = -10 + 6 = -4. On obtient les mêmes résultats. (1 pt)  
   2. Prog A = 2(x + 3) = 2x + 6. Prog B = 2x + 6.  

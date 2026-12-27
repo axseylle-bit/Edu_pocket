@@ -320,25 +320,25 @@ L'arête intérieure de cette cuve mesure exactement **c = 1,5 m**.
 # V. CORRIGÉ DÉTAILLÉ DU TD (POUR L'ENSEIGNANT)
 
 ### Corrigé Niveau 1 :
-* **Ex 1.1 :** 1. 6 faces carrées, 8 sommets, 12 arêtes. 2. Longueur totale = 12 × 6 = **72 cm**. 3. Exactement **11 patrons**.
-* **Ex 1.2 :** 
+* **Ex $1{,}1$ :** 1. 6 faces carrées, 8 sommets, 12 arêtes. 2. Longueur totale = 12 × 6 = **72 cm**. 3. Exactement **11 patrons**.
+* **Ex $1{,}2$ :** 
   1. Cube 1 (c = 3 cm) : Aire totale = 6 × (3 × 3) = 6 × 9 = **54 cm²** ; Volume = 3 × 3 × 3 = **27 cm³**.
   2. Cube 2 (c = 10 cm) : Aire totale = 6 × (10 × 10) = 6 × 100 = **600 cm²** ; Volume = 10 × 10 × 10 = **1 000 cm³**.
-* **Ex 1.3 :** 
+* **Ex $1{,}3$ :** 
   1. 1 dm³, 1 litre d'eau.
   2. V = 2 × 2 × 2 = **8 dm³** et contient **8 litres d'eau**.
   3. 500 cm³ = **500 mL = 0,5 L**.
 
 ### Corrigé Niveau 2 :
-* **Ex 2.1 :**
+* **Ex $2{,}1$ :**
   1. Aire d'une face = 8 × 8 = **64 cm²**.
   2. Aire totale = 6 × 64 = **384 cm²**.
   3. Volume = 8 × 8 × 8 = 64 × 8 = **512 cm³**.
-* **Ex 2.2 :**
+* **Ex $2{,}2$ :**
   * Figure A : **OUI**, c'est le patron type en croix « 1-4-1 ».
   * Figure B : **NON**, les 6 carrés alignés forment un tube ouvert sans fermer les bases.
   * Figure C : **NON**, les 4 carrés en bloc (2 × 2) se chevauchent lors du pliage.
-* **Ex 2.3 :**
+* **Ex $2{,}3$ :**
   1. Comme 3 × 3 × 3 = 27, l'arête du cube mesure **c = 3 cm**.
   2. Aire totale = 6 × (3 × 3) = 6 × 9 = **54 cm²**.
 

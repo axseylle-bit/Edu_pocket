@@ -149,21 +149,21 @@ F = 8 + 8 = **16**.
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Écriture simplifiée**  
+**Exercice $1{,}1$ : Écriture simplifiée**  
 Réécrire chaque expression sans parenthèses et sans signes d'addition inutiles :  
 A = (+15) + (-8) - (+6) + (-3)  
 B = (-12) - (-7) + (+4) - (+9)  
 C = 18 + (-5 + 9)  
 D = 25 - (10 - 4)  
 
-**Exercice 1.2 : Calculs élémentaires**  
+**Exercice $1{,}2$ : Calculs élémentaires**  
 Calculer les sommes algébriques suivantes :  
 E = 8 - 12 + 5  
 F = -7 - 6 + 10  
 G = -15 + 20 - 5  
 H = -4 - 8 - 3  
 
-**Exercice 1.3 : Détection des termes opposés**  
+**Exercice $1{,}3$ : Détection des termes opposés**  
 Calculer astucieusement en éliminant les termes opposés :  
 K = 17 - 8 + 23 - 17 + 8  
 L = -35 + 42 - 19 - 42 + 35 + 10  
@@ -172,18 +172,18 @@ L = -35 + 42 - 19 - 42 + 35 + 10
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Suppression de parenthèses et réduction**  
+**Exercice $2{,}1$ : Suppression de parenthèses et réduction**  
 Supprimer les parenthèses puis calculer :  
 M = 15 - (8 - 13) + (4 - 9)  
 N = -10 + (14 - 6) - (-5 + 11)  
 P = 22 - [7 - (4 - 9)]  
 
-**Exercice 2.2 : Regroupement méthodique**  
+**Exercice $2{,}2$ : Regroupement méthodique**  
 Calculer en regroupant d'abord tous les nombres positifs, puis tous les nombres négatifs :  
 Q = 3,5 - 8,2 + 6,5 - 1,8 + 4,2 - 7,2  
 R = -12,4 + 5,6 - 7,6 + 14,4 - 3,0  
 
-**Exercice 2.3 : Expressions avec variables**  
+**Exercice $2{,}3$ : Expressions avec variables**  
 Soient x = -4, y = 7 et z = -9.  
 Calculer les valeurs numériques des expressions suivantes :  
 1. S = x - y + z  
@@ -221,37 +221,37 @@ Au cours du mois, le trésorier enregistre les opérations suivantes (exprimées
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   - A = **15 - 8 - 6 - 3**. (0,5 pt)  
   - B = **-12 + 7 + 4 - 9**. (0,5 pt)  
   - C = 18 - 5 + 9. (0,5 pt)  
   - D = 25 - 10 + 4. (0,5 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   - E = 8 - 12 + 5 = -4 + 5 = **1**. (0,5 pt)  
   - F = -7 - 6 + 10 = -13 + 10 = **-3**. (0,5 pt)  
   - G = -15 + 20 - 5 = 5 - 5 = **0**. (0,5 pt)  
   - H = -4 - 8 - 3 = -12 - 3 = **-15**. (0,5 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   - K = 17 - 17 - 8 + 8 + 23 = 0 + 0 + 23 = **23**. (1 pt)  
   - L = -35 + 35 + 42 - 42 - 19 + 10 = 0 + 0 - 19 + 10 = **-9**. (1 pt)  
 
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   - M = 15 - 8 + 13 + 4 - 9 = (15 + 13 + 4) - (8 + 9) = 32 - 17 = **15**. (1 pt)  
   - N = -10 + 14 - 6 + 5 - 11 = (14 + 5) - (10 + 6 + 11) = 19 - 27 = **-8**. (1 pt)  
   - P = 22 - [7 - 4 + 9] = 22 - [12] = 22 - 12 = **10** (ou 22 - 7 + 4 - 9 = 10). (1 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   - Q : Positifs = 3,5 + 6,5 + 4,2 = 14,2. Négatifs = -8,2 - 1,8 - 7,2 = -17,2.  
     Q = 14,2 - 17,2 = **-3**. (1 pt)  
   - R : Positifs = 5,6 + 14,4 = 20,0. Négatifs = -12,4 - 7,6 - 3,0 = -23,0.  
     R = 20,0 - 23,0 = **-3**. (1 pt)  
 
-- **Exercice 2.3 :**  
+- **Exercice $2{,}3$ :**  
   1. S = (-4) - 7 + (-9) = -4 - 7 - 9 = **-20**. (1 pt)  
   2. T = (-4) - [7 - (-9)] = -4 - [7 + 9] = -4 - 16 = **-20**. (1 pt)  
   3. U = -(-4) + 7 - (-9) = 4 + 7 + 9 = **20**. (1 pt)  

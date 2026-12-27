@@ -143,7 +143,7 @@ En géométrie déductive de 5ème, les propriétés réciproques permettent de 
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Identification du vocabulaire**  
+**Exercice $1{,}1$ : Identification du vocabulaire**  
 Sur la figure ci-dessous, deux droites (d) et (d') sont coupées par une sécante (Δ).  
 Nommer :  
 a) Deux paires d'angles alternes-internes.  
@@ -151,14 +151,14 @@ b) Quatre paires d'angles correspondants.
 c) Deux angles opposés par le sommet.  
 d) Deux angles supplémentaires adjacents.  
 
-**Exercice 1.2 : Calcul direct d'angles (Droites parallèles)**  
+**Exercice $1{,}2$ : Calcul direct d'angles (Droites parallèles)**  
 Les droites (AB) et (CD) sont parallèles. Elles sont coupées par une sécante (EF).  
 L'angle ang(EGA) mesure 72°.  
 1. Donner la mesure de l'angle alterne-interne à ang(EGA). Justifier par une propriété du cours.  
 2. Donner la mesure de l'angle correspondant à ang(EGA). Justifier.  
 3. Calculer la mesure de l'angle supplémentaire à ang(EGA).  
 
-**Exercice 1.3 : Démonstration élémentaire de parallélisme**  
+**Exercice $1{,}3$ : Démonstration élémentaire de parallélisme**  
 Deux droites (D1) et (D2) sont coupées par une sécante (T).  
 Les angles alternes-internes mesurent respectivement 54° et 54°.  
 Les droites (D1) et (D2) sont-elles parallèles ? Rédiger la démonstration complète.  
@@ -167,18 +167,18 @@ Les droites (D1) et (D2) sont-elles parallèles ? Rédiger la démonstration com
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Figure complexe avec sécantes multiples**  
+**Exercice $2{,}1$ : Figure complexe avec sécantes multiples**  
 Soit un triangle ABC. On trace par le sommet A la droite (D) parallèle au côté (BC).  
 1. Repérer deux angles alternes-internes formés par les droites parallèles (D) et (BC) et la sécante (AB).  
 2. Repérer deux angles alternes-internes formés par les droites (D) et (BC) et la sécante (AC).  
 3. En déduire une démonstration élégante du théorème fondamental : « La somme des angles d'un triangle est égale à 180° ».  
 
-**Exercice 2.2 : Test de parallélisme**  
-Sur une figure d'étude, une droite sécante coupe deux droites (L1) et (L2).  
+**Exercice $2{,}2$ : Test de parallélisme**  
+Sur une figure d'étude, une droite sécante coupe deux droites ($L_1$) et ($L_2$).  
 Un angle externe mesure 118° et l'angle alterne-interne opposé à son correspondant mesure 62°.  
-Démontrer que les droites (L1) et (L2) sont parallèles en détaillant les calculs d'angles intermédiaires.  
+Démontrer que les droites ($L_1$) et ($L_2$) sont parallèles en détaillant les calculs d'angles intermédiaires.  
 
-**Exercice 2.3 : Angles et triangles isocèles**  
+**Exercice $2{,}3$ : Angles et triangles isocèles**  
 Soit un triangle ABC isocèle en A tel que l'angle au sommet ang(BAC) = 40°.  
 La droite (xy) passe par A et est parallèle au côté (BC).  
 1. Calculer la mesure des angles à la base ang(ABC) et ang(ACB).  
@@ -222,18 +222,18 @@ Dans le cadre de l'extension de la zone industrielle de Nkok, sur la route natio
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   a) Angles alternes-internes : deux angles situés entre les droites, de part et d'autre de la sécante, sans être adjacents (ex: ang(3) et ang(6) ; ang(4) et ang(5)). (1 pt)  
   b) Angles correspondants : un angle interne et un angle externe du même côté de la sécante (ex: ang(1) et ang(5) ; ang(2) et ang(6) ; ang(3) et ang(7) ; ang(4) et ang(8)). (1 pt)  
   c) Opposés par le sommet : ex: ang(1) et ang(4). (0,5 pt)  
   d) Supplémentaires adjacents : ex: ang(1) et ang(2) (forment un angle plat de 180°). (0,5 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   1. Les droites (AB) et (CD) étant parallèles, les angles alternes-internes ont la même mesure. L'angle alterne-interne mesure donc **72°**. (1 pt)  
   2. De même, les angles correspondants ont la même mesure. L'angle correspondant mesure **72°**. (1 pt)  
   3. Deux angles supplémentaires ont une somme égale à 180°. La mesure cherchée est : 180° - 72° = **108°**. (1 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   - Données : Deux droites (D1) et (D2) coupées par une sécante forment des angles alternes-internes égaux à 54°.  
   - Propriété : Si deux droites coupées par une sécante forment des angles alternes-internes de même mesure, alors ces deux droites sont parallèles.  
   - Conclusion : Les droites (D1) et (D2) sont donc **parallèles**. (1 pt)  
@@ -241,15 +241,15 @@ Dans le cadre de l'extension de la zone industrielle de Nkok, sur la route natio
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. (D) // (BC) coupées par la sécante (AB) forment les angles alternes-internes égaux : ang(DAB) = ang(ABC). (1 pt)  
   2. (D) // (BC) coupées par la sécante (AC) forment les angles alternes-internes égaux : ang(EAC) = ang(ACB). (1 pt)  
   3. Les trois angles au sommet A forment un angle plat : ang(DAB) + ang(BAC) + ang(EAC) = 180°. En remplaçant par les angles égaux, on obtient : ang(ABC) + ang(BAC) + ang(ACB) = **180°**. La somme des angles d'un triangle vaut bien 180° ! (1 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   L'angle supplémentaire de 118° mesure : 180° - 118° = 62°. Cet angle et l'angle alterne-interne ont la même mesure de 62°. Les droites sont donc bien **parallèles**. (2 pts)  
 
-- **Exercice 2.3 :**  
+- **Exercice $2{,}3$ :**  
   1. Dans le triangle isocèle ABC en A : la somme des angles est 180°.  
      ang(ABC) + ang(ACB) = 180° - 40° = 140°.  
      Les deux angles à la base étant égaux : ang(ABC) = ang(ACB) = 140° ÷ 2 = **70°**. (1,5 pt)  

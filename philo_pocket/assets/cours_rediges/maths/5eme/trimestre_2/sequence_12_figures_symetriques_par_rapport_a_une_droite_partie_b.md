@@ -61,7 +61,7 @@
 #### B. Le triangle isocèle
 * Un triangle isocèle en A possède **exactement un axe de symétrie** (1 axe).
 * Cet axe est la **médiatrice de sa base [BC]**.
-* Cette droite passe par le sommet principal A : elle est à la fois médiatrice de [BC], hauteur issue de A, médiane issue de A et bissectrice de l'angle BÂC.
+* Cette droite passe par le sommet principal A : elle est à la fois médiatrice de [BC], hauteur issue de A, médiane issue de A et bissectrice de l'angle $\widehat{BAC}$.
 
 #### C. Le triangle équilatéral
 * Un triangle équilatéral possède **exactement trois axes de symétrie** (3 axes).

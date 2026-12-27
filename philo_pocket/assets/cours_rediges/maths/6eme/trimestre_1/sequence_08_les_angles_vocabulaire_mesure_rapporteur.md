@@ -454,7 +454,7 @@ Puisque 90° < 110° < 180°, l'angle angle [ABC] est un **angle obtus**.
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Calcul exact de la somme : 35° + 35° = 70°.<br>- Soustraction correcte pour trouver l'angle inconnu : 180° - 70° = 110°.<br>- Identification juste de la nature : angle obtus. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Encadrements bien vérifiés : 30° ≤slant 35° ≤slant 45° et 90° < 110° ≤slant 120°.<br>- Conclusion logique et argumentée autorisant la validation de la charpente. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable du symbole degré (^°) à chaque mesure.<br>- Rédaction soignée des phrases de justification.<br>- Clarté de la démarche mathématique. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
 
 
 ## Solutions détaillées des Travaux Dirigés

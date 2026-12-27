@@ -364,33 +364,33 @@ Les dimensions intérieures de cette cuve sont :
 # V. CORRIGÉ DÉTAILLÉ DU TD (POUR L'ENSEIGNANT)
 
 ### Corrigé Niveau 1 :
-* **Ex 1.1 :** 1. 6 faces rectangulaires, 8 sommets, 12 arêtes. 2. Parallèles et superposables. 3. Traits pointillés.
-* **Ex 1.2 :** 
+* **Ex $1{,}1$ :** 1. 6 faces rectangulaires, 8 sommets, 12 arêtes. 2. Parallèles et superposables. 3. Traits pointillés.
+* **Ex $1{,}2$ :** 
   1. V = 5 × 3,5 × 1,5 = **26,25 cm³**.
   2. V = 6 × 4 × 3 = **72 m³**.
-* **Ex 1.3 :** 
+* **Ex $1{,}3$ :** 
   1. 6 dm³ = 6 000 cm³.
   2. 8,5 dm³ = 8,5 L.
   3. 3 m³ = 3 000 dm³ = 3 000 L.
   4. 4 500 cm³ = 4,5 dm³ = 4,5 L.
 
 ### Corrigé Niveau 2 :
-* **Ex 2.1 :**
+* **Ex $2{,}1$ :**
   1. Aire base = 12 × 8 = **96 cm²**.
   2. Aire latérale = 2 × (12 × 5) + 2 × (8 × 5) = 120 + 80 = **200 cm²**.
   3. Aire totale = 2 × 96 + 200 = 192 + 200 = **392 cm²**.
-* **Ex 2.2 :**
+* **Ex $2{,}2$ :**
   Aire de base = 60 × 30 = 1 800 cm².  
-  h = Volume / Aire base = 72 000 / 1 800 = **40 cm**. La hauteur de l'aquarium est de 40 cm.
-* **Ex 2.3 :**
+  h = Volume / Aire base = 72 $\dfrac{000}{1}$ 800 = **40 cm**. La hauteur de l'aquarium est de 40 cm.
+* **Ex $2{,}3$ :**
   Le cas B est impossible car un pavé droit n'a que 6 faces (jamais 7). Le cas C est impossible car les deux faces superposables se rabattraient l'une sur l'autre, laissant un côté ouvert.
 
 ### Corrigé Niveau 3 (Situation Kinguélé) :
 1. V = 2,5 × 1,6 × 1,2 = **4,8 m³**.
 2. 4,8 m³ = 4 800 dm³ = **4 800 litres**.
-3. Nombre de jours d'autonomie : 4 800 / 400 = **12 jours** complets.
+3. Nombre de jours d'autonomie : 4 $\dfrac{800}{400}$ = **12 jours** complets.
 4. * Aire latérale à peindre : 2 × (2,5 × 1,2) + 2 × (1,6 × 1,2) = 6 + 3,84 = **9,84 m²**.
-   * Nombre de pots nécessaires : 9,84 / 5 = 1,968. Il faut donc acheter **2 pots entiers** de peinture.
+   * Nombre de pots nécessaires : 9,$\dfrac{84}{5}$ = 1,968. Il faut donc acheter **2 pots entiers** de peinture.
 
 ---
 

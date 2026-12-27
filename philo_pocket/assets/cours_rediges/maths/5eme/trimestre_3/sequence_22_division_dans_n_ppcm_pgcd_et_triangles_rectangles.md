@@ -125,7 +125,7 @@ Les deux trains miniers se retrouveront au départ dans exactement **36 jours** 
 
 > **Théorème fondamental du cercle circonscrit :**  
 > Si un triangle ABC est rectangle en A, alors son cercle circonscrit a pour **centre le milieu O de son hypoténuse [BC]** et pour **diamètre l'hypoténuse [BC]**.  
-> Le rayon du cercle circonscrit vaut : **R = BC / 2**.
+> Le rayon du cercle circonscrit vaut : **R = $\dfrac{BC}{2}$**.
 
 ```
                          B
@@ -138,7 +138,7 @@ Les deux trains miniers se retrouveront au départ dans exactement **36 jours** 
 
 > **Propriété de la médiane :**  
 > Dans un triangle ABC rectangle en A, la médiane issue du sommet de l'angle droit [AO] mesure la moitié de l'hypoténuse :  
-> **OA = BC / 2 = OB = OC**.
+> **OA = $\dfrac{BC}{2}$ = OB = OC**.
 
 ---
 
@@ -151,7 +151,7 @@ Les deux trains miniers se retrouveront au départ dans exactement **36 jours** 
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Décompositions et PGCD / PPCM**  
+**Exercice $1{,}1$ : Décompositions et PGCD / PPCM**  
 1. Écrire la décomposition en produit de facteurs premiers de :  
    a) 40  
    b) 60  
@@ -159,12 +159,12 @@ Les deux trains miniers se retrouveront au départ dans exactement **36 jours** 
    a) PGCD(40, 60)  
    b) PPCM(40, 60)  
 
-**Exercice 1.2 : Angles dans un triangle rectangle**  
+**Exercice $1{,}2$ : Angles dans un triangle rectangle**  
 Soit EFG un triangle rectangle en E.  
 1. Quel est le nom de l'hypoténuse ?  
 2. Si l'angle ang(EFG) mesure 42°, calculer la mesure de l'angle ang(EGF).  
 
-**Exercice 1.3 : Cercle circonscrit**  
+**Exercice $1{,}3$ : Cercle circonscrit**  
 Soit IJK un triangle rectangle en I tel que l'hypoténuse JK = 8 cm.  
 1. Où se situe le centre O du cercle circonscrit au triangle IJK ?  
 2. Quel est le rayon de ce cercle circonscrit ?  
@@ -174,13 +174,13 @@ Soit IJK un triangle rectangle en I tel que l'hypoténuse JK = 8 cm.
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Rendre une fraction irréductible via le PGCD**  
-On considère la fraction 168 / 264.  
+**Exercice $2{,}1$ : Rendre une fraction irréductible via le PGCD**  
+On considère la fraction $\dfrac{168}{264}$.  
 1. Décomposer 168 et 264 en facteurs premiers.  
 2. Calculer PGCD(168, 264).  
-3. Simplifier la fraction 168 / 264 en une seule étape pour obtenir la fraction irréductible.  
+3. Simplifier la fraction $\dfrac{168}{264}$ en une seule étape pour obtenir la fraction irréductible.  
 
-**Exercice 2.2 : Propriété réciproque du cercle**  
+**Exercice $2{,}2$ : Propriété réciproque du cercle**  
 Soit un cercle de centre O et de diamètre [AB] mesurant 10 cm. Soit M un point quelconque du cercle distinct de A et B.  
 1. Quelle est la longueur OM ?  
 2. Quelle est la nature du triangle ABM ? Justifier par une propriété du cours.  
@@ -216,30 +216,30 @@ Les deux côtés de quai mesurent AB = 30 mètres et AC = 40 mètres. L'hypotén
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   1. 40 = 2 × 2 × 2 × 5 = **2³ × 5** ; 60 = 2 × 2 × 3 × 5 = **2² × 3 × 5**. (1 pt)  
   2. a) PGCD(40, 60) = 2² × 5 = 4 × 5 = **20**. (1 pt)  
      b) PPCM(40, 60) = 2³ × 3 × 5 = 8 × 3 × 5 = **120**. (1 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   1. L'hypoténuse est le côté opposé à l'angle droit en E, soit le segment **[FG]**. (0,5 pt)  
   2. Les angles aigus sont complémentaires : ang(EGF) = 90° - 42° = **48°**. (1 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   1. Le centre O est le **milieu de l'hypoténuse [JK]**. (0,5 pt)  
-  2. Rayon = JK / 2 = 8 / 2 = **4 cm**. (0,5 pt)  
-  3. [OI] est la médiane issue de l'angle droit, donc OI = JK / 2 = **4 cm** (ou I appartient au cercle de centre O et de rayon 4 cm). (1 pt)  
+  2. Rayon = $\dfrac{JK}{2}$ = $\dfrac{8}{2}$ = **4 cm**. (0,5 pt)  
+  3. [OI] est la médiane issue de l'angle droit, donc OI = $\dfrac{JK}{2}$ = **4 cm** (ou I appartient au cercle de centre O et de rayon 4 cm). (1 pt)  
 
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. 168 = 2³ × 3 × 7 ; 264 = 2³ × 3 × 11. (1 pt)  
   2. PGCD(168, 264) = 2³ × 3 = 8 × 3 = **24**. (1 pt)  
-  3. En divisant par 24 : 168 / 264 = (168 ÷ 24) / (264 ÷ 24) = **7/11**. La fraction 7/11 est irréductible. (1 pt)  
+  3. En divisant par 24 : $\dfrac{168}{264}$ = (168 ÷ 24) / (264 ÷ 24) = **$\dfrac{7}{11}$**. La fraction $\dfrac{7}{11}$ est irréductible. (1 pt)  
 
-- **Exercice 2.2 :**  
-  1. O étant le centre du cercle et M un point du cercle, OM est un rayon : OM = 10 / 2 = **5 cm**. (1 pt)  
+- **Exercice $2{,}2$ :**  
+  1. O étant le centre du cercle et M un point du cercle, OM est un rayon : OM = $\dfrac{10}{2}$ = **5 cm**. (1 pt)  
   2. Le triangle ABM est inscrit dans le cercle de diamètre l'un de ses côtés [AB]. Par conséquent, le triangle ABM est **rectangle en M**. (1 pt)  
 
 ---
@@ -247,7 +247,7 @@ Les deux côtés de quai mesurent AB = 30 mètres et AC = 40 mètres. L'hypotén
 ### Corrigé Niveau 3 (Ponton de Port-Gentil)
 1. **Partie Géométrique :**  
    a) ABC étant un triangle rectangle en A, son cercle circonscrit a pour diamètre son hypoténuse [BC] et pour centre le milieu O de cette hypoténuse. (1 pt)  
-   b) Rayon R = BC / 2 = 50 / 2 = **25 mètres**. (1 pt)  
+   b) Rayon R = $\dfrac{BC}{2}$ = $\dfrac{50}{2}$ = **25 mètres**. (1 pt)  
    c) Le point A est situé sur le cercle circonscrit, donc la distance OA est un rayon du cercle : OA = R = **25 mètres** (propriété de la médiane de l'angle droit). (1,5 pt)  
    d) ang(ACB) = 90° - 53° = **37°**. (1 pt)  
 
@@ -331,7 +331,7 @@ Si l'hypoténuse d'un triangle rectangle mesure 14 cm, quelle est la longueur de
 - C) 28 cm  
 - D) On ne peut pas savoir sans les autres côtés  
 > **Réponse : B**  
-> *Explication :* La médiane issue de l'angle droit est égale au rayon du cercle circonscrit, soit la moitié de l'hypoténuse : 14 / 2 = 7 cm.
+> *Explication :* La médiane issue de l'angle droit est égale au rayon du cercle circonscrit, soit la moitié de l'hypoténuse : $\dfrac{14}{2}$ = 7 cm.
 
 ---
 

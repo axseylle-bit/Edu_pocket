@@ -14,7 +14,7 @@
 
 ## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-### 🎯 Compétences visées du palier 4 et bilan T2
+### 🎯 Compétences visées du palier 4 et bilan $T_2$
 Au terme du Palier 4 et du 2ème Trimestre de la classe de 5ème, l'élève doit être capable de mobiliser et d'articuler de façon autonome les compétences suivantes pour résoudre des situations complexes :
 1. **Géométrie métrique :** Déterminer et exploiter la distance d'un point à une droite, construire et caractériser la tangente à un cercle, et utiliser la propriété du plus court chemin.
 2. **Calcul numérique & Puissances :** Appliquer avec aisance les règles opératoires sur les puissances de 10 (produit, quotient, puissances successives) et convertir des grands nombres en notation scientifique.
@@ -111,7 +111,7 @@ L'aire de stockage des conteneurs ABCD forme un rectangle de longueur L = 140 m�
    c) Citer les axes de symétrie de ce rectangle et préciser s'ils passent par le mât O.  
 
 #### Étape 2 : Voie ferrée et Sécurité ferroviaire (Angles alternes-internes)
-Pour acheminer les wagons de minerai, deux voies de chemin de fer rectilignes (V1) et (V2) longent le terminal. Une voie de traverse (T) les coupe en deux aiguillages S1 et S2.  
+Pour acheminer les wagons de minerai, deux voies de chemin de fer rectilignes ($V_1$) et ($V_2$) longent le terminal. Une voie de traverse (T) les coupe en deux aiguillages $S_1$ et $S_2$.  
 1. Le technicien mesure l'angle d'aiguillage entre la traverse et la première voie : il trouve 37°.  
 2. L'angle alterne-interne formé par la traverse et la deuxième voie mesure également 37°.  
 Démontrer que les deux voies de circulation ferroviaire sont rigoureusement parallèles.  
@@ -161,7 +161,7 @@ H = 35 - (18 - 25) + (-12 + 7)
 K = -14,5 + 8,2 - 5,5 + 11,8 - 3,0  
 
 ### Exercice 3 : Démonstrations géométriques
-1. Sur une feuille, tracer deux droites (d1) et (d2) coupées par une sécante (s). Deux angles alternes-internes mesurent 63° et 63°. Démontrer que (d1) et (d2) sont parallèles.  
+1. Sur une feuille, tracer deux droites ($d_1$) et ($d_2$) coupées par une sécante (s). Deux angles alternes-internes mesurent 63° et 63°. Démontrer que ($d_1$) et ($d_2$) sont parallèles.  
 2. Soit un parallélogramme ABCD dont les diagonales mesurent AC = 11 cm et BD = 11 cm. Démontrer que ABCD est un rectangle.  
 3. Soit un cercle de centre O et de rayon 4 cm. Une droite (D) est située à une distance d = 4 cm de O. Que peut-on dire de (D) par rapport au cercle ?  
 
@@ -179,15 +179,15 @@ K = -14,5 + 8,2 - 5,5 + 11,8 - 3,0
    Aire = L × l = 140 × 60 = **8 400 m²**. (1 pt)  
 3. **Propriétés des diagonales :**  
    a) ABCD étant un rectangle, ses diagonales ont la même longueur (AC = BD) et se coupent en leur milieu O.  
-   Par conséquent : OA = OC = AC / 2 et OB = OD = BD / 2.  
+   Par conséquent : OA = OC = $\dfrac{AC}{2}$ et OB = OD = $\dfrac{BD}{2}$.  
    Comme AC = BD, alors **OA = OB = OC = OD**. Les 4 distances sont rigoureusement égales. (1,5 pt)  
    b) Distance au mât : 152,3 ÷ 2 = 76,15 mètres, soit environ **76,2 mètres** (au décimètre près). (1 pt)  
    c) Le rectangle possède 2 axes de symétrie : la médiatrice de la longueur [AB] et la médiatrice de la largeur [BC]. Ces deux axes se coupent perpendiculairement exactement au centre de symétrie O (le mât). (1,5 pt)  
 
 #### Étape 2 : Voie ferrée et Parallélisme (4 points)
-- **Données :** Les droites (V1) et (V2) sont coupées par la traverse (T). Les angles alternes-internes formés mesurent tous les deux 37°. (1 pt)  
+- **Données :** Les droites ($V_1$) et ($V_2$) sont coupées par la traverse (T). Les angles alternes-internes formés mesurent tous les deux 37°. (1 pt)  
 - **Propriété :** Si deux droites coupées par une sécante forment des angles alternes-internes de même mesure, alors ces deux droites sont parallèles. (2 pts)  
-- **Conclusion :** Les voies ferrées (V1) et (V2) sont donc strictement **parallèles**. (1 pt)  
+- **Conclusion :** Les voies ferrées ($V_1$) et ($V_2$) sont donc strictement **parallèles**. (1 pt)  
 
 #### Étape 3 : Radar de navigation (3 points)
 1. La distance du centre B à la droite trajectoire (L) est de 80 m, ce qui est exactement égal au rayon R = 80 m du cercle radar.  

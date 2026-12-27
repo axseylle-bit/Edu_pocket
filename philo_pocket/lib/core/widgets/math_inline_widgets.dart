@@ -151,35 +151,83 @@ String _tokenizeAngles(String input) {
   return s;
 }
 
+const Set<String> _kForbiddenFrenchTwoLetterWords = {
+  'ET',
+  'OU',
+  'DE',
+  'DU',
+  'EN',
+  'UN',
+  'AU',
+  'LA',
+  'LE',
+  'NE',
+  'SI',
+  'CE',
+  'ON',
+  'IL',
+  'SE',
+  'SA',
+  'SO',
+  'MA',
+  'TA',
+  'ME',
+  'TE',
+  'NO',
+  'NI',
+  'YA',
+  'VA',
+  'VU',
+  'LU',
+  'SU',
+  'PU',
+};
+
+bool _isValidGeometricVectorName(String candidate) {
+  final clean = candidate.replaceAll("'", '');
+  if (clean.length == 1) return true;
+  if (_kForbiddenFrenchTwoLetterWords.contains(clean.toUpperCase())) {
+    return false;
+  }
+  return true;
+}
+
 String _tokenizeVectors(String input) {
   var s = input;
 
   // a) "vecteur(OM')" ou "vecteur(AB)"
   s = s.replaceAllMapped(
-    RegExp(r'\bvecteur\s*\(\s*([A-Za-z][A-Za-z0-9\x27]{0,3})\s*\)',
-        caseSensitive: false),
-    (m) => '${_kOpenToken}vec:${m.group(1)!}$_kCloseToken',
+    RegExp(r'\b[Vv]ecteur\s*\(\s*([A-Z]{2}\x27?|[uvw0])\s*\)'),
+    (m) {
+      final name = m.group(1)!;
+      if (!_isValidGeometricVectorName(name)) return m.group(0)!;
+      return '${_kOpenToken}vec:$name$_kCloseToken';
+    },
   );
 
   // b) "vecteur nul 0" -> "vecteur nul ⟦vec:0⟧"
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteur\s+nul\s+)0\b', caseSensitive: false),
+    RegExp(r'\b([Vv]ecteur\s+nul\s+)0\b'),
     (m) => '${m.group(1)}${_kOpenToken}vec:0$_kCloseToken',
   );
 
-  // c) "vecteurs AB et AC" (insensible à la casse sur "vecteurs")
+  // c) "vecteurs AB et AC" (sensible à la casse sur [A-Z]{2} pour ne JAMAIS toucher "et", "de", "en"...)
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteurs\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?(\s+et\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?\b',
-        caseSensitive: false),
-    (m) =>
-        '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:${m.group(3)!}$_kCloseToken${m.group(4) ?? ''}${m.group(5)}${m.group(6) ?? ''}${_kOpenToken}vec:${m.group(7)!}$_kCloseToken${m.group(8) ?? ''}',
+    RegExp(r'\b([Vv]ecteurs\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?(\s+et\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?\b'),
+    (m) {
+      final v1 = m.group(3)!;
+      final v2 = m.group(7)!;
+      if (!_isValidGeometricVectorName(v1) || !_isValidGeometricVectorName(v2)) {
+        return m.group(0)!;
+      }
+      return '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:$v1$_kCloseToken${m.group(4) ?? ''}${m.group(5)}${m.group(6) ?? ''}${_kOpenToken}vec:$v2$_kCloseToken${m.group(8) ?? ''}';
+    },
   );
 
   // d) "vecteurs u(3 ; -2) et v(-6 ; 4)" ou "vecteurs u et v"
   s = s.replaceAllMapped(
     RegExp(
-      r'\b(vecteurs\s+)([uvw])(\([^)]*\))?(\s+et\s+)([uvw])(\([^)]*\))?\b',
-      caseSensitive: false,
+      r'\b([Vv]ecteurs\s+)([uvw])(\([^)]*\))?(\s+et\s+)([uvw])(\([^)]*\))?\b',
     ),
     (m) =>
         '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken${m.group(3) ?? ''}${m.group(4)}${_kOpenToken}vec:${m.group(5)!}$_kCloseToken${m.group(6) ?? ''}',
@@ -188,31 +236,43 @@ String _tokenizeVectors(String input) {
   // e) "vecteur AB = 2 u", "vecteur AE = 3 × AB", "vecteur OM = (3/4) OA"
   s = s.replaceAllMapped(
     RegExp(
-      r'\b(vecteurs?\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?(\s*=\s*(?:-?\d+(?:,\d+)?|\([^)]+\))\s*(?:×\s*)?)([A-Z]{2}\x27?|[uvw])\b',
-      caseSensitive: false,
+      r'\b([Vv]ecteurs?\s+)(\*\*)?([A-Z]{2}\x27?)(\*\*)?(\s*=\s*(?:-?\d+(?:,\d+)?|\([^)]+\))\s*(?:×\s*)?)([A-Z]{2}\x27?|[uvw])\b',
     ),
-    (m) =>
-        '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:${m.group(3)!}$_kCloseToken${m.group(4) ?? ''}${m.group(5)}${_kOpenToken}vec:${m.group(6)!}$_kCloseToken',
+    (m) {
+      final v1 = m.group(3)!;
+      final v2 = m.group(6)!;
+      if (!_isValidGeometricVectorName(v1) || !_isValidGeometricVectorName(v2)) {
+        return m.group(0)!;
+      }
+      return '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:$v1$_kCloseToken${m.group(4) ?? ''}${m.group(5)}${_kOpenToken}vec:$v2$_kCloseToken';
+    },
   );
 
   // f) "vecteur AB", "Vecteur OM'", "le vecteur **AB", "vecteur déplacement AB"
+  //    STRICTEMENT sensible à la casse sur [A-Z]{2} : "vecteurs et" ou "vecteur de" ne sont JAMAIS touchés !
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteurs?(?:\s+déplacement)?\s+)(\*\*)?([A-Z]{2}\x27?)\b',
-        caseSensitive: false),
-    (m) =>
-        '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:${m.group(3)!}$_kCloseToken',
+    RegExp(r'\b([Vv]ecteurs?(?:\s+déplacement)?\s+)(\*\*)?([A-Z]{2}\x27?)\b'),
+    (m) {
+      final v = m.group(3)!;
+      if (!_isValidGeometricVectorName(v)) return m.group(0)!;
+      return '${m.group(1)}${m.group(2) ?? ''}${_kOpenToken}vec:$v$_kCloseToken';
+    },
   );
 
-  // g) "Vecteur u", "vecteur v", "vecteur w" (insensible à la casse sur "vecteur")
+  // g) "Vecteur u", "vecteur v", "vecteur w"
   s = s.replaceAllMapped(
-    RegExp(r'\b(vecteur\s+)([uvw])\b(?![a-z])', caseSensitive: false),
+    RegExp(r'\b([Vv]ecteur\s+)([uvw])\b(?![a-z])'),
     (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
   );
 
   // h) Coordonnées de vecteur à 2 majuscules : AB(xB - xA ; yB - yA), AB(-4 ; 7)
   s = s.replaceAllMapped(
     RegExp(r'(?<![A-Za-z0-9⟦])([A-Z]{2}\x27?)(?=\s*\([^()]*;[^()]*\))'),
-    (m) => '${_kOpenToken}vec:${m.group(1)!}$_kCloseToken',
+    (m) {
+      final v = m.group(1)!;
+      if (!_isValidGeometricVectorName(v)) return m.group(0)!;
+      return '${_kOpenToken}vec:$v$_kCloseToken';
+    },
   );
 
   return s;

@@ -20,7 +20,7 @@
 2. Énoncer et exploiter les propriétés des diagonales du carré : elles sont de même longueur, perpendiculaires et se coupent en leur milieu.
 3. Identifier les quatre axes de symétrie et le centre de symétrie du carré, et calculer son périmètre (P = 4 × c) et son aire (A = c²).
 4. Démontrer qu'un parallélogramme, un rectangle ou un losange est un carré à l'aide des critères de reconnaissance.
-5. Effectuer le produit de deux fractions en appliquant la règle : multiplier les numérateurs entre eux et les dénominateurs entre eux : (a/b) × (c/d) = (a × c) / (b × d).
+5. Effectuer le produit de deux fractions en appliquant la règle : multiplier les numérateurs entre eux et les dénominateurs entre eux : ($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a × c) / (b × d).
 6. Simplifier astucieusement avant de multiplier (décomposition en facteurs) et calculer une fraction d'une grandeur concrète (salaires en FCFA, surfaces en hectares).
 
 ---
@@ -108,11 +108,11 @@ Pour un carré de côté c :
 ### 1. Règle fondamentale du produit de deux fractions
 > **Théorème de la multiplication :**  
 > Pour multiplier deux écritures fractionnaires, on **multiplie les numérateurs entre eux** et les **dénominateurs entre eux** :  
-> **(a / b) × (c / d) = (a × c) / (b × d)** (avec b ≠ 0 et d ≠ 0).
+> **($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a × c) / (b × d)** (avec b ≠ 0 et d ≠ 0).
 
 *Exemples simples :*  
-- 2/3 × 5/7 = (2 × 5) / (3 × 7) = **10/21**.  
-- 4 × (3/5) = (4/1) × (3/5) = (4 × 3) / (1 × 5) = **12/5**.
+- $\dfrac{2}{3}$ × $\dfrac{5}{7}$ = (2 × 5) / (3 × 7) = **$\dfrac{10}{21}$**.  
+- 4 × ($\dfrac{3}{5}$) = ($\dfrac{4}{1}$) × ($\dfrac{3}{5}$) = (4 × 3) / (1 × 5) = **$\dfrac{12}{5}$**.
 
 ---
 
@@ -121,7 +121,7 @@ Pour un carré de côté c :
 > 💡 **L'Astuce d'Or PhiloPocket : La simplification en croix !**  
 > Ne calcule jamais d'immenses multiplications pour ensuite te fatiguer à simplifier. Décompose en produit de facteurs et barre les nombres identiques en haut et en bas !
 
-*Exemple magistral : Calculer A = (15 / 14) × (21 / 25).*  
+*Exemple magistral : Calculer A = ($\dfrac{15}{14}$) × ($\dfrac{21}{25}$).*  
 - Étape 1 : On écrit un seul trait de fraction : A = (15 × 21) / (14 × 25).  
 - Étape 2 : On fait apparaître les facteurs premiers :  
   15 = 3 × 5  
@@ -137,10 +137,10 @@ Pour un carré de côté c :
 ---
 
 ### 3. Prendre une fraction d'une quantité
-Prendre la fraction **a/b** d'une quantité **Q**, c'est multiplier cette quantité par **a/b** :  
-**Résultat = Q × (a / b) = (Q × a) / b = (Q / b) × a**  
-*Exemple :* Dans une plantation d'hévéa de 60 hectares à Bitam, les **3/4** de la surface sont déjà en production.  
-Surface en production = 60 × 3/4 = (60 ÷ 4) × 3 = 15 × 3 = **45 hectares**.
+Prendre la fraction **$\dfrac{a}{b}$** d'une quantité **Q**, c'est multiplier cette quantité par **$\dfrac{a}{b}$** :  
+**Résultat = Q × ($\dfrac{a}{b}$) = (Q × a) / b = ($\dfrac{Q}{b}$) × a**  
+*Exemple :* Dans une plantation d'hévéa de 60 hectares à Bitam, les **$\dfrac{3}{4}$** de la surface sont déjà en production.  
+Surface en production = 60 × $\dfrac{3}{4}$ = (60 ÷ 4) × 3 = 15 × 3 = **45 hectares**.
 
 ---
 
@@ -153,40 +153,40 @@ Surface en production = 60 × 3/4 = (60 ÷ 4) × 3 = 15 × 3 = **45 hectares**.
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Propriétés du carré**  
+**Exercice $1{,}1$ : Propriétés du carré**  
 Soit ABCD un carré de côté c = 8 cm et de centre O.  
 1. Quelle est la mesure des angles ang(ABC) et ang(AOB) ?  
 2. Calculer le périmètre du carré ABCD.  
 3. Calculer l'aire du carré ABCD en cm².  
 4. Combien d'axes de symétrie possède ce carré ? Les citer.  
 
-**Exercice 1.2 : Produits de fractions élémentaires**  
+**Exercice $1{,}2$ : Produits de fractions élémentaires**  
 Calculer et donner le résultat sous forme d'une fraction irréductible :  
-A = 3/5 × 7/2  
-B = 4/9 × 3/8  
-C = 5/6 × 12/25  
-D = 7 × 5/14  
+A = $\dfrac{3}{5}$ × $\dfrac{7}{2}$  
+B = $\dfrac{4}{9}$ × $\dfrac{3}{8}$  
+C = $\dfrac{5}{6}$ × $\dfrac{12}{25}$  
+D = 7 × $\dfrac{5}{14}$  
 
-**Exercice 1.3 : Fraction d'une quantité**  
+**Exercice $1{,}3$ : Fraction d'une quantité**  
 Calculer :  
-a) Les 2/3 de 180 000 FCFA  
-b) Les 3/5 de 50 kg de manioc  
+a) Les $\dfrac{2}{3}$ de 180 000 FCFA  
+b) Les $\dfrac{3}{5}$ de 50 kg de manioc  
 c) Les 7/10 de 1 200 élèves  
 
 ---
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Démonstrations déductives (Carré)**  
+**Exercice $2{,}1$ : Démonstrations déductives (Carré)**  
 1. Soit un rectangle dont les diagonales sont perpendiculaires. Démontrer que c'est un carré.  
 2. Soit un losange dont l'un des angles mesure 90°. Démontrer que c'est un carré.  
 3. Tracer un segment [AB] de 6 cm et construire au compas son cercle de diamètre [AB]. Placer les extrémités d'un diamètre perpendiculaire [CD]. Quelle est la nature exacte du quadrilatère ACBD ? Justifier.  
 
-**Exercice 2.2 : Produits en chaîne et simplifications**  
+**Exercice $2{,}2$ : Produits en chaîne et simplifications**  
 Calculer astucieusement en simplifiant au préalable :  
-E = (18 / 25) × (35 / 27)  
-F = (14 / 33) × (22 / 21) × (9 / 10)  
-G = (1 - 1/3) × (1 - 1/4) × (1 - 1/5)  
+E = ($\dfrac{18}{25}$) × ($\dfrac{35}{27}$)  
+F = ($\dfrac{14}{33}$) × ($\dfrac{22}{21}$) × ($\dfrac{9}{10}$)  
+G = (1 - $\dfrac{1}{3}$) × (1 - $\dfrac{1}{4}$) × (1 - $\dfrac{1}{5}$)  
 
 ---
 
@@ -216,13 +216,13 @@ G = (1 - 1/3) × (1 - 1/4) × (1 - 1/5)
 
 2. **Partie Numérique : Gestion des aliments et des recettes (Fractions)**  
    Pour nourrir ses volailles, l'entrepreneure achète un stock mensuel de **4 800 kg de provende** (maïs et soja concassés).  
-   - Au cours de la 1ère semaine, les volailles consomment **1/3** du stock total.  
-   - Au cours de la 2ème semaine, elles consomment **2/5** du stock restant après la 1ère semaine.  
+   - Au cours de la 1ère semaine, les volailles consomment **$\dfrac{1}{3}$** du stock total.  
+   - Au cours de la 2ème semaine, elles consomment **$\dfrac{2}{5}$** du stock restant après la 1ère semaine.  
    a) Calculer en kg la masse d'aliment consommée la 1ère semaine.  
    b) Calculer la masse d'aliment restant à la fin de la 1ère semaine.  
    c) Calculer en kg la masse d'aliment consommée la 2ème semaine.  
-   d) Exprimer la consommation de la 2ème semaine sous forme d'une fraction directe du stock initial en multipliant (2/5) × (2/3).  
-   e) La vente mensuelle des œufs génère une recette brute de 3 500 000 FCFA. Les charges d'exploitation représentent les **3/7** de cette recette. Calculer le bénéfice net réalisé par la ferme.  
+   d) Exprimer la consommation de la 2ème semaine sous forme d'une fraction directe du stock initial en multipliant ($\dfrac{2}{5}$) × ($\dfrac{2}{3}$).  
+   e) La vente mensuelle des œufs génère une recette brute de 3 500 000 FCFA. Les charges d'exploitation représentent les **$\dfrac{3}{7}$** de cette recette. Calculer le bénéfice net réalisé par la ferme.  
 
 ---
 
@@ -230,19 +230,19 @@ G = (1 - 1/3) × (1 - 1/4) × (1 - 1/5)
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   1. ang(ABC) = **90°** (angle droit du carré) ; ang(AOB) = **90°** (diagonales perpendiculaires). (1 pt)  
   2. Périmètre = 4 × 8 = **32 cm**. (0,5 pt)  
   3. Aire = 8 × 8 = **64 cm²**. (0,5 pt)  
   4. Le carré possède **4 axes de symétrie** : les 2 médiatrices des côtés et les 2 diagonales. (1 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   - A = (3 × 7) / (5 × 2) = **21/10**. (0,5 pt)  
-  - B = (4 × 3) / (9 × 8) = (4 × 3) / (3 × 3 × 4 × 2) = **1/6**. (0,5 pt)  
-  - C = (5 × 12) / (6 × 25) = (5 × 6 × 2) / (6 × 5 × 5) = **2/5**. (0,5 pt)  
-  - D = (7 × 5) / 14 = (7 × 5) / (7 × 2) = **5/2**. (0,5 pt)  
+  - B = (4 × 3) / (9 × 8) = (4 × 3) / (3 × 3 × 4 × 2) = **$\dfrac{1}{6}$**. (0,5 pt)  
+  - C = (5 × 12) / (6 × 25) = (5 × 6 × 2) / (6 × 5 × 5) = **$\dfrac{2}{5}$**. (0,5 pt)  
+  - D = (7 × 5) / 14 = (7 × 5) / (7 × 2) = **$\dfrac{5}{2}$**. (0,5 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   a) (180 000 × 2) ÷ 3 = **120 000 FCFA**. (0,5 pt)  
   b) (50 × 3) ÷ 5 = **30 kg**. (0,5 pt)  
   c) (1 200 × 7) ÷ 10 = **840 élèves**. (0,5 pt)  
@@ -250,15 +250,15 @@ G = (1 - 1/3) × (1 - 1/4) × (1 - 1/5)
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. C'est un rectangle, donc il a 4 angles droits. Ses diagonales sont perpendiculaires, donc c'est aussi un losange. Un quadrilatère à la fois rectangle et losange est un **carré**. (1 pt)  
   2. C'est un losange, donc il a 4 côtés égaux. Il possède un angle droit (90°), donc c'est aussi un rectangle. C'est donc un **carré**. (1 pt)  
   3. [AB] et [CD] sont deux diamètres perpendiculaires du même cercle. Ils ont la même longueur (diagonales égales) et se coupent en leur milieu O en formant un angle droit (diagonales perpendiculaires). Le quadrilatère ACBD est donc un **carré**. (1,5 pt)  
 
-- **Exercice 2.2 :**  
-  - E = (18 × 35) / (25 × 27) = (2 × 9 × 5 × 7) / (5 × 5 × 9 × 3) = (2 × 7) / (5 × 3) = **14/15**. (1 pt)  
+- **Exercice $2{,}2$ :**  
+  - E = (18 × 35) / (25 × 27) = (2 × 9 × 5 × 7) / (5 × 5 × 9 × 3) = (2 × 7) / (5 × 3) = **$\dfrac{14}{15}$**. (1 pt)  
   - F = (14 × 22 × 9) / (33 × 21 × 10) = (2 × 7 × 2 × 11 × 9) / (3 × 11 × 3 × 7 × 2 × 5) = (2 × 2) / (1 × 2 × 5) = **4/10 = 2/5**. (1 pt)  
-  - G = (2/3) × (3/4) × (4/5) = (2 × 3 × 4) / (3 × 4 × 5) = **2/5**. (1 pt)  
+  - G = ($\dfrac{2}{3}$) × ($\dfrac{3}{4}$) × ($\dfrac{4}{5}$) = (2 × 3 × 4) / (3 × 4 × 5) = **$\dfrac{2}{5}$**. (1 pt)  
 
 ---
 
@@ -271,13 +271,13 @@ G = (1 - 1/3) × (1 - 1/4) × (1 - 1/5)
    - Dans le triangle AOB : l'angle en O est droit (90°), et OA = OB (les demi-diagonales sont de même longueur). Le triangle AOB est donc **rectangle et isocèle en O**. (1,5 pt)  
 
 2. **Partie Numérique :**  
-   a) Consommation 1ère semaine : 4 800 × 1/3 = **1 600 kg**. (1 pt)  
-   b) Reste fin 1ère semaine : 4 800 - 1 600 = **3 200 kg** (soit les 2/3 du stock). (1 pt)  
-   c) Consommation 2ème semaine : 3 200 × 2/5 = (3 200 × 2) ÷ 5 = **1 280 kg**. (1,5 pt)  
-   d) Fraction directe : 2/5 × 2/3 = **4/15** du stock initial.  
-      Vérification : 4 800 × 4/15 = 1 280 kg. (1 pt)  
-   e) Charges : 3 500 000 × 3/7 = (3 500 000 ÷ 7) × 3 = 500 000 × 3 = 1 500 000 FCFA.  
-      Bénéfice net : 3 500 000 - 1 500 000 = **2 000 000 FCFA** (soit 3 500 000 × 4/7). (1,5 pt)  
+   a) Consommation 1ère semaine : 4 800 × $\dfrac{1}{3}$ = **1 600 kg**. (1 pt)  
+   b) Reste fin 1ère semaine : 4 800 - 1 600 = **3 200 kg** (soit les $\dfrac{2}{3}$ du stock). (1 pt)  
+   c) Consommation 2ème semaine : 3 200 × $\dfrac{2}{5}$ = (3 200 × 2) ÷ 5 = **1 280 kg**. (1,5 pt)  
+   d) Fraction directe : $\dfrac{2}{5}$ × $\dfrac{2}{3}$ = **$\dfrac{4}{15}$** du stock initial.  
+      Vérification : 4 800 × $\dfrac{4}{15}$ = 1 280 kg. (1 pt)  
+   e) Charges : 3 500 000 × $\dfrac{3}{7}$ = (3 500 000 ÷ 7) × 3 = 500 000 × 3 = 1 500 000 FCFA.  
+      Bénéfice net : 3 500 000 - 1 500 000 = **2 000 000 FCFA** (soit 3 500 000 × $\dfrac{4}{7}$). (1,5 pt)  
 
 ---
 
@@ -311,29 +311,29 @@ Combien d'axes de symétrie possède un carré ?
 ---
 
 ### Question 3
-Que vaut le produit : (2/3) × (4/5) ?  
-- A) 6/8  
-- B) 8/15  
-- C) 10/12  
-- D) 8/8  
+Que vaut le produit : ($\dfrac{2}{3}$) × ($\dfrac{4}{5}$) ?  
+- A) $\dfrac{6}{8}$  
+- B) $\dfrac{8}{15}$  
+- C) $\dfrac{10}{12}$  
+- D) $\dfrac{8}{8}$  
 > **Réponse : B**  
 > *Explication :* On multiplie les numérateurs (2 × 4 = 8) et les dénominateurs (3 × 5 = 15).
 
 ---
 
 ### Question 4
-Quelle est la forme irréductible de (3/7) × (14/9) ?  
-- A) 42/63  
-- B) 2/3  
-- C) 1/3  
-- D) 6/7  
+Quelle est la forme irréductible de ($\dfrac{3}{7}$) × ($\dfrac{14}{9}$) ?  
+- A) $\dfrac{42}{63}$  
+- B) $\dfrac{2}{3}$  
+- C) $\dfrac{1}{3}$  
+- D) $\dfrac{6}{7}$  
 > **Réponse : B**  
-> *Explication :* (3 × 14) / (7 × 9) = (3 × 7 × 2) / (7 × 3 × 3) = 2/3.
+> *Explication :* (3 × 14) / (7 × 9) = (3 × 7 × 2) / (7 × 3 × 3) = $\dfrac{2}{3}$.
 
 ---
 
 ### Question 5
-Que valent les 3/4 de 80 000 FCFA ?  
+Que valent les $\dfrac{3}{4}$ de 80 000 FCFA ?  
 - A) 20 000 FCFA  
 - B) 60 000 FCFA  
 - C) 40 000 FCFA  
@@ -366,13 +366,13 @@ Si un losange a ses diagonales de même longueur, alors c'est un :
 ---
 
 ### Question 8
-Que donne le calcul : 5 × (2/15) sous forme irréductible ?  
-- A) 10/15  
-- B) 2/3  
-- C) 7/15  
-- D) 2/5  
+Que donne le calcul : 5 × ($\dfrac{2}{15}$) sous forme irréductible ?  
+- A) $\dfrac{10}{15}$  
+- B) $\dfrac{2}{3}$  
+- C) $\dfrac{7}{15}$  
+- D) $\dfrac{2}{5}$  
 > **Réponse : B**  
-> *Explication :* (5 × 2) / 15 = 10/15 = (10 ÷ 5) / (15 ÷ 5) = 2/3.
+> *Explication :* (5 × 2) / 15 = $\dfrac{10}{15}$ = (10 ÷ 5) / (15 ÷ 5) = $\dfrac{2}{3}$.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

@@ -43,7 +43,7 @@
 
 ### Atelier 1 : Remédiation sur les Rationnels et l'Écriture Scientifique
 - **Erreur type 1 :** Laisser un signe « - » au dénominateur : 7 / (-4) (Non conforme).
-  - *Correction :* Écrire immédiatement (-7) / 4 ou -(7 / 4).
+  - *Correction :* Écrire immédiatement (-7) / 4 ou -($\dfrac{7}{4}$).
 - **Erreur type 2 :** Écriture scientifique non normalisée : 0,35 × 10⁴ ou 35 × 10² (FAUX).
   - *Correction :* Il faut impérativement un chiffre non nul avant la virgule : 3,5 × 10³.
 - **Exercice flash 1 :**  
@@ -66,7 +66,7 @@
 - **Erreur type :** Confondre le théorème direct (2 milieux -> parallèle + demi-longueur) et la réciproque (1 milieu + parallèle -> 2ème milieu).
 - **Exercice flash 3 :**  
   Dans le triangle ABC, M est milieu de [AB] et N est milieu de [AC]. Si BC = 14,8 cm, que vaut MN ?  
-  *Solution flash :* D'après le 2ème théorème des milieux, MN = BC / 2 = 14,8 / 2 = **7,4 cm**.
+  *Solution flash :* D'après le 2ème théorème des milieux, MN = $\dfrac{BC}{2}$ = 14,$\dfrac{8}{2}$ = **7,4 cm**.
 
 ---
 
@@ -84,11 +84,11 @@ Vous êtes recruté comme assistant-ingénieur stagiaire pour valider les calcul
 
 #### Partie A : Représentation en perspective cavalière du hangar (5 points)
 Le bâtiment principal est un pavé droit de longueur frontale L = 40 m, de hauteur frontale H = 10 m et de profondeur réelle P = 30 m.
-Pour le dossier d'appel d'offres, le dessinateur prépare un plan en perspective cavalière à l'échelle 1/500 (1 cm représente 5 mètres dans la réalité) :
+Pour le dossier d'appel d'offres, le dessinateur prépare un plan en perspective cavalière à l'échelle $\dfrac{1}{500}$ (1 cm représente 5 mètres dans la réalité) :
 - L'angle de fuite est α = 45°.
 - Le rapport de fuite est k = 0,6.
 1. Calculer les dimensions dessinées de la face avant (longueur et hauteur en centimètres). *(1 point)*
-2. Calculer la longueur réelle de la profondeur en centimètres à l'échelle 1/500, puis déterminer la longueur exacte du tracé des arêtes fuyantes sur le dessin. *(2 points)*
+2. Calculer la longueur réelle de la profondeur en centimètres à l'échelle $\dfrac{1}{500}$, puis déterminer la longueur exacte du tracé des arêtes fuyantes sur le dessin. *(2 points)*
 3. Sur ce dessin technique, combien d'arêtes seront tracées en traits pointillés cachés ? Nommer la face arrière opposée à la face avant. *(1 point)*
 4. Calculer le volume total d'entreposage réel de ce hangar en m³. *(1 point)*
 
@@ -103,10 +103,10 @@ Le terminal à conteneurs manipule d'importants volumes de fret minier et forest
 
 #### Partie C : Répartition budgétaire et nombres rationnels (5 points)
 Le budget global alloué aux travaux d'aménagement est financé par un consortium de trois partenaires :
-- L'État gabonais finance les 5 / 12 du budget total.
-- Le groupement des transitaires d'Owendo finance les 3 / 8 du budget total.
+- L'État gabonais finance les $\dfrac{5}{12}$ du budget total.
+- Le groupement des transitaires d'Owendo finance les $\dfrac{3}{8}$ du budget total.
 - La Banque de Développement des États de l'Afrique Centrale (BDEAC) finance le reste du budget.
-1. Démontrer que le dénominateur commun positif le plus simple entre 5/12 et 3/8 est 24. *(1 point)*
+1. Démontrer que le dénominateur commun positif le plus simple entre $\dfrac{5}{12}$ et $\dfrac{3}{8}$ est 24. *(1 point)*
 2. Comparer les parts de l'État gabonais et du groupement des transitaires. Quel est le premier financeur du projet ? *(1,5 point)*
 3. Déterminer la fraction irréductible du budget prise en charge par la BDEAC. *(1,5 point)*
 4. Si le budget global total s'élève à 12 milliards de FCFA (1,2 × 10¹⁰ FCFA), calculer la contribution financière exacte en FCFA de chacun des trois partenaires. *(1 point)*
@@ -137,10 +137,10 @@ Sur la zone de triage ferroviaire :
 ### Corrigé détaillé et distribution des points
 
 #### Partie A : Hangar en perspective cavalière (5 points)
-1. Échelle 1/500 : 1 cm représente 5 m (ou 500 cm).  
-   - Longueur dessinée = 40 / 5 = **8 cm**. (0,5 pt)  
-   - Hauteur dessinée = 10 / 5 = **2 cm**. (0,5 pt)
-2. Profondeur réelle à l'échelle = 30 / 5 = 6 cm.  
+1. Échelle $\dfrac{1}{500}$ : 1 cm représente 5 m (ou 500 cm).  
+   - Longueur dessinée = $\dfrac{40}{5}$ = **8 cm**. (0,5 pt)  
+   - Hauteur dessinée = $\dfrac{10}{5}$ = **2 cm**. (0,5 pt)
+2. Profondeur réelle à l'échelle = $\dfrac{30}{5}$ = 6 cm.  
    Longueur sur la fuyante dessinée = 6 cm × 0,6 = **3,6 cm**. (2 pts)
 3. Il y aura **3 arêtes en traits pointillés cachés** (celles issues du sommet inférieur arrière). La face arrière est identique à la face avant (rectangle de 8 cm × 2 cm). (1 pt)
 4. Volume réel = Longueur × Hauteur × Profondeur = 40 × 10 × 30 = **12 000 m³**. (1 pt)
@@ -150,28 +150,28 @@ Sur la zone de triage ferroviaire :
 2. M_totale = 8,4 × 10⁸ + 0,56 × 10⁸ = (8,4 + 0,56) × 10⁸ = 8,96 × 10⁸ kg.  
    En écriture scientifique : **8,96 × 10⁸ kg**. (2 pts)
 3. Nombre de conteneurs :  
-   N = (8,96 × 10⁸) / (2 × 10⁴) = (8,96 / 2) × 10⁸⁻⁴ = 4,48 × 10⁴ conteneurs.  
+   N = (8,96 × 10⁸) / (2 × 10⁴) = (8,$\dfrac{96}{2}$) × 10⁸⁻⁴ = 4,48 × 10⁴ conteneurs.  
    - En écriture scientifique : **4,48 × 10⁴**.  
    - En écriture décimale : **44 800 conteneurs**. (2 pts)
 
 #### Partie C : Nombres rationnels et budget (5 points)
 1. Dénominateur commun : multiples de 12 (12, 24, 36) et de 8 (8, 16, 24, 32). Le plus petit multiple commun non nul est bien **24**. (1 pt)
-2. État : 5 / 12 = 10 / 24.  
-   Transitaires : 3 / 8 = 9 / 24.  
-   Comme 10/24 > 9/24, c'est **l'État gabonais** qui est le premier financeur. (1,5 pt)
-3. Somme des deux parts = 10/24 + 9/24 = 19/24.  
-   Part de la BDEAC = 1 - 19/24 = 24/24 - 19/24 = **5 / 24**. (1,5 pt)
+2. État : $\dfrac{5}{12}$ = $\dfrac{10}{24}$.  
+   Transitaires : $\dfrac{3}{8}$ = $\dfrac{9}{24}$.  
+   Comme $\dfrac{10}{24}$ > $\dfrac{9}{24}$, c'est **l'État gabonais** qui est le premier financeur. (1,5 pt)
+3. Somme des deux parts = $\dfrac{10}{24}$ + $\dfrac{9}{24}$ = $\dfrac{19}{24}$.  
+   Part de la BDEAC = 1 - $\dfrac{19}{24}$ = $\dfrac{24}{24}$ - $\dfrac{19}{24}$ = **$\dfrac{5}{24}$**. (1,5 pt)
 4. Montants en FCFA (Budget = 12 000 000 000 FCFA) :  
-   - État gabonais : 12 000 000 000 × (10 / 24) = **5 000 000 000 FCFA** (5 milliards).  
-   - Transitaires : 12 000 000 000 × (9 / 24) = **4 500 000 000 FCFA** (4,5 milliards).  
-   - BDEAC : 12 000 000 000 × (5 / 24) = **2 500 000 000 FCFA** (2,5 milliards).  
+   - État gabonais : 12 000 000 000 × ($\dfrac{10}{24}$) = **5 000 000 000 FCFA** (5 milliards).  
+   - Transitaires : 12 000 000 000 × ($\dfrac{9}{24}$) = **4 500 000 000 FCFA** (4,5 milliards).  
+   - BDEAC : 12 000 000 000 × ($\dfrac{5}{24}$) = **2 500 000 000 FCFA** (2,5 milliards).  
    Total : 5 + 4,5 + 2,5 = 12 milliards FCFA. (1 pt)
 
 #### Partie D : Géométrie et droite des milieux (5 points)
 1. Les droites (V₁) et (V₂) étant rigoureusement parallèles, l'écartement entre elles est constant en tout point. La distance reste donc strictement égale à **6,5 mètres**. (1,5 pt)
 2. a) Dans le triangle ABC, I est le milieu de [AB] et J est le milieu de [AC]. D'après le premier théorème des milieux, la droite reliant les milieux de deux côtés est parallèle au troisième côté. Donc **(IJ) // (BC)**. (1,5 pt)  
-   b) D'après le deuxième théorème des milieux : IJ = BC / 2 = 100 / 2 = **50 mètres**. (1 pt)  
-   c) Dans le triangle ABC, I est milieu de [AB] et K est milieu de [BC]. D'après le théorème des milieux, IK = AC / 2 = 80 / 2 = **40 mètres**. (1 pt)
+   b) D'après le deuxième théorème des milieux : IJ = $\dfrac{BC}{2}$ = $\dfrac{100}{2}$ = **50 mètres**. (1 pt)  
+   c) Dans le triangle ABC, I est milieu de [AB] et K est milieu de [BC]. D'après le théorème des milieux, IK = $\dfrac{AC}{2}$ = $\dfrac{80}{2}$ = **40 mètres**. (1 pt)
 
 ---
 
@@ -219,13 +219,13 @@ Quelle est l'écriture de 0,004 5 en notation scientifique ?
 *Explication :* On déplace la virgule de 3 rangs vers la droite : 4,5 × 10⁻³.
 
 ### Question 3
-Si a / 6 = 20 / 24, que vaut a ?
+Si $\dfrac{a}{6}$ = $\dfrac{20}{24}$, que vaut a ?
 - A) 4
 - B) 5
 - C) 10
 - D) 12
 *Réponse correcte :* **B**  
-*Explication :* Produit en croix : a × 24 = 6 × 20 = 120, donc a = 120 / 24 = 5.
+*Explication :* Produit en croix : a × 24 = 6 × 20 = 120, donc a = $\dfrac{120}{24}$ = 5.
 
 ### Question 4
 Quelle est la relation correcte entre (-2) / 3 et (-3) / 4 ?
@@ -234,7 +234,7 @@ Quelle est la relation correcte entre (-2) / 3 et (-3) / 4 ?
 - C) (-2) / 3 = (-3) / 4
 - D) Non comparable
 *Réponse correcte :* **B**  
-*Explication :* En réduisant au même dénominateur 12 : (-2)/3 = -8/12 et (-3)/4 = -9/12. Comme -8 > -9, on a (-2)/3 > (-3)/4.
+*Explication :* En réduisant au même dénominateur 12 : (-2)/3 = -$\dfrac{8}{12}$ et (-3)/4 = -$\dfrac{9}{12}$. Comme -8 > -9, on a (-2)/3 > (-3)/4.
 
 ### Question 5
 Comment s'appelle la droite perpendiculaire au rayon d'un cercle passant par son point d'intersection avec le cercle ?
@@ -270,7 +270,7 @@ Si I et J sont les milieux des côtés [AB] et [AC] d'un triangle ABC dont le c�
 - C) 9 cm
 - D) 6 cm
 *Réponse correcte :* **C**  
-*Explication :* D'après le 2ème théorème des milieux, IJ = BC / 2 = 18 / 2 = 9 cm.
+*Explication :* D'après le 2ème théorème des milieux, IJ = $\dfrac{BC}{2}$ = $\dfrac{18}{2}$ = 9 cm.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

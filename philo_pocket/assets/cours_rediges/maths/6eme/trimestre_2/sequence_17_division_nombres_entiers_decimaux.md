@@ -309,27 +309,27 @@ Pour la préparation des épreuves blanches du BEPC et du Baccalauréat au Lycé
 # V. CORRIGÉ DÉTAILLÉ DU TD (POUR L'ENSEIGNANT)
 
 ### Corrigé Niveau 1 :
-* **Ex 1.1 :** 
+* **Ex $1{,}1$ :** 
   1. D = (8 × 15) + 5 = 120 + 5 = **125**.
   2. Le reste maximal est **8** (car r < 9).
   3. **Non**, car le reste (7) est strictement supérieur au diviseur (6), ce qui est interdit (r < d).
-* **Ex 1.2 :** 
+* **Ex $1{,}2$ :** 
   1. 385 ÷ 7 : 38 ÷ 7 = 5 (reste 3) ; 35 ÷ 7 = 5 (reste 0) → **q = 55, r = 0**.  
      Vérification : 385 = 7 × 55.
   2. 548 ÷ 12 : 54 ÷ 12 = 4 (reste 6) ; 68 ÷ 12 = 5 (reste 8) → **q = 45, r = 8**.  
      Vérification : (12 × 45) + 8 = 540 + 8 = 548 (avec 8 < 12).
-* **Ex 1.3 :** 85 ; 34 ; 7,25 ; 1,45 ; 4,5 ; 0,9.
+* **Ex $1{,}3$ :** 85 ; 34 ; 7,25 ; 1,45 ; 4,5 ; 0,9.
 
 ### Corrigé Niveau 2 :
-* **Ex 2.1 :** 
+* **Ex $2{,}1$ :** 
   1. 87 ÷ 5 = **17,4**.
   2. 54 ÷ 4 = **13,5**.
   3. 135,6 ÷ 6 = **22,6**.
-* **Ex 2.2 :** 
+* **Ex $2{,}2$ :** 
   1. 50 ÷ 7 = 7,1428...
   2. Au dixième : par défaut = **7,1** ; par excès = **7,2**.
   3. Arrondi au centième : **7,14** (car le millième est 2 < 5).
-* **Ex 2.3 :** 
+* **Ex $2{,}3$ :** 
   175 ÷ 6 = 29, reste 1 (car 6 × 29 = 174).  
   1. Elle prépare **29 sachets complets**.
   2. Il lui reste **1 avocat**.

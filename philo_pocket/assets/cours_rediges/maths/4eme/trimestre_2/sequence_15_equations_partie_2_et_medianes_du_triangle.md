@@ -19,7 +19,7 @@
 1. **Mettre en équation et résoudre** un problème de la vie courante ou géométrique en suivant la démarche en 4 étapes (choix de l'inconnue, mise en équation, résolution, conclusion/vérification).
 2. **Définir et construire la médiane** issue d'un sommet dans un triangle quelconque à l'aide de la règle et du compas.
 3. **Démontrer la concourance des trois médianes** d'un triangle en un point G appelé **centre de gravité**.
-4. **Appliquer la propriété métrique du centre de gravité** : AG = (2/3) × AA' et GA' = (1/3) × AA' (où A' est le milieu de [BC]).
+4. **Appliquer la propriété métrique du centre de gravité** : AG = ($\dfrac{2}{3}$) × AA' et GA' = ($\dfrac{1}{3}$) × AA' (où A' est le milieu de [BC]).
 5. **Résoudre des problèmes d'équilibre physique et de gestion** en contexte gabonais (point d'équilibre d'une sculpture artisanale en bois à Libreville, partage équitable de récolte à Bitam).
 
 ---
@@ -29,7 +29,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de partage de récolte à Bitam et fait équilibrer une plaque triangulaire en carton sur la pointe d'un crayon. | Modélise la récolte par une inconnue x ; cherche expérimentalement le point d'équilibre du triangle. | Plaque triangulaire en carton rigide, crayon, règle, ardoise. |
-| **2. Apprentissage systématique** | 1 séance de 50 min | Structure la méthode de résolution de problèmes par équation en 4 étapes, définit la médiane, démontre la position du centre de gravité G aux 2/3 de chaque médiane. | Note les définitions, apprend à découper une médiane en 3 segments égaux, formalise la démarche de résolution de problèmes. | Cahier de cours : méthode des 4 étapes encadrée, figures géométriques codées. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Structure la méthode de résolution de problèmes par équation en 4 étapes, définit la médiane, démontre la position du centre de gravité G aux $\dfrac{2}{3}$ de chaque médiane. | Note les définitions, apprend à découper une médiane en 3 segments égaux, formalise la démarche de résolution de problèmes. | Cahier de cours : méthode des 4 étapes encadrée, figures géométriques codées. |
 | **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des problèmes variés (âges, périmètres, finances) et des constructions de médianes avec calculs de longueurs partielles. | Résout les problèmes individuellement, vérifie la vraisemblance des solutions trouvées, calcule AG et GA'. | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de suspension d'un panneau publicitaire triangulaire à Libreville et un mini-quiz d'auto-évaluation. | Mobilise la propriété du centre de gravité pour déterminer le point d'attache d'un câble d'équilibre. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
@@ -72,7 +72,7 @@ On applique les règles de calcul pour isoler l'inconnue x :
 - 3x = 1 200 000 - 350 000  
 - 3x = 850 000 ... *ajustons l'exemple avec 1 250 000 FCFA pour obtenir un nombre rond :*  
   3x = 900 000  
-  x = 900 000 / 3 = **300 000 FCFA**.
+  x = 900 $\dfrac{000}{3}$ = **300 000 FCFA**.
 
 #### Étape 4 : Conclusion et vérification
 On répond clairement à la question posée avec les unités et on vérifie la cohérence :  
@@ -96,10 +96,10 @@ Dans un triangle, une **médiane** est la droite qui passe par un sommet et par 
 - **Propriété 1 (Concourance) :** Dans n'importe quel triangle, les trois médianes sont **concourantes** (elles se coupent en un unique point).
 - Ce point d'intersection commun est appelé le **centre de gravité** du triangle, généralement noté **G**.
 - **Propriété 2 (Position métrique aux deux tiers) :**  
-  Le centre de gravité G est situé sur chaque médiane aux **deux tiers (2/3)** de la longueur en partant du sommet, ou au **tiers (1/3)** en partant de la base opposée :
-  - **AG = (2/3) × AA'**  et  **GA' = (1/3) × AA'**
-  - **BG = (2/3) × BB'**  et  **GB' = (1/3) × BB'**
-  - **CG = (2/3) × CC'**  et  **GC' = (1/3) × CC'**
+  Le centre de gravité G est situé sur chaque médiane aux **deux tiers ($\dfrac{2}{3}$)** de la longueur en partant du sommet, ou au **tiers ($\dfrac{1}{3}$)** en partant de la base opposée :
+  - **AG = ($\dfrac{2}{3}$) × AA'**  et  **GA' = ($\dfrac{1}{3}$) × AA'**
+  - **BG = ($\dfrac{2}{3}$) × BB'**  et  **GB' = ($\dfrac{1}{3}$) × BB'**
+  - **CG = ($\dfrac{2}{3}$) × CC'**  et  **GC' = ($\dfrac{1}{3}$) × CC'**
   - On a également : **AG = 2 × GA'**.
 
 ---
@@ -166,7 +166,7 @@ Une agence de communication à Libreville conçoit une enseigne suspendue en for
 1. Démontrer que le triangle ABC est rectangle (on précisera le sommet de l'angle droit en utilisant la réciproque de Pythagore).
 2. Pour que le panneau reste parfaitement horizontal et ne bascule pas sous l'effet du vent marin, l'ingénieur doit fixer le câble unique de suspension exactement au centre de gravité G du panneau :
    a) Expliquer comment déterminer géométriquement l'emplacement exact du point d'attache G.
-   b) Soit B' le milieu de l'hypoténuse [AC]. Sachant que dans un triangle rectangle, la médiane relative à l'hypoténuse mesure la moitié de l'hypoténuse (BB' = AC / 2), calculer la longueur BB'.
+   b) Soit B' le milieu de l'hypoténuse [AC]. Sachant que dans un triangle rectangle, la médiane relative à l'hypoténuse mesure la moitié de l'hypoténuse (BB' = $\dfrac{AC}{2}$), calculer la longueur BB'.
    c) En déduire la distance exacte BG entre le sommet B et le point d'attache du câble de suspension G.
 
 ---
@@ -185,7 +185,7 @@ Une agence de communication à Libreville conçoit une enseigne suspendue en for
 
 **Exercice 2 :** (2 pts)
 1. AA' = 12 cm.  
-   AG = (2/3) × 12 = **8 cm** ; GA' = (1/3) × 12 = **4 cm**. (1 pt)
+   AG = ($\dfrac{2}{3}$) × 12 = **8 cm** ; GA' = ($\dfrac{1}{3}$) × 12 = **4 cm**. (1 pt)
 2. GB' = 4 cm (c'est 1 part).  
    BG = 2 × GB' = 2 × 4 = **8 cm**.  
    BB' = BG + GB' = 8 + 4 = **12 cm**. (1 pt)
@@ -197,15 +197,15 @@ Une agence de communication à Libreville conçoit une enseigne suspendue en for
 1. Longueur = x + 5. (0,5 pt)
 2. Périmètre = 2 × [Largeur + Longueur] = 2 × [x + (x + 5)] = 2 × (2x + 5) = 4x + 10.  
    Équation : **4x + 10 = 46**. (0,75 pt)
-3. 4x = 46 - 10 = 36 => x = 36 / 4 = **9 cm** (largeur).  
+3. 4x = 46 - 10 = 36 => x = $\dfrac{36}{4}$ = **9 cm** (largeur).  
    Longueur = 9 + 5 = **14 cm**. (0,75 pt)
 4. Aire = 14 cm × 9 cm = **126 cm²**. (0,5 pt)
 
 **Exercice 4 :** (2,5 pts)
 1. EM = EG' + G'M = 8 + 4 = **12 cm**. (0,5 pt)
-2. EG' / EM = 8 / 12 = **2 / 3**. (1 pt)
+2. EG' / EM = $\dfrac{8}{12}$ = **$\dfrac{2}{3}$**. (1 pt)
 3. M est le milieu de [FG], donc [EM] est la médiane issue de E.  
-   Le point G' est situé sur la médiane [EM] aux 2/3 en partant du sommet E.  
+   Le point G' est situé sur la médiane [EM] aux $\dfrac{2}{3}$ en partant du sommet E.  
    D'après le cours, **G' est le centre de gravité du triangle EFG**. (1 pt)
 
 ---
@@ -216,9 +216,9 @@ Une agence de communication à Libreville conçoit une enseigne suspendue en for
    Comme AC² = AB² + BC², d'après la réciproque du théorème de Pythagore, le triangle ABC est **rectangle en B**. (1 pt)
 2. a) Pour placer G, on trace au moins deux médianes du triangle (par exemple [BB'] et [AA']) ; leur point d'intersection est le centre de gravité G. (0,5 pt)  
    b) B' étant le milieu de l'hypoténuse [AC] :  
-   BB' = AC / 2 = 150 / 2 = **75 cm**. (0,75 pt)  
+   BB' = $\dfrac{AC}{2}$ = $\dfrac{150}{2}$ = **75 cm**. (0,75 pt)  
    c) D'après la propriété métrique du centre de gravité :  
-   BG = (2/3) × BB' = (2/3) × 75 = (2 × 75) / 3 = 150 / 3 = **50 cm**. (0,75 pt)
+   BG = ($\dfrac{2}{3}$) × BB' = ($\dfrac{2}{3}$) × 75 = (2 × 75) / 3 = $\dfrac{150}{3}$ = **50 cm**. (0,75 pt)
 
 ---
 
@@ -263,7 +263,7 @@ Où se situe le centre de gravité G sur une médiane [AA'] de longueur 18 cm, e
 - C) À 12 cm
 - D) À 15 cm
 *Réponse correcte :* **C**  
-*Explication :* AG = (2/3) × AA' = (2/3) × 18 = 36 / 3 = 12 cm.
+*Explication :* AG = ($\dfrac{2}{3}$) × AA' = ($\dfrac{2}{3}$) × 18 = $\dfrac{36}{3}$ = 12 cm.
 
 ### Question 5
 Si A' est le milieu de [BC] et que GA' = 5 cm, quelle est la longueur AG séparant le sommet A du centre de gravité ?
@@ -281,7 +281,7 @@ Si la médiane totale [BB'] mesure 21 cm, quelle est la distance GB' entre le ce
 - C) 10,5 cm
 - D) 3,5 cm
 *Réponse correcte :* **A**  
-*Explication :* GB' = (1/3) × BB' = 21 / 3 = 7 cm.
+*Explication :* GB' = ($\dfrac{1}{3}$) × BB' = $\dfrac{21}{3}$ = 7 cm.
 
 ### Question 7
 Quelle est la solution de l'équation 2x + 7 = 31 ?
@@ -290,7 +290,7 @@ Quelle est la solution de l'équation 2x + 7 = 31 ?
 - C) 14
 - D) 24
 *Réponse correcte :* **B**  
-*Explication :* 2x = 31 - 7 = 24 => x = 24 / 2 = 12.
+*Explication :* 2x = 31 - 7 = 24 => x = $\dfrac{24}{2}$ = 12.
 
 ### Question 8
 Physiquement, si l'on découpe un triangle homogène dans du contreplaqué, que représente le centre de gravité G ?

@@ -36,7 +36,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Donne une bande de papier aux élèves et demande : « Trouvez le milieu exact de cette bande sans utiliser de règle graduée ! »<br>• Demande : « Que peut-on dire des deux morceaux obtenus ? » | • Plient la bande en deux en faisant coïncider les deux extrémités.<br>• Constatent que le pli partage la bande en deux segments exactement superposables de même longueur. | **Problématique 2 :**<br>Comment définir le milieu d'un segment ? Comment reporter une longueur identique avec un compas ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait tracer un segment [AB] de 8 cm.<br>• Fait placer un point M à 3 cm de A sur le segment. Fait mesurer MB. Que vaut AM + MB ?<br>• Fait placer un point I à 4 cm de A. Que vaut IB ? Que représente I ? | • Constatent que AM = 3 cm et MB = 5 cm, donc AM + MB = 8 cm = AB.<br>• Pour le point I : AI = 4 cm et IB = 4 cm. Le point I coupe [AB] en deux moitiés égales. | **Découverte du Milieu :**<br>Pour que I soit le milieu de [AB], il faut deux conditions indispensables :<br>1. I doit être sur le segment [AB] (I ∈ [AB]).<br>2. AI = IB. |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Formalise la propriété d'addition des longueurs : si M ∈ [AB], alors AM + MB = AB.<br>• Définit le **milieu d'un segment** : point du segment situé à égale distance des extrémités.<br>• Enseigne le **codage géométrique** (petits traits identiques sur les deux moitiés).<br>• Montre la technique officielle du **report de longueur au compas** sur une demi-droite. | • Notent les définitions et dessinent les codages de même longueur.<br>• Manipulent leur compas pour reporter une longueur sans règle graduée.<br>• Retiennent les pièges (points non alignés ayant la même distance). | **Trace écrite de la Séance 2 :**<br>• Si M ∈ [AB] alors AM + MB = AB.<br>• Définition : I est le milieu de [AB] ⇔ I ∈ [AB] et AI = IB = AB / 2.<br>• Le codage géométrique (deux petits traits). |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Formalise la propriété d'addition des longueurs : si M ∈ [AB], alors AM + MB = AB.<br>• Définit le **milieu d'un segment** : point du segment situé à égale distance des extrémités.<br>• Enseigne le **codage géométrique** (petits traits identiques sur les deux moitiés).<br>• Montre la technique officielle du **report de longueur au compas** sur une demi-droite. | • Notent les définitions et dessinent les codages de même longueur.<br>• Manipulent leur compas pour reporter une longueur sans règle graduée.<br>• Retiennent les pièges (points non alignés ayant la même distance). | **Trace écrite de la Séance 2 :**<br>• Si M ∈ [AB] alors AM + MB = AB.<br>• Définition : I est le milieu de [AB] ⇔ I ∈ [AB] et AI = IB = $\dfrac{AB}{2}$.<br>• Le codage géométrique (deux petits traits). |
 | **4. Évaluation Formative 2** *(25 min)* | • Exercice individuel au tableau :<br>  « Soit un segment [RS] de longueur 6,8 cm. Place son milieu K. Calcule la longueur RK. Code la figure. » | • Calculent : RK = 6,8 ÷ 2 = 3,4 cm.<br>• Tracent, placent le point K et mettent les marques de codage. | **Validation & Remédiation :**<br>Vérification du double trait de codage identique. |
 
 ---
@@ -145,7 +145,7 @@ Pour prouver qu'un point I est le milieu de [AB], il faut vérifier **deux condi
 2. Les deux longueurs doivent être strictement égales : **AI = IB**.
 
 Si I est le milieu de [AB], alors :
-AI = IB = AB / 2   et   AB = 2 × AI
+AI = IB = $\dfrac{AB}{2}$   et   AB = 2 × AI
 
 ---
 
@@ -294,8 +294,8 @@ On considère trois points A, B et C alignés dans cet ordre sur une droite (d).
 ### Corrigé Exercice 3 & Grille d'Évaluation Critériée IPN (Barème sur 7 points)
 
 #### Solution détaillée :
-1. **Portillon en P (milieu de [AB]) :**   AP = PB = AB / 2 = \frac{12 m}{2} = 6 mètres
-2. **Piquets intermédiaires M et N :**   - M est le milieu de [AP] : AM = MP = AP / 2 = \frac{6 m}{2} = 3 mètres.   - N est le milieu de [PB] : PN = NB = PB / 2 = \frac{6 m}{2} = 3 mètres.   *Constat géométrique :* Les quatre intervalles formés ([AM], [MP], [PN], [NB]) ont tous exactement la même longueur : **3 mètres chacun**.
+1. **Portillon en P (milieu de [AB]) :**   AP = PB = $\dfrac{AB}{2}$ = \frac{12 m}{2} = 6 mètres
+2. **Piquets intermédiaires M et N :**   - M est le milieu de [AP] : AM = MP = $\dfrac{AP}{2}$ = \frac{6 m}{2} = 3 mètres.   - N est le milieu de [PB] : PN = NB = $\dfrac{PB}{2}$ = \frac{6 m}{2} = 3 mètres.   *Constat géométrique :* Les quatre intervalles formés ([AM], [MP], [PN], [NB]) ont tous exactement la même longueur : **3 mètres chacun**.
 3. **Nombre de lattes d'okoumé :**   - Chaque intervalle mesure 3 m = 300 cm.   - Chaque latte mesure 150 cm.   - Nombre de lattes par intervalle :   300 ÷ 150 = 2 lattes   - Nombre total d'intervalles : il y a 4 intervalles (AM, MP, PN, NB).   - Nombre total de lattes nécessaires :   Total = 4 × 2 = 8 lattes de bois d'okoumé
 
 ---
@@ -304,11 +304,11 @@ On considère trois points A, B et C alignés dans cet ordre sur une droite (d).
 
 | Critères d'Évaluation | Indicateurs Précis Observables | Barème Attribué |
 | :--- | :--- | :---: |
-| **C1 : Pertinence** | • Utilisation correcte de la notion de milieu (I = L / 2).<br>• Conversion indispensable des unités (3 m = 300 cm).<br>• Prise en compte de toutes les contraintes de l'aménagement scolaire. | **2,0 pts** |
+| **C1 : Pertinence** | • Utilisation correcte de la notion de milieu (I = $\dfrac{L}{2}$).<br>• Conversion indispensable des unités (3 m = 300 cm).<br>• Prise en compte de toutes les contraintes de l'aménagement scolaire. | **2,0 pts** |
 | **C2 : Utilisation des outils géométriques** | • Exactitude des calculs de division (12 ÷ 2 = 6 et 6 ÷ 2 = 3).<br>• Calcul exact des lattes : 300 ÷ 150 = 2 lattes par section, soit 8 lattes au total.<br>• Respect rigoureux des notations géométriques ([AB], AP, AM). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement déductif structuré étape par étape.<br>• Phrases de conclusion claires répondant à chaque question.<br>• Présence des unités à toutes les étapes de calcul (m, cm, lattes). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Propreté du raisonnement, clarté des conversions, mise en valeur soignée du résultat final (8 lattes). | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
 
 ---
 

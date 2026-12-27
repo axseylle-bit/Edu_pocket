@@ -95,7 +95,7 @@ Dans la forêt de la **Mondah** près de Libreville, des gardes forestiers de l'
 - À l'aide d'un clinomètre placé au sol, il vise la cime de l'arbre et mesure un angle d'élévation **α = 30°**.
 1. Faire un schéma géométrique modélisant la situation par un triangle rectangle.
 2. Quel rapport trigonométrique relie le côté opposé (hauteur de l'arbre) et le côté adjacent (distance au sol) ?
-3. Calculer la hauteur exacte de cet okoumé sachant que tan(30°) = √3 / 3 ≈ 0,577.
+3. Calculer la hauteur exacte de cet okoumé sachant que tan(30°) = $\sqrt{3}$ / 3 ≈ 0,577.
 
 ---
 
@@ -111,7 +111,7 @@ Soit ABC un triangle rectangle en A :
 #### B. Théorème de Pythagore (Rappel et consolidation)
 Dans un triangle ABC rectangle en A :
 **BC² = AB² + AC²**
-*Application :* Si AB = 3 cm et AC = 4 cm, alors BC² = 3² + 4² = 9 + 16 = 25, donc BC = √25 = 5 cm.
+*Application :* Si AB = 3 cm et AC = 4 cm, alors BC² = 3² + 4² = 9 + 16 = 25, donc BC = $\sqrt{25}$ = 5 cm.
 
 #### C. Les trois rapports trigonométriques
 Pour un angle aigu α dans un triangle rectangle :
@@ -183,11 +183,11 @@ La hauteur issue de A coupe la base [BC] perpendiculairement en son milieu H.
    - D(x) = 7x(x - 3).
 2. 
    a. Dans le triangle EFG rectangle en E, d'après le théorème de Pythagore :
-      FG² = EF² + EG² = 6² + 8² = 36 + 64 = 100. Donc FG = √100 = 10 cm.
+      FG² = EF² + EG² = 6² + 8² = 36 + 64 = 100. Donc FG = $\sqrt{100}$ = 10 cm.
    b. 
-      - cos(EFG) = Côté adjacent / Hypoténuse = EF / FG = 6 / 10 = 3/5 = 0,6.
-      - sin(EFG) = Côté opposé / Hypoténuse = EG / FG = 8 / 10 = 4/5 = 0,8.
-      - tan(EFG) = Côté opposé / Côté adjacent = EG / EF = 8 / 6 = 4/3.
+      - cos(EFG) = Côté adjacent / Hypoténuse = $\dfrac{EF}{FG}$ = $\dfrac{6}{10}$ = $\dfrac{3}{5}$ = 0,6.
+      - sin(EFG) = Côté opposé / Hypoténuse = $\dfrac{EG}{FG}$ = $\dfrac{8}{10}$ = $\dfrac{4}{5}$ = 0,8.
+      - tan(EFG) = Côté opposé / Côté adjacent = $\dfrac{EG}{EF}$ = $\dfrac{8}{6}$ = $\dfrac{4}{3}$.
 
 ### Niveau 2
 1. 
@@ -200,17 +200,17 @@ La hauteur issue de A coupe la base [BC] perpendiculairement en son milieu H.
       Pour x = 3 : E = (2(3) - 6)(4(3) + 2) = (6 - 6)(14) = 0 × 14 = 0.
 2. 
    a. Dans le triangle rectangle formé par l'avion, le sol et la piste :  
-      sin(α) = Hauteur / Distance oblique = 1 200 / 4 000 = 12 / 40 = 3/10 = 0,3.
+      sin(α) = Hauteur / Distance oblique = 1 $\dfrac{200}{4}$ 000 = 12 / 40 = 3/10 = 0,3.
    b. Avec la calculatrice, arcsin(0,3) ≈ 17,45°, soit environ 17° d'angle de descente.
 
 ### Niveau 3
 1. Le triangle ABC est isocèle en A, donc la hauteur issue du sommet principal A est aussi la médiatrice de la base [BC].
-   Par conséquent, H est le milieu de [BC], donc BH = BC / 2 = 12 / 2 = 6 m.
+   Par conséquent, H est le milieu de [BC], donc BH = $\dfrac{BC}{2}$ = $\dfrac{12}{2}$ = 6 m.
    De plus, par définition de la hauteur, (AH) est perpendiculaire à (BC), donc ABH est rectangle en H.
 2. Dans le triangle ABH rectangle en H, d'après le théorème de Pythagore :  
    AB² = AH² + BH² => 10² = AH² + 6² => 100 = AH² + 36 => AH² = 100 - 36 = 64.  
-   Donc AH = √64 = 8 m.
-3. cos(ABH) = BH / AB = 6 / 10 = 0,6.  
+   Donc AH = $\sqrt{64}$ = 8 m.
+3. cos(ABH) = $\dfrac{BH}{AB}$ = $\dfrac{6}{10}$ = 0,6.  
    À la calculatrice : arccos(0,6) ≈ 53,13°, soit environ 53° d'inclinaison.
 4. T(x) = (2x + 5)² - 3² = [(2x + 5) - 3][(2x + 5) + 3] = (2x + 2)(2x + 8) = 4(x + 1)(x + 4).  
    T(x) = 0 équivaut à 2x + 2 = 0 ou 2x + 8 = 0, soit x = -1 ou x = -4.  
@@ -255,23 +255,23 @@ B. 0,8
 C. 1  
 D. 0,36  
 *Réponse correcte :* B  
-*Explication :* cos²(α) + sin²(α) = 1 => 0,6² + sin²(α) = 1 => 0,36 + sin²(α) = 1 => sin²(α) = 0,64 => sin(α) = √0,64 = 0,8.
+*Explication :* cos²(α) + sin²(α) = 1 => 0,6² + sin²(α) = 1 => 0,36 + sin²(α) = 1 => sin²(α) = 0,64 => sin(α) = $\sqrt{0{,}64}$ = 0,8.
 
 **Question 5 :** Soit un triangle ABC rectangle en B avec AB = 5 cm et BC = 12 cm. Quelle est la longueur de l'hypoténuse AC ?  
 A. 17 cm  
 B. 13 cm  
 C. 15 cm  
-D. √119 cm  
+D. $\sqrt{119}$ cm  
 *Réponse correcte :* B  
-*Explication :* AC² = AB² + BC² = 5² + 12² = 25 + 144 = 169. AC = √169 = 13 cm.
+*Explication :* AC² = AB² + BC² = 5² + 12² = 25 + 144 = 169. AC = $\sqrt{169}$ = 13 cm.
 
-**Question 6 :** Que vaut tan(α) si sin(α) = 3/5 et cos(α) = 4/5 ?  
-A. 7/5  
-B. 12/25  
-C. 3/4  
-D. 4/3  
+**Question 6 :** Que vaut tan(α) si sin(α) = $\dfrac{3}{5}$ et cos(α) = $\dfrac{4}{5}$ ?  
+A. $\dfrac{7}{5}$  
+B. $\dfrac{12}{25}$  
+C. $\dfrac{3}{4}$  
+D. $\dfrac{4}{3}$  
 *Réponse correcte :* C  
-*Explication :* tan(α) = sin(α) / cos(α) = (3/5) / (4/5) = 3/4.
+*Explication :* tan(α) = sin(α) / cos(α) = ($\dfrac{3}{5}$) / ($\dfrac{4}{5}$) = $\dfrac{3}{4}$.
 
 **Question 7 :** Quelle est la factorisation de (x + 3)² - 25 ?  
 A. (x - 2)(x + 8)  

@@ -27,7 +27,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1 : Mobilisation des prérequis** | 15 minutes | Fait placer des points sur une droite graduée et rappelle la construction de la médiatrice d'un segment. | Calcule des écarts sur la droite et trace la médiatrice d'un côté d'un triangle. | Règle graduée, compas, cahier de brouillon. |
 | **Phase 2 : Acquisition & Institutionnalisation** | 50 minutes | Formule la règle : Distance = Grande abscisse - Petite abscisse. Démontre ensuite que les 3 médiatrices d'un triangle se coupent en un point unique O tel que OA = OB = OC. | Note la formule de distance, trace les 3 médiatrices au compas, observe leur intersection en un point unique et trace le cercle circonscrit. | Cahier de cours, compas de précision, définitions encadrées. |
-| **Phase 3 : Consolidation & Entraînement** | 35 minutes | Donne des exercices de calcul de longueurs avec abscisses négatives et des triangles quelconques à circonscrire. | Applique la règle : xB - xA, manipule le compas pour trouver le centre du cercle circonscrit. | Fiche de TD, compas, règle. |
+| **Phase 3 : Consolidation & Entraînement** | 35 minutes | Donne des exercices de calcul de longueurs avec abscisses négatives et des triangles quelconques à circonscrire. | Applique la règle : $x_B$ - $x_A$, manipule le compas pour trouver le centre du cercle circonscrit. | Fiche de TD, compas, règle. |
 | **Phase 4 : Évaluation & Intégration** | 20 minutes | Soumet un problème de couverture réseau téléphonique équidistante de trois établissements scolaires à Franceville. | Modélise la situation par un triangle et son cercle circonscrit, justifie la solution. | Cahier d'évaluation, grille critériée. |
 
 ---
@@ -40,11 +40,11 @@
 ### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : DISTANCE ENTRE DEUX POINTS SUR UNE DROITE GRADUÉE
 
 ### 1. Règle fondamentale du calcul de distance
-Sur une droite graduée, la distance entre deux points A et B d'abscisses respectives xA et xB est toujours égale à :
+Sur une droite graduée, la distance entre deux points A et B d'abscisses respectives $x_A$ et $x_B$ est toujours égale à :
 > **Distance AB = Plus grande abscisse - Plus petite abscisse**
 
-* Si **xB ≥ xA**, alors : **AB = xB - xA**.
-* Si **xA ≥ xB**, alors : **AB = xA - xB**.
+* Si **$x_B$ ≥ $x_A$**, alors : **AB = $x_B$ - $x_A$**.
+* Si **$x_A$ ≥ $x_B$**, alors : **AB = $x_A$ - $x_B$**.
 * **Propriété essentielle :** Une distance est une longueur géométrique : elle est donc **TOUJOURS POSITIVE OU NULLE** (AB ≥ 0).
 
 ---
@@ -179,11 +179,11 @@ Pour assurer une parfaite égalité de débit et de puissance de signal :
 ### 🎓 CORRIGÉ INTÉGRAL DU TD (GUIDE ENSEIGNANT & ÉLÈVE)
 
 ### Corrigé Exercice 1
-1. **Distance AB :** xA = +5 et xB = -3. La plus grande est +5.  
+1. **Distance AB :** $x_A$ = +5 et $x_B$ = -3. La plus grande est +5.  
    AB = (+5) - (-3) = 5 + 3 = **8 cm**.  
-2. **Distance CD :** xC = +1,5 et xD = -6,5. La plus grande est +1,5.  
+2. **Distance CD :** $x_C$ = +1,5 et $x_D$ = -6,5. La plus grande est +1,5.  
    CD = (+1,5) - (-6,5) = 1,5 + 6,5 = **8 cm**.  
-3. **Distance BD :** xB = -3 et xD = -6,5. La plus grande est -3 (car -3 > -6,5).  
+3. **Distance BD :** $x_B$ = -3 et $x_D$ = -6,5. La plus grande est -3 (car -3 > -6,5).  
    BD = (-3) - (-6,5) = -3 + 6,5 = **3,5 cm**.  
 4. **Distances à l'origine :**  
    OA = |+5| = **5 cm** ; OE = |-1| = **1 cm**.
@@ -201,8 +201,8 @@ Pour assurer une parfaite égalité de débit et de puissance de signal :
 
 ### Corrigé Exercice 4
 La distance MN = 6 signifie que N peut se situer soit à droite, soit à gauche de M :
-* **À droite de M (vers les positifs) :** xN = xM + 6 = -4,2 + 6 = **+1,8**.  
-* **À gauche de M (vers les négatifs) :** xN = xM - 6 = -4,2 - 6 = **-10,2**.  
+* **À droite de M (vers les positifs) :** $x_N$ = $x_M$ + 6 = -4,2 + 6 = **+1,8**.  
+* **À gauche de M (vers les négatifs) :** $x_N$ = $x_M$ - 6 = -4,2 - 6 = **-10,2**.  
 Les deux abscisses possibles sont donc **+1,8** et **-10,2**.
 
 ### Corrigé Exercice 5 (Situation gabonaise)
@@ -223,10 +223,10 @@ Les deux abscisses possibles sont donc **+1,8** et **-10,2**.
 ### 🎯 QUIZ INTERACTIF DU COURS (8 QUESTIONS QCM)
 
 **Question 1 :** Quelle est la formule correcte pour calculer la distance entre deux points A et B sur une droite graduée ?  
-A) xA + xB  
+A) $x_A$ + $x_B$  
 B) Plus petite abscisse - Plus grande abscisse  
 C) Plus grande abscisse - Plus petite abscisse  
-D) xA × xB  
+D) $x_A$ × $x_B$  
 *Réponse :* **C**. *Explication :* Une distance étant toujours positive, on soustrait toujours la plus petite abscisse de la plus grande.
 
 **Question 2 :** Si M a pour abscisse -7 et N a pour abscisse +5, quelle est la distance MN ?  

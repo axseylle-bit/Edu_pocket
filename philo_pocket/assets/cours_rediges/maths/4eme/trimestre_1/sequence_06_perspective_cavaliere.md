@@ -69,7 +69,7 @@ C'est tout l'objet de la **perspective cavalière**.
 - Pour donner une impression visuelle réaliste de profondeur et éviter un effet d'écrasement ou d'allongement excessif, la longueur des fuyantes sur le dessin est **raccourcie**.
 - On applique un **coefficient de réduction k** (avec 0 < k < 1) :  
   **Longueur dessinée sur la fuyante = Longueur réelle × k**
-- Les valeurs usuelles de k sont **k = 0,5 (la moitié)** ou **k = 0,7 (environ les 2/3)**.
+- Les valeurs usuelles de k sont **k = 0,5 (la moitié)** ou **k = 0,7 (environ les $\dfrac{2}{3}$)**.
 
 #### Règle 4 : Visibilité des arêtes (traits pleins et pointillés)
 - Les arêtes et contours **visibles** par l'observateur sont obligatoirement tracés en **traits continus pleins**.
@@ -183,7 +183,7 @@ Chaque conteneur est un pavé droit métallique de dimensions :
 - Largeur = 2,4 m
 - Hauteur = 2,6 m
 
-Le chef de quai réalise un plan d'empilement de deux conteneurs superposés à l'échelle 1/100 (1 cm sur le plan représente 1 m dans la réalité).
+Le chef de quai réalise un plan d'empilement de deux conteneurs superposés à l'échelle $\dfrac{1}{100}$ (1 cm sur le plan représente 1 m dans la réalité).
 Pour le dessin en perspective cavalière :
 - La face avant est le rectangle de 6 m de long sur 2,6 m de haut (soit 6 cm × 2,6 cm à l'échelle).
 - L'angle de fuite choisi est α = 45° et le rapport k = 0,5.
@@ -232,7 +232,7 @@ Pour le dessin en perspective cavalière :
 ---
 
 ### Corrigé Niveau 3 (Conteneurs à Port-Gentil) (3 pts)
-1. Face avant à l'échelle 1/100 : Longueur = 6 cm, Hauteur = 2,6 cm. (0,5 pt)
+1. Face avant à l'échelle $\dfrac{1}{100}$ : Longueur = 6 cm, Hauteur = 2,6 cm. (0,5 pt)
 2. Largeur réelle = 2,4 m -> 2,4 cm à l'échelle.  
    Longueur dessinée sur la fuyante = 2,4 cm × 0,5 = **1,2 cm**. (1 pt)
 3. Hauteur réelle totale = 2,6 m + 2,6 m = **5,2 m**.  

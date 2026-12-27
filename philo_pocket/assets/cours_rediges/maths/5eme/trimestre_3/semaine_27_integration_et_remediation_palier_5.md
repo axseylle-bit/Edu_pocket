@@ -52,17 +52,17 @@ Au terme du Palier 5, l'élève de 5ème doit être capable d'intégrer de mani�
 - Hypothénuse = plus grand côté opposé à l'angle droit (90°).
 - Angles aigus complémentaires : **ang(B) + ang(C) = 90°**.
 - Cercle circonscrit : centre O au **milieu de l'hypoténuse**, rayon **R = hypoténuse / 2**.
-- Médiane de l'angle droit : **OA = BC / 2 = R**.
+- Médiane de l'angle droit : **OA = $\dfrac{BC}{2}$ = R**.
 
 #### Pilier 3 : Opérations sur les Fractions
-- **Addition/Soustraction (même dénominateur) :** a/d + b/d = (a + b) / d.
+- **Addition/Soustraction (même dénominateur) :** $\dfrac{a}{d}$ + $\dfrac{b}{d}$ = (a + b) / d.
 - **Addition/Soustraction (dénominateurs multiples) :** Réduire au même dénominateur d'abord.
-- **Multiplication :** (a/b) × (c/d) = (a × c) / (b × d). Simplifier en croix avant de calculer !
-- **Fraction d'une quantité :** a/b de Q = Q × a/b = (Q × a) / b.
+- **Multiplication :** ($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a × c) / (b × d). Simplifier en croix avant de calculer !
+- **Fraction d'une quantité :** $\dfrac{a}{b}$ de Q = Q × $\dfrac{a}{b}$ = (Q × a) / b.
 
 #### Pilier 4 : Proportionnalité et Pourcentages
 - Quatrième proportionnelle : x = (b × c) / a.
-- Pourcentage p % : multiplier la valeur par p / 100.
+- Pourcentage p % : multiplier la valeur par $\dfrac{p}{100}$.
 
 #### Pilier 5 : Losange et Carré
 - **Losange :** 4 côtés égaux, diagonales perpendiculaires se coupant au milieu, 2 axes de symétrie (diagonales), Aire = (D × d) / 2.
@@ -115,10 +115,10 @@ Deux motopompes solaires alimentent les bassins en eau fraîche :
 #### Étape 4 : Gestion des Ventes et Budget (Fractions & Pourcentages)
 La vente de la première récolte de poisson génère un revenu de **3 600 000 FCFA**.  
 1. Les jeunes associés décident de répartir cette recette :  
-   - **1/3** est réinvesti dans l'achat d'aliments pour alevins.  
-   - **2/5** est consacré au remboursement de l'emprunt bancaire.  
+   - **$\dfrac{1}{3}$** est réinvesti dans l'achat d'aliments pour alevins.  
+   - **$\dfrac{2}{5}$** est consacré au remboursement de l'emprunt bancaire.  
    - Le reste est distribué équitablement entre les 4 membres fondateurs.  
-   a) Calculer la fraction de la recette totale consommée par l'aliment et l'emprunt (1/3 + 2/5).  
+   a) Calculer la fraction de la recette totale consommée par l'aliment et l'emprunt ($\dfrac{1}{3}$ + $\dfrac{2}{5}$).  
    b) En déduire la fraction restante pour les salaires des 4 associés.  
    c) Calculer le montant en FCFA revenant à chacun des 4 membres.  
 2. La coopérative négocie une remise de **15 %** sur un achat de matériel affiché à 800 000 FCFA. Combien paiera-t-elle finalement ?  
@@ -135,14 +135,14 @@ La vente de la première récolte de poisson génère un revenu de **3 600 000 F
 ### Exercice 1 : Calculs arithmétiques
 1. Décomposer 75 et 105 en facteurs premiers.  
 2. Calculer PGCD(75, 105) et PPCM(75, 105).  
-3. Rendre la fraction 75 / 105 irréductible.  
+3. Rendre la fraction $\dfrac{75}{105}$ irréductible.  
 
 ### Exercice 2 : Opérations sur les fractions
 Calculer et donner les résultats irréductibles :  
-A = 3/8 + 5/8  
-B = 5/6 - 1/12  
-C = (14 / 15) × (25 / 21)  
-D = 3 × (4/9)  
+A = $\dfrac{3}{8}$ + $\dfrac{5}{8}$  
+B = $\dfrac{5}{6}$ - $\dfrac{1}{12}$  
+C = ($\dfrac{14}{15}$) × ($\dfrac{25}{21}$)  
+D = 3 × ($\dfrac{4}{9}$)  
 
 ### Exercice 3 : Quadrilatères particuliers
 1. Soit ABCD un parallélogramme. Si AC = BD, quelle est sa nature ? Si de plus (AC) ⟂ (BD), que devient-il ?  
@@ -160,13 +160,13 @@ D = 3 × (4/9)
 1. Dans le triangle ABC rectangle en B, les angles aigus sont complémentaires : ang(BAC) + ang(BCA) = **90°**.  
    Si ang(BAC) = 53°, alors ang(BCA) = 90° - 53° = **37°**. (1 pt)  
 2. a) ABC étant un triangle rectangle en B, son cercle circonscrit a pour diamètre l'hypoténuse [AC] et pour centre le milieu O de [AC]. (1 pt)  
-   b) Rayon R = AC / 2 = 100 / 2 = **50 mètres**. (1 pt)  
+   b) Rayon R = $\dfrac{AC}{2}$ = $\dfrac{100}{2}$ = **50 mètres**. (1 pt)  
    c) Le point B étant sur le cercle, la distance OB est un rayon du cercle : OB = R = **50 mètres** (médiane de l'hypoténuse). (2 pts)  
 
 #### Étape 2 : Aire de Séchage (5 points)
 1. Périmètre = 4 × 40 = **160 mètres** ; Aire = 40 × 40 = **1 600 m²**. (1,5 pt)  
-2. Aire du losange : (D × d) / 2 = (40 × 40) / 2 = 1 600 / 2 = **800 m²**. (1,5 pt)  
-   Fraction de l'aire totale : 800 / 1 600 = **1/2**. Le losange occupe exactement la moitié de l'enclos carré. (2 pts)  
+2. Aire du losange : (D × d) / 2 = (40 × 40) / 2 = 1 $\dfrac{600}{2}$ = **800 m²**. (1,5 pt)  
+   Fraction de l'aire totale : $\dfrac{800}{1}$ 600 = **$\dfrac{1}{2}$**. Le losange occupe exactement la moitié de l'enclos carré. (2 pts)  
 
 #### Étape 3 : Pompage et Énergie Solaire (5 points)
 1. 24 = 2³ × 3 ; 36 = 2² × 3².  
@@ -177,11 +177,11 @@ D = 3 × (4/9)
    Composition : 420 ÷ 60 = **7 tilapias** et 300 ÷ 60 = **5 silures** par bac. (2,5 pts)  
 
 #### Étape 4 : Gestion des Ventes et Budget (5 points)
-1. a) 1/3 + 2/5 = 5/15 + 6/15 = **11/15** de la recette. (1 pt)  
-   b) Fraction restante : 1 - 11/15 = 15/15 - 11/15 = **4/15** de la recette. (1 pt)  
-   c) Montant restant : 3 600 000 × 4/15 = (3 600 000 ÷ 15) × 4 = 240 000 × 4 = 960 000 FCFA.  
+1. a) $\dfrac{1}{3}$ + $\dfrac{2}{5}$ = $\dfrac{5}{15}$ + $\dfrac{6}{15}$ = **$\dfrac{11}{15}$** de la recette. (1 pt)  
+   b) Fraction restante : 1 - $\dfrac{11}{15}$ = $\dfrac{15}{15}$ - $\dfrac{11}{15}$ = **$\dfrac{4}{15}$** de la recette. (1 pt)  
+   c) Montant restant : 3 600 000 × $\dfrac{4}{15}$ = (3 600 000 ÷ 15) × 4 = 240 000 × 4 = 960 000 FCFA.  
       Part par associé : 960 000 ÷ 4 = **240 000 FCFA** par personne. (1,5 pt)  
-2. Remise : 800 000 × 15 / 100 = 120 000 FCFA.  
+2. Remise : 800 000 × $\dfrac{15}{100}$ = 120 000 FCFA.  
    Prix payé : 800 000 - 120 000 = **680 000 FCFA**. (1,5 pt)  
 
 ---
@@ -216,13 +216,13 @@ Dans un triangle rectangle, le centre du cercle circonscrit se trouve :
 ---
 
 ### Question 3
-Que vaut le produit : (4/7) × (21/16) sous forme irréductible ?  
-- A) 84/112  
-- B) 3/4  
-- C) 7/4  
-- D) 1/4  
+Que vaut le produit : ($\dfrac{4}{7}$) × ($\dfrac{21}{16}$) sous forme irréductible ?  
+- A) $\dfrac{84}{112}$  
+- B) $\dfrac{3}{4}$  
+- C) $\dfrac{7}{4}$  
+- D) $\dfrac{1}{4}$  
 > **Réponse : B**  
-> *Explication :* (4 × 21) / (7 × 16) = (4 × 7 × 3) / (7 × 4 × 4) = 3/4.
+> *Explication :* (4 × 21) / (7 × 16) = (4 × 7 × 3) / (7 × 4 × 4) = $\dfrac{3}{4}$.
 
 ---
 
@@ -238,13 +238,13 @@ Combien d'axes de symétrie possède un carré ?
 ---
 
 ### Question 5
-Que vaut la somme : 1/4 + 3/8 ?  
-- A) 4/12  
-- B) 5/8  
-- C) 7/8  
-- D) 1/2  
+Que vaut la somme : $\dfrac{1}{4}$ + $\dfrac{3}{8}$ ?  
+- A) $\dfrac{4}{12}$  
+- B) $\dfrac{5}{8}$  
+- C) $\dfrac{7}{8}$  
+- D) $\dfrac{1}{2}$  
 > **Réponse : B**  
-> *Explication :* 1/4 = 2/8. Donc 2/8 + 3/8 = 5/8.
+> *Explication :* $\dfrac{1}{4}$ = $\dfrac{2}{8}$. Donc $\dfrac{2}{8}$ + $\dfrac{3}{8}$ = $\dfrac{5}{8}$.
 
 ---
 
@@ -255,7 +255,7 @@ Quelle est l'aire d'un losange dont les diagonales mesurent 14 cm et 10 cm ?
 - C) 35 cm²  
 - D) 48 cm²  
 > **Réponse : B**  
-> *Explication :* Aire = (D × d) / 2 = (14 × 10) / 2 = 140 / 2 = 70 cm².
+> *Explication :* Aire = (D × d) / 2 = (14 × 10) / 2 = $\dfrac{140}{2}$ = 70 cm².
 
 ---
 
@@ -277,7 +277,7 @@ Que représente 30 % d'une somme de 50 000 FCFA ?
 - C) 5 000 FCFA  
 - D) 20 000 FCFA  
 > **Réponse : A**  
-> *Explication :* 50 000 × 30 / 100 = 500 × 30 = 15 000 FCFA.
+> *Explication :* 50 000 × $\dfrac{30}{100}$ = 500 × 30 = 15 000 FCFA.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

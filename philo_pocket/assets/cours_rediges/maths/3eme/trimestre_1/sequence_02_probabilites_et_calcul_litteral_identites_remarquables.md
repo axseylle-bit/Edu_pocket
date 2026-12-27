@@ -32,7 +32,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente une urne opaque contenant des jetons de couleurs pour une tombola scolaire à Lambaréné et un puzzle géométrique d'aires (a+b)². | Effectue des tirages, évalue les chances de gagner. Décompose l'aire d'un grand carré de côté (a+b) en 4 morceaux. | Urne et jetons, figures géométriques découpées. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la loi d'équiprobabilité P(A)=n/N. Démontre algébriquement et géométriquement les 3 identités remarquables. | Note les définitions, retient les 3 formules par cœur et s'exerce à développer sans se tromper sur le double produit. | Cahier de cours : théorèmes encadrés, formules en couleur. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la loi d'équiprobabilité P(A)=$\dfrac{n}{N}$. Démontre algébriquement et géométriquement les 3 identités remarquables. | Note les définitions, retient les 3 formules par cœur et s'exerce à développer sans se tromper sur le double produit. | Cahier de cours : théorèmes encadrés, formules en couleur. |
 | **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie de calculs de probabilités (dés, cartes, urnes) et de développements d'expressions de type (2x + 3)², (3x - 5)², (4x - 7)(4x + 7). | Résout les exercices sur ardoise et cahier, repère les erreurs fréquentes sur le double produit (2ab). | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème d'aménagement d'un terrain à Ntoum et un jeu de tirage de billes, puis le mini-quiz PhiloPocket. | Mobilise identités remarquables et probabilités pour résoudre le problème combiné. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
@@ -84,18 +84,18 @@ Lorsque toutes les issues ont exactement la **même chance de se produire** (on 
 *Résolution pour la kermesse de Lambaréné :*
 - Nombre total de billets N = 40.
 - Événement O : « Gagner un ordinateur ». 8 billets favorables :  
-  **P(O) = 8 / 40 = 1 / 5 = 0,20 (soit 20 %)**.
+  **P(O) = $\dfrac{8}{40}$ = $\dfrac{1}{5}$ = 0,20 (soit 20 %)**.
 - Événement G : « Gagner un lot ». Billets gagnants = 8 + 12 = 20 :  
-  **P(G) = 20 / 40 = 1 / 2 = 0,50 (soit 50 %)**.
+  **P(G) = $\dfrac{20}{40}$ = $\dfrac{1}{2}$ = 0,50 (soit 50 %)**.
 - Événement P : « Perdre ». 20 billets perdants :  
-  **P(P) = 20 / 40 = 0,50 (soit 50 %)**.  
+  **P(P) = $\dfrac{20}{40}$ = 0,50 (soit 50 %)**.  
   Remarque : P(G) + P(P) = 0,50 + 0,50 = 1.
 
 ---
 
 ### 3. Astuces PhiloPocket 💡 & Pièges à éviter ⚠️
-> 💡 **Astuce PhiloPocket :** Une probabilité s'exprime indifféremment sous forme de fraction simplifiée (ex. 1/5), de nombre décimal (ex. 0,2) ou de pourcentage (ex. 20 %). Si vous trouvez un résultat négatif ou supérieur à 1, votre calcul est obligatoirement faux !  
-> ⚠️ **Piège à éviter :** N'oubliez pas de vérifier l'équiprobabilité ! Si un sac contient 2 grosses billes et 10 petites, on ne peut pas appliquer directement P = 1/2 sans préciser que le tirage s'effectue sur chaque bille individuellement.
+> 💡 **Astuce PhiloPocket :** Une probabilité s'exprime indifféremment sous forme de fraction simplifiée (ex. $\dfrac{1}{5}$), de nombre décimal (ex. 0,2) ou de pourcentage (ex. 20 %). Si vous trouvez un résultat négatif ou supérieur à 1, votre calcul est obligatoirement faux !  
+> ⚠️ **Piège à éviter :** N'oubliez pas de vérifier l'équiprobabilité ! Si un sac contient 2 grosses billes et 10 petites, on ne peut pas appliquer directement P = $\dfrac{1}{2}$ sans préciser que le tirage s'effectue sur chaque bille individuellement.
 
 ---
 
@@ -205,10 +205,10 @@ e) Pour fêter l'agrandissement, le planteur organise un tirage au sort parmi se
 
 ### Exercice 1 (4 points)
 Univers Ω = {1 ; 2 ; 3 ; 4 ; 5 ; 6}, soit N = 6 issues équiprobables.  
-a) P(A) = **1 / 6** (1 pt)  
-b) Nombres pairs = {2 ; 4 ; 6} => P(B) = 3 / 6 = **1 / 2 = 0,5** (1 pt)  
-c) Strictement supérieur à 4 = {5 ; 6} => P(C) = 2 / 6 = **1 / 3** (1 pt)  
-d) Inférieur ou égal à 6 = événement certain => P(D) = 6 / 6 = **1** (1 pt)
+a) P(A) = **$\dfrac{1}{6}$** (1 pt)  
+b) Nombres pairs = {2 ; 4 ; 6} => P(B) = $\dfrac{3}{6}$ = **$\dfrac{1}{2}$ = 0,5** (1 pt)  
+c) Strictement supérieur à 4 = {5 ; 6} => P(C) = $\dfrac{2}{6}$ = **$\dfrac{1}{3}$** (1 pt)  
+d) Inférieur ou égal à 6 = événement certain => P(D) = $\dfrac{6}{6}$ = **1** (1 pt)
 
 ### Exercice 2 (3 points)
 a) A = x² + 12x + 36 (0,5 pt)  
@@ -230,8 +230,8 @@ c) I = 2(9x² - 24x + 16) - 3(x² + 4x + 4) = 18x² - 48x + 32 - 3x² - 12x - 12
 
 ### Exercice 5 (2 points)
 a) Total N = 15 + 10 + 5 = **30 billes**. (0,5 pt)  
-b) P(Rouge) = 15 / 30 = **1 / 2 = 0,5**. (0,75 pt)  
-c) Billes non jaunes = 15 + 10 = 25 billes => P(Non jaune) = 25 / 30 = **5 / 6**. (0,75 pt)
+b) P(Rouge) = $\dfrac{15}{30}$ = **$\dfrac{1}{2}$ = 0,5**. (0,75 pt)  
+c) Billes non jaunes = 15 + 10 = 25 billes => P(Non jaune) = $\dfrac{25}{30}$ = **$\dfrac{5}{6}$**. (0,75 pt)
 
 ### Exercice 6 (4 points)
 a) Aire initiale : A₁ = **x² m²**. (0,5 pt)  
@@ -239,7 +239,7 @@ b) Aire finale : A₂ = (x + 4)² = **x² + 8x + 16 m²**. (1 pt)
 c) Augmentation d'aire : S = A₂ - A₁ = (x² + 8x + 16) - x² = **8x + 16 m²**. (1 pt)  
 d) Pour x = 30 m : S = 8 × 30 + 16 = 240 + 16 = **256 m²**. (0,75 pt)  
 e) Ouvriers gagnant ≥ 20 000 FCFA : 1 + 4 = 5 ouvriers sur 25.  
-   P = 5 / 25 = **1 / 5 = 0,20 (soit 20 %)**. (0,75 pt)
+   P = $\dfrac{5}{25}$ = **$\dfrac{1}{5}$ = 0,20 (soit 20 %)**. (0,75 pt)
 
 ---
 
@@ -283,12 +283,12 @@ D. P(A) = 1 - Issues favorables
 *Explication :* C'est la définition fondamentale de Laplace : P(A) = issues favorables / issues possibles.
 
 **Question 5 :** Une urne contient 4 boules vertes, 6 boules bleues et 10 boules rouges. Quelle est la probabilité de tirer une boule verte ?  
-A. 4 / 16  
-B. 4 / 20 = 0,2  
-C. 6 / 20 = 0,3  
-D. 10 / 20 = 0,5  
+A. $\dfrac{4}{16}$  
+B. $\dfrac{4}{20}$ = 0,2  
+C. $\dfrac{6}{20}$ = 0,3  
+D. $\dfrac{10}{20}$ = 0,5  
 *Réponse correcte :* B  
-*Explication :* Total des boules = 4 + 6 + 10 = 20. P(Verte) = 4 / 20 = 1 / 5 = 0,20.
+*Explication :* Total des boules = 4 + 6 + 10 = 20. P(Verte) = $\dfrac{4}{20}$ = $\dfrac{1}{5}$ = 0,20.
 
 **Question 6 :** Quelle est la probabilité d'un événement certain ?  
 A. 0  

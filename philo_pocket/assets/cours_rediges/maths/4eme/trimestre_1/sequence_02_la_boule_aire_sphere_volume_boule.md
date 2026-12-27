@@ -19,7 +19,7 @@
 1. Distinguer avec rigueur la **sphère** (surface creuse) de la **boule** (solide plein).
 2. Représenter une sphère et une boule en perspective cavalière (équateur en ellipse, rayon, diamètre, centre).
 3. Connaître et appliquer la formule de l'aire d'une sphère de rayon R : **A = 4 × π × R²**.
-4. Connaître et appliquer la formule du volume d'une boule de rayon R : **V = (4/3) × π × R³**.
+4. Connaître et appliquer la formule du volume d'une boule de rayon R : **V = ($\dfrac{4}{3}$) × π × R³**.
 5. Décrire et caractériser la section d'une sphère par un plan (cercle de section et cas du grand cercle passant par le centre).
 6. Résoudre des problèmes réels liés à la géographie du Gabon (passage de l'Équateur terrestre à Ndjolé) et à l'industrie pétrochimique (sphères de stockage de gaz de la SOGARA à Port-Gentil).
 
@@ -30,7 +30,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Matériel |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1 : Mobilisation des prérequis** | 20 minutes | Fait observer un ballon de football et une boule de pétanque en acier pour faire émerger la différence entre surface et solide plein. Rappelle l'aire d'un disque (π × R²). | Manipule les objets, identifie le rayon et le centre, rappelle la valeur approchée de π (environ 3,14). | Ballon de sport, bille, compas. |
-| **Phase 2 : Acquisition & Institutionnalisation** | 45 minutes | Définit la sphère et la boule. Établit les formules d'aire (4πR²) et de volume (4/3 πR³). Présente la section plane et le repérage sur le globe terrestre (Ndjolé et l'Équateur). | Dessine la sphère en perspective cavalière avec son cercle équatorial en pointillés. Note les formules encadrées et effectue des calculs guidés. | Cahier de cours, globe terrestre, compas. |
+| **Phase 2 : Acquisition & Institutionnalisation** | 45 minutes | Définit la sphère et la boule. Établit les formules d'aire (4πR²) et de volume ($\dfrac{4}{3}$ πR³). Présente la section plane et le repérage sur le globe terrestre (Ndjolé et l'Équateur). | Dessine la sphère en perspective cavalière avec son cercle équatorial en pointillés. Note les formules encadrées et effectue des calculs guidés. | Cahier de cours, globe terrestre, compas. |
 | **Phase 3 : Consolidation & Entraînement** | 40 minutes | Propose des exercices gradués de calcul d'aire extérieure et de capacité en litres ou m³. | Utilise la touche π de la calculatrice, donne des valeurs exactes en fonction de π et des arrondis à l'unité. | Fiches de TD PhiloPocket, calculatrice scientifique. |
 | **Phase 4 : Évaluation & Intégration** | 15 minutes | Administre un test flash de 3 questions (différence sphère/boule, calcul d'aire, calcul de volume). | Résout individuellement et vérifie les unités (cm², cm³). | Fiche de diagnostic rapide. |
 
@@ -99,7 +99,7 @@ Les peintres devront recouvrir environ 452,4 mètres carrés de métal.
 > Pour retenir la formule de l'aire de la sphère : c'est exactement **4 fois** l'aire d'un disque (πR²), donc **4πR²** !
 
 > ⚠️ **Le Piège Fréquent : Ne confonds JAMAIS rayon et diamètre !**  
-> Si l'énoncé te donne un diamètre D = 10 cm, le rayon est R = 10 / 2 = **5 cm** !  
+> Si l'énoncé te donne un diamètre D = 10 cm, le rayon est R = $\dfrac{10}{2}$ = **5 cm** !  
 > N'oublie jamais de diviser le diamètre par 2 avant d'appliquer la formule !
 
 ---
@@ -110,13 +110,13 @@ Les peintres devront recouvrir environ 452,4 mètres carrés de métal.
 
 > **Théorème du Volume :**  
 > Le volume **V** d'une boule de rayon **R** est donné par la formule :  
-> **Volume de la boule = (4/3) × π × R³**  
-> **V = (4/3)πR³**
+> **Volume de la boule = ($\dfrac{4}{3}$) × π × R³**  
+> **V = ($\dfrac{4}{3}$)πR³**
 
 *Exemple de calcul : Volume d'un ballon de basketball de rayon R = 12 cm.*  
-- V = (4/3) × π × 12³  
+- V = ($\dfrac{4}{3}$) × π × 12³  
 - 12³ = 12 × 12 × 12 = 1 728  
-- V = (4/3) × π × 1 728 = (4 × 1 728 / 3) × π = **2 304π cm³**.  
+- V = ($\dfrac{4}{3}$) × π × 1 728 = (4 × 1 $\dfrac{728}{3}$) × π = **2 304π cm³**.  
 - En valeur décimale approchée : V ≈ 2 304 × 3,1416 ≈ **7 238 cm³** (soit environ 7,24 Litres d'air).
 
 ---
@@ -128,7 +128,7 @@ Quand on coupe une orange ou une sphère par un couteau plat (un plan P) :
 > La section d'une sphère de centre O et de rayon R par un plan P est un **cercle**.  
 > Soit H le projeté orthogonal du centre O sur le plan (OH est la distance du centre au plan, notée d = OH).  
 > 1. Si **d < R** : La section est un cercle de centre H et de rayon r tel que, d'après le théorème de Pythagore dans le triangle OHM rectangle en H :  
->    **r² + d² = R²**  donc  **r = √(R² - d²)**.  
+>    **r² + d² = R²**  donc  **r = $\sqrt{R^{2} - d^{2}}$**.  
 > 2. Si **d = 0** (le plan passe par le centre O) : La section est un **grand cercle** de rayon R.  
 > 3. Si **d = R** : Le plan est tangent à la sphère en un seul point H.  
 > 4. Si **d > R** : Le plan ne coupe pas la sphère.
@@ -162,19 +162,19 @@ Ce grand cercle traverse le territoire gabonais d'Ouest en Est, passant notammen
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Calculs d'aires de sphères**  
+**Exercice $1{,}1$ : Calculs d'aires de sphères**  
 Calculer l'aire exacte en fonction de π, puis la valeur arrondie au centième près, des sphères suivantes :  
 a) Sphère 1 de rayon R = 5 cm  
 b) Sphère 2 de diamètre D = 8 m (penser au rayon !)  
 c) Sphère 3 de rayon R = 10 dm  
 
-**Exercice 1.2 : Calculs de volumes de boules**  
+**Exercice $1{,}2$ : Calculs de volumes de boules**  
 Calculer le volume exact en fonction de π, puis l'arrondi à l'unité, des boules suivantes :  
 a) Boule de rayon R = 3 cm  
 b) Boule de rayon R = 6 m  
 c) Boule de diamètre D = 10 cm  
 
-**Exercice 1.3 : Vocabulaire et définitions**  
+**Exercice $1{,}3$ : Vocabulaire et définitions**  
 Répondre par Vrai ou Faux :  
 1. « Une balle de tennis de table est une boule. »  
 2. « L'aire d'une sphère de rayon 1 cm est égale à 4π cm². »  
@@ -185,14 +185,14 @@ Répondre par Vrai ou Faux :
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Rayon de la section plane (Pythagore dans l'espace)**  
+**Exercice $2{,}1$ : Rayon de la section plane (Pythagore dans l'espace)**  
 Une sphère de centre O et de rayon R = 13 cm est coupée par un plan situé à une distance d = OH = 5 cm de son centre.  
 1. Quelle est la nature géométrique de la section obtenue ?  
 2. Justifier que le triangle OHM est rectangle en H, où M est un point du cercle de section.  
 3. En utilisant le théorème de Pythagore (r² + d² = R²), calculer le rayon r de ce cercle de section.  
 4. Calculer le périmètre et l'aire de ce cercle de section.  
 
-**Exercice 2.2 : Capacité et conversions**  
+**Exercice $2{,}2$ : Capacité et conversions**  
 Un récipient hémisphérique (demi-boule) a un rayon intérieur R = 15 cm.  
 1. Calculer le volume total d'une boule de rayon 15 cm.  
 2. En déduire la capacité du récipient hémisphérique en cm³.  
@@ -236,17 +236,17 @@ Un récipient hémisphérique (demi-boule) a un rayon intérieur R = 15 cm.
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   a) A = 4 × π × 5² = 4 × π × 25 = **100π cm²** ≈ **314,16 cm²**. (1 pt)  
   b) Diamètre D = 8 m donc R = 4 m. A = 4 × π × 4² = 4 × π × 16 = **64π m²** ≈ **201,06 m²**. (1 pt)  
   c) A = 4 × π × 10² = **400π dm²** ≈ **1 256,64 dm²**. (1 pt)  
 
-- **Exercice 1.2 :**  
-  a) V = (4/3) × π × 3³ = (4/3) × π × 27 = 4 × 9 × π = **36π cm³** ≈ **113 cm³**. (1 pt)  
-  b) V = (4/3) × π × 6³ = (4/3) × π × 216 = 4 × 72 × π = **288π m³** ≈ **905 m³**. (1 pt)  
-  c) R = 10 / 2 = 5 cm. V = (4/3) × π × 5³ = (4/3) × π × 125 = **(500/3)π cm³** ≈ **524 cm³**. (1 pt)  
+- **Exercice $1{,}2$ :**  
+  a) V = ($\dfrac{4}{3}$) × π × 3³ = ($\dfrac{4}{3}$) × π × 27 = 4 × 9 × π = **36π cm³** ≈ **113 cm³**. (1 pt)  
+  b) V = ($\dfrac{4}{3}$) × π × 6³ = ($\dfrac{4}{3}$) × π × 216 = 4 × 72 × π = **288π m³** ≈ **905 m³**. (1 pt)  
+  c) R = $\dfrac{10}{2}$ = 5 cm. V = ($\dfrac{4}{3}$) × π × 5³ = ($\dfrac{4}{3}$) × π × 125 = **($\dfrac{500}{3}$)π cm³** ≈ **524 cm³**. (1 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   1. Faux (c'est une sphère creuse).  
   2. Vrai (4 × π × 1² = 4π).  
   3. Faux (c'est un cercle).  
@@ -255,17 +255,17 @@ Un récipient hémisphérique (demi-boule) a un rayon intérieur R = 15 cm.
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. La section d'une sphère par un plan est un **cercle**. (0,5 pt)  
   2. H étant le projeté orthogonal de O sur le plan, la droite (OH) est perpendiculaire à toutes les droites du plan passant par H, en particulier (HM). Le triangle OHM est donc **rectangle en H**. (1 pt)  
   3. Dans le triangle OHM rectangle en H : r² + d² = R².  
      r² + 5² = 13²  =>  r² + 25 = 169  =>  r² = 169 - 25 = 144.  
-     D'où r = √144 = **12 cm**. (1,5 pt)  
+     D'où r = $\sqrt{144}$ = **12 cm**. (1,5 pt)  
   4. Périmètre = 2 × π × r = 2 × π × 12 = **24π cm** ≈ **75,4 cm**.  
      Aire = π × r² = π × 12² = **144π cm²** ≈ **452,4 cm²**. (1 pt)  
 
-- **Exercice 2.2 :**  
-  1. V_boule = (4/3) × π × 15³ = (4/3) × π × 3 375 = 4 × 1 125 × π = **4 500π cm³**. (1 pt)  
+- **Exercice $2{,}2$ :**  
+  1. V_boule = ($\dfrac{4}{3}$) × π × 15³ = ($\dfrac{4}{3}$) × π × 3 375 = 4 × 1 125 × π = **4 500π cm³**. (1 pt)  
   2. V_demi = 4 500π ÷ 2 = **2 250π cm³** ≈ **7 068,6 cm³**. (1 pt)  
   3. Capacité en Litres : 7 068,6 cm³ = 7,0686 dm³ ≈ **7,1 Litres**. (1 pt)  
 
@@ -273,14 +273,14 @@ Un récipient hémisphérique (demi-boule) a un rayon intérieur R = 15 cm.
 
 ### Corrigé Niveau 3 (FEGAFOOT et Ndjolé)
 1. **Partie A : Le ballon officiel**  
-   a) R = 22 / 2 = 11 cm.  
+   a) R = $\dfrac{22}{2}$ = 11 cm.  
       - Aire exacte : A = 4 × π × 11² = 4 × π × 121 = **484π cm²**. (1 pt)  
       - Aire arrondie : A ≈ 484 × 3,1416 ≈ **1 521 cm²**. (1 pt)  
-   b) Volume d'air : V = (4/3) × π × 11³ = (4/3) × π × 1 331 = (5 324/3)π cm³ ≈ **5 575 cm³**.  
+   b) Volume d'air : V = ($\dfrac{4}{3}$) × π × 11³ = ($\dfrac{4}{3}$) × π × 1 331 = (5 $\dfrac{324}{3}$)π cm³ ≈ **5 575 cm³**.  
       En Litres : 5 575 cm³ = **5,58 Litres** (ou 5,575 L). (1,5 pt)  
 
 2. **Partie B : Monument de Ndjolé**  
-   a) Volume du globe : V = (4/3) × π × 1,2³ = (4/3) × π × 1,728 = 2,304π m³ ≈ **7,24 m³**. (1,5 pt)  
+   a) Volume du globe : V = ($\dfrac{4}{3}$) × π × 1,2³ = ($\dfrac{4}{3}$) × π × 1,728 = 2,304π m³ ≈ **7,24 m³**. (1,5 pt)  
    b) Masse m = ρ × V = 8 400 × 7,24 ≈ **60 816 kg**, soit environ **60,8 tonnes**. (1,5 pt)  
    c) Ligne équatoriale : C = 2 × π × 1,2 = **2,4π mètres** ≈ **7,54 mètres**. (1 pt)  
       Surface totale à vernir : A = 4 × π × 1,2² = 4 × π × 1,44 = **5,76π m²** ≈ **18,10 m²**. (1,5 pt)  
@@ -299,7 +299,7 @@ Quelle est la formule de l'aire d'une sphère de rayon R ?
 - A) 2πR  
 - B) πR²  
 - C) 4πR²  
-- D) (4/3)πR³  
+- D) ($\dfrac{4}{3}$)πR³  
 > **Réponse : C**  
 > *Explication :* L'aire d'une sphère est égale à 4πR² (quatre fois l'aire d'un grand disque).
 
@@ -308,11 +308,11 @@ Quelle est la formule de l'aire d'une sphère de rayon R ?
 ### Question 2
 Quelle est la formule du volume d'une boule de rayon R ?  
 - A) 4πR²  
-- B) (4/3)πR³  
-- C) (1/3)πR²h  
+- B) ($\dfrac{4}{3}$)πR³  
+- C) ($\dfrac{1}{3}$)πR²h  
 - D) 2πR³  
 > **Réponse : B**  
-> *Explication :* Le volume d'une boule est (4/3)πR³.
+> *Explication :* Le volume d'une boule est ($\dfrac{4}{3}$)πR³.
 
 ---
 
@@ -345,7 +345,7 @@ Que vaut le volume exact d'une boule de rayon 3 cm ?
 - C) 27π cm³  
 - D) 108π cm³  
 > **Réponse : A**  
-> *Explication :* V = (4/3) × π × 3³ = (4/3) × π × 27 = 36π cm³. (Cas remarquable où la valeur numérique de l'aire et du volume sont identiques pour R = 3 !).
+> *Explication :* V = ($\dfrac{4}{3}$) × π × 3³ = ($\dfrac{4}{3}$) × π × 27 = 36π cm³. (Cas remarquable où la valeur numérique de l'aire et du volume sont identiques pour R = 3 !).
 
 ---
 
@@ -356,7 +356,7 @@ Si une sphère a un diamètre de 10 cm, quel est son rayon ?
 - C) 20 cm  
 - D) 2,5 cm  
 > **Réponse : B**  
-> *Explication :* Le rayon est la moitié du diamètre : 10 / 2 = 5 cm.
+> *Explication :* Le rayon est la moitié du diamètre : $\dfrac{10}{2}$ = 5 cm.
 
 ---
 

@@ -25,7 +25,7 @@
 **Défis posés aux élèves de 3ème :**
 - Calculer le volume initial du cône, le rapport de réduction k, et en déduire le volume du tronc de cône.
 - Décomposer 504 et 360 en produit de facteurs premiers, déterminer le nombre maximal de colis identiques réalisables (PGCD) et la composition exacte de chaque colis.
-- Rendre irréductible la fraction 360 / 504 en utilisant le PGCD.
+- Rendre irréductible la fraction $\dfrac{360}{504}$ en utilisant le PGCD.
 
 ---
 
@@ -35,11 +35,11 @@
 
 #### 1. Volume d'un cône de révolution
 Le volume V d'un cône de révolution de rayon de base r et de hauteur h est égal au tiers du volume d'un cylindre de même base et de même hauteur :
-**V = (1/3) × Aire de base × hauteur = (1/3) × π × r² × h**
+**V = ($\dfrac{1}{3}$) × Aire de base × hauteur = ($\dfrac{1}{3}$) × π × r² × h**
 
 *Exemple didactique :*
 Pour le cône de dosage de Mouila (r = 10 cm, h = 30 cm) :
-V = (1/3) × π × 10² × 30 = (1/3) × π × 100 × 30 = 1 000 × π cm³ ≈ 3 141,6 cm³ (soit environ 3,14 litres).
+V = ($\dfrac{1}{3}$) × π × 10² × 30 = ($\dfrac{1}{3}$) × π × 100 × 30 = 1 000 × π cm³ ≈ 3 141,6 cm³ (soit environ 3,14 litres).
 
 #### 2. Section plane parallèle à la base : réduction et tronc de cône
 Lorsqu'on coupe un cône de révolution de sommet S, de hauteur h = SO et de rayon r = OA par un plan parallèle à sa base passant par O' sur [SO] :
@@ -62,7 +62,7 @@ Le volume du tronc de cône s'obtient par soustraction :
 
 *Exemple numérique :*
 SO = 30 cm, SO' = 18 cm.
-k = 18 / 30 = 3 / 5 = 0,6.
+k = $\dfrac{18}{30}$ = $\dfrac{3}{5}$ = 0,6.
 k³ = 0,6³ = 0,216.
 V(petit cône) = 0,216 × 1 000π = 216π cm³.
 V(tronc) = 1 000π - 216π = 784π cm³ ≈ 2 463 cm³.
@@ -99,8 +99,8 @@ Donc : **PGCD(504 ; 360) = 2³ × 3² = 8 × 9 = 72**.
 
 #### 4. Application aux fractions irréductibles
 Une fraction est dite **irréductible** si son numérateur et son dénominateur n'ont aucun diviseur commun autre que 1 (ils sont dits "premiers entre eux").
-Pour rendre une fraction a/b irréductible en une seule étape, on divise son numérateur et son dénominateur par leur PGCD :
-360 / 504 = (360 ÷ 72) / (504 ÷ 72) = **5 / 7**.
+Pour rendre une fraction $\dfrac{a}{b}$ irréductible en une seule étape, on divise son numérateur et son dénominateur par leur PGCD :
+$\dfrac{360}{504}$ = (360 ÷ 72) / (504 ÷ 72) = **$\dfrac{5}{7}$**.
 
 ---
 
@@ -114,7 +114,7 @@ Calculer le volume exact (en fonction de π), puis la valeur arrondie au cm³ pr
 #### Exercice 1.2
 1. Décomposer en produit de facteurs premiers les nombres 84 et 126.
 2. Calculer PGCD(84 ; 126).
-3. Rendre la fraction 84 / 126 irréductible.
+3. Rendre la fraction $\dfrac{84}{126}$ irréductible.
 
 ---
 
@@ -151,7 +151,7 @@ La coopérative agricole de Mouila produit de l'huile de palme raffinée et util
 ## Solutions détaillées des Travaux Dirigés
 
 ### Solution 1.1
-V = (1/3) × π × r² × h = (1/3) × π × 6² × 10 = (1/3) × π × 36 × 10 = 120π cm³.
+V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × π × 6² × 10 = ($\dfrac{1}{3}$) × π × 36 × 10 = 120π cm³.
 Valeur approchée (avec π ≈ 3,14159) :
 V ≈ 120 × 3,14159 ≈ **377 cm³**.
 
@@ -163,10 +163,10 @@ V ≈ 120 × 3,14159 ≈ **377 cm³**.
    2¹ × 3¹ × 7¹ = 2 × 3 × 7 = **42**.
    Donc **PGCD(84 ; 126) = 42**.
 3. Fraction irréductible :
-   84 / 126 = (84 ÷ 42) / (126 ÷ 42) = **2 / 3**.
+   $\dfrac{84}{126}$ = (84 ÷ 42) / (126 ÷ 42) = **$\dfrac{2}{3}$**.
 
 ### Solution 2.1
-1. k = h' / h = 8 / 20 = 2 / 5 = **0,4**.
+1. k = h' / h = $\dfrac{8}{20}$ = $\dfrac{2}{5}$ = **0,4**.
 2. V(petit cône) = k³ × V = (0,4)³ × 600 = 0,064 × 600 = **38,4 cm³**.
 3. V(tronc) = V - V(petit cône) = 600 - 38,4 = **561,6 cm³**.
 
@@ -182,8 +182,8 @@ V ≈ 120 × 3,14159 ≈ **377 cm³**.
 
 ### Solution 3.1
 1. Volume total :
-   V = (1/3) × π × R² × H = (1/3) × π × (1,5)² × 3 = π × 2,25 ≈ **7,069 m³**.
-2. k = h' / H = 1,8 / 3 = **0,6** (ou 3/5).
+   V = ($\dfrac{1}{3}$) × π × R² × H = ($\dfrac{1}{3}$) × π × (1,5)² × 3 = π × 2,25 ≈ **7,069 m³**.
+2. k = h' / H = 1,$\dfrac{8}{3}$ = **0,6** (ou $\dfrac{3}{5}$).
 3. Volume d'huile à l'alarme :
    V_alarme = k³ × V = (0,6)³ × 7,0686 = 0,216 × 7,0686 ≈ **1,527 m³** (soit environ 1 527 litres).
 4. a) On cherche PGCD(1176 ; 784) :
@@ -202,8 +202,8 @@ V ≈ 120 × 3,14159 ≈ **377 cm³**.
 **Question 1 :**  
 Quelle est la formule exacte du volume V d'un cône de révolution de rayon r et de hauteur h ?  
 - A) V = π × r² × h  
-- B) V = (1/3) × π × r² × h  
-- C) V = (4/3) × π × r³  
+- B) V = ($\dfrac{1}{3}$) × π × r² × h  
+- C) V = ($\dfrac{4}{3}$) × π × r³  
 - D) V = 2 × π × r × h  
 *Réponse correcte :* B  
 *Explication :* Le volume d'un cône vaut le tiers de l'aire de sa base circulaire (πr²) multipliée par sa hauteur h.
@@ -215,7 +215,7 @@ Si un cône est réduit avec un rapport k = 0,5, par quel facteur son volume est
 - C) 0,125  
 - D) 0,05  
 *Réponse correcte :* C  
-*Explication :* Dans une réduction de rapport k, les volumes sont multipliés par k³. Ici k³ = (0,5)³ = 0,125 (soit 1/8).
+*Explication :* Dans une réduction de rapport k, les volumes sont multipliés par k³. Ici k³ = (0,5)³ = 0,125 (soit $\dfrac{1}{8}$).
 
 **Question 3 :**  
 Lequel des nombres suivants est un nombre premier ?  
@@ -245,22 +245,22 @@ Quel est le PGCD des nombres 72 et 108 ?
 *Explication :* 72 = 2³ × 3² et 108 = 2² × 3³. Les facteurs communs avec les plus petits exposants sont 2² × 3² = 4 × 9 = 36.
 
 **Question 6 :**  
-Quelle est la forme irréductible de la fraction 45 / 60 ?  
-- A) 9 / 12  
-- B) 15 / 20  
-- C) 3 / 4  
-- D) 5 / 6  
+Quelle est la forme irréductible de la fraction $\dfrac{45}{60}$ ?  
+- A) $\dfrac{9}{12}$  
+- B) $\dfrac{15}{20}$  
+- C) $\dfrac{3}{4}$  
+- D) $\dfrac{5}{6}$  
 *Réponse correcte :* C  
-*Explication :* PGCD(45 ; 60) = 15. En divisant numérateur et dénominateur par 15, on obtient 45÷15 / 60÷15 = 3/4.
+*Explication :* PGCD(45 ; 60) = 15. En divisant numérateur et dénominateur par 15, on obtient 45÷$\dfrac{15}{60}$÷15 = $\dfrac{3}{4}$.
 
 **Question 7 :**  
-Un cône de volume 270 cm³ est sectionné par un plan parallèle à la base au tiers de sa hauteur à partir du sommet (k = 1/3). Quel est le volume du petit cône obtenu ?  
+Un cône de volume 270 cm³ est sectionné par un plan parallèle à la base au tiers de sa hauteur à partir du sommet (k = $\dfrac{1}{3}$). Quel est le volume du petit cône obtenu ?  
 - A) 90 cm³  
 - B) 30 cm³  
 - C) 10 cm³  
 - D) 81 cm³  
 *Réponse correcte :* C  
-*Explication :* V' = k³ × V = (1/3)³ × 270 = (1/27) × 270 = 10 cm³.
+*Explication :* V' = k³ × V = ($\dfrac{1}{3}$)³ × 270 = ($\dfrac{1}{27}$) × 270 = 10 cm³.
 
 **Question 8 :**  
 Deux nombres a et b sont dits "premiers entre eux" si :  

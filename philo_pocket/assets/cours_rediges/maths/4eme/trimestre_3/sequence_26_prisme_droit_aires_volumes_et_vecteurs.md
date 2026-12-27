@@ -22,7 +22,7 @@
    - Aire latérale = Périmètre de base × hauteur (A_lat = P_base × h)
    - Aire totale = Aire latérale + 2 × Aire de base (A_tot = A_lat + 2 × A_base).
 4. **Calculer le volume d'un prisme droit** : Volume = Aire de base × hauteur (V = A_base × h).
-5. **Définir l'opposé d'un vecteur** : vecteur BA = - vecteur AB, et effectuer la **différence de deux vecteurs** : vecteur u - vecteur v = vecteur u + (- vecteur v).
+5. **Définir l'opposé d'un vecteur** : vecteur $\overrightarrow{BA}$ = - vecteur $\overrightarrow{AB}$, et effectuer la **différence de deux vecteurs** : vecteur $\vec{u}$ - vecteur $\vec{v}$ = vecteur $\vec{u}$ + (- vecteur $\vec{v}$).
 6. **Résoudre des problèmes de cubage forestier et de stockage de matériaux** en contexte gabonais (cubage de billes de bois d'okoumé équarries à Ntoum, silos à grain à Franceville).
 
 ---
@@ -80,7 +80,7 @@ Le volume d'un prisme droit est le produit de l'aire d'une base par la hauteur d
 
 *Application aux cales de Ntoum :*  
 1. **Aire de base (triangle rectangle) :**  
-   A_base = (15 × 20) / 2 = 300 / 2 = **150 cm²**.
+   A_base = (15 × 20) / 2 = $\dfrac{300}{2}$ = **150 cm²**.
 2. **Périmètre de base :**  
    P_base = 15 + 20 + 25 = **60 cm**.
 3. **Aire latérale :**  
@@ -103,39 +103,39 @@ Le volume d'un prisme droit est le produit de l'aire d'une base par la hauteur d
 ### 1. Cours magistral : Opposé d'un Vecteur et Soustraction Vectorielle
 
 #### A. Opposé d'un Vecteur
-Soit vecteur AB un vecteur non nul :
-- Le vecteur opposé au vecteur AB est le vecteur qui a la **même direction** (droite parallèle), la **même longueur** (même norme AB), mais un **sens contraire**.
-- Ce vecteur opposé est le vecteur **vecteur BA**.
-- On note : **vecteur BA = - vecteur AB**  
-  ou encore : **vecteur AB + vecteur BA = vecteur 0**.
+Soit vecteur $\overrightarrow{AB}$ un vecteur non nul :
+- Le vecteur opposé au vecteur $\overrightarrow{AB}$ est le vecteur qui a la **même direction** (droite parallèle), la **même longueur** (même norme AB), mais un **sens contraire**.
+- Ce vecteur opposé est le vecteur **vecteur $\overrightarrow{BA}$**.
+- On note : **vecteur $\overrightarrow{BA}$ = - vecteur $\overrightarrow{AB}$**  
+  ou encore : **vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{BA}$ = vecteur 0**.
 
 *Règle générale :*  
-Pour tout vecteur vecteur u, il existe un vecteur noté **- vecteur u** tel que :  
-**vecteur u + (- vecteur u) = vecteur 0**.
+Pour tout vecteur vecteur $\vec{u}$, il existe un vecteur noté **- vecteur $\vec{u}$** tel que :  
+**vecteur $\vec{u}$ + (- vecteur $\vec{u}$) = vecteur 0**.
 
 #### B. Différence de deux vecteurs
 Soustraire un vecteur, c'est **ajouter son opposé** :  
-Pour tous vecteurs vecteur u et vecteur v :  
-**vecteur u - vecteur v = vecteur u + (- vecteur v)**
+Pour tous vecteurs vecteur $\vec{u}$ et vecteur $\vec{v}$ :  
+**vecteur $\vec{u}$ - vecteur $\vec{v}$ = vecteur $\vec{u}$ + (- vecteur $\vec{v}$)**
 
 *Application avec les points :*  
-Pour soustraire le vecteur vecteur AC au vecteur vecteur AB :  
-vecteur AB - vecteur AC = vecteur AB + (- vecteur AC)  
-Comme - vecteur AC = vecteur CA :  
-vecteur AB - vecteur AC = vecteur CA + vecteur AB.  
+Pour soustraire le vecteur vecteur $\overrightarrow{AC}$ au vecteur vecteur $\overrightarrow{AB}$ :  
+vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AC}$ = vecteur $\overrightarrow{AB}$ + (- vecteur $\overrightarrow{AC}$)  
+Comme - vecteur $\overrightarrow{AC}$ = vecteur $\overrightarrow{CA}$ :  
+vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AC}$ = vecteur $\overrightarrow{CA}$ + vecteur $\overrightarrow{AB}$.  
 D'après la relation de Chasles :  
-vecteur CA + vecteur AB = **vecteur CB**.  
+vecteur $\overrightarrow{CA}$ + vecteur $\overrightarrow{AB}$ = **vecteur $\overrightarrow{CB}$**.  
 On retient la formule remarquable :  
-**vecteur AB - vecteur AC = vecteur CB**.
+**vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AC}$ = vecteur $\overrightarrow{CB}$**.
 
 #### C. Simplification d'écritures vectorielles complexes
-*Exemple :* Simplifier l'expression E = vecteur AB - vecteur CD - vecteur AC + vecteur BD.  
+*Exemple :* Simplifier l'expression E = vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{CD}$ - vecteur $\overrightarrow{AC}$ + vecteur $\overrightarrow{BD}$.  
 1. On remplace les soustractions par l'addition des opposés :  
-   E = vecteur AB + vecteur DC + vecteur CA + vecteur BD.
+   E = vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{DC}$ + vecteur $\overrightarrow{CA}$ + vecteur $\overrightarrow{BD}$.
 2. On regroupe les termes pour appliquer Chasles :  
-   E = (vecteur CA + vecteur AB) + (vecteur BD + vecteur DC)  
-   E = vecteur CB + vecteur BC  
-   E = vecteur CC = **vecteur nul 0**.
+   E = (vecteur $\overrightarrow{CA}$ + vecteur $\overrightarrow{AB}$) + (vecteur $\overrightarrow{BD}$ + vecteur $\overrightarrow{DC}$)  
+   E = vecteur $\overrightarrow{CB}$ + vecteur $\overrightarrow{BC}$  
+   E = vecteur $\overrightarrow{CC}$ = **vecteur nul $\vec{0}$**.
 
 ---
 
@@ -154,10 +154,10 @@ On retient la formule remarquable :
    b) Calculer l'aire latérale du prisme.  
    c) Calculer l'aire totale et le volume.  
 3. Simplifier les expressions vectorielles suivantes :  
-   a) - vecteur MN  
-   b) vecteur AB - vecteur CB  
-   c) vecteur EF - vecteur GF + vecteur GE  
-   d) vecteur OM - vecteur ON  
+   a) - vecteur $\overrightarrow{MN}$  
+   b) vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{CB}$  
+   c) vecteur $\overrightarrow{EF}$ - vecteur $\overrightarrow{GF}$ + vecteur $\overrightarrow{GE}$  
+   d) vecteur $\overrightarrow{OM}$ - vecteur $\overrightarrow{ON}$  
 
 ### Niveau 2 : Entraînement & Consolidation (synthèse)
 4. Un abri de jardin a la forme d'un prisme droit posé sur sa face latérale rectangulaire.  
@@ -167,7 +167,7 @@ On retient la formule remarquable :
    b) Calculer le volume intérieur disponible sous cet abri.  
 5. Soient A, B, C, D quatre points quelconques.  
    Démontrer que :  
-   vecteur AB - vecteur AD = vecteur CB - vecteur CD.  
+   vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AD}$ = vecteur $\overrightarrow{CB}$ - vecteur $\overrightarrow{CD}$.  
 6. Soit un prisme droit dont la base est un trapèze de bases B = 10 cm, b = 6 cm et de hauteur trapèze = 4 cm.  
    La hauteur du prisme est H = 15 cm.  
    (On rappelle que l'aire d'un trapèze est A = [(B + b) × h] / 2).  
@@ -201,29 +201,29 @@ c) Aire de base = 5 × 8 = 40 cm². Aire totale = 312 + 2 × 40 = **392 cm²**.
    Volume = 40 × 12 = **480 cm³**. (1 pt)
 
 ### Exercice 3 (3 points)
-a) - vecteur MN = **vecteur NM** (0,5 pt)  
-b) vecteur AB - vecteur CB = vecteur AB + vecteur BC = **vecteur AC** (1 pt)  
-c) vecteur EF + vecteur FG + vecteur GE = vecteur EG + vecteur GE = **vecteur 0** (1 pt)  
-d) vecteur OM + vecteur NO = vecteur NO + vecteur OM = **vecteur NM** (0,5 pt)
+a) - vecteur $\overrightarrow{MN}$ = **vecteur $\overrightarrow{NM}$** (0,5 pt)  
+b) vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{CB}$ = vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{BC}$ = **vecteur $\overrightarrow{AC}$** (1 pt)  
+c) vecteur $\overrightarrow{EF}$ + vecteur $\overrightarrow{FG}$ + vecteur $\overrightarrow{GE}$ = vecteur $\overrightarrow{EG}$ + vecteur $\overrightarrow{GE}$ = **$\vec{0}$** (1 pt)  
+d) vecteur $\overrightarrow{OM}$ + vecteur $\overrightarrow{NO}$ = vecteur $\overrightarrow{NO}$ + vecteur $\overrightarrow{OM}$ = **vecteur $\overrightarrow{NM}$** (0,5 pt)
 
 ### Exercice 4 (3 points)
 a) Aire base = (base × hauteur) / 2 = (3 × 2) / 2 = **3 m²**. (1,5 pt)  
 b) Volume = Aire base × longueur = 3 × 6 = **18 m³**. (1,5 pt)
 
 ### Exercice 5 (2 points)
-vecteur AB - vecteur AD = vecteur AB + vecteur DA = vecteur DA + vecteur AB = **vecteur DB**.  
-vecteur CB - vecteur CD = vecteur CB + vecteur DC = vecteur DC + vecteur CB = **vecteur DB**.  
-Les deux membres sont égaux à vecteur DB, donc l'égalité est prouvée. (2 pts)
+vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AD}$ = vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{DA}$ = vecteur $\overrightarrow{DA}$ + vecteur $\overrightarrow{AB}$ = **vecteur $\overrightarrow{DB}$**.  
+vecteur $\overrightarrow{CB}$ - vecteur $\overrightarrow{CD}$ = vecteur $\overrightarrow{CB}$ + vecteur $\overrightarrow{DC}$ = vecteur $\overrightarrow{DC}$ + vecteur $\overrightarrow{CB}$ = **vecteur $\overrightarrow{DB}$**.  
+Les deux membres sont égaux à vecteur $\overrightarrow{DB}$, donc l'égalité est prouvée. (2 pts)
 
 ### Exercice 6 (2 points)
-Aire du trapèze = [(10 + 6) × 4] / 2 = (16 × 4) / 2 = 64 / 2 = **32 cm²**. (1 pt)  
+Aire du trapèze = [(10 + 6) × 4] / 2 = (16 × 4) / 2 = $\dfrac{64}{2}$ = **32 cm²**. (1 pt)  
 Volume = 32 × 15 = **480 cm³**. (1 pt)
 
 ### Exercice 7 (5 points)
 a) BC² = 3,00² = 9.  
    AB² + AC² = 2,40² + 1,80² = 5,76 + 3,24 = 9.  
    BC² = AB² + AC², d'après la réciproque de Pythagore, ABC est **rectangle en A**. (1 pt)  
-b) Aire base = (2,40 × 1,80) / 2 = 4,32 / 2 = **2,16 m²**. (1 pt)  
+b) Aire base = (2,40 × 1,80) / 2 = 4,$\dfrac{32}{2}$ = **2,16 m²**. (1 pt)  
 c) Volume = 2,16 × 5,00 = **10,8 m³**. (1 pt)  
    Capacité en litres = 10,8 × 1 000 = **10 800 litres**. (0,5 pt)  
 d) Périmètre base = 2,40 + 1,80 + 3,00 = 7,20 m.  
@@ -255,21 +255,21 @@ D. Cercles
 *Réponse correcte :* C  
 *Explication :* Par définition d'un prisme droit, toutes ses faces latérales sont des rectangles perpendiculaires aux deux bases.
 
-**Question 3 :** Quel est le vecteur opposé au vecteur vecteur RS ?  
-A. vecteur SR  
-B. - vecteur SR  
-C. vecteur RS  
+**Question 3 :** Quel est le vecteur opposé au vecteur vecteur $\overrightarrow{RS}$ ?  
+A. vecteur $\overrightarrow{SR}$  
+B. - vecteur $\overrightarrow{SR}$  
+C. vecteur $\overrightarrow{RS}$  
 D. vecteur 0  
 *Réponse correcte :* A  
-*Explication :* L'opposé de vecteur RS est - vecteur RS = vecteur SR (même direction, même longueur, sens inverse).
+*Explication :* L'opposé de vecteur $\overrightarrow{RS}$ est - vecteur $\overrightarrow{RS}$ = vecteur $\overrightarrow{SR}$ (même direction, même longueur, sens inverse).
 
-**Question 4 :** À quoi est égale la différence vectorielle vecteur AB - vecteur AC ?  
-A. vecteur BC  
-B. vecteur CB  
-C. vecteur CA  
+**Question 4 :** À quoi est égale la différence vectorielle vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AC}$ ?  
+A. vecteur $\overrightarrow{BC}$  
+B. vecteur $\overrightarrow{CB}$  
+C. vecteur $\overrightarrow{CA}$  
 D. vecteur 0  
 *Réponse correcte :* B  
-*Explication :* vecteur AB - vecteur AC = vecteur AB + vecteur CA = vecteur CA + vecteur AB = vecteur CB.
+*Explication :* vecteur $\overrightarrow{AB}$ - vecteur $\overrightarrow{AC}$ = vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{CA}$ = vecteur $\overrightarrow{CA}$ + vecteur $\overrightarrow{AB}$ = vecteur $\overrightarrow{CB}$.
 
 **Question 5 :** Un prisme droit a pour base un triangle d'aire 15 cm² et pour hauteur 8 cm. Quel est son volume ?  
 A. 40 cm³  

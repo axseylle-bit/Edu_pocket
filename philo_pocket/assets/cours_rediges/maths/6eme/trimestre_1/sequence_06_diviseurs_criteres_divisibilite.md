@@ -450,7 +450,7 @@ une classe de 6ème compte 36 élèves. Le professeur de mathématiques veut for
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Utilisation exacte des critères de divisibilité par 5 et par 9.<br>- Justification correcte de la divisibilité par 12 et 36 par division exacte ou produit vérifié. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Déduction logique de l'impossibilité pour 5 kits et de la validité pour 9, 12 et 36 kits.<br>- Calcul exact de la composition unitaire des kits. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Phrases de conclusion claires et soignées.<br>- Présence des unités de mesure (cahiers, stylos, kits).<br>- Écriture mathématique propre sans ratures. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
 
 
 ## Solutions détaillées des Travaux Dirigés

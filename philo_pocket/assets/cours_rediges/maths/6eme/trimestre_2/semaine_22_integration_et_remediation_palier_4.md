@@ -27,7 +27,7 @@
 | **Séquence 16 : Les Parallélogrammes** | Quadrilatère à côtés opposés parallèles et égaux 2 à 2, angles opposés égaux, diagonales se coupant en leur milieu, base et hauteur relative (⊥). | Périmètre : P = 2 × (a + b)<br>Aire : A = Base × Hauteur = B × h<br>Construction au compas. |
 | **Séquence 17 : La Division** | Division euclidienne (dividende, diviseur, quotient entier, reste), condition d'arrêt r < d, division décimale, quotient exact vs quotient approché (valeur approchée au dixième, centième). | Égalité fondamentale : D = (d × q) + r<br>Poser et effectuer une division décimale<br>Gestion de la virgule au quotient. |
 | **Séquence 18 : La Symétrie Centrale** | Demi-tour (180°) autour d'un point pivot O, O milieu du segment [AA'], centre de symétrie des figures usuelles. | Construction à la règle et au compas<br>Conservation de l'alignement, des longueurs, des angles et des aires. |
-| **Séquence 19 : Opérations sur les Fractions** | Addition et soustraction de même dénominateur, cas du dénominateur multiple, produit de fractions, prise de fraction d'une grandeur. | a/d + b/d = (a+b)/d ; a/d - b/d = (a-b)/d<br>k × (a/b) = (k×a)/b<br>(a/b) × (c/d) = (a×c)/(b×d)<br>Fraction d'une somme = Somme × (a/b). |
+| **Séquence 19 : Opérations sur les Fractions** | Addition et soustraction de même dénominateur, cas du dénominateur multiple, produit de fractions, prise de fraction d'une grandeur. | $\dfrac{a}{d}$ + $\dfrac{b}{d}$ = (a+b)/d ; $\dfrac{a}{d}$ - $\dfrac{b}{d}$ = (a-b)/d<br>k × ($\dfrac{a}{b}$) = (k×a)/b<br>($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a×c)/(b×d)<br>Fraction d'une somme = Somme × ($\dfrac{a}{b}$). |
 
 ---
 
@@ -95,8 +95,8 @@ Plan schématique du Domaine d'Alénakiri :
 1. **Aménagement de la grande parcelle en parallélogramme ABCD :**
    * Tout le pourtour de la parcelle ABCD doit être entouré d'une clôture en grillage métallique galvanisé. Un portail en fer de 4 mètres de large est laissé libre sans grillage. Le rouleau de 25 mètres de grillage coûte **22 000 FCFA**.
    * La surface totale du parallélogramme est exploitée ainsi :
-     - Les **3 / 8 de la superficie totale** sont semés d'ananas victoria.
-     - Les **2 / 5 de la superficie totale** sont consacrés à la bananeraie.
+     - Les **$\dfrac{3}{8}$ de la superficie totale** sont semés d'ananas victoria.
+     - Les **$\dfrac{2}{5}$ de la superficie totale** sont consacrés à la bananeraie.
      - Le **reste de la parcelle** est réservé à un jardin botanique de plantes médicinales gabonaises (iboga, amora, citronnelle).
 
 2. **Équipement des deux pavillons touristiques jumeaux :**
@@ -128,8 +128,8 @@ Plan schématique du Domaine d'Alénakiri :
 
 *Données d'exploitation :*
 1. **La pêche de la semaine :** Les pirogues ont débarqué **860 kg de poissons frais**.
-   * Les **3 / 5 de la pêche** sont immédiatement fumés au feu de bois de mangrove pour la conservation.
-   * Le **quart (1 / 4) de la pêche totale** est vendu frais aux poissonneries du marché du Grand Village.
+   * Les **$\dfrac{3}{5}$ de la pêche** sont immédiatement fumés au feu de bois de mangrove pour la conservation.
+   * Le **quart ($\dfrac{1}{4}$) de la pêche totale** est vendu frais aux poissonneries du marché du Grand Village.
    * Le **reste du poisson** est partagé équitablement entre les **8 familles** de pêcheurs de la coopérative.
 2. **Fabrication des claies de séchage en parallélogramme :**
    * Les claies de séchage ont la forme d'un parallélogramme de base B = 2,5 m et de hauteur h = 1,4 m.
@@ -151,7 +151,7 @@ La correction de la Situation d'Intégration s'effectue sur une échelle de **20
 | Critères d'Évaluation | Poids | Indicateurs Observables de Maîtrise |
 | :--- | :---: | :--- |
 | **C1 : Pertinence de la production** *(Compréhension du problème et adéquation)* | **6 points** | • Décodage correct des données utiles (distinction base/côté oblique, identification de l'angle et de l'aire du pavillon).<br>• Choix adapté des formules (Périmètre du parallélogramme, Aire B × h, division euclidienne D = d × q + r, fraction d'un nombre).<br>• Prise en compte de la soustraction de la porte (4 m) et des contraintes concrètes (rouleaux entiers de grillage). |
-| **C2 : Utilisation correcte des outils mathématiques** *(Rigueur des calculs et théorèmes)* | **8 points** | • Calcul exact du périmètre : P = 2 × (80 + 50) = 260 m.<br>• Calcul exact de l'aire : A = 80 × 40 = 3 200 m² (sans multiplier par le côté oblique !).<br>• Calculs fractionnaires exacts : 3/8 de 3 200 = 1 200 m² ; 2/5 de 3 200 = 1 280 m².<br>• Énoncé précis de la propriété de conservation de la symétrie centrale (angle = 72°, aire = 120 m²).<br>• Pose exacte de la division euclidienne : 1 450 = (120 × 12) + 10 avec 10 < 120. |
+| **C2 : Utilisation correcte des outils mathématiques** *(Rigueur des calculs et théorèmes)* | **8 points** | • Calcul exact du périmètre : P = 2 × (80 + 50) = 260 m.<br>• Calcul exact de l'aire : A = 80 × 40 = 3 200 m² (sans multiplier par le côté oblique !).<br>• Calculs fractionnaires exacts : $\dfrac{3}{8}$ de 3 200 = 1 200 m² ; $\dfrac{2}{5}$ de 3 200 = 1 280 m².<br>• Énoncé précis de la propriété de conservation de la symétrie centrale (angle = 72°, aire = 120 m²).<br>• Pose exacte de la division euclidienne : 1 450 = (120 × 12) + 10 avec 10 < 120. |
 | **C3 : Cohérence interne de la démarche** *(Logique d'enchaînement et argumentation)* | **4 points** | • Enchaînement logique sans rupture entre les sous-questions.<br>• Présence des unités de mesure adaptées à chaque résultat (m, m², FCFA, régimes).<br>• Formulation d'une phrase conclusive explicite pour chaque question posée. |
 | **C4 : Perfectionnement & Qualité de la présentation** *(Soin et rigueur formelle)* | **2 points** | • Qualité et lisibilité de la copie, absence de ratures excessives.<br>• Clarté de la mise en page et soulignement des résultats finaux. |
 
@@ -182,12 +182,12 @@ Lors de la 2ème séance de 2 heures, après l'auto-évaluation guidée au table
 ---
 
 ### Atelier C : Consolidation Fractions (Additions & Fractions d'une Quantité)
-* **Obstacle didactique récurrent :** L'élève additionne les dénominateurs : 3/8 + 2/5 = 5/13 (!).
+* **Obstacle didactique récurrent :** L'élève additionne les dénominateurs : $\dfrac{3}{8}$ + $\dfrac{2}{5}$ = $\dfrac{5}{13}$ (!).
 * **Fiche remède flash :**  
   *Règle d'or :* Pour additionner deux fractions, il faut OBLIGATOIREMENT avoir le même dénominateur.  
   Pour calculer une fraction d'une grandeur : divise par le dénominateur puis multiplie par le numérateur : **(Montant ÷ Bas) × Haut**.
 * **Exercice d'entraînement :**  
-  Calculer les 3/4 de 36 000 FCFA. *(Réponse : (36 000 ÷ 4) × 3 = 27 000 FCFA).*
+  Calculer les $\dfrac{3}{4}$ de 36 000 FCFA. *(Réponse : (36 000 ÷ 4) × 3 = 27 000 FCFA).*
 
 ---
 
@@ -221,14 +221,14 @@ Lors de la 2ème séance de 2 heures, après l'auto-évaluation guidée au table
 1. **Superficie totale de la parcelle ABCD :**  
    Aire = Base × Hauteur = 80 m × 40 m = **3 200 m²**.  
    *(Rappel : le côté oblique de 50 m ne sert pas au calcul de l'aire).*
-2. **Superficie occupée par les ananas victoria (3 / 8 de la parcelle) :**  
+2. **Superficie occupée par les ananas victoria ($\dfrac{3}{8}$ de la parcelle) :**  
    Aire(Ananas) = (3 200 ÷ 8) × 3 = 400 × 3 = **1 200 m²**.
-3. **Superficie occupée par la bananeraie (2 / 5 de la parcelle) :**  
+3. **Superficie occupée par la bananeraie ($\dfrac{2}{5}$ de la parcelle) :**  
    Aire(Bananeraie) = (3 200 ÷ 5) × 2 = 640 × 2 = **1 280 m²**.
 4. **Superficie du jardin botanique de plantes médicinales (le reste) :**  
    Aire occupée par ananas et bananes = 1 200 + 1 280 = 2 480 m².  
    Aire(Plantes médicinales) = 3 200 - 2 480 = **720 m²**.  
-   *(Vérification fractionnaire : 1 - (3/8 + 2/5) = 1 - (15/40 + 16/40) = 1 - 31/40 = 9/40 ; et (3 200 ÷ 40) × 9 = 80 × 9 = 720 m²).*
+   *(Vérification fractionnaire : 1 - ($\dfrac{3}{8}$ + $\dfrac{2}{5}$) = 1 - ($\dfrac{15}{40}$ + $\dfrac{16}{40}$) = 1 - $\dfrac{31}{40}$ = $\dfrac{9}{40}$ ; et (3 200 ÷ 40) × 9 = 80 × 9 = 720 m²).*
 
 ---
 

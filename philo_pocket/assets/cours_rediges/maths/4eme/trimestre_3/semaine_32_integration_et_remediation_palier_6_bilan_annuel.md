@@ -16,7 +16,7 @@
 
 ### 🎯 Compétences visées du palier 6 et bilan annuel
 Au terme de cette semaine de clôture, l'apprenant de 4ème consolide l'ensemble des compétences de l'année pour aborder la classe de 3ème en pleine confiance :
-1. **Palier 6 - Vecteurs et géométrie métrique :** Maîtriser la relation de Chasles (vecteur AB + vecteur BC = vecteur AC), la règle du parallélogramme, l'opposé et la différence vectorielle.
+1. **Palier 6 - Vecteurs et géométrie métrique :** Maîtriser la relation de Chasles (vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{BC}$ = vecteur $\overrightarrow{AC}$), la règle du parallélogramme, l'opposé et la différence vectorielle.
 2. **Palier 6 - Statistiques descriptives :** Calculer sans erreur des moyennes simples et pondérées sur des séries statistiques avec effectifs ou coefficients.
 3. **Palier 6 - Configurations géométriques du plan :** Exploiter les propriétés des triangles isocèles et équilatéraux (angles, axes de symétrie, droites confondues) et des tangentes au cercle (angles droits et angles inscrits).
 4. **Palier 6 - Géométrie de l'espace :** Construire le patron d'un prisme droit et calculer son aire latérale, son aire totale et son volume.
@@ -47,18 +47,18 @@ Au terme de cette semaine de clôture, l'apprenant de 4ème consolide l'ensemble
 -----------------------------------------------------------------------------------------
                      RÉCAPITULATIF OFFICIEL DES 6 PALIERS DE 4ÈME (IPN GABON)
 -----------------------------------------------------------------------------------------
-PALIER 1 (T1 S1-6)  : Calcul littéral (programmes de calcul, sommes), La Boule, Puissances,
+PALIER 1 ($T_1$ $S_1$-6)  : Calcul littéral (programmes de calcul, sommes), La Boule, Puissances,
                       Symétries centrale et orthogonale.
-PALIER 2 (T1 S7-12) : Perspective cavalière, Nombres rationnels (comparaison), Distances,
+PALIER 2 ($T_1$ S7-12) : Perspective cavalière, Nombres rationnels (comparaison), Distances,
                       Écriture scientifique, Droite des milieux.
-PALIER 3 (T2 S1-5)  : Triangle rectangle (Théorème direct de Pythagore), Arithmétique (PGCD,
+PALIER 3 ($T_2$ $S_1$-5)  : Triangle rectangle (Théorème direct de Pythagore), Arithmétique (PGCD,
                       PPCM), Propriété de Thalès (triangles imbriqués), Trigonométrie (Cosinus),
                       Translation et vecteurs (1).
-PALIER 4 (T2 S6-10) : Équations (1er degré), Médianes et centre de gravité, Statistiques (1),
+PALIER 4 ($T_2$ S6-10) : Équations (1er degré), Médianes et centre de gravité, Statistiques (1),
                       Proportionnalité, Thalès (agrandissement), Cylindre droit, Repérage.
-PALIER 5 (T3 S1-5)  : Équations-produits nuls, Bissectrices et cercle inscrit, Inégalités et
+PALIER 5 ($T_3$ $S_1$-5)  : Équations-produits nuls, Bissectrices et cercle inscrit, Inégalités et
                       ordre, Rationnels (encadrements, arrondis), Réciproque de Pythagore.
-PALIER 6 (T3 S6-10) : Somme de vecteurs (Chasles, parallélogramme), Moyenne pondérée,
+PALIER 6 ($T_3$ S6-10) : Somme de vecteurs (Chasles, parallélogramme), Moyenne pondérée,
                       Triangles isocèle et équilatéral, Cercles et tangentes, Prisme droit.
 -----------------------------------------------------------------------------------------
 
@@ -72,8 +72,8 @@ PALIER 6 (T3 S6-10) : Somme de vecteurs (Chasles, parallélogramme), Moyenne pon
 
 #### Réflexe n°2 : La rigueur vectorielle de Chasles
 - Ne confondez pas les longueurs (nombres positifs) et les vecteurs (qui ont une direction, un sens et une norme).
-- Pour appliquer Chasles, l'extrémité du premier vecteur doit être l'origine du second : **vecteur AB + vecteur BC = vecteur AC**.
-- L'opposé inverse l'origine et l'extrémité : **- vecteur AB = vecteur BA**.
+- Pour appliquer Chasles, l'extrémité du premier vecteur doit être l'origine du second : **vecteur $\overrightarrow{AB}$ + vecteur $\overrightarrow{BC}$ = vecteur $\overrightarrow{AC}$**.
+- L'opposé inverse l'origine et l'extrémité : **- vecteur $\overrightarrow{AB}$ = vecteur $\overrightarrow{BA}$**.
 
 #### Réflexe n°3 : Maîtriser le changement de sens d'une inéquation
 - Lorsqu'on multiplie ou divise par un nombre **strictement négatif**, le signe de l'inégalité s'inverse :  
@@ -94,13 +94,13 @@ Face à Libreville, sur la presqu'île de la **Pointe Denis**, une coopérative 
 #### Exercice 1 : Navigation et dérive vectorielle dans l'estuaire du Komo (4 points)
 Une navette maritime quitte le port d'Owendo (point O) pour se rendre au ponton de la Pointe Denis (point D).
 Le capitaine trace sur sa carte nautique les vecteurs de déplacement :
-- Le moteur imprime un déplacement vecteur u = vecteur OA (vers l'ouest).
-- Les courants de marée de l'estuaire impriment un vecteur de dérive vecteur v = vecteur AD (vers le nord).
-1. Exprimer à l'aide de la relation de Chasles le vecteur déplacement réel vecteur OD résultant de la traversée.
+- Le moteur imprime un déplacement vecteur $\vec{u}$ = vecteur $\overrightarrow{OA}$ (vers l'ouest).
+- Les courants de marée de l'estuaire impriment un vecteur de dérive vecteur $\vec{v}$ = vecteur $\overrightarrow{AD}$ (vers le nord).
+1. Exprimer à l'aide de la relation de Chasles le vecteur déplacement réel vecteur $\overrightarrow{OD}$ résultant de la traversée.
 2. La trajectoire forme un triangle OAD rectangle en A.  
    Sachant que OA = 12 km et AD = 5 km, calculer la distance réelle parcourue OD par la navette entre Owendo et la Pointe Denis.
 3. Simplifier l'expression vectorielle suivante issue du journal de bord :  
-   W = vecteur OD - vecteur AD + vecteur AO. Que vaut ce vecteur ?
+   W = vecteur $\overrightarrow{OD}$ - vecteur $\overrightarrow{AD}$ + vecteur $\overrightarrow{AO}$. Que vaut ce vecteur ?
 
 #### Exercice 2 : Charpente en prisme droit et toiture en okoumé (6 points)
 Le restaurant de l'écolodge est un grand bâtiment en bois local dont la toiture a la forme exacte d'un **prisme droit à base triangulaire isocèle** :
@@ -148,18 +148,18 @@ c) Résoudre cette inéquation et en déduire le nombre minimal de repas à serv
 ### 🗝️ Corrigé détaillé et barème de notation (sur 20 points)
 
 ### Exercice 1 : Vecteurs et Pythagore (4 points)
-1. vecteur OA + vecteur AD = **vecteur OD** d'après la relation de Chasles. (1 pt)  
+1. vecteur $\overrightarrow{OA}$ + vecteur $\overrightarrow{AD}$ = **vecteur $\overrightarrow{OD}$** d'après la relation de Chasles. (1 pt)  
 2. Dans le triangle OAD rectangle en A, d'après le théorème de Pythagore :  
    OD² = OA² + AD² = 12² + 5² = 144 + 25 = 169.  
-   OD = √169 = **13 km**. (2 pts)  
-3. W = vecteur OD - vecteur AD + vecteur AO = vecteur OD + vecteur DA + vecteur AO  
-   W = vecteur OA + vecteur AO = **vecteur nul 0**. (1 pt)
+   OD = $\sqrt{169}$ = **13 km**. (2 pts)  
+3. W = vecteur $\overrightarrow{OD}$ - vecteur $\overrightarrow{AD}$ + vecteur $\overrightarrow{AO}$ = vecteur $\overrightarrow{OD}$ + vecteur $\overrightarrow{DA}$ + vecteur $\overrightarrow{AO}$  
+   W = vecteur $\overrightarrow{OA}$ + vecteur $\overrightarrow{AO}$ = **vecteur nul $\vec{0}$**. (1 pt)
 
 ### Exercice 2 : Prisme droit et Triangles (6 points)
-1. a) ABC étant isocèle en A, la hauteur issue de A est aussi la médiane de [BC], donc H est le milieu de [BC]. BH = 8 / 2 = **4 mètres**. (0,5 pt)  
+1. a) ABC étant isocèle en A, la hauteur issue de A est aussi la médiane de [BC], donc H est le milieu de [BC]. BH = $\dfrac{8}{2}$ = **4 mètres**. (0,5 pt)  
    b) ABH est rectangle en H : AB² = AH² + BH² => 5² = AH² + 4²  
-   25 = AH² + 16 => AH² = 9 => AH = √9 = **3 mètres**. (1,5 pt)  
-2. Aire base ABC = (BC × AH) / 2 = (8 × 3) / 2 = 24 / 2 = **12 m²**. (1 pt)  
+   25 = AH² + 16 => AH² = 9 => AH = $\sqrt{9}$ = **3 mètres**. (1,5 pt)  
+2. Aire base ABC = (BC × AH) / 2 = (8 × 3) / 2 = $\dfrac{24}{2}$ = **12 m²**. (1 pt)  
 3. Volume toiture = Aire base × longueur = 12 × 15 = **180 m³**. (1,5 pt)  
 4. Chaque pan de toiture est un rectangle de largeur 5 m (côté AB ou AC) et de longueur 15 m :  
    Aire d'un pan = 5 × 15 = 75 m².  
@@ -171,17 +171,17 @@ c) Résoudre cette inéquation et en déduire le nombre minimal de repas à serv
 3. Dans le triangle STP rectangle en T, d'après Pythagore :  
    SP² = ST² + PT² => 500² = 400² + PT²  
    250 000 = 160 000 + PT² => PT² = 250 000 - 160 000 = 90 000  
-   PT = √90 000 = **300 mètres**. (1,5 pt)
+   PT = $\sqrt{90}$ 000 = **300 mètres**. (1,5 pt)
 
 ### Exercice 4 : Statistiques et Inéquations (6 points)
 1. a) 6 + 12 + 8 + 4 = **30 jours**. (0,5 pt)  
    b) Total touristes = (20×6) + (35×12) + (50×8) + (60×4) = 120 + 420 + 400 + 240 = **1 180 touristes**. (1 pt)  
-   c) Moyenne journalière = 1 180 / 30 ≈ **39,33 touristes par jour**. (1 pt)  
+   c) Moyenne journalière = 1 $\dfrac{180}{30}$ ≈ **39,33 touristes par jour**. (1 pt)  
 2. a) C(n) = 2 500n + 90 000 et R(n) = 6 000n. (1 pt)  
    b) R(n) > C(n) <=> 6 000n > 2 500n + 90 000. (0,5 pt)  
    c) 6 000n - 2 500n > 90 000  
       3 500n > 90 000  
-      n > 90 000 / 3 500  (3 500 > 0, le sens est conservé)  
+      n > 90 $\dfrac{000}{3}$ 500  (3 500 > 0, le sens est conservé)  
       n > 25,71... (1,5 pt)  
       Le restaurant doit servir au minimum **26 repas** par jour pour faire un bénéfice net. (0,5 pt)
 
@@ -213,12 +213,12 @@ Corrigés exhaustifs pas-à-pas rédigés selon les exigences académiques de l'
 ### ❓ Mini-Quiz interactif PhiloPocket (8 QCM)
 
 **Question 1 :** Quelle relation vectorielle est correcte pour tous points M, N et P ?  
-A. vecteur MN + vecteur NP = vecteur MP  
-B. vecteur MN + vecteur NP = vecteur PM  
-C. vecteur MN + vecteur PN = vecteur MP  
-D. vecteur MN - vecteur NP = vecteur MP  
+A. vecteur $\overrightarrow{MN}$ + vecteur $\overrightarrow{NP}$ = vecteur $\overrightarrow{MP}$  
+B. vecteur $\overrightarrow{MN}$ + vecteur $\overrightarrow{NP}$ = vecteur $\overrightarrow{PM}$  
+C. vecteur $\overrightarrow{MN}$ + vecteur $\overrightarrow{PN}$ = vecteur $\overrightarrow{MP}$  
+D. vecteur $\overrightarrow{MN}$ - vecteur $\overrightarrow{NP}$ = vecteur $\overrightarrow{MP}$  
 *Réponse correcte :* A  
-*Explication :* C'est l'énoncé exact de la relation de Chasles : vecteur MN + vecteur NP = vecteur MP.
+*Explication :* C'est l'énoncé exact de la relation de Chasles : vecteur $\overrightarrow{MN}$ + vecteur $\overrightarrow{NP}$ = vecteur $\overrightarrow{MP}$.
 
 **Question 2 :** Dans un triangle équilatéral, quelle est la mesure de chacun des angles intérieurs ?  
 A. 45°  
@@ -244,13 +244,13 @@ D. 90 cm³
 *Réponse correcte :* B  
 *Explication :* Volume = Aire base × hauteur = 18 × 10 = 180 cm³.
 
-**Question 5 :** Quel est le vecteur opposé à vecteur EF ?  
-A. vecteur FE  
-B. - vecteur FE  
-C. vecteur EF  
+**Question 5 :** Quel est le vecteur opposé à vecteur $\overrightarrow{EF}$ ?  
+A. vecteur $\overrightarrow{FE}$  
+B. - vecteur $\overrightarrow{FE}$  
+C. vecteur $\overrightarrow{EF}$  
 D. vecteur 0  
 *Réponse correcte :* A  
-*Explication :* - vecteur EF = vecteur FE (sens inversé).
+*Explication :* - vecteur $\overrightarrow{EF}$ = vecteur $\overrightarrow{FE}$ (sens inversé).
 
 **Question 6 :** Une série statistique comporte les notes : 8 (coef 1) et 14 (coef 2). Quelle est la moyenne pondérée ?  
 A. 11  
@@ -258,7 +258,7 @@ B. 12
 C. 13  
 D. 10  
 *Réponse correcte :* B  
-*Explication :* [(8 × 1) + (14 × 2)] / (1 + 2) = (8 + 28) / 3 = 36 / 3 = 12.
+*Explication :* [(8 × 1) + (14 × 2)] / (1 + 2) = (8 + 28) / 3 = $\dfrac{36}{3}$ = 12.
 
 **Question 7 :** Si un triangle ABC vérifie AB = 6 cm, BC = 8 cm et AC = 10 cm, ce triangle est :  
 A. Isocèle  

@@ -79,11 +79,11 @@ Lorsque le caractère étudié est quantitatif continu (masse, taille, durée), 
 #### 3. Moyenne pondérée d'une série groupée en classes
 Pour calculer la moyenne d'une série groupée en classes :
 On multiplie le **centre de chaque classe** (ci) par l'**effectif correspondant** (ni), on additionne tous ces produits, puis on divise par l'effectif total N :
-**Moyenne = (Σ ni × ci) / N = (n1 × c1 + n2 × c2 + ... + nk × ck) / N**
+**Moyenne = (Σ ni × ci) / N = ($n_1$ × c1 + $n_2$ × c2 + ... + nk × ck) / N**
 
 #### 4. Médiane et Classe médiane
 - La **médiane** d'une série statistique est une valeur qui partage la population ordonnée en deux groupes de même effectif : 50% des individus ont une valeur inférieure ou égale à la médiane et 50% ont une valeur supérieure ou égale.
-- Pour une série groupée en classes, la **classe médiane** est la première classe dont l'effectif cumulé croissant atteint ou dépasse la moitié de l'effectif total (N / 2).
+- Pour une série groupée en classes, la **classe médiane** est la première classe dont l'effectif cumulé croissant atteint ou dépasse la moitié de l'effectif total ($\dfrac{N}{2}$).
 
 #### 5. Étendue
 L'**étendue** d'une série est la différence entre la plus grande valeur et la plus petite valeur de la série :
@@ -161,7 +161,7 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
 
 ### Solution 1.2
 1. Amplitude : L = 16 - 10 = **6**.
-2. Centre : c = (10 + 16) / 2 = 26 / 2 = **13**.
+2. Centre : c = (10 + 16) / 2 = $\dfrac{26}{2}$ = **13**.
 
 ### Solution 2.1
 1. 28 = 2² × 7 et 42 = 2 × 3 × 7.
@@ -173,15 +173,15 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
 ### Solution 2.2
 1. Moyenne pondérée :
    M = (4×8 + 8×10 + 10×12 + 6×15 + 2×18) / 30
-   M = (32 + 80 + 120 + 90 + 36) / 30 = 358 / 30 ≈ **11,93 / 20**.
+   M = (32 + 80 + 120 + 90 + 36) / 30 = $\dfrac{358}{30}$ ≈ **11,$\dfrac{93}{20}$**.
 2. Médiane :
-   Effectif total N = 30. N/2 = 15.
+   Effectif total N = 30. $\dfrac{N}{2}$ = 15.
    Effectifs cumulés :
    - Jusqu'à 8 : 4 élèves
    - Jusqu'à 10 : 4 + 8 = 12 élèves
    - Jusqu'à 12 : 12 + 10 = 22 élèves.
    Le 15ème et le 16ème élève ont tous deux la note 12.
-   La note médiane est donc **12 / 20**.
+   La note médiane est donc **$\dfrac{12}{20}$**.
 3. Étendue : E = 18 - 8 = **10 points**.
 
 ### Solution 3.1
@@ -194,10 +194,10 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
    - Total : Effectif = 80 | Somme ni × ci = 250,0.
 
 2. Masse moyenne :
-   Moyenne = 250,0 / 80 = **3,125 kg** (soit environ 3 kg et 125 g).
+   Moyenne = 250,$\dfrac{0}{80}$ = **3,125 kg** (soit environ 3 kg et 125 g).
 
 3. Classe médiane :
-   Effectif total N = 80. La moitié de l'effectif est N / 2 = 40.
+   Effectif total N = 80. La moitié de l'effectif est $\dfrac{N}{2}$ = 40.
    En regardant la colonne des ECC :
    - Pour [2,0 ; 2,5[, ECC = 8 < 40.
    - Pour [2,5 ; 3,0[, ECC = 32 < 40.
@@ -206,7 +206,7 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
 
 4. Pourcentage < 3,0 kg :
    Nombre de nouveau-nés concernés : 8 + 24 = 32 bébés.
-   Pourcentage = (32 / 80) × 100 = **40%**.
+   Pourcentage = ($\dfrac{32}{80}$) × 100 = **40%**.
 
 5. Étendue :
    Étendue = 4,5 - 2,0 = **2,5 kg**.
@@ -231,7 +231,7 @@ Sachant que PGCD(a ; b) = 6 et a × b = 540, quelle est la valeur de PPCM(a ; b)
 - C) 90  
 - D) 120  
 *Réponse correcte :* C  
-*Explication :* On utilise la formule PGCD × PPCM = a × b. Donc PPCM = (a × b) / PGCD = 540 / 6 = 90.
+*Explication :* On utilise la formule PGCD × PPCM = a × b. Donc PPCM = (a × b) / PGCD = $\dfrac{540}{6}$ = 90.
 
 **Question 3 :**  
 Dans une série statistique continue, quel est le centre de la classe [15 ; 25[ ?  
@@ -240,7 +240,7 @@ Dans une série statistique continue, quel est le centre de la classe [15 ; 25[ 
 - C) 20  
 - D) 22  
 *Réponse correcte :* C  
-*Explication :* Le centre est c = (15 + 25) / 2 = 40 / 2 = 20.
+*Explication :* Le centre est c = (15 + 25) / 2 = $\dfrac{40}{2}$ = 20.
 
 **Question 4 :**  
 Si l'effectif total d'une série statistique est N = 50, quel rang de l'effectif cumulé permet d'identifier la classe médiane ?  
@@ -249,7 +249,7 @@ Si l'effectif total d'une série statistique est N = 50, quel rang de l'effectif
 - C) 30  
 - D) 50  
 *Réponse correcte :* B  
-*Explication :* La médiane sépare la série ordonnée en deux groupes d'égal effectif, correspondant à N / 2 = 50 / 2 = 25.
+*Explication :* La médiane sépare la série ordonnée en deux groupes d'égal effectif, correspondant à $\dfrac{N}{2}$ = $\dfrac{50}{2}$ = 25.
 
 **Question 5 :**  
 Trois lampes clignotent respectivement toutes les 4 secondes, toutes les 6 secondes et toutes les 8 secondes. Si elles s'allument ensemble, au bout de combien de secondes se rallumeront-elles simultanément ?  
@@ -285,4 +285,4 @@ Un diagramme circulaire représente une population de 120 élèves où 30 d'entr
 - C) 90°  
 - D) 120°  
 *Réponse correcte :* C  
-*Explication :* La proportion est de 30 / 120 = 1/4. L'angle correspondant est (1/4) × 360° = 90°.
+*Explication :* La proportion est de $\dfrac{30}{120}$ = $\dfrac{1}{4}$. L'angle correspondant est ($\dfrac{1}{4}$) × 360° = 90°.

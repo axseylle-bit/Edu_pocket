@@ -66,7 +66,7 @@ Pour résoudre l'équation : **(2x - 6)(5 - x) = 0**
    Ce produit est nul si et seulement si :  
    **2x - 6 = 0**  ou  **5 - x = 0**
 2. **Résolution des deux équations du premier degré :**  
-   - Première équation : 2x = 6 => x = 6 / 2 = **3**.  
+   - Première équation : 2x = 6 => x = $\dfrac{6}{2}$ = **3**.  
    - Seconde équation : -x = -5 => x = **5**.
 3. **Conclusion :**  
    L'équation admet **deux solutions** : **3** et **5**.  
@@ -78,9 +78,9 @@ Certaines équations ne sont pas immédiatement sous la forme d'un produit nul. 
 - Le facteur commun est **(3x + 1)** :  
   (3x + 1) [ (x - 4) + (2x + 7) ] = 0  
   (3x + 1) (3x + 3) = 0
-- Soit 3x + 1 = 0 => 3x = -1 => **x = -1/3**.  
+- Soit 3x + 1 = 0 => 3x = -1 => **x = -$\dfrac{1}{3}$**.  
 - Soit 3x + 3 = 0 => 3x = -3 => **x = -1**.  
-L'équation admet deux solutions : **-1/3** et **-1**.
+L'équation admet deux solutions : **-$\dfrac{1}{3}$** et **-1**.
 
 ---
 
@@ -187,7 +187,7 @@ b) On souhaite construire au centre de la place un bassin circulaire floral tang
 ### Exercice 1 (4 points)
 a) x - 7 = 0 ou x + 4 = 0 => **x = 7 ou x = -4** (1 pt)  
 b) 3x = 15 => x = 5 ou 2x = -8 => x = -4 : **x = 5 ou x = -4** (1 pt)  
-c) 5 - x = 0 => x = 5 ou 4x = 1 => x = 1/4 : **x = 5 ou x = 0,25** (1 pt)  
+c) 5 - x = 0 => x = 5 ou 4x = 1 => x = $\dfrac{1}{4}$ : **x = 5 ou x = 0,25** (1 pt)  
 d) x = 0 ou 7x + 21 = 0 => x = -3 : **x = 0 ou x = -3** (1 pt)
 
 ### Exercice 2 (3 points)
@@ -200,15 +200,15 @@ b) (2x - 4)[(x + 1) - (3x - 7)] = (2x - 4)(x + 1 - 3x + 7) = (2x - 4)(-2x + 8) =
 Tracé géométrique soigné : triangle ABC aux dimensions exactes (1 pt), tracé au compas des deux bissectrices avec arcs visibles (1 pt), tracé de la perpendiculaire au côté pour le rayon et tracé du cercle inscrit tangent (1 pt).
 
 ### Exercice 4 (4 points)
-a) Triangle rectangle en A : BC² = AB² + AC² = 6² + 8² = 36 + 64 = 100 => BC = √100 = **10 cm**. (1 pt)  
-b) Aire = (AB × AC) / 2 = (6 × 8) / 2 = 48 / 2 = **24 cm²**. (1 pt)  
-c) Demi-périmètre : p = (6 + 8 + 10) / 2 = 24 / 2 = **12 cm**. (1 pt)  
-   Aire = p × r => 24 = 12 × r => r = 24 / 12 = **2 cm**. (1 pt)
+a) Triangle rectangle en A : BC² = AB² + AC² = 6² + 8² = 36 + 64 = 100 => BC = $\sqrt{100}$ = **10 cm**. (1 pt)  
+b) Aire = (AB × AC) / 2 = (6 × 8) / 2 = $\dfrac{48}{2}$ = **24 cm²**. (1 pt)  
+c) Demi-périmètre : p = (6 + 8 + 10) / 2 = $\dfrac{24}{2}$ = **12 cm**. (1 pt)  
+   Aire = p × r => 24 = 12 × r => r = $\dfrac{24}{12}$ = **2 cm**. (1 pt)
 
 ### Exercice 5 (2 points)
 [(2x + 3) - (x - 5)][(2x + 3) + (x - 5)] = 0  
 (2x + 3 - x + 5)(3x - 2) = 0 => (x + 8)(3x - 2) = 0.  
-Solutions : x + 8 = 0 => **x = -8** ou 3x - 2 = 0 => **x = 2/3**. (2 pts)
+Solutions : x + 8 = 0 => **x = -8** ou 3x - 2 = 0 => **x = $\dfrac{2}{3}$**. (2 pts)
 
 ### Exercice 6 (4 points)
 a) AC² = 50² = 2 500.  
@@ -216,7 +216,7 @@ a) AC² = 50² = 2 500.
    Comme AC² = AB² + BC², d'après la réciproque de Pythagore, la place ABC est un **triangle rectangle en B**. (1 pt)  
 b) - Ce bassin est le **cercle inscrit** dans le triangle ABC. (0,5 pt)  
    - L'équipe doit construire les bissectrices des angles de la place ; leur point d'intersection donne le centre I. (0,5 pt)  
-   - Rayon : r = (30 + 40 - 50) / 2 = 20 / 2 = **10 mètres**. (1 pt)  
+   - Rayon : r = (30 + 40 - 50) / 2 = $\dfrac{20}{2}$ = **10 mètres**. (1 pt)  
    - Surface : S = π × r² = π × 10² = 100π ≈ **314 m²**. (1 pt)
 
 ---

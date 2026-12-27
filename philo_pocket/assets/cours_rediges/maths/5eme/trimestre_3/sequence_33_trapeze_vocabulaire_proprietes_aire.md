@@ -145,19 +145,19 @@ Le périmètre d'un trapèze est la longueur totale de son contour :
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Calculs d'aires élémentaires**  
+**Exercice $1{,}1$ : Calculs d'aires élémentaires**  
 Calculer l'aire des trapèzes suivants :  
 a) Trapèze 1 : B = 10 cm, b = 6 cm, h = 4 cm.  
 b) Trapèze 2 : B = 15 m, b = 9 m, h = 8 m.  
 c) Trapèze 3 : B = 28 dm, b = 12 dm, h = 7 dm.  
 
-**Exercice 1.2 : Trapèze rectangle**  
+**Exercice $1{,}2$ : Trapèze rectangle**  
 Soit ABCD un trapèze rectangle en A et D tel que :  
 AB = 5 cm (petite base), CD = 8 cm (grande base) et AD = 4 cm (hauteur).  
 1. Tracer la figure en vraie grandeur avec une règle graduée et une équerre.  
 2. Calculer l'aire du trapèze ABCD.  
 
-**Exercice 1.3 : Trapèze isocèle et symétrie**  
+**Exercice $1{,}3$ : Trapèze isocèle et symétrie**  
 Soit KLMN un trapèze isocèle de bases [KL] et [MN] tel que KL = 4 cm, MN = 10 cm et KM = 7 cm.  
 1. Quelle est la longueur de la seconde diagonale [LN] ? Justifier.  
 2. Combien d'axes de symétrie possède cette figure ? Préciser sa nature.  
@@ -166,13 +166,13 @@ Soit KLMN un trapèze isocèle de bases [KL] et [MN] tel que KL = 4 cm, MN = 10 
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Décomposition d'aire**  
+**Exercice $2{,}1$ : Décomposition d'aire**  
 Un trapèze rectangle a pour bases b = 6 cm et B = 10 cm, et pour hauteur h = 5 cm.  
 1. Calculer son aire à l'aide de la formule générale du trapèze.  
 2. En traçant la hauteur issue du sommet de la petite base, montrer que ce trapèze se décompose en un rectangle et un triangle rectangle.  
 3. Calculer séparément l'aire du rectangle et l'aire du triangle rectangle, puis retrouver l'aire totale du trapèze.  
 
-**Exercice 2.2 : Calcul de hauteur à rebours**  
+**Exercice $2{,}2$ : Calcul de hauteur à rebours**  
 L'aire d'un terrain en forme de trapèze est de 450 m². Sa grande base mesure 35 mètres et sa petite base mesure 25 mètres.  
 1. Calculer la somme des deux bases.  
 2. Déterminer la hauteur h de ce terrain trapézoïdal.  
@@ -220,29 +220,29 @@ Sur les rives de l'Ogooué à Lambaréné, une famille rénove une grande case c
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
-  a) A = ((10 + 6) × 4) / 2 = (16 × 4) / 2 = 64 / 2 = **32 cm²**. (1 pt)  
-  b) A = ((15 + 9) × 8) / 2 = (24 × 8) / 2 = 192 / 2 = **96 m²**. (1 pt)  
-  c) A = ((28 + 12) × 7) / 2 = (40 × 7) / 2 = 280 / 2 = **140 dm²**. (1 pt)  
+- **Exercice $1{,}1$ :**  
+  a) A = ((10 + 6) × 4) / 2 = (16 × 4) / 2 = $\dfrac{64}{2}$ = **32 cm²**. (1 pt)  
+  b) A = ((15 + 9) × 8) / 2 = (24 × 8) / 2 = $\dfrac{192}{2}$ = **96 m²**. (1 pt)  
+  c) A = ((28 + 12) × 7) / 2 = (40 × 7) / 2 = $\dfrac{280}{2}$ = **140 dm²**. (1 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   1. Tracé soigné : segment [AD] perpendiculaire à [AB] et [CD]. (1 pt)  
-  2. A = ((8 + 5) × 4) / 2 = (13 × 4) / 2 = 52 / 2 = **26 cm²**. (1 pt)  
+  2. A = ((8 + 5) × 4) / 2 = (13 × 4) / 2 = $\dfrac{52}{2}$ = **26 cm²**. (1 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   1. Les diagonales d'un trapèze isocèle ont la même longueur. Donc LN = KM = **7 cm**. (1 pt)  
   2. Il possède **1 seul axe de symétrie** : la médiatrice commune de ses deux bases [KL] et [MN]. (1 pt)  
 
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
-  1. Formule directe : A = ((10 + 6) × 5) / 2 = (16 × 5) / 2 = 80 / 2 = **40 cm²**. (1 pt)  
+- **Exercice $2{,}1$ :**  
+  1. Formule directe : A = ((10 + 6) × 5) / 2 = (16 × 5) / 2 = $\dfrac{80}{2}$ = **40 cm²**. (1 pt)  
   2. En abaissant la hauteur : on obtient un rectangle de 6 cm sur 5 cm et un triangle rectangle dont la base vaut 10 - 6 = 4 cm et la hauteur vaut 5 cm. (1 pt)  
   3. Aire rectangle = 6 × 5 = 30 cm². Aire triangle = (4 × 5) / 2 = 10 cm².  
      Aire totale = 30 + 10 = **40 cm²**. Les deux méthodes donnent le même résultat ! (1 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   1. B + b = 35 + 25 = **60 mètres**. (0,5 pt)  
   2. On sait que Aire = ((B + b) × h) / 2.  
      Donc 450 = (60 × h) / 2, soit 450 = 30 × h.  
@@ -255,16 +255,16 @@ Sur les rives de l'Ogooué à Lambaréné, une famille rénove une grande case c
    a) Les lignes de faîtage et de gouttière sont parallèles, et les deux côtés obliques sont égaux (5 m = 5 m). C'est la définition exacte du **trapèze isocèle**. (1 pt)  
    b) L'axe de symétrie est la médiatrice des deux bases : il permet de répartir symétriquement les chevrons et le poids de la charpente. (1 pt)  
    c) Périmètre = B + b + 2 × côté = 12 + 6 + 5 + 5 = **28 mètres**. (1 pt)  
-   d) Aire d'un versant : A = ((12 + 6) × 4) / 2 = (18 × 4) / 2 = 72 / 2 = **36 m²**. (1,5 pt)  
+   d) Aire d'un versant : A = ((12 + 6) × 4) / 2 = (18 × 4) / 2 = $\dfrac{72}{2}$ = **36 m²**. (1,5 pt)  
 
 2. **Partie Économique :**  
    a) Surface des deux versants : 36 × 2 = **72 m²**. (1 pt)  
    b) Nombre de tôles : 72 ÷ 1,8 = **40 tôles entières**. (1 pt)  
    c) Coût brut des tôles : 40 × 7 500 = **300 000 FCFA**. (1 pt)  
    d) Calcul avec remise de 8 % :  
-      Remise = 300 000 × 8 / 100 = 24 000 FCFA.  
+      Remise = 300 000 × $\dfrac{8}{100}$ = 24 000 FCFA.  
       Prix remisé = 300 000 - 24 000 = 276 000 FCFA.  
-      TVA de 18 % = 276 000 × 18 / 100 = 49 680 FCFA.  
+      TVA de 18 % = 276 000 × $\dfrac{18}{100}$ = 49 680 FCFA.  
       Montant net à payer = 276 000 + 49 680 = **325 680 FCFA**. (1,5 pt)  
 
 ---
@@ -338,7 +338,7 @@ Quelle est l'aire d'un trapèze de grande base 14 cm, de petite base 6 cm et de 
 - C) 25 cm²  
 - D) 70 cm²  
 > **Réponse : B**  
-> *Explication :* ((14 + 6) × 5) / 2 = (20 × 5) / 2 = 100 / 2 = 50 cm².
+> *Explication :* ((14 + 6) × 5) / 2 = (20 × 5) / 2 = $\dfrac{100}{2}$ = 50 cm².
 
 ---
 

@@ -93,7 +93,7 @@ Le volume mesure l'espace intérieur occupé par le solide.
 - **1 Litre = 1 000 mL = 1 000 cm³**
 
 *Résolution pour la citerne de Ntoum :*  
-- Aire de la base triangulaire : B = (1,5 × 2) / 2 = 3 / 2 = **1,5 m²**.  
+- Aire de la base triangulaire : B = (1,5 × 2) / 2 = $\dfrac{3}{2}$ = **1,5 m²**.  
 - Volume de la citerne : V = B × h = 1,5 × 4 = **6 m³**.  
 - En litres : 6 m³ = 6 × 1 000 = **6 000 Litres d'eau** !
 
@@ -139,7 +139,7 @@ Pour isoler l'inconnue **x**, on applique la méthode des opérations inverses :
 
 #### Type 3 : Équation du type a × x = b (avec a ≠ 0)
 > On divise les deux membres par **a** :  
-> **x = b / a**  
+> **x = $\dfrac{b}{a}$**  
 *Exemple :* 4 × x = 60  =>  x = 60 ÷ 4 = **15**.  
 *Vérification :* 4 × 15 = 60 (C'est exact !).
 
@@ -154,20 +154,20 @@ Pour isoler l'inconnue **x**, on applique la méthode des opérations inverses :
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Calculs de volumes élémentaires**  
+**Exercice $1{,}1$ : Calculs de volumes élémentaires**  
 Calculer le volume d'un prisme droit dans chacun des cas suivants :  
 a) Aire de base B = 25 cm² et hauteur h = 8 cm.  
 b) Base carrée de côté 6 cm et hauteur h = 12 cm.  
 c) Base triangulaire d'aire B = 14 m² et hauteur h = 5 m.  
 
-**Exercice 1.2 : Conversions d'unités**  
+**Exercice $1{,}2$ : Conversions d'unités**  
 Compléter :  
 a) 4,5 m³ = ... dm³ = ... Litres  
 b) 7 500 cm³ = ... dm³ = ... Litres  
 c) 350 Litres = ... m³  
 d) 2,8 dm³ = ... cm³  
 
-**Exercice 1.3 : Résolution d'équations directes**  
+**Exercice $1{,}3$ : Résolution d'équations directes**  
 Résoudre les équations suivantes et vérifier la solution :  
 a) x + 9 = 24  
 b) y - 12 = 31  
@@ -178,7 +178,7 @@ d) 7 × m = 56
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Prisme à base triangulaire complète**  
+**Exercice $2{,}1$ : Prisme à base triangulaire complète**  
 Un prisme droit a pour base un triangle rectangle dont les côtés mesurent 6 cm, 8 cm et 10 cm. La hauteur du prisme est h = 15 cm.  
 1. Calculer le périmètre de la base triangulaire.  
 2. Calculer l'aire latérale du prisme.  
@@ -186,12 +186,12 @@ Un prisme droit a pour base un triangle rectangle dont les côtés mesurent 6 cm
 4. Calculer l'aire totale du prisme.  
 5. Calculer le volume du prisme en cm³, puis en centilitres (cL).  
 
-**Exercice 2.2 : Tester une solution**  
+**Exercice $2{,}2$ : Tester une solution**  
 On considère l'équation : 3 × x + 5 = 26.  
 1. Le nombre 5 est-il solution de cette équation ? Justifier par un calcul séparé des membres.  
 2. Le nombre 7 est-il solution de cette équation ? Justifier.  
 
-**Exercice 2.3 : Petits problèmes avec mise en équation**  
+**Exercice $2{,}3$ : Petits problèmes avec mise en équation**  
 1. Paul achète un cahier à 1 200 FCFA et un livre. Il paie au total 4 500 FCFA. Écrire une équation permettant de trouver le prix x du livre, puis résoudre cette équation.  
 2. Un taxi-clando à Libreville prend 6 passagers qui paient tous le même tarif. La recette totale du trajet est de 3 000 FCFA. Trouver le tarif x payé par chaque passager.  
 
@@ -237,18 +237,18 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   a) V = B × h = 25 × 8 = **200 cm³**. (0,5 pt)  
   b) Base carrée : B = 6 × 6 = 36 cm². V = 36 × 12 = **432 cm³**. (1 pt)  
   c) V = 14 × 5 = **70 m³**. (0,5 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   a) 4,5 m³ = **4 500 dm³** = **4 500 Litres**. (0,5 pt)  
   b) 7 500 cm³ = **7,5 dm³** = **7,5 Litres**. (0,5 pt)  
   c) 350 Litres = 350 dm³ = **0,35 m³**. (0,5 pt)  
   d) 2,8 dm³ = **2 800 cm³**. (0,5 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   a) x = 24 - 9 = **15**. (0,5 pt)  
   b) y = 31 + 12 = **43**. (0,5 pt)  
   c) t = 45 ÷ 5 = **9**. (0,5 pt)  
@@ -257,19 +257,19 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   1. Périmètre de base = 6 + 8 + 10 = **24 cm**. (0,5 pt)  
   2. Aire latérale = P_base × h = 24 × 15 = **360 cm²**. (1 pt)  
-  3. Aire de base (triangle rectangle) = (6 × 8) / 2 = 48 / 2 = **24 cm²**. (1 pt)  
+  3. Aire de base (triangle rectangle) = (6 × 8) / 2 = $\dfrac{48}{2}$ = **24 cm²**. (1 pt)  
   4. Aire totale = A_lat + 2 × B = 360 + 2 × 24 = 360 + 48 = **408 cm²**. (1 pt)  
   5. Volume = B × h = 24 × 15 = **360 cm³**.  
      En centilitres : 360 cm³ = 360 mL = **36 cL** (ou 0,36 L). (1 pt)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   1. Pour x = 5 : Membre de gauche = 3 × 5 + 5 = 15 + 5 = 20. Comme 20 ≠ 26, 5 n'est **pas solution**. (1 pt)  
   2. Pour x = 7 : Membre de gauche = 3 × 7 + 5 = 21 + 5 = 26. Comme 26 = 26, 7 est **la solution** de l'équation. (1 pt)  
 
-- **Exercice 2.3 :**  
+- **Exercice $2{,}3$ :**  
   1. Équation : 1 200 + x = 4 500. D'où x = 4 500 - 1 200 = **3 300 FCFA**. (1 pt)  
   2. Équation : 6 × x = 3 000. D'où x = 3 000 ÷ 6 = **500 FCFA** par passager. (1 pt)  
 

@@ -172,20 +172,20 @@ Il est constitué de deux éléments fondamentaux :
 
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
-**Exercice 1.1 : Vocabulaire et comptage**  
+**Exercice $1{,}1$ : Vocabulaire et comptage**  
 Soit un prisme droit dont la base est un quadrilatère quelconque.  
 1. Combien de bases possède ce prisme ?  
 2. Combien de faces latérales possède-t-il ? Quelle est leur forme géométrique ?  
 3. Combien de sommets et combien d'arêtes possède ce solide ?  
 
-**Exercice 1.2 : Identification des bases**  
+**Exercice $1{,}2$ : Identification des bases**  
 Pour chacun des solides suivants, préciser s'il s'agit d'un prisme droit. Si oui, préciser la nature de ses bases :  
 a) Une boîte d'allumettes  
 b) Une boîte de conserve de sardines plate  
 c) Une tente de camping canadienne à ouverture triangulaire  
 d) Un ballon de football  
 
-**Exercice 1.3 : Calcul de la bande latérale d'un patron**  
+**Exercice $1{,}3$ : Calcul de la bande latérale d'un patron**  
 Un prisme droit a pour base un triangle dont les côtés mesurent 5 cm, 7 cm et 8 cm. La hauteur du prisme est h = 10 cm.  
 1. Calculer le périmètre de la base triangulaire.  
 2. Quelles sont les dimensions (longueur et largeur) du grand rectangle formant la bande des faces latérales sur son patron ?  
@@ -194,12 +194,12 @@ Un prisme droit a pour base un triangle dont les côtés mesurent 5 cm, 7 cm et 
 
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
-**Exercice 2.1 : Tracé en perspective cavalière**  
+**Exercice $2{,}1$ : Tracé en perspective cavalière**  
 Sur papier quadrillé :  
 1. Dessiner en perspective cavalière un prisme droit dont la base est un triangle rectangle de côtés 3 cm et 4 cm (côtés de l'angle droit) et de hauteur h = 5 cm.  
 2. Mettre en couleur les deux bases et repasser les arêtes cachées en pointillés.  
 
-**Exercice 2.2 : Analyse critique de patrons**  
+**Exercice $2{,}2$ : Analyse critique de patrons**  
 Parmi les trois figures ci-dessous, expliquer pourquoi la figure B et la figure C ne peuvent pas être le patron d'un prisme droit :  
 - *Figure A :* Une bande de 3 rectangles avec deux triangles superposables situés de part et d'autre de la bande.  
 - *Figure B :* Une bande de 3 rectangles avec les deux triangles situés du même côté de la bande.  
@@ -238,7 +238,7 @@ Parmi les trois figures ci-dessous, expliquer pourquoi la figure B et la figure 
 
 2. **Partie B : Fabrication industrielle du patron (Imprimerie & Coût)**  
    L'imprimeur trace le patron complet sur une feuille cartonnée en ajoutant une bordure technique de 2 cm tout autour pour les languettes d'encollage.  
-   a) Tracer un croquis soigné du patron à l'échelle 1/2 (c'est-à-dire en divisant toutes les dimensions réelles par 2).  
+   a) Tracer un croquis soigné du patron à l'échelle $\dfrac{1}{2}$ (c'est-à-dire en divisant toutes les dimensions réelles par 2).  
    b) L'imprimerie facture le cartonnage imprimé et verni à **120 FCFA l'unité**.  
    Une boutique de souvenirs de l'aéroport Léon Mba commande 500 boîtes de chocolat.  
    Quel est le coût total des emballages ?  
@@ -250,28 +250,28 @@ Parmi les trois figures ci-dessous, expliquer pourquoi la figure B et la figure 
 ## Solutions détaillées des Travaux Dirigés
 
 ### Corrigé Niveau 1
-- **Exercice 1.1 :**  
+- **Exercice $1{,}1$ :**  
   1. Il possède exactement **2 bases** parallèles et superposables. (0,5 pt)  
   2. Il possède **4 faces latérales**. Ce sont toutes des **rectangles**. (1 pt)  
   3. Pour n = 4 : Sommets S = 2 × 4 = **8 sommets** ; Arêtes A = 3 × 4 = **12 arêtes**. (1 pt)  
 
-- **Exercice 1.2 :**  
+- **Exercice $1{,}2$ :**  
   a) Oui, c'est un pavé droit (prisme à base rectangulaire). (0,5 pt)  
   b) Non, les bases sont des disques et la face latérale est courbe (c'est un cylindre). (0,5 pt)  
   c) Oui, c'est un prisme droit à base triangulaire. (0,5 pt)  
   d) Non, c'est une sphère. (0,5 pt)  
 
-- **Exercice 1.3 :**  
+- **Exercice $1{,}3$ :**  
   1. Périmètre de la base = 5 + 7 + 8 = **20 cm**. (1 pt)  
   2. La bande latérale a pour dimensions : **Longueur = 20 cm** et **Largeur = 10 cm** (la hauteur du prisme). (1 pt)  
 
 ---
 
 ### Corrigé Niveau 2
-- **Exercice 2.1 :**  
+- **Exercice $2{,}1$ :**  
   Tracé soigné en perspective cavalière : base triangulaire avant en vraie grandeur, arêtes fuyantes parallèles inclinées, arêtes cachées tracées en pointillés. (2 pts)  
 
-- **Exercice 2.2 :**  
+- **Exercice $2{,}2$ :**  
   - Figure B : Impossible car les deux bases sont du même côté de la bande latérale. Lors du pliage, elles se superposeraient du même côté et l'autre côté du prisme resterait grand ouvert. (1 pt)  
   - Figure C : Impossible car la troisième face latérale mesure 6 cm de large alors que le troisième côté du triangle ne mesure que 5 cm (6 cm ≠ 5 cm). Les arêtes ne coïncideraient pas lors de l'assemblage. (1 pt)  
 
@@ -288,9 +288,9 @@ Parmi les trois figures ci-dessous, expliquer pourquoi la figure B et la figure 
    d) La bande latérale a pour dimensions : **Longueur = 18 cm** et **Largeur = 18 cm** (c'est un carré de 18 cm × 18 cm déroulé !). (1 pt)  
 
 2. **Partie B : Fabrication et Budget**  
-   a) À l'échelle 1/2 : la hauteur devient 9 cm, les côtés du triangle deviennent 3 cm, et la bande déroulée mesure 9 cm sur 9 cm. Croquis soigné. (1,5 pt)  
+   a) À l'échelle $\dfrac{1}{2}$ : la hauteur devient 9 cm, les côtés du triangle deviennent 3 cm, et la bande déroulée mesure 9 cm sur 9 cm. Croquis soigné. (1,5 pt)  
    b) Coût total brut : 500 × 120 = **60 000 FCFA**. (1 pt)  
-   c) Remise de 5 % : 60 000 × 5 / 100 = **3 000 FCFA**.  
+   c) Remise de 5 % : 60 000 × $\dfrac{5}{100}$ = **3 000 FCFA**.  
       Prix net payé : 60 000 - 3 000 = **57 000 FCFA**. (1,5 pt)  
 
 ---

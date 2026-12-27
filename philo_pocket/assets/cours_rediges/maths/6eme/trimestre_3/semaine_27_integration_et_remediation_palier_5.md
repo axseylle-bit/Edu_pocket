@@ -25,7 +25,7 @@
 | Séquence | Notions & Savoirs Associés | Savoir-faire & Outils Mathématiques Clés |
 | :--- | :--- | :--- |
 | **Séquence 20 : Triangles particuliers** | Triangle rectangle (angle droit, hypoténuse), triangle isocèle (2 côtés égaux, axe de symétrie), triangle équilatéral (3 côtés égaux, 3 angles de 60°), hauteur relative (⊥). | Aire triangle = (Base × Hauteur) ÷ 2 = (B × h) / 2<br>Aire triangle rectangle = (côté 1 × côté 2) ÷ 2<br>Périmètre = somme des 3 côtés. |
-| **Séquence 21 : Proportionnalité** | Grandeurs proportionnelles, coefficient de proportionnalité, tableau, pourcentages (t % = t/100), réductions/augmentations, échelles (plan/réalité). | Compléter un tableau de proportionnalité<br>Calculer une remise : (Prix × t) ÷ 100<br>Échelle = Distance carte ÷ Distance réelle (en cm). |
+| **Séquence 21 : Proportionnalité** | Grandeurs proportionnelles, coefficient de proportionnalité, tableau, pourcentages (t % = $\dfrac{t}{100}$), réductions/augmentations, échelles (plan/réalité). | Compléter un tableau de proportionnalité<br>Calculer une remise : (Prix × t) ÷ 100<br>Échelle = Distance carte ÷ Distance réelle (en cm). |
 | **Séquence 22 : Cylindre droit** | Deux bases circulaires parallèles de rayon R, surface latérale rectangulaire, hauteur h, axe du cylindre, patron. | Périmètre base = 2 × π × R<br>Aire base = π × R²<br>Aire latérale = 2 × π × R × h<br>Volume = π × R² × h<br>1 dm³ = 1 L ; 1 000 cm³ = 1 L. |
 | **Séquence 23 : Programmes de calculs** | Suite d'instructions ordonnées, priorités opératoires, parenthèses obligatoires, variable x, expression littérale, simplifications (3x, x²). | Exécuter un programme avec des nombres<br>Traduire un programme en fonction de x<br>Calculer la valeur d'une expression par substitution. |
 
@@ -128,12 +128,12 @@ Plan et infrastructures du Marché de Mouila :
    Chaque m³ de produit de traitement pèse 1,1 tonne.
 3. **Plan de l'atelier à l'échelle :**  
    L'atelier rectangulaire mesure 24 m de long sur 15 m de large dans la réalité.  
-   L'architecte le dessine sur une feuille avec une échelle de **1 / 200**.
+   L'architecte le dessine sur une feuille avec une échelle de **$\dfrac{1}{200}$**.
 
 *Tâches attendues de l'élève :*
 1. Calculer l'aire d'un plateau de table triangulaire en m², puis la surface totale des 25 tables. Calculer le budget total de vernis.
-2. Calculer le volume du bac cylindrique en m³ et en litres (avec π ≈ 3,14). Quelle est la masse totale de liquide de traitement lorsque le bac est rempli aux 2/3 ?
-3. Calculer les dimensions de l'atelier sur le plan à l'échelle 1 / 200 (en centimètres).
+2. Calculer le volume du bac cylindrique en m³ et en litres (avec π ≈ 3,14). Quelle est la masse totale de liquide de traitement lorsque le bac est rempli aux $\dfrac{2}{3}$ ?
+3. Calculer les dimensions de l'atelier sur le plan à l'échelle $\dfrac{1}{200}$ (en centimètres).
 
 ---
 

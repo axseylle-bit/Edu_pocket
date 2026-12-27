@@ -16,7 +16,7 @@
 
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'élève de 4ème sera capable de :
-1. **Comprendre la nature décimale ou non décimale d'un nombre rationnel** a / b (périodicité de l'écriture décimale infinie).
+1. **Comprendre la nature décimale ou non décimale d'un nombre rationnel** $\dfrac{a}{b}$ (périodicité de l'écriture décimale infinie).
 2. **Déterminer la troncature d'un nombre rationnel** à l'unité, au dixième (10⁻¹), au centième (10⁻²), au millième (10⁻³).
 3. **Donner l'arrondi d'un nombre rationnel** à un ordre donné en examinant le chiffre suivant la coupure (règle des arrondis).
 4. **Encadrer un nombre rationnel** entre deux nombres décimaux consécutifs à l'unité, au dixième, au centième (valeurs approchées par défaut et par excès).
@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de pesée industrielle à Moanda : partager 22 tonnes de manganèse entre 7 wagons de chemin de fer (SETRAG). | Effectue la division 22 ÷ 7. Constate que la division ne s'arrête jamais. S'interroge sur la précision requise. | Calculatrice ou division posée, ardoise. |
 | **2. Apprentissage systématique** | 1 séance de 50 min | Définit la troncature, l'arrondi, les valeurs approchées par défaut et par excès à 10⁻ⁿ. Explique la règle de décision sur le chiffre suivant. | Complète un tableau comparatif : écriture décimale illimitée, troncature, arrondi, encadrement d'amplitude 0,01. | Cahier de cours : définitions et exemples types. |
-| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des fractions courantes (1/3, 5/7, 13/11, 25/6) à encadrer et arrondir à divers ordres. | Calcule les quotients décimaux avec plusieurs décimales, applique la règle de l'arrondi, écrit les encadrements. | Fiche de TD niveaux 1 et 2. |
+| **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des fractions courantes ($\dfrac{1}{3}$, $\dfrac{5}{7}$, $\dfrac{13}{11}$, $\dfrac{25}{6}$) à encadrer et arrondir à divers ordres. | Calcule les quotients décimaux avec plusieurs décimales, applique la règle de l'arrondi, écrit les encadrements. | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de dosage de béton à Moanda et le mini-quiz PhiloPocket. | Résout le problème de chantier et répond aux 8 questions du quiz avec justifications. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket. |
 
 ---
@@ -45,7 +45,7 @@
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À la gare ferroviaire de **Moanda**, un convoi minier de la COMILOG doit répartir équitablement **22 tonnes** de manganèse purifié dans **7 conteneurs** étanches identiques.
-La masse par conteneur est donnée par le quotient rationnel : **M = 22 / 7 tonnes**.
+La masse par conteneur est donnée par le quotient rationnel : **M = $\dfrac{22}{7}$ tonnes**.
 La bascule électronique de pesée affiche au maximum 3 chiffres après la virgule :
 22 ÷ 7 = 3,142857142857...
 L'ingénieur de quai demande :
@@ -57,9 +57,9 @@ L'ingénieur de quai demande :
 ### 2. Cours magistral : Valeurs approchées et Troncature
 
 #### A. Les nombres rationnels non décimaux
-Une fraction a / b est un nombre rationnel. Lorsque la division de a par b ne "tombe pas juste", l'écriture décimale comporte un nombre infini de décimales qui se répètent de manière périodique.
+Une fraction $\dfrac{a}{b}$ est un nombre rationnel. Lorsque la division de a par b ne "tombe pas juste", l'écriture décimale comporte un nombre infini de décimales qui se répètent de manière périodique.
 *Exemple :*  
-22 / 7 = 3,142857 142857 142857... (la période est 142857).  
+$\dfrac{22}{7}$ = 3,142857 $142\,857$ $142\,857$... (la période est $142\,857$).  
 Comme on ne peut pas écrire une infinité de chiffres, on utilise des **valeurs approchées**.
 
 #### B. Troncature d'un nombre positif
@@ -75,13 +75,13 @@ Pour un nombre positif x :
 - La **valeur approchée par défaut** à une précision donnée est le nombre décimal immédiatement inférieur ou égal à x. Elle coïncide avec la troncature.
 - La **valeur approchée par excès** à cette même précision est obtenue en ajoutant une unité du dernier rang à la valeur par défaut.
 
-*Exemple pour x = 22 / 7 = 3,142857... :*
+*Exemple pour x = $\dfrac{22}{7}$ = 3,142857... :*
 - Au dixième (0,1) :  
   Valeur par défaut = **3,1** ; Valeur par excès = 3,1 + 0,1 = **3,2**.  
-  Encadrement : **3,1 < 22 / 7 < 3,2**.
+  Encadrement : **3,1 < $\dfrac{22}{7}$ < 3,2**.
 - Au centième (0,01) :  
   Valeur par défaut = **3,14** ; Valeur par excès = 3,14 + 0,01 = **3,15**.  
-  Encadrement : **3,14 < 22 / 7 < 3,15**.
+  Encadrement : **3,14 < $\dfrac{22}{7}$ < 3,15**.
 L'**amplitude** de cet encadrement est : 3,15 - 3,14 = **0,01**.
 
 ---
@@ -101,7 +101,7 @@ Pour arrondir un nombre décimal à un ordre donné (unité, dixième, centième
 1. Si ce chiffre est **0, 1, 2, 3 ou 4** : l'arrondi est égal à la **valeur approchée par défaut** (on conserve le dernier chiffre inchangé).
 2. Si ce chiffre est **5, 6, 7, 8 ou 9** : l'arrondi est égal à la **valeur approchée par excès** (on ajoute 1 au dernier chiffre conservé).
 
-*Exemple avec 22 / 7 = 3,142857... :*
+*Exemple avec $\dfrac{22}{7}$ = 3,142857... :*
 - **Arrondi au dixième (0,1) :**  
   Le chiffre des centièmes est 4 (< 5).  
   L'arrondi au dixième est donc **3,1**.
@@ -117,10 +117,10 @@ Pour arrondir un nombre décimal à un ordre donné (unité, dixième, centième
 
 | Fraction | Valeur décimale approchée | Troncature au centième | Valeur par défaut (0,01) | Valeur par excès (0,01) | Arrondi au centième |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **5 / 3** | 1,6666... | 1,66 | 1,66 | 1,67 | **1,67** |
-| **13 / 6** | 2,1666... | 2,16 | 2,16 | 2,17 | **2,17** |
-| **4 / 7** | 0,5714... | 0,57 | 0,57 | 0,58 | **0,57** |
-| **11 / 12** | 0,9166... | 0,91 | 0,91 | 0,92 | **0,92** |
+| **$\dfrac{5}{3}$** | 1,6666... | 1,66 | 1,66 | 1,67 | **1,67** |
+| **$\dfrac{13}{6}$** | 2,1666... | 2,16 | 2,16 | 2,17 | **2,17** |
+| **$\dfrac{4}{7}$** | 0,5714... | 0,57 | 0,57 | 0,58 | **0,57** |
+| **$\dfrac{11}{12}$** | 0,9166... | 0,91 | 0,91 | 0,92 | **0,92** |
 
 #### C. Encadrement d'une somme de rationnels
 Soient a, b, c, d des nombres tels que :  
@@ -138,7 +138,7 @@ L'amplitude de l'encadrement de la somme est la somme des amplitudes.
 ### 📝 Fiche de travaux dirigés (TD) – 3 Niveaux progressifs
 
 ### Niveau 1 : Socle & Automatismes (gammes)
-1. On considère le nombre rationnel A = 17 / 6 = 2,83333...  
+1. On considère le nombre rationnel A = $\dfrac{17}{6}$ = 2,83333...  
    a) Donner la troncature de A à l'unité, au dixième et au centième.  
    b) Donner la valeur approchée par excès de A au dixième et au centième.  
    c) En déduire un encadrement de A à 10⁻² près.  
@@ -148,13 +148,13 @@ L'amplitude de l'encadrement de la somme est la somme des amplitudes.
    c) 12,45  
    d) 0,649  
 3. Donner l'arrondi au centième (0,01 près) des fractions suivantes :  
-   a) 1 / 3  
-   b) 2 / 3  
-   c) 7 / 9  
-   d) 8 / 11  
+   a) $\dfrac{1}{3}$  
+   b) $\dfrac{2}{3}$  
+   c) $\dfrac{7}{9}$  
+   d) $\dfrac{8}{11}$  
 
 ### Niveau 2 : Entraînement & Consolidation (synthèse)
-4. Soit la fraction F = 43 / 13.  
+4. Soit la fraction F = $\dfrac{43}{13}$.  
    a) Poser la division de 43 par 13 avec 4 décimales.  
    b) Donner l'encadrement de F d'amplitude 0,1 puis d'amplitude 0,001.  
    c) Préciser l'arrondi de F au millième près.  
@@ -170,7 +170,7 @@ L'amplitude de l'encadrement de la somme est la somme des amplitudes.
 ### Niveau 3 : Approfondissement & Contextualisation gabonaise
 7. **Problème : Dosage de béton armé pour la cité minière de Moanda**  
 Une entreprise de travaux publics réalise des dalles de béton pour la construction de logements sociaux à Moanda.
-Pour une dalle, la masse exacte de ciment nécessaire est de **C = 19 / 6 tonnes**, et la masse de sable est de **S = 31 / 7 tonnes**.
+Pour une dalle, la masse exacte de ciment nécessaire est de **C = $\dfrac{19}{6}$ tonnes**, et la masse de sable est de **S = $\dfrac{31}{7}$ tonnes**.
 a) Donner la valeur approchée par défaut au millième de tonne (au kilogramme près) de C et de S.  
 b) Donner l'arrondi au centième de tonne de C et de S.  
 c) On note M = C + S la masse totale du mélange ciment-sable.  
@@ -186,7 +186,7 @@ c) On note M = C + S la masse totale du mélange ciment-sable.
 ### Exercice 1 (3 points)
 a) Troncatures : à l'unité = 2 ; au dixième = 2,8 ; au centième = 2,83. (1 pt)  
 b) Valeur par excès : au dixième = 2,9 ; au centième = 2,84. (1 pt)  
-c) Encadrement : 2,83 < 17 / 6 < 2,84. (1 pt)
+c) Encadrement : 2,83 < $\dfrac{17}{6}$ < 2,84. (1 pt)
 
 ### Exercice 2 (4 points)
 a) 4,32 => arrondi au dixième = **4,3** (1 pt)  
@@ -195,14 +195,14 @@ c) 12,45 => chiffre suivant 5 ≥ 5 => **12,5** (1 pt)
 d) 0,649 => chiffre suivant 4 < 5 => **0,6** (1 pt)
 
 ### Exercice 3 (4 points)
-a) 1 / 3 = 0,333... => **0,33** (1 pt)  
-b) 2 / 3 = 0,666... => **0,67** (1 pt)  
-c) 7 / 9 = 0,777... => **0,78** (1 pt)  
-d) 8 / 11 = 0,7272... => **0,73** (1 pt)
+a) $\dfrac{1}{3}$ = 0,333... => **0,33** (1 pt)  
+b) $\dfrac{2}{3}$ = 0,666... => **0,67** (1 pt)  
+c) $\dfrac{7}{9}$ = 0,777... => **0,78** (1 pt)  
+d) $\dfrac{8}{11}$ = 0,7272... => **0,73** (1 pt)
 
 ### Exercice 4 (3 points)
 a) 43 ÷ 13 = 3,3076... (1 pt)  
-b) Amplitude 0,1 : 3,3 < 43 / 13 < 3,4. Amplitude 0,001 : 3,307 < 43 / 13 < 3,308. (1 pt)  
+b) Amplitude 0,1 : 3,3 < $\dfrac{43}{13}$ < 3,4. Amplitude 0,001 : 3,307 < $\dfrac{43}{13}$ < 3,308. (1 pt)  
 c) Chiffre suivant le millième est 6 ≥ 5 => arrondi au millième = **3,308**. (1 pt)
 
 ### Exercice 5 (2 points)
@@ -210,15 +210,15 @@ a) 2,3 + 5,1 < x + y < 2,4 + 5,2 => **7,4 < x + y < 7,6**. Amplitude = 7,6 - 7,4
 b) 2,3 × 5,1 < x × y < 2,4 × 5,2 => **11,73 < x × y < 12,48**. (1 pt)
 
 ### Exercice 6 (1,5 point)
-a) L = 25 / 7 mètres. (0,5 pt)  
+a) L = $\dfrac{25}{7}$ mètres. (0,5 pt)  
 b) 25 ÷ 7 = 3,5714... Troncature au centième = **3,57 m** (soit 3 m et 57 cm). (0,5 pt)  
 c) 7 × 3,57 m = 24,99 m. Reste : 25 - 24,99 = **0,01 m = 1 cm**. (0,5 pt)
 
 ### Exercice 7 (2,5 points)
-a) C = 19 / 6 = 3,1666... => défaut au millième = **3,166 t**.  
-   S = 31 / 7 = 4,4285... => défaut au millième = **4,428 t**. (0,5 pt)  
+a) C = $\dfrac{19}{6}$ = 3,1666... => défaut au millième = **3,166 t**.  
+   S = $\dfrac{31}{7}$ = 4,4285... => défaut au millième = **4,428 t**. (0,5 pt)  
 b) Arrondi au centième : C ≈ **3,17 t** (car millième = 6 ≥ 5). S ≈ **4,43 t** (car millième = 8 ≥ 5). (0,5 pt)  
-c) M = 19/6 + 31/7 = (133 + 186) / 42 = **319 / 42 tonnes**. (0,5 pt)  
+c) M = $\dfrac{19}{6}$ + $\dfrac{31}{7}$ = (133 + 186) / 42 = **$\dfrac{319}{42}$ tonnes**. (0,5 pt)  
    319 ÷ 42 = 7,5952...  
    Encadrement à 10⁻² près : **7,59 < M < 7,60**. (0,5 pt)  
    Somme des arrondis : 3,17 + 4,43 = 7,60 t. L'arrondi de la somme est égal à la valeur par excès. On constate que la somme des arrondis peut accumuler des petites erreurs de précision par rapport à la valeur exacte. (0,5 pt)
@@ -232,7 +232,7 @@ c) M = 19/6 + 31/7 = (133 + 186) / 42 = **319 / 42 tonnes**. (0,5 pt)
 
 ### ❓ Mini-Quiz interactif PhiloPocket (8 QCM)
 
-**Question 1 :** Quelle est la troncature au centième du nombre rationnel 8 / 3 = 2,6666... ?  
+**Question 1 :** Quelle est la troncature au centième du nombre rationnel $\dfrac{8}{3}$ = 2,6666... ?  
 A. 2,6  
 B. 2,66  
 C. 2,67  
@@ -240,7 +240,7 @@ D. 2,7
 *Réponse correcte :* B  
 *Explication :* La troncature coupe sans arrondir au rang des centièmes (2 chiffres après la virgule), soit 2,66.
 
-**Question 2 :** Quel est l'arrondi au centième de 8 / 3 = 2,6666... ?  
+**Question 2 :** Quel est l'arrondi au centième de $\dfrac{8}{3}$ = 2,6666... ?  
 A. 2,66  
 B. 2,67  
 C. 2,65  
@@ -248,7 +248,7 @@ D. 2,70
 *Réponse correcte :* B  
 *Explication :* Le chiffre suivant (les millièmes) est 6. Comme 6 ≥ 5, on ajoute 1 au centième : 2,66 + 0,01 = 2,67.
 
-**Question 3 :** Quelle est la valeur approchée par excès au dixième de 14 / 11 = 1,2727... ?  
+**Question 3 :** Quelle est la valeur approchée par excès au dixième de $\dfrac{14}{11}$ = 1,2727... ?  
 A. 1,2  
 B. 1,27  
 C. 1,3  
@@ -273,14 +273,14 @@ D. 20,5
 *Explication :* Le premier chiffre après l'unité est 5. Comme 5 ≥ 5, on arrondit à l'unité supérieure, soit 20.
 
 **Question 6 :** Parmi ces nombres rationnels, lequel possède une écriture décimale exacte (nombre décimal) ?  
-A. 1 / 3  
-B. 7 / 6  
-C. 3 / 8  
-D. 5 / 7  
+A. $\dfrac{1}{3}$  
+B. $\dfrac{7}{6}$  
+C. $\dfrac{3}{8}$  
+D. $\dfrac{5}{7}$  
 *Réponse correcte :* C  
-*Explication :* 3 / 8 = 0,375. Le quotient s'arrête (375 millièmes), c'est donc un nombre décimal.
+*Explication :* $\dfrac{3}{8}$ = 0,375. Le quotient s'arrête (375 millièmes), c'est donc un nombre décimal.
 
-**Question 7 :** Un camion de la COMILOG à Moanda transporte 15 / 4 tonnes de manganèse. Quelle est la valeur décimale exacte de cette masse ?  
+**Question 7 :** Un camion de la COMILOG à Moanda transporte $\dfrac{15}{4}$ tonnes de manganèse. Quelle est la valeur décimale exacte de cette masse ?  
 A. 3,5 tonnes  
 B. 3,75 tonnes  
 C. 3,85 tonnes  
@@ -288,13 +288,13 @@ D. 4,25 tonnes
 *Réponse correcte :* B  
 *Explication :* 15 ÷ 4 = 3,75 tonnes exactement.
 
-**Question 8 :** Si 1,41 < √2 < 1,42 et 1,73 < √3 < 1,74, quel est l'encadrement de √2 + √3 ?  
-A. 3,14 < √2 + √3 < 3,16  
-B. 3,10 < √2 + √3 < 3,20  
-C. 3,14 < √2 + √3 < 3,15  
-D. 3,15 < √2 + √3 < 3,17  
+**Question 8 :** Si 1,41 < $\sqrt{2}$ < 1,42 et 1,73 < $\sqrt{3}$ < 1,74, quel est l'encadrement de $\sqrt{2}$ + $\sqrt{3}$ ?  
+A. 3,14 < $\sqrt{2}$ + $\sqrt{3}$ < 3,16  
+B. 3,10 < $\sqrt{2}$ + $\sqrt{3}$ < 3,20  
+C. 3,14 < $\sqrt{2}$ + $\sqrt{3}$ < 3,15  
+D. 3,15 < $\sqrt{2}$ + $\sqrt{3}$ < 3,17  
 *Réponse correcte :* A  
-*Explication :* En additionnant membre à membre : 1,41 + 1,73 = 3,14 et 1,42 + 1,74 = 3,16, soit 3,14 < √2 + √3 < 3,16.
+*Explication :* En additionnant membre à membre : 1,41 + 1,73 = 3,14 et 1,42 + 1,74 = 3,16, soit 3,14 < $\sqrt{2}$ + $\sqrt{3}$ < 3,16.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

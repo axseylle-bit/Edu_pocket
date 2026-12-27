@@ -26,7 +26,7 @@
 | Phase didactique | Durée indicative | Activités du professeur | Activités de l'élève | Traces écrites & Matériel |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1 : Mobilisation des prérequis** | 15 minutes | Présente un thermomètre et des relevés de températures au Gabon et dans les pays froids. | Identifie les températures au-dessus de zéro (+28°C à Libreville) et sous zéro (-5°C). | Tableau, schéma de thermomètre vertical. |
-| **Phase 2 : Acquisition & Institutionnalisation** | 50 minutes | Introduit la droite graduée horizontale : origine O(0), sens de la flèche, graduation régulière, nombres positifs et négatifs. | Trace la droite graduée, place les points, note les abscisses xA, xB. | Cahier de cours, règles graduées, définitions. |
+| **Phase 2 : Acquisition & Institutionnalisation** | 50 minutes | Introduit la droite graduée horizontale : origine O(0), sens de la flèche, graduation régulière, nombres positifs et négatifs. | Trace la droite graduée, place les points, note les abscisses $x_A$, $x_B$. | Cahier de cours, règles graduées, définitions. |
 | **Phase 3 : Consolidation & Entraînement** | 35 minutes | Entraîne les élèves à la comparaison de nombres négatifs (règle de la distance à zéro). | Compare des couples de nombres (-7 et -3 ; -2,5 et +1,2) et ordonne des listes. | Fiche d'exercices, ardoises individuelles. |
 | **Phase 4 : Évaluation & Intégration** | 20 minutes | Propose une situation de calcul de variations de niveau d'eau du fleuve Ogooué. | Résout la tâche complexe et justifie ses comparaisons. | Cahier de devoir, grille de notation. |
 

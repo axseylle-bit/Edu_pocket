@@ -34,7 +34,7 @@ Au musée national des arts, rites et traditions du Gabon à Libreville, une art
 #### 1. Définition géométrique et vectorielle
 Soit O un point du plan et k un nombre réel non nul (k ∈ ℝ*).
 L'**homothétie de centre O et de rapport k**, notée h(O, k), est la transformation qui, à tout point M du plan, associe le point M' tel que :
-**vecteur(OM') = k × vecteur(OM)**
+**$\overrightarrow{OM'}$ = k × $\overrightarrow{OM}$**
 
 Conséquences directes :
 - Les points O, M et M' sont **alignés**.
@@ -44,7 +44,7 @@ Conséquences directes :
 
 #### 2. Propriétés métriques de l'homothétie
 Soient A et B deux points quelconques d'images A' et B' par l'homothétie de rapport k :
-1. **Relation vectorielle :** **vecteur(A'B') = k × vecteur(AB)**.
+1. **Relation vectorielle :** **vecteur(A'B') = k × $\overrightarrow{AB}$**.
    En particulier, les droites (AB) et (A'B') sont **parallèles** (si O n'est pas sur (AB)).
 2. **Effet sur les distances :** **A'B' = |k| × AB**.
    - Si |k| > 1, c'est un **agrandissement** de rapport |k|.
@@ -130,13 +130,13 @@ Soit R la rotation de centre A et d'angle 60° dans le sens horaire.
 Pour concevoir un pavage décoratif en marbre dans un salon d'honneur, un architecte gabonais utilise une cellule de base formée par un polygone régulier et ses transformations :
 - La cellule initiale est un hexagone régulier ABCDEF de centre O, inscrit dans un cercle de rayon R = 12 cm.
 - On applique à cet hexagone :
-  - Une première transformation T1 : Homothétie de centre O et de rapport k1 = 0,75.
-  - Une seconde transformation T2 : Rotation de centre O, d'angle 30° dans le sens antihoraire.
+  - Une première transformation $T_1$ : Homothétie de centre O et de rapport $k_1$ = 0,75.
+  - Une seconde transformation $T_2$ : Rotation de centre O, d'angle 30° dans le sens antihoraire.
 
 1. Déterminer la longueur du côté de l'hexagone initial ABCDEF.
-2. Déterminer la longueur du côté et le rayon du cercle circonscrit à l'hexagone obtenu après la transformation T1.
-3. Calculer le rapport entre l'aire de l'hexagone réduit par T1 et l'aire de l'hexagone de départ.
-4. Expliquer pourquoi la rotation T2 ne modifie ni les longueurs ni les aires de l'hexagone.
+2. Déterminer la longueur du côté et le rayon du cercle circonscrit à l'hexagone obtenu après la transformation $T_1$.
+3. Calculer le rapport entre l'aire de l'hexagone réduit par $T_1$ et l'aire de l'hexagone de départ.
+4. Expliquer pourquoi la rotation $T_2$ ne modifie ni les longueurs ni les aires de l'hexagone.
 5. Si l'aire de l'hexagone initial est de 374,12 cm², calculer au centième de cm² près l'aire du pavage intérieur réduit.
 
 ---
@@ -163,20 +163,20 @@ Pour concevoir un pavage décoratif en marbre dans un salon d'honneur, un archit
 
 ### Solution 2.2
 1. Dans le triangle équilatéral ABC, les côtés mesurent 6 cm et tous les angles mesurent 60°.
-   AC = AB et l'angle CAB = 60°.
+   AC = AB et l'angle $\widehat{CAB}$ = 60°.
    Dans le sens horaire, aller de C vers B correspond à une rotation de 60° autour de A.
    L'image de C par la rotation de centre A et d'angle 60° dans le sens horaire est donc le **point B**.
-2. L'image de B est un point B' tel que AB' = AB = 6 cm et l'angle BAB' = 60° dans le sens horaire. Le triangle ABB' est également un triangle équilatéral de côté 6 cm.
+2. L'image de B est un point B' tel que AB' = AB = 6 cm et l'angle $\widehat{BAB}$' = 60° dans le sens horaire. Le triangle ABB' est également un triangle équilatéral de côté 6 cm.
 
 ### Solution 3.1
 1. Dans un hexagone régulier inscrit dans un cercle de rayon R, les 6 triangles formés avec le centre O sont des triangles équilatéraux.
    Le côté de l'hexagone est donc exactement égal au rayon du cercle circonscrit :
    **Côté = R = 12 cm**.
-2. Par l'homothétie de rapport k1 = 0,75 :
+2. Par l'homothétie de rapport $k_1$ = 0,75 :
    - Nouveau côté : c' = 0,75 × 12 = **9 cm**.
    - Nouveau rayon du cercle circonscrit : R' = 0,75 × 12 = **9 cm**.
-3. L'homothétie multiplie les aires par k1² :
-   Rapport des aires = (0,75)² = **0,5625** (soit 9/16).
+3. L'homothétie multiplie les aires par $k_1$² :
+   Rapport des aires = (0,75)² = **0,5625** (soit $\dfrac{9}{16}$).
 4. La rotation conserve rigoureusement les distances, les mesures d'angles et par conséquent les aires de toutes les figures géométriques.
 5. Aire réduite :
    Aire' = 0,5625 × 374,12 = **210,44 cm²**.
@@ -188,11 +188,11 @@ Pour concevoir un pavage décoratif en marbre dans un salon d'honneur, un archit
 **Question 1 :**  
 Par une homothétie de centre O et de rapport k = -3, quelle est la relation vectorielle entre un point M et son image M' ?  
 - A) OM' = 3 OM  
-- B) vecteur(OM') = -3 × vecteur(OM)  
-- C) vecteur(OM') = (1/3) × vecteur(OM)  
+- B) $\overrightarrow{OM'}$ = -3 × $\overrightarrow{OM}$  
+- C) $\overrightarrow{OM'}$ = ($\dfrac{1}{3}$) × $\overrightarrow{OM}$  
 - D) OM' = OM - 3  
 *Réponse correcte :* B  
-*Explication :* Par définition vectorielle de l'homothétie de centre O et de rapport k, vecteur(OM') = k × vecteur(OM). Ici k = -3, donc vecteur(OM') = -3 × vecteur(OM).
+*Explication :* Par définition vectorielle de l'homothétie de centre O et de rapport k, $\overrightarrow{OM'}$ = k × $\overrightarrow{OM}$. Ici k = -3, donc $\overrightarrow{OM'}$ = -3 × $\overrightarrow{OM}$.
 
 **Question 2 :**  
 Si une figure F d'aire 16 cm² subit une homothétie de rapport k = 2, quelle est l'aire de la figure image F' ?  
@@ -210,7 +210,7 @@ Une homothétie de rapport k = -1 est exactement équivalente à :
 - C) Une symétrie centrale de même centre.  
 - D) Une rotation d'angle 90°.  
 *Réponse correcte :* C  
-*Explication :* Pour k = -1, vecteur(OM') = -vecteur(OM), ce qui signifie que O est le milieu du segment [MM']. C'est la définition exacte de la symétrie centrale de centre O.
+*Explication :* Pour k = -1, $\overrightarrow{OM'}$ = -$\overrightarrow{OM}$, ce qui signifie que O est le milieu du segment [MM']. C'est la définition exacte de la symétrie centrale de centre O.
 
 **Question 4 :**  
 Dans le plan, le sens "direct" (ou trigonométrique) d'une rotation est :  
@@ -234,7 +234,7 @@ Quelle propriété géométrique n'est PAS conservée par une homothétie de rap
 Soit un triangle rectangle dont l'hypoténuse mesure 10 cm. Quelle est la longueur de l'hypoténuse de son image par une rotation d'angle 45° ?  
 - A) 5 cm  
 - B) 10 cm  
-- C) 10√2 cm  
+- C) 10$\sqrt{2}$ cm  
 - D) 14,14 cm  
 *Réponse correcte :* B  
 *Explication :* La rotation conserve parfaitement les distances. L'hypoténuse image mesure donc exactement 10 cm.

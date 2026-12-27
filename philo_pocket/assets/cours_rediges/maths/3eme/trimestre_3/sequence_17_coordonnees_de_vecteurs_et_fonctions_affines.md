@@ -50,8 +50,8 @@
 - **Tarif 1 (Livraison classique) :** Le client paie 1 500 FCFA par kilogramme de colis transporté.
 - **Tarif 2 (Livraison express prioritaire) :** Le client paie un abonnement mensuel fixe de 5 000 FCFA plus 1 000 FCFA par kilogramme transporté.
 Soit x la masse en kilogrammes d'un colis.
-1. Exprimer le prix P1(x) payé avec le Tarif 1 en fonction de x. S'agit-il d'une situation de proportionnalité ?
-2. Exprimer le prix P2(x) payé avec le Tarif 2 en fonction de x. Pourquoi n'est-ce pas une situation de proportionnalité stricte ?
+1. Exprimer le prix $P_1$(x) payé avec le Tarif 1 en fonction de x. S'agit-il d'une situation de proportionnalité ?
+2. Exprimer le prix $P_2$(x) payé avec le Tarif 2 en fonction de x. Pourquoi n'est-ce pas une situation de proportionnalité stricte ?
 3. Calculer le coût pour un colis de 4 kg avec chaque tarif. Pour quelle masse x les deux tarifs sont-ils égaux ?
 
 ---
@@ -85,7 +85,7 @@ Dans un repère orthonormé (O, I, J) :
 ### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE ANALYTIQUE : COORDONNÉES VECTORIELLES ET OPÉRATIONS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
-Dans la zone portuaire d'**Owendo**, un chariot automatisé suit une trajectoire modélisée par le vecteur u(3 ; 4) en 1 minute.
+Dans la zone portuaire d'**Owendo**, un chariot automatisé suit une trajectoire modélisée par le vecteur $\vec{u}$(3 ; 4) en 1 minute.
 Un second chariot effectue successivement le trajet u suivi du trajet v(-1 ; 2).
 1. Quel est le déplacement total résultant de la combinaison des deux trajets ?
 2. Si un chariot effectue 3 fois d'affilée le trajet u, quelles sont les coordonnées du vecteur déplacement total 3 u ?
@@ -102,16 +102,16 @@ Le vecteur somme **(u + v)** a pour coordonnées :
 *Exemple :* u(3 ; 4) et v(-1 ; 2) => (u + v)(3 + (-1) ; 4 + 2) = **(u + v)(2 ; 6)**.
 
 #### B. Multiplication d'un vecteur par un nombre réel k
-Pour tout nombre réel k et tout vecteur u(x ; y) :
+Pour tout nombre réel k et tout vecteur $\vec{u}$(x ; y) :
 Le vecteur **(k × u)** a pour coordonnées :
 **(k × u)(k × x ; k × y)**.
 *Exemple :* Si u(3 ; 4) et k = 3, alors **(3 u)(9 ; 12)**.  
 Si k = -2, alors **(-2 u)(-6 ; -8)**.
 
 #### C. Norme (longueur) d'un vecteur
-La norme d'un vecteur u(x ; y), notée ||u||, correspond à la distance parcourue :
-**||u|| = √(x² + y²)**.
-*Exemple :* ||u|| = √(3² + 4²) = √(9 + 16) = √25 = **5 unités**.
+La norme d'un vecteur $\vec{u}$(x ; y), notée ||u||, correspond à la distance parcourue :
+**||u|| = $\sqrt{x^{2} + y^{2}}$**.
+*Exemple :* ||u|| = $\sqrt{3^{2} + 4^{2}}$ = $\sqrt{9 + 16}$ = $\sqrt{25}$ = **5 unités**.
 
 ---
 
@@ -125,22 +125,22 @@ La norme d'un vecteur u(x ; y), notée ||u||, correspond à la distance parcouru
 ### Niveau 1 : Calculs directs d'images et de vecteurs
 1. Soit la fonction linéaire f(x) = -4x et la fonction affine g(x) = 3x - 5.
    a. Calculer l'image de 2, de -3 et de 0 par f.
-   b. Calculer l'image de 4, de -1 et de 1/3 par g.
+   b. Calculer l'image de 4, de -1 et de $\dfrac{1}{3}$ par g.
    c. Déterminer l'antécédent de -12 par f.
    d. Déterminer l'antécédent de 16 par g.
-2. Dans un repère (O, I, J), on donne les vecteurs u(2 ; -5) et v(-4 ; 3).
-   a. Calculer les coordonnées du vecteur w = u + v.
+2. Dans un repère (O, I, J), on donne les vecteurs $\vec{u}$(2 ; -5) et $\vec{v}$(-4 ; 3).
+   a. Calculer les coordonnées du vecteur $\vec{w}$ = u + v.
    b. Calculer les coordonnées du vecteur t = 3 u - 2 v.
    c. Calculer la norme ||u||.
 
 ### Niveau 2 : Tracés graphiques et équations
 1. Dans un repère orthonormé (unité : 1 cm sur chaque axe) :
-   a. Tracer la droite (d1) représentative de la fonction f(x) = 2x.
-   b. Tracer la droite (d2) représentative de la fonction g(x) = -x + 3.
-   c. Lire graphiquement les coordonnées du point d'intersection K de (d1) et (d2).
+   a. Tracer la droite ($d_1$) représentative de la fonction f(x) = 2x.
+   b. Tracer la droite ($d_2$) représentative de la fonction g(x) = -x + 3.
+   c. Lire graphiquement les coordonnées du point d'intersection K de ($d_1$) et ($d_2$).
    d. Retrouver les coordonnées de K par le calcul en résolvant f(x) = g(x).
 2. On donne A(-2 ; 1), B(4 ; 3) et C(1 ; -2).
-   a. Déterminer les coordonnées des vecteurs AB et AC.
+   a. Déterminer les coordonnées des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
    b. Calculer les coordonnées du point D tel que ABCD soit un parallélogramme (c'est-à-dire AB = DC).
 
 ### Niveau 3 : Problème d'optimisation d'un abonnement de téléphonie
@@ -162,27 +162,27 @@ Soit x le nombre de minutes de communication dans le mois.
 ### Niveau 1
 1. 
    a. f(2) = -4(2) = **-8** ; f(-3) = -4(-3) = **12** ; f(0) = **0**.  
-   b. g(4) = 3(4) - 5 = 12 - 5 = **7** ; g(-1) = 3(-1) - 5 = **-8** ; g(1/3) = 3(1/3) - 5 = 1 - 5 = **-4**.  
+   b. g(4) = 3(4) - 5 = 12 - 5 = **7** ; g(-1) = 3(-1) - 5 = **-8** ; g($\dfrac{1}{3}$) = 3($\dfrac{1}{3}$) - 5 = 1 - 5 = **-4**.  
    c. f(x) = -12 => -4x = -12 => x = -12 / (-4) = **3**.  
    d. g(x) = 16 => 3x - 5 = 16 => 3x = 21 => x = **7**.
 2. 
    a. w = (2 + (-4) ; -5 + 3) = **w(-2 ; -2)**.  
    b. 3 u(6 ; -15) et -2 v(8 ; -6) => t(6 + 8 ; -15 - 6) = **t(14 ; -21)**.  
-   c. ||u|| = √[2² + (-5)²] = √(4 + 25) = **√29 unités**.
+   c. ||u|| = $\sqrt{2^{2} + (-5)^{2}}$ = $\sqrt{4 + 25}$ = **$\sqrt{29}$ unités**.
 
 ### Niveau 2
 1. 
-   a. (d1) passe par (0 ; 0) et par (1 ; 2).  
-   b. (d2) passe par (0 ; 3) et par (3 ; 0).  
+   a. ($d_1$) passe par (0 ; 0) et par (1 ; 2).  
+   b. ($d_2$) passe par (0 ; 3) et par (3 ; 0).  
    c. Graphiquement, l'intersection est au point **K(1 ; 2)**.  
    d. Calcul : 2x = -x + 3 => 3x = 3 => x = 1.  
       Puis y = 2(1) = 2. On retrouve bien K(1 ; 2).
 2. 
    a. AB(4 - (-2) ; 3 - 1) = **AB(6 ; 2)**. AC(1 - (-2) ; -2 - 1) = **AC(3 ; -3)**.  
    b. ABCD est un parallélogramme équivaut à AB = DC.  
-      Soit D(xD ; yD). Le vecteur DC a pour coordonnées (xC - xD ; yC - yD) = (1 - xD ; -2 - yD).  
-      1 - xD = 6 => xD = 1 - 6 = -5.  
-      -2 - yD = 2 => yD = -2 - 2 = -4.  
+      Soit D($x_D$ ; $y_D$). Le vecteur $\overrightarrow{DC}$ a pour coordonnées ($x_C$ - $x_D$ ; $y_C$ - $y_D$) = (1 - $x_D$ ; -2 - $y_D$).  
+      1 - $x_D$ = 6 => $x_D$ = 1 - 6 = -5.  
+      -2 - $y_D$ = 2 => $y_D$ = -2 - 2 = -4.  
       Le point D a pour coordonnées **D(-5 ; -4)**.
 
 ### Niveau 3
@@ -192,7 +192,7 @@ Soit x le nombre de minutes de communication dans le mois.
    - Pour 30 min : fA(30) = 60 × 30 = 1 800 FCFA. fB(30) = 30(30) + 1 800 = 900 + 1 800 = 2 700 FCFA. (Formule A plus avantageuse).
    - Pour 90 min : fA(90) = 60 × 90 = 5 400 FCFA. fB(90) = 30(90) + 1 800 = 2 700 + 1 800 = 4 500 FCFA. (Formule B plus avantageuse).
 4. Tracé des droites : (dA) passe par (0 ; 0) et (30 ; 1800). (dB) passe par (0 ; 1800) et (60 ; 3600).
-5. Égalité : 60x = 30x + 1 800 => 30x = 1 800 => x = 1 800 / 30 = **60 minutes**.  
+5. Égalité : 60x = 30x + 1 800 => 30x = 1 800 => x = 1 $\dfrac{800}{30}$ = **60 minutes**.  
    - Pour moins de 60 minutes : la formule A est la plus économique.  
    - Pour plus de 60 minutes : la formule B est la plus économique.  
    Pour un utilisateur consommant 80 minutes par mois, il faut lui conseiller la **Formule B** (coût B = 30×80 + 1 800 = 4 200 FCFA vs coût A = 60×80 = 4 800 FCFA, soit une économie de 600 FCFA).
@@ -220,7 +220,7 @@ B. 3
 C. 10  
 D. -3  
 *Réponse correcte :* B  
-*Explication :* On résout 5x = 15 => x = 15 / 5 = 3.
+*Explication :* On résout 5x = 15 => x = $\dfrac{15}{5}$ = 3.
 
 **Question 3 :** Quelle est la représentation graphique d'une fonction linéaire ?  
 A. Une parabole  
@@ -246,13 +246,13 @@ D. (6 ; -2)
 *Réponse correcte :* A  
 *Explication :* (u + v) = (2 + 4 ; 3 + (-1)) = (6 ; 2).
 
-**Question 6 :** Quelle est la norme du vecteur u(6 ; 8) ?  
+**Question 6 :** Quelle est la norme du vecteur $\vec{u}$(6 ; 8) ?  
 A. 14  
 B. 10  
 C. 48  
-D. √28  
+D. $\sqrt{28}$  
 *Réponse correcte :* B  
-*Explication :* ||u|| = √(6² + 8²) = √(36 + 64) = √100 = 10.
+*Explication :* ||u|| = $\sqrt{6^{2} + 8^{2}}$ = $\sqrt{36 + 64}$ = $\sqrt{100}$ = 10.
 
 **Question 7 :** Quelle fonction modélise une situation de proportionnalité ?  
 A. f(x) = 3x + 2  
@@ -264,11 +264,11 @@ D. f(x) = 5
 
 **Question 8 :** Si f(x) = 4x - 6, quelle est la valeur de x telle que f(x) = 0 ?  
 A. -1,5  
-B. 1,5 (soit 3/2)  
+B. 1,5 (soit $\dfrac{3}{2}$)  
 C. 6  
 D. 24  
 *Réponse correcte :* B  
-*Explication :* 4x - 6 = 0 => 4x = 6 => x = 6/4 = 3/2 = 1,5.
+*Explication :* 4x - 6 = 0 => 4x = 6 => x = $\dfrac{6}{4}$ = $\dfrac{3}{2}$ = 1,5.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

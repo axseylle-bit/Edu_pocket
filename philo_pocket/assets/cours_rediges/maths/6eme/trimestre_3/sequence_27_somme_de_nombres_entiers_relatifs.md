@@ -20,7 +20,7 @@
   - Matériel de tableau : jetons bicolores (jetons bleus pour les gains positifs (+), jetons rouges pour les dettes négatives (-)), droite graduée de sol ou de tableau.
   - Matériel individuel élève : ardoise, règle graduée pour les déplacements fléchés, jetons ou carrés de papier bicolores.
 * **Prérequis exigés :**
-  - Notion de nombre relatif, signe (+ ou -) et distance à zéro (Semaine 29 / Séquence 25).
+  - Notion de nombre relatif, signe (+ ou -) et distance à zéro (Semaine $\dfrac{29}{S}$équence 25).
   - Repérage et abscisse sur la droite graduée (Semaine 29).
   - Nombres opposés (Semaine 29).
 

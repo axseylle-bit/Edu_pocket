@@ -19,7 +19,7 @@
 1. **Résolution de problèmes par équation :** Suivre la démarche rigoureuse en 4 étapes pour traduire des situations concrètes.
 2. **Médianes et centre de gravité :** Exploiter la propriété de position de G aux deux tiers d'une médiane pour calculer des segments ou déterminer des équilibres mécaniques.
 3. **Statistiques et représentations :** Calculer des fréquences décimales et pourcentages, et construire un diagramme circulaire d'angles proportionnels.
-4. **Proportionnalité et vitesse :** Résoudre des problèmes de pourcentages d'évolution, d'échelles cartographiques et de cinématique (v = d / t).
+4. **Proportionnalité et vitesse :** Résoudre des problèmes de pourcentages d'évolution, d'échelles cartographiques et de cinématique (v = $\dfrac{d}{t}$).
 5. **Agrandissements, réductions et cylindre droit :** Maîtriser l'action des puissances de k (k pour les longueurs, k² pour les aires, k³ pour les volumes) et calculer l'aire latérale et le volume d'un cylindre (V = π × R² × h).
 6. **Repérage dans le plan cartésien :** Lire et placer des coordonnées relatives (x ; y) dans les 4 quadrants, calculer les coordonnées du milieu d'un segment et reconnaître un parallélogramme.
 
@@ -53,8 +53,8 @@
 - **Erreur type :** Confondre 1,4 heure avec 1 heure et 40 minutes (FAUX).  
   0,4 h = 0,4 × 60 min = 24 min. Donc 1,4 h = 1h 24 min.
 - **Exercice flash 2 :** Une voiture met 1h 15 min pour parcourir 100 km. Quelle est sa vitesse moyenne ?  
-  *Solution flash :* 1h 15 min = 1 + 15/60 = 1,25 h.  
-  v = 100 / 1,25 = **80 km/h**.
+  *Solution flash :* 1h 15 min = 1 + $\dfrac{15}{60}$ = 1,25 h.  
+  v = $\dfrac{100}{1}$,25 = **80 km/h**.
 
 ---
 
@@ -62,7 +62,7 @@
 - **Erreur type :** Soustraire les coordonnées au lieu de les additionner dans la formule du milieu.  
   Formule correcte : x_I = (x_A + x_B) / 2 et y_I = (y_A + y_B) / 2.
 - **Exercice flash 3 :** A(-4 ; 7) et B(2 ; -3). Coordonnées de I milieu de [AB] ?  
-  *Solution flash :* x_I = (-4 + 2) / 2 = -2 / 2 = **-1** ; y_I = (7 + (-3)) / 2 = 4 / 2 = **2** => **I(-1 ; 2)**.
+  *Solution flash :* x_I = (-4 + 2) / 2 = -$\dfrac{2}{2}$ = **-1** ; y_I = (7 + (-3)) / 2 = $\dfrac{4}{2}$ = **2** => **I(-1 ; 2)**.
 
 ---
 
@@ -117,7 +117,7 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
 ### 🔑 Barème officiel IPN et Corrigé de l'Épreuve Trimestrielle (Sur 20 points)
 
 ### Grille d'évaluation par compétences IPN
-- **C1 : Pertinence du modèle mathématique** (6 pts) : Choix correct des formules de cylindre, de cinématique (v = d/t), de coordonnées de milieu et d'équations.
+- **C1 : Pertinence du modèle mathématique** (6 pts) : Choix correct des formules de cylindre, de cinématique (v = $\dfrac{d}{t}$), de coordonnées de milieu et d'équations.
 - **C2 : Exactitude des calculs et conversions** (8 pts) : Calculs d'aires, volumes, durées décimales, pourcentages et coordonnées.
 - **C3 : Rigueur du raisonnement et justification** (4 pts) : Propriétés géométriques explicites (parallélogramme par les milieux, interprétation physique).
 - **C4 : Présentation générale** (2 pts) : Clarté rédactionnelle, respect des unités.
@@ -132,21 +132,21 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
 2. Volume d'une cuve = π × R² × h = π × 2² × 5 = π × 4 × 5 = **20π m³** (valeur exacte). *(1 pt)*  
    Valeur approchée : 20 × 3,14159... ≈ 62,83 m³ = **62 830 litres** (soit 63 000 L au millier près). *(1 pt)*
 3. Capacité totale des 2 cuves = 2 × 62 830 = 125 660 litres.  
-   Autonomie = 125 660 / 4 000 ≈ 31,4 jours.  
+   Autonomie = 125 $\dfrac{660}{4}$ 000 ≈ 31,4 jours.  
    Les cuves assurent **31 jours complets** de production. *(1,5 pt)*
 
 #### Partie B : Transport et vitesse (5 points)
 1. Durée = 10h00 - 6h30 = **3 heures et 30 minutes**. (0,75 pt)  
-   En heures décimales : 3h 30 min = 3 + 30/60 = **3,5 heures**. (0,75 pt)
-2. v = d / t = 210 / 3,5 = **60 km/h**. (1,5 pt)
+   En heures décimales : 3h 30 min = 3 + $\dfrac{30}{60}$ = **3,5 heures**. (0,75 pt)
+2. v = $\dfrac{d}{t}$ = $\dfrac{210}{3}$,5 = **60 km/h**. (1,5 pt)
 3. 60 km/h < 70 km/h : le chauffeur a parfaitement **respecté la vitesse maximale autorisée**. (1 pt)
 4. En m/s : 60 / 3,6 ≈ **16,7 m/s**. (1 pt)
 
 #### Partie C : Repérage et parallélogramme (5 points)
 1. Tracé du repère et placement des points O, S, P, A (1 pt).
 2. Coordonnées du milieu K de [SP] :  
-   x_K = (4 + 8) / 2 = 12 / 2 = **6**  
-   y_K = (6 + 2) / 2 = 8 / 2 = **4**  
+   x_K = (4 + 8) / 2 = $\dfrac{12}{2}$ = **6**  
+   y_K = (6 + 2) / 2 = $\dfrac{8}{2}$ = **4**  
    Donc **K(6 ; 4)**. (1,5 pt)
 3. OSVP est un parallélogramme, donc ses diagonales [OP] et [SV] ont le même milieu commun.  
    Milieu de [OP] : ((0+8)/2 ; (0+2)/2) = (4 ; 1).  
@@ -157,15 +157,15 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
 
 #### Partie D : Statistiques et équation (5 points)
 1. a) Tableau statistique (Effectif total N = 500) : (1,5 pt)
-   - Choix 1 : Effectif = 250 ; Fréquence = 250/500 = **0,50** ; Pourcentage = **50 %**.  
-   - Choix 2 : Effectif = 150 ; Fréquence = 150/500 = **0,30** ; Pourcentage = **30 %**.  
-   - Choix 3 : Effectif = 100 ; Fréquence = 100/500 = **0,20** ; Pourcentage = **20 %**.  
+   - Choix 1 : Effectif = 250 ; Fréquence = $\dfrac{250}{500}$ = **0,50** ; Pourcentage = **50 %**.  
+   - Choix 2 : Effectif = 150 ; Fréquence = $\dfrac{150}{500}$ = **0,30** ; Pourcentage = **30 %**.  
+   - Choix 3 : Effectif = 100 ; Fréquence = $\dfrac{100}{500}$ = **0,20** ; Pourcentage = **20 %**.  
    b) Angle pour Choix 2 : 0,30 × 360° = **108°**. (1 pt)
 2. Équation d'entretien :  
    12 000x + 80 000 = 200 000  
    12 000x = 200 000 - 80 000  
    12 000x = 120 000  
-   x = 120 000 / 12 000 = **10 heures**.  
+   x = 120 $\dfrac{000}{12}$ 000 = **10 heures**.  
    L'artisan a travaillé pendant exactement **10 heures**. (2,5 pts)
 
 ---
@@ -220,7 +220,7 @@ Combien vaut 2 heures et 45 minutes en heures décimales ?
 - C) 2,3 h
 - D) 2,5 h
 *Réponse correcte :* **B**  
-*Explication :* 45 min = 45 / 60 h = 0,75 h. Donc 2h 45 min = 2,75 heures.
+*Explication :* 45 min = $\dfrac{45}{60}$ h = 0,75 h. Donc 2h 45 min = 2,75 heures.
 
 ### Question 4
 Quelle est la vitesse en km/h d'un véhicule roulant à 20 m/s ?
@@ -256,7 +256,7 @@ Dans un diagramme circulaire représentant 100 individus, quel angle correspond 
 - C) 90°
 - D) 180°
 *Réponse correcte :* **C**  
-*Explication :* 25 / 100 = 0,25 (un quart). Angle = 0,25 × 360° = 90°.
+*Explication :* $\dfrac{25}{100}$ = 0,25 (un quart). Angle = 0,25 × 360° = 90°.
 
 ### Question 8
 Quelle est la solution de l'équation 4x - 15 = 25 ?
@@ -265,7 +265,7 @@ Quelle est la solution de l'équation 4x - 15 = 25 ?
 - C) 2,5
 - D) 40
 *Réponse correcte :* **B**  
-*Explication :* 4x = 25 + 15 = 40 => x = 40 / 4 = 10.
+*Explication :* 4x = 25 + 15 = 40 => x = $\dfrac{40}{4}$ = 10.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

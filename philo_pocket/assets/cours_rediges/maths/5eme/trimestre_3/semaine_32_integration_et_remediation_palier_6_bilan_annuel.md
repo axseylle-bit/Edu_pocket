@@ -118,7 +118,7 @@ Le gaz naturel liquéfié est stocké dans une cuve géante en forme de prisme d
 
 #### Étape 3 : Logistique maritime et Navires ravitailleurs (Vitesse & Échelle)
 1. **Étude sur la carte de navigation :**  
-   Le capitaine utilise une carte marine côtière à l'échelle **1 / 250 000**.  
+   Le capitaine utilise une carte marine côtière à l'échelle **$\dfrac{1}{250}$ 000**.  
    Sur la carte, la distance entre le quai de Port-Gentil et la plateforme pétrolière en mer mesure **18 cm**.  
    Quelle est la distance réelle en kilomètres séparant le port de la plateforme ?  
 2. **Vitesse de la vedette rapide :**  
@@ -167,26 +167,26 @@ Un terrain en forme de trapèze a une grande base de 45 m, une petite base de 25
 #### Étape 1 : Le Bassin de Décantation (5 points)
 1. C'est un trapèze isocèle, donc il possède **1 axe de symétrie** : la médiatrice commune de ses deux bases [AB] et [CD]. (1 pt)  
 2. Périmètre = B + b + 2 × côté = 50 + 30 + 22,4 + 22,4 = **124,8 mètres**. (1,5 pt)  
-3. Aire = ((B + b) × h) / 2 = ((50 + 30) × 20) / 2 = (80 × 20) / 2 = 1 600 / 2 = **800 m²**. (2,5 pts)  
+3. Aire = ((B + b) × h) / 2 = ((50 + 30) × 20) / 2 = (80 × 20) / 2 = 1 $\dfrac{600}{2}$ = **800 m²**. (2,5 pts)  
 
 #### Étape 2 : Le Réservoir de Gaz (5 points)
 1. Volume : V = B × h = 45 × 16 = **720 m³**. (1,5 pt)  
 2. Capacité en Litres : 720 m³ = 720 × 1 000 = **720 000 Litres**. (1 pt)  
-3. Temps de vidange : t = V / Débit = 720 ÷ 120 = **6 heures** pile. (2,5 pts)  
+3. Temps de vidange : t = $\dfrac{V}{D}$ébit = 720 ÷ 120 = **6 heures** pile. (2,5 pts)  
 
 #### Étape 3 : Logistique maritime (5 points)
-1. Échelle 1 / 250 000 : 1 cm représente 250 000 cm = 2,5 km.  
+1. Échelle $\dfrac{1}{250}$ 000 : 1 cm représente 250 000 cm = 2,5 km.  
    Distance réelle = 18 × 2,5 = **45 kilomètres**. (2 pts)  
 2. a) Durée de 07h45 à 09h15 : **1 heure et 30 minutes**.  
-      En heures décimales : 1 h 30 min = 1 + 30/60 = **1,5 heure**. (1,5 pt)  
-   b) Vitesse moyenne : v = d / t = 45 ÷ 1,5 = **30 km/h**. (1,5 pt)  
+      En heures décimales : 1 h 30 min = 1 + $\dfrac{30}{60}$ = **1,5 heure**. (1,5 pt)  
+   b) Vitesse moyenne : v = $\dfrac{d}{t}$ = 45 ÷ 1,5 = **30 km/h**. (1,5 pt)  
 
 #### Étape 4 : Budget et Équations (5 points)
 1. a) Équation : 11 300 000 + 120 000 × x = 18 500 000. (1 pt)  
    b) 120 000 × x = 18 500 000 - 11 300 000  
       120 000 × x = 7 200 000  
       x = 7 200 000 ÷ 120 000 = **60 pièces de rechange**. (2 pts)  
-2. Remise : 2 500 000 × 8 / 100 = **200 000 FCFA**.  
+2. Remise : 2 500 000 × $\dfrac{8}{100}$ = **200 000 FCFA**.  
    Prix net payé : 2 500 000 - 200 000 = **2 300 000 FCFA**. (2 pts)  
 
 ---
@@ -249,12 +249,12 @@ Une durée de 3 heures et 45 minutes est égale en heures décimales à :
 - C) 3,5 h  
 - D) 3,25 h  
 > **Réponse : B**  
-> *Explication :* 45 min = 45/60 h = 0,75 h, d'où 3,75 h.
+> *Explication :* 45 min = $\dfrac{45}{60}$ h = 0,75 h, d'où 3,75 h.
 
 ---
 
 ### Question 6
-Sur une carte à l'échelle 1 / 500 000, quelle distance réelle représente un segment de 4 cm ?  
+Sur une carte à l'échelle $\dfrac{1}{500}$ 000, quelle distance réelle représente un segment de 4 cm ?  
 - A) 20 km  
 - B) 2 km  
 - C) 200 km  

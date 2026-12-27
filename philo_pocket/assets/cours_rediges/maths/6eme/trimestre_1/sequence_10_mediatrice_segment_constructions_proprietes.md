@@ -430,7 +430,7 @@ Si A et B sont deux points situés sur un cercle de centre O, alors :
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Conversion correcte de l'échelle (16 km \rightarrow 8 cm).<br>- Tracé soigné de la médiatrice au compas.<br>- Application rigoureuse de la propriété : R ∈ Médiatrice ⇒ RA = RB. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Déduction exacte de la distance RB = 10 km.<br>- Identification juste de la nature du triangle : triangle isocèle en R. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Soin des tracés géométriques et traits de compas visibles.<br>- Clarté de la rédaction et présence des unités de mesure (km, cm). | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
 
 
 ## Solutions détaillées des Travaux Dirigés

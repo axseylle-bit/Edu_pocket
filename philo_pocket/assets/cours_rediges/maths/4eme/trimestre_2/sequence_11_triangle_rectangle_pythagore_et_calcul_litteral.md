@@ -71,7 +71,7 @@ Soit un triangle ABC **rectangle en A**.
   BC² = AB² + AC²
 - **3. Calculs :**  
   BC² = 6² + 8² = 36 + 64 = 100  
-  BC = √100 = **10 cm**.
+  BC = $\sqrt{100}$ = **10 cm**.
 
 #### D. Cas 2 : Calculer la longueur d'un côté de l'angle droit
 *Exemple guidé :* Soit MNP un triangle rectangle en M tel que l'hypoténuse NP = 13 cm et MN = 5 cm. Calculer MP.
@@ -80,7 +80,7 @@ Soit un triangle ABC **rectangle en A**.
   On isole le côté cherché : **MP² = NP² - MN²**
 - **3. Calculs :**  
   MP² = 13² - 5² = 169 - 25 = 144  
-  MP = √144 = **12 cm**.
+  MP = $\sqrt{144}$ = **12 cm**.
 
 ---
 
@@ -88,10 +88,10 @@ Soit un triangle ABC **rectangle en A**.
 
 > 💡 **Astuce PhiloPocket : Comment ne jamais se tromper de signe ?**
 > - Tu cherches l'**HYPOTÉNUSE** (le plus grand côté) ? Tu fais une **ADDITION** : BC² = AB² + AC².
-> - Tu cherches un **CÔTÉ DE L'ANGLE DROIT** ? Tu fais une **SOUSTRACTION** (le grand carré moins le petit) : AB² = BC² - AC².
+> - Tu cherches un **$\widehat{COT}$É DE L'ANGLE DROIT** ? Tu fais une **SOUSTRACTION** (le grand carré moins le petit) : AB² = BC² - AC².
 > 
 > ⚠️ **Piège classique : Ne pas oublier la racine carrée finale !**
-> Trouver BC² = 100 ne signifie pas que le côté mesure 100 cm ! Il faut impérativement extraire la racine carrée : BC = √100 = 10 cm.
+> Trouver BC² = 100 ne signifie pas que le côté mesure 100 cm ! Il faut impérativement extraire la racine carrée : BC = $\sqrt{100}$ = 10 cm.
 
 ---
 
@@ -156,7 +156,7 @@ Développer et réduire au maximum les expressions suivantes :
 ### Niveau 2 : Entraînement et consolidation (Analyse et justification)
 
 **Exercice 3 : Problème géométrique avec racine carrée approchée**
-Un poteau électrique vertical [AB] de 8 mètres de haut est maintenu par un câble d'acier rectiligne [BC] fixé au sol au point C. Le point d'ancrage C est situé à 6 mètres du pied du poteau A (le sol est horizontal, donc l'angle BAC est droit).
+Un poteau électrique vertical [AB] de 8 mètres de haut est maintenu par un câble d'acier rectiligne [BC] fixé au sol au point C. Le point d'ancrage C est situé à 6 mètres du pied du poteau A (le sol est horizontal, donc l'angle $\widehat{BAC}$ est droit).
 1. Faire un schéma géométrique annoté.
 2. Calculer la longueur exacte du câble [BC].
 3. Un second câble [BD] de renfort est ancré à 10 mètres du pied du poteau (AD = 10 m).
@@ -192,10 +192,10 @@ Le dispositif forme une structure triangulaire rectangle :
 **Exercice 1 :** (2 pts)
 1. Dans le triangle EFG rectangle en E, d'après Pythagore :  
    FG² = EF² + EG² = 9² + 12² = 81 + 144 = 225.  
-   FG = √225 = **15 cm**. (1 pt)
+   FG = $\sqrt{225}$ = **15 cm**. (1 pt)
 2. Dans le triangle RST rectangle en R :  
    RT² = ST² - RS² = 15² - 12² = 225 - 144 = 81.  
-   RT = √81 = **9 cm**. (1 pt)
+   RT = $\sqrt{81}$ = **9 cm**. (1 pt)
 
 **Exercice 2 :** (0,5 pt par expression = 2 pts)
 1. A = x² + 7x + 4x + 28 = **x² + 11x + 28**
@@ -209,9 +209,9 @@ Le dispositif forme une structure triangulaire rectangle :
 **Exercice 3 :** (2,5 pts)
 1. Schéma codé avec angle droit en A (0,5 pt).
 2. Dans le triangle ABC rectangle en A :  
-   BC² = AB² + AC² = 8² + 6² = 64 + 36 = 100 => BC = √100 = **10 mètres**. (1 pt)
+   BC² = AB² + AC² = 8² + 6² = 64 + 36 = 100 => BC = $\sqrt{100}$ = **10 mètres**. (1 pt)
 3. a) BD² = AB² + AD² = 8² + 10² = 64 + 100 = **164**. (0,5 pt)  
-   b) BD = √164 ≈ **12,81 mètres**. (0,5 pt)
+   b) BD = $\sqrt{164}$ ≈ **12,81 mètres**. (0,5 pt)
 
 **Exercice 4 :** (2,5 pts)
 1. E = (6x² - 8x + 3x - 4) + (x² + 5x - 2x - 10)  
@@ -224,7 +224,7 @@ Le dispositif forme une structure triangulaire rectangle :
 ### Corrigé Niveau 3 (Ponton de Port-Gentil) (3 pts)
 1. Dans le triangle rectangle formé par le quai, le sol et la passerelle :  
    L² = h² + d² => d² = L² - h² = 6,5² - 2,5² = 42,25 - 6,25 = 36.  
-   d = √36 = **6 mètres**. (1 pt)
+   d = $\sqrt{36}$ = **6 mètres**. (1 pt)
 2. a) A(x) = (2x + 3)(x + 1) = 2x² + 2x + 3x + 3 = **2x² + 5x + 3** m². (1 pt)  
    b) Pour x = 2 m : A(2) = 2 × (2)² + 5 × 2 + 3 = 2 × 4 + 10 + 3 = 8 + 10 + 3 = **21 m²**. (0,5 pt)  
    c) Coût total = 21 × 18 000 = **378 000 FCFA**. (0,5 pt)
@@ -299,7 +299,7 @@ Quelle est la racine carrée de 144 ?
 - C) 72
 - D) 24
 *Réponse correcte :* **A**  
-*Explication :* 12 × 12 = 144, donc √144 = 12.
+*Explication :* 12 × 12 = 144, donc $\sqrt{144}$ = 12.
 
 ### Question 8
 Le théorème de Pythagore s'applique dans :

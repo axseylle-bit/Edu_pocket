@@ -98,8 +98,8 @@ Pour tous nombres a, b et c :
 **Propriété 2 :**  
 Si l'on multiplie ou si l'on divise les deux membres d'une inégalité par un même nombre **strictement positif**, **le sens de l'inégalité ne change pas**.  
 Pour tous nombres a, b et pour tout nombre **k > 0** :
-- Si **a < b**, alors **a × k < b × k** et **a / k < b / k**
-- Si **a ≥ b**, alors **a × k ≥ b × k** et **a / k ≥ b / k**
+- Si **a < b**, alors **a × k < b × k** et **$\dfrac{a}{k}$ < $\dfrac{b}{k}$**
+- Si **a ≥ b**, alors **a × k ≥ b × k** et **$\dfrac{a}{k}$ ≥ $\dfrac{b}{k}$**
 
 *Exemple :*  
 On sait que 3 < 7.  
@@ -109,8 +109,8 @@ Multiplions par 4 (qui est positif) : 3 × 4 = 12 et 7 × 4 = 28. On a bien 12 <
 **Propriété 3 (Fondamentale) :**  
 Si l'on multiplie ou si l'on divise les deux membres d'une inégalité par un même nombre **strictement négatif**, **le sens de l'inégalité s'inverse**.  
 Pour tous nombres a, b et pour tout nombre **k < 0** :
-- Si **a < b**, alors **a × k > b × k** et **a / k > b / k**
-- Si **a ≥ b**, alors **a × k ≤ b × k** et **a / k ≤ b / k**
+- Si **a < b**, alors **a × k > b × k** et **$\dfrac{a}{k}$ > $\dfrac{b}{k}$**
+- Si **a ≥ b**, alors **a × k ≤ b × k** et **$\dfrac{a}{k}$ ≤ $\dfrac{b}{k}$**
 
 *Démonstration visuelle sur la droite graduée :*  
 On a 2 < 5.  
@@ -121,7 +121,7 @@ Sur la droite graduée orientée de gauche à droite, -5 est situé à gauche de
 1. Si -3x < 15 :  
    On divise les deux membres par -3 (nombre strictement négatif).  
    x > 15 / (-3)  =>  **x > -5**.
-2. Si -x / 2 ≥ 4 :  
+2. Si -$\dfrac{x}{2}$ ≥ 4 :  
    On multiplie les deux membres par -2 :  
    x ≤ 4 × (-2)  =>  **x ≤ -8**.
 
@@ -147,14 +147,14 @@ Sur la droite graduée orientée de gauche à droite, -5 est situé à gauche de
 3. Sachant que a < b, comparer :  
    a) a + 7 et b + 7  
    b) -5a et -5b  
-   c) a / 3 et b / 3  
+   c) $\dfrac{a}{3}$ et $\dfrac{b}{3}$  
 
 ### Niveau 2 : Entraînement & Consolidation (synthèse)
 4. Résoudre les inégalités suivantes et isoler l'inconnue :  
    a) x + 12 < 5  
    b) 4x ≥ -28  
    c) -5x > 35  
-   d) -x / 3 ≤ 7  
+   d) -$\dfrac{x}{3}$ ≤ 7  
 5. Soit un nombre x tel que 2 ≤ x ≤ 6.  
    Donner un encadrement des expressions suivantes :  
    a) 3x + 1  
@@ -193,11 +193,11 @@ d) -2x > -16 (multiplication par -2 < 0, inversion du sens) (1 pt)
 ### Exercice 3 (3 points)
 a) a + 7 < b + 7 (1 pt)  
 b) -5a > -5b (inversion car -5 < 0) (1 pt)  
-c) a / 3 < b / 3 (conservation car 3 > 0) (1 pt)
+c) $\dfrac{a}{3}$ < $\dfrac{b}{3}$ (conservation car 3 > 0) (1 pt)
 
 ### Exercice 4 (4 points)
 a) x < 5 - 12 => **x < -7** (1 pt)  
-b) x ≥ -28 / 4 => **x ≥ -7** (1 pt)  
+b) x ≥ -$\dfrac{28}{4}$ => **x ≥ -7** (1 pt)  
 c) x < 35 / (-5) => **x < -7** (inversion !) (1 pt)  
 d) x ≥ 7 × (-3) => **x ≥ -21** (inversion !) (1 pt)
 
@@ -262,7 +262,7 @@ D. -16 < -2y < -6
 A. a × c < b × c  
 B. a + c > b + c  
 C. a × c > b × c  
-D. a / c < b / c  
+D. $\dfrac{a}{c}$ < $\dfrac{b}{c}$  
 *Réponse correcte :* C  
 *Explication :* La multiplication par un nombre strictement négatif k ou c inverse le sens de l'inégalité.
 

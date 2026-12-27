@@ -105,7 +105,7 @@ Un triangle est dit **isocèle** lorsqu'il possède au moins deux côtés de mê
 2. **Axe de symétrie :** La médiatrice de la base est l'unique axe de symétrie du triangle isocèle (elle passe par le sommet principal).
 
 #### Exemple de calcul d'angles :
-Soit un triangle ABC isocèle en A tel que l'angle au sommet BÂC = 50°.  
+Soit un triangle ABC isocèle en A tel que l'angle au sommet $\widehat{BAC}$ = 50°.  
 La somme des 3 angles d'un triangle vaut 180°.  
 Les angles à la base B et C sont égaux :  
 Angle B = Angle C = (180° - 50°) ÷ 2 = 130° ÷ 2 = **65°**.
@@ -140,7 +140,7 @@ Dans chaque cas, dire si le triangle est constructible, impossible ou aplati. Ju
 #### Exercice 2
 1. Construire à la règle et au compas un triangle ABC isocèle en A tel que BC = 5 cm et AB = AC = 6,5 cm.
 2. Mesurer à l'aide d'un rapporteur les angles à la base A-B-C et A-C-B. Que constate-t-on ?
-3. Calculer par une soustraction la mesure de l'angle au sommet BÂC.
+3. Calculer par une soustraction la mesure de l'angle au sommet $\widehat{BAC}$.
 
 ---
 
@@ -195,7 +195,7 @@ Sur les relevés topographiques GPS :
 ### Corrigé Exercice 2
 1. Tracé de la base [BC] = 5 cm, puis au compas ouverture de 6,5 cm piquée en B puis en C. Intersection en A.  
 2. Les angles A-B-C et A-C-B mesurent environ **67°** chacun. On constate qu'ils ont la même mesure.  
-3. Somme des angles = 180°. Angle BÂC = 180° - (67° + 67°) = 180° - 134° = **46°**.
+3. Somme des angles = 180°. Angle $\widehat{BAC}$ = 180° - (67° + 67°) = 180° - 134° = **46°**.
 
 ### Corrigé Exercice 3
 1. Le plus grand segment est AB = 7,2 cm.  

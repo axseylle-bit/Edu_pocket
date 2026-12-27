@@ -68,10 +68,10 @@ Pour tout entier naturel n ≥ 1 :
 
 #### B. Exposants entiers négatifs (Les infiniment petits)
 Pour tout entier naturel n ≥ 1 :
-- **10⁻ⁿ = 1 / 10ⁿ = 0,0...01 (avec n zéros au total, en comptant le zéro avant la virgule)**.
-  - 10⁻¹ = 1 / 10 = 0,1 (un zéro, préfixe *déci*)
-  - 10⁻² = 1 / 100 = 0,01 (deux zéros, préfixe *centi*)
-  - 10⁻³ = 1 / 1 000 = 0,001 (trois zéros, préfixe *milli*)
+- **10⁻ⁿ = $\dfrac{1}{10}$ⁿ = 0,0...01 (avec n zéros au total, en comptant le zéro avant la virgule)**.
+  - 10⁻¹ = $\dfrac{1}{10}$ = 0,1 (un zéro, préfixe *déci*)
+  - 10⁻² = $\dfrac{1}{100}$ = 0,01 (deux zéros, préfixe *centi*)
+  - 10⁻³ = $\dfrac{1}{1}$ 000 = 0,001 (trois zéros, préfixe *milli*)
   - 10⁻⁶ = 0,000 001 (six zéros, préfixe *micro*, noté μ)
   - 10⁻⁹ = 0,000 000 001 (neuf zéros, préfixe *nano*)
 
@@ -96,7 +96,7 @@ Pour tous entiers relatifs m et p :
 > 10⁻⁴ = **0,000**1 (4 zéros au total).  
 > 
 > ⚠️ **Piège classique : Ne pas confondre 10⁻³ avec -1 000 !**
-> Une puissance de 10 est TOUJOURS strictement positive : 10⁻³ = +0,001 (ce n'est pas un nombre négatif, c'est une fraction positive 1/1000).
+> Une puissance de 10 est TOUJOURS strictement positive : 10⁻³ = +0,001 (ce n'est pas un nombre négatif, c'est une fraction positive $\dfrac{1}{1000}$).
 
 ---
 
@@ -126,7 +126,7 @@ Soit l'expression : **A = (6 × 10⁵ × 3,5 × 10⁻²) / (1,5 × 10³)**
 - **Étape 1 :** Séparer les nombres décimaux et les puissances de 10 :  
   A = ( (6 × 3,5) / 1,5 ) × ( (10⁵ × 10⁻²) / 10³ )
 - **Étape 2 :** Calculer la partie décimale :  
-  (6 × 3,5) / 1,5 = 21 / 1,5 = **14**.
+  (6 × 3,5) / 1,5 = $\dfrac{21}{1}$,5 = **14**.
 - **Étape 3 :** Simplifier la puissance de 10 :  
   (10⁵⁺⁽⁻²⁾) / 10³ = 10³ / 10³ = 10³⁻³ = 10⁰ = **1**.
 - **Étape 4 :** Ajuster pour avoir l'écriture scientifique :  
@@ -231,8 +231,8 @@ Calculer et donner le résultat sous forme d'écriture scientifique, puis sous f
 5. E = **-8,4 × 10⁶**
 
 **Exercice 4 :** (1 pt par calcul = 2 pts)
-1. F = ( (4 × 1,5) / 2 ) × ( (10⁶ × 10⁻³) / 10² ) = (6 / 2) × (10³ / 10²) = 3 × 10¹ = **3 × 10¹** (forme scientifique) = **30** (forme décimale).
-2. G = ( (3 × 5) / 6 ) × ( (10⁻⁴ × 10⁷) / 10⁻¹ ) = (15 / 6) × (10³ / 10⁻¹) = 2,5 × 10³⁻⁽⁻¹⁾ = **2,5 × 10⁴** (forme scientifique) = **25 000** (forme décimale).
+1. F = ( (4 × 1,5) / 2 ) × ( (10⁶ × 10⁻³) / 10² ) = ($\dfrac{6}{2}$) × (10³ / 10²) = 3 × 10¹ = **3 × 10¹** (forme scientifique) = **30** (forme décimale).
+2. G = ( (3 × 5) / 6 ) × ( (10⁻⁴ × 10⁷) / 10⁻¹ ) = ($\dfrac{15}{6}$) × (10³ / 10⁻¹) = 2,5 × 10³⁻⁽⁻¹⁾ = **2,5 × 10⁴** (forme scientifique) = **25 000** (forme décimale).
 
 ---
 

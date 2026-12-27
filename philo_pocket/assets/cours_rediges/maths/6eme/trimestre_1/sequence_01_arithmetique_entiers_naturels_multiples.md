@@ -91,7 +91,7 @@ Pour lire facilement les grands nombres, on regroupe les chiffres par **tranches
 * Dans le nombre **450 750 FCFA** :   * Le chiffre des unités simples est 0.   * Le chiffre des dizaines simples est 5.   * Le chiffre des centaines simples est 7.   * Le chiffre des dizaines de mille est 5.   * Le chiffre des centaines de mille est 4.   * Mais attention : le **nombre de centaines** est 4 507 (c'est le nombre total de paquets de 100 contenus dans la somme).
 
 > [!IMPORTANT]
-> **Règle d'or de l'IPN pour l'écriture des nombres :**   > Pour écrire un nombre de plus de trois chiffres, on ne met ni point, ni virgule, mais **un espace bien visible** entre chaque groupe de 3 chiffres.   > *On écrit :* **450 750** (et jamais 450.750 ni 450,750).
+> **Règle d'or de l'IPN pour l'écriture des nombres :**   > Pour écrire un nombre de plus de trois chiffres, on ne met ni point, ni virgule, mais **un espace bien visible** entre chaque groupe de 3 chiffres.   > *On écrit :* **450 750** (et jamais $450{,}750$ ni 450,750).
 
 ---
 
@@ -329,7 +329,7 @@ Pour N = 4 825 306 :
 | **C2 : Utilisation correcte des outils** | • Exactitude des calculs : 1 440 ÷ 24 = 60 et 1 440 ÷ 120 = 12.<br>• Calcul exact du coût : 12 × 350 000 = 4 200 000.<br>• Orthographe exacte du montant en lettres (*Quatre millions deux cent mille*). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement logique clair : palettes → camions → coût total.<br>• Phrases de conclusion explicites répondant directement aux questions posées.<br>• Unités mentionnées à chaque étape (palettes, camions, FCFA). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Propreté irréprochable de la copie, clarté des déductions, mise en valeur soignée des résultats finaux. | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
 
 ---
 

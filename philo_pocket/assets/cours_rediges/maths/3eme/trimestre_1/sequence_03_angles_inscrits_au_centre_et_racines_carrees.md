@@ -17,14 +17,14 @@
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'élève de 3ème sera capable de :
 1. **Identifier et distinguer angle inscrit et angle au centre** interceptant le même arc de cercle.
-2. **Appliquer le théorème fondamental de l'angle au centre** : la mesure de l'angle au centre est égale au double de celle de l'angle inscrit qui intercepte le même arc (mes(AÔB) = 2 × mes(AMB)).
+2. **Appliquer le théorème fondamental de l'angle au centre** : la mesure de l'angle au centre est égale au double de celle de l'angle inscrit qui intercepte le même arc (mes($\widehat{AOB}$) = 2 × mes(AMB)).
 3. **Appliquer la propriété des angles inscrits** : deux angles inscrits qui interceptent le même arc de cercle ont la même mesure.
-4. **Définir la racine carrée d'un nombre réel positif a** : le nombre réel positif noté √a dont le carré vaut a (c'est-à-dire (√a)² = a).
+4. **Définir la racine carrée d'un nombre réel positif a** : le nombre réel positif noté $\sqrt{a}$ dont le carré vaut a (c'est-à-dire ($\sqrt{a}$)² = a).
 5. **Connaître par cœur les carrés parfaits de 0 à 15** (0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225) et extraire leurs racines carrées.
 6. **Utiliser les règles opératoires fondamentales des racines carrées** :
-   - √(a × b) = √a × √b (pour a ≥ 0 et b ≥ 0).
-   - √(a / b) = √a / √b (pour a ≥ 0 et b > 0).
-   - Attention : √(a + b) ≠ √a + √b.
+   - $\sqrt{a × b}$ = $\sqrt{a}$ × $\sqrt{b}$ (pour a ≥ 0 et b ≥ 0).
+   - $\sqrt{\dfrac{a}{b}}$ = $\sqrt{a}$ / $\sqrt{b}$ (pour a ≥ 0 et b > 0).
+   - Attention : $\sqrt{a + b}$ ≠ $\sqrt{a}$ + $\sqrt{b}$.
 7. **Résoudre des problèmes d'ingénierie et d'architecture traditionnelle** au Gabon (tracé d'une case ronde cérémonielle à Ndendé, calcul d'armatures métalliques d'un château d'eau à Ntoum).
 
 ---
@@ -34,8 +34,8 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un cadran circulaire d'observation maritime à Port-Gentil et un puzzle de carrés d'aires entières. | Mesure au rapporteur les angles inscrits interceptant un même arc et constate la relation de proportionnalité avec le centre. Cherche le côté d'un carré d'aire 49 cm² et 50 cm². | Cercle gradué, rapporteur, compas, ardoise. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce et démontre les théorèmes des angles inscrits. Formalise la définition de √a et les règles opératoires √(a×b) et √(a/b). | Note les théorèmes géométriques dans le cahier. Mémorise les carrés parfaits de 0 à 15 et applique les règles de simplification de radicaux. | Cahier de cours : théorèmes encadrés, liste des 15 carrés parfaits. |
-| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices géométriques de calculs d'angles et d'exercices algébriques d'écriture sous la forme a√b. | Calcule les mesures d'angles sans instrument de mesure par déduction géométrique. Simplifie des expressions comme √75 = 5√3. | Fiche de TD niveaux 1 et 2. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce et démontre les théorèmes des angles inscrits. Formalise la définition de $\sqrt{a}$ et les règles opératoires $\sqrt{a×b}$ et $\sqrt{\dfrac{a}{b}}$. | Note les théorèmes géométriques dans le cahier. Mémorise les carrés parfaits de 0 à 15 et applique les règles de simplification de radicaux. | Cahier de cours : théorèmes encadrés, liste des 15 carrés parfaits. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices géométriques de calculs d'angles et d'exercices algébriques d'écriture sous la forme a$\sqrt{b}$. | Calcule les mesures d'angles sans instrument de mesure par déduction géométrique. Simplifie des expressions comme $\sqrt{75}$ = 5$\sqrt{3}$. | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un belvédère circulaire à Lambaréné et le mini-quiz PhiloPocket. | Mobilise angles au centre et calculs de radicaux pour déterminer la portée des poutres. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
@@ -51,11 +51,11 @@
 Au port de **Port-Gentil** (Cap Lopez), la capitainerie installe un phare d'alignement maritime.
 Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et M sont situées sur le cercle de surveillance.
 - L'arc de cercle intercepté par les navigateurs est l'arc AB.
-- Un navire situé au point M mesure au sextant l'angle AMB = 38°.
-- L'officier de quart au centre de contrôle O observe les deux balises A et B et doit régler son faisceau radar sur l'angle AÔB.
-1. Quel type d'angle représente l'angle AMB pour le cercle ? Quel type d'angle représente l'angle AÔB ?
-2. Quelle doit être la mesure exacte de l'angle radar AÔB ?
-3. Si un second navire N mouille sur le même arc de cercle de surveillance, quelle mesure de l'angle ANB l'équipage observera-t-il au sextant ?
+- Un navire situé au point M mesure au sextant l'angle $\widehat{AMB}$ = 38°.
+- L'officier de quart au centre de contrôle O observe les deux balises A et B et doit régler son faisceau radar sur l'angle $\widehat{AOB}$.
+1. Quel type d'angle représente l'angle $\widehat{AMB}$ pour le cercle ? Quel type d'angle représente l'angle $\widehat{AOB}$ ?
+2. Quelle doit être la mesure exacte de l'angle radar $\widehat{AOB}$ ?
+3. Si un second navire N mouille sur le même arc de cercle de surveillance, quelle mesure de l'angle $\widehat{ANB}$ l'équipage observera-t-il au sextant ?
 
 ---
 
@@ -63,13 +63,13 @@ Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et 
 
 #### A. Définitions géométriques
 - **Cercle et arc de cercle :** Soit (C) un cercle de centre O. Deux points A et B de ce cercle délimitent deux portions appelées **arcs de cercle**, notées arc(AB).
-- **Angle au centre :** Un angle au centre est un angle dont le **sommet est le centre O** du cercle. Ses côtés coupent le cercle en deux points A et B. L'angle AÔB intercepte l'arc AB.
-- **Angle inscrit :** Un angle inscrit dans un cercle est un angle dont le **sommet appartient au cercle** et dont les deux côtés coupent le cercle en deux points distincts du sommet. Si M est un point du cercle distinct de A et B, l'angle AMB est un angle inscrit qui intercepte l'arc AB.
+- **Angle au centre :** Un angle au centre est un angle dont le **sommet est le centre O** du cercle. Ses côtés coupent le cercle en deux points A et B. L'angle $\widehat{AOB}$ intercepte l'arc AB.
+- **Angle inscrit :** Un angle inscrit dans un cercle est un angle dont le **sommet appartient au cercle** et dont les deux côtés coupent le cercle en deux points distincts du sommet. Si M est un point du cercle distinct de A et B, l'angle $\widehat{AMB}$ est un angle inscrit qui intercepte l'arc AB.
 
 #### B. Théorèmes fondamentaux
 * **Théorème 1 (Relation angle au centre et angle inscrit) :**
   Dans un cercle, la mesure d'un angle au centre est égale au **double** de la mesure de tout angle inscrit qui intercepte le **même arc** :
-  **mes(AÔB) = 2 × mes(AMB)**  ou  **mes(AMB) = (1/2) × mes(AÔB)**.
+  **mes($\widehat{AOB}$) = 2 × mes(AMB)**  ou  **mes(AMB) = ($\dfrac{1}{2}$) × mes($\widehat{AOB}$)**.
 
 * **Théorème 2 (Angles inscrits interceptant le même arc) :**
   Deux angles inscrits dans un même cercle qui interceptent le **même arc** ont la **même mesure** :
@@ -77,15 +77,15 @@ Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et 
   **mes(AMB) = mes(ANB)**.
 
 * **Cas particulier du triangle rectangle inscrit :**
-  Si l'arc intercepté est un demi-cercle (le segment [AB] est alors un diamètre du cercle), l'angle au centre AÔB est un angle plat (180°).
+  Si l'arc intercepté est un demi-cercle (le segment [AB] est alors un diamètre du cercle), l'angle au centre $\widehat{AOB}$ est un angle plat (180°).
   Tout angle inscrit AMB interceptant ce diamètre mesure donc 180° / 2 = 90°.
   *Propriété :* Si un triangle est inscrit dans un cercle ayant pour diamètre l'un de ses côtés, alors ce triangle est rectangle.
 
 ---
 
 ### 3. Exemples d'application guidés
-* **Exemple 1 :** Soit un cercle de centre O. On donne un angle inscrit mes(AMB) = 43°. L'angle au centre associé est mes(AÔB) = 2 × 43° = 86°.
-* **Exemple 2 :** Dans le même cercle, si un autre angle au centre mesure mes(CÔD) = 110°, tout angle inscrit CPD interceptant le même arc CD mesure 110° / 2 = 55°.
+* **Exemple 1 :** Soit un cercle de centre O. On donne un angle inscrit mes(AMB) = 43°. L'angle au centre associé est mes($\widehat{AOB}$) = 2 × 43° = 86°.
+* **Exemple 2 :** Dans le même cercle, si un autre angle au centre mesure mes($\widehat{COD}$) = 110°, tout angle inscrit CPD interceptant le même arc CD mesure 110° / 2 = 55°.
 
 ---
 
@@ -97,45 +97,45 @@ Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et 
 - La parcelle n°2 a une aire de **75 m²**.
 Le géomètre souhaite connaître la longueur exacte des côtés de chaque parcelle pour commander le grillage de clôture.
 1. Quel nombre multiplié par lui-même donne 144 ? Quel est donc le côté exact de la première parcelle ?
-2. Existe-t-il un nombre entier dont le carré soit égal à 75 ? Comment noter et simplifier la longueur exacte du côté de la seconde parcelle sous la forme a√b ?
+2. Existe-t-il un nombre entier dont le carré soit égal à 75 ? Comment noter et simplifier la longueur exacte du côté de la seconde parcelle sous la forme a$\sqrt{b}$ ?
 
 ---
 
 ### 2. Cours magistral et règles opératoires
 
 #### A. Définition de la racine carrée
-* Pour tout nombre réel **positif ou nul a (a ≥ 0)**, la **racine carrée de a**, notée **√a**, est l'unique nombre réel **positif** dont le carré est égal à a :
-  **(√a)² = a**  et  **√a ≥ 0**.
-* **Remarque fondamentale :** Un nombre strictement négatif **n'a pas de racine carrée** dans l'ensemble des réels (par exemple, √(-9) n'existe pas car un carré réel est toujours positif ou nul).
+* Pour tout nombre réel **positif ou nul a (a ≥ 0)**, la **racine carrée de a**, notée **$\sqrt{a}$**, est l'unique nombre réel **positif** dont le carré est égal à a :
+  **($\sqrt{a}$)² = a**  et  **$\sqrt{a}$ ≥ 0**.
+* **Remarque fondamentale :** Un nombre strictement négatif **n'a pas de racine carrée** dans l'ensemble des réels (par exemple, $\sqrt{-9}$ n'existe pas car un carré réel est toujours positif ou nul).
 
 #### B. Table des carrés parfaits usuels (de 0 à 15)
-- 0² = 0  =>  √0 = 0
-- 1² = 1  =>  √1 = 1
-- 2² = 4  =>  √4 = 2
-- 3² = 9  =>  √9 = 3
-- 4² = 16 =>  √16 = 4
-- 5² = 25 =>  √25 = 5
-- 6² = 36 =>  √36 = 6
-- 7² = 49 =>  √49 = 7
-- 8² = 64 =>  √64 = 8
-- 9² = 81 =>  √81 = 9
-- 10² = 100 => √100 = 10
-- 11² = 121 => √121 = 11
-- 12² = 144 => √144 = 12
-- 13² = 169 => √169 = 13
-- 14² = 196 => √196 = 14
-- 15² = 225 => √225 = 15
+- 0² = 0  =>  $\sqrt{0}$ = 0
+- 1² = 1  =>  $\sqrt{1}$ = 1
+- 2² = 4  =>  $\sqrt{4}$ = 2
+- 3² = 9  =>  $\sqrt{9}$ = 3
+- 4² = 16 =>  $\sqrt{16}$ = 4
+- 5² = 25 =>  $\sqrt{25}$ = 5
+- 6² = 36 =>  $\sqrt{36}$ = 6
+- 7² = 49 =>  $\sqrt{49}$ = 7
+- 8² = 64 =>  $\sqrt{64}$ = 8
+- 9² = 81 =>  $\sqrt{81}$ = 9
+- 10² = 100 => $\sqrt{100}$ = 10
+- 11² = 121 => $\sqrt{121}$ = 11
+- 12² = 144 => $\sqrt{144}$ = 12
+- 13² = 169 => $\sqrt{169}$ = 13
+- 14² = 196 => $\sqrt{196}$ = 14
+- 15² = 225 => $\sqrt{225}$ = 15
 
 #### C. Propriétés opératoires des radicaux
 Pour tous nombres réels positifs a et b (avec b > 0 pour le quotient) :
-1. **Produit de radicaux :** **√(a × b) = √a × √b**
-   *Exemple :* √75 = √(25 × 3) = √25 × √3 = 5√3.
-   *Exemple :* √2 × √8 = √(2 × 8) = √16 = 4.
-2. **Quotient de radicaux :** **√(a / b) = √a / √b**
-   *Exemple :* √(36 / 49) = √36 / √49 = 6/7.
+1. **Produit de radicaux :** **$\sqrt{a × b}$ = $\sqrt{a}$ × $\sqrt{b}$**
+   *Exemple :* $\sqrt{75}$ = $\sqrt{25 × 3}$ = $\sqrt{25}$ × $\sqrt{3}$ = 5$\sqrt{3}$.
+   *Exemple :* $\sqrt{2}$ × $\sqrt{8}$ = $\sqrt{2 × 8}$ = $\sqrt{16}$ = 4.
+2. **Quotient de radicaux :** **$\sqrt{\dfrac{a}{b}}$ = $\sqrt{a}$ / $\sqrt{b}$**
+   *Exemple :* $\sqrt{\dfrac{36}{49}}$ = $\sqrt{36}$ / $\sqrt{49}$ = $\dfrac{6}{7}$.
 3. **ATTENTION : Somme de radicaux :**
-   En général, **√(a + b) ≠ √a + √b**.
-   *Preuve :* √(9 + 16) = √25 = 5, alors que √9 + √16 = 3 + 4 = 7. Comme 5 ≠ 7, la racine d'une somme n'est pas la somme des racines !
+   En général, **$\sqrt{a + b}$ ≠ $\sqrt{a}$ + $\sqrt{b}$**.
+   *Preuve :* $\sqrt{9 + 16}$ = $\sqrt{25}$ = 5, alors que $\sqrt{9}$ + $\sqrt{16}$ = 3 + 4 = 7. Comme 5 ≠ 7, la racine d'une somme n'est pas la somme des racines !
 
 ---
 
@@ -147,27 +147,27 @@ Pour tous nombres réels positifs a et b (avec b > 0 pour le quotient) :
 ### 📝 Fiche de travaux dirigés (TD)
 
 ### Niveau 1 : Restitution et automatismes
-1. Un angle au centre AÔB mesure 76°. Quelle est la mesure de l'angle inscrit AMB interceptant le même arc ?
-2. Calculer mentalement : √81 ; √121 ; √169 ; √(100 / 25) ; (√17)².
-3. Simplifier sous la forme a√b où a et b sont des entiers et b le plus petit possible : √18 ; √50 ; √48 ; √98.
+1. Un angle au centre $\widehat{AOB}$ mesure 76°. Quelle est la mesure de l'angle inscrit AMB interceptant le même arc ?
+2. Calculer mentalement : $\sqrt{81}$ ; $\sqrt{121}$ ; $\sqrt{169}$ ; $\sqrt{\dfrac{100}{25}}$ ; ($\sqrt{17}$)².
+3. Simplifier sous la forme a$\sqrt{b}$ où a et b sont des entiers et b le plus petit possible : $\sqrt{18}$ ; $\sqrt{50}$ ; $\sqrt{48}$ ; $\sqrt{98}$.
 
 ### Niveau 2 : Application et déductions
-1. Dans un cercle de centre O, les points A, B, C et D sont placés dans cet ordre. On sait que mes(BÂC) = 35° et mes(CÔD) = 80°.
-   a. Calculer la mesure de l'angle BDC.
+1. Dans un cercle de centre O, les points A, B, C et D sont placés dans cet ordre. On sait que mes($\widehat{BAC}$) = 35° et mes($\widehat{COD}$) = 80°.
+   a. Calculer la mesure de l'angle $\widehat{BDC}$.
    b. Calculer la mesure de l'angle inscrit CAD.
-2. Écrire les expressions suivantes sous la forme a√b avec b entier positif minimal :
-   A = 3√12 + 2√27 - √75
-   B = √20 × √5 - √32 / √2
-   C = (2√3)² - (3√2)²
+2. Écrire les expressions suivantes sous la forme a$\sqrt{b}$ avec b entier positif minimal :
+   A = 3$\sqrt{12}$ + 2$\sqrt{27}$ - $\sqrt{75}$
+   B = $\sqrt{20}$ × $\sqrt{5}$ - $\sqrt{32}$ / $\sqrt{2}$
+   C = (2$\sqrt{3}$)² - (3$\sqrt{2}$)²
 
 ### Niveau 3 : Situation complexe d'intégration
 Au village de **Ndendé**, un artisan construit une charpente circulaire de rayon R = 6 m.
 Deux poutres relient un point de fixation extérieur M à deux piliers d'appui A et B sur le bord du toit circulaire.
-Le centre de la structure est le point O. Un angle au centre entre les deux piliers mesure AÔB = 120°.
-De plus, la longueur d'une poutre de soutien oblique est donnée par la formule L = √(a² + b²) avec a = 8 m et b = 6 m.
-1. Calculer la mesure de l'angle AMB formé par les deux poutres au point M.
+Le centre de la structure est le point O. Un angle au centre entre les deux piliers mesure $\widehat{AOB}$ = 120°.
+De plus, la longueur d'une poutre de soutien oblique est donnée par la formule L = $\sqrt{a^{2} + b^{2}}$ avec a = 8 m et b = 6 m.
+1. Calculer la mesure de l'angle $\widehat{AMB}$ formé par les deux poutres au point M.
 2. Calculer la valeur exacte de la longueur L de la poutre oblique. Est-ce un nombre entier ? Justifier.
-3. Si un pilier C est placé sur le cercle tel que [AC] soit un diamètre, quelle est la nature du triangle ABC ? Déterminer la mesure de l'angle ABC sachant que l'arc BC mesure 60°.
+3. Si un pilier C est placé sur le cercle tel que [AC] soit un diamètre, quelle est la nature du triangle ABC ? Déterminer la mesure de l'angle $\widehat{ABC}$ sachant que l'arc BC mesure 60°.
 
 ---
 
@@ -175,30 +175,30 @@ De plus, la longueur d'une poutre de soutien oblique est donnée par la formule 
 ## Solutions détaillées des Travaux Dirigés
 
 ### Niveau 1
-1. mes(AMB) = mes(AÔB) / 2 = 76° / 2 = 38°.
-2. √81 = 9 ; √121 = 11 ; √169 = 13 ; √(100 / 25) = √100 / √25 = 10 / 5 = 2 ; (√17)² = 17.
+1. mes(AMB) = mes($\widehat{AOB}$) / 2 = 76° / 2 = 38°.
+2. $\sqrt{81}$ = 9 ; $\sqrt{121}$ = 11 ; $\sqrt{169}$ = 13 ; $\sqrt{\dfrac{100}{25}}$ = $\sqrt{100}$ / $\sqrt{25}$ = $\dfrac{10}{5}$ = 2 ; ($\sqrt{17}$)² = 17.
 3. 
-   - √18 = √(9 × 2) = 3√2.
-   - √50 = √(25 × 2) = 5√2.
-   - √48 = √(16 × 3) = 4√3.
-   - √98 = √(49 × 2) = 7√2.
+   - $\sqrt{18}$ = $\sqrt{9 × 2}$ = 3$\sqrt{2}$.
+   - $\sqrt{50}$ = $\sqrt{25 × 2}$ = 5$\sqrt{2}$.
+   - $\sqrt{48}$ = $\sqrt{16 × 3}$ = 4$\sqrt{3}$.
+   - $\sqrt{98}$ = $\sqrt{49 × 2}$ = 7$\sqrt{2}$.
 
 ### Niveau 2
 1. 
-   a. Les angles BÂC et BDC sont deux angles inscrits interceptant le même arc BC. Donc mes(BDC) = mes(BÂC) = 35°.
-   b. L'angle CÔD est l'angle au centre qui intercepte l'arc CD. L'angle inscrit CAD intercepte aussi l'arc CD. Donc mes(CAD) = mes(CÔD) / 2 = 80° / 2 = 40°.
+   a. Les angles $\widehat{BAC}$ et BDC sont deux angles inscrits interceptant le même arc BC. Donc mes(BDC) = mes($\widehat{BAC}$) = 35°.
+   b. L'angle $\widehat{COD}$ est l'angle au centre qui intercepte l'arc CD. L'angle inscrit CAD intercepte aussi l'arc CD. Donc mes(CAD) = mes($\widehat{COD}$) / 2 = 80° / 2 = 40°.
 2. 
-   - A = 3√(4 × 3) + 2√(9 × 3) - √(25 × 3) = 3(2√3) + 2(3√3) - 5√3 = 6√3 + 6√3 - 5√3 = 7√3.
-   - B = √(20 × 5) - √(32 / 2) = √100 - √16 = 10 - 4 = 6.
-   - C = 2² × (√3)² - 3² × (√2)² = 4 × 3 - 9 × 2 = 12 - 18 = -6.
+   - A = 3$\sqrt{4 × 3}$ + 2$\sqrt{9 × 3}$ - $\sqrt{25 × 3}$ = 3(2$\sqrt{3}$) + 2(3$\sqrt{3}$) - 5$\sqrt{3}$ = 6$\sqrt{3}$ + 6$\sqrt{3}$ - 5$\sqrt{3}$ = 7$\sqrt{3}$.
+   - B = $\sqrt{20 × 5}$ - $\sqrt{\dfrac{32}{2}}$ = $\sqrt{100}$ - $\sqrt{16}$ = 10 - 4 = 6.
+   - C = 2² × ($\sqrt{3}$)² - 3² × ($\sqrt{2}$)² = 4 × 3 - 9 × 2 = 12 - 18 = -6.
 
 ### Niveau 3
-1. L'angle inscrit AMB intercepte le même arc AB que l'angle au centre AÔB.
-   Donc mes(AMB) = (1/2) × mes(AÔB) = 120° / 2 = 60°.
-2. L = √(8² + 6²) = √(64 + 36) = √100 = 10 m.
+1. L'angle inscrit AMB intercepte le même arc AB que l'angle au centre $\widehat{AOB}$.
+   Donc mes(AMB) = ($\dfrac{1}{2}$) × mes($\widehat{AOB}$) = 120° / 2 = 60°.
+2. L = $\sqrt{8^{2} + 6^{2}}$ = $\sqrt{64 + 36}$ = $\sqrt{100}$ = 10 m.
    Oui, L = 10 m est un nombre entier car 100 est le carré parfait de 10.
 3. Comme [AC] est un diamètre du cercle circonscrit au triangle ABC, le triangle ABC est **rectangle en B**.
-   L'angle au centre interceptant l'arc BC mesure 60°. L'angle inscrit BÂC interceptant l'arc BC mesure 60° / 2 = 30°.
+   L'angle au centre interceptant l'arc BC mesure 60°. L'angle inscrit $\widehat{BAC}$ interceptant l'arc BC mesure 60° / 2 = 30°.
    Dans le triangle ABC rectangle en B, la somme des angles aigus vaut 90°, donc mes(ACB) = 90° - 30° = 60°.
 
 ---
@@ -226,29 +226,29 @@ D. L'un est le double de l'autre
 *Réponse correcte :* C  
 *Explication :* D'après le théorème des angles inscrits, deux angles inscrits interceptant le même arc ont la même mesure.
 
-**Question 3 :** Quelle est la valeur de (√19)² ?  
+**Question 3 :** Quelle est la valeur de ($\sqrt{19}$)² ?  
 A. 19  
 B. 361  
-C. √19  
+C. $\sqrt{19}$  
 D. 9,5  
 *Réponse correcte :* A  
-*Explication :* Par définition de la racine carrée d'un nombre positif a, (√a)² = a, donc (√19)² = 19.
+*Explication :* Par définition de la racine carrée d'un nombre positif a, ($\sqrt{a}$)² = a, donc ($\sqrt{19}$)² = 19.
 
-**Question 4 :** Que vaut l'expression √75 simplifiée sous la forme a√b ?  
-A. 3√5  
-B. 25√3  
-C. 5√3  
-D. 15√5  
+**Question 4 :** Que vaut l'expression $\sqrt{75}$ simplifiée sous la forme a$\sqrt{b}$ ?  
+A. 3$\sqrt{5}$  
+B. 25$\sqrt{3}$  
+C. 5$\sqrt{3}$  
+D. 15$\sqrt{5}$  
 *Réponse correcte :* C  
-*Explication :* √75 = √(25 × 3) = √25 × √3 = 5√3.
+*Explication :* $\sqrt{75}$ = $\sqrt{25 × 3}$ = $\sqrt{25}$ × $\sqrt{3}$ = 5$\sqrt{3}$.
 
 **Question 5 :** Quelle égalité est fausse parmi les suivantes ?  
-A. √(16 × 9) = √16 × √9  
-B. √(100 / 4) = √100 / √4  
-C. √(9 + 16) = √9 + √16  
-D. (√7)² = 7  
+A. $\sqrt{16 × 9}$ = $\sqrt{16}$ × $\sqrt{9}$  
+B. $\sqrt{\dfrac{100}{4}}$ = $\sqrt{100}$ / $\sqrt{4}$  
+C. $\sqrt{9 + 16}$ = $\sqrt{9}$ + $\sqrt{16}$  
+D. ($\sqrt{7}$)² = 7  
 *Réponse correcte :* C  
-*Explication :* √(9 + 16) = √25 = 5 alors que √9 + √16 = 3 + 4 = 7. La racine carrée d'une somme n'est pas égale à la somme des racines.
+*Explication :* $\sqrt{9 + 16}$ = $\sqrt{25}$ = 5 alors que $\sqrt{9}$ + $\sqrt{16}$ = 3 + 4 = 7. La racine carrée d'une somme n'est pas égale à la somme des racines.
 
 **Question 6 :** Si un triangle ABC est inscrit dans un cercle ayant pour diamètre son côté [BC], quelle est la nature de ABC ?  
 A. Triangle isocèle en A  
@@ -258,21 +258,21 @@ D. Triangle rectangle en B
 *Réponse correcte :* C  
 *Explication :* Tout triangle inscrit dans un cercle de diamètre l'un de ses côtés est un triangle rectangle dont l'hypoténuse est ce diamètre (l'angle au sommet opposé vaut 90°).
 
-**Question 7 :** Quelle est la forme simplifiée de A = √50 - √18 ?  
-A. √32  
-B. 2√2  
-C. 4√2  
-D. 8√2  
+**Question 7 :** Quelle est la forme simplifiée de A = $\sqrt{50}$ - $\sqrt{18}$ ?  
+A. $\sqrt{32}$  
+B. 2$\sqrt{2}$  
+C. 4$\sqrt{2}$  
+D. 8$\sqrt{2}$  
 *Réponse correcte :* B  
-*Explication :* √50 = 5√2 et √18 = 3√2. Donc A = 5√2 - 3√2 = 2√2.
+*Explication :* $\sqrt{50}$ = 5$\sqrt{2}$ et $\sqrt{18}$ = 3$\sqrt{2}$. Donc A = 5$\sqrt{2}$ - 3$\sqrt{2}$ = 2$\sqrt{2}$.
 
-**Question 8 :** Quelle est la valeur exacte de √(144 / 25) ?  
-A. 12 / 25  
-B. 72 / 5  
-C. 12 / 5  
+**Question 8 :** Quelle est la valeur exacte de $\sqrt{\dfrac{144}{25}}$ ?  
+A. $\dfrac{12}{25}$  
+B. $\dfrac{72}{5}$  
+C. $\dfrac{12}{5}$  
 D. 14,4  
 *Réponse correcte :* C  
-*Explication :* √(144 / 25) = √144 / √25 = 12 / 5.
+*Explication :* $\sqrt{\dfrac{144}{25}}$ = $\sqrt{144}$ / $\sqrt{25}$ = $\dfrac{12}{5}$.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

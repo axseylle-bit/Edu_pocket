@@ -48,8 +48,8 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Makokou**, dans la province de l'Ogooué-Ivindo, un maître artisan sculpte un panneau de bois décoratif triangulaire ABC pour le fronton d'une coopérative artisanale.
 Le triangle ABC est isocèle de sommet principal A, ce qui signifie que **AB = AC**.
-L'artisan a mesuré l'angle au sommet principal : **angle BAC = 50°**.
-Pour tailler les fixations aux coins de la base [BC], il doit impérativement connaître la mesure exacte des angles **angle ABC** et **angle ACB**.
+L'artisan a mesuré l'angle au sommet principal : **angle $\widehat{BAC}$ = 50°**.
+Pour tailler les fixations aux coins de la base [BC], il doit impérativement connaître la mesure exacte des angles **angle $\widehat{ABC}$** et **angle $\widehat{ACB}$**.
 Comment déterminer ces deux angles par le calcul en utilisant les propriétés du triangle isocèle et la somme des angles d'un triangle ?
 
 ---
@@ -65,15 +65,15 @@ Comment déterminer ces deux angles par le calcul en utilisant les propriétés 
 #### B. Propriété des angles à la base
 **Théorème fondamental :**  
 Si un triangle est isocèle, alors ses deux angles à la base ont la **même mesure**.  
-Si ABC est isocèle en A, alors : **angle ABC = angle ACB**.
+Si ABC est isocèle en A, alors : **angle $\widehat{ABC}$ = angle $\widehat{ACB}$**.
 
 *Calcul des angles pour l'artisan de Makokou :*  
 On sait que dans tout triangle, la somme des trois angles vaut 180° :  
-angle BAC + angle ABC + angle ACB = 180°.  
-Comme angle BAC = 50° et angle ABC = angle ACB :  
-50° + 2 × angle ABC = 180°  
-2 × angle ABC = 180° - 50° = 130°  
-**angle ABC = angle ACB = 130° / 2 = 65°**.
+angle $\widehat{BAC}$ + angle $\widehat{ABC}$ + angle $\widehat{ACB}$ = 180°.  
+Comme angle $\widehat{BAC}$ = 50° et angle $\widehat{ABC}$ = angle $\widehat{ACB}$ :  
+50° + 2 × angle $\widehat{ABC}$ = 180°  
+2 × angle $\widehat{ABC}$ = 180° - 50° = 130°  
+**angle $\widehat{ABC}$ = angle $\widehat{ACB}$ = 130° / 2 = 65°**.
 
 #### C. Axe de symétrie et confusion des droites remarquables
 Dans un triangle ABC isocèle en A :
@@ -82,7 +82,7 @@ Dans un triangle ABC isocèle en A :
   1. La **hauteur** issue de A (elle est perpendiculaire à la base [BC]).
   2. La **médiane** issue de A (elle passe par le milieu de [BC]).
   3. La **médiatrice** du segment [BC] (perpendiculaire en son milieu).
-  4. La **bissectrice** de l'angle au sommet principal angle BAC (elle partage l'angle en deux angles de 25°).
+  4. La **bissectrice** de l'angle au sommet principal angle $\widehat{BAC}$ (elle partage l'angle en deux angles de 25°).
 
 ---
 
@@ -116,7 +116,7 @@ Pour chacun des trois sommets :
 Si l'on trace la hauteur [AH] d'un triangle équilatéral ABC de côté c :
 - Le triangle ABH est rectangle en H.
 - Ses angles mesurent **90°, 60° et 30°**.
-- Le côté opposé à l'angle de 30° mesure la moitié de l'hypoténuse : **BH = c / 2**.
+- Le côté opposé à l'angle de 30° mesure la moitié de l'hypoténuse : **BH = $\dfrac{c}{2}$**.
 
 ---
 
@@ -128,10 +128,10 @@ Si l'on trace la hauteur [AH] d'un triangle équilatéral ABC de côté c :
 ### 📝 Fiche de travaux dirigés (TD) – 3 Niveaux progressifs
 
 ### Niveau 1 : Socle & Automatismes (gammes)
-1. Soit un triangle DEF isocèle en D tel que angle EDF = 70°.  
-   Calculer la mesure des angles angle DEF et angle DFE.  
-2. Soit un triangle KLM isocèle en K tel que angle KLM = 35°.  
-   Calculer la mesure de l'angle au sommet principal angle LKM.  
+1. Soit un triangle DEF isocèle en D tel que angle $\widehat{EDF}$ = 70°.  
+   Calculer la mesure des angles angle $\widehat{DEF}$ et angle $\widehat{DFE}$.  
+2. Soit un triangle KLM isocèle en K tel que angle $\widehat{KLM}$ = 35°.  
+   Calculer la mesure de l'angle au sommet principal angle $\widehat{LKM}$.  
 3. On considère un triangle équilatéral RST de côté 6 cm.  
    a) Quelle est la mesure de chacun de ses angles ?  
    b) Combien d'axes de symétrie possède-t-il ? Les nommer géométriquement.  
@@ -168,12 +168,12 @@ d) Pour renforcer la structure, deux montants obliques joignent les milieux M et
 ## Solutions détaillées des Travaux Dirigés
 
 ### Exercice 1 (2 points)
-Somme = 180°. Triangle isocèle en D => angle DEF = angle DFE.  
-angle DEF = (180° - 70°) / 2 = 110° / 2 = **55°**. (2 pts)
+Somme = 180°. Triangle isocèle en D => angle $\widehat{DEF}$ = angle $\widehat{DFE}$.  
+angle $\widehat{DEF}$ = (180° - 70°) / 2 = 110° / 2 = **55°**. (2 pts)
 
 ### Exercice 2 (2 points)
-Isocèle en K => angle KML = angle KLM = 35°.  
-angle LKM = 180° - (35° + 35°) = 180° - 70° = **110°**. (2 pts)
+Isocèle en K => angle $\widehat{KML}$ = angle $\widehat{KLM}$ = 35°.  
+angle $\widehat{LKM}$ = 180° - (35° + 35°) = 180° - 70° = **110°**. (2 pts)
 
 ### Exercice 3 (3 points)
 a) Les 3 angles mesurent chacun **60°**. (1,5 pt)  
@@ -187,21 +187,21 @@ Tracés soignés à la règle et au compas : arcs de cercle de rayon 7 cm pour A
 
 ### Exercice 6 (4 points)
 a) Dans un triangle isocèle en A, la hauteur issue de A est aussi la médiane issue de A, donc elle coupe [BC] en son milieu H.  
-   BH = BC / 2 = 12 / 2 = **6 cm**. (1 pt)  
+   BH = $\dfrac{BC}{2}$ = $\dfrac{12}{2}$ = **6 cm**. (1 pt)  
 b) Par définition d'une hauteur, (AH) est perpendiculaire à (BC), donc ABH est **rectangle en H**. (1 pt)  
 c) D'après Pythagore dans ABH rectangle en H :  
    AB² = AH² + BH² => 10² = AH² + 6²  
    100 = AH² + 36 => AH² = 100 - 36 = 64  
-   AH = √64 = **8 cm**. (1 pt)  
-d) Aire = (base × hauteur) / 2 = (BC × AH) / 2 = (12 × 8) / 2 = 96 / 2 = **48 cm²**. (1 pt)
+   AH = $\sqrt{64}$ = **8 cm**. (1 pt)  
+d) Aire = (base × hauteur) / 2 = (BC × AH) / 2 = (12 × 8) / 2 = $\dfrac{96}{2}$ = **48 cm²**. (1 pt)
 
 ### Exercice 7 (4 points)
 a) ABC étant isocèle en A, la hauteur issue du sommet principal A est confondue avec la médiatrice et la médiane de [BC]. Donc [AH] est perpendiculaire à [BC] en son milieu H. (1 pt)  
-b) BH = BC / 2 = 5,20 / 2 = **2,60 mètres**. (1 pt)  
+b) BH = $\dfrac{BC}{2}$ = 5,$\dfrac{20}{2}$ = **2,60 mètres**. (1 pt)  
 c) Dans ABH rectangle en H, d'après Pythagore :  
    AB² = AH² + BH² => 6,50² = AH² + 2,60²  
    42,25 = AH² + 6,76 => AH² = 42,25 - 6,76 = 35,49  
-   AH = √35,49 ≈ **5,96 mètres** (ou 5,957 m). (1 pt)  
+   AH = $\sqrt{35{,}49}$ ≈ **5,96 mètres** (ou 5,957 m). (1 pt)  
 d) Par symétrie axiale d'axe (AH), le point M milieu de [AB] a pour symétrique le point N milieu de [AC]. Le point H étant sur l'axe de symétrie, la distance HM est égale à la distance HN : HM = HN.  
    Le triangle HMN a deux côtés de même longueur, il est donc **isocèle en H**. (1 pt)
 

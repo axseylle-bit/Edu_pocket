@@ -127,7 +127,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Formule du périmètre P = 2π R appliquée avec π = 3,14.<br>- Calcul rigoureux de l'angle inconnu : 180° - 64° = 116°.<br>- Divisions et multiplications décimales posées sans faute d'alignement ou de retenue. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Tous les résultats numériques sont exacts (94,2 m ; 174 270 F ; 116° ; composition des lots ; 611 500 F).<br>- Conclusion argumentée et logique à chaque étape. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable des unités de mesure (m, ^°, kg, FCFA).<br>- Propreté des tracés au compas et rigueur de la mise en page. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
 
 ---
 

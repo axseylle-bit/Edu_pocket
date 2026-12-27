@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le contrôle d'orthogonalité d'une fondation de maison à Mouila (technique du 3-4-5) et un tirage successif avec remise dans une boîte de craies bicolores. | Mesure et compare les carrés des longueurs. Trace un schéma en arbre pour dénombrer les tirages consécutifs. | Corde à nœuds, équerre, jetons bicolores, ardoise. |
 | **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la réciproque de Pythagore et formalise la règle de rédaction en 3 étapes. Expose les règles de calcul sur l'arbre de probabilités (somme des branches issues d'un nœud = 1, produit sur un chemin). | Rédige rigoureusement les démonstrations de perpendicularité. Complète les arbres pondérés et applique P(Ā) = 1 - P(A). | Cahier de cours : modèle de rédaction type BEPC, schémas d'arbres. |
-| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie d'exercices : triangles donnés par 3 mesures entières ou avec radicaux (ex: 3√2, √14, 4), tirages de pièces de monnaie ou de boules. | Teste l'égalité de Pythagore membre à membre sans anticiper l'égalité. Calcule les probabilités composées. | Fiche de TD niveaux 1 et 2. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une batterie d'exercices : triangles donnés par 3 mesures entières ou avec radicaux (ex: 3$\sqrt{2}$, $\sqrt{14}$, 4), tirages de pièces de monnaie ou de boules. | Teste l'égalité de Pythagore membre à membre sans anticiper l'égalité. Calcule les probabilités composées. | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet l'évaluation du pontage d'une barge fluviale sur la Ngounié et le mini-quiz PhiloPocket. | Mobilise réciproque de Pythagore et arbre de probabilités pour valider la sécurité du franchissement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
@@ -51,7 +51,7 @@ Pour s'assurer que l'angle entre le mur nord et le mur est est parfaitement droi
 - En tendant un ruban d'acier en diagonale de B à C, il lit BC = 6,0 m.
 1. Quel est le côté le plus long de ce triangle de piquets ?
 2. Calculer séparément le carré de BC d'une part, et la somme AB² + AC² d'autre part.
-3. Les deux résultats sont-ils égaux ? Que peut-on conclure sur l'angle BÂC et la perpendicularité des deux murs ?
+3. Les deux résultats sont-ils égaux ? Que peut-on conclure sur l'angle $\widehat{BAC}$ et la perpendicularité des deux murs ?
 
 ---
 
@@ -113,7 +113,7 @@ Un **arbre de probabilités** (ou arbre pondéré) est un schéma représentant 
 2. **Règle 2 (Produit le long d'un chemin) :**
    La probabilité de l'issue associée à un chemin complet est égale au **produit** des probabilités inscrites sur les branches de ce chemin.
    *Exemple :* Si on lance une pièce équilibrée deux fois de suite :
-   P(Pile puis Pile) = (1/2) × (1/2) = 1/4 = 0,25.
+   P(Pile puis Pile) = ($\dfrac{1}{2}$) × ($\dfrac{1}{2}$) = $\dfrac{1}{4}$ = 0,25.
 
 ---
 
@@ -137,7 +137,7 @@ Un **arbre de probabilités** (ou arbre pondéré) est un schéma représentant 
    a. Construire l'arbre pondéré complet de cette expérience à deux épreuves.
    b. Calculer la probabilité de tirer deux billes rouges (R ; R).
    c. Calculer la probabilité de tirer deux billes de couleurs différentes.
-2. Soit un triangle ABC tel que AB = 2√5 cm, AC = 4 cm et BC = 6 cm.
+2. Soit un triangle ABC tel que AB = 2$\sqrt{5}$ cm, AC = 4 cm et BC = 6 cm.
    Le triangle ABC est-il rectangle ?
 
 ### Niveau 3 : Problème de navigation côtière et télécommunications
@@ -172,22 +172,22 @@ Sur la carte maritime du SHOM :
    Comme 121 ≠ 113, DF² ≠ DE² + EF².
    Le triangle DEF n'est pas rectangle.
 3. 
-   a. Effectif total = 12 + 8 = 20 stylos. P(Bleu) = 12 / 20 = 3/5 = 0,6.
+   a. Effectif total = 12 + 8 = 20 stylos. P(Bleu) = $\dfrac{12}{20}$ = $\dfrac{3}{5}$ = 0,6.
    b. P(Non-Bleu) = 1 - P(Bleu) = 1 - 0,6 = 0,4 (ou 8/20 = 2/5).
 
 ### Niveau 2
 1. 
    a. Total de billes = 3 + 2 = 5.
-      - P(R) = 3/5 = 0,6 et P(V) = 2/5 = 0,4 à chaque tirage (avec remise).
+      - P(R) = $\dfrac{3}{5}$ = 0,6 et P(V) = $\dfrac{2}{5}$ = 0,4 à chaque tirage (avec remise).
       - L'arbre a 4 branches terminales : (R;R), (R;V), (V;R), (V;V).
-   b. P(R ; R) = (3/5) × (3/5) = 9/25 = 0,36.
+   b. P(R ; R) = ($\dfrac{3}{5}$) × ($\dfrac{3}{5}$) = $\dfrac{9}{25}$ = 0,36.
    c. Les issues de couleurs différentes sont (R ; V) et (V ; R) :
-      P(R ; V) = (3/5) × (2/5) = 6/25 = 0,24.
-      P(V ; R) = (2/5) × (3/5) = 6/25 = 0,24.
-      P(Différentes) = 6/25 + 6/25 = 12/25 = 0,48.
+      P(R ; V) = ($\dfrac{3}{5}$) × ($\dfrac{2}{5}$) = $\dfrac{6}{25}$ = 0,24.
+      P(V ; R) = ($\dfrac{2}{5}$) × ($\dfrac{3}{5}$) = $\dfrac{6}{25}$ = 0,24.
+      P(Différentes) = $\dfrac{6}{25}$ + $\dfrac{6}{25}$ = $\dfrac{12}{25}$ = 0,48.
 2. Le plus grand côté est BC = 6 cm.
    - BC² = 6² = 36.
-   - AB² + AC² = (2√5)² + 4² = (4 × 5) + 16 = 20 + 16 = 36.
+   - AB² + AC² = (2$\sqrt{5}$)² + 4² = (4 × 5) + 16 = 20 + 16 = 36.
    Comme BC² = AB² + AC², d'après la réciproque du théorème de Pythagore, ABC est un triangle rectangle en A.
 
 ### Niveau 3
@@ -250,7 +250,7 @@ B. 0,25
 C. 0,0625  
 D. 0,125  
 *Réponse correcte :* C  
-*Explication :* P(Cœur puis Cœur) = 0,25 × 0,25 = 0,0625 (soit 1/16).
+*Explication :* P(Cœur puis Cœur) = 0,25 × 0,25 = 0,0625 (soit $\dfrac{1}{16}$).
 
 **Question 6 :** Soit un triangle de côtés 5 cm, 12 cm et 14 cm. Quelle égalité permet de savoir s'il est rectangle ?  
 A. 14² = 196 et 5² + 12² = 169  
@@ -268,13 +268,13 @@ D. Dépend du nombre de branches
 *Réponse correcte :* B  
 *Explication :* Les événements issus d'un même nœud forment une partition des issues possibles, leur somme vaut toujours exactement 1.
 
-**Question 8 :** Un triangle ABC a pour côtés AB = √7 cm, AC = 3 cm et BC = 4 cm. Est-il rectangle ?  
-A. Non, car √7 n'est pas entier  
+**Question 8 :** Un triangle ABC a pour côtés AB = $\sqrt{7}$ cm, AC = 3 cm et BC = 4 cm. Est-il rectangle ?  
+A. Non, car $\sqrt{7}$ n'est pas entier  
 B. Oui, rectangle en A  
 C. Oui, rectangle en B  
 D. Oui, rectangle en C  
 *Réponse correcte :* B  
-*Explication :* Le plus grand côté est BC = 4 (4² = 16). AB² + AC² = (√7)² + 3² = 7 + 9 = 16. Donc BC² = AB² + AC² : le triangle est rectangle en A.
+*Explication :* Le plus grand côté est BC = 4 (4² = 16). AB² + AC² = ($\sqrt{7}$)² + 3² = 7 + 9 = 16. Donc BC² = AB² + AC² : le triangle est rectangle en A.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

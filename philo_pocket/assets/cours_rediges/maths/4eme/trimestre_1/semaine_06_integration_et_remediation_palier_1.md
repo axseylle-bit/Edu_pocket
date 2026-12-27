@@ -17,7 +17,7 @@
 ### 🎯 Compétences du Palier 1 à intégrer et valider
 À l'issue de ce premier palier d'apprentissage, l'élève de 4ème doit être capable de mobiliser conjointement les ressources suivantes :
 1. **Calcul littéral :** Traduire un programme de calcul, développer, supprimer des parenthèses précédées de « + » ou « - », et réduire une expression littérale.
-2. **Géométrie dans l'espace :** Identifier la sphère et la boule, calculer leur aire et leur volume à l'aide des formules Aire = 4 × π × R² et Volume = (4/3) × π × R³.
+2. **Géométrie dans l'espace :** Identifier la sphère et la boule, calculer leur aire et leur volume à l'aide des formules Aire = 4 × π × R² et Volume = ($\dfrac{4}{3}$) × π × R³.
 3. **Puissances d'un nombre relatif :** Calculer et simplifier des écritures avec des puissances d'exposants entiers naturels, déterminer le signe et appliquer les priorités opératoires.
 4. **Géométrie du plan :** Construire des figures symétriques par symétrie centrale et orthogonale, utiliser les propriétés de conservation pour démontrer un parallélisme, une égalité de longueurs ou d'angles.
 5. **Résolution d'une situation complexe d'intégration :** Articuler ces savoirs mathématiques pour résoudre un problème de la vie courante ou d'ingénierie en contexte gabonais.
@@ -62,12 +62,12 @@
 ---
 
 ### Atelier 3 : Remédiation sur la Boule et les Symétries
-- **Erreur type :** Utiliser le diamètre au lieu du rayon dans la formule du volume : Volume = (4/3) × π × D³ (FAUX ! Il faut R = D / 2).
+- **Erreur type :** Utiliser le diamètre au lieu du rayon dans la formule du volume : Volume = ($\dfrac{4}{3}$) × π × D³ (FAUX ! Il faut R = $\dfrac{D}{2}$).
 - **Rappel formule :**
   - Aire sphère = 4 × π × R²
-  - Volume boule = (4/3) × π × R³
+  - Volume boule = ($\dfrac{4}{3}$) × π × R³
 - **Exercice flash 3 :** Un ballon d'entraînement a un diamètre de 20 cm. Quel est son rayon ? Quelle est son aire exacte en fonction de π ?  
-  *Solution flash :* Rayon R = 20 / 2 = 10 cm. Aire = 4 × π × 10² = 4 × π × 100 = **400π cm²** (soit environ 1 256,6 cm²).
+  *Solution flash :* Rayon R = $\dfrac{20}{2}$ = 10 cm. Aire = 4 × π × 10² = 4 × π × 100 = **400π cm²** (soit environ 1 256,6 cm²).
 
 ---
 
@@ -133,10 +133,10 @@ Le panneau ABCD a pour centre le point O. Ses dimensions sont AB = 6 m et BC = 2
    - Valeur approchée : 36 × 3,14 = **113,04 m²** (soit environ 113 m²). *(1 pt)*
 2. Nombre de pots de peinture :
    - Pour 2 couches complètes : surface à couvrir = 113,04 × 2 = 226,08 m².
-   - Nombre de pots = 226,08 / 15 ≈ 15,07 pots.
+   - Nombre de pots = 226,$\dfrac{08}{15}$ ≈ 15,07 pots.
    - Il faut obligatoirement commander **16 pots entiers**. *(1 pt)*
 3. Capacité volumique :
-   - Volume = (4/3) × π × R³ = (4/3) × π × 3³ = (4/3) × π × 27 = 4 × π × 9 = **36π m³** (valeur exacte). *(1 pt)*
+   - Volume = ($\dfrac{4}{3}$) × π × R³ = ($\dfrac{4}{3}$) × π × 3³ = ($\dfrac{4}{3}$) × π × 27 = 4 × π × 9 = **36π m³** (valeur exacte). *(1 pt)*
    - En litres : 36 × 3,14159... ≈ 113,097 m³ = **113 097 litres**. *(1 pt)*
 
 #### Partie B : Calcul littéral (6 points)
