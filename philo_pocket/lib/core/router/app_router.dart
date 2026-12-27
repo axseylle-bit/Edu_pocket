@@ -29,7 +29,6 @@ import '../../screens/main/profile_screen.dart';
 import '../../screens/cours/philo_pocket_screen.dart';
 import '../../screens/dashboard/parent_dashboard_screen.dart';
 import '../../screens/cours/cours_screen.dart';
-import '../../screens/cours/course_detail_screen.dart';
 import '../../screens/cours/course_viewer_screen.dart';
 import '../../screens/cours/myth_3d_viewer_screen.dart';
 import '../../screens/cours/myths_3d_hub_screen.dart';
@@ -48,8 +47,6 @@ import '../../screens/resources/library_screen.dart';
 import '../../screens/onboarding/general_intro_screen.dart';
 import '../../screens/foyer/foyer_screen.dart';
 import '../../screens/teacher/teacher_grading_screen.dart';
-import '../../modules/teacher_onboarding/teacher_onboarding_wizard_screen.dart';
-import '../../modules/teacher_onboarding/teacher_validation_admin_screen.dart';
 import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import '../../modules/teacher_contributions/editorial_moderation_screen.dart';
 import '../../screens/dashboard/orientation_screen.dart';
@@ -478,11 +475,11 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/teacher-onboarding',
-      builder: (context, state) => const TeacherOnboardingWizardScreen(),
+      redirect: (context, state) => '/demande-habilitation',
     ),
     GoRoute(
       path: '/teacher-validation',
-      builder: (context, state) => const TeacherValidationAdminScreen(),
+      redirect: (context, state) => '/editorial-queue',
     ),
     GoRoute(
       path: '/editorial-queue',
@@ -574,28 +571,15 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/course-detail',
-      builder: (context, state) {
+      redirect: (context, state) {
         final notion = state.uri.queryParameters['notion'];
         if (notion != null && notion.trim().isNotEmpty) {
-          final discipline = state.uri.queryParameters['discipline'];
-          final niveau = state.uri.queryParameters['niveau'];
-          final serie = state.uri.queryParameters['serie'];
-          return TeacherValidatedAccessGate(
-            featureTitle: 'Cours complet — $notion',
-            discipline: discipline,
-            child: CourseViewerScreen(
-              notion: notion,
-              discipline: discipline,
-              niveau: niveau,
-              serie: serie,
-            ),
-          );
+          return Uri(
+            path: '/course-viewer',
+            queryParameters: state.uri.queryParameters,
+          ).toString();
         }
-        final title = state.extra as String? ?? 'Cours';
-        return TeacherValidatedAccessGate(
-          featureTitle: title,
-          child: CourseDetailScreen(title: title),
-        );
+        return '/cours';
       },
     ),
     GoRoute(

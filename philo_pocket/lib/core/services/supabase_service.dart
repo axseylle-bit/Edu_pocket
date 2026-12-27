@@ -349,6 +349,7 @@ class SupabaseService {
 
   // Méthode pour se déconnecter et nettoyer les états locaux non cloisonnés par utilisateur
   Future<void> signOut() async {
+    invalidateRoleCache();
     try {
       final userId = currentUser?.id;
       final prefs = await SharedPreferences.getInstance();
@@ -622,10 +623,34 @@ class SupabaseService {
   }
 
   /// Renvoie le rôle choisi à l'onboarding, ou `null` si celui-ci n'est pas
+  static String? _cachedRoleUid;
+  static String? _cachedRoleValue;
+  static DateTime? _cachedRoleAt;
+  static const Duration _roleCacheTtl = Duration(minutes: 5);
+
+  /// Vide le cache mémoire du rôle (à appeler au logout ou changement de rôle).
+  static void invalidateRoleCache() {
+    _cachedRoleUid = null;
+    _cachedRoleValue = null;
+    _cachedRoleAt = null;
+  }
+
   /// encore terminé.
-  Future<String?> getCurrentUserRole() async {
+  Future<String?> getCurrentUserRole({bool forceRefresh = false}) async {
     final user = currentUser;
-    if (user == null) return null;
+    if (user == null) {
+      invalidateRoleCache();
+      return null;
+    }
+
+    if (!forceRefresh &&
+        _cachedRoleUid == user.id &&
+        _cachedRoleValue != null &&
+        _cachedRoleValue!.isNotEmpty &&
+        _cachedRoleAt != null &&
+        DateTime.now().difference(_cachedRoleAt!) < _roleCacheTtl) {
+      return _cachedRoleValue;
+    }
 
     try {
       final data = await client
@@ -635,6 +660,9 @@ class SupabaseService {
           .maybeSingle();
       final role = data?['role'] as String?;
       if (role != null && role.isNotEmpty) {
+        _cachedRoleUid = user.id;
+        _cachedRoleValue = role;
+        _cachedRoleAt = DateTime.now();
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('user_role_${user.id}', role);
         return role;
@@ -645,8 +673,14 @@ class SupabaseService {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-      return prefs.getString('user_role_${user.id}') ??
+      final fallback = prefs.getString('user_role_${user.id}') ??
           user.userMetadata?['role'] as String?;
+      if (fallback != null && fallback.isNotEmpty) {
+        _cachedRoleUid = user.id;
+        _cachedRoleValue = fallback;
+        _cachedRoleAt = DateTime.now();
+      }
+      return fallback;
     } catch (_) {
       return user.userMetadata?['role'] as String?;
     }
@@ -654,6 +688,7 @@ class SupabaseService {
 
   // Sauvegarde le rôle et initialise le profil
   Future<void> saveUserRole(String role) async {
+    invalidateRoleCache();
     final user = currentUser;
     if (user == null) {
       debugPrint(

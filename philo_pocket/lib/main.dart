@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/providers/student_provider.dart';
+import 'core/services/supabase_service.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 
@@ -74,6 +75,7 @@ class _PhiloPocketAppState extends State<PhiloPocketApp> {
             });
           } else if (data.event == AuthChangeEvent.signedIn ||
               data.event == AuthChangeEvent.signedOut) {
+            SupabaseService.invalidateRoleCache();
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted) return;
               try {
