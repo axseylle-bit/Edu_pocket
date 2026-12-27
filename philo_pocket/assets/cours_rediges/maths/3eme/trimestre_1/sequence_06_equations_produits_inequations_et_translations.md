@@ -105,13 +105,13 @@ Chaque triangle est obtenu à partir du triangle précédent par une translation
 
 #### A. Définition géométrique de la translation
 - Soient deux points distincts A et B du plan.
-- La **translation qui transforme A en B** est la transformation géométrique qui, à tout point M du plan, associe l'unique point M' tel que :
-  1. La droite (MM') est parallèle à la droite (AB) (même **direction**).
-  2. Le sens de déplacement de M vers M' est le même que celui de A vers B (même **sens**).
-  3. La distance MM' est égale à la distance AB (même **longueur**).
+- La **translation de vecteur $\overrightarrow{AB}$** (qui transforme $A$ en $B$, notée $t_{\overrightarrow{AB}}$) est la transformation géométrique qui, à tout point $M$ du plan, associe l'unique point $M'$ tel que $\overrightarrow{MM'} = \overrightarrow{AB}$, c'est-à-dire :
+  1. La droite $(MM')$ est parallèle à la droite $(AB)$ (même **direction**).
+  2. Le sens de déplacement de $M$ vers $M'$ est le même que celui de $A$ vers $B$ (même **sens**).
+  3. La distance $MM'$ est égale à la distance $AB$ (même **longueur**).
 
 #### B. Lien fondamental avec le parallélogramme
-- Si les points A, B, M et M' ne sont pas alignés, dire que M' est l'image de M par la translation qui transforme A en B équivaut à dire que le quadrilatère **ABM'M est un parallélogramme**.
+- Si les points $A$, $B$, $M$ et $M'$ ne sont pas alignés, dire que $M'$ est l'image de $M$ par la translation de vecteur $\overrightarrow{AB}$ (soit $\overrightarrow{MM'} = \overrightarrow{AB}$) équivaut à dire que le quadrilatère **$ABM'M$ est un parallélogramme**.
 - Attention à l'ordre des lettres : **ABM'M** (les côtés opposés [AB] et [MM'] sont parallèles et de même longueur).
 
 #### C. Propriétés de conservation (invariance de la translation)

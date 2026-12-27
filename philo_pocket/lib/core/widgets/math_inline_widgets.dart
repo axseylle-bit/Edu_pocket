@@ -191,9 +191,9 @@ String _tokenizeVectors(String input) {
 String _tokenizeSubscripts(String input) {
   var s = input;
 
-  // a) Translation indicée par un vecteur : t_⟦vec:AB⟧ ou t_⟦vec:u⟧
+  // a) Translation indicée par un vecteur : t_⟦vec:AB⟧, t_(⟦vec:AB⟧) ou t_{\overrightarrow{AB}}
   s = s.replaceAllMapped(
-    RegExp(r'\b([tT])_⟦vec:([^⟧]+)⟧'),
+    RegExp(r'\b([tT])_\(?⟦vec:([^⟧]+)⟧\)?'),
     (m) => '${_kOpenToken}sub:${m.group(1)!}${_kPairSep}vec:${m.group(2)!}$_kCloseToken',
   );
 

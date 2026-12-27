@@ -126,7 +126,7 @@ Vecteurs : vecteurs AB et AC, vecteurs u(3 ; -2) et v(-6 ; 4), vecteur(OM') = -3
 
 Quotients : AM/AB = AN/AC, $\frac{a}{b} = 3/4$, √12 / √3 (programme 2026/2027, IPN/IGS, note 20/20 pts).
 
-Indices : S_O, S_(d), t_$\vec{AB}$, x_A, (d1) // (d2), A1B1 = 6 cm (Critère C1).
+Indices : S_O, S_(d), $t_{\overrightarrow{AB}}$, x_A, (d1) // (d2), A1B1 = 6 cm (Critère C1).
 ''';
 
       await tester.pumpWidget(

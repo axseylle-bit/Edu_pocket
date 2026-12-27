@@ -63,7 +63,7 @@
 | :--- | :--- | :--- | :--- |
 | **Symétrie orthogonale** | Droite (D) appelée axe de symétrie. Le segment [MM'] a pour médiatrice (D). | **Inverse l'orientation** (effet miroir). | Longueurs, angles, alignement, aires. |
 | **Symétrie centrale** | Point O appelé centre de symétrie. O est le milieu du segment [MM']. | **Conserve l'orientation**. Équivaut à une rotation de 180°. | Longueurs, angles, alignement, aires, parallélisme. |
-| **Translation** | Vecteur $\vec{u}$ défini par une direction, un sens et une longueur. $\overrightarrow{MM'} = \vec{u}$ (ABM'M est un parallélogramme). | **Conserve l'orientation**. Déplacement rectiligne. | Longueurs, angles, alignement, aires, parallélisme. |
+| **Translation** | Soient $A$ et $B$ deux points distincts. La translation de vecteur $\overrightarrow{AB}$ (notée $t_{\overrightarrow{AB}}$) associe à tout point $M$ l'unique point $M'$ tel que $\overrightarrow{MM'} = \overrightarrow{AB}$ (même direction, même sens et même longueur ; lorsque $M \notin (AB)$, le quadrilatère $ABM'M$ est un parallélogramme). | **Conserve l'orientation**. Déplacement rectiligne. | Longueurs, angles, alignement, aires, parallélisme. |
 
 #### B. Propriétés fondamentales
 Ces trois transformations conservent les distances, les mesures d'angles, l'alignement, le parallélisme et les aires : l'image de toute figure géométrique (triangle, cercle, polygone) est une figure qui lui est parfaitement **superposable**.
@@ -130,7 +130,7 @@ Sur le chantier de la route Transgabonaise entre Ndjolé et Alembé, un géomèt
    A = 12/4 ; B = -18/6 ; C = 7/8 ; D = 2/3 ; E = √11.
 3. Soit un segment [AB] de longueur 6 cm.
    a. Construire son symétrique [A1B1] par rapport à un point O.
-   b. Construire son image [A2B2] par la translation de vecteur u de longueur 4 cm.
+   b. Construire son image [A2B2] par la translation de vecteur $\vec{u}$ de longueur 4 cm.
    c. Quelles sont les longueurs de [A1B1] et [A2B2] ? Justifier.
 
 ### Niveau 2 : Démonstrations et calculs de distances
@@ -147,7 +147,7 @@ Pour restaurer la façade d'un bâtiment officiel à **Mouila**, un mosaïste co
 - À l'intérieur, il trace le triangle rectangle formé par les sommets (0,0), (1,0) et (1,1).
 1. Déterminer la longueur exacte de la diagonale de ce carré.
 2. L'artisan affirme : « La diagonale peut être mesurée exactement avec une règle graduée en millimètres ». Que lui répondez-vous sur le plan mathématique ?
-3. Le pavage complet de la façade est obtenu en appliquant successivement deux translations : la première de vecteur u horizontal de 2 m, la seconde de vecteur v vertical de 3 m.
+3. Le pavage complet de la façade est obtenu en appliquant successivement deux translations : la première de vecteur $\vec{u}$ horizontal de 2 m, la seconde de vecteur $\vec{v}$ vertical de 3 m.
    Si la surface initiale du motif est de 0,5 m², quelle est la surface totale couverte par le motif translaté ?
 
 ---

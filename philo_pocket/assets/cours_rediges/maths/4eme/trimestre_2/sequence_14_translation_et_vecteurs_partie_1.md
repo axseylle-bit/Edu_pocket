@@ -54,7 +54,7 @@ Quelle est la nature géométrique du quadrilatère formé par les quatre points
 ### 2. Cours magistral : Définition de la Translation
 
 #### A. Les trois caractéristiques fondamentales du déplacement
-La translation qui transforme le point A en le point B est caractérisé par :
+La translation qui transforme le point A en le point B est caractérisée par :
 1. **Une direction :** celle de la droite (AB).
 2. **Un sens :** de A vers B (la flèche pointe vers B).
 3. **Une longueur (ou distance) :** la longueur du segment AB.
@@ -91,10 +91,10 @@ Pour construire le point M' image de M par la translation qui transforme A en B 
 ### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : VECTEURS ET PROPRIÉTÉS DE CONSERVATION
 
 ### 1. Introduction à la notion de vecteur
-- La translation qui transforme A en B est représentée par une flèche allant de A vers B, appelée **vecteur AB** (noté avec une flèche au-dessus des lettres AB).
-- Le point A est l'**origine** du vecteur, et le point B est son **extrémité**.
+- La translation qui transforme $A$ en $B$ est représentée par une flèche allant de $A$ vers $B$, appelée **vecteur $\overrightarrow{AB}$**.
+- Le point $A$ est l'**origine** du vecteur, et le point $B$ est son **extrémité**.
 - Deux vecteurs sont dits **égaux** lorsqu'ils ont la même direction, le même sens et la même longueur.
-- **Théorème :** Dire que le vecteur AB est égal au vecteur MM' équivaut à dire que **ABM'M est un parallélogramme**.
+- **Théorème :** Dire que $\overrightarrow{AB} = \overrightarrow{MM'}$ (pour des points non alignés) équivaut à dire que **$ABM'M$ est un parallélogramme**.
 
 ---
 

@@ -55,29 +55,29 @@ Comment relier mathématiquement le premier déplacement (vecteur AB), le second
 
 #### A. La Relation de Chasles
 **Théorème (Relation de Chasles) :**  
-Pour tous points A, B et C du plan :  
-**vecteur AB + vecteur BC = vecteur AC**  
+Pour tous points $A$, $B$ et $C$ du plan :  
+**$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$**  
 
 *Interprétation géométrique :*  
-Effectuer la translation de vecteur AB suivie de la translation de vecteur BC équivaut à effectuer directement la translation de vecteur AC.  
+Effectuer la translation de vecteur $\overrightarrow{AB}$ suivie de la translation de vecteur $\overrightarrow{BC}$ équivaut à effectuer directement la translation de vecteur $\overrightarrow{AC}$.  
 La fin du premier vecteur coïncide avec le début du second.
 
 *Exemples de simplification d'écritures vectorielles :*
-1. vecteur MN + vecteur NP = **vecteur MP**.
-2. vecteur CD + vecteur DE + vecteur EF = (vecteur CD + vecteur DE) + vecteur EF = vecteur CE + vecteur EF = **vecteur CF**.
-3. vecteur AB + vecteur BA = vecteur AA = **vecteur nul (noté 0 avec une flèche)**.
+1. $\overrightarrow{MN} + \overrightarrow{NP} = \overrightarrow{MP}$.
+2. $\overrightarrow{CD} + \overrightarrow{DE} + \overrightarrow{EF} = (\overrightarrow{CD} + \overrightarrow{DE}) + \overrightarrow{EF} = \overrightarrow{CE} + \overrightarrow{EF} = \overrightarrow{CF}$.
+3. $\overrightarrow{AB} + \overrightarrow{BA} = \overrightarrow{AA} = \vec{0}$ (**vecteur nul**).
 
 #### B. La Règle du Parallélogramme (Vecteurs de même origine)
-Soient deux vecteurs vecteur AB et vecteur AC ayant la **même origine A**.  
-Pour construire leur somme vecteur S = vecteur AB + vecteur AC :
-1. On place le point D tel que ABDC soit un **parallélogramme** (ou ABDC est un parallélogramme si et seulement si vecteur AB = vecteur CD).
-2. Dans ce parallélogramme, la diagonale issue de A représente le vecteur somme :  
-   **vecteur AB + vecteur AC = vecteur AD**.
+Soient deux vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ayant la **même origine $A$**.  
+Pour construire leur somme $\vec{S} = \overrightarrow{AB} + \overrightarrow{AC}$ :
+1. On place le point $D$ tel que $ABDC$ soit un **parallélogramme** ($ABDC$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{CD}$).
+2. Dans ce parallélogramme, la diagonale issue de $A$ représente le vecteur somme :  
+   **$\overrightarrow{AB} + \overrightarrow{AC} = \overrightarrow{AD}$**.
 
 *Démonstration à l'aide de Chasles :*  
-Comme ABDC est un parallélogramme, on a **vecteur AC = vecteur BD**.  
-Donc : vecteur AB + vecteur AC = vecteur AB + vecteur BD.  
-D'après la relation de Chasles : vecteur AB + vecteur BD = **vecteur AD**.
+Comme $ABDC$ est un parallélogramme, on a **$\overrightarrow{AC} = \overrightarrow{BD}$**.  
+Donc : $\overrightarrow{AB} + \overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BD}$.  
+D'après la relation de Chasles : $\overrightarrow{AB} + \overrightarrow{BD} = \overrightarrow{AD}$.
 
 ---
 
