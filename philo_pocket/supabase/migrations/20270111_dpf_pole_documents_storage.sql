@@ -73,9 +73,16 @@ CREATE POLICY "dpf_docs_select" ON public.dpf_pole_documents
               lower(COALESCE(u.teacher_discipline, '')) = lower(pole_key)
               OR EXISTS (
                 SELECT 1
-                FROM public.dpf_poles p
-                WHERE (p.dpf_user_id = auth.uid() OR p.deputy_user_id = auth.uid())
-                  AND lower(COALESCE(p.code, '')) = lower(pole_key)
+                FROM public.contrib_poles p
+                WHERE p.dpf_user_id = auth.uid()
+                  AND lower(COALESCE(p.pole_key, '')) = lower(pole_key)
+              )
+              OR EXISTS (
+                SELECT 1
+                FROM public.contrib_pole_deputies d
+                WHERE d.user_id = auth.uid()
+                  AND COALESCE(d.is_active, true) = true
+                  AND lower(COALESCE(d.pole_key, '')) = lower(pole_key)
               )
             )
           )
