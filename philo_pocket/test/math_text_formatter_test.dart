@@ -60,5 +60,39 @@ void main() {
         equals('Calcule Δ = b² - 4ac puis vérifie x ≤ 5.'),
       );
     });
+
+    test('normalise les angles (mes P^, mes ABC, mes B, \\widehat{BAC})', () {
+      expect(
+        MathTextFormatter.format('mes P^ = 180° - (34° + 44°) = 102°'),
+        equals('mes P\u0302 = 180° - (34° + 44°) = 102°'),
+      );
+      expect(
+        MathTextFormatter.format('mes ABC = 90° ; mes B = 60° ; mes BÂC = 45°'),
+        equals('mes AB\u0302C = 90° ; mes B\u0302 = 60° ; mes BÂC = 45°'),
+      );
+      expect(
+        MathTextFormatter.format(r'Dans le triangle, $\widehat{BAC} = 60^\circ$.'),
+        equals('Dans le triangle, BÂC = 60°.'),
+      );
+    });
+
+    test('normalise les puissances ASCII, ensembles IN et LaTeX isolé des cours 6e-3e', () {
+      expect(
+        MathTextFormatter.format('a^m × a^n = a^(m + n) et 3,8 × 10^(-4)'),
+        equals('aᵐ × aⁿ = aᵐ⁺ⁿ et 3,8 × 10⁻⁴'),
+      );
+      expect(
+        MathTextFormatter.format(r'AP = \frac{16 m}{2} ; P \approx 94,2 ; 1 cm \leftrightarrow 4 m'),
+        equals('AP = 16 m/2 ; P ≈ 94,2 ; 1 cm ↔ 4 m'),
+      );
+      expect(
+        MathTextFormatter.format("Définit l'ensemble IN = {0 ; 1 ; 2 ; ...}"),
+        equals("Définit l'ensemble ℕ = {0 ; 1 ; 2 ; ...}"),
+      );
+      expect(
+        MathTextFormatter.format(r'Température ($0^\circ\text{C}$ à $100^\circ\text{C}$)'),
+        equals('Température (0°C à 100°C)'),
+      );
+    });
   });
 }

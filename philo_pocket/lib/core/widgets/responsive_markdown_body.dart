@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import '../constants/app_colors.dart';
+import '../utils/math_text_formatter.dart';
 
 /// Lecteur Markdown responsive pensé pour les cours 6e–3e, fiches APC et
 /// documents pédagogiques sur smartphone (390 px) comme sur ordinateur.
@@ -316,11 +317,12 @@ bool _isSeparatorRow(List<String> cells) {
 }
 
 String _cleanCellText(String raw) {
-  return raw
+  final cleaned = raw
       .trim()
       .replaceAll(_kBrTagRegex, '\n')
       .replaceAll(RegExp(r'\n{3,}'), '\n\n')
       .trim();
+  return MathTextFormatter.format(cleaned);
 }
 
 String _cleanProseLines(List<String> lines) {
@@ -349,6 +351,7 @@ String _cleanProseLines(List<String> lines) {
             RegExp(r'^>\s*\[!IMPORTANT\]\s*$'), '> **⚠️ Point important**')
         .replaceFirst(
             RegExp(r'^>\s*\[!WARNING\]\s*$'), '> **⚠️ Attention**');
+    line = MathTextFormatter.format(line);
     out.add(line);
   }
   return out.join('\n');

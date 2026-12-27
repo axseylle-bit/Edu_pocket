@@ -32,6 +32,22 @@ class MathTextFormatter {
     ')': '⁾',
     'n': 'ⁿ',
     'i': 'ⁱ',
+    'm': 'ᵐ',
+    'p': 'ᵖ',
+    'k': 'ᵏ',
+  };
+
+  static const Map<String, String> _circumflexPrecomposed = {
+    'A': 'Â',
+    'E': 'Ê',
+    'I': 'Î',
+    'O': 'Ô',
+    'U': 'Û',
+    'a': 'â',
+    'e': 'ê',
+    'i': 'î',
+    'o': 'ô',
+    'u': 'û',
   };
 
   static const Map<String, String> _subscripts = {
@@ -223,6 +239,10 @@ class MathTextFormatter {
       out = _convertLatexCommandsOnly(out);
     }
 
+    // Normalisation des notations mathématiques courantes hors LaTeX
+    // (angles avec chapeau, puissances ASCII 10^7 / a^(-n), ensembles IN).
+    out = _normalizePlainMathNotations(out);
+
     return out
         .replaceAll(_lbraceToken, '{')
         .replaceAll(_rbraceToken, '}')
@@ -258,7 +278,7 @@ class MathTextFormatter {
 
   static bool _containsStrayLatexCommand(String text) {
     return RegExp(
-      r'\\(frac|dfrac|tfrac|sqrt|times|div|leq|geq|neq|approx|pm|cdot|mathbb|vec|overrightarrow|Rightarrow|Leftrightarrow|rightarrow|pi|Delta|alpha|beta|theta|infty|in|notin|sum|int)\b',
+      r'\\(frac|dfrac|tfrac|sqrt|times|div|leq|geq|neq|approx|pm|cdot|mathbb|vec|overrightarrow|widehat|hat|angle|perp|parallel|Rightarrow|Leftrightarrow|rightarrow|leftrightarrow|pi|Delta|alpha|beta|theta|infty|in|notin|subset|subseteq|sum|int|circ|text)\b',
     ).hasMatch(text);
   }
 
@@ -266,10 +286,91 @@ class MathTextFormatter {
     var s = expr;
     s = _replaceFractions(s);
     s = _replaceRoots(s);
+    s = _replaceAngles(s);
     s = _replaceVectors(s);
     s = _replaceBlackboard(s);
     s = _replaceKnownSymbols(s);
     s = _replaceTextWrappers(s);
+    s = s.replaceAll(RegExp(r'\^\s*\{\s*°\s*\}|\^\s*°'), '°');
+    return s;
+  }
+
+  static String _withCircumflex(String letter) {
+    return _circumflexPrecomposed[letter] ?? '$letter\u0302';
+  }
+
+  static String _formatAngleLetters(String letters) {
+    final trimmed = letters.trim();
+    if (trimmed.length == 1) {
+      return _withCircumflex(trimmed);
+    }
+    if (trimmed.length == 3) {
+      return '${trimmed[0]}${_withCircumflex(trimmed[1])}${trimmed[2]}';
+    }
+    return trimmed;
+  }
+
+  static String _replaceAngles(String input) {
+    var s = input;
+    for (final cmd in const [r'\widehat', r'\hat']) {
+      s = _replaceCommandWithArgs(s, cmd, 1, (args) {
+        final inner = _convertMathExpression(args[0]);
+        return _formatAngleLetters(inner);
+      });
+    }
+    return s;
+  }
+
+  static String _normalizePlainMathNotations(String input) {
+    var s = input;
+
+    // 1) Angles écrits en ASCII : "mes P^" -> "mes P̂", "mes ABC" -> "mes AB̂C",
+    //    "mes B = 60°" -> "mes B̂ = 60°".
+    s = s.replaceAllMapped(
+      RegExp(r'\b(mes\s+)([A-Z])\^'),
+      (m) => '${m.group(1)}${_withCircumflex(m.group(2)!)}',
+    );
+    s = s.replaceAllMapped(
+      RegExp(r'\b(mes\s+)([A-Z])([A-Z])([A-Z])(?![A-Za-z\u0302])'),
+      (m) =>
+          '${m.group(1)}${m.group(2)}${_withCircumflex(m.group(3)!)}${m.group(4)}',
+    );
+    s = s.replaceAllMapped(
+      RegExp(r'\b(mes\s+)([A-Z])(?=\s*[=,;)\+\-−<≤>≥°]|\s*$)'),
+      (m) => '${m.group(1)}${_withCircumflex(m.group(2)!)}',
+    );
+
+    // 2) Puissances parenthésées hors LaTeX : 10^(-4) -> 10⁻⁴, a^(m + n) -> aᵐ⁺ⁿ
+    s = s.replaceAllMapped(
+      RegExp(r'([A-Za-z0-9\)])\^\(([0-9nimpk\s\+\-×]+)\)'),
+      (m) {
+        final base = m.group(1)!;
+        final rawExp = (m.group(2) ?? '').replaceAll(' ', '');
+        final mapped = _mapAllChars(rawExp, _superscripts);
+        return mapped != null ? '$base$mapped' : m.group(0)!;
+      },
+    );
+
+    // 3) Puissances simples hors LaTeX : 10^7 -> 10⁷, a^n -> aⁿ, cm^2 -> cm²
+    s = s.replaceAllMapped(
+      RegExp(r'([A-Za-z0-9\)])\^(-?[0-9]+|[nimpk])\b'),
+      (m) {
+        final base = m.group(1)!;
+        final exp = m.group(2)!;
+        final mapped = _mapAllChars(exp, _superscripts);
+        return mapped != null ? '$base$mapped' : m.group(0)!;
+      },
+    );
+
+    // 4) Ensemble des entiers naturels écrit "IN" en contexte mathématique
+    s = s.replaceAllMapped(
+      RegExp(
+          r'(^|[\s(∈])IN(\s*=\s*\{)'),
+      (m) => '${m.group(1)}ℕ${m.group(2)}',
+    );
+    s = s.replaceAll("l'ensemble IN", "l'ensemble ℕ");
+    s = s.replaceAll("s'appelle IN", "s'appelle ℕ");
+
     return s;
   }
 
@@ -288,6 +389,7 @@ class MathTextFormatter {
 
     s = _replaceFractions(s);
     s = _replaceRoots(s);
+    s = _replaceAngles(s);
     s = _replaceVectors(s);
     s = _replaceBlackboard(s);
     s = _replaceKnownSymbols(s);
