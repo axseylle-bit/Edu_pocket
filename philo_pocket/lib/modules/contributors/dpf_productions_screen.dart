@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +11,245 @@ import '../teacher_contributions/discipline_contribution_guide.dart';
 import '../teacher_contributions/teacher_contribution_model.dart';
 import '../teacher_contributions/teacher_contribution_service.dart';
 import '../teacher_contributions/widgets/teacher_contribution_editor_sheet.dart';
+
+class _ScienceTeacherSheetItem {
+  final String grade;
+  final String title;
+  final String subtitle;
+  final String assetPath;
+  final IconData icon;
+
+  const _ScienceTeacherSheetItem({
+    required this.grade,
+    required this.title,
+    required this.subtitle,
+    required this.assetPath,
+    required this.icon,
+  });
+}
+
+const List<_ScienceTeacherSheetItem> _kScienceTeacherSheets = [
+  // 6ème
+  _ScienceTeacherSheetItem(
+    grade: '6ème',
+    title: '6ème — Trimestre 2 · Palier 3 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '6ème',
+    title: '6ème — Trimestre 2 · Palier 4 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '6ème',
+    title: '6ème — Trimestre 3 · Palier 5 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '6ème',
+    title: '6ème — Trimestre 3 · Palier 6 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '6ème',
+    title: '6ème — Livret TD, Exercices & Remédiation (Paliers 1 à 6)',
+    subtitle: 'Banque d’exercices gradués et remédiation · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/6eme/Maths_6eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+    icon: Icons.menu_book_rounded,
+  ),
+  // 5ème
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Trimestre 1 · Palier 1 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T1_Palier1_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Trimestre 1 · Palier 2 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T1_Palier2_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Trimestre 2 · Palier 3 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Trimestre 2 · Palier 4 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Trimestre 3 · Palier 5 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Trimestre 3 · Palier 6 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '5ème',
+    title: '5ème — Livret TD, Exercices & Remédiation (Paliers 1 à 6)',
+    subtitle: 'Banque d’exercices gradués et remédiation · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/5eme/Maths_5eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+    icon: Icons.menu_book_rounded,
+  ),
+  // 4ème
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Trimestre 1 · Palier 1 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T1_Palier1_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Trimestre 1 · Palier 2 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T1_Palier2_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Trimestre 2 · Palier 3 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Trimestre 2 · Palier 4 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Trimestre 3 · Palier 5 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Trimestre 3 · Palier 6 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '4ème',
+    title: '4ème — Livret TD, Exercices & Remédiation (Paliers 1 à 6)',
+    subtitle: 'Banque d’exercices gradués et remédiation · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/4eme/Maths_4eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+    icon: Icons.menu_book_rounded,
+  ),
+  // 3ème
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Trimestre 1 · Palier 1 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T1_Palier1_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Trimestre 1 · Palier 2 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T1_Palier2_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Trimestre 2 · Palier 3 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T2_Palier3_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Trimestre 2 · Palier 4 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T2_Palier4_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Trimestre 3 · Palier 5 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T3_Palier5_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Trimestre 3 · Palier 6 (Fiches APC 50 min)',
+    subtitle: 'Fiches de préparation Enseignant 4 moments / 8 étapes · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_T3_Palier6_Fiches_APC_IPN_2026_2027.md',
+    icon: Icons.description_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — Livret TD, Exercices & Remédiation (Paliers 1 à 6)',
+    subtitle: 'Banque d’exercices gradués et remédiation BEPC · IPN 2026–2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_Livret_TD_Exercices_Remediation_Paliers1a6_IPN_2026_2027.md',
+    icon: Icons.menu_book_rounded,
+  ),
+  _ScienceTeacherSheetItem(
+    grade: '3ème',
+    title: '3ème — 4 Sujets Type BEPC 2027 Corrigés (IPN)',
+    subtitle: 'Épreuves complètes corrigées et barème officiel · BEPC 2027',
+    assetPath:
+        'assets/ipn/maths/fiches_apc/3eme/Maths_3eme_4_Sujets_Type_BEPC_2027_Corriges_IPN.md',
+    icon: Icons.workspace_premium_rounded,
+  ),
+];
 
 /// Espace personnel « Mes productions » du DPF (Principal / Adjoint) et du
 /// Super Admin : permet de conserver, filtrer, relire et reprendre ses propres
@@ -35,6 +275,26 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
   String? _error;
   List<TeacherContribution> _items = const [];
   ContributionEditorialStatus? _statusFilter;
+  String? _selectedTeacherSheetGrade;
+
+  bool _isSciencePole(StudentState student) {
+    if (student.hasFullAccess) return true;
+    final d = widget.disciplineCode.trim().toLowerCase();
+    return d.contains('science') ||
+        d.contains('math') ||
+        d == 'pc' ||
+        d.contains('phys') ||
+        d.contains('chim') ||
+        d.contains('svt');
+  }
+
+  Future<void> _openTeacherSheetReader(_ScienceTeacherSheetItem sheet) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => _TeacherSheetMarkdownViewer(sheet: sheet),
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -158,6 +418,8 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final student = ref.watch(studentProvider);
+    final showScienceTeacherSheets = _isSciencePole(student);
     final filtered = _statusFilter == null
         ? _items
         : _items.where((c) => c.statutEditorial == _statusFilter).toList();
@@ -166,38 +428,236 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
         .length;
     final publishedCount = _items.where((c) => c.statutEditorial.isPublished).length;
 
-    return Scaffold(
-      backgroundColor: AppColors.backgroundLight,
-      appBar: EduAppBar(
-        title: const Text(
-          'Mes productions',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-        ),
-        backgroundColor: const Color(0xFF0F3D2E),
-        foregroundColor: Colors.white,
-        breadcrumbDark: true,
-        fallbackRoute: '/contributeurs',
-        breadcrumbs: const [
-          EduBreadcrumbItem('Accueil', route: '/contributeurs'),
-          EduBreadcrumbItem('Espace DPF', route: '/contributeurs'),
-          EduBreadcrumbItem('Mes productions'),
-        ],
-        actions: [
-          IconButton(
-            tooltip: 'Actualiser',
-            onPressed: _load,
-            icon: const Icon(Icons.refresh_rounded),
+    final personalTab = _buildPersonalProductionsBody(
+      filtered: filtered,
+      draftCount: draftCount,
+      publishedCount: publishedCount,
+    );
+
+    if (!showScienceTeacherSheets) {
+      return Scaffold(
+        backgroundColor: AppColors.backgroundLight,
+        appBar: EduAppBar(
+          title: const Text(
+            'Mes productions',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
           ),
-        ],
+          backgroundColor: const Color(0xFF0F3D2E),
+          foregroundColor: Colors.white,
+          breadcrumbDark: true,
+          fallbackRoute: '/contributeurs',
+          breadcrumbs: const [
+            EduBreadcrumbItem('Accueil', route: '/contributeurs'),
+            EduBreadcrumbItem('Espace DPF', route: '/contributeurs'),
+            EduBreadcrumbItem('Mes productions'),
+          ],
+          actions: [
+            IconButton(
+              tooltip: 'Actualiser',
+              onPressed: _load,
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: _promptNewProduction,
+          backgroundColor: const Color(0xFF0F3D2E),
+          foregroundColor: Colors.white,
+          icon: const Icon(Icons.add_rounded),
+          label: const Text('Nouvelle production'),
+        ),
+        body: personalTab,
+      );
+    }
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundLight,
+        appBar: EduAppBar(
+          title: const Text(
+            'Mes productions — DPF Sciences',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+          ),
+          backgroundColor: const Color(0xFF0F3D2E),
+          foregroundColor: Colors.white,
+          breadcrumbDark: true,
+          fallbackRoute: '/contributeurs',
+          breadcrumbs: const [
+            EduBreadcrumbItem('Accueil', route: '/contributeurs'),
+            EduBreadcrumbItem('Espace DPF', route: '/contributeurs'),
+            EduBreadcrumbItem('Mes productions'),
+          ],
+          actions: [
+            IconButton(
+              tooltip: 'Actualiser',
+              onPressed: _load,
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+          ],
+          bottom: const TabBar(
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+            indicatorColor: Color(0xFFD4AF37),
+            tabs: [
+              Tab(
+                icon: Icon(Icons.description_rounded, size: 18),
+                text: 'Cours Enseignant APC (27)',
+              ),
+              Tab(
+                icon: Icon(Icons.folder_special_rounded, size: 18),
+                text: 'Mes brouillons & apports',
+              ),
+            ],
+          ),
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: _promptNewProduction,
+          backgroundColor: const Color(0xFF0F3D2E),
+          foregroundColor: Colors.white,
+          icon: const Icon(Icons.add_rounded),
+          label: const Text('Nouvelle production'),
+        ),
+        body: TabBarView(
+          children: [
+            _buildScienceTeacherSheetsTab(),
+            personalTab,
+          ],
+        ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _promptNewProduction,
-        backgroundColor: const Color(0xFF0F3D2E),
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Nouvelle production'),
+    );
+  }
+
+  Widget _buildScienceTeacherSheetsTab() {
+    final visibleSheets = _selectedTeacherSheetGrade == null
+        ? _kScienceTeacherSheets
+        : _kScienceTeacherSheets
+            .where((s) => s.grade == _selectedTeacherSheetGrade)
+            .toList();
+
+    return SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0D223A).withValues(alpha: 0.07),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: const Color(0xFF0D223A).withValues(alpha: 0.25),
+                    ),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.school_rounded, color: Color(0xFF0D223A)),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Fiches de préparation Enseignant APC 50 min (4 moments / 8 étapes), livrets TD/Remédiation et 4 sujets BEPC 2027 (6e à 3e) réservés au Pôle Sciences.',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                            color: Color(0xFF0D223A),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                child: Row(
+                  children: [
+                    ChoiceChip(
+                      label: Text('Toutes (${_kScienceTeacherSheets.length})'),
+                      selected: _selectedTeacherSheetGrade == null,
+                      onSelected: (_) =>
+                          setState(() => _selectedTeacherSheetGrade = null),
+                    ),
+                    const SizedBox(width: 8),
+                    for (final g in const ['6ème', '5ème', '4ème', '3ème'])
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(
+                            '$g (${_kScienceTeacherSheets.where((s) => s.grade == g).length})',
+                          ),
+                          selected: _selectedTeacherSheetGrade == g,
+                          onSelected: (_) =>
+                              setState(() => _selectedTeacherSheetGrade = g),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+                  itemCount: visibleSheets.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 10),
+                  itemBuilder: (_, i) {
+                    final sheet = visibleSheets[i];
+                    return Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: const BorderSide(color: AppColors.border),
+                      ),
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 6),
+                        leading: CircleAvatar(
+                          backgroundColor: const Color(0xFF0D223A),
+                          child: Icon(sheet.icon, color: Colors.white, size: 19),
+                        ),
+                        title: Text(
+                          sheet.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                        subtitle: Text(
+                          sheet.subtitle,
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        trailing: FilledButton(
+                          onPressed: () => _openTeacherSheetReader(sheet),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFF0F3D2E),
+                            foregroundColor: Colors.white,
+                          ),
+                          child: const Text('Ouvrir'),
+                        ),
+                        onTap: () => _openTeacherSheetReader(sheet),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
-      body: SafeArea(
+    );
+  }
+
+  Widget _buildPersonalProductionsBody({
+    required List<TeacherContribution> filtered,
+    required int draftCount,
+    required int publishedCount,
+  }) {
+    return SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 900),
@@ -324,8 +784,7 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 
   Widget _buildProductionCard(TeacherContribution item) {
@@ -465,6 +924,92 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _TeacherSheetMarkdownViewer extends StatefulWidget {
+  final _ScienceTeacherSheetItem sheet;
+
+  const _TeacherSheetMarkdownViewer({required this.sheet});
+
+  @override
+  State<_TeacherSheetMarkdownViewer> createState() =>
+      _TeacherSheetMarkdownViewerState();
+}
+
+class _TeacherSheetMarkdownViewerState
+    extends State<_TeacherSheetMarkdownViewer> {
+  late Future<String> _contentFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _contentFuture = rootBundle.loadString(widget.sheet.assetPath);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
+      appBar: EduAppBar(
+        title: Text(
+          widget.sheet.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white, fontSize: 15),
+        ),
+        backgroundColor: const Color(0xFF0D223A),
+        foregroundColor: Colors.white,
+        breadcrumbDark: true,
+        fallbackRoute: '/contributeurs',
+        breadcrumbs: [
+          const EduBreadcrumbItem('Accueil', route: '/contributeurs'),
+          const EduBreadcrumbItem('Mes productions', route: '/contributeurs'),
+          EduBreadcrumbItem(widget.sheet.grade),
+        ],
+      ),
+      body: FutureBuilder<String>(
+        future: _contentFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  'Impossible de charger cette fiche Enseignant : ${snapshot.error}',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(18),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 880),
+                  child: Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: MarkdownBody(
+                      data: snapshot.data ?? '',
+                      selectable: true,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
