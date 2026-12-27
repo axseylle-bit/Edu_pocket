@@ -20,9 +20,12 @@ import '../../modules/role_applications/role_application_form_screen.dart';
 import '../../modules/role_applications/team_access_hub_screen.dart';
 import '../../modules/ip_training/ip_training_entry.dart'
     deferred as ip_training_lib;
-import '../../screens/chat/aleckse_chat_screen.dart';
-import '../../screens/chat/philosophers_hub_screen.dart';
-import '../../screens/chat/philosopher_chat_screen.dart';
+import '../../screens/chat/aleckse_chat_screen.dart'
+    deferred as aleckse_chat_lib;
+import '../../screens/chat/philosophers_hub_screen.dart'
+    deferred as philosophers_hub_lib;
+import '../../screens/chat/philosopher_chat_screen.dart'
+    deferred as philosopher_chat_lib;
 import '../../screens/dashboard/discipline_selection_screen.dart';
 import '../../screens/dashboard/discipline_workspace_screen.dart';
 import '../../screens/main/main_navigation_screen.dart';
@@ -47,10 +50,13 @@ import '../../screens/tp/philo_project_detail_screen.dart'
 import '../../screens/citations/citations_screen.dart';
 import '../../screens/parent/parent_platform_showcase_screen.dart';
 import '../../screens/parent/rapport_detaille_screen.dart';
-import '../../screens/resources/ipn_resources_screen.dart';
-import '../../screens/resources/library_screen.dart';
+import '../../screens/resources/ipn_resources_screen.dart'
+    deferred as ipn_lib;
+import '../../screens/resources/library_screen.dart'
+    deferred as library_lib;
 import '../../screens/onboarding/general_intro_screen.dart';
-import '../../screens/foyer/foyer_screen.dart';
+import '../../screens/foyer/foyer_screen.dart'
+    deferred as foyer_lib;
 import '../../screens/teacher/teacher_grading_screen.dart';
 import '../../modules/teacher_onboarding/widgets/teacher_access_gate.dart';
 import '../../modules/teacher_contributions/editorial_moderation_screen.dart'
@@ -58,10 +64,12 @@ import '../../modules/teacher_contributions/editorial_moderation_screen.dart'
 import '../../screens/dashboard/orientation_screen.dart';
 import '../../modules/bac_blanc/bac_blanc_hub_screen.dart'
     deferred as bac_blanc_lib;
-import '../../modules/scientists_chat/scientist_chat_screen.dart';
+import '../../modules/scientists_chat/scientist_chat_screen.dart'
+    deferred as scientist_chat_lib;
 import '../../modules/scientists_chat/scientist_persona.dart';
 import '../../modules/scientists_chat/scientists_catalog.dart';
-import '../../modules/scientists_chat/scientists_hub_screen.dart';
+import '../../modules/scientists_chat/scientists_hub_screen.dart'
+    deferred as scientists_hub_lib;
 import '../../modules/history_stories/history_stories_hub_screen.dart'
     deferred as history_hub_lib;
 import '../../modules/history_stories/history_story_detail_screen.dart'
@@ -325,9 +333,13 @@ final GoRouter appRouter = GoRouter(
             state.uri.queryParameters['subject'];
         final discipline = ScientistDiscipline.tryFromDbKey(rawDiscipline);
         final lock = state.uri.queryParameters['lock'] == '1';
-        return ScientistsHubScreen(
-          initialDiscipline: discipline,
-          lockDiscipline: lock && discipline != null,
+        return _DeferredRouteLoader(
+          loadLibrary: scientists_hub_lib.loadLibrary,
+          label: 'les Scientifiques',
+          builder: () => scientists_hub_lib.ScientistsHubScreen(
+            initialDiscipline: discipline,
+            lockDiscipline: lock && discipline != null,
+          ),
         );
       },
     ),
@@ -336,9 +348,13 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final id = state.pathParameters['id'] ?? '';
         final legacySlug = state.uri.queryParameters['legacySlug'];
-        return ScientistChatScreen(
-          scientistId: id,
-          initialLegacySlug: legacySlug,
+        return _DeferredRouteLoader(
+          loadLibrary: scientist_chat_lib.loadLibrary,
+          label: 'cet échange scientifique',
+          builder: () => scientist_chat_lib.ScientistChatScreen(
+            scientistId: id,
+            initialLegacySlug: legacySlug,
+          ),
         );
       },
     ),
@@ -347,9 +363,13 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final rawSubject = state.uri.queryParameters['subject'];
         final discipline = ScientistDiscipline.tryFromDbKey(rawSubject);
-        return ScientistsHubScreen(
-          initialDiscipline: discipline,
-          lockDiscipline: discipline != null,
+        return _DeferredRouteLoader(
+          loadLibrary: scientists_hub_lib.loadLibrary,
+          label: 'Origine des grandes inventions',
+          builder: () => scientists_hub_lib.ScientistsHubScreen(
+            initialDiscipline: discipline,
+            lockDiscipline: discipline != null,
+          ),
         );
       },
     ),
@@ -358,9 +378,13 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final slug = state.pathParameters['slug'] ?? '';
         final scientist = ScientistsCatalog.getByLegacySlug(slug);
-        return ScientistChatScreen(
-          scientistId: scientist?.id ?? 'archimede',
-          initialLegacySlug: slug,
+        return _DeferredRouteLoader(
+          loadLibrary: scientist_chat_lib.loadLibrary,
+          label: 'cette invention',
+          builder: () => scientist_chat_lib.ScientistChatScreen(
+            scientistId: scientist?.id ?? 'archimede',
+            initialLegacySlug: slug,
+          ),
         );
       },
     ),
@@ -816,9 +840,13 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final cycle = state.uri.queryParameters['cycle'];
         final discipline = state.uri.queryParameters['discipline'];
-        return LibraryScreen(
-          initialCycle: cycle,
-          initialDiscipline: discipline,
+        return _DeferredRouteLoader(
+          loadLibrary: library_lib.loadLibrary,
+          label: 'la Bibliothèque',
+          builder: () => library_lib.LibraryScreen(
+            initialCycle: cycle,
+            initialDiscipline: discipline,
+          ),
         );
       },
     ),
@@ -827,9 +855,13 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final cycle = state.uri.queryParameters['cycle'];
         final discipline = state.uri.queryParameters['discipline'];
-        return LibraryScreen(
-          initialCycle: cycle,
-          initialDiscipline: discipline,
+        return _DeferredRouteLoader(
+          loadLibrary: library_lib.loadLibrary,
+          label: 'la Bibliothèque',
+          builder: () => library_lib.LibraryScreen(
+            initialCycle: cycle,
+            initialDiscipline: discipline,
+          ),
         );
       },
     ),
@@ -846,11 +878,15 @@ final GoRouter appRouter = GoRouter(
             (discipline?.toLowerCase() == 'philo' ||
                 pole?.toLowerCase() == 'philo' ||
                 (category?.toLowerCase().contains('philo') ?? false));
-        final screen = IpnResourcesScreen(
-          initialCategory: category,
-          initialOrder: order,
-          filterDiscipline: discipline,
-          filterPole: pole,
+        final screen = _DeferredRouteLoader(
+          loadLibrary: ipn_lib.loadLibrary,
+          label: 'les Ressources officielles IPN',
+          builder: () => ipn_lib.IpnResourcesScreen(
+            initialCategory: category,
+            initialOrder: order,
+            filterDiscipline: discipline,
+            filterPole: pole,
+          ),
         );
         // La progression officielle IPN de Philosophie reste consultable en
         // lecture seule par tout enseignant (visiteur, en attente ou partenaire).
@@ -876,12 +912,16 @@ final GoRouter appRouter = GoRouter(
         return TeacherValidatedAccessGate(
           featureTitle: 'ALECKSE (IA)',
           discipline: discipline,
-          child: AleckseChatScreen(
-            mode: mode,
-            notion: notion,
-            subject: subject,
-            type: type,
-            methodologyId: methodologyId,
+          child: _DeferredRouteLoader(
+            loadLibrary: aleckse_chat_lib.loadLibrary,
+            label: 'ALECKSE (IA)',
+            builder: () => aleckse_chat_lib.AleckseChatScreen(
+              mode: mode,
+              notion: notion,
+              subject: subject,
+              type: type,
+              methodologyId: methodologyId,
+            ),
           ),
         );
       },
@@ -900,9 +940,13 @@ final GoRouter appRouter = GoRouter(
         return TeacherValidatedAccessGate(
           featureTitle: 'L’Agora des Philosophes',
           discipline: 'philo',
-          child: PhilosophersHubScreen(
-            initialNotion: notion,
-            initialLevel: parsedLevel,
+          child: _DeferredRouteLoader(
+            loadLibrary: philosophers_hub_lib.loadLibrary,
+            label: 'l’Agora des Philosophes',
+            builder: () => philosophers_hub_lib.PhilosophersHubScreen(
+              initialNotion: notion,
+              initialLevel: parsedLevel,
+            ),
           ),
         );
       },
@@ -915,9 +959,13 @@ final GoRouter appRouter = GoRouter(
         return TeacherValidatedAccessGate(
           featureTitle: 'L’Agora des Philosophes',
           discipline: 'philo',
-          child: PhilosopherChatScreen(
-            philosopherId: id,
-            notion: notion,
+          child: _DeferredRouteLoader(
+            loadLibrary: philosopher_chat_lib.loadLibrary,
+            label: 'ce philosophe',
+            builder: () => philosopher_chat_lib.PhilosopherChatScreen(
+              philosopherId: id,
+              notion: notion,
+            ),
           ),
         );
       },
@@ -928,7 +976,11 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: '/foyer',
-      builder: (context, state) => const FoyerScreen(),
+      builder: (context, state) => _DeferredRouteLoader(
+        loadLibrary: foyer_lib.loadLibrary,
+        label: 'le Foyer des Élèves',
+        builder: () => foyer_lib.FoyerScreen(),
+      ),
     ),
   ],
 );
