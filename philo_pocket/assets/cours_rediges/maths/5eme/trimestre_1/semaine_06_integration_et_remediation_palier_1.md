@@ -214,7 +214,7 @@ A) Uniquement les longueurs
 B) Uniquement les angles  
 C) Les longueurs, les angles, l'alignement et les aires  
 D) Aucune grandeur  
-*Réponse :* **C**. *Explication :* La symétrie axiale est une isométrie : elle conserve toutes les grandeurs métriques et géométriques.
+*Réponse :* **C**. *Explication :* La symétrie axiale conserve toutes les grandeurs métriques et géométriques.
 
 
 ---

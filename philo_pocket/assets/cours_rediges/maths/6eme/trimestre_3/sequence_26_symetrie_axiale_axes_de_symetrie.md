@@ -157,7 +157,7 @@ Cela implique deux conditions géométriques simultanées :
 
 ### 1. Les Propriétés de Conservation de la Symétrie Axiale
 
-La symétrie axiale est un déplacement par retournement sans déformation (une isométrie). Elle conserve rigoureusement toutes les grandeurs géométriques :
+La symétrie axiale est une transformation qui conserve les dimensions. Elle conserve rigoureusement toutes les grandeurs géométriques :
 
 | Propriété Géométrique | Ce qui se passe par symétrie axiale | Conséquence pratique |
 | :--- | :--- | :--- |
@@ -333,7 +333,7 @@ Pour compléter le motif, Madame Mougoula doit construire le demi-motif droit (A
 * **Exercice 3 :**
   1. O' est le symétrique de O par rapport à (d) (la droite (d) est la médiatrice de [OO']).
   2. Le cercle (C') a pour centre O' et pour rayon 3 cm.
-  3. **Rayon de (C') = 3 cm**. *Justification :* La symétrie axiale est une isométrie : elle conserve les distances et transforme un cercle en un cercle de même rayon.
+  3. **Rayon de (C') = 3 cm**. *Justification :* La symétrie axiale conserve les distances et transforme un cercle en un cercle de même rayon.
   4. **Mesure de l'angle symétrique = 55°** (la symétrie axiale conserve la mesure des angles).
 * **Exercice 4 :**
   1. Carré : ses 4 axes sont les 2 médiatrices des côtés opposés (passant par les milieux) et les 2 diagonales (AC) et (BD).
@@ -415,7 +415,7 @@ Si un triangle a pour aire 18 cm², quelle est l'aire de son triangle symétriqu
 - [x] C) 18 cm²
 - [ ] D) On ne peut pas savoir sans tracer
 > **Explication didactique :**  
-> *Bonne réponse : C.* La symétrie axiale est une isométrie : elle conserve rigoureusement les aires et les périmètres. L'aire reste égale à 18 cm².
+> *Bonne réponse : C.* La symétrie axiale conserve rigoureusement les aires et les périmètres. L'aire reste égale à 18 cm².
 
 ---
 

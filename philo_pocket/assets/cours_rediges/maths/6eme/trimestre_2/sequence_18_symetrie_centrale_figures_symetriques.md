@@ -184,7 +184,7 @@ Pour construire le symétrique d'un point A par rapport à un point O :
   * Si l'angle initial est un angle droit (90°), son symétrique est également un angle droit (90°).
 
 * **Symétrique d'un triangle :**  
-  Le symétrique d'un triangle ABC par rapport à un point O est un triangle A'B'C' **superposable** (isométrique) :
+  Le symétrique d'un triangle ABC par rapport à un point O est un triangle A'B'C' **superposable** (conservant les distances) :
   * Côtés correspondants de même longueur : A'B' = AB, B'C' = BC, A'C' = AC.
   * Angles correspondants de même mesure.
   * Côtés opposés deux à deux parallèles : (A'B') // (AB), (B'C') // (BC), (A'C') // (AC).
@@ -209,7 +209,7 @@ Pour construire le symétrique d'un point A par rapport à un point O :
 
 ### 3. Tableau Récapitulatif des Propriétés de Conservation
 
-La symétrie centrale est un déplacement sans déformation (une isométrie). Elle conserve TOUTES les propriétés géométriques fondamentales :
+La symétrie centrale est un déplacement sans déformation. Elle conserve TOUTES les propriétés géométriques fondamentales :
 
 | Propriété Géométrique | Ce qui se passe par symétrie centrale | Conséquence pratique |
 | :--- | :--- | :--- |
@@ -419,7 +419,7 @@ Le symétrique d'un segment [AB] de longueur 7,5 cm par rapport à un point O es
 - [x] C) 7,5 cm
 - [ ] D) On ne peut pas savoir sans connaître la position de O
 > **Explication didactique :**  
-> *Bonne réponse : C.* La symétrie centrale est une isométrie : elle conserve rigoureusement les longueurs, quelle que soit la position du centre O dans le plan.
+> *Bonne réponse : C.* La symétrie centrale conserve rigoureusement les longueurs, quelle que soit la position du centre O dans le plan.
 
 ---
 

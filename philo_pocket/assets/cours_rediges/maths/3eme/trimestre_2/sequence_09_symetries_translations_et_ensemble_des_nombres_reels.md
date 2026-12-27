@@ -16,7 +16,7 @@
 
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'élève de 3ème sera capable de :
-1. **Distinguer et composer les transformations du plan** : symétrie orthogonale (par rapport à une droite), symétrie centrale (par rapport à un point) et translation (glissement selon un vecteur).
+1. **Distinguer et composer les transformations du plan** : symétrie orthogonale (par rapport à une droite), symétrie centrale (par rapport à un point) et translation selon un vecteur.
 2. **Identifier les éléments caractéristiques de chaque transformation** : axe pour la réflexion, centre pour le demi-tour, vecteur (direction, sens, longueur) pour la translation.
 3. **Comprendre l'emboîtement des ensembles de nombres** : N (entiers naturels) ⊂ Z (entiers relatifs) ⊂ D (décimaux) ⊂ Q (rationnels) ⊂ R (nombres réels).
 4. **Identifier la nature d'un nombre** (entier, décimal, rationnel ou irrationnel comme √2, √3, π).

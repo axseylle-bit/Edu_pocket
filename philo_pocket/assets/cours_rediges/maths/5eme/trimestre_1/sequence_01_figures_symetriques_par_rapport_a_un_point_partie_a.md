@@ -267,7 +267,7 @@ D) CD = 2 × CI'
 **Question 8 :** Géométriquement, la symétrie centrale par rapport à un point équivaut à :  
 A) Un quart de tour (rotation de 90°)  
 B) Un demi-tour (rotation de 180°)  
-C) Un glissement en ligne droite (translation)  
+C) Un déplacement rectiligne sans rotation (translation)  
 D) Un pliage le long d'une droite  
 *Réponse :* **B**. *Explication :* La symétrie centrale correspond exactement à un demi-tour (rotation de 180°) autour du centre de symétrie.
 

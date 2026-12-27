@@ -140,7 +140,7 @@ Certains triangles possèdent des propriétés géométriques remarquables :
 ### 3. Les Triangles Superposables
 
 * **Définition :**  
-  Deux triangles sont dits **superposables** lorsqu'on peut les faire coïncider exactement l'un sur l'autre (par glissement ou retournement) : ils ont exactement la même forme et les mêmes dimensions.
+  Deux triangles sont dits **superposables** lorsqu'on peut les faire coïncider exactement l'un sur l'autre (par déplacement ou retournement) : ils ont exactement la même forme et les mêmes dimensions.
 
 * **La Règle des Trois Côtés Égaux (IPN 6ème) :**  
   > Si deux triangles ont leurs **trois côtés respectivement de même longueur deux à deux**, alors ils sont **obligatoirement superposables** !

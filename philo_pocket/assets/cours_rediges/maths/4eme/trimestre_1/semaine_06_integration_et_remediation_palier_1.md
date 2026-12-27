@@ -267,7 +267,7 @@ Si une figure F a un périmètre de 28 cm, quel est le périmètre de son symét
 - C) 56 cm
 - D) 28π cm
 *Réponse correcte :* **B**  
-*Explication :* La symétrie orthogonale (axiale) est une isométrie : elle conserve parfaitement les longueurs de tous les segments, et donc le périmètre total de la figure.
+*Explication :* La symétrie orthogonale (axiale) conserve parfaitement les longueurs de tous les segments, et donc le périmètre total de la figure.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

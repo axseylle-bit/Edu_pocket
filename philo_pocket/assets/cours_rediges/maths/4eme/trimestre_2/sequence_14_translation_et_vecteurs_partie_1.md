@@ -28,7 +28,7 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le mouvement d'un wagonnet minier sur les rails rectilignes de Moanda ou d'une pirogue glissant sur l'eau calme d'Omboué sans tourner ni pivoter. | Décrit le déplacement : tous les points bougent de la même distance, dans la même direction et le même sens. Découvre la translation. | Papier calque, ardoise, règles parallèles. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le mouvement d'un wagonnet minier sur les rails rectilignes de Moanda ou d'une pirogue se déplaçant en ligne droite sur l'eau calme d'Omboué sans tourner ni pivoter. | Décrit le déplacement : tous les points bougent de la même distance, dans la même direction et le même sens. Découvre la translation. | Papier calque, ardoise, règles parallèles. |
 | **2. Apprentissage systématique** | 1 séance de 50 min | Définit formellement la translation par le parallélogramme, introduit le vecteur fléché, explicite les 3 composantes (direction, sens, norme), dresse le tableau des conservations. | Note les définitions, apprend à construire l'image d'un point au compas (4ème sommet d'un parallélogramme), mémorise le vocabulaire vectoriel. | Cahier de cours : règles fondamentales encadrées, constructions types codées. |
 | **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices de tracé d'images de figures complexes (triangles, cercles) et des démonstrations utilisant le parallélogramme. | Trace les figures avec précision au compas, justifie des égalités de longueurs et des parallélismes par conservation. | Fiche de TD niveaux 1 et 2, compas et règle graduée. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Propose un problème de motif de pagne traditionnel à Franceville et un mini-quiz d'auto-évaluation. | Mobilise la translation pour reconstituer une frise et calculer l'aire totale couverte par conservation. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
@@ -40,7 +40,7 @@
 
 ## II. Cours structuré et Savoirs fondamentaux
 
-### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LA TRANSLATION (GLISSEMENT ET PARALLÉLOGRAMME)
+### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LA TRANSLATION ET LE PARALLÉLOGRAMME
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Sur le site d'extraction de manganèse de **Moanda**, un chariot de minerai se déplace sur un rail rectiligne horizontal d'un point A vers un point B distant de 5 mètres :
@@ -54,7 +54,7 @@ Quelle est la nature géométrique du quadrilatère formé par les quatre points
 ### 2. Cours magistral : Définition de la Translation
 
 #### A. Les trois caractéristiques fondamentales du déplacement
-Le glissement qui amène le point A sur le point B est caractérisé par :
+La translation qui transforme le point A en le point B est caractérisé par :
 1. **Une direction :** celle de la droite (AB).
 2. **Un sens :** de A vers B (la flèche pointe vers B).
 3. **Une longueur (ou distance) :** la longueur du segment AB.
@@ -99,7 +99,7 @@ Pour construire le point M' image de M par la translation qui transforme A en B 
 ---
 
 ### 2. Propriétés de conservation de la translation
-La translation est un déplacement rigide (une isométrie directe). Elle conserve toutes les caractéristiques géométriques d'une figure :
+La translation est une transformation qui conserve les dimensions. Elle conserve toutes les caractéristiques géométriques d'une figure :
 
 | Propriété conservée | Description mathématique | Conséquence sur la figure image |
 | :--- | :--- | :--- |
@@ -199,7 +199,7 @@ Pour créer la frise, la créatrice applique successivement 5 translations ident
 
 ### Corrigé Niveau 3 (Frise de Franceville) (3 pts)
 1. Aire(T₁) = (Base × Hauteur) / 2 = (4 × 3) / 2 = 12 / 2 = **6 cm²**. (0,75 pt)
-2. La translation est une isométrie qui conserve les longueurs et les aires. Chacun des 6 triangles images a exactement la même aire de **6 cm²**. (0,75 pt)
+2. La translation conserve les longueurs et les aires. Chacun des 6 triangles images a exactement la même aire de **6 cm²**. (0,75 pt)
 3. Chaque motif a une base de 4 cm. Pour 6 motifs juxtaposés : Longueur totale = 6 × 4 cm = **24 cm**. (0,75 pt)
 4. Chaque sommet supérieur Cₙ₊₁ est l'image du précédent Cₙ par la translation de vecteur horizontal u. La droite joignant les images est obtenue par translation de la direction horizontale : elle est donc **strictement parallèle à la droite des bases**. (0,75 pt)
 
@@ -258,7 +258,7 @@ Si un disque a une aire de 50 cm², quelle est l'aire de son image par une trans
 *Explication :* La translation conserve scrupuleusement les aires de toutes les figures géométriques.
 
 ### Question 6
-Quelle transformation géométrique correspond au glissement d'un objet sans rotation ni déformation ?
+Quelle transformation géométrique correspond au déplacement rectiligne d'une figure sans rotation ni déformation ?
 - A) La symétrie axiale
 - B) La translation
 - C) Le quart de tour
@@ -273,7 +273,7 @@ Un angle mesure 72°. Que mesure son image par une translation ?
 - C) 72°
 - D) 108°
 *Réponse correcte :* **C**  
-*Explication :* La translation est une isométrie qui conserve rigoureusement la mesure des angles.
+*Explication :* La translation conserve rigoureusement la mesure des angles.
 
 ### Question 8
 Si A et B sont deux points distincts, quel est le symétrique du segment [AB] par rapport au milieu de [AB] ?

@@ -22,7 +22,7 @@
 4. **Propriété de Thalès :** Écrire et exploiter les trois rapports égaux dans un triangle pour calculer des longueurs inaccessibles.
 5. **Trigonométrie :** Utiliser la formule du cosinus pour calculer une longueur ou un angle aigu.
 6. **Équations du premier degré :** Résoudre des équations de type ax + b = c et ax + b = cx + d.
-7. **Translation et vecteurs :** Construire des images géométriques par glissement et caractériser l'égalité vectorielle par le parallélogramme.
+7. **Translation et vecteurs :** Construire des images géométriques par translation et caractériser l'égalité vectorielle par le parallélogramme.
 
 ---
 
@@ -107,7 +107,7 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
    La distance au sol entre le repère D et le point A est **DA = 6 mètres** (rappel : HA = 18 m et SH = 24 m).  
    Appliquer le théorème de Thalès pour calculer la hauteur CD du point de visée. *(2,5 points)*
 2. Une section de tablier rectangulaire T₁ de 20 m de long sur 8 m de large est déplacée le long des rails de montage par une translation de vecteur horizontal de 50 mètres pour former la section finale T₂.
-   a) Quelle est la forme géométrique et l'aire de la section T₂ après glissement ? Justifier par une propriété de la translation. *(1,5 point)*
+   a) Quelle est la forme géométrique et l'aire de la section T₂ après translation ? Justifier par une propriété de la translation. *(1,5 point)*
    b) Que peut-on dire de la droite portant la bordure de T₁ et de celle portant la bordure de T₂ ? *(1 point)*
 
 ---
@@ -157,7 +157,7 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
    D'après Thalès : AD / AH = AC / AS = CD / SH.  
    6 / 18 = CD / 24  
    CD = (6 × 24) / 18 = 144 / 18 = **8 mètres**. (2,5 pts)
-2. a) La translation conserve la forme des figures (isométrie) ainsi que leurs aires. La section T₂ est donc un rectangle identique de 20 m × 8 m, et son aire vaut : Aire = 20 × 8 = **160 m²**. (1,5 pt)  
+2. a) La translation conserve la forme des figures ainsi que leurs aires. La section T₂ est donc un rectangle identique de 20 m × 8 m, et son aire vaut : Aire = 20 × 8 = **160 m²**. (1,5 pt)  
    b) La translation transforme toute droite en une droite qui lui est **strictement parallèle**. (1 pt)
 
 ---
@@ -242,7 +242,7 @@ Quelle est la solution de l'équation 5x - 4 = 21 ?
 *Explication :* 5x = 21 + 4 = 25 => x = 25 / 5 = 5.
 
 ### Question 7
-Quelle transformation géométrique glisse une figure sans la faire pivoter ni déformer ?
+Quelle transformation géométrique déplace une figure en ligne droite sans la faire pivoter ni la déformer ?
 - A) La translation
 - B) La symétrie centrale
 - C) L'homothétie

@@ -89,7 +89,7 @@ Comment caractériser géométriquement ces deux transformations et comment cons
 ### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : PROPRIÉTÉS DE CONSERVATION ET FIGURES USUELLES
 
 ### 1. Tableau comparatif des propriétés de conservation
-Les deux symétries sont des isométries (elles conservent les dimensions), mais présentent une différence fondamentale sur l'orientation et les droites :
+Les deux symétries conservent les dimensions, mais présentent une différence fondamentale sur l'orientation et les droites :
 
 | Propriété | Symétrie centrale (par rapport à O) | Symétrie orthogonale (par rapport à (d)) |
 | :--- | :--- | :--- |
@@ -284,7 +284,7 @@ Quelle transformation géométrique inverse le sens d'orientation d'une figure (
 - C) La translation
 - D) Le quart de tour
 *Réponse correcte :* **B**  
-*Explication :* La symétrie axiale/orthogonale est une isométrie indirecte qui inverse l'orientation du plan (effet miroir gauche/droite).
+*Explication :* La symétrie axiale/orthogonale inverse l'orientation du plan (effet miroir gauche/droite).
 
 ### Question 8
 Si un disque a pour aire 25π cm², quelle est l'aire de son symétrique par une symétrie centrale ?
@@ -293,7 +293,7 @@ Si un disque a pour aire 25π cm², quelle est l'aire de son symétrique par une
 - C) 25π cm²
 - D) 625π cm²
 *Réponse correcte :* **C**  
-*Explication :* La symétrie centrale est une isométrie : elle conserve parfaitement les longueurs, les rayons et donc les aires.
+*Explication :* La symétrie centrale conserve parfaitement les longueurs, les rayons et donc les aires.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

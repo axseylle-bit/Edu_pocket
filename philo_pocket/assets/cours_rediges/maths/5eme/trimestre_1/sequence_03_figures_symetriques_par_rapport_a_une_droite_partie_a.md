@@ -203,7 +203,7 @@ Sur le plan de taille du masque :
 2. **Œil droit :**  
    * Le centre G' est le symétrique de G par rapport à (d). Par conservation des distances à l'axe, G' est situé exactement à **3 cm de l'axe (d)**.  
    * Par conservation des longueurs, le rayon de l'œil droit est exactement égal à celui de l'œil gauche : **2 cm**.
-3. **Erreur de l'apprenti :** L'apprenti se trompe. La symétrie axiale conserve rigoureusement la mesure des angles (les angles sont isométriques). Donc la mesure de l'angle G'-T'-P' est rigoureusement égale à **72°**, et non 108°.
+3. **Erreur de l'apprenti :** L'apprenti se trompe. La symétrie axiale conserve rigoureusement la mesure des angles (les angles sont conservant les distances). Donc la mesure de l'angle G'-T'-P' est rigoureusement égale à **72°**, et non 108°.
 4. **Scarification centrale :** Les points situés sur l'axe de symétrie (d) sont des points invariants (leur distance à l'axe est nulle). Lors du pliage le long de (d), ils ne changent pas de position et se superposent à eux-mêmes.
 
 ---
@@ -247,7 +247,7 @@ D) Un ovale aplati
 
 **Question 6 :** Deux figures symétriques par rapport à une droite :  
 A) Ne se superposent jamais  
-B) Se superposent exactement par glissement  
+B) Se superposent exactement par translation  
 C) Se superposent exactement par pliage le long de la droite  
 D) Ont toujours des aires différentes  
 *Réponse :* **C**. *Explication :* La symétrie axiale correspond géométriquement à un pliage le long de l'axe.

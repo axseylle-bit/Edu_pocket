@@ -6,18 +6,19 @@ import 'package:markdown/markdown.dart' as md;
 
 import '../utils/math_text_formatter.dart';
 
-/// Jeton interne sûr (sans `|`, `*`, `_`, `[`, `]`, `$`) pour préserver
-/// les 4 notations mathématiques canoniques dans Markdown :
-/// - Angle : `⟦angle:ABC⟧` (grand chapeau couvrant toutes les lettres)
+/// Jetons internes sûrs (sans `|`, `*`, `_`, `[`, `]`, `$`) pour préserver
+/// les 5 notations mathématiques canoniques dans Markdown :
+/// - Angle : `⟦angle:ABC⟧` (grand chapeau couvrant toutes les lettres, de A à C)
 /// - Racine carrée : `⟦sqrt:a + b⟧` (radical + barre supérieure vinculum)
-/// - Vecteur : `⟦vec:AB⟧` ou `⟦vec:u⟧` (flèche horizontale au-dessus)
-/// - Quotient : `⟦frac:a¦b⟧` (numérateur / barre horizontale / dénominateur)
+/// - Vecteur : `⟦vec:AB⟧` ou `⟦vec:u⟧` (flèche horizontale couvrant tout le nom)
+/// - Quotient : `⟦frac:a¦b⟧` (numérateur / barre horizontale / dénominateur, récursif)
+/// - Indice : `⟦sub:S¦O⟧`, `⟦sub:t¦vec:AB⟧`, `⟦sub:x¦A⟧` (vrai indice abaissé)
 const String _kOpenToken = '⟦';
 const String _kCloseToken = '⟧';
-const String _kFracSep = '¦';
+const String _kPairSep = '¦';
 
 final RegExp _kMathTokenRegex = RegExp(
-  r'⟦(angle|sqrt|vec|frac):([^⟧]+)⟧',
+  r'⟦(angle|sqrt|vec|frac|sub):([^⟧]+)⟧',
 );
 
 /// Extension Markdown GFM enrichie de la syntaxe mathématique inline.
@@ -31,7 +32,7 @@ md.ExtensionSet buildMathMarkdownExtensionSet() {
   );
 }
 
-/// Builders Markdown associés aux 4 notations mathématiques graphiques.
+/// Builders Markdown associés aux 5 notations mathématiques graphiques.
 Map<String, MarkdownElementBuilder> buildMathMarkdownBuilders({
   TextStyle? baseStyle,
 }) {
@@ -41,22 +42,26 @@ Map<String, MarkdownElementBuilder> buildMathMarkdownBuilders({
     'math_sqrt': builder,
     'math_vec': builder,
     'math_frac': builder,
+    'math_sub': builder,
   };
 }
 
 /// Indique si le texte contient au moins un jeton mathématique graphique.
 bool containsRichMathTokens(String text) => text.contains(_kOpenToken);
 
-/// Prépare un texte Markdown (hors blocs de code) pour afficher les 4 vraies
-/// notations mathématiques graphiques (angle avec grand chapeau, racine carrée
-/// avec barre supérieure, vecteur avec flèche au-dessus, quotient empilé) tout
-/// en conservant le formatage Unicode de [MathTextFormatter] pour le reste.
+/// Prépare un texte Markdown (hors blocs de code) pour afficher uniformément
+/// les 5 notations mathématiques graphiques :
+/// 1. Angle avec grand chapeau couvrant toutes les lettres (extrémités incluses)
+/// 2. Racine carrée avec radical et barre supérieure (vinculum)
+/// 3. Vecteur avec flèche horizontale couvrant tout le nom
+/// 4. Quotient / fraction empilée (avec racines/indices récursifs)
+/// 5. Notation indicielle (vrais indices abaissés)
 String prepareRichMathMarkdown(String input) {
   if (input.isEmpty) return input;
   var s = input;
 
   // 1) Extraire les commandes LaTeX canoniques AVANT MathTextFormatter afin de
-  //    conserver leur structure graphique (angle, vecteur, racine, fraction).
+  //    conserver leur structure graphique exacte.
   s = _tokenizeLatexCommand1(s, r'\widehat', 'angle');
   s = _tokenizeLatexCommand1(s, r'\hat', 'angle');
   s = _tokenizeLatexCommand1(s, r'\overrightarrow', 'vec');
@@ -67,49 +72,22 @@ String prepareRichMathMarkdown(String input) {
   // 2) Formater le reste du LaTeX ($...$, puissances, symboles, degrés, etc.)
   s = MathTextFormatter.format(s);
 
-  // 3) Convertir les écritures usuelles des cours 6e-3e en notations graphiques :
+  // 3) Uniformiser les ANGLES (partout : après "mes", après "angle(s)", ou
+  //    toute notation 3 lettres avec chapeau sur la lettre du milieu : BÂC, AÔB)
+  s = _tokenizeAngles(s);
 
-  // 3a) Angles après "mes " : mes BÂC / mes AB̂C / mes P̂ / mes P^ / mes ABC / mes B
-  s = s.replaceAllMapped(
-    RegExp(r'\b(mes\s+)([A-Z][A-ZÂÊÎÔÛ\u0302\x27]{1,4})(?![A-Za-z])'),
-    (m) {
-      final rawLetters = _stripCircumflex(m.group(2)!);
-      if (rawLetters.length == 3 ||
-          (rawLetters.length == 4 && rawLetters.contains("'"))) {
-        return '${m.group(1)}$_kOpenToken' 'angle:$rawLetters$_kCloseToken';
-      }
-      return m.group(0)!;
-    },
-  );
-  s = s.replaceAllMapped(
-    RegExp(r'\b(mes\s+)([A-ZÂÊÎÔÛ])[\u0302\^]?(\x27?)(?=\s*[=,;)\+\-−<≤>≥°]|\s*$)'),
-    (m) {
-      final letter = '${_stripCircumflex(m.group(2)!)}${m.group(3)!}';
-      return '${m.group(1)}$_kOpenToken' 'angle:$letter$_kCloseToken';
-    },
-  );
+  // 4) Uniformiser les VECTEURS (vecteur(OM'), vecteur AB, vecteurs AB et AC,
+  //    vecteurs u(3 ; -2) et v(-6 ; 4), vecteur u)
+  s = _tokenizeVectors(s);
 
-  // 3b) Vecteurs écrits "vecteur(OM')" ou "vecteur AB" / "vecteur u"
-  s = s.replaceAllMapped(
-    RegExp(r'\bvecteur\s*\(\s*([A-Za-z][A-Za-z0-9\x27]{0,3})\s*\)',
-        caseSensitive: false),
-    (m) => '${_kOpenToken}vec:${m.group(1)!}$_kCloseToken',
-  );
-  s = s.replaceAllMapped(
-    RegExp(r'\b(vecteurs?\s+)([A-Z]{2}\x27?)\b'),
-    (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
-  );
-  s = s.replaceAllMapped(
-    RegExp(r'\b(vecteur\s+)([uvw])\b(?![a-z])'),
-    (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
-  );
+  // 5) Uniformiser les INDICES (S_O, S_(d), t_⟦vec:AB⟧, x_A, y_B, C_1, d1, T1, A1B1)
+  s = _tokenizeSubscripts(s);
 
-  // 3c) Racines carrées Unicode : √(a + b), √[...], √48, √a, √Δ
+  // 6) Uniformiser les RACINES CARRÉES Unicode (√(a+b), √[...], √48, √a, √Δ)
   s = _tokenizeUnicodeSquareRoots(s);
 
-  // 3d) Quotients / fractions numériques ou algébriques simples (ex. 3/4, a/b,
-  //     √3/2) sans toucher aux dates (2026/2027), notes (/20), unités (km/h)
-  //     ni mots français (et/ou, IPN/IGS).
+  // 7) Uniformiser les QUOTIENTS / FRACTIONS (numériques, géométriques AM/AB,
+  //    algébriques a/b, puissances 28/10², racines √3/2 et √12/√3)
   s = _tokenizeInlineFractions(s);
 
   return s;
@@ -137,6 +115,111 @@ String _stripCircumflex(String input) {
   return sb.toString();
 }
 
+String _tokenizeAngles(String input) {
+  var s = input;
+
+  // a) "angles ABC et EFG" (les deux angles)
+  s = s.replaceAllMapped(
+    RegExp(r'\b(angles\s+)([A-Z]\x27?[A-ZÂÊÎÔÛ]\u0302?\x27?[A-Z]\x27?)(\s+et\s+)([A-Z]\x27?[A-ZÂÊÎÔÛ]\u0302?\x27?[A-Z]\x27?)(?![A-Za-z])'),
+    (m) =>
+        '${m.group(1)}${_kOpenToken}angle:${_stripCircumflex(m.group(2)!)}$_kCloseToken${m.group(3)}${_kOpenToken}angle:${_stripCircumflex(m.group(4)!)}$_kCloseToken',
+  );
+
+  // b) "mes ABC", "mes A'B'C'", "mes BÂC", "mes MÔM'", "angle ABC", "angle A'B'C'"
+  s = s.replaceAllMapped(
+    RegExp(r"\b(mes\s+|l'angle\s+|angle\s+)([A-Z]\x27?[A-ZÂÊÎÔÛ]\u0302?\x27?[A-Z]\x27?)(?![A-Za-z])"),
+    (m) =>
+        '${m.group(1)}${_kOpenToken}angle:${_stripCircumflex(m.group(2)!)}$_kCloseToken',
+  );
+
+  // c) "mes P^", "mes P̂", "mes B = 60°", "angle Â"
+  s = s.replaceAllMapped(
+    RegExp(r"\b(mes\s+|l'angle\s+|angle\s+)([A-ZÂÊÎÔÛ])[\u0302\^]?(\x27?)(?=\s*[=,;)\+\-−<≤>≥°]|\s*$)"),
+    (m) {
+      final letter = '${_stripCircumflex(m.group(2)!)}${m.group(3)!}';
+      return '${m.group(1)}${_kOpenToken}angle:$letter$_kCloseToken';
+    },
+  );
+
+  // d) Toute notation 3 lettres portant déjà un chapeau au milieu (BÂC, AÔB,
+  //    MÔM', AB̂C) même sans "mes" devant (ex. cos(BÂC), BÂC = 45°).
+  s = s.replaceAllMapped(
+    RegExp(r"(?<![A-Za-z⟦])([A-Z]\x27?(?:[ÂÊÎÔÛ]|[A-Z]\u0302)\x27?[A-Z]\x27?)(?![A-Za-z⟧])"),
+    (m) => '${_kOpenToken}angle:${_stripCircumflex(m.group(1)!)}$_kCloseToken',
+  );
+
+  return s;
+}
+
+String _tokenizeVectors(String input) {
+  var s = input;
+
+  // a) "vecteur(OM')" ou "vecteur(AB)"
+  s = s.replaceAllMapped(
+    RegExp(r'\bvecteur\s*\(\s*([A-Za-z][A-Za-z0-9\x27]{0,3})\s*\)',
+        caseSensitive: false),
+    (m) => '${_kOpenToken}vec:${m.group(1)!}$_kCloseToken',
+  );
+
+  // b) "vecteurs AB et AC" (les deux vecteurs à 2 majuscules)
+  s = s.replaceAllMapped(
+    RegExp(r'\b(vecteurs\s+)([A-Z]{2}\x27?)(\s+et\s+)([A-Z]{2}\x27?)\b'),
+    (m) =>
+        '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken${m.group(3)}${_kOpenToken}vec:${m.group(4)!}$_kCloseToken',
+  );
+
+  // c) "vecteurs u(3 ; -2) et v(-6 ; 4)" ou "vecteurs u et v"
+  s = s.replaceAllMapped(
+    RegExp(r'\b(vecteurs\s+)([uvw])(\([^)]*\))?(\s+et\s+)([uvw])(\([^)]*\))?\b'),
+    (m) =>
+        '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken${m.group(3) ?? ''}${m.group(4)}${_kOpenToken}vec:${m.group(5)!}$_kCloseToken${m.group(6) ?? ''}',
+  );
+
+  // d) "vecteur AB", "vecteur OM'", "vecteur u"
+  s = s.replaceAllMapped(
+    RegExp(r'\b(vecteurs?\s+)([A-Z]{2}\x27?)\b'),
+    (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
+  );
+  s = s.replaceAllMapped(
+    RegExp(r'\b(vecteur\s+)([uvw])\b(?![a-z])'),
+    (m) => '${m.group(1)}${_kOpenToken}vec:${m.group(2)!}$_kCloseToken',
+  );
+
+  return s;
+}
+
+String _tokenizeSubscripts(String input) {
+  var s = input;
+
+  // a) Translation indicée par un vecteur : t_⟦vec:AB⟧ ou t_⟦vec:u⟧
+  s = s.replaceAllMapped(
+    RegExp(r'\b([tT])_⟦vec:([^⟧]+)⟧'),
+    (m) => '${_kOpenToken}sub:${m.group(1)!}${_kPairSep}vec:${m.group(2)!}$_kCloseToken',
+  );
+
+  // b) Symétries et indices avec underscore : S_O, S_(d), S_I, x_A, y_B, C_1, u_n
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9_⟦])([A-Za-z])_(\([A-Za-zΔ0-9\x27]+\)|[A-Za-z0-9\x27]{1,3})(?![A-Za-z0-9_⟧])'),
+    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+  );
+
+  // c) Points indicés collés (A1B1 -> A₁B₁, A2B2 -> A₂B₂)
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9⟦])([A-Z])([1-4])([A-Z])([1-4])(?![A-Za-z0-9⟧])'),
+    (m) =>
+        '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken${_kOpenToken}sub:${m.group(3)!}$_kPairSep${m.group(4)!}$_kCloseToken',
+  );
+
+  // d) Droites, triangles, longueurs et rapports indicés collés :
+  //    d1, d2, T1, T2, T3, T4, L1, L2, k1, k2 (sans toucher à C1..C4 critères)
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9⟦])([dTLkxyu])([0-4])(?![A-Za-z0-9⟧])'),
+    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+  );
+
+  return s;
+}
+
 String _tokenizeLatexCommand1(String input, String cmd, String tokenType) {
   var s = input;
   var searchFrom = 0;
@@ -144,9 +227,7 @@ String _tokenizeLatexCommand1(String input, String cmd, String tokenType) {
     final idx = s.indexOf(cmd, searchFrom);
     if (idx == -1) break;
     final afterCmd = idx + cmd.length;
-    // Vérifier frontière de commande (pas \vector quand on cherche \vec)
-    if (afterCmd < s.length &&
-        RegExp(r'[a-zA-Z]').hasMatch(s[afterCmd])) {
+    if (afterCmd < s.length && RegExp(r'[a-zA-Z]').hasMatch(s[afterCmd])) {
       searchFrom = afterCmd;
       continue;
     }
@@ -159,10 +240,12 @@ String _tokenizeLatexCommand1(String input, String cmd, String tokenType) {
       searchFrom = afterCmd;
       continue;
     }
-    final innerFormatted =
+    var innerFormatted =
         MathTextFormatter.format(group.content.trim()).replaceAll(_kCloseToken, '');
-    final replacement =
-        '$_kOpenToken$tokenType:$innerFormatted$_kCloseToken';
+    if (tokenType == 'angle') {
+      innerFormatted = _stripCircumflex(innerFormatted);
+    }
+    final replacement = '$_kOpenToken$tokenType:$innerFormatted$_kCloseToken';
     s = s.replaceRange(idx, group.end, replacement);
     searchFrom = idx + replacement.length;
   }
@@ -177,8 +260,7 @@ String _tokenizeLatexFractions(String input) {
       final idx = s.indexOf(cmd, searchFrom);
       if (idx == -1) break;
       final afterCmd = idx + cmd.length;
-      if (afterCmd < s.length &&
-          RegExp(r'[a-zA-Z]').hasMatch(s[afterCmd])) {
+      if (afterCmd < s.length && RegExp(r'[a-zA-Z]').hasMatch(s[afterCmd])) {
         searchFrom = afterCmd;
         continue;
       }
@@ -202,8 +284,7 @@ String _tokenizeLatexFractions(String input) {
       }
       final num = MathTextFormatter.format(g1.content.trim());
       final den = MathTextFormatter.format(g2.content.trim());
-      final replacement =
-          '${_kOpenToken}frac:$num$_kFracSep$den$_kCloseToken';
+      final replacement = '${_kOpenToken}frac:$num$_kPairSep$den$_kCloseToken';
       s = s.replaceRange(idx, g2.end, replacement);
       searchFrom = idx + replacement.length;
     }
@@ -216,7 +297,6 @@ String _tokenizeUnicodeSquareRoots(String input) {
   var i = 0;
   final out = StringBuffer();
   while (i < s.length) {
-    // Ne pas re-tokenizer à l'intérieur d'un jeton déjà créé
     if (s[i] == _kOpenToken) {
       final end = s.indexOf(_kCloseToken, i + 1);
       if (end != -1) {
@@ -263,46 +343,62 @@ String _tokenizeUnicodeSquareRoots(String input) {
 }
 
 String _tokenizeInlineFractions(String input) {
-  // Ne pas toucher aux segments déjà tokenisés ou aux URLs http://
   if (input.contains('http://') || input.contains('https://')) {
     return input;
   }
 
-  // Fractions numériques propres (1 à 3 chiffres / 1 à 3 chiffres, ex. 3/4,
-  // 12/18, 1/8) non suivies de "/xxxx" (dates) et non suivies de "pts" (/20).
-  var s = input.replaceAllMapped(
-    RegExp(
-      r'(?<![0-9A-Za-z/⟦¦])(\d{1,3})\s*/\s*(\d{1,3})(?![0-9A-Za-z/⟧])',
-    ),
+  var s = input;
+
+  // a) Quotients de deux racines : ⟦sqrt:12⟧ / ⟦sqrt:3⟧ -> ⟦frac:√12¦√3⟧
+  s = s.replaceAllMapped(
+    RegExp(r'⟦sqrt:([^⟧]+)⟧\s*/\s*⟦sqrt:([^⟧]+)⟧'),
+    (m) =>
+        '${_kOpenToken}frac:√${m.group(1)!}$_kPairSep√${m.group(2)!}$_kCloseToken',
+  );
+
+  // b) Racine sur entier : ⟦sqrt:3⟧/2 -> ⟦frac:√3¦2⟧
+  s = s.replaceAllMapped(
+    RegExp(r'⟦sqrt:([^⟧]+)⟧\s*/\s*(\d{1,3})(?![0-9A-Za-z/])'),
+    (m) =>
+        '${_kOpenToken}frac:√${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+  );
+
+  // c) Quotients de segments (Thalès / Trigonométrie) : AM/AB, AN/AC, MN/BC,
+  //    AB/2, AP/2, OM'/OM (2 majuscules / 2 majuscules ou entier 1..2 chiffres)
+  //    Exclut les sigles courants (IPN/IGS, PC/SVT, TD/TP, QCM/TD).
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9/⟦¦])([A-Z]{2}\x27?)\s*/\s*([A-Z]{2}\x27?|\d{1,2})(?![A-Za-z0-9/⟧])'),
     (m) {
       final numStr = m.group(1)!;
       final denStr = m.group(2)!;
-      final after = input.substring(m.end).trimLeft().toLowerCase();
-      // Exclure les barèmes du type "20/20 pts" ou "5/20 points"
+      const excluded = {'PC', 'TD', 'TP', 'IP', 'SV', 'CE', 'CM', 'BE'};
+      if (excluded.contains(numStr) || excluded.contains(denStr)) {
+        return m.group(0)!;
+      }
+      return '${_kOpenToken}frac:$numStr$_kPairSep$denStr$_kCloseToken';
+    },
+  );
+
+  // d) Quotients algébriques & puissances : a/b, aᵐ/aⁿ, 1/aⁿ, 28/10², 125/10³
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![A-Za-z0-9/⟦¦])([abxyknp][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]*|\d{1,3})\s*/\s*([abxyknp][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]*|10[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]+)(?![A-Za-z0-9/⟧])'),
+    (m) => '${_kOpenToken}frac:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+  );
+
+  // e) Fractions numériques (1 à 3 chiffres / 1 à 3 chiffres, ex. 3/4, 12/18,
+  //    -15/3) en excluant les barèmes (/20 pts) et les dates (2026/2027).
+  s = s.replaceAllMapped(
+    RegExp(r'(?<![0-9A-Za-z/⟦¦])(-?\d{1,3})\s*/\s*(\d{1,3})(?![0-9A-Za-z/⟧])'),
+    (m) {
+      final numStr = m.group(1)!;
+      final denStr = m.group(2)!;
+      final after = s.substring(m.end).trimLeft().toLowerCase();
       if (denStr == '20' &&
           (after.startsWith('pts') || after.startsWith('point'))) {
         return m.group(0)!;
       }
-      // Exclure les dates 2026/2027 (déjà bloquées par 1..3 chiffres)
-      return '${_kOpenToken}frac:$numStr$_kFracSep$denStr$_kCloseToken';
+      return '${_kOpenToken}frac:$numStr$_kPairSep$denStr$_kCloseToken';
     },
-  );
-
-  // Fractions algébriques simples à 1 lettre : a/b (uniquement en contexte
-  // mathématique, ex. précédé de =, (, +, -, ×, espace, et non "l/m" unité)
-  s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z/⟦¦])([abxyknp])\s*/\s*([abxyknp]|10[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)(?![A-Za-z/⟧])'),
-    (m) {
-      final numStr = m.group(1)!;
-      final denStr = m.group(2)!;
-      return '${_kOpenToken}frac:$numStr$_kFracSep$denStr$_kCloseToken';
-    },
-  );
-
-  // Fractions avec racine au numérateur : ⟦sqrt:3⟧/2 -> ⟦frac:√3¦2⟧
-  s = s.replaceAllMapped(
-    RegExp(r'⟦sqrt:([^⟧]+)⟧\s*/\s*(\d{1,3})(?![0-9A-Za-z/])'),
-    (m) => '${_kOpenToken}frac:√${m.group(1)!}$_kFracSep${m.group(2)!}$_kCloseToken',
   );
 
   return s;
@@ -367,11 +463,21 @@ class _MathNotationElementBuilder extends MarkdownElementBuilder {
       case 'math_vec':
         return MathVectorWidget(label: payload, style: style);
       case 'math_frac':
-        final parts = payload.split(_kFracSep);
+        final parts = payload.split(_kPairSep);
         if (parts.length == 2) {
           return MathFractionWidget(
             numerator: parts[0],
             denominator: parts[1],
+            style: style,
+          );
+        }
+        return Text(payload, style: style);
+      case 'math_sub':
+        final parts = payload.split(_kPairSep);
+        if (parts.length == 2) {
+          return MathSubscriptWidget(
+            base: parts[0],
+            subscript: parts[1],
             style: style,
           );
         }
@@ -383,10 +489,11 @@ class _MathNotationElementBuilder extends MarkdownElementBuilder {
 }
 
 // ---------------------------------------------------------------------------
-// 4 Widgets mathématiques vectoriels canoniques (fidèles à l'écriture scolaire)
+// 5 Widgets mathématiques vectoriels canoniques (fidèles à l'écriture scolaire)
 // ---------------------------------------------------------------------------
 
-/// Angle avec grand chapeau chevron couvrant l'ensemble des lettres : ABĈ -> \widehat{ABC}
+/// Angle avec grand chapeau chevron couvrant TOUTES les lettres d'une extrémité
+/// à l'autre (\widehat{ABC} : de l'extrémité gauche de A à l'extrémité droite de C).
 class MathAngleWidget extends StatelessWidget {
   const MathAngleWidget({
     super.key,
@@ -401,15 +508,20 @@ class MathAngleWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final fontSize = style.fontSize ?? 15.0;
     final color = style.color ?? const Color(0xFF1F2937);
+    final hatHeight = math.max(5.5, fontSize * 0.34);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1.5),
       child: CustomPaint(
-        painter: _WideHatPainter(color: color, strokeWidth: math.max(1.2, fontSize * 0.085)),
+        painter: _WideHatPainter(
+          color: color,
+          strokeWidth: math.max(1.25, fontSize * 0.085),
+          hatHeight: hatHeight,
+        ),
         child: Padding(
-          padding: EdgeInsets.only(top: fontSize * 0.36, left: 1, right: 1),
+          padding: EdgeInsets.only(top: hatHeight + 1.5, left: 1.5, right: 1.5),
           child: Text(
             letters,
-            style: style.copyWith(height: 1.05),
+            style: style.copyWith(height: 1.02),
           ),
         ),
       ),
@@ -418,10 +530,15 @@ class MathAngleWidget extends StatelessWidget {
 }
 
 class _WideHatPainter extends CustomPainter {
-  const _WideHatPainter({required this.color, required this.strokeWidth});
+  const _WideHatPainter({
+    required this.color,
+    required this.strokeWidth,
+    required this.hatHeight,
+  });
 
   final Color color;
   final double strokeWidth;
+  final double hatHeight;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -432,21 +549,24 @@ class _WideHatPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    final topY = strokeWidth;
-    final baseY = math.min(size.height * 0.28, 6.5);
+    // Le chevron couvre l'intégralité de la largeur (des deux lettres aux extrémités)
+    final topY = strokeWidth * 0.8;
+    final baseY = hatHeight;
     final path = Path()
-      ..moveTo(1, baseY)
+      ..moveTo(0.5, baseY)
       ..lineTo(size.width / 2, topY)
-      ..lineTo(size.width - 1, baseY);
+      ..lineTo(size.width - 0.5, baseY);
     canvas.drawPath(path, paint);
   }
 
   @override
   bool shouldRepaint(covariant _WideHatPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth;
+      oldDelegate.color != color ||
+      oldDelegate.strokeWidth != strokeWidth ||
+      oldDelegate.hatHeight != hatHeight;
 }
 
-/// Vecteur avec vraie flèche horizontale au-dessus : \overrightarrow{AB} ou \vec{u}
+/// Vecteur avec vraie flèche horizontale couvrant tout le nom (\overrightarrow{AB}, \vec{u}).
 class MathVectorWidget extends StatelessWidget {
   const MathVectorWidget({
     super.key,
@@ -461,18 +581,20 @@ class MathVectorWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final fontSize = style.fontSize ?? 15.0;
     final color = style.color ?? const Color(0xFF1F2937);
+    final arrowSpace = math.max(6.0, fontSize * 0.38);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1.5),
       child: CustomPaint(
         painter: _VectorArrowPainter(
           color: color,
           strokeWidth: math.max(1.2, fontSize * 0.085),
+          arrowSpace: arrowSpace,
         ),
         child: Padding(
-          padding: EdgeInsets.only(top: fontSize * 0.36, left: 1, right: 2),
+          padding: EdgeInsets.only(top: arrowSpace, left: 1.5, right: 2.5),
           child: Text(
             label,
-            style: style.copyWith(height: 1.05),
+            style: style.copyWith(height: 1.02),
           ),
         ),
       ),
@@ -481,10 +603,15 @@ class MathVectorWidget extends StatelessWidget {
 }
 
 class _VectorArrowPainter extends CustomPainter {
-  const _VectorArrowPainter({required this.color, required this.strokeWidth});
+  const _VectorArrowPainter({
+    required this.color,
+    required this.strokeWidth,
+    required this.arrowSpace,
+  });
 
   final Color color;
   final double strokeWidth;
+  final double arrowSpace;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -495,26 +622,28 @@ class _VectorArrowPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    final y = strokeWidth + 2.2;
-    final endX = size.width - 1.0;
-    final head = math.min(4.2, size.width * 0.28);
+    final y = arrowSpace * 0.52;
+    const startX = 0.8;
+    final endX = size.width - 0.8;
+    final head = math.min(4.4, math.max(3.0, size.width * 0.28));
 
-    // Tige horizontale
-    canvas.drawLine(Offset(1.0, y), Offset(endX, y), paint);
-    // Pointe de flèche vers la droite
+    canvas.drawLine(Offset(startX, y), Offset(endX, y), paint);
     final arrow = Path()
-      ..moveTo(endX - head, y - head * 0.65)
+      ..moveTo(endX - head, y - head * 0.62)
       ..lineTo(endX, y)
-      ..lineTo(endX - head, y + head * 0.65);
+      ..lineTo(endX - head, y + head * 0.62);
     canvas.drawPath(arrow, paint);
   }
 
   @override
   bool shouldRepaint(covariant _VectorArrowPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth;
+      oldDelegate.color != color ||
+      oldDelegate.strokeWidth != strokeWidth ||
+      oldDelegate.arrowSpace != arrowSpace;
 }
 
-/// Racine carrée avec vrai radical et barre horizontale supérieure (vinculum) : \sqrt{a}
+/// Racine carrée avec vrai radical et barre horizontale supérieure (vinculum)
+/// couvrant l'intégralité du radicande (\sqrt{a}, \sqrt{a + b}).
 class MathSqrtWidget extends StatelessWidget {
   const MathSqrtWidget({
     super.key,
@@ -529,7 +658,7 @@ class MathSqrtWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final fontSize = style.fontSize ?? 15.0;
     final color = style.color ?? const Color(0xFF1F2937);
-    final radicalWidth = fontSize * 0.62;
+    final radicalWidth = math.max(8.5, fontSize * 0.62);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1.5),
       child: CustomPaint(
@@ -541,7 +670,7 @@ class MathSqrtWidget extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.only(
             left: radicalWidth + 2.5,
-            top: fontSize * 0.16,
+            top: fontSize * 0.18,
             right: 2.5,
           ),
           child: Text(
@@ -594,7 +723,9 @@ class _SqrtVinculumPainter extends CustomPainter {
       oldDelegate.radicalWidth != radicalWidth;
 }
 
-/// Quotient / Fraction empilée : numérateur au-dessus, barre horizontale, dénominateur en dessous.
+/// Quotient / Fraction empilée : numérateur au-dessus, barre horizontale nette,
+/// dénominateur en dessous. Rend aussi les racines carrées présentes dans le
+/// numérateur ou le dénominateur (ex. \frac{\sqrt{3}}{2}, \frac{\sqrt{12}}{\sqrt{3}}).
 class MathFractionWidget extends StatelessWidget {
   const MathFractionWidget({
     super.key,
@@ -606,6 +737,21 @@ class MathFractionWidget extends StatelessWidget {
   final String numerator;
   final String denominator;
   final TextStyle style;
+
+  Widget _buildPart(String text, TextStyle subStyle) {
+    final trimmed = text.trim();
+    if (trimmed.startsWith('√') && trimmed.length > 1) {
+      return MathSqrtWidget(
+        radicand: trimmed.substring(1),
+        style: subStyle,
+      );
+    }
+    return Text(
+      trimmed,
+      style: subStyle,
+      textAlign: TextAlign.center,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -625,27 +771,68 @@ class MathFractionWidget extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 3),
-              child: Text(
-                numerator,
-                style: subStyle,
-                textAlign: TextAlign.center,
-              ),
+              child: _buildPart(numerator, subStyle),
             ),
             Container(
-              height: math.max(1.1, fontSize * 0.075),
-              margin: const EdgeInsets.symmetric(vertical: 1.2),
+              height: math.max(1.15, fontSize * 0.08),
+              margin: const EdgeInsets.symmetric(vertical: 1.5),
               color: color,
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 3),
-              child: Text(
-                denominator,
-                style: subStyle,
-                textAlign: TextAlign.center,
-              ),
+              child: _buildPart(denominator, subStyle),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Notation indicielle : affiche l'indice réellement abaissé et réduit
+/// (ex. S_O, S_(d), x_A, d_1, t_{\overrightarrow{AB}}).
+class MathSubscriptWidget extends StatelessWidget {
+  const MathSubscriptWidget({
+    super.key,
+    required this.base,
+    required this.subscript,
+    required this.style,
+  });
+
+  final String base;
+  final String subscript;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final fontSize = style.fontSize ?? 15.0;
+    final subStyle = style.copyWith(
+      fontSize: math.max(9.5, fontSize * 0.70),
+      height: 1.0,
+    );
+
+    final Widget subWidget = subscript.startsWith('vec:')
+        ? MathVectorWidget(
+            label: subscript.substring(4),
+            style: subStyle,
+          )
+        : Text(subscript, style: subStyle);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 0.8),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(bottom: fontSize * 0.16),
+            child: Text(
+              base,
+              style: style.copyWith(height: 1.05),
+            ),
+          ),
+          subWidget,
+        ],
       ),
     );
   }

@@ -111,20 +111,22 @@ void main() {
   );
 
   testWidgets(
-    'ResponsiveMarkdownBody rend les 4 notations mathématiques graphiques (angle, racine, vecteur, quotient)',
+    'ResponsiveMarkdownBody rend uniformément les 5 notations mathématiques graphiques (angle, racine, vecteur, quotient, indice)',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
 
       const mathSample = r'''
-Angle : mes $\widehat{ABC} = 60^\circ$ et mes P^ = 102°.
+Angles : mes $\widehat{ABC} = 60^\circ$, l'angle A'B'C', cos(BÂC) et mes P^ = 102°.
 
-Racine carrée : $\sqrt{a}$ et √(16 + 9) = 5.
+Racines carrées : $\sqrt{a}$, √(16 + 9) = 5 et sin 60° = √3/2.
 
-Vecteur : $\overrightarrow{AB} = 2 \vec{u}$ et vecteur(OM') = -3 × vecteur(OM).
+Vecteurs : vecteurs AB et AC, vecteurs u(3 ; -2) et v(-6 ; 4), vecteur(OM') = -3 × vecteur(OM).
 
-Quotient : $\frac{a}{b} = 3/4$ (programme 2026/2027, note 20/20 pts).
+Quotients : AM/AB = AN/AC, $\frac{a}{b} = 3/4$, √12 / √3 (programme 2026/2027, IPN/IGS, note 20/20 pts).
+
+Indices : S_O, S_(d), t_$\vec{AB}$, x_A, (d1) // (d2), A1B1 = 6 cm (Critère C1).
 ''';
 
       await tester.pumpWidget(
@@ -140,13 +142,21 @@ Quotient : $\frac{a}{b} = 3/4$ (programme 2026/2027, note 20/20 pts).
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(MathAngleWidget), findsNWidgets(2));
-      expect(find.byType(MathSqrtWidget), findsNWidgets(2));
-      expect(find.byType(MathVectorWidget), findsNWidgets(4));
-      expect(find.byType(MathFractionWidget), findsNWidgets(2));
-      // Les dates 2026/2027 et notes 20/20 pts ne doivent pas être cassées
+      // 4 angles (ABC, A'B'C', BAC, P)
+      expect(find.byType(MathAngleWidget), findsNWidgets(4));
+      // Racines carrées (a, 16+9, √3 dans fraction, √12 et √3 dans fraction)
+      expect(find.byType(MathSqrtWidget), findsNWidgets(5));
+      // Vecteurs (AB, AC, u, v, OM', OM, + AB dans t_AB)
+      expect(find.byType(MathVectorWidget), findsNWidgets(7));
+      // Quotients (√3/2, AM/AB, AN/AC, a/b, 3/4, √12/√3)
+      expect(find.byType(MathFractionWidget), findsNWidgets(6));
+      // Indices (S_O, S_(d), t_AB, x_A, d1, d2, A1, B1)
+      expect(find.byType(MathSubscriptWidget), findsNWidgets(8));
+      // Zéro faux positif sur dates, sigles, barèmes et critères C1
       expect(find.textContaining('2026/2027'), findsOneWidget);
+      expect(find.textContaining('IPN/IGS'), findsOneWidget);
       expect(find.textContaining('20/20 pts'), findsOneWidget);
+      expect(find.textContaining('Critère C1'), findsOneWidget);
     },
   );
 }
