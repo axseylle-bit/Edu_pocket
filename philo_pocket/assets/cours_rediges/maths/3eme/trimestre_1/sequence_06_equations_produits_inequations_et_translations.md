@@ -90,13 +90,13 @@ Sur une droite graduée orientée vers la droite :
 
 ---
 
-### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE : TRANSLATIONS ET VECTEURS DE GLISSEMENT
+### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : GÉOMÉTRIE : TRANSLATIONS ET VECTEURS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Mbigou**, une artisane tisse une frise de pagne traditionnel en reproduisant le même motif triangulaire ABC le long d'une bande de tissu.
-Chaque triangle est obtenu en faisant glisser le triangle précédent d'un vecteur horizontal de 8 cm vers la droite.
-1. Est-ce que les dimensions (côtés, angles, aire) du triangle motif changent lors de ce glissement ?
-2. Quelle transformation géométrique modélise exactement ce glissement rectiligne ?
+Chaque triangle est obtenu à partir du triangle précédent par une translation de vecteur horizontal de 8 cm vers la droite.
+1. Est-ce que les dimensions (côtés, angles, aire) du triangle motif changent lors de cette transformation ?
+2. Quelle transformation géométrique modélise exactement ce déplacement rectiligne ?
 3. Si le point A est déplacé en A' et B en B', quelle est la nature géométrique du quadrilatère ABB'A' ?
 
 ---
@@ -243,7 +243,7 @@ B. La translation
 C. Aucune transformation  
 D. Seulement la réduction  
 *Réponse correcte :* B  
-*Explication :* La translation est une isométrie, elle conserve toutes les grandeurs géométriques (longueurs, angles, parallélisme, aires).
+*Explication :* La translation conserve toutes les grandeurs géométriques (longueurs, mesures d'angles, parallélisme, aires).
 
 **Question 5 :** Comment note-t-on l'ensemble des solutions de l'inéquation x < 7 sur une droite graduée ?  
 A. L'intervalle à droite de 7 avec crochet vers la droite  

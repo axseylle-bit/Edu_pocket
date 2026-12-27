@@ -97,7 +97,7 @@
 - **Compétence du Palier 2 :** À la fin du palier 2, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : le calcul de probabilités (P(A), P(Ā), P(A∪B)), la réciproque de Pythagore, les équations produit nul et x² = a, les symétries/translations en démonstration, l'encadrement numérique, la propriété de Thalès, les effectifs/fréquences cumulés et la pyramide régulière (patron, aire latérale et volume).
 - **Séquence :** Séquence 11 : Symétries et translation (Partie A).
 - **Objectifs spécifiques :** • Comparer les propriétés communes et distinctives de S_O, S_(d) et t_$\vec{u}$. • Mobiliser une transformation pour démontrer un alignement, un parallélisme ou une égalité de longueurs.
-- **Termes nouveaux :** Isométrie, propriétés de conservation, image d'une configuration.
+- **Termes nouveaux :** Propriétés de conservation, image d'une configuration, translation de vecteur.
 - **Matériel pédagogique :** Règle, compas, équerre.
 - **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
 
@@ -105,7 +105,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Fait rappeler les points invariants de S_O, S_(d) et t_$\vec{u}$ ($\vec{u}$ ≠ $\vec{0}$). | O ; la droite (d) ; aucun. |
 | **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous synthétisons les méthodes de démonstration utilisant symétries et translations. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Sur un pavage de parallélogrammes (type QCM Sujet Zéro BEPC 2027), identifier l'image d'un parallélogramme PQSW par la translation de vecteur $\vec{WQ}$. | Appliquent le glissement sommet par sommet et justifient la conservation de l'aire et des angles. |
+| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Sur un pavage de parallélogrammes (type QCM Sujet Zéro BEPC 2027), identifier l'image d'un parallélogramme PQSW par la translation de vecteur $\vec{WQ}$. | Construisent l'image sommet par sommet par la translation de vecteur $\overrightarrow{WQ}$ et justifient la conservation de l'aire et des angles. |
 | **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **Tableau comparatif (S_O, S_(d), t_$\vec{u}$) :** Toutes trois conservent longueurs, alignement, milieux, angles, parallélisme, perpendicularité et aires. **Spécificité :** S_O et t_$\vec{u}$ transforment toujours une droite (Δ) en une droite parallèle à (Δ). | Recopient le tableau comparatif. |
 | **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Construire l'image d'un cercle C(O ; 3 cm) par t_$\vec{AB}$. **Niveau 2 (Type BEPC) :** ABCD est un parallélogramme et E = t_$\vec{BC}$(D). Démontrer que D est le milieu de [AE]. | 1) Cercle de centre O' = t_$\vec{AB}$(O) et rayon 3 cm. 2) $\vec{AD}$ = $\vec{BC}$ (parallélogramme) et $\vec{DE}$ = $\vec{BC}$ (translation) → $\vec{AD}$ = $\vec{DE}$ → D milieu de [AE]. |
 | **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « L'image d'un triangle équilatéral par une translation est-elle équilatérale ? » | Oui, par conservation des longueurs et des angles. |

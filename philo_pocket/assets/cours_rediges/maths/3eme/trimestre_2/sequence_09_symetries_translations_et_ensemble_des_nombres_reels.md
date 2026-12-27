@@ -48,7 +48,7 @@
 - Le motif de base est un triangle T1 de sommets A, B et C.
 - Par pliage selon une ligne droite (D), on obtient le triangle T2.
 - Par demi-tour autour d'un point O, on obtient le triangle T3.
-- Par glissement rectiligne le long d'un rail horizontal de 10 cm, on obtient le triangle T4.
+- Par déplacement rectiligne sans rotation le long d'un rail horizontal de 10 cm, on obtient le triangle T4.
 1. Quelles transformations géométriques correspondent respectivement à T2, T3 et T4 ?
 2. Quelle transformation inverse l'orientation du plan (effet miroir) ? Quelles transformations conservent l'orientation du plan ?
 3. Que peut-on affirmer sur les aires des quatre triangles T1, T2, T3 et T4 ?
@@ -57,16 +57,16 @@
 
 ### 2. Cours magistral : Synthèse des transformations fondamentales
 
-#### A. Tableau comparatif des trois transformations isométriques
+#### A. Tableau comparatif des trois transformations du plan
 
 | Transformation | Définition & Élément caractéristique | Effet sur l'orientation | Propriétés conservées |
 | :--- | :--- | :--- | :--- |
-| **Symétrie orthogonale (Réflexion)** | Droite (D) appelée axe de symétrie. Le segment [MM'] a pour médiatrice (D). | **Inverse l'orientation** (effet miroir, indirecte). | Longueurs, angles, alignement, aires. |
-| **Symétrie centrale (Demi-tour)** | Point O appelé centre de symétrie. O est le milieu du segment [MM']. | **Conserve l'orientation** (directe). Équivaut à une rotation de 180°. | Longueurs, angles, alignement, aires, parallélisme. |
-| **Translation (Glissement)** | Vecteur u défini par une direction, un sens et une longueur. MM' = u (ABM'M est un parallélogramme). | **Conserve l'orientation** (directe). Déplacement rectiligne. | Longueurs, angles, alignement, aires, parallélisme. |
+| **Symétrie orthogonale** | Droite (D) appelée axe de symétrie. Le segment [MM'] a pour médiatrice (D). | **Inverse l'orientation** (effet miroir). | Longueurs, angles, alignement, aires. |
+| **Symétrie centrale** | Point O appelé centre de symétrie. O est le milieu du segment [MM']. | **Conserve l'orientation**. Équivaut à une rotation de 180°. | Longueurs, angles, alignement, aires, parallélisme. |
+| **Translation** | Vecteur $\vec{u}$ défini par une direction, un sens et une longueur. $\overrightarrow{MM'} = \vec{u}$ (ABM'M est un parallélogramme). | **Conserve l'orientation**. Déplacement rectiligne. | Longueurs, angles, alignement, aires, parallélisme. |
 
 #### B. Propriétés fondamentales
-Toutes ces transformations sont des **isométries** : elles conservent les distances, ce qui signifie que l'image de toute figure géométrique (triangle, cercle, polygone) est une figure qui lui est parfaitement **superposable**.
+Ces trois transformations conservent les distances, les mesures d'angles, l'alignement, le parallélisme et les aires : l'image de toute figure géométrique (triangle, cercle, polygone) est une figure qui lui est parfaitement **superposable**.
 
 ---
 
@@ -169,7 +169,7 @@ Pour restaurer la façade d'un bâtiment officiel à **Mouila**, un mosaïste co
    - E = √11 ∈ R (irrationnel).
 3. 
    a et b. Tracé des figures géométriques.  
-   c. La symétrie centrale et la translation sont des isométries, elles conservent les longueurs. Donc A1B1 = AB = 6 cm et A2B2 = AB = 6 cm.
+   c. La symétrie centrale et la translation conservent les longueurs. Donc A1B1 = AB = 6 cm et A2B2 = AB = 6 cm.
 
 ### Niveau 2
 1. X = (√3)² - 1² = 3 - 1 = 2. Comme 2 est un entier positif, X ∈ N.
@@ -215,7 +215,7 @@ B. La symétrie centrale
 C. La symétrie orthogonale (par rapport à une droite)  
 D. La rotation de 90°  
 *Réponse correcte :* C  
-*Explication :* La symétrie orthogonale (réflexion axiale) est une isométrie indirecte qui inverse l'orientation du plan.
+*Explication :* La symétrie orthogonale inverse l'orientation des figures dans le plan (effet miroir).
 
 **Question 4 :** Le nombre π appartient à quel ensemble ?  
 A. Q  
@@ -239,7 +239,7 @@ B. Seulement les angles
 C. Les longueurs, les angles, le parallélisme et les aires  
 D. Rien du tout  
 *Réponse correcte :* C  
-*Explication :* La translation est une isométrie qui conserve toutes les grandeurs et propriétés géométriques.
+*Explication :* La translation conserve toutes les grandeurs et propriétés géométriques (longueurs, mesures d'angles, parallélisme, aires).
 
 **Question 7 :** Quelle est la valeur de (√7 + 3)(√7 - 3) ?  
 A. 16  

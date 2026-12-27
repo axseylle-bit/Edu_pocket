@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:philo_pocket/core/widgets/math_inline_widgets.dart';
 import 'package:philo_pocket/core/widgets/responsive_markdown_body.dart';
 
 const String _sample6eCourseMarkdown = '''
@@ -106,6 +107,46 @@ void main() {
       // Sur écran large (>= 640 px), les 3 tableaux de données (didactique,
       // numérique et APC 4 colonnes) sont rendus en vrais tableaux.
       expect(find.byType(Table), findsNWidgets(3));
+    },
+  );
+
+  testWidgets(
+    'ResponsiveMarkdownBody rend les 4 notations mathématiques graphiques (angle, racine, vecteur, quotient)',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      const mathSample = r'''
+Angle : mes $\widehat{ABC} = 60^\circ$ et mes P^ = 102°.
+
+Racine carrée : $\sqrt{a}$ et √(16 + 9) = 5.
+
+Vecteur : $\overrightarrow{AB} = 2 \vec{u}$ et vecteur(OM') = -3 × vecteur(OM).
+
+Quotient : $\frac{a}{b} = 3/4$ (programme 2026/2027, note 20/20 pts).
+''';
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: ResponsiveMarkdownBody(data: mathSample),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(MathAngleWidget), findsNWidgets(2));
+      expect(find.byType(MathSqrtWidget), findsNWidgets(2));
+      expect(find.byType(MathVectorWidget), findsNWidgets(4));
+      expect(find.byType(MathFractionWidget), findsNWidgets(2));
+      // Les dates 2026/2027 et notes 20/20 pts ne doivent pas être cassées
+      expect(find.textContaining('2026/2027'), findsOneWidget);
+      expect(find.textContaining('20/20 pts'), findsOneWidget);
     },
   );
 }

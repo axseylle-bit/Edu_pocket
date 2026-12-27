@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import '../constants/app_colors.dart';
-import '../utils/math_text_formatter.dart';
+import 'math_inline_widgets.dart';
 
 /// Lecteur Markdown responsive pensé pour les cours 6e–3e, fiches APC et
 /// documents pédagogiques sur smartphone (390 px) comme sur ordinateur.
@@ -80,6 +80,8 @@ class ResponsiveMarkdownBody extends StatelessWidget {
         data: block.markdown,
         styleSheet: styleSheet,
         selectable: selectable,
+        extensionSet: buildMathMarkdownExtensionSet(),
+        builders: buildMathMarkdownBuilders(baseStyle: styleSheet.p),
       );
     }
     if (block is _TableSegment) {
@@ -322,7 +324,7 @@ String _cleanCellText(String raw) {
       .replaceAll(_kBrTagRegex, '\n')
       .replaceAll(RegExp(r'\n{3,}'), '\n\n')
       .trim();
-  return MathTextFormatter.format(cleaned);
+  return prepareRichMathMarkdown(cleaned);
 }
 
 String _cleanProseLines(List<String> lines) {
@@ -351,7 +353,7 @@ String _cleanProseLines(List<String> lines) {
             RegExp(r'^>\s*\[!IMPORTANT\]\s*$'), '> **⚠️ Point important**')
         .replaceFirst(
             RegExp(r'^>\s*\[!WARNING\]\s*$'), '> **⚠️ Attention**');
-    line = MathTextFormatter.format(line);
+    line = prepareRichMathMarkdown(line);
     out.add(line);
   }
   return out.join('\n');
@@ -866,7 +868,8 @@ class _CellMarkdown extends StatelessWidget {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return const SizedBox.shrink();
 
-    if (!_kHasMarkdownSyntax.hasMatch(trimmed)) {
+    if (!_kHasMarkdownSyntax.hasMatch(trimmed) &&
+        !containsRichMathTokens(trimmed)) {
       final style = styleSheet.p ??
           Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.4);
       return selectable
@@ -874,13 +877,14 @@ class _CellMarkdown extends StatelessWidget {
           : Text(trimmed, style: style);
     }
 
+    final cellStyle = (styleSheet.p ?? Theme.of(context).textTheme.bodyMedium)
+        ?.copyWith(fontSize: 14, height: 1.45);
     return MarkdownBody(
       data: trimmed,
-      styleSheet: styleSheet.copyWith(
-        p: (styleSheet.p ?? Theme.of(context).textTheme.bodyMedium)
-            ?.copyWith(fontSize: 14, height: 1.45),
-      ),
+      styleSheet: styleSheet.copyWith(p: cellStyle),
       selectable: selectable,
+      extensionSet: buildMathMarkdownExtensionSet(),
+      builders: buildMathMarkdownBuilders(baseStyle: cellStyle),
     );
   }
 }

@@ -78,7 +78,7 @@ La **rotation de centre O et d'angle θ**, notée R(O, θ), est la transformatio
      - **Sens indirect (ou horaire) :** sens des aiguilles d'une montre.
 
 #### 2. Propriétés fondamentales de la rotation
-La rotation est une **isométrie**, ce qui signifie qu'elle conserve toutes les grandeurs géométriques :
+La rotation conserve toutes les grandeurs géométriques :
 - **Conservation des distances :** Si A' et B' sont les images de A et B, alors **A'B' = AB**.
 - **Conservation des angles :** Si A'B'C' est l'image de ABC, alors l'angle A'B'C' a la même mesure que ABC.
 - **Conservation de l'alignement :** L'image d'une droite est une droite.
@@ -177,7 +177,7 @@ Pour concevoir un pavage décoratif en marbre dans un salon d'honneur, un archit
    - Nouveau rayon du cercle circonscrit : R' = 0,75 × 12 = **9 cm**.
 3. L'homothétie multiplie les aires par k1² :
    Rapport des aires = (0,75)² = **0,5625** (soit 9/16).
-4. La rotation est une isométrie : elle conserve rigoureusement les distances, les angles et par conséquent les aires de toutes les figures géométriques.
+4. La rotation conserve rigoureusement les distances, les mesures d'angles et par conséquent les aires de toutes les figures géométriques.
 5. Aire réduite :
    Aire' = 0,5625 × 374,12 = **210,44 cm²**.
 
@@ -237,7 +237,7 @@ Soit un triangle rectangle dont l'hypoténuse mesure 10 cm. Quelle est la longue
 - C) 10√2 cm  
 - D) 14,14 cm  
 *Réponse correcte :* B  
-*Explication :* La rotation est une isométrie : elle conserve parfaitement les distances. L'hypoténuse image mesure donc exactement 10 cm.
+*Explication :* La rotation conserve parfaitement les distances. L'hypoténuse image mesure donc exactement 10 cm.
 
 **Question 7 :**  
 Si le point M' est l'image du point M par l'homothétie de centre O et de rapport k = 0,4, où se situe le point M' ?  
