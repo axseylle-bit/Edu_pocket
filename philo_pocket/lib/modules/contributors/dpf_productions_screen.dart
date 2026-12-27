@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
@@ -11,6 +14,8 @@ import '../teacher_contributions/discipline_contribution_guide.dart';
 import '../teacher_contributions/teacher_contribution_model.dart';
 import '../teacher_contributions/teacher_contribution_service.dart';
 import '../teacher_contributions/widgets/teacher_contribution_editor_sheet.dart';
+import 'dpf_document_service.dart';
+import 'dpf_file_downloader.dart';
 
 class _ScienceTeacherSheetItem {
   final String grade;
@@ -271,11 +276,17 @@ class DpfProductionsScreen extends ConsumerStatefulWidget {
 
 class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
   late final TeacherContributionService _service;
+  final DpfDocumentService _docService = DpfDocumentService();
   bool _loading = true;
   String? _error;
   List<TeacherContribution> _items = const [];
   ContributionEditorialStatus? _statusFilter;
   String? _selectedTeacherSheetGrade;
+
+  bool _loadingDocs = true;
+  bool _uploadingDoc = false;
+  String? _docsError;
+  List<DpfPoleDocument> _documents = const [];
 
   bool _isSciencePole(StudentState student) {
     if (student.hasFullAccess) return true;
@@ -301,6 +312,268 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
     super.initState();
     _service = widget.service ?? TeacherContributionService();
     _load();
+    _loadDocuments();
+  }
+
+  Future<void> _loadDocuments() async {
+    setState(() {
+      _loadingDocs = true;
+      _docsError = null;
+    });
+    try {
+      final student = ref.read(studentProvider);
+      final docs = await _docService.fetchDocuments(
+        poleKey: student.hasFullAccess ? '' : widget.disciplineCode,
+      );
+      if (!mounted) return;
+      setState(() {
+        _documents = docs;
+        _loadingDocs = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _docsError =
+            'Coffre Documents non initialisé ou indisponible (exécutez la migration SQL 20270111 si nécessaire) : $e';
+        _loadingDocs = false;
+      });
+    }
+  }
+
+  Future<void> _uploadNewDocument() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        withData: true,
+        type: FileType.custom,
+        allowedExtensions: const [
+          'pdf',
+          'docx',
+          'doc',
+          'md',
+          'txt',
+          'png',
+          'jpg',
+          'jpeg',
+        ],
+      );
+      if (result == null || result.files.isEmpty) return;
+      final picked = result.files.first;
+      final bytes = picked.bytes;
+      if (bytes == null || bytes.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Impossible de lire le fichier sélectionné.'),
+          ),
+        );
+        return;
+      }
+      if (bytes.length > 20 * 1024 * 1024) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Fichier trop volumineux (maximum 20 Mo).'),
+          ),
+        );
+        return;
+      }
+
+      if (!mounted) return;
+      final defaultTitle = picked.name.replaceAll(RegExp(r'\.[^.]+$'), '');
+      final titleCtrl = TextEditingController(text: defaultTitle);
+      String visibility = 'dpf_only';
+
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setDialogState) => AlertDialog(
+            title: const Text('Importer un document DPF'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Fichier : ${picked.name} (${(bytes.length / 1024).toStringAsFixed(1)} Ko)',
+                  style: const TextStyle(fontSize: 12.5, color: Colors.black54),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: titleCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Titre du document *',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: visibility,
+                  decoration: const InputDecoration(
+                    labelText: 'Visibilité',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'dpf_only',
+                      child: Text('DPF du pôle uniquement (privé)'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'pole_contributors',
+                      child: Text('Partagé avec mes contributeurs du pôle'),
+                    ),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) setDialogState(() => visibility = v);
+                  },
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: const Text('Annuler'),
+              ),
+              FilledButton.icon(
+                onPressed: () {
+                  if (titleCtrl.text.trim().length < 2) return;
+                  Navigator.of(ctx).pop(true);
+                },
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0F3D2E),
+                  foregroundColor: Colors.white,
+                ),
+                icon: const Icon(Icons.cloud_upload_rounded, size: 18),
+                label: const Text('Enregistrer'),
+              ),
+            ],
+          ),
+        ),
+      );
+      final title = titleCtrl.text.trim();
+      titleCtrl.dispose();
+      if (confirmed != true || !mounted) return;
+
+      setState(() => _uploadingDoc = true);
+      final student = ref.read(studentProvider);
+      await _docService.uploadDocument(
+        poleKey: widget.disciplineCode.isNotEmpty ? widget.disciplineCode : 'general',
+        title: title,
+        fileName: picked.name,
+        bytes: bytes,
+        authorName: student.userName,
+        visibility: visibility,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Document « $title » enregistré dans le coffre.')),
+      );
+      await _loadDocuments();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Échec de l’import : $e'),
+          backgroundColor: Colors.red.shade700,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _uploadingDoc = false);
+    }
+  }
+
+  Future<void> _downloadStoredDocument(DpfPoleDocument doc) async {
+    try {
+      final msg = await _docService.downloadDocument(doc);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Impossible de télécharger ce document : $e'),
+          backgroundColor: Colors.red.shade700,
+        ),
+      );
+    }
+  }
+
+  Future<void> _deleteStoredDocument(DpfPoleDocument doc) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Supprimer ce document ?'),
+        content: Text('« ${doc.title} » sera retiré du coffre du pôle.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await _docService.deleteDocument(doc);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Document supprimé du coffre.')),
+      );
+      await _loadDocuments();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Suppression impossible : $e'),
+          backgroundColor: Colors.red.shade700,
+        ),
+      );
+    }
+  }
+
+  Future<void> _downloadContributionMarkdown(TeacherContribution item) async {
+    try {
+      final safe = item.titreCours
+          .replaceAll(RegExp(r'[^a-zA-Z0-9_-]+'), '_')
+          .replaceAll(RegExp(r'_+'), '_');
+      final content = '# ${item.titreCours}\n'
+          'Notion : ${item.notionKey} (${item.classeNiveau})\n\n'
+          '${item.contenuMarkdown}\n';
+      final msg = await downloadDpfFileBytes(
+        bytes: Uint8List.fromList(utf8.encode(content)),
+        fileName: '${safe.isEmpty ? 'production_dpf' : safe}.md',
+        mimeType: 'text/markdown; charset=utf-8',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Téléchargement impossible : $e')),
+      );
+    }
+  }
+
+  Future<void> _downloadTeacherSheet(_ScienceTeacherSheetItem sheet) async {
+    try {
+      final text = await rootBundle.loadString(sheet.assetPath);
+      final fileName = sheet.assetPath.split('/').last;
+      final msg = await downloadDpfFileBytes(
+        bytes: Uint8List.fromList(utf8.encode(text)),
+        fileName: fileName,
+        mimeType: 'text/markdown; charset=utf-8',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Téléchargement impossible : $e')),
+      );
+    }
   }
 
   Future<void> _load() async {
@@ -434,44 +707,72 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
       publishedCount: publishedCount,
     );
 
+    final docsTab = _buildDocumentsVaultTab();
+
     if (!showScienceTeacherSheets) {
-      return Scaffold(
-        backgroundColor: AppColors.backgroundLight,
-        appBar: EduAppBar(
-          title: const Text(
-            'Mes productions',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-          ),
-          backgroundColor: const Color(0xFF0F3D2E),
-          foregroundColor: Colors.white,
-          breadcrumbDark: true,
-          fallbackRoute: '/contributeurs',
-          breadcrumbs: const [
-            EduBreadcrumbItem('Accueil', route: '/contributeurs'),
-            EduBreadcrumbItem('Espace DPF', route: '/contributeurs'),
-            EduBreadcrumbItem('Mes productions'),
-          ],
-          actions: [
-            IconButton(
-              tooltip: 'Actualiser',
-              onPressed: _load,
-              icon: const Icon(Icons.refresh_rounded),
+      return DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          backgroundColor: AppColors.backgroundLight,
+          appBar: EduAppBar(
+            title: const Text(
+              'Mes productions',
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
             ),
-          ],
+            backgroundColor: const Color(0xFF0F3D2E),
+            foregroundColor: Colors.white,
+            breadcrumbDark: true,
+            fallbackRoute: '/contributeurs',
+            breadcrumbs: const [
+              EduBreadcrumbItem('Accueil', route: '/contributeurs'),
+              EduBreadcrumbItem('Espace DPF', route: '/contributeurs'),
+              EduBreadcrumbItem('Mes productions'),
+            ],
+            actions: [
+              IconButton(
+                tooltip: 'Actualiser',
+                onPressed: () {
+                  _load();
+                  _loadDocuments();
+                },
+                icon: const Icon(Icons.refresh_rounded),
+              ),
+            ],
+            bottom: const TabBar(
+              labelColor: Colors.white,
+              unselectedLabelColor: Colors.white70,
+              indicatorColor: Color(0xFFD4AF37),
+              tabs: [
+                Tab(
+                  icon: Icon(Icons.folder_special_rounded, size: 18),
+                  text: 'Mes productions',
+                ),
+                Tab(
+                  icon: Icon(Icons.cloud_done_rounded, size: 18),
+                  text: 'Coffre Documents',
+                ),
+              ],
+            ),
+          ),
+          floatingActionButton: FloatingActionButton.extended(
+            onPressed: _promptNewProduction,
+            backgroundColor: const Color(0xFF0F3D2E),
+            foregroundColor: Colors.white,
+            icon: const Icon(Icons.add_rounded),
+            label: const Text('Nouvelle production'),
+          ),
+          body: TabBarView(
+            children: [
+              personalTab,
+              docsTab,
+            ],
+          ),
         ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: _promptNewProduction,
-          backgroundColor: const Color(0xFF0F3D2E),
-          foregroundColor: Colors.white,
-          icon: const Icon(Icons.add_rounded),
-          label: const Text('Nouvelle production'),
-        ),
-        body: personalTab,
       );
     }
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         backgroundColor: AppColors.backgroundLight,
         appBar: EduAppBar(
@@ -491,22 +792,30 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
           actions: [
             IconButton(
               tooltip: 'Actualiser',
-              onPressed: _load,
+              onPressed: () {
+                _load();
+                _loadDocuments();
+              },
               icon: const Icon(Icons.refresh_rounded),
             ),
           ],
           bottom: const TabBar(
+            isScrollable: true,
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white70,
             indicatorColor: Color(0xFFD4AF37),
             tabs: [
               Tab(
                 icon: Icon(Icons.description_rounded, size: 18),
-                text: 'Cours Enseignant APC (27)',
+                text: 'Fiches APC (27)',
+              ),
+              Tab(
+                icon: Icon(Icons.cloud_done_rounded, size: 18),
+                text: 'Coffre Documents',
               ),
               Tab(
                 icon: Icon(Icons.folder_special_rounded, size: 18),
-                text: 'Mes brouillons & apports',
+                text: 'Brouillons & apports',
               ),
             ],
           ),
@@ -521,8 +830,171 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
         body: TabBarView(
           children: [
             _buildScienceTeacherSheetsTab(),
+            docsTab,
             personalTab,
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDocumentsVaultTab() {
+    return SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0F3D2E).withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: const Color(0xFF0F3D2E).withValues(alpha: 0.25),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Coffre Documents autonome du DPF',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14.5,
+                          color: Color(0xFF0F3D2E),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Importez vos propres fichiers (PDF, Word .docx, fiches) et téléchargez-les à tout moment en 1 clic, sans passer par le Super Admin.',
+                        style: TextStyle(fontSize: 12.5, height: 1.4),
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton.icon(
+                        onPressed: _uploadingDoc ? null : _uploadNewDocument,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF0F3D2E),
+                          foregroundColor: Colors.white,
+                        ),
+                        icon: _uploadingDoc
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Icon(Icons.upload_file_rounded, size: 18),
+                        label: Text(
+                          _uploadingDoc
+                              ? 'Import en cours…'
+                              : 'Importer un document (PDF, Word, Fiche)',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: _loadingDocs
+                    ? const Center(child: CircularProgressIndicator())
+                    : _docsError != null
+                        ? Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(
+                                _docsError!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: Colors.redAccent),
+                              ),
+                            ),
+                          )
+                        : _documents.isEmpty
+                            ? const Center(
+                                child: Padding(
+                                  padding: EdgeInsets.all(24),
+                                  child: Text(
+                                    'Aucun document importé pour le moment.\nCliquez sur « Importer un document » ci-dessus pour déposer un PDF ou un fichier Word.',
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              )
+                            : ListView.separated(
+                                padding:
+                                    const EdgeInsets.fromLTRB(16, 6, 16, 88),
+                                itemCount: _documents.length,
+                                separatorBuilder: (_, __) =>
+                                    const SizedBox(height: 10),
+                                itemBuilder: (_, i) {
+                                  final doc = _documents[i];
+                                  return Card(
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                      side: const BorderSide(
+                                          color: AppColors.border),
+                                    ),
+                                    child: ListTile(
+                                      leading: CircleAvatar(
+                                        backgroundColor:
+                                            const Color(0xFF0D223A),
+                                        child: Icon(
+                                          doc.fileName
+                                                  .toLowerCase()
+                                                  .endsWith('.pdf')
+                                              ? Icons.picture_as_pdf_rounded
+                                              : Icons.insert_drive_file_rounded,
+                                          color: Colors.white,
+                                          size: 19,
+                                        ),
+                                      ),
+                                      title: Text(
+                                        doc.title,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      subtitle: Text(
+                                        '${doc.fileName} · ${doc.formattedSize} · '
+                                        '${doc.isSharedWithContributors ? 'Partagé aux contributeurs' : 'DPF uniquement'}',
+                                        style: const TextStyle(fontSize: 12),
+                                      ),
+                                      trailing: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            tooltip: 'Télécharger',
+                                            onPressed: () =>
+                                                _downloadStoredDocument(doc),
+                                            icon: const Icon(
+                                              Icons.download_rounded,
+                                              color: Color(0xFF0F3D2E),
+                                            ),
+                                          ),
+                                          IconButton(
+                                            tooltip: 'Supprimer',
+                                            onPressed: () =>
+                                                _deleteStoredDocument(doc),
+                                            icon: Icon(
+                                              Icons.delete_outline_rounded,
+                                              color: Colors.red.shade700,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -631,13 +1103,26 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
                           sheet.subtitle,
                           style: const TextStyle(fontSize: 12),
                         ),
-                        trailing: FilledButton(
-                          onPressed: () => _openTeacherSheetReader(sheet),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF0F3D2E),
-                            foregroundColor: Colors.white,
-                          ),
-                          child: const Text('Ouvrir'),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: 'Télécharger cette fiche',
+                              onPressed: () => _downloadTeacherSheet(sheet),
+                              icon: const Icon(
+                                Icons.download_rounded,
+                                color: Color(0xFF0F3D2E),
+                              ),
+                            ),
+                            FilledButton(
+                              onPressed: () => _openTeacherSheetReader(sheet),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFF0F3D2E),
+                                foregroundColor: Colors.white,
+                              ),
+                              child: const Text('Ouvrir'),
+                            ),
+                          ],
                         ),
                         onTap: () => _openTeacherSheetReader(sheet),
                       ),
@@ -905,6 +1390,11 @@ class _DpfProductionsScreenState extends ConsumerState<DpfProductionsScreen> {
                   label: const Text('Modifier / Reprendre'),
                 ),
                 OutlinedButton.icon(
+                  onPressed: () => _downloadContributionMarkdown(item),
+                  icon: const Icon(Icons.download_rounded, size: 16),
+                  label: const Text('Télécharger'),
+                ),
+                OutlinedButton.icon(
                   onPressed: () {
                     context.push(
                       Uri(
@@ -968,6 +1458,31 @@ class _TeacherSheetMarkdownViewerState
           const EduBreadcrumbItem('Accueil', route: '/contributeurs'),
           const EduBreadcrumbItem('Mes productions', route: '/contributeurs'),
           EduBreadcrumbItem(widget.sheet.grade),
+        ],
+        actions: [
+          IconButton(
+            tooltip: 'Télécharger cette fiche',
+            onPressed: () async {
+              try {
+                final text = await _contentFuture;
+                final fileName = widget.sheet.assetPath.split('/').last;
+                final msg = await downloadDpfFileBytes(
+                  bytes: Uint8List.fromList(utf8.encode(text)),
+                  fileName: fileName,
+                  mimeType: 'text/markdown; charset=utf-8',
+                );
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(msg)));
+              } catch (e) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Téléchargement impossible : $e')),
+                );
+              }
+            },
+            icon: const Icon(Icons.download_rounded),
+          ),
         ],
       ),
       body: FutureBuilder<String>(
