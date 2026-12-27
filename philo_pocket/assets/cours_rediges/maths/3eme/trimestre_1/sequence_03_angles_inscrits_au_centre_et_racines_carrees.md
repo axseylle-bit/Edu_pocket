@@ -1,76 +1,282 @@
-# ANGLES INSCRITS AU CENTRE ET RACINES CARREES
-**Classe : 3ème · Trimestre 1 · Palier 1 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
+# SÉQUENCE 3 : ANGLES INSCRITS, ANGLES AU CENTRE ET RACINES CARRÉES
 
----
-## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
-
-## FICHE DE LEÇON 4.1 : Angles (A) : angle au centre, arc intercepté et cordes
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 1 :** À la fin du palier 1, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les statistiques (diagramme circulaire, mode, moyenne), le vocabulaire des probabilités, le calcul littéral (quotients, développement, factorisation), les angles au centre et arcs interceptés, les racines carrées et le théorème de Pythagore.
-- **Séquence :** Séquence 4 : Angles (Partie A).
-- **Objectifs spécifiques :** • Définir un angle au centre AÔB et l'arc intercepté AB⌒ dans un cercle C(O ; R). • Utiliser les propriétés reliant angles au centre égaux, arcs de même longueur et cordes de même longueur.
-- **Termes nouveaux :** Angle au centre, arc intercepté, corde, longueur d'arc, angle au centre et polygone régulier.
-- **Matériel pédagogique :** Compas, rapporteur, règle.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle le vocabulaire du cercle : rayon, diamètre, corde, arc. | Répondent. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous étudions les angles au centre, les arcs interceptés et les cordes, première étape avant les angles inscrits. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Tracer C(O ; 4 cm), placer A, B, C, D tels que mes AÔB = mes CÔD = 60°. Mesurer les cordes AB et CD et comparer les arcs AB⌒ et CD⌒. | Constatent AB = CD = 4 cm (triangles équilatéraux) et longueur d'arc proportionnelle à l'angle au centre. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **1. Angle au centre :** Angle dont le sommet est le centre O du cercle. **2. Propriétés (dans un même cercle) :** • Deux angles au centre de même mesure interceptent deux arcs de même longueur et sous-tendent deux cordes de même longueur (et réciproquement). • Longueur d'un arc intercepté par α° : **L = (2πR × α) / 360**. | Recopient les propriétés et la formule de longueur d'arc. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Dans C(O ; 6 cm), calculer la longueur de l'arc intercepté par un angle au centre de 120° (π ≈ 3,14). **Niveau 2 (Type BEPC) :** Un hexagone régulier ABCDEF est inscrit dans C(O ; 5 cm). Calculer mes AÔB, justifier la nature de OAB et donner le périmètre de l'hexagone. | 1) L = (2×3,14×6×120)/360 = 12,56 cm. 2) mes AÔB = 360°/6 = 60° ; OA = OB = 5 cm → OAB équilatéral → AB = 5 cm → P = 30 cm. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Quelle est la mesure de l'angle au centre interceptant un demi-cercle ? » | 180° (angle plat). |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Dans C(O ; 4 cm), mes AÔB = 90°. Calculer la corde AB (Pythagore) et la longueur de l'arc AB⌒. | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 4 – Leçon 4.1 : Angle au centre, arcs et cordes. » | Remplissent le cahier de texte. |
-
-**Observations / Bilan de séance :** ___________________________________________
+**Discipline :** Mathématiques  
+**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
+**Trimestre :** 1er Trimestre  
+**Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
+**Semaine de l'année :** Semaine 3 (Semaine 3 du 1er Trimestre)  
+**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
 
-## FICHE DE LEÇON 5.1 : Racines carrées (A) : définition, propriétés et opérations
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
-- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 1 :** À la fin du palier 1, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les statistiques (diagramme circulaire, mode, moyenne), le vocabulaire des probabilités, le calcul littéral (quotients, développement, factorisation), les angles au centre et arcs interceptés, les racines carrées et le théorème de Pythagore.
-- **Séquence :** Séquence 5 : Racines carrées (Partie A).
-- **Objectifs spécifiques :** • Définir √a pour a ≥ 0 et utiliser (√a)² = a et √(a²) = a (pour a ≥ 0). • Appliquer √(a×b) = √a × √b et √(a/b) = √a / √b pour écrire sous la forme a√b.
-- **Termes nouveaux :** Racine carrée, radical √, carré parfait, écriture a√b.
-- **Matériel pédagogique :** Tableau, calculatrice scientifique.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+---
 
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle les carrés parfaits jusqu'à 15² (= 225). | Récitent : 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous maîtrisons les racines carrées, notion incontournable de l'examen du BEPC. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Comparer √(4 × 9) et √4 × √9 ; puis comparer √(9 + 16) et √9 + √16. Quelle règle est vraie ? Laquelle est FAUSSE ? | √36 = 6 = 2×3 (vraie pour ×) ; √25 = 5 ≠ 3 + 4 = 7 (FAUSSE pour + !). |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite (a ≥ 0, b > 0) : • **Définition :** √a est l'unique nombre **positif** dont le carré vaut a : (√a)² = a. • **Produit :** √(a × b) = √a × √b. • **Quotient :** √(a / b) = √a / √b. • **PIÈGE :** √(a + b) ≠ √a + √b. • **Réduction a√b :** √50 = √(25×2) = 5√2. | Recopient les formules et encadrent le piège en rouge. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Écrire sous forme a√b (b entier minimal) : √48 ; √75 ; √98. **Niveau 2 (Type BEPC) :** Écrire sous la forme a√3 : A = √75 − 2√12 + √48. | 1) 4√3 ; 5√3 ; 7√2. 2) A = 5√3 − 4√3 + 4√3 = 5√3. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Combien vaut √(−9) ? Et (2√5)² ? » | √(−9) n'existe pas dans ℝ ; (2√5)² = 4 × 5 = 20. |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Simplifier B = 3√20 − √45 + 2√80 sous forme a√5. | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 5 – Leçon 5.1 : Racines carrées (définition et propriétés). » | Remplissent le cahier de texte. |
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-**Observations / Bilan de séance :** ___________________________________________
+### 🎯 Compétences visées de la séquence
+À l'issue de cette séquence, l'élève de 3ème sera capable de :
+1. **Identifier et distinguer angle inscrit et angle au centre** interceptant le même arc de cercle.
+2. **Appliquer le théorème fondamental de l'angle au centre** : la mesure de l'angle au centre est égale au double de celle de l'angle inscrit qui intercepte le même arc (mes(AÔB) = 2 × mes(AMB)).
+3. **Appliquer la propriété des angles inscrits** : deux angles inscrits qui interceptent le même arc de cercle ont la même mesure.
+4. **Définir la racine carrée d'un nombre réel positif a** : le nombre réel positif noté √a dont le carré vaut a (c'est-à-dire (√a)² = a).
+5. **Connaître par cœur les carrés parfaits de 0 à 15** (0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225) et extraire leurs racines carrées.
+6. **Utiliser les règles opératoires fondamentales des racines carrées** :
+   - √(a × b) = √a × √b (pour a ≥ 0 et b ≥ 0).
+   - √(a / b) = √a / √b (pour a ≥ 0 et b > 0).
+   - Attention : √(a + b) ≠ √a + √b.
+7. **Résoudre des problèmes d'ingénierie et d'architecture traditionnelle** au Gabon (tracé d'une case ronde cérémonielle à Ndendé, calcul d'armatures métalliques d'un château d'eau à Ntoum).
 
 ---
-## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## FICHE TD 3 (Séq. 4–5) : Angles au centre & Racines carrées (A)
-*Trimestre 1 · Palier 1 · Activités Géom. & Num.*
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
 
-### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
-1. **Application directe :** Écrire sous forme a√b (b minimal) : √72 ; √108 ; 3√20 − 2√45 + √80.
-2. **Entraînement guidé :** Calculer : (2√3)² ; (3√5) × (2√5) ; √(49/16).
-3. **Approfondissement / Type BEPC :** Dans C(O ; 6 cm), un angle au centre mesure 60°. Calculer la corde AB et la longueur de l'arc AB⌒ (π ≈ 3,14).
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Découverte / Situation-problème** | 45 min | Présente un cadran circulaire d'observation maritime à Port-Gentil et un puzzle de carrés d'aires entières. | Mesure au rapporteur les angles inscrits interceptant un même arc et constate la relation de proportionnalité avec le centre. Cherche le côté d'un carré d'aire 49 cm² et 50 cm². | Cercle gradué, rapporteur, compas, ardoise. |
+| **2. Apprentissage systématique** | 135 min | Énonce et démontre les théorèmes des angles inscrits. Formalise la définition de √a et les règles opératoires √(a×b) et √(a/b). | Note les théorèmes géométriques dans le cahier. Mémorise les carrés parfaits de 0 à 15 et applique les règles de simplification de radicaux. | Cahier de cours : théorèmes encadrés, liste des 15 carrés parfaits. |
+| **3. Entraînement / Réinvestissement** | 120 min | Propose une série d'exercices géométriques de calculs d'angles et d'exercices algébriques d'écriture sous la forme a√b. | Calcule les mesures d'angles sans instrument de mesure par déduction géométrique. Simplifie des expressions comme √75 = 5√3. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'un belvédère circulaire à Lambaréné et le mini-quiz PhiloPocket. | Mobilise angles au centre et calculs de radicaux pour déterminer la portée des poutres. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
-**Éléments de corrigé :** 1) 6√2 ; 6√3 ; 4√5. 2) 12 ; 30 ; 7/4. 3) OAB équilatéral → AB = 6 cm ; arc = (2×3,14×6×60)/360 = 6,28 cm.
+---
 
-### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
-**Problème :** Un jardin rectangulaire à Akanda a pour dimensions L = √128 m et l = √50 m. Calculer son périmètre exact (a√2) et son aire exacte en m².
 
-**Corrigé détaillé :** L = 8√2 m, l = 5√2 m ; P = 26√2 m ; Aire = 40 × 2 = 80 m².
+---
 
-**Erreurs fréquentes à éliminer avant le BEPC :** Éliminer l'erreur √(a + b) = √a + √b.
+## II. Cours structuré et Savoirs fondamentaux
+
+### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE DU CERCLE : ANGLES INSCRITS ET ANGLES AU CENTRE
+
+### 1. Situation-problème introductive (Contexte gabonais)
+Au port de **Port-Gentil** (Cap Lopez), la capitainerie installe un phare d'alignement maritime.
+Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et M sont situées sur le cercle de surveillance.
+- L'arc de cercle intercepté par les navigateurs est l'arc AB.
+- Un navire situé au point M mesure au sextant l'angle AMB = 38°.
+- L'officier de quart au centre de contrôle O observe les deux balises A et B et doit régler son faisceau radar sur l'angle AÔB.
+1. Quel type d'angle représente l'angle AMB pour le cercle ? Quel type d'angle représente l'angle AÔB ?
+2. Quelle doit être la mesure exacte de l'angle radar AÔB ?
+3. Si un second navire N mouille sur le même arc de cercle de surveillance, quelle mesure de l'angle ANB l'équipage observera-t-il au sextant ?
+
+---
+
+### 2. Cours magistral et institutionnalisation des savoirs
+
+#### A. Définitions géométriques
+- **Cercle et arc de cercle :** Soit (C) un cercle de centre O. Deux points A et B de ce cercle délimitent deux portions appelées **arcs de cercle**, notées arc(AB).
+- **Angle au centre :** Un angle au centre est un angle dont le **sommet est le centre O** du cercle. Ses côtés coupent le cercle en deux points A et B. L'angle AÔB intercepte l'arc AB.
+- **Angle inscrit :** Un angle inscrit dans un cercle est un angle dont le **sommet appartient au cercle** et dont les deux côtés coupent le cercle en deux points distincts du sommet. Si M est un point du cercle distinct de A et B, l'angle AMB est un angle inscrit qui intercepte l'arc AB.
+
+#### B. Théorèmes fondamentaux
+* **Théorème 1 (Relation angle au centre et angle inscrit) :**
+  Dans un cercle, la mesure d'un angle au centre est égale au **double** de la mesure de tout angle inscrit qui intercepte le **même arc** :
+  **mes(AÔB) = 2 × mes(AMB)**  ou  **mes(AMB) = (1/2) × mes(AÔB)**.
+
+* **Théorème 2 (Angles inscrits interceptant le même arc) :**
+  Deux angles inscrits dans un même cercle qui interceptent le **même arc** ont la **même mesure** :
+  Si M et N sont deux points du cercle situés du même côté de la corde [AB], alors :
+  **mes(AMB) = mes(ANB)**.
+
+* **Cas particulier du triangle rectangle inscrit :**
+  Si l'arc intercepté est un demi-cercle (le segment [AB] est alors un diamètre du cercle), l'angle au centre AÔB est un angle plat (180°).
+  Tout angle inscrit AMB interceptant ce diamètre mesure donc 180° / 2 = 90°.
+  *Propriété :* Si un triangle est inscrit dans un cercle ayant pour diamètre l'un de ses côtés, alors ce triangle est rectangle.
+
+---
+
+### 3. Exemples d'application guidés
+* **Exemple 1 :** Soit un cercle de centre O. On donne un angle inscrit mes(AMB) = 43°. L'angle au centre associé est mes(AÔB) = 2 × 43° = 86°.
+* **Exemple 2 :** Dans le même cercle, si un autre angle au centre mesure mes(CÔD) = 110°, tout angle inscrit CPD interceptant le même arc CD mesure 110° / 2 = 55°.
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ALGÈBRE : RACINES CARRÉES (DÉFINITION ET PROPRIÉTÉS OPÉRATOIRES)
+
+### 1. Situation-problème introductive (Contexte gabonais)
+À **Ntoum**, un exploitant agricole aménage deux parcelles maraîchères de forme carrée :
+- La parcelle n°1 a une aire exacte de **144 m²**.
+- La parcelle n°2 a une aire de **75 m²**.
+Le géomètre souhaite connaître la longueur exacte des côtés de chaque parcelle pour commander le grillage de clôture.
+1. Quel nombre multiplié par lui-même donne 144 ? Quel est donc le côté exact de la première parcelle ?
+2. Existe-t-il un nombre entier dont le carré soit égal à 75 ? Comment noter et simplifier la longueur exacte du côté de la seconde parcelle sous la forme a√b ?
+
+---
+
+### 2. Cours magistral et règles opératoires
+
+#### A. Définition de la racine carrée
+* Pour tout nombre réel **positif ou nul a (a ≥ 0)**, la **racine carrée de a**, notée **√a**, est l'unique nombre réel **positif** dont le carré est égal à a :
+  **(√a)² = a**  et  **√a ≥ 0**.
+* **Remarque fondamentale :** Un nombre strictement négatif **n'a pas de racine carrée** dans l'ensemble des réels (par exemple, √(-9) n'existe pas car un carré réel est toujours positif ou nul).
+
+#### B. Table des carrés parfaits usuels (de 0 à 15)
+- 0² = 0  =>  √0 = 0
+- 1² = 1  =>  √1 = 1
+- 2² = 4  =>  √4 = 2
+- 3² = 9  =>  √9 = 3
+- 4² = 16 =>  √16 = 4
+- 5² = 25 =>  √25 = 5
+- 6² = 36 =>  √36 = 6
+- 7² = 49 =>  √49 = 7
+- 8² = 64 =>  √64 = 8
+- 9² = 81 =>  √81 = 9
+- 10² = 100 => √100 = 10
+- 11² = 121 => √121 = 11
+- 12² = 144 => √144 = 12
+- 13² = 169 => √169 = 13
+- 14² = 196 => √196 = 14
+- 15² = 225 => √225 = 15
+
+#### C. Propriétés opératoires des radicaux
+Pour tous nombres réels positifs a et b (avec b > 0 pour le quotient) :
+1. **Produit de radicaux :** **√(a × b) = √a × √b**
+   *Exemple :* √75 = √(25 × 3) = √25 × √3 = 5√3.
+   *Exemple :* √2 × √8 = √(2 × 8) = √16 = 4.
+2. **Quotient de radicaux :** **√(a / b) = √a / √b**
+   *Exemple :* √(36 / 49) = √36 / √49 = 6/7.
+3. **ATTENTION : Somme de radicaux :**
+   En général, **√(a + b) ≠ √a + √b**.
+   *Preuve :* √(9 + 16) = √25 = 5, alors que √9 + √16 = 3 + 4 = 7. Comme 5 ≠ 7, la racine d'une somme n'est pas la somme des racines !
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### 📝 Fiche de travaux dirigés (TD)
+
+### Niveau 1 : Restitution et automatismes
+1. Un angle au centre AÔB mesure 76°. Quelle est la mesure de l'angle inscrit AMB interceptant le même arc ?
+2. Calculer mentalement : √81 ; √121 ; √169 ; √(100 / 25) ; (√17)².
+3. Simplifier sous la forme a√b où a et b sont des entiers et b le plus petit possible : √18 ; √50 ; √48 ; √98.
+
+### Niveau 2 : Application et déductions
+1. Dans un cercle de centre O, les points A, B, C et D sont placés dans cet ordre. On sait que mes(BÂC) = 35° et mes(CÔD) = 80°.
+   a. Calculer la mesure de l'angle BDC.
+   b. Calculer la mesure de l'angle inscrit CAD.
+2. Écrire les expressions suivantes sous la forme a√b avec b entier positif minimal :
+   A = 3√12 + 2√27 - √75
+   B = √20 × √5 - √32 / √2
+   C = (2√3)² - (3√2)²
+
+### Niveau 3 : Situation complexe d'intégration
+Au village de **Ndendé**, un artisan construit une charpente circulaire de rayon R = 6 m.
+Deux poutres relient un point de fixation extérieur M à deux piliers d'appui A et B sur le bord du toit circulaire.
+Le centre de la structure est le point O. Un angle au centre entre les deux piliers mesure AÔB = 120°.
+De plus, la longueur d'une poutre de soutien oblique est donnée par la formule L = √(a² + b²) avec a = 8 m et b = 6 m.
+1. Calculer la mesure de l'angle AMB formé par les deux poutres au point M.
+2. Calculer la valeur exacte de la longueur L de la poutre oblique. Est-ce un nombre entier ? Justifier.
+3. Si un pilier C est placé sur le cercle tel que [AC] soit un diamètre, quelle est la nature du triangle ABC ? Déterminer la mesure de l'angle ABC sachant que l'arc BC mesure 60°.
+
+---
+
+
+## Solutions détaillées des Travaux Dirigés
+
+### Niveau 1
+1. mes(AMB) = mes(AÔB) / 2 = 76° / 2 = 38°.
+2. √81 = 9 ; √121 = 11 ; √169 = 13 ; √(100 / 25) = √100 / √25 = 10 / 5 = 2 ; (√17)² = 17.
+3. 
+   - √18 = √(9 × 2) = 3√2.
+   - √50 = √(25 × 2) = 5√2.
+   - √48 = √(16 × 3) = 4√3.
+   - √98 = √(49 × 2) = 7√2.
+
+### Niveau 2
+1. 
+   a. Les angles BÂC et BDC sont deux angles inscrits interceptant le même arc BC. Donc mes(BDC) = mes(BÂC) = 35°.
+   b. L'angle CÔD est l'angle au centre qui intercepte l'arc CD. L'angle inscrit CAD intercepte aussi l'arc CD. Donc mes(CAD) = mes(CÔD) / 2 = 80° / 2 = 40°.
+2. 
+   - A = 3√(4 × 3) + 2√(9 × 3) - √(25 × 3) = 3(2√3) + 2(3√3) - 5√3 = 6√3 + 6√3 - 5√3 = 7√3.
+   - B = √(20 × 5) - √(32 / 2) = √100 - √16 = 10 - 4 = 6.
+   - C = 2² × (√3)² - 3² × (√2)² = 4 × 3 - 9 × 2 = 12 - 18 = -6.
+
+### Niveau 3
+1. L'angle inscrit AMB intercepte le même arc AB que l'angle au centre AÔB.
+   Donc mes(AMB) = (1/2) × mes(AÔB) = 120° / 2 = 60°.
+2. L = √(8² + 6²) = √(64 + 36) = √100 = 10 m.
+   Oui, L = 10 m est un nombre entier car 100 est le carré parfait de 10.
+3. Comme [AC] est un diamètre du cercle circonscrit au triangle ABC, le triangle ABC est **rectangle en B**.
+   L'angle au centre interceptant l'arc BC mesure 60°. L'angle inscrit BÂC interceptant l'arc BC mesure 60° / 2 = 30°.
+   Dans le triangle ABC rectangle en B, la somme des angles aigus vaut 90°, donc mes(ACB) = 90° - 30° = 60°.
+
+---
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### 💡 Mini-Quiz interactif (8 questions QCM)
+
+**Question 1 :** Si un angle au centre mesure 116°, quelle est la mesure de l'angle inscrit qui intercepte le même arc ?  
+A. 232°  
+B. 58°  
+C. 116°  
+D. 64°  
+*Réponse correcte :* B  
+*Explication :* La mesure d'un angle inscrit est égale à la moitié de l'angle au centre associé : 116° / 2 = 58°.
+
+**Question 2 :** Deux angles inscrits interceptent le même arc d'un cercle. Que peut-on affirmer avec certitude ?  
+A. Ils sont supplémentaires  
+B. Leur somme est égale à 180°  
+C. Ils ont exactement la même mesure  
+D. L'un est le double de l'autre  
+*Réponse correcte :* C  
+*Explication :* D'après le théorème des angles inscrits, deux angles inscrits interceptant le même arc ont la même mesure.
+
+**Question 3 :** Quelle est la valeur de (√19)² ?  
+A. 19  
+B. 361  
+C. √19  
+D. 9,5  
+*Réponse correcte :* A  
+*Explication :* Par définition de la racine carrée d'un nombre positif a, (√a)² = a, donc (√19)² = 19.
+
+**Question 4 :** Que vaut l'expression √75 simplifiée sous la forme a√b ?  
+A. 3√5  
+B. 25√3  
+C. 5√3  
+D. 15√5  
+*Réponse correcte :* C  
+*Explication :* √75 = √(25 × 3) = √25 × √3 = 5√3.
+
+**Question 5 :** Quelle égalité est fausse parmi les suivantes ?  
+A. √(16 × 9) = √16 × √9  
+B. √(100 / 4) = √100 / √4  
+C. √(9 + 16) = √9 + √16  
+D. (√7)² = 7  
+*Réponse correcte :* C  
+*Explication :* √(9 + 16) = √25 = 5 alors que √9 + √16 = 3 + 4 = 7. La racine carrée d'une somme n'est pas égale à la somme des racines.
+
+**Question 6 :** Si un triangle ABC est inscrit dans un cercle ayant pour diamètre son côté [BC], quelle est la nature de ABC ?  
+A. Triangle isocèle en A  
+B. Triangle équilatéral  
+C. Triangle rectangle en A  
+D. Triangle rectangle en B  
+*Réponse correcte :* C  
+*Explication :* Tout triangle inscrit dans un cercle de diamètre l'un de ses côtés est un triangle rectangle dont l'hypoténuse est ce diamètre (l'angle au sommet opposé vaut 90°).
+
+**Question 7 :** Quelle est la forme simplifiée de A = √50 - √18 ?  
+A. √32  
+B. 2√2  
+C. 4√2  
+D. 8√2  
+*Réponse correcte :* B  
+*Explication :* √50 = 5√2 et √18 = 3√2. Donc A = 5√2 - 3√2 = 2√2.
+
+**Question 8 :** Quelle est la valeur exacte de √(144 / 25) ?  
+A. 12 / 25  
+B. 72 / 5  
+C. 12 / 5  
+D. 14,4  
+*Réponse correcte :* C  
+*Explication :* √(144 / 25) = √144 / √25 = 12 / 5.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

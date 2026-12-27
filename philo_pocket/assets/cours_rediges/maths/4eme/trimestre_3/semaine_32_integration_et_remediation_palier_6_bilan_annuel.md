@@ -1,54 +1,284 @@
-# Fiches de Leçons APC (50 min) – Mathématiques 4ème
-**Trimestre 3 · Palier 6** — Séquences 31 à 36 (6 leçons, niveau 4ème) & Situations d'Intégration (Bilan annuel)
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression 2026–2027*
+# SEMAINE 32 : INTÉGRATION DU PALIER 6 ET GRAND BILAN ANNUEL DE MATHÉMATIQUES (CLASSE DE 4ÈME)
 
-> **Compétence du Palier 6 :** « À la fin du palier 6, l'élève doit pouvoir résoudre une situation problème faisant intervenir : les vecteurs (caractérisations du parallélogramme et du milieu, somme de vecteurs / relation de Chasles, propriétés des translations), les statistiques (fréquence et moyenne), les triangles isocèle et équilatéral, les positions relatives cercles/droites et la tangente à un cercle, ainsi que le prisme droit (maquette, aire latérale et volume). »
-
-## Planification du Palier 6 (5 semaines – 4 h/semaine : 2 leçons de 50 min + 2 séances TD/remédiation)
-
-| Semaine | Séquence | Activités | Leçons de 50 minutes prévues |
-| :--- | :--- | :--- | :--- |
-| **Sem. 1** | Séquence 31 : Translation et vecteur (2) Séquence 32 : Statistiques (2) | Géom. & Num. | Leçon 31.1 : Caractérisations vectorielles (parallélogramme, milieu) et relation de Chasles Leçon 32.1 : Fréquence d'une modalité et moyenne d'une série statistique |
-| **Sem. 2** | Séquence 33 : Triangle isocèle, triangle équilatéral | Géométriques | Leçon 33.1 : Propriétés de démonstration et droites remarquables confondues |
-| **Sem. 3** | Séquence 34 : Cercles et droites | Géométriques | Leçon 34.1 : Positions relatives (cercles/droites) et tangente à un cercle |
-| **Sem. 4** | Séquence 35 : Prisme droit Séquence 36 : Translation et vecteur (3) | Géométriques | Leçon 35.1 : Prisme droit : patron/maquette, aire latérale et volume Leçon 36.1 : Propriétés de conservation des translations en démonstration |
-| **Sem. 5** | Intégration et remédiation (Bilan annuel) | Transversales | Situation d'Intégration 6A (Formative) & Remédiation Situation d'Intégration 6B (Sommative / 20 pts) |
+**Discipline :** Mathématiques  
+**Classe :** Quatrième (4ème) – Collège  
+**Trimestre :** 3ème Trimestre  
+**Palier 6 :** Vecteurs (Chasles), Statistiques, Triangles, Cercles, Prisme droit et Bilan (Semaines 28 à 32)  
+**Semaine de l'année :** Semaine 32 (Semaine 10 du 3ème Trimestre – Clôture de l'Année Scolaire)  
+**Quota horaire :** 4 heures hebdomadaires (2 séances de 2 heures d'intégration et de bilan)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
-## FIN DE PALIER 6 : SITUATIONS D'INTÉGRATION
-Les deux situations ci-dessous mobilisent les ressources du **Palier 6 (4ème — Bilan annuel)** : tangente à un cercle et Pythagore, prisme droit (aire latérale et volume), statistiques (fréquences et moyenne pondérée) et translation/vecteurs.
 
-### 1. Situation d'Intégration Formative (6A) : « Parc logistique, tangente de sécurité et bilan statistique à Koulamoutou »
-**Contexte :** Une base logistique de Koulamoutou vérifie la distance de sécurité autour d'une cuve circulaire, dimensionne un hangar en forme de prisme droit et analyse les résultats d'une formation.
-- Une route rectiligne (T) est tangente en A à un rond-point circulaire C(O ; R = 6 m). Un poste de garde B sur (T) est à AB = 8 m de A.
-- Le hangar est un prisme droit de longueur L = 15 m dont la base est un triangle isocèle de base 6 m et de côtés égaux 5 m (hauteur du triangle à calculer).
-- Les notes sur 20 des 20 techniciens formés sont : 10 (eff. 4), 12 (eff. 6), 14 (eff. 7), 16 (eff. 3).
-- Un panneau P est déplacé par la translation de vecteur $\vec{AB}$ en P' : simplifier $\vec{OA}$ + $\vec{AB}$.
-**Consignes :**
-1. Justifie la nature du triangle OAB, calcule la distance OB et simplifie $\vec{OA}$ + $\vec{AB}$.
-2. Calcule la hauteur du triangle isocèle de base, l'aire de base B, puis l'aire latérale et le volume du hangar (prisme droit de longueur 15 m).
-3. Calcule la fréquence en pourcentage de la note 14 et la moyenne générale des 20 techniciens.
+---
 
-| Critères | Indicateurs de réussite attendus | Pistes de remédiation |
-| :--- | :--- | :--- |
-| **C1 : Pertinence** | Propriété de la tangente + Pythagore, relation de Chasles, prisme droit, fréquences & moyenne. | Vérifier que la hauteur coupe la base 6 m en deux moitiés de 3 m. |
-| **C2 : Utilisation correcte des outils** | 1) (T) tangente en A → OAB rectangle en A → OB² = 36+64 = 100 → **OB = 10 m** ; $\vec{OA}$ + $\vec{AB}$ = **$\vec{OB}$**. 2) h = 4 m ; B = 12 m² ; P = 16 m → A_L = **240 m²** ; V = 12×15 = **180 m³**. 3) f(14) = 7/20 = **35 %** ; M = (40+72+98+48)/20 = 258/20 = **12,9**. | Revoir le calcul de la moyenne pondérée. |
-| **C3 : Cohérence & Présentation** | Démonstrations rédigées, unités exactes, propreté. | Soigner la notation vectorielle avec flèches. |
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-### 2. Situation d'Intégration Sommative (6B) : « Station météo, abri prismatique et bilan de classe à Tchibanga »
-**Contexte :** Une station météo de Tchibanga vérifie une tangente de sécurité, construit un abri en prisme droit et dresse le bilan statistique des notes de fin d'année de 4ème.
-- La droite (D) est tangente en M au cercle C(O ; 5 m) ; un mât N sur (D) vérifie MN = 12 m.
-- L'abri est un prisme droit de hauteur 10 m dont la base est un triangle rectangle de côtés 3 m, 4 m et 5 m.
-- Notes de 25 élèves de 4ème : 8 (eff. 3), 10 (eff. 6), 12 (eff. 8), 14 (eff. 5), 16 (eff. 3).
-- On déplace un capteur par translation : simplifier $\vec{OM}$ + $\vec{MN}$ + $\vec{NO}$.
-**Consignes :**
-1. Démontre que OMN est rectangle en M, calcule ON, puis simplifie $\vec{OM}$ + $\vec{MN}$ + $\vec{NO}$.
-2. Calcule l'aire latérale, l'aire totale et le volume de l'abri prismatique.
-3. Calcule le pourcentage d'élèves ayant obtenu au moins 12, puis la moyenne de la classe.
+### 🎯 Compétences visées du palier 6 et bilan annuel
+Au terme de cette semaine de clôture, l'apprenant de 4ème consolide l'ensemble des compétences de l'année pour aborder la classe de 3ème en pleine confiance :
+1. **Palier 6 - Vecteurs et géométrie métrique :** Maîtriser la relation de Chasles (vecteur AB + vecteur BC = vecteur AC), la règle du parallélogramme, l'opposé et la différence vectorielle.
+2. **Palier 6 - Statistiques descriptives :** Calculer sans erreur des moyennes simples et pondérées sur des séries statistiques avec effectifs ou coefficients.
+3. **Palier 6 - Configurations géométriques du plan :** Exploiter les propriétés des triangles isocèles et équilatéraux (angles, axes de symétrie, droites confondues) et des tangentes au cercle (angles droits et angles inscrits).
+4. **Palier 6 - Géométrie de l'espace :** Construire le patron d'un prisme droit et calculer son aire latérale, son aire totale et son volume.
+5. **Grand Bilan Annuel de 4ème :** Mobiliser de façon autonome et transversale les acquis majeurs du cycle central (Théorème et réciproque de Pythagore, Propriété de Thalès, Trigonométrie cosinus, Équations du premier degré, Inéquations et calcul littéral).
 
-| Consigne | Éléments de corrigé attendus | Critères | Barème |
-| :--- | :--- | :--- | :---: |
-| **Consigne 1** | (D) tangente en M → OMN rectangle en M → ON² = 25 + 144 = 169 → **ON = 13 m**. Somme = **$\vec{0}$**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
-| **Consigne 2** | P = 12 m → A_L = **120 m²** ; B = 6 m² → A_T = **132 m²** ; V = 6 × 10 = **60 m³**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
-| **Consigne 3** | Élèves ≥ 12 : 16/25 = **64 %**. Moyenne = (24+60+96+70+48)/25 = 298/25 = **11,92**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
-| **Critère de perfectionnement (CP) : Rigueur des démonstrations, notations vectorielles, unités.** |  | CP : 2 pts | **2 points** |
+---
+
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
+
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Diagnostic & Bilan transversal** | 30 min | Récapitule les 6 Paliers de 4ème à travers un schéma synoptique interactif. Recueille les questions des élèves. | Participe activement au bilan réflexif, identifie les théorèmes clés à réviser pour le passage en 3ème. | Carte mentale de l'année, ardoise. |
+| **2. Remédiation ciblée Palier 6** | 90 min | Anime des ateliers d'entraînement : 1) Chasles et calcul vectoriel ; 2) Moyennes pondérées ; 3) Tangentes et triangles particuliers ; 4) Prisme droit. | Résout les exercices d'application en binôme, corrige ses réflexes de calcul et ses justifications géométriques. | Fiches de synthèse de fin d'année. |
+| **3. Épreuve type de synthèse annuelle** | 80 min | Administre l'épreuve harmonisée de fin d'année en contexte gabonais : aménagement éco-touristique à la Pointe Denis. | Rédige individuellement l'épreuve en mobilisant l'ensemble des savoirs de 4ème (Pythagore, Thalès, prisme, budget). | Cahier d'examen, compas, équerre, calculatrice. |
+| **4. Bilan final & Validation des acquis** | 40 min | Dévoile le corrigé critérié barémé sur 20 points et anime le grand mini-quiz PhiloPocket de passage en 3ème. | S'auto-évalue, valide son profil de compétences pour la 3ème et répond aux 8 questions du QCM. | Barème officiel IPN, mini-quiz QCM PhiloPocket. |
+
+---
+
+
+---
+
+## II. Cours structuré et Savoirs fondamentaux
+
+### 🟢 PREMIÈRE SÉANCE (2 HEURES) : CARTE DES SAVOIRS FONDAMENTAUX DE 4ÈME
+
+### 1. La Grande Carte Mentale des 6 Paliers de 4ème
+
+-----------------------------------------------------------------------------------------
+                     RÉCAPITULATIF OFFICIEL DES 6 PALIERS DE 4ÈME (IPN GABON)
+-----------------------------------------------------------------------------------------
+PALIER 1 (T1 S1-6)  : Calcul littéral (programmes de calcul, sommes), La Boule, Puissances,
+                      Symétries centrale et orthogonale.
+PALIER 2 (T1 S7-12) : Perspective cavalière, Nombres rationnels (comparaison), Distances,
+                      Écriture scientifique, Droite des milieux.
+PALIER 3 (T2 S1-5)  : Triangle rectangle (Théorème direct de Pythagore), Arithmétique (PGCD,
+                      PPCM), Propriété de Thalès (triangles imbriqués), Trigonométrie (Cosinus),
+                      Translation et vecteurs (1).
+PALIER 4 (T2 S6-10) : Équations (1er degré), Médianes et centre de gravité, Statistiques (1),
+                      Proportionnalité, Thalès (agrandissement), Cylindre droit, Repérage.
+PALIER 5 (T3 S1-5)  : Équations-produits nuls, Bissectrices et cercle inscrit, Inégalités et
+                      ordre, Rationnels (encadrements, arrondis), Réciproque de Pythagore.
+PALIER 6 (T3 S6-10) : Somme de vecteurs (Chasles, parallélogramme), Moyenne pondérée,
+                      Triangles isocèle et équilatéral, Cercles et tangentes, Prisme droit.
+-----------------------------------------------------------------------------------------
+
+---
+
+### 2. Les 4 Réflexes Mathématiques Clés pour Réussir son Entrée en 3ème
+
+#### Réflexe n°1 : La distinction fondamentale entre Théorème direct et Réciproque
+- Si on **sait** que le triangle est rectangle et qu'on cherche une **longueur inconnue** : on utilise le **Théorème direct de Pythagore** (ou le cosinus).
+- Si on **connaît les trois longueurs** et qu'on veut **démontrer** que le triangle est rectangle : on calcule les carrés séparément et on utilise la **Réciproque de Pythagore**.
+
+#### Réflexe n°2 : La rigueur vectorielle de Chasles
+- Ne confondez pas les longueurs (nombres positifs) et les vecteurs (qui ont une direction, un sens et une norme).
+- Pour appliquer Chasles, l'extrémité du premier vecteur doit être l'origine du second : **vecteur AB + vecteur BC = vecteur AC**.
+- L'opposé inverse l'origine et l'extrémité : **- vecteur AB = vecteur BA**.
+
+#### Réflexe n°3 : Maîtriser le changement de sens d'une inéquation
+- Lorsqu'on multiplie ou divise par un nombre **strictement négatif**, le signe de l'inégalité s'inverse :  
+  Si -5x < 30, alors **x > 30 / (-5) = -6**.
+
+#### Réflexe n°4 : Prisme droit vs Cylindre droit
+- Un **prisme droit** a des bases polygonales (triangles, rectangles...) : V = Aire_base × h.
+- Un **cylindre droit** a des bases circulaires de rayon R : V = π × R² × h.
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (2 HEURES) : GRAND DEVOIR D'ÉVALUATION ET D'INTÉGRATION ANNUELLE
+
+### Énoncé du Sujet : Projet d'Écolodge Touristique à la Pointe Denis (Parc National de Pongara)
+
+Face à Libreville, sur la presqu'île de la **Pointe Denis**, une coopérative d'éco-tourisme aménage un complexe d'accueil écologique respectueux de la faune marine (tortues luths).
+
+#### Exercice 1 : Navigation et dérive vectorielle dans l'estuaire du Komo (4 points)
+Une navette maritime quitte le port d'Owendo (point O) pour se rendre au ponton de la Pointe Denis (point D).
+Le capitaine trace sur sa carte nautique les vecteurs de déplacement :
+- Le moteur imprime un déplacement vecteur u = vecteur OA (vers l'ouest).
+- Les courants de marée de l'estuaire impriment un vecteur de dérive vecteur v = vecteur AD (vers le nord).
+1. Exprimer à l'aide de la relation de Chasles le vecteur déplacement réel vecteur OD résultant de la traversée.
+2. La trajectoire forme un triangle OAD rectangle en A.  
+   Sachant que OA = 12 km et AD = 5 km, calculer la distance réelle parcourue OD par la navette entre Owendo et la Pointe Denis.
+3. Simplifier l'expression vectorielle suivante issue du journal de bord :  
+   W = vecteur OD - vecteur AD + vecteur AO. Que vaut ce vecteur ?
+
+#### Exercice 2 : Charpente en prisme droit et toiture en okoumé (6 points)
+Le restaurant de l'écolodge est un grand bâtiment en bois local dont la toiture a la forme exacte d'un **prisme droit à base triangulaire isocèle** :
+- La base triangulaire ABC est isocèle en A : AB = AC = 5 mètres.
+- La largeur au sol (base du triangle) est BC = 8 mètres.
+- La longueur du bâtiment (hauteur du prisme) est L = 15 mètres.
+1. On trace la hauteur [AH] issue de A dans le triangle ABC.  
+   a) Justifier que H est le milieu de [BC]. En déduire BH.  
+   b) Calculer la hauteur de toiture AH en mètres à l'aide du théorème de Pythagore.  
+2. Calculer l'aire de la base triangulaire ABC en m².
+3. Calculer le volume intérieur d'air sous toiture du restaurant (volume du prisme) en m³.
+4. Calculer l'aire des deux pans rectangulaires de la toiture (les deux faces latérales correspondant aux versants [AB] et [AC]).
+
+#### Exercice 3 : Balisage maritime et tangente à la réserve marine (4 points)
+Pour protéger les tortues marines, une bouée sonar émet un signal de sécurité décrivant un cercle de protection (C) de centre S et de rayon **R = 400 mètres**.
+La vedette des écogardes patrouille le long d'une droite de surveillance (D).
+La trajectoire de la vedette est tangente au cercle de protection au point T.
+Un phare côtier est situé au point P sur la droite (D) à une distance de **500 mètres** du centre sonar S (SP = 500 m).
+1. Faire un croquis codé de la situation.  
+2. Démontrer que le triangle STP est rectangle en T.  
+3. Calculer la distance PT entre la vedette et le phare côtier.
+
+#### Exercice 4 : Statistiques et budget d'exploitation (6 points)
+1. **Moyennes de fréquentation :**  
+Durant la saison sèche, le nombre quotidien de touristes accueillis pendant 30 jours a été consigné dans le tableau ci-dessous :
+
+| Nombre de touristes par jour (xᵢ) | 20 | 35 | 50 | 60 |
+| :--- | :--- | :--- | :--- | :--- |
+| Nombre de jours (effectif nᵢ) | 6 | 12 | 8 | 4 |
+
+a) Vérifier que l'effectif total est bien de 30 jours.  
+b) Calculer le nombre total de touristes accueillis durant le mois.  
+c) Calculer la moyenne journalière de touristes accueillis à la Pointe Denis.
+2. **Seuil de rentabilité et inéquation :**  
+Les charges fixes quotidiennes du restaurant s'élèvent à **90 000 FCFA**.  
+Le coût variable par repas servi est de **2 500 FCFA**.  
+Chaque touriste paie son menu au tarif forfaitaire de **6 000 FCFA**.  
+On note n le nombre de repas servis dans une journée.  
+a) Exprimer le coût total journalier C(n) et la recette totale R(n) en fonction de n.  
+b) Écrire l'inéquation traduisant la condition : « Le restaurant réalise un bénéfice strictement positif (R(n) > C(n)) ».  
+c) Résoudre cette inéquation et en déduire le nombre minimal de repas à servir chaque jour pour être rentable.
+
+---
+
+### 🗝️ Corrigé détaillé et barème de notation (sur 20 points)
+
+### Exercice 1 : Vecteurs et Pythagore (4 points)
+1. vecteur OA + vecteur AD = **vecteur OD** d'après la relation de Chasles. (1 pt)  
+2. Dans le triangle OAD rectangle en A, d'après le théorème de Pythagore :  
+   OD² = OA² + AD² = 12² + 5² = 144 + 25 = 169.  
+   OD = √169 = **13 km**. (2 pts)  
+3. W = vecteur OD - vecteur AD + vecteur AO = vecteur OD + vecteur DA + vecteur AO  
+   W = vecteur OA + vecteur AO = **vecteur nul 0**. (1 pt)
+
+### Exercice 2 : Prisme droit et Triangles (6 points)
+1. a) ABC étant isocèle en A, la hauteur issue de A est aussi la médiane de [BC], donc H est le milieu de [BC]. BH = 8 / 2 = **4 mètres**. (0,5 pt)  
+   b) ABH est rectangle en H : AB² = AH² + BH² => 5² = AH² + 4²  
+   25 = AH² + 16 => AH² = 9 => AH = √9 = **3 mètres**. (1,5 pt)  
+2. Aire base ABC = (BC × AH) / 2 = (8 × 3) / 2 = 24 / 2 = **12 m²**. (1 pt)  
+3. Volume toiture = Aire base × longueur = 12 × 15 = **180 m³**. (1,5 pt)  
+4. Chaque pan de toiture est un rectangle de largeur 5 m (côté AB ou AC) et de longueur 15 m :  
+   Aire d'un pan = 5 × 15 = 75 m².  
+   Pour les deux pans réunis : 2 × 75 = **150 m²**. (1,5 pt)
+
+### Exercice 3 : Cercle et Tangente (4 points)
+1. Croquis clair montrant le cercle de centre S, le rayon [ST], la droite tangente (PT) et l'angle droit en T. (1 pt)  
+2. La droite (PT) étant la tangente au cercle en T, elle est perpendiculaire au rayon [ST]. Le triangle STP est donc **rectangle en T**. (1,5 pt)  
+3. Dans le triangle STP rectangle en T, d'après Pythagore :  
+   SP² = ST² + PT² => 500² = 400² + PT²  
+   250 000 = 160 000 + PT² => PT² = 250 000 - 160 000 = 90 000  
+   PT = √90 000 = **300 mètres**. (1,5 pt)
+
+### Exercice 4 : Statistiques et Inéquations (6 points)
+1. a) 6 + 12 + 8 + 4 = **30 jours**. (0,5 pt)  
+   b) Total touristes = (20×6) + (35×12) + (50×8) + (60×4) = 120 + 420 + 400 + 240 = **1 180 touristes**. (1 pt)  
+   c) Moyenne journalière = 1 180 / 30 ≈ **39,33 touristes par jour**. (1 pt)  
+2. a) C(n) = 2 500n + 90 000 et R(n) = 6 000n. (1 pt)  
+   b) R(n) > C(n) <=> 6 000n > 2 500n + 90 000. (0,5 pt)  
+   c) 6 000n - 2 500n > 90 000  
+      3 500n > 90 000  
+      n > 90 000 / 3 500  (3 500 > 0, le sens est conservé)  
+      n > 25,71... (1,5 pt)  
+      Le restaurant doit servir au minimum **26 repas** par jour pour faire un bénéfice net. (0,5 pt)
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### Niveau 1 : Socle et Automatismes (gammes méthodologiques)
+Exercices d'application directe des formules et règles de calcul fondamentales pour ancrer les mécanismes de base.
+
+### Niveau 2 : Entraînement et Consolidation (synthèse)
+Exercices d'approfondissement mobilisant plusieurs étapes de raisonnement et de calcul dans des contextes variés.
+
+### Niveau 3 : Approfondissement et Modélisation (contexte gabonais)
+Problèmes de synthèse complexes contextualisés au Gabon (analyse de données, calculs de dimensionnement, études de cas réels).
+
+## Solutions détaillées des Travaux Dirigés
+
+Corrigés exhaustifs pas-à-pas rédigés selon les exigences académiques de l'IPN avec barème indicatif.
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### ❓ Mini-Quiz interactif PhiloPocket (8 QCM)
+
+**Question 1 :** Quelle relation vectorielle est correcte pour tous points M, N et P ?  
+A. vecteur MN + vecteur NP = vecteur MP  
+B. vecteur MN + vecteur NP = vecteur PM  
+C. vecteur MN + vecteur PN = vecteur MP  
+D. vecteur MN - vecteur NP = vecteur MP  
+*Réponse correcte :* A  
+*Explication :* C'est l'énoncé exact de la relation de Chasles : vecteur MN + vecteur NP = vecteur MP.
+
+**Question 2 :** Dans un triangle équilatéral, quelle est la mesure de chacun des angles intérieurs ?  
+A. 45°  
+B. 90°  
+C. 60°  
+D. 120°  
+*Réponse correcte :* C  
+*Explication :* 180° / 3 = 60° pour chaque angle.
+
+**Question 3 :** La tangente en un point A à un cercle de centre O est :  
+A. Parallèle au rayon [OA]  
+B. Perpendiculaire au rayon [OA]  
+C. Sécante en deux points au cercle  
+D. Une corde du cercle  
+*Réponse correcte :* B  
+*Explication :* La tangente en A est toujours strictement perpendiculaire au rayon [OA] au point de contact.
+
+**Question 4 :** Un prisme droit a pour base un triangle d'aire 18 cm² et pour hauteur 10 cm. Quel est son volume ?  
+A. 60 cm³  
+B. 180 cm³  
+C. 360 cm³  
+D. 90 cm³  
+*Réponse correcte :* B  
+*Explication :* Volume = Aire base × hauteur = 18 × 10 = 180 cm³.
+
+**Question 5 :** Quel est le vecteur opposé à vecteur EF ?  
+A. vecteur FE  
+B. - vecteur FE  
+C. vecteur EF  
+D. vecteur 0  
+*Réponse correcte :* A  
+*Explication :* - vecteur EF = vecteur FE (sens inversé).
+
+**Question 6 :** Une série statistique comporte les notes : 8 (coef 1) et 14 (coef 2). Quelle est la moyenne pondérée ?  
+A. 11  
+B. 12  
+C. 13  
+D. 10  
+*Réponse correcte :* B  
+*Explication :* [(8 × 1) + (14 × 2)] / (1 + 2) = (8 + 28) / 3 = 36 / 3 = 12.
+
+**Question 7 :** Si un triangle ABC vérifie AB = 6 cm, BC = 8 cm et AC = 10 cm, ce triangle est :  
+A. Isocèle  
+B. Rectangle en B  
+C. Rectangle en A  
+D. Équilatéral  
+*Réponse correcte :* B  
+*Explication :* 10² = 100 et 6² + 8² = 36 + 64 = 100. D'après la réciproque de Pythagore, le triangle est rectangle au sommet opposé à [AC], c'est-à-dire en B.
+
+**Question 8 :** Quelle est la solution de l'inéquation -4x ≤ -20 ?  
+A. x ≤ 5  
+B. x ≥ 5  
+C. x ≤ -5  
+D. x ≥ -5  
+*Réponse correcte :* B  
+*Explication :* En divisant par -4 (< 0), le sens s'inverse : x ≥ -20 / (-4) = 5.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

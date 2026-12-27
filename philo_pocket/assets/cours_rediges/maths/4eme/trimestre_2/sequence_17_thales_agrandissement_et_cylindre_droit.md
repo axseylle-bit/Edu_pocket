@@ -1,99 +1,318 @@
-# THALES AGRANDISSEMENT ET CYLINDRE DROIT
-**Classe : 4ème · Trimestre 2 · Palier 4 · Quota officiel : 4 h/semaine (2 leçons de 50 min + 2 séances TD/remédiation de 50 min)**
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
+# SÉQUENCE 17 : THALÈS (AGRANDISSEMENT ET RÉDUCTION) ET LE CYLINDRE DROIT
 
----
-## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
-
-## FICHE DE LEÇON 22.1 : Propriété de Thalès (2) : calculs de longueurs par produits en croix
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 4ème | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 4 :** À la fin du palier 4, l'élève doit pouvoir résoudre une situation problème faisant intervenir : les équations x + a = b et ax = b dans ℚ, les médianes et le centre de gravité d'un triangle, le vocabulaire statistique, la proportionnalité (produits en croix), l'utilisation de la propriété de Thalès pour calculer des longueurs, le cylindre droit (aire latérale et volume), ainsi que le repérage dans le plan.
-- **Séquence :** Séquence 22 : Propriété de Thalès (2).
-- **Objectifs spécifiques :** • Transformer une égalité de quotients de Thalès pour isoler une longueur inconnue. • Calculer des longueurs dans les configurations triangle et papillon (y compris indirectes).
-- **Termes nouveaux :** Quotients égaux, produit en croix, calcul de longueur, configuration papillon.
-- **Matériel pédagogique :** Règle, calculatrice.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 4ème, Progression & Curriculum Maths 4ème (IPN/IGS Gabon 2026–2027).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle l'énoncé complet de la propriété de Thalès. | Citent les hypothèses (droites sécantes + parallèles) et les 3 rapports. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous appliquons les produits en croix aux égalités de Thalès pour résoudre des problèmes de mesure à distance. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Mesure de la largeur d'une rivière (configuration papillon en O) : (AB)//(CD), OA = 6 m, OD = 15 m, AB = 8 m. Calculer CD. | Écrivent OA/OD = AB/CD → 6/15 = 8/CD → CD = (15×8)/6 = 20 m. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **Méthode de rédaction (4 étapes) :** 1) Nommer le triangle (ou les droites sécantes). 2) Citer l'alignement des points et le parallélisme. 3) Écrire l'égalité des 3 rapports de Thalès. 4) Remplacer par les valeurs connues et calculer par produit en croix. | Recopient le protocole en 4 étapes. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application directe) :** Dans ABC, M ∈ [AB], N ∈ [AC], (MN)//(BC), AM = 4, AB = 10, AC = 12, BC = 15. Calculer AN et MN. **Niveau 2 (Raisonnement) :** Dans la même figure, si AM = 4 et MB = 6, calculer AB puis MN lorsque BC = 15. | 1) AN = 4,8 cm ; MN = 6 cm. 2) AB = AM + MB = 10 → MN = (4/10)×15 = 6 cm. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Dans le rapport AM/AB, peut-on mettre MB à la place de AB ? » | Non ! Il faut toujours partir du sommet commun A : AM/AB (et non AM/MB). |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Dans un sablier de centre O avec (EF)//(GH), OE = 5, OH = 12, EF = 7,5, GH = 18. Calculer OG et OF. | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 22 – Leçon 22.1 : Utilisation de la propriété de Thalès. » | Remplissent le cahier de texte. |
-
-**Observations / Bilan de séance :** ___________________________________________
+**Discipline :** Mathématiques  
+**Classe :** Quatrième (4ème) – Collège  
+**Trimestre :** 2ème Trimestre  
+**Palier 4 :** Équations, Médianes, Statistiques, Proportionnalité, Cylindre et Repérage (Semaines 18 à 22)  
+**Semaine de l'année :** Semaine 20 (Semaine 8 du 2ème Trimestre)  
+**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
 
-## FICHE DE LEÇON 23.1 : Cylindre droit : description, aire latérale et volume
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 4ème | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 4 :** À la fin du palier 4, l'élève doit pouvoir résoudre une situation problème faisant intervenir : les équations x + a = b et ax = b dans ℚ, les médianes et le centre de gravité d'un triangle, le vocabulaire statistique, la proportionnalité (produits en croix), l'utilisation de la propriété de Thalès pour calculer des longueurs, le cylindre droit (aire latérale et volume), ainsi que le repérage dans le plan.
-- **Séquence :** Séquence 23 : Cylindre droit.
-- **Objectifs spécifiques :** • Décrire un cylindre de révolution (bases disques parallèles, hauteur, patron). • Calculer son aire latérale A_L = 2πRh, son aire totale et son volume V = πR²h.
-- **Termes nouveaux :** Cylindre de révolution, axe, génératrice, aire latérale, capacité.
-- **Matériel pédagogique :** Boîte cylindrique, règle, compas.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 4ème, Progression & Curriculum Maths 4ème (IPN/IGS Gabon 2026–2027).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle le périmètre d'un cercle (2πR) et l'aire d'un disque (πR²). | Répondent. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous maîtrisons les calculs d'aire latérale, d'aire totale et de volume du cylindre droit, ainsi que la recherche de h ou R. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Dérouler l'étiquette d'une boîte cylindrique de rayon R = 4 cm et hauteur h = 10 cm : quelle forme obtient-on ? Quelles sont ses dimensions ? | Un rectangle de longueur 2πR ≈ 25,12 cm et de largeur h = 10 cm. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite (rayon R, hauteur h) : • **Aire latérale :** A_L = 2 × π × R × h. • **Aire totale :** A_T = A_L + 2 × π × R². • **Volume :** V = B × h = π × R² × h. • **Formule inverse :** h = V / (πR²). | Recopient les formules et conversions (1 m³ = 1 000 L ; 1 dm³ = 1 L). |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application directe) :** Calculer A_L et V d'un cylindre de rayon R = 5 cm et h = 12 cm (π ≈ 3,14). **Niveau 2 (Raisonnement) :** Un fût cylindrique d'huile de palme à Makokou a un rayon de 0,3 m et contient 282,6 L. Quelle est la hauteur d'huile dans le fût ? | 1) A_L = 376,8 cm² ; V = 942 cm³. 2) V = 0,2826 m³ ; B = 3,14 × 0,09 = 0,2826 m² → h = 1 m. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Si on double le rayon d'un cylindre sans changer sa hauteur, par combien son volume est-il multiplié ? » | Par 2² = 4 ! |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Calculer le volume en litres d'un réservoir cylindrique de diamètre 2 m et de hauteur 2,5 m (π ≈ 3,14). | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 23 – Leçon 23.1 : Cylindre droit : aire latérale et volume. » | Remplissent le cahier de texte. |
-
-**Observations / Bilan de séance :** ___________________________________________
-
 ---
-## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## FICHE TD – SÉQUENCE 22 : Propriété de Thalès (2) : calculs de longueurs
-*Trimestre 2 · Palier 4 · Activités Géométriques*
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-### SÉANCE 3 (50 min) — Travaux Dirigés & Exercices gradués (Niveau 4ème)
-1. **Application directe :** Dans ABC, M ∈ [AB], N ∈ [AC], (MN)//(BC), AM = 5, MB = 3, AC = 12, MN = 7,5. Calculer AB, AN et BC.
-2. **Entraînement guidé :** Dans une configuration papillon en O avec (AB)//(CD), OA = 4, OC = 10, OD = 15, AB = 6. Calculer OB et CD.
-3. **Approfondissement / Raisonnement :** Rédiger les 4 étapes complètes pour calculer une longueur par Thalès.
-
-**Éléments de corrigé (Séance 3) :** 1) AB = 8 ; AN = (5×12)/8 = 7,5 ; BC = (8×7,5)/5 = 12. 2) OB = (4×15)/10 = 6 ; CD = (10×6)/4 = 15. 3) Triangle/sécantes, parallélisme, 3 rapports, produit en croix.
-
-### SÉANCE 4 (50 min) — Problème de transfert (contexte gabonais) & Remédiation ciblée
-**Problème :** Pour estimer la hauteur AB d'un okoumé, un forestier place un jalon vertical [MN] de 2 m à 3 m de son œil O (au sol) dans l'alignement du sommet A ; la distance OB vaut 36 m. Calculer AB par Thalès.
-
-**Corrigé détaillé (Séance 4) :** (MN)//(AB) → ON/OB = MN/AB → 3/36 = 2/AB → AB = 24 m.
-
-**Erreurs fréquentes à anticiper & Remédiation :** Oublier d'additionner AM + MB pour obtenir AB avant d'appliquer Thalès.
-
-**Observations / Suivi des acquis de la semaine :** ___________________________________________
+### 🎯 Compétences visées de la séquence
+À l'issue de cette séquence, l'apprenant de 4ème sera capable de :
+1. **Identifier un agrandissement ou une réduction** et déterminer son coefficient k.
+2. **Appliquer les règles d'effet d'échelle** : longueurs multipliées par k, aires multipliées par k², volumes multipliés par k³.
+3. **Reconnaître et construire le patron d'un cylindre droit** de rayon R et de hauteur h (rectangle de longueur 2πR et deux disques de base).
+4. **Calculer l'aire latérale, l'aire totale et le volume** d'un cylindre droit à l'aide des formules Aire_lat = 2 × π × R × h et Volume = π × R² × h.
+5. **Résoudre des problèmes de stockage et d'ingénierie pétrolière** en contexte gabonais (fûts et cuves de stockage d'hydrocarbures à Port-Gentil et Owendo).
 
 ---
 
-## FICHE TD – SÉQUENCE 23 : Cylindre droit : aire latérale et volume
-*Trimestre 2 · Palier 4 · Activités Géométriques*
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
 
-### SÉANCE 3 (50 min) — Travaux Dirigés & Exercices gradués (Niveau 4ème)
-1. **Application directe :** Calculer A_L, A_T et V d'un cylindre de rayon R = 4 cm et hauteur h = 10 cm (π ≈ 3,14).
-2. **Entraînement guidé :** Un cylindre a un volume V = 314 cm³ et un rayon R = 5 cm (π ≈ 3,14). Calculer sa hauteur h.
-3. **Approfondissement / Raisonnement :** Convertir 1,8 m³ en litres et 45 000 cm³ en litres.
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Découverte / Situation-problème** | 30 min | Présente un fût d'huile industrielle ou un bidon cylindrique au port d'Owendo. Déroule une feuille de papier entourant le cylindre pour révéler le rectangle latéral. | Observe que la longueur du rectangle déroulé épouse exactement le tour du cercle (périmètre 2πR). Émet des conjectures sur l'aire et le volume. | Cylindre réel, feuille de papier, ciseaux, ardoise. |
+| **2. Apprentissage systématique** | 90 min | Formalise les coefficients k, k², k³ d'agrandissement/réduction, détaille le patron du cylindre droit, démontre les formules d'aire latérale et de volume. | Note les définitions, apprend à calculer la longueur déroulée 2πR, mémorise l'effet de k² sur les surfaces et de k³ sur les volumes. | Cahier de cours : patron coté, formules encadrées. |
+| **3. Entraînement / Réinvestissement** | 80 min | Propose des exercices de calculs d'aires et de volumes de cylindres, et de détermination de nouvelles aires/volumes après agrandissement. | Calcule en valeur exacte (avec π) puis en valeur approchée, convertit des m³ et dm³ en litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
+| **4. Évaluation / Intégration** | 40 min | Propose une situation de stockage de pétrole brut à Port-Gentil et un mini-quiz d'auto-évaluation. | Mobilise le volume du cylindre et les coefficients d'agrandissement pour dimensionner un parc de cuves. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
-**Éléments de corrigé (Séance 3) :** 1) A_L = 251,2 cm² ; A_T = 351,68 cm² ; V = 502,4 cm³. 2) B = 78,5 cm² → h = 314 / 78,5 = 4 cm. 3) 1 800 L ; 45 L.
+---
 
-### SÉANCE 4 (50 min) — Problème de transfert (contexte gabonais) & Remédiation ciblée
-**Problème :** Une citerne cylindrique SEEG de rayon 1,5 m et de hauteur 4 m (π ≈ 3,14) est peinte extérieurement (surface latérale + couvercle supérieur uniquement). Calculer la surface à peindre et sa capacité en litres.
 
-**Corrigé détaillé (Séance 4) :** S = 2×3,14×1,5×4 + 3,14×2,25 = 37,68 + 7,065 = 44,745 m². V = 3,14×2,25×4 = 28,26 m³ = 28 260 L.
+---
 
-**Erreurs fréquentes à anticiper & Remédiation :** Oublier d'élever le rayon au carré dans V = πR²h.
+## II. Cours structuré et Savoirs fondamentaux
 
-**Observations / Suivi des acquis de la semaine :** ___________________________________________
+### 🟢 PREMIÈRE SÉANCE (2 HEURES) : THALÈS, AGRANDISSEMENTS ET RÉDUCTIONS
+
+### 1. Situation-problème introductive (Contexte gabonais)
+Au port pétrolier de **Port-Gentil**, un bureau d'études fabrique une maquette d'un réservoir d'hydrocarbures à l'échelle **1 / 50** (réduction de rapport k = 1/50 = 0,02) :
+- Le réservoir réel a une hauteur de 15 mètres.
+- La surface du toit réel est de 600 m².
+- La capacité du réservoir réel est de 9 000 m³.
+
+Le jeune stagiaire affirme :  
+« Sur la maquette, la hauteur sera divisée par 50, la surface du toit sera divisée par 50, et le volume sera divisé par 50 ! »  
+A-t-il raison ? Pourquoi le volume et la surface ne diminuent-ils pas au même rythme que la longueur ?
+
+---
+
+### 2. Cours magistral : Effets d'une Réduction ou d'un Agrandissement
+
+#### A. Définition du rapport k
+Lors d'un agrandissement ou d'une réduction de rapport **k** (avec k > 0) :
+- Si **k > 1**, la figure est **agrandie**.
+- Si **0 < k < 1**, la figure est **réduite**.
+- Les **angles sont conservés** (ils ne changent jamais).
+
+#### B. Théorème d'action sur les grandeurs
+1. **Les longueurs sont multipliées par k** :  
+   Longueur' = k × Longueur
+2. **Les aires sont multipliées par k²** :  
+   Aire' = k² × Aire
+3. **Les volumes sont multipliés par k³** :  
+   Volume' = k³ × Volume
+
+#### Application à la maquette de Port-Gentil (k = 1/50) :
+- Hauteur maquette = 15 m × (1/50) = 0,3 m = **30 cm**.
+- Aire du toit maquette = 600 m² × (1/50)² = 600 / 2 500 = **0,24 m²** = **2 400 cm²** (et non 600 / 50 = 12 m² !).
+- Volume maquette = 9 000 m³ × (1/50)³ = 9 000 / 125 000 = **0,072 m³** = **72 litres**.
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (2 HEURES) : LE CYLINDRE DROIT (PATRON, AIRE ET VOLUME)
+
+### 1. Description géométrique d'un cylindre droit
+Un **cylindre droit** (ou cylindre de révolution) est un solide composé de :
+- Deux bases parallèles qui sont des **disques superposables** de rayon **R**.
+- Une face latérale courbe qui s'enroule autour des bases.
+- La distance entre les deux centres des bases est la **hauteur h** du cylindre.
+
+---
+
+### 2. Le patron du cylindre droit
+Lorsque l'on « découpe » et met à plat la surface latérale d'un cylindre, on obtient un **rectangle parfait** :
+- La largeur de ce rectangle est la hauteur **h** du cylindre.
+- La longueur de ce rectangle correspond exactement au **périmètre d'un disque de base** :  
+  **Longueur = Périmètre du cercle = 2 × π × R**
+- Le patron comprend ce rectangle ainsi que les deux disques de rayon R tangents aux grands côtés du rectangle.
+
+---
+
+### 3. Formules d'aire et de volume
+
+#### A. Aire latérale
+**Aire latérale = Périmètre de base × Hauteur = 2 × π × R × h**
+
+#### B. Aire totale
+**Aire totale = Aire latérale + 2 × (Aire d'une base)**  
+**Aire totale = 2 × π × R × h + 2 × (π × R²)**
+
+#### C. Volume d'un cylindre droit
+**Volume = Aire de la base × Hauteur = π × R² × h**
+
+*Rappels de conversion :*
+- 1 dm³ = 1 litre
+- 1 m³ = 1 000 dm³ = 1 000 litres
+- 1 cm³ = 0,001 litre = 1 millilitre
+
+---
+
+### 4. Astuces PhiloPocket 💡 & Pièges à éviter ⚠️
+
+> 💡 **Astuce PhiloPocket : Valeur exacte vs Valeur approchée**
+> - La **valeur exacte** conserve le symbole **π** : Volume = π × 3² × 5 = **45π cm³**.  
+> - La **valeur approchée** remplace π par 3,14 ou la touche π de la calculatrice : 45 × 3,14159... ≈ **141,4 cm³**.  
+> Lis toujours bien la consigne pour savoir ce qui est demandé !
+> 
+> ⚠️ **Piège classique : Ne pas confondre rayon et diamètre !**
+> Si l'énoncé donne un diamètre D = 10 cm, le rayon vaut R = D / 2 = 5 cm. Utiliser 10 cm dans la formule du volume fausserait le résultat par un facteur 4 (car 10² = 100 au lieu de 5² = 25).
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### 📝 Fiche de Travaux Dirigés (TD) à 3 niveaux
+
+### Niveau 1 : Application directe et automatismes (Socle fondamental)
+
+**Exercice 1 : Effet d'échelle (Agrandissement / Réduction)**
+1. On agrandit une figure d'un rapport k = 3 :
+   a) Par quel nombre sont multipliées ses longueurs ?
+   b) Par quel nombre sont multipliées ses aires ?
+   c) Par quel nombre sont multipliés ses volumes ?
+2. Un triangle a une aire de 12 cm². On lui applique une réduction de rapport k = 0,5.
+   Quelle est l'aire du triangle réduit ?
+
+**Exercice 2 : Calculs directs sur le cylindre**
+Soit un cylindre droit de rayon R = 4 cm et de hauteur h = 10 cm.
+1. Calculer le périmètre exact d'une base en fonction de π.
+2. Calculer l'aire latérale exacte en fonction de π, puis en donner une valeur approchée au cm² près.
+3. Calculer le volume exact en cm³ en fonction de π, puis arrondir au cm³ près.
+
+---
+
+### Niveau 2 : Entraînement et consolidation (Analyse et justification)
+
+**Exercice 3 : Fût de carburant standard à Owendo**
+Au dépôt pétrolier d'Owendo, le carburant est stocké dans des fûts cylindriques en acier de diamètre D = 60 cm et de hauteur h = 90 cm.
+1. Déterminer le rayon R d'un fût en centimètres, puis en décimètres.
+2. Convertir la hauteur h en décimètres.
+3. Calculer le volume exact du fût en dm³ (en fonction de π), puis arrondir au litre près.
+4. Ce fût peut-il contenir 200 litres de gasoil ? Justifier.
+
+**Exercice 4 : Cube et rapport de réduction**
+Un cube C₁ a une arête de 6 cm.
+1. Calculer l'aire totale de ses 6 faces, ainsi que son volume.
+2. On construit un cube C₂ réduit de rapport k = 1/3 :
+   a) Quelle est l'arête du cube C₂ ?
+   b) Calculer l'aire totale de C₂ en utilisant le coefficient k².
+   c) Calculer le volume de C₂ en utilisant le coefficient k³.
+
+---
+
+### Niveau 3 : Problème de synthèse en contexte gabonais (Compétence intégrée)
+
+**Exercice 5 : Cuve cylindrique de réserve d'eau à Makokou (Ogooué-Ivindo)**
+Pour alimenter un internat scolaire à Makokou, la mairie installe une grande cuve cylindrique verticale en polyéthylène :
+- Diamètre extérieur : D = 2 mètres (donc rayon R = 1 m).
+- Hauteur : h = 3,5 mètres.
+1. Calculer la surface latérale à peindre en blanc thermique réfléchissant pour éviter l'échauffement de l'eau au soleil équatorial. Donner la valeur exacte en fonction de π, puis arrondie au m² près.
+2. Calculer la capacité volumique maximale de la cuve en mètres cubes (m³), puis en litres.
+3. L'internat consomme en moyenne 1 500 litres d'eau potable par jour.
+   Pendant combien de jours complets la cuve remplie peut-elle assurer l'autonomie de l'internat en cas de coupure du réseau SEEG ?
+
+---
+
+
+## Solutions détaillées des Travaux Dirigés
+
+### Corrigé Niveau 1
+**Exercice 1 :** (2 pts)
+1. a) Longueurs multipliées par k = **3**. (0,5 pt)  
+   b) Aires multipliées par k² = 3² = **9**. (0,5 pt)  
+   c) Volumes multipliés par k³ = 3³ = **27**. (0,5 pt)
+2. Aire réduite = 12 × (0,5)² = 12 × 0,25 = **3 cm²**. (0,5 pt)
+
+**Exercice 2 :** (2 pts)
+1. Périmètre = 2 × π × R = 2 × π × 4 = **8π cm** (soit environ 25,13 cm). (0,5 pt)
+2. Aire latérale = 2 × π × R × h = 8π × 10 = **80π cm²** (soit environ 251 cm²). (0,75 pt)
+3. Volume = π × R² × h = π × 4² × 10 = π × 16 × 10 = **160π cm³** (soit environ 503 cm³). (0,75 pt)
+
+---
+
+### Corrigé Niveau 2
+**Exercice 3 :** (3 pts)
+1. Rayon R = 60 / 2 = 30 cm = **3 dm**. (0,5 pt)
+2. Hauteur h = 90 cm = **9 dm**. (0,5 pt)
+3. Volume = π × R² × h = π × 3² × 9 = π × 9 × 9 = **81π dm³**.  
+   Valeur approchée : 81 × 3,14159... ≈ **254,47 dm³** = **254 litres**. (1 pt)
+4. Comme 254 L > 200 L, le fût peut largement contenir les 200 litres de gasoil (il restera même environ 54 litres de marge). (1 pt)
+
+**Exercice 4 :** (2 pts)
+1. Cube C₁ : Arête = 6 cm.  
+   Aire totale = 6 × 6² = 6 × 36 = **216 cm²**.  
+   Volume = 6³ = **216 cm³**. (0,5 pt)
+2. Cube C₂ (k = 1/3) :  
+   a) Arête = 6 × (1/3) = **2 cm**. (0,5 pt)  
+   b) Aire = 216 × (1/3)² = 216 × (1/9) = **24 cm²**. (0,5 pt)  
+   c) Volume = 216 × (1/3)³ = 216 × (1/27) = **8 cm³**. (0,5 pt)
+
+---
+
+### Corrigé Niveau 3 (Cuve de Makokou) (3 pts)
+1. Surface latérale = 2 × π × R × h = 2 × π × 1 × 3,5 = **7π m²** (valeur exacte).  
+   Valeur approchée : 7 × 3,14159... ≈ **22 m²** (21,99 m²). (1 pt)
+2. Volume = π × R² × h = π × 1² × 3,5 = **3,5π m³**.  
+   En m³ approché : 3,5 × 3,14159... ≈ **11,0 m³** (10,995 m³).  
+   En litres : 10,995 × 1 000 ≈ **11 000 litres**. (1 pt)
+3. Nombre de jours d'autonomie = 11 000 / 1 500 ≈ 7,33 jours.  
+   La cuve assure **7 jours complets** d'autonomie d'eau potable. (1 pt)
+
+---
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### ❓ Mini-Quiz PhiloPocket (8 questions interactives QCM)
+
+### Question 1
+Si on multiplie toutes les longueurs d'un solide par 4, par combien son volume est-il multiplié ?
+- A) 4
+- B) 16
+- C) 64
+- D) 12
+*Réponse correcte :* **C**  
+*Explication :* Dans un agrandissement de rapport k, les volumes sont multipliés par k³ : 4³ = 4 × 4 × 4 = 64.
+
+### Question 2
+Quelle est la nature de la surface latérale développée d'un cylindre droit ?
+- A) Un disque
+- B) Un triangle isocèle
+- C) Un rectangle
+- D) Un trapèze
+*Réponse correcte :* **C**  
+*Explication :* Lorsqu'on déroule la surface latérale d'un cylindre droit, on obtient un rectangle dont les dimensions sont le périmètre de la base (2πR) et la hauteur (h).
+
+### Question 3
+Quelle est la formule du volume d'un cylindre de rayon R et de hauteur h ?
+- A) 2 × π × R × h
+- B) π × R² × h
+- C) (4/3) × π × R³
+- D) π × R × h²
+*Réponse correcte :* **B**  
+*Explication :* Volume = Aire de la base × Hauteur = π × R² × h.
+
+### Question 4
+Une aire de 50 cm² subit un agrandissement de rapport k = 2. Quelle est la nouvelle aire ?
+- A) 100 cm²
+- B) 200 cm²
+- C) 25 cm²
+- D) 400 cm²
+*Réponse correcte :* **B**  
+*Explication :* Les aires sont multipliées par k² : 50 × 2² = 50 × 4 = 200 cm².
+
+### Question 5
+Que deviennent les angles d'un triangle lors d'une réduction de rapport k = 0,5 ?
+- A) Ils sont divisés par 2
+- B) Ils sont multipliés par 2
+- C) Ils restent strictement inchangés
+- D) Ils deviennent tous égaux à 60°
+*Réponse correcte :* **C**  
+*Explication :* L'agrandissement et la réduction conservent parfaitement la mesure des angles.
+
+### Question 6
+Un cylindre a un diamètre de 10 cm et une hauteur de 7 cm. Quel rayon R doit-on utiliser dans les formules ?
+- A) 10 cm
+- B) 5 cm
+- C) 20 cm
+- D) 2,5 cm
+*Réponse correcte :* **B**  
+*Explication :* Le rayon est la moitié du diamètre : R = 10 / 2 = 5 cm.
+
+### Question 7
+Combien de litres contient exactement un volume de 1 dm³ ?
+- A) 0,1 litre
+- B) 1 litre
+- C) 10 litres
+- D) 1 000 litres
+*Réponse correcte :* **B**  
+*Explication :* 1 dm³ équivaut exactement à 1 litre d'eau liquide.
+
+### Question 8
+Si une maquette est réalisée à l'échelle k = 1 / 100, comment obtient-on la longueur réelle à partir de la longueur de la maquette ?
+- A) On divise par 100
+- B) On multiplie par 100
+- C) On multiplie par 10 000
+- D) On prend la racine carrée
+*Réponse correcte :* **B**  
+*Explication :* Longueur réelle = Longueur maquette / k = Longueur maquette × 100.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

@@ -1,76 +1,283 @@
-# THEOREME DE THALES VECTORIEL ET VALEURS REMARQUABLES TRIGONOMETRIE
-**Classe : 3ème · Trimestre 2 · Palier 4 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
+# SÉQUENCE 13 : THALÈS VECTORIEL, COLINÉARITÉ ET VALEURS TRIGONOMÉTRIQUES REMARQUABLES
 
----
-## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
-
-## FICHE DE LEÇON 24.1 : Triangles semblables et formulation vectorielle de Thalès
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 4 :** À la fin du palier 4, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les triangles semblables et la formulation vectorielle de Thalès, la trigonométrie (cosinus, sinus, valeurs remarquables 30°/45°/60° et angles complémentaires), les angles inscrits (aigus et obtus), les équations/inéquations du 1er degré dans ℝ, les vecteurs (produit par un réel, colinéarité, orthogonalité) et la section plane d'une pyramide (réduction k, k², k³).
-- **Séquence :** Séquence 24 : Propriété de Thalès (Partie C).
-- **Objectifs spécifiques :** • Reconnaître deux triangles semblables (angles égaux 2 à 2 ou côtés proportionnels) et déterminer le rapport de similitude. • Exprimer la propriété de Thalès sous forme vectorielle ($\vec{AM}$ = k·$\vec{AB}$ ⇒ $\vec{AN}$ = k·$\vec{AC}$ et $\vec{MN}$ = k·$\vec{BC}$).
-- **Termes nouveaux :** Triangles semblables, angles homologues, côtés homologues, rapport de similitude k.
-- **Matériel pédagogique :** Règle, rapporteur.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle l'égalité des 3 rapports de Thalès dans un triangle ABC avec (MN)//(BC). | AM/AB = AN/AC = MN/BC = k. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous relions Thalès aux triangles semblables et à l'écriture vectorielle. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Comparer les angles de AMN et ABC lorsque (MN)//(BC). Que remarque-t-on sur leurs angles et leurs côtés ? | Angles égaux deux à deux (correspondants) et côtés proportionnels : AMN et ABC sont semblables. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **1. Triangles semblables :** Deux triangles ayant leurs angles égaux deux à deux (il suffit d'en vérifier deux !) sont semblables : leurs côtés homologues sont proportionnels. **2. Thalès vectoriel :** Si (MN)//(BC) avec $\vec{AM}$ = k·$\vec{AB}$, alors **$\vec{AN}$ = k·$\vec{AC}$** et **$\vec{MN}$ = k·$\vec{BC}$**. | Recopient les propriétés et l'exemple. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** ABC (mes Â = 40°, mes B = 65°) et EFG (mes Ê = 40°, mes G = 75°). Démontrer qu'ils sont semblables. **Niveau 2 (Type BEPC) :** Si AB = 6, EF = 9 et BC = 8 dans les deux triangles semblables ci-dessus, calculer FG. | 1) mes C = 75° = mes G → 2 angles égaux → semblables. 2) k = 9/6 = 1,5 → FG = 8 × 1,5 = 12. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Deux triangles équilatéraux quelconques sont-ils toujours semblables ? » | Oui ! Leurs angles mesurent tous 60°. |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Dans ABC, M ∈ [AB] tel que $\vec{AM}$ = (2/5)$\vec{AB}$ et (MN)//(BC). Exprimer $\vec{AN}$ et $\vec{MN}$. | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 24 – Leçon 24.1 : Triangles semblables et Thalès vectoriel. » | Remplissent le cahier de texte. |
-
-**Observations / Bilan de séance :** ___________________________________________
+**Discipline :** Mathématiques  
+**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
+**Trimestre :** 2ème Trimestre  
+**Palier 4 :** Thalès vectoriel, Valeurs remarquables trigonométrie, Polygones réguliers, Systèmes d'inéquations, Tronc de pyramide (Semaines 16 à 20)  
+**Semaine de l'année :** Semaine 16 (Semaine 6 du 2ème Trimestre)  
+**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
 
-## FICHE DE LEÇON 25.1 : Trigonométrie (A) : cosinus, sinus et relation cos²α + sin²α = 1
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 4 :** À la fin du palier 4, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les triangles semblables et la formulation vectorielle de Thalès, la trigonométrie (cosinus, sinus, valeurs remarquables 30°/45°/60° et angles complémentaires), les angles inscrits (aigus et obtus), les équations/inéquations du 1er degré dans ℝ, les vecteurs (produit par un réel, colinéarité, orthogonalité) et la section plane d'une pyramide (réduction k, k², k³).
-- **Séquence :** Séquence 25 : Trigonométrie (Partie A).
-- **Objectifs spécifiques :** • Définir et calculer le sinus (opposé/hypoténuse) et le cosinus (adjacent/hypoténuse) d'un angle aigu. • Utiliser la relation fondamentale cos²α + sin²α = 1 pour trouver sin α connaissant cos α (et inversement).
-- **Termes nouveaux :** Sinus, cosinus, côté opposé, côté adjacent, relation fondamentale.
-- **Matériel pédagogique :** Équerre, calculatrice scientifique.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+---
 
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle cos(B) = AB/BC dans ABC rectangle en A. | Répondent. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous ajoutons le sinus au cosinus et nous démontrons la relation fondamentale cos²α + sin²α = 1. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Dans ABC rectangle en A, calculer (AB/BC)² + (AC/BC)² en utilisant Pythagore (AB² + AC² = BC²). | Trouvent (AB² + AC²)/BC² = BC²/BC² = 1 → cos²B + sin²B = 1 ! |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite (ABC rectangle en A) : • **cos(B) = AB / BC** (adjacent / hypoténuse). • **sin(B) = AC / BC** (opposé / hypoténuse). • **0 < cos α < 1** ; **0 < sin α < 1** ; **cos²α + sin²α = 1**. | Recopient les formules encadrées. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** ABC rectangle en A, AB = 6, AC = 8, BC = 10. Calculer cos B, sin B et vérifier cos²B + sin²B = 1. **Niveau 2 (Type BEPC) :** Sachant que α est un angle aigu tel que cos α = 3/5, calculer la valeur exacte de sin α. | 1) 0,6 ; 0,8 ; 0,36 + 0,64 = 1. 2) sin²α = 1 − 9/25 = 16/25 → sin α = 4/5 (car sin α > 0). |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Pourquoi choisit-on sin α = +4/5 et non −4/5 ? » | Parce que α est un angle aigu, donc sin α > 0. |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Sachant sin β = 5/13 (β aigu), calculer cos β. | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 25 – Leçon 25.1 : Cosinus, sinus et relation fondamentale. » | Remplissent le cahier de texte. |
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-**Observations / Bilan de séance :** ___________________________________________
+### 🎯 Compétences visées de la séquence
+À l'issue de cette séquence, l'élève de 3ème sera capable de :
+1. **Énoncer la condition vectorielle de colinéarité** : deux vecteurs u et v sont colinéaires s'il existe un nombre réel k tel que **u = k × v**.
+2. **Exprimer le théorème de Thalès sous forme vectorielle** : si (MN) // (BC) dans un triangle ABC, alors le vecteur AM est colinéaire au vecteur AB (AM = k × AB) et AN = k × AC, avec MN = k × BC.
+3. **Démontrer l'alignement de trois points et le parallélisme de deux droites** à l'aide de la colinéarité vectorielle.
+4. **Connaître par cœur le tableau des valeurs trigonométriques remarquables** pour les angles de 30°, 45° et 60° :
+   - cos(30°) = √3 / 2 ; sin(30°) = 1/2 ; tan(30°) = √3 / 3
+   - cos(45°) = √2 / 2 ; sin(45°) = √2 / 2 ; tan(45°) = 1
+   - cos(60°) = 1/2 ; sin(60°) = √3 / 2 ; tan(60°) = √3
+5. **Démontrer géométriquement ces valeurs** à l'aide d'un triangle équilatéral et d'un demi-carré (triangle rectangle isocèle).
+6. **Résoudre des problèmes de navigation aérienne et de triangulation topographique** au Gabon (angle de pente d'approche à l'aéroport d'Oyem, balisage par GPS sur l'estuaire du Komo).
 
 ---
-## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## FICHE TD 13 (Séq. 24–25) : Triangles semblables & Trigonométrie (cos, sin)
-*Trimestre 2 · Palier 4 · Activités Géométriques*
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
 
-### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
-1. **Application directe :** ABC (mes Â = 50°, mes B = 70°) et EFG (mes Ê = 50°, mes G = 60°). Montrer qu'ils sont semblables.
-2. **Entraînement guidé :** Sachant cos α = 4/5 (α aigu), calculer la valeur exacte de sin α.
-3. **Approfondissement / Type BEPC :** ABC rectangle en A, BC = 12 cm, sin B = 0,6. Calculer AC puis AB.
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Découverte / Situation-problème** | 45 min | Présente le tracé d'un axe de piste d'atterrissage à Oyem à 30° et un demi-carré de côté 1 pour mesurer la diagonale √2. | Calcule les rapports côtés adjacent/hypoténuse sur le demi-carré et sur la moitié d'un triangle équilatéral. | Équerre 30°-60°, demi-carré découpé, ardoise. |
+| **2. Apprentissage systématique** | 135 min | Démontre rigoureusement les valeurs de 30°, 45°, 60°. Formalise la relation de colinéarité u = k×v et l'expression vectorielle de Thalès. | Remplit et mémorise le tableau des angles remarquables. Traduit le parallélisme par des égalités de vecteurs colinéaires. | Cahier de cours : tableau trigonométrique encadré, schémas de vecteurs. |
+| **3. Entraînement / Réinvestissement** | 120 min | Entraîne les élèves à calculer des longueurs exactes avec √2 et √3 sans calculatrice et à prouver l'alignement de points via des vecteurs. | Calcule les hauteurs et hypoténuses exactes en multipliant par √3/2 ou √2/2. Justifie que AB et CD sont parallèles via u = k×v. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 60 min | Soumet le problème de dimensionnement d'une grue portuaire à Owendo et le mini-quiz PhiloPocket. | Mobilise trigonométrie remarquable et vecteurs pour certifier la flèche de levage. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
-**Éléments de corrigé :** 1) mes C = 60° = mes G → 2 angles égaux → semblables. 2) sin α = 3/5. 3) AC = 7,2 cm ; AB = 9,6 cm.
+---
 
-### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
-**Problème :** Un câble tendu de 20 m forme avec le sol un angle α tel que cos α = 0,8. Calculer sin α, la hauteur du mât et la distance au sol.
 
-**Corrigé détaillé :** sin α = 0,6 ; hauteur = 12 m ; distance au sol = 16 m.
+---
 
-**Erreurs fréquentes à éliminer avant le BEPC :** Vérifier cos²α + sin²α = 1 pour tout angle aigu.
+## II. Cours structuré et Savoirs fondamentaux
+
+### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE VECTORIELLE : COLINÉARITÉ ET THALÈS VECTORIEL
+
+### 1. Situation-problème introductive (Contexte gabonais)
+Au port d'**Owendo**, une grue sur rails déplace un conteneur du point A vers le point B selon un vecteur déplacement AB.
+Sur un rail parallèle de maintenance, un chariot technique se déplace du point C vers le point D selon le vecteur CD :
+- Le déplacement CD a exactement la même direction que AB, le même sens, mais sa longueur est deux fois et demie plus grande (CD = 2,5 × AB).
+1. Comment écrire la relation liant le vecteur CD au vecteur AB ?
+2. Les deux vecteurs sont-ils colinéaires ?
+3. Si un troisième point E est tel que le vecteur AE = 3 × AB, que peut-on affirmer sur les points A, B et E ?
+
+---
+
+### 2. Cours magistral : La colinéarité vectorielle
+
+#### A. Définition de la colinéarité
+Deux vecteurs non nuls **u** et **v** sont dits **colinéaires** s'ils ont la **même direction** (c'est-à-dire si leurs droites supports sont parallèles ou confondues) :
+Cela équivaut à dire qu'il existe un nombre réel non nul **k** tel que :
+**v = k × u**.
+- Si **k > 0** : u et v ont la même direction et le **même sens**.
+- Si **k < 0** : u et v ont la même direction mais des **sens opposés**.
+- *Convention :* Le vecteur nul 0 est colinéaire à tout vecteur du plan.
+
+#### B. Applications fondamentales de la colinéarité
+1. **Caractérisation du parallélisme :**
+   Les droites (AB) et (CD) sont parallèles si et seulement si les vecteurs **AB** et **CD** sont **colinéaires**.
+2. **Caractérisation de l'alignement :**
+   Les points A, B et C sont alignés si et seulement si les vecteurs **AB** et **AC** sont **colinéaires** (c'est-à-dire AC = k × AB).
+
+#### C. Écriture vectorielle du théorème de Thalès
+Dans un triangle ABC, si un point M appartient à (AB) et un point N appartient à (AC) tels que **(MN) // (BC)** :
+Il existe un nombre réel k tel que :
+- **AM = k × AB**
+- **AN = k × AC**
+- **MN = k × BC**
+Le coefficient k est le rapport d'homothétie/réduction qui lie les deux triangles.
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (3 HEURES) : TRIGONOMÉTRIE : LES VALEURS REMARQUABLES (30°, 45°, 60°)
+
+### 1. Situation-problème introductive (Contexte gabonais)
+À **Oyem**, les techniciens de l'Aviation Civile étudient l'axe de descente d'une piste inclinée de 30° par rapport à l'horizontale.
+Pour des calculs balistiques et de consommation de kérosène, les ingénieurs refusent les arrondis décimaux et exigent la **valeur exacte algébrique** du cosinus et du sinus de 30°.
+1. Soit un triangle équilatéral ABC de côté a = 2 unités. Que mesure chacun de ses angles ?
+2. On trace la hauteur issue de A qui coupe [BC] en son milieu H. Quelle est la nature du triangle ABH ? Que mesurent les angles BÂH et ABH ?
+3. Calculer la longueur exacte AH en appliquant Pythagore. En déduire les valeurs exactes de cos(30°), sin(30°) et tan(30°).
+
+---
+
+### 2. Cours magistral et démonstrations des valeurs remarquables
+
+#### A. Démonstration pour 30° et 60° (Demi-triangle équilatéral)
+Soit ABC un triangle équilatéral de côté 2. La hauteur [AH] est aussi médiatrice de [BC], donc BH = 1.
+Dans le triangle ABH rectangle en H :
+- L'angle ABH mesure 60° et l'angle BÂH mesure 30°.
+- Hypoténuse AB = 2, côté opposé à 30° = BH = 1.
+- D'après Pythagore : AH² = AB² - BH² = 2² - 1² = 4 - 1 = 3 => **AH = √3**.
+Rapports pour 30° :
+- **sin(30°)** = Côté opposé / Hypoténuse = BH / AB = **1/2 = 0,5**.
+- **cos(30°)** = Côté adjacent / Hypoténuse = AH / AB = **√3 / 2**.
+- **tan(30°)** = sin(30°) / cos(30°) = (1/2) / (√3/2) = 1 / √3 = **√3 / 3**.
+
+Rapports pour 60° :
+- **cos(60°)** = Côté adjacent / Hypoténuse = BH / AB = **1/2 = 0,5**.
+- **sin(60°)** = Côté opposé / Hypoténuse = AH / AB = **√3 / 2**.
+- **tan(60°)** = sin(60°) / cos(60°) = (√3/2) / (1/2) = **√3**.
+
+#### B. Démonstration pour 45° (Triangle rectangle isocèle / Demi-carré)
+Soit un carré de côté 1. Sa diagonale mesure d = √(1² + 1²) = √2.
+Chaque angle aigu du demi-carré mesure 45°.
+- **cos(45°)** = 1 / √2 = **√2 / 2**.
+- **sin(45°)** = 1 / √2 = **√2 / 2**.
+- **tan(45°)** = 1 / 1 = **1**.
+
+#### C. Tableau officiel des valeurs remarquables à retenir par cœur
+
+| Angle α | 0° | 30° | 45° | 60° | 90° |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **sin(α)** | **0** | **1/2** | **√2 / 2** | **√3 / 2** | **1** |
+| **cos(α)** | **1** | **√3 / 2** | **√2 / 2** | **1/2** | **0** |
+| **tan(α)** | **0** | **√3 / 3** | **1** | **√3** | *Non défini* |
+
+*Moyen mnémotechnique pour le sinus :*  
+√0/2 = 0 ; √1/2 = 1/2 ; √2/2 ; √3/2 ; √4/2 = 1. (Et le cosinus se lit en sens inverse !).
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### 📝 Fiche de travaux dirigés (TD)
+
+### Niveau 1 : Calculs directs et valeurs exactes
+1. Sans utiliser la calculatrice, calculer les valeurs exactes des expressions suivantes :
+   A = 2 sin(30°) + 4 cos(60°)  
+   B = cos²(45°) + sin²(45°)  
+   C = tan(45°) × cos(30°) - sin(60°)
+2. Soit un triangle ABC rectangle en A tel que AB = 6 cm et l'angle B mesure 30°.
+   Calculer les longueurs exactes de BC et AC.
+3. Soient deux vecteurs u et v tels que v = -3 u.
+   Les vecteurs u et v sont-ils colinéaires ? Ont-ils le même sens ?
+
+### Niveau 2 : Démonstrations et calculs de hauteurs
+1. Soit un losange ABCD de centre O dont le côté mesure 8 cm et tel que l'angle BAD mesure 60°.
+   a. Quelle est la nature du triangle ABD ?
+   b. En déduire la longueur exacte de la diagonale BD.
+   c. Calculer la longueur exacte de la diagonale AC en utilisant cos(30°) ou le théorème de Pythagore.
+2. Soient trois points A, B, C tels que le vecteur AB = 2 u et le vecteur AC = 5 u (où u est un vecteur non nul).
+   Prouver que les points A, B et C sont alignés.
+
+### Niveau 3 : Problème de grue de chantier au port d'Owendo
+Une grue de manutention au terminal portuaire d'**Owendo** possède une flèche télescopique [OA] de longueur 20 mètres :
+1. Pour lever un colis lourd, la flèche est inclinée d'un angle α = 60° par rapport à l'horizontale.
+   a. Calculer la hauteur exacte de l'extrémité A au-dessus du sol horizontal (portée verticale AH).
+   b. Calculer la portée horizontale OH de la grue au sol.
+2. Pour déposer le conteneur sur le quai, l'opérateur abaisse la flèche à un angle β = 45°.
+   Calculer la nouvelle portée horizontale OH' et la nouvelle hauteur AH' de la flèche.
+3. Le câble de traction relie le point A à un chariot mobile M sur la flèche tel que le vecteur OM = (3/4) OA.
+   Déterminer la longueur OM du câble déployé.
+
+---
+
+
+## Solutions détaillées des Travaux Dirigés
+
+### Niveau 1
+1. 
+   - A = 2 × (1/2) + 4 × (1/2) = 1 + 2 = **3**.
+   - B = (√2 / 2)² + (√2 / 2)² = 2/4 + 2/4 = 4/4 = **1** (on retrouve la formule cos² + sin² = 1).
+   - C = 1 × (√3 / 2) - (√3 / 2) = **0**.
+2. Dans le triangle ABC rectangle en A :
+   - cos(30°) = AB / BC => BC = AB / cos(30°) = 6 / (√3 / 2) = 12 / √3 = 12√3 / 3 = **4√3 cm**.
+   - sin(30°) = AC / BC => AC = BC × sin(30°) = 4√3 × (1/2) = **2√3 cm**.
+3. Comme v = -3 u avec -3 ∈ R, u et v sont **colinéaires**. Comme k = -3 < 0, ils ont des **sens opposés**.
+
+### Niveau 2
+1. 
+   - a. Le losange a tous ses côtés égaux (AB = AD = 8 cm). Le triangle ABD est isocèle en A avec un angle de 60°. Un triangle isocèle ayant un angle de 60° est **équilatéral**.
+   - b. Par conséquent, BD = AB = **8 cm**.
+   - c. Les diagonales d'un losange se coupent perpendiculairement en leur milieu O.  
+     Dans le triangle AOB rectangle en O : l'angle OÂB mesure 60° / 2 = 30° et AB = 8 cm.  
+     cos(30°) = OA / AB => OA = 8 × (√3 / 2) = 4√3 cm.  
+     La diagonale totale est AC = 2 × OA = 2 × 4√3 = **8√3 cm**.
+2. On a AB = 2 u donc u = (1/2) AB.  
+   Alors AC = 5 u = 5 × (1/2) AB = (5/2) AB.  
+   Le vecteur AC est colinéaire au vecteur AB, et ils ont le point A en commun. Donc les points A, B et C sont **alignés**.
+
+### Niveau 3
+1. Flèche à 60° :
+   a. Hauteur AH = OA × sin(60°) = 20 × (√3 / 2) = **10√3 m** (environ 17,32 m).  
+   b. Portée horizontale OH = OA × cos(60°) = 20 × (1/2) = **10 m**.
+2. Flèche à 45° :
+   - OH' = OA × cos(45°) = 20 × (√2 / 2) = **10√2 m** (environ 14,14 m).  
+   - AH' = OA × sin(45°) = 20 × (√2 / 2) = **10√2 m**.
+3. Comme OM = (3/4) OA et les vecteurs sont de même sens, la longueur est OM = (3/4) × 20 = **15 mètres**.
+
+---
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### 💡 Mini-Quiz interactif (8 questions QCM)
+
+**Question 1 :** Quelle est la valeur exacte de cos(60°) ?  
+A. √3 / 2  
+B. 1/2  
+C. √2 / 2  
+D. 1  
+*Réponse correcte :* B  
+*Explication :* cos(60°) = 1/2 = 0,5.
+
+**Question 2 :** Quelle est la valeur exacte de sin(45°) ?  
+A. 1/2  
+B. √3 / 2  
+C. √2 / 2  
+D. 1  
+*Réponse correcte :* C  
+*Explication :* sin(45°) = cos(45°) = √2 / 2.
+
+**Question 3 :** Si deux vecteurs non nuls vérifient u = -2 v, que peut-on dire d'eux ?  
+A. Ils sont perpendiculaires  
+B. Ils sont colinéaires et de sens opposés  
+C. Ils ont la même longueur  
+D. Ils sont colinéaires et de même sens  
+*Réponse correcte :* B  
+*Explication :* Comme k = -2 est négatif, les vecteurs sont colinéaires de sens contraires.
+
+**Question 4 :** Que vaut tan(45°) ?  
+A. 0  
+B. 1/2  
+C. 1  
+D. √3  
+*Réponse correcte :* C  
+*Explication :* tan(45°) = sin(45°) / cos(45°) = 1.
+
+**Question 5 :** Si le vecteur AB est colinéaire au vecteur AC, que peut-on affirmer ?  
+A. ABC est un triangle rectangle  
+B. Les points A, B et C sont alignés  
+C. Les droites (AB) et (AC) sont sécantes non confondues  
+D. AB = AC  
+*Réponse correcte :* B  
+*Explication :* La colinéarité de deux vecteurs ayant un point commun A prouve l'alignement des points A, B et C.
+
+**Question 6 :** Quelle est la valeur exacte de tan(60°) ?  
+A. √3 / 3  
+B. 1  
+C. √3  
+D. 2  
+*Réponse correcte :* C  
+*Explication :* tan(60°) = sin(60°) / cos(60°) = (√3/2) / (1/2) = √3.
+
+**Question 7 :** Quelle égalité trigonométrique est toujours vérifiée pour tout angle α ?  
+A. cos²(α) + sin²(α) = 1  
+B. cos(α) + sin(α) = 1  
+C. tan(α) = cos(α) / sin(α)  
+D. sin(2α) = 2 sin(α)  
+*Réponse correcte :* A  
+*Explication :* cos²(α) + sin²(α) = 1 est la relation fondamentale de Pythagore en trigonométrie.
+
+**Question 8 :** Si sin(30°) = 1/2, que vaut cos(30°) ?  
+A. 1/2  
+B. √3 / 2  
+C. √2 / 2  
+D. 0  
+*Réponse correcte :* B  
+*Explication :* D'après le tableau des valeurs remarquables, cos(30°) = √3 / 2.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

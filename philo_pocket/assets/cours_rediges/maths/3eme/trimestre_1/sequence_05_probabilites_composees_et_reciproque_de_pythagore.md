@@ -1,76 +1,284 @@
-# PROBABILITES COMPOSEES ET RECIPROQUE DE PYTHAGORE
-**Classe : 3ème · Trimestre 1 · Palier 2 · Quota officiel : 6 h/semaine (3 séances de cours de 50 min + 3 séances TD/BEPC)**
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
+# SÉQUENCE 5 : PROBABILITÉS COMPOSÉES ET RÉCIPROQUE DU THÉORÈME DE PYTHAGORE
 
----
-## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
-
-## FICHE DE LEÇON 8.1 : Probabilités (B) : calcul de P(A), P(Ā) et P(A ∪ B)
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
-- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 2 :** À la fin du palier 2, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : le calcul de probabilités (P(A), P(Ā), P(A∪B)), la réciproque de Pythagore, les équations produit nul et x² = a, les symétries/translations en démonstration, l'encadrement numérique, la propriété de Thalès, les effectifs/fréquences cumulés et la pyramide régulière (patron, aire latérale et volume).
-- **Séquence :** Séquence 8 : Probabilités (Partie B).
-- **Objectifs spécifiques :** • Calculer la probabilité d'un événement en situation d'équiprobabilité : P(A) = cas favorables / cas possibles. • Utiliser P(Ā) = 1 − P(A) et P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
-- **Termes nouveaux :** Équiprobabilité, probabilité P(A), 0 ≤ P(A) ≤ 1, événement contraire, formule de réunion.
-- **Matériel pédagogique :** Urne de jetons, dé équilibré.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle la différence entre A ∩ B et A ∪ B. | A ∩ B = « et » ; A ∪ B = « ou ». |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd'hui, nous calculons des probabilités exactes (fraction, décimal ou %) au niveau du QCM et de l'Exercice 2 du BEPC. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Une urne contient 3 jetons rouges et 7 jetons verts indiscernables. Quelle est la probabilité de tirer un jeton rouge ? Un jeton non rouge ? (Extrait du Sujet Zéro BEPC 2027 !). | P(R) = 3/10 = 0,3 ; P(R̄) = 1 − 0,3 = 0,7. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : **1. Équiprobabilité :** **P(A) = nombre d'issues favorables à A / nombre total d'issues**. **2. Propriétés :** 0 ≤ P(A) ≤ 1 ; P(∅) = 0 ; P(Ω) = 1 ; **P(Ā) = 1 − P(A)**. **3. Réunion :** **P(A ∪ B) = P(A) + P(B) − P(A ∩ B)** (si incompatibles : P(A ∪ B) = P(A) + P(B)). | Recopient les formules encadrées. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** Lancer d'un dé à 6 faces : calculer P(pair), P(≥ 5) et P(non pair). **Niveau 2 (Type BEPC) :** On tire une boule numérotée de 1 à 12. Soit A = « pair » et B = « multiple de 3 ». Calculer P(A), P(B), P(A ∩ B) puis P(A ∪ B). | 1) 1/2 ; 1/3 ; 1/2. 2) P(A) = 6/12, P(B) = 4/12, P(A∩B) = 2/12 ({6;12}) → P(A∪B) = 8/12 = 2/3. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Une probabilité peut-elle être égale à 1,25 ou à −0,2 ? » | Jamais ! Elle est toujours comprise entre 0 et 1. |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** Dans un sac de 5 billes bleues, 4 jaunes et 6 vertes, calculer P(bleue), P(non jaune) et P(bleue ou verte). | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 8 – Leçon 8.1 : Calcul de probabilités P(A), P(Ā) et P(A ∪ B). » | Remplissent le cahier de texte. |
-
-**Observations / Bilan de séance :** ___________________________________________
+**Discipline :** Mathématiques  
+**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
+**Trimestre :** 1er Trimestre  
+**Palier 2 :** Probabilités, Réciproque de Pythagore, Équations/Inéquations, Translations, Thalès, Statistiques et Pyramides (Semaines 6 à 10)  
+**Semaine de l'année :** Semaine 6 (Semaine 6 du 1er Trimestre)  
+**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
 
-## FICHE DE LEÇON 9.1 : Triangle rectangle (B) : réciproque de Pythagore avec racines carrées
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 3ème (BEPC) | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 2 :** À la fin du palier 2, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : le calcul de probabilités (P(A), P(Ā), P(A∪B)), la réciproque de Pythagore, les équations produit nul et x² = a, les symétries/translations en démonstration, l'encadrement numérique, la propriété de Thalès, les effectifs/fréquences cumulés et la pyramide régulière (patron, aire latérale et volume).
-- **Séquence :** Séquence 9 : Triangle rectangle (Partie B).
-- **Objectifs spécifiques :** • Appliquer la réciproque (ou la contraposée) de Pythagore lorsque les longueurs comportent des racines carrées. • Rédiger rigoureusement les calculs séparés au standard BEPC.
-- **Termes nouveaux :** Réciproque de Pythagore, contraposée, carré d'une racine (a√b)² = a²b.
-- **Matériel pédagogique :** Règle, calculatrice.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 3ème, Progression IPN/IGS 3ème 2026–2027 & Référentiel BEPC 2027 (Gabon).
+---
 
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Calcule (2√5)² et (3√2)². | 20 et 18. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « En 3ème, les longueurs comportent souvent des racines carrées : nous appliquons la réciproque de Pythagore sur valeurs exactes. » | Notent le titre. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Un triangle ABC a pour côtés AB = 2√3 cm, AC = 2√6 cm et BC = 6 cm. Démontrer qu'il est rectangle. | BC² = 36 ; AB² + AC² = 12 + 24 = 36 → d'après la réciproque de Pythagore, ABC est rectangle en A. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : Toujours comparer les **valeurs exactes des carrés** (jamais des valeurs arrondies à la calculatrice !). • Calcul 1 : carré du plus grand côté. • Calcul 2 : somme des carrés des deux autres côtés. • Conclusion : égalité → rectangle (réciproque) ; inégalité → non rectangle (contraposée). | Notent l'interdiction d'arrondir avant d'élever au carré. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | **Niveau 1 (Application) :** MNP a pour côtés MN = √10, MP = √15, NP = 5. Est-il rectangle ? **Niveau 2 (Type BEPC) :** EFG a pour côtés EF = 3√2, EG = √7, FG = 5. Démontrer qu'il est rectangle et calculer son aire exacte. | 1) 25 = 10 + 15 → rectangle en M. 2) FG² = 25 ; EF² + EG² = 18 + 7 = 25 → rectangle en E ; Aire = (3√14)/2. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Pourquoi ne faut-il pas remplacer √10 par 3,16 dans la réciproque ? » | Parce que 3,16² = 9,9856 ≠ 10 : un arrondi détruit l'égalité exacte ! |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice maison :** RST a pour côtés RS = 2√5, RT = 4, ST = 6. Démontrer qu'il est rectangle. | Notent l'exercice. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 9 – Leçon 9.1 : Réciproque de Pythagore avec racines carrées. » | Remplissent le cahier de texte. |
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-**Observations / Bilan de séance :** ___________________________________________
+### 🎯 Compétences visées de la séquence
+À l'issue de cette séquence, l'élève de 3ème sera capable de :
+1. **Comprendre et utiliser la notion d'événement contraire** : pour tout événement A, son contraire noté Ā vérifie P(Ā) = 1 - P(A).
+2. **Construire et exploiter un arbre pondéré de probabilités** pour modéliser une expérience aléatoire à deux épreuves successives indépendantes.
+3. **Calculer la probabilité d'une issue composée** en multipliant les probabilités rencontrées le long du chemin sur l'arbre pondéré.
+4. **Énoncer avec précision la réciproque du théorème de Pythagore** : dans un triangle ABC, si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés (BC² = AB² + AC²), alors le triangle ABC est rectangle en A.
+5. **Démontrer qu'un triangle n'est pas rectangle** en utilisant la contraposée du théorème de Pythagore (BC² ≠ AB² + AC²).
+6. **Résoudre des situations d'expertise industrielle et de maçonnerie** au Gabon (règle des maçons 3-4-5 pour l'équerre d'un bâtiment à Mouila, contrôle qualité de fûts d'huile de palme à Mouila-Bifoun).
 
 ---
-## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## FICHE TD 5 (Séq. 8–9) : Probabilités (B) & Réciproque de Pythagore
-*Trimestre 1 · Palier 2 · Activités Num. & Géom.*
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
 
-### TRAVAUX DIRIGÉS & EXERCICES GRADUÉS (NIVEAU BEPC)
-1. **Application directe :** Urne : 5 boules rouges, 3 bleues, 2 jaunes. Calculer P(R), P(non B) et P(R ou J).
-2. **Entraînement guidé :** On tire un entier de 1 à 15 : A = « multiple de 3 », B = « multiple de 5 ». Calculer P(A), P(B), P(A∩B) et P(A∪B).
-3. **Approfondissement / Type BEPC :** EFG a pour côtés EF = 2√5, EG = 4, FG = 6. Démontrer que EFG est rectangle.
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Découverte / Situation-problème** | 45 min | Présente le contrôle d'orthogonalité d'une fondation de maison à Mouila (technique du 3-4-5) et un tirage successif avec remise dans une boîte de craies bicolores. | Mesure et compare les carrés des longueurs. Trace un schéma en arbre pour dénombrer les tirages consécutifs. | Corde à nœuds, équerre, jetons bicolores, ardoise. |
+| **2. Apprentissage systématique** | 135 min | Démontre la réciproque de Pythagore et formalise la règle de rédaction en 3 étapes. Expose les règles de calcul sur l'arbre de probabilités (somme des branches issues d'un nœud = 1, produit sur un chemin). | Rédige rigoureusement les démonstrations de perpendicularité. Complète les arbres pondérés et applique P(Ā) = 1 - P(A). | Cahier de cours : modèle de rédaction type BEPC, schémas d'arbres. |
+| **3. Entraînement / Réinvestissement** | 120 min | Propose une batterie d'exercices : triangles donnés par 3 mesures entières ou avec radicaux (ex: 3√2, √14, 4), tirages de pièces de monnaie ou de boules. | Teste l'égalité de Pythagore membre à membre sans anticiper l'égalité. Calcule les probabilités composées. | Fiche de TD niveaux 1 et 2. |
+| **4. Évaluation / Intégration** | 60 min | Soumet l'évaluation du pontage d'une barge fluviale sur la Ngounié et le mini-quiz PhiloPocket. | Mobilise réciproque de Pythagore et arbre de probabilités pour valider la sécurité du franchissement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
-**Éléments de corrigé :** 1) 0,5 ; 0,7 ; 0,7. 2) P(A) = 5/15, P(B) = 3/15, P(A∩B) = 1/15 ({15}) → P(A∪B) = 7/15. 3) 36 = 20 + 16 → rectangle en E.
+---
 
-### PROBLÈME DE TRANSFERT (CONTEXTE GABONAIS) & REMÉDIATION
-**Problème :** Lors d'une kermesse à Port-Gentil, une roue équilibrée à 12 secteurs comporte 4 secteurs « Lot », 3 « Rejouer » et 5 « Perdu ». Calculer la probabilité de ne pas perdre.
 
-**Corrigé détaillé :** P(non perdu) = 1 − 5/12 = 7/12 ≈ 0,583.
+---
 
-**Erreurs fréquentes à éliminer avant le BEPC :** Ne jamais arrondir les racines avant d'appliquer la réciproque de Pythagore.
+## II. Cours structuré et Savoirs fondamentaux
+
+### 🟢 PREMIÈRE SÉANCE (3 HEURES) : GÉOMÉTRIE : LA RÉCIPROQUE DU THÉORÈME DE PYTHAGORE ET SA CONTRAPOSÉE
+
+### 1. Situation-problème introductive (Contexte gabonais)
+À **Mouila**, un maître-maçon construit les fondations d'un dispensaire de santé.
+Pour s'assurer que l'angle entre le mur nord et le mur est est parfaitement droit (90°), il plante trois piquets A, B et C :
+- De A à B, le long du mur nord, il mesure exactement AB = 4,8 m.
+- De A à C, le long du mur est, il mesure exactement AC = 3,6 m.
+- En tendant un ruban d'acier en diagonale de B à C, il lit BC = 6,0 m.
+1. Quel est le côté le plus long de ce triangle de piquets ?
+2. Calculer séparément le carré de BC d'une part, et la somme AB² + AC² d'autre part.
+3. Les deux résultats sont-ils égaux ? Que peut-on conclure sur l'angle BÂC et la perpendicularité des deux murs ?
+
+---
+
+### 2. Cours magistral et protocole de rédaction officiel BEPC
+
+#### A. Énoncé de la réciproque du théorème de Pythagore
+Dans un triangle ABC, si le carré de la longueur du plus long côté est égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle est un **triangle rectangle**.
+L'angle droit est situé au sommet opposé au plus long côté (qui devient l'hypoténuse).
+
+#### B. Protocole de rédaction rigoureux en 3 étapes (Exigence IPN Gabon)
+Pour prouver qu'un triangle ABC est rectangle :
+1. **Étape 1 :** Identifier le plus grand côté et calculer son carré de façon **isolée** :  
+   BC² = 6² = **36**.
+2. **Étape 2 :** Calculer la somme des carrés des deux autres côtés de façon **isolée** :  
+   AB² + AC² = 4,8² + 3,6² = 23,04 + 12,96 = **36**.
+3. **Étape 3 :** Constater l'égalité et conclure en citant le théorème :  
+   On constate que **BC² = AB² + AC²**.  
+   Donc, d'après la **réciproque du théorème de Pythagore**, le triangle ABC est rectangle en A.
+
+#### C. Démontrer qu'un triangle n'est pas rectangle (Contraposée)
+Si, après calculs isolés, le carré du plus grand côté **n'est pas égal** à la somme des carrés des deux autres côtés :
+- *Exemple :* Triangle RST avec RS = 5 cm, ST = 7 cm et RT = 8 cm.
+  - Le plus grand côté est [RT] : RT² = 8² = **64**.
+  - Somme des deux autres carrés : RS² + ST² = 5² + 7² = 25 + 49 = **74**.
+  - Comme 64 ≠ 74, on a **RT² ≠ RS² + ST²**.
+  - Si le triangle était rectangle, l'égalité de Pythagore serait vérifiée. Comme elle ne l'est pas, le triangle RST **n'est pas rectangle** (contraposée de Pythagore).
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (3 HEURES) : PROBABILITÉS COMPOSÉES ET ARBRES PONDÉRÉS
+
+### 1. Situation-problème introductive (Contexte gabonais)
+À l'usine de conditionnement d'huile de palme de **Kango**, un contrôle qualité automatique inspecte les bouteilles produites :
+- 95 % des bouteilles ont un niveau de remplissage conforme (événement C) et 5 % sont non conformes (événement C̄).
+- Parmi les bouteilles conformes, 98 % ont un bouchon hermétique parfait (événement B).
+- Parmi les bouteilles non conformes, 40 % ont néanmoins un bouchon hermétique (événement B).
+1. Quelle est la probabilité qu'une bouteille tirée au hasard soit non conforme en remplissage (P(C̄)) ?
+2. Comment modéliser cette suite de deux étapes successives par un arbre de probabilités ?
+3. Quelle est la probabilité qu'une bouteille soit à la fois conforme en remplissage et munie d'un bouchon parfait ?
+
+---
+
+### 2. Cours magistral : Arbres et calculs de probabilités
+
+#### A. Événement contraire
+- Soit A un événement d'un univers Ω. L'**événement contraire** de A, noté **Ā** (ou non-A), est composé de toutes les issues de Ω qui ne réalisent pas A.
+- **Propriété fondamentale :**
+  **P(Ā) = 1 - P(A)**  ou  **P(A) + P(Ā) = 1**
+  *Exemple :* Si la probabilité qu'il pleuve à Lambaréné aujourd'hui est P(P) = 0,35, alors la probabilité qu'il ne pleuve pas est P(P̄) = 1 - 0,35 = 0,65.
+
+#### B. Expérience aléatoire à deux épreuves et arbre pondéré
+Un **arbre de probabilités** (ou arbre pondéré) est un schéma représentant tous les chemins possibles d'une suite d'épreuves aléatoires :
+- Chaque embranchement représente une issue d'une épreuve.
+- Sur chaque branche, on inscrit la probabilité correspondante.
+
+#### C. Les deux règles fondamentales de calcul sur un arbre
+1. **Règle 1 (Somme à chaque nœud) :**
+   La somme des probabilités affectées aux branches issues d'un même nœud est toujours égale à **1**.
+2. **Règle 2 (Produit le long d'un chemin) :**
+   La probabilité de l'issue associée à un chemin complet est égale au **produit** des probabilités inscrites sur les branches de ce chemin.
+   *Exemple :* Si on lance une pièce équilibrée deux fois de suite :
+   P(Pile puis Pile) = (1/2) × (1/2) = 1/4 = 0,25.
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### 📝 Fiche de travaux dirigés (TD)
+
+### Niveau 1 : Applications immédiates
+1. Soit un triangle KLM dont les mesures sont : KL = 9 cm, LM = 12 cm et KM = 15 cm.
+   Démontrer que KLM est un triangle rectangle et préciser le sommet de l'angle droit.
+2. Soit un triangle DEF avec DE = 7 cm, EF = 8 cm et DF = 11 cm. Le triangle DEF est-il rectangle ? Justifier.
+3. Dans une boîte se trouvent 12 stylos bleus et 8 stylos noirs. On tire un stylo au hasard.
+   a. Quelle est la probabilité d'obtenir un stylo bleu ?
+   b. En utilisant la formule de l'événement contraire, calculer la probabilité d'obtenir un stylo qui n'est pas bleu.
+
+### Niveau 2 : Expérience à deux épreuves et triangles avec radicaux
+1. Un sac contient 3 billes rouges et 2 billes vertes. On tire successivement deux billes en remettant la première bille tirée dans le sac avant le second tirage (tirage avec remise).
+   a. Construire l'arbre pondéré complet de cette expérience à deux épreuves.
+   b. Calculer la probabilité de tirer deux billes rouges (R ; R).
+   c. Calculer la probabilité de tirer deux billes de couleurs différentes.
+2. Soit un triangle ABC tel que AB = 2√5 cm, AC = 4 cm et BC = 6 cm.
+   Le triangle ABC est-il rectangle ?
+
+### Niveau 3 : Problème de navigation côtière et télécommunications
+Au large de **Port-Gentil**, une plate-forme pétrolière P communique par radio avec deux balises côtières A et B.
+Sur la carte maritime du SHOM :
+- PA = 24 km
+- PB = 32 km
+- AB = 40 km
+1. Prouver que les trois points A, B et P forment un triangle rectangle en P.
+2. Les communications radio entre P et la terre subissent des interférences selon deux étapes :
+   - Étape 1 : Le signal traverse la zone orageuse côtière avec une probabilité de réussite de 0,9.
+   - Étape 2 : Si le signal traverse la zone orageuse, le récepteur à terre le décode correctement avec une probabilité de 0,95.
+   Si le signal ne traverse pas la zone, le décodage échoue à coup sûr (probabilité 0).
+   a. Dresser l'arbre pondéré modélisant la transmission du signal.
+   b. Calculer la probabilité que le message radio soit parfaitement transmis et décodé.
+   c. En déduire la probabilité que la transmission échoue.
+
+---
+
+
+## Solutions détaillées des Travaux Dirigés
+
+### Niveau 1
+1. Le plus long côté est KM = 15 cm.
+   - KM² = 15² = 225.
+   - KL² + LM² = 9² + 12² = 81 + 144 = 225.
+   On constate que KM² = KL² + LM².
+   D'après la réciproque du théorème de Pythagore, le triangle KLM est rectangle en L.
+2. Le plus grand côté est DF = 11 cm.
+   - DF² = 11² = 121.
+   - DE² + EF² = 7² + 8² = 49 + 64 = 113.
+   Comme 121 ≠ 113, DF² ≠ DE² + EF².
+   Le triangle DEF n'est pas rectangle.
+3. 
+   a. Effectif total = 12 + 8 = 20 stylos. P(Bleu) = 12 / 20 = 3/5 = 0,6.
+   b. P(Non-Bleu) = 1 - P(Bleu) = 1 - 0,6 = 0,4 (ou 8/20 = 2/5).
+
+### Niveau 2
+1. 
+   a. Total de billes = 3 + 2 = 5.
+      - P(R) = 3/5 = 0,6 et P(V) = 2/5 = 0,4 à chaque tirage (avec remise).
+      - L'arbre a 4 branches terminales : (R;R), (R;V), (V;R), (V;V).
+   b. P(R ; R) = (3/5) × (3/5) = 9/25 = 0,36.
+   c. Les issues de couleurs différentes sont (R ; V) et (V ; R) :
+      P(R ; V) = (3/5) × (2/5) = 6/25 = 0,24.
+      P(V ; R) = (2/5) × (3/5) = 6/25 = 0,24.
+      P(Différentes) = 6/25 + 6/25 = 12/25 = 0,48.
+2. Le plus grand côté est BC = 6 cm.
+   - BC² = 6² = 36.
+   - AB² + AC² = (2√5)² + 4² = (4 × 5) + 16 = 20 + 16 = 36.
+   Comme BC² = AB² + AC², d'après la réciproque du théorème de Pythagore, ABC est un triangle rectangle en A.
+
+### Niveau 3
+1. Le plus grand côté est AB = 40 km.
+   - AB² = 40² = 1 600.
+   - PA² + PB² = 24² + 32² = 576 + 1 024 = 1 600.
+   On constate que AB² = PA² + PB². D'après la réciproque du théorème de Pythagore, le triangle APB est rectangle en P.
+2. 
+   a. Arbre pondéré :
+      - Nœud 1 : Traversée réussie T (0,9) ou Échec T̄ (0,1).
+      - Depuis T : Décodé D (0,95) ou Non-décodé D̄ (0,05).
+      - Depuis T̄ : Échec direct (probabilité 1 de non-décodage).
+   b. P(Réussite complète) = P(T) × P(D) = 0,9 × 0,95 = 0,855 (soit 85,5 %).
+   c. Événement contraire : P(Échec) = 1 - P(Réussite complète) = 1 - 0,855 = 0,145 (soit 14,5 %).
+
+---
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### 💡 Mini-Quiz interactif (8 questions QCM)
+
+**Question 1 :** Si les côtés d'un triangle mesurent 6 cm, 8 cm et 10 cm, quelle est la nature de ce triangle ?  
+A. Triangle quelconque  
+B. Triangle rectangle  
+C. Triangle isocèle  
+D. Triangle équilatéral  
+*Réponse correcte :* B  
+*Explication :* 10² = 100 et 6² + 8² = 36 + 64 = 100. Comme 10² = 6² + 8², le triangle est rectangle.
+
+**Question 2 :** Si la probabilité d'un événement A est 0,73, quelle est la probabilité de son événement contraire Ā ?  
+A. 0,73  
+B. 0,37  
+C. 0,27  
+D. -0,27  
+*Réponse correcte :* C  
+*Explication :* P(Ā) = 1 - P(A) = 1 - 0,73 = 0,27.
+
+**Question 3 :** Dans un arbre de probabilités, comment calcule-t-on la probabilité de l'événement associé à un chemin complet ?  
+A. En faisant la somme des probabilités du chemin  
+B. En faisant le produit des probabilités du chemin  
+C. En prenant la moyenne des probabilités  
+D. En soustrayant la plus petite de la plus grande  
+*Réponse correcte :* B  
+*Explication :* D'après la règle du produit, la probabilité d'un chemin complet est le produit des probabilités portées par chaque branche de ce chemin.
+
+**Question 4 :** Pour prouver qu'un triangle n'est pas rectangle, quelle propriété utilise-t-on ?  
+A. La réciproque de Thalès  
+B. La réciproque de Pythagore  
+C. La contraposée du théorème de Pythagore  
+D. La symétrie centrale  
+*Réponse correcte :* C  
+*Explication :* Lorsque le carré du plus grand côté est différent de la somme des deux autres carrés, on utilise la contraposée de Pythagore pour affirmer que le triangle n'est pas rectangle.
+
+**Question 5 :** On tire deux fois de suite avec remise une carte d'un jeu où P(Cœur) = 0,25. Quelle est la probabilité d'obtenir deux Cœurs consécutifs ?  
+A. 0,50  
+B. 0,25  
+C. 0,0625  
+D. 0,125  
+*Réponse correcte :* C  
+*Explication :* P(Cœur puis Cœur) = 0,25 × 0,25 = 0,0625 (soit 1/16).
+
+**Question 6 :** Soit un triangle de côtés 5 cm, 12 cm et 14 cm. Quelle égalité permet de savoir s'il est rectangle ?  
+A. 14² = 196 et 5² + 12² = 169  
+B. 14² = 169 et 5² + 12² = 196  
+C. 14 + 12 = 26 et 5² = 25  
+D. 12² = 144 et 5 × 14 = 70  
+*Réponse correcte :* A  
+*Explication :* 14² = 196 et 5² + 12² = 25 + 144 = 169. Comme 196 ≠ 169, le triangle n'est pas rectangle.
+
+**Question 7 :** Quelle est la somme des probabilités des branches issues d'un même nœud dans un arbre pondéré ?  
+A. 0  
+B. Toujours 1  
+C. 0,5  
+D. Dépend du nombre de branches  
+*Réponse correcte :* B  
+*Explication :* Les événements issus d'un même nœud forment une partition des issues possibles, leur somme vaut toujours exactement 1.
+
+**Question 8 :** Un triangle ABC a pour côtés AB = √7 cm, AC = 3 cm et BC = 4 cm. Est-il rectangle ?  
+A. Non, car √7 n'est pas entier  
+B. Oui, rectangle en A  
+C. Oui, rectangle en B  
+D. Oui, rectangle en C  
+*Réponse correcte :* B  
+*Explication :* Le plus grand côté est BC = 4 (4² = 16). AB² + AC² = (√7)² + 3² = 7 + 9 = 16. Donc BC² = AB² + AC² : le triangle est rectangle en A.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

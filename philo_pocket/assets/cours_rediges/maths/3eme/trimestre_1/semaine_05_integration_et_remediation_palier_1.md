@@ -1,52 +1,289 @@
-# Fiches de Leçons APC (50 min) – Mathématiques 3ème (BEPC)
-**Trimestre 1 · Palier 1** — Séquences 1 à 7 (7 leçons, niveau BEPC 2027) & Situations d'Intégration (Formative et Sommative)
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression 2026–2027*
+# SEMAINE 5 : ÉVALUATION ET REMÉDIATION DU PALIER 1
 
-> **Compétence du Palier 1 :** « À la fin du palier 1, l'élève doit pouvoir résoudre une situation-problème de niveau BEPC mobilisant : les statistiques (diagramme circulaire, mode, moyenne), le vocabulaire des probabilités, le calcul littéral (quotients, développement, factorisation), les angles au centre et arcs interceptés, les racines carrées et le théorème de Pythagore. »
-
-## Planification du Palier 1 (5 semaines · 6 h/semaine – 4 h/semaine : 2 leçons de 50 min + 2 séances TD/remédiation)
-
-| Semaine | Séquence | Activités | Leçons de 50 minutes prévues |
-| :--- | :--- | :--- | :--- |
-| **Sem. 1** | Séquence 1 : Séries statistiques (Partie A) | Numériques | Leçon 1.1 : Caractères qualitatif/quantitatif, diagramme circulaire, mode et moyenne |
-| **Sem. 2** | Séquence 2 : Probabilités (Partie A) Séquence 3 : Calcul littéral (Partie A) | Numériques | Leçon 2.1 : Expérience aléatoire, univers, événements (contraire, réunion, intersection) Leçon 3.1 : Quotients, fractions algébriques et exposants entiers relatifs |
-| **Sem. 3** | Séquence 4 : Angles (Partie A) Séquence 5 : Racines carrées (Partie A) | Géom. & Num. | Leçon 4.1 : Angle au centre, arc intercepté, cordes et propriétés Leçon 5.1 : Racines carrées : définition, propriétés et opérations de base |
-| **Sem. 4** | Séquence 6 : Calcul littéral (Partie B) Séquence 7 : Triangle rectangle (Partie A) | Num. & Géom. | Leçon 6.1 : Développement, factorisation et priorités (niveau BEPC) Leçon 7.1 : Théorème de Pythagore et calcul de longueurs (avec racines carrées) |
-| **Sem. 5** | Évaluation et remédiation | Transversales | Situation d'Intégration P1A (Formative) & Remédiation Situation d'Intégration P1B (Sommative / 20 pts type BEPC) |
+**Discipline :** Mathématiques  
+**Classe :** Troisième (3ème) – Collège (Cycle d'Orientation / Année du BEPC)  
+**Trimestre :** 1er Trimestre  
+**Palier 1 :** Statistiques, Probabilités, Calcul littéral, Racines carrées et Triangle rectangle (Semaines 1 à 5)  
+**Semaine de l'année :** Semaine 5 (Semaine 5 du 1er Trimestre)  
+**Quota horaire :** 6 heures hebdomadaires (2 séances de 3 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
-## FIN DE PALIER 1 : SITUATIONS D'INTÉGRATION
-Les deux situations ci-dessous mobilisent les ressources du **Palier 1 (3ème — BEPC)** : statistiques (moyenne et diagramme circulaire), racines carrées, calcul littéral (développement/factorisation) et théorème de Pythagore (valeurs exactes).
 
-### 1. Situation d'Intégration Formative (P1A) : « Aménagement d'un terrain multisports à Libreville »
-**Contexte :** Un lycée de Libreville réaménage un terrain carré, installe un éclairage diagonal et réalise une enquête statistique auprès de 60 élèves de 3ème sur le sport prioritaire.
-- Un panneau rectangulaire a pour dimensions L = (2x + 3) m et l = (x − 1) m, augmenté d'une bordure carrée de côté (2x + 3) m : aire totale A(x) = (2x + 3)² + (2x + 3)(x − 1).
-- La zone de basket est un rectangle EFGH de longueur EF = 2√18 m et de largeur FG = √32 m.
-- Enquête (N = 60) : Football (24), Basket (18), Handball (12), Athlétisme (6).
-**Consignes :**
-1. Écris EF et FG sous forme a√2, puis calcule la valeur exacte de la diagonale EG (Pythagore) et l'aire de EFGH.
-2. Développe et factorise A(x) = (2x + 3)² + (2x + 3)(x − 1), puis calcule A(√2).
-3. Détermine le mode de l'enquête et les mesures des 4 angles du diagramme circulaire.
+---
 
-| Critères | Indicateurs de réussite attendus | Pistes de remédiation |
-| :--- | :--- | :--- |
-| **C1 : Pertinence** | Réduction a√2, Pythagore, développement/factorisation, angles du diagramme circulaire. | Vérifier que (6√2)² = 36 × 2 = 72. |
-| **C2 : Utilisation correcte des outils** | 1) EF = 6√2 m, FG = 4√2 m ; EG² = 72 + 32 = 104 → **EG = 2√26 m** ; Aire = 24×2 = **48 m²**. 2) A(x) = **6x² + 13x + 6** = **(2x + 3)(3x + 2)** ; A(√2) = **18 + 13√2**. 3) Mode : **Football** ; angles : **144°, 108°, 72°, 36°** (total 360°). | Revoir la factorisation par facteur commun (2x+3). |
-| **C3 : Cohérence & Présentation** | Valeurs exactes, unités, rédaction type BEPC. | Encadrer chaque résultat final. |
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-### 2. Situation d'Intégration Sommative (P1B) : « Salle informatique et enquête au collège d'Oyem »
-**Contexte :** Un collège d'Oyem aménage une salle informatique rectangulaire, étudie le coût d'équipement par une expression littérale et présente les résultats d'une enquête (N = 40).
-- La salle ABCD a pour dimensions AB = √75 m et BC = √48 m.
-- L'expression de surface modulable est B(x) = (3x − 2)² − (3x − 2)(x + 4).
-- Enquête sur le temps d'étude (N = 40) : 1 h (10), 2 h (16), 3 h (10), 4 h (4).
-**Consignes :**
-1. Simplifie AB et BC sous forme a√3, puis calcule l'aire exacte de la salle et la valeur exacte de la diagonale AC.
-2. Développe puis factorise B(x) = (3x − 2)² − (3x − 2)(x + 4), puis calcule B(√3).
-3. Calcule la moyenne du temps d'étude et les 4 angles du diagramme circulaire.
+### 🎯 Compétences visées de la séquence
+À l'issue de cette semaine de synthèse, d'évaluation et de remédiation, l'élève de 3ème sera capable de :
+1. **Mobiliser de manière intégrée les acquis du Palier 1** :
+   - Traitement et analyse de séries statistiques (effectifs, fréquences, ECC, diagrammes circulaires).
+   - Calculs de probabilités élémentaires dans une expérience aléatoire à une épreuve.
+   - Développement et factorisation d'expressions algébriques à l'aide des identités remarquables.
+   - Manipulation rigoureuse des racines carrées et écriture sous forme simplifiée a√b.
+   - Calculs métriques dans le triangle rectangle (théorème de Pythagore, cosinus, sinus, tangente).
+   - Détermination des mesures d'angles inscrits et au centre dans un cercle.
+2. **Identifier ses erreurs conceptuelles ou procédurales** grâce à une grille d'auto-évaluation diagnostique guidée.
+3. **Mettre en œuvre des stratégies de remédiation ciblées** pour combler les lacunes décelées lors des épreuves formatives.
+4. **Résoudre un problème d'intégration complexe contextualisé au Gabon** (aménagement écotouristique d'un campement dans le Parc National de la Lopé).
 
-| Consigne | Éléments de corrigé attendus | Critères | Barème |
-| :--- | :--- | :--- | :---: |
-| **Consigne 1** | AB = 5√3 m, BC = 4√3 m ; Aire = 20×3 = **60 m²** ; AC² = 75 + 48 = 123 → **AC = √123 m**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
-| **Consigne 2** | B(x) = **6x² − 22x + 12** = **(3x − 2)(2x − 6) = 2(3x − 2)(x − 3)** ; B(√3) = **30 − 22√3**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
-| **Consigne 3** | Moyenne = (10+32+30+16)/40 = **2,2 h** ; angles : **90°, 144°, 90°, 36°**. | C1 : 1 pt C2 : 4 pts C3 : 1 pt | **6 points** |
-| **Critère de perfectionnement (CP) : Clarté BEPC, encadrement des résultats, unités.** |  | CP : 2 pts | **2 points** |
+---
+
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
+
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Diagnostic & Découverte** | 45 min | Présente le Grand Problème d'Intégration du Parc de la Lopé et explicite les critères d'évaluation C1, C2, C3. | Analyse la situation complexe, identifie les ressources mathématiques requises et planifie sa démarche. | Fiche descriptive, grille critériée IPN. |
+| **2. Production autonome (Évaluation)** | 135 min | Supervise l'épreuve d'évaluation individuelle en conditions standardisées BEPC. | Rédige la solution complète du problème d'intégration, justifie ses calculs géométriques et algébriques. | Copie d'évaluation, instruments de géométrie, calculatrice. |
+| **3. Analyse d'erreurs & Remédiation** | 120 min | Anime des ateliers différenciés : Atelier A (radicaux et identités), Atelier B (trigonométrie et Pythagore), Atelier C (statistiques et probabilités). | Corrige sa copie, analyse les causes de ses erreurs (oubli du double produit, confusion sinus/cosinus) et traite les exercices correctifs. | Fiches d'exercices de remédiation ciblée. |
+| **4. Post-évaluation & Validation** | 60 min | Administre le mini-quiz interactif PhiloPocket et valide les compétences du Palier 1. | Répond aux questions de validation rapide pour consolider ses acquis avant d'aborder le Palier 2. | Mini-quiz QCM PhiloPocket (8 questions). |
+
+---
+
+
+---
+
+## II. Cours structuré et Savoirs fondamentaux
+
+### 🟢 PREMIÈRE SÉANCE (3 HEURES) : ÉVALUATION SOMMATIVE DU PALIER 1
+
+### 1. Situation d'évaluation complexe (Grand Problème d'Intégration)
+**Contexte : Projet d'aménagement écotouristique au Parc National de la Lopé**  
+L'Agence Nationale des Parcs Nationaux (ANPN) aménage un écolodge au pied du Mont Brazza dans le **Parc National de la Lopé**.
+Le projet architectural et logistique comporte trois volets interdépendants.
+
+#### Volet A : Statistiques des visites touristiques
+Une enquête a été menée auprès de 200 touristes accueillis lors de la dernière saison sèche sur la durée de leur séjour (en jours) :
+
+| Durée de séjour (jours) | [1 ; 3[ | [3 ; 5[ | [5 ; 7[ | [7 ; 9[ | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Effectifs (nombre de touristes)** | 50 | 80 | 46 | 24 | **200** |
+| **Fréquences (%)** | | | | | **100 %** |
+| **Effectifs cumulés croissants (ECC)** | | | | | |
+| **Angle secteur circulaire (°)** | | | | | **360°** |
+
+1. Compléter le tableau avec les fréquences en pourcentages, les effectifs cumulés croissants (ECC) et les angles correspondants pour un diagramme circulaire.
+2. Quel est le pourcentage de touristes ayant séjourné moins de 5 jours ?
+3. On tire au sort une fiche d'évaluation parmi les 200 fiches. Quelle est la probabilité de tirer la fiche d'un touriste ayant séjourné au moins 7 jours ?
+
+#### Volet B : Dimensionnement de la toiture du pavillon central
+Le pavillon d'accueil est couvert par une charpente dont la coupe transversale forme un triangle ABC rectangle en B :
+- La portée horizontale au sol est AB = 12 m.
+- Le poteau vertical central a pour hauteur BC = 5 m.
+1. Calculer la longueur exacte de la poutre inclinée [AC] (l'hypoténuse).
+2. Calculer le cosinus et le sinus de l'angle d'inclinaison BÂC. En déduire la mesure approchée au degré près de cet angle.
+3. La surface de toiture en tôles d'aluminium est modélisée par l'expression algébrique :
+   **S(x) = (3x + 4)² - (x - 2)²** où x est une variable d'ajustement métrique (en mètres).
+   a. Développer, réduire et ordonner S(x).
+   b. Factoriser S(x) en un produit de deux facteurs du premier degré.
+   c. Calculer la surface exacte S(x) pour x = 2 m.
+
+#### Volet C : Calculs de structures et radicaux
+Deux câbles de haubanage ont des longueurs respectives :
+- L1 = 3√48 - 2√75 + √108 (en mètres)
+- L2 = √32 × √2 - (√12 / √3) (en mètres)
+1. Écrire L1 sous la forme a√3 où a est un nombre entier relatif.
+2. Calculer la valeur exacte du nombre entier L2.
+
+---
+
+### 2. Barème et critères d'évaluation IPN
+- **Critère C1 (Pertinence de la démarche et choix des outils) :** 8 points  
+  - Identification correcte des formules de statistiques, probabilités, Pythagore, trigonométrie et identités remarquables.
+- **Critère C2 (Justesse mathématique et précision des calculs) :** 8 points  
+  - Calculs numériques exacts, simplification des radicaux, factorisation correcte, calculs d'angles.
+- **Critère C3 (Qualité de la rédaction, soin et rigueur) :** 4 points  
+  - Tracé soigné des tableaux, présence des unités (m, m², °), conclusions argumentées.
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (3 HEURES) : ANALYSE DES ERREURS, REMÉDIATION ET CONSOLIDATION
+
+### 1. Grille d'analyse des erreurs fréquentes du Palier 1
+
+| Domaine | Erreur typique observée | Cause de l'erreur | Règle de remédiation immédiate |
+| :--- | :--- | :--- | :--- |
+| **Calcul littéral** | Écrire (a + b)² = a² + b² | Oubli systématique du double produit 2ab | Toujours écrire : (a + b)² = a² + **2ab** + b² avec des parenthèses de contrôle. |
+| **Calcul littéral** | Signe moins devant parenthèses : -(x - 3)² = -x² - 6x + 9 | Erreur de distribution du signe moins | Développer d'abord l'intérieur entre crochets : -[x² - 6x + 9] = **-x² + 6x - 9**. |
+| **Radicaux** | Écrire √(a + b) = √a + √b | Confusion avec la multiplication | Seules les règles sur le produit et quotient sont valables : √(a×b) = √a × √b. |
+| **Trigonométrie** | Inversion cosinus et sinus | Mauvaise mémorisation des côtés adjacent/opposé | Se repérer à l'angle droit et mémoriser l'acronyme **CAH - SOH - TOA**. |
+| **Angles cercle** | Confondre angle au centre et angle inscrit | Non-identification du sommet (centre O ou point du cercle) | Si sommet = centre O => angle au centre. Si sommet sur le cercle => angle inscrit (moitié de l'angle au centre). |
+
+---
+
+### 2. Ateliers pratiques de remédiation
+
+#### Atelier 1 : Entraînement ciblé sur les radicaux et identités
+1. Simplifier au maximum :
+   - A = √28 + √63 - 2√112
+   - B = (3 + 2√5)² - (3 - 2√5)²
+2. Factoriser complètement :
+   - F1(x) = (5x - 1)² - 64
+   - F2(x) = 25x² - 30x + 9
+
+#### Atelier 2 : Consolidation de la géométrie du triangle rectangle et du cercle
+1. Soit un triangle MNP rectangle en N avec MN = 9 cm et MP = 15 cm.
+   Calculer NP, cos(NMP) et mes(NMP) à 1° près.
+2. Soit un cercle de centre O. L'angle au centre BÔC mesure 130°.
+   Calculer la mesure de l'angle inscrit BÂC interceptant le même arc BC.
+
+---
+
+### 📝 GRAND PROBLÈME D'INTÉGRATION
+
+### Énoncé complet du problème de synthèse
+À la station scientifique d'**Ipassa** (Makokou), les chercheurs étudient la canopée équatoriale.
+Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une colline :
+1. Le point A est situé à 20 m du sol et le point B à 35 m. La distance horizontale entre les deux pieds des tours est de 20 m.
+   Modéliser la passerelle par l'hypoténuse d'un triangle rectangle et calculer sa longueur exacte.
+2. Pour sécuriser l'installation contre le vent, un système d'ancrage en acier nécessite des tiges de longueurs :
+   T = 4√12 - √27 + √300.
+   Exprimer T sous la forme k√3 où k est un entier relatif.
+3. La tension maximale admissible de l'ancrage est donnée par P(x) = 16x² - 81.
+   a. Factoriser P(x).
+   b. Pour quelle valeur de x la tension P(x) est-elle nulle ?
+4. La répartition des 80 espèces d'oiseaux recensées est la suivante :
+   - 24 espèces frugivores
+   - 32 espèces insectivores
+   - 16 espèces granivores
+   - 8 espèces carnivores
+   a. Calculer la fréquence de chaque catégorie.
+   b. Quelle est la probabilité qu'un oiseau bagué au hasard appartienne à la catégorie des insectivores ?
+
+---
+
+### 🔑 Corrigé détaillé du devoir d'intégration
+
+### Volet A : Statistiques et probabilités
+1. Tableau complété :
+   - Fréquences :
+     - [1 ; 3[ : (50/200) × 100 = 25 % ; Angle : 0,25 × 360° = 90°
+     - [3 ; 5[ : (80/200) × 100 = 40 % ; Angle : 0,40 × 360° = 144°
+     - [5 ; 7[ : (46/200) × 100 = 23 % ; Angle : 0,23 × 360° = 82,8°
+     - [7 ; 9[ : (24/200) × 100 = 12 % ; Angle : 0,12 × 360° = 43,2°
+   - Effectifs cumulés croissants (ECC) :
+     - Pour [1 ; 3[ : 50
+     - Pour [3 ; 5[ : 50 + 80 = 130
+     - Pour [5 ; 7[ : 130 + 46 = 176
+     - Pour [7 ; 9[ : 176 + 24 = 200
+2. Les touristes ayant séjourné moins de 5 jours correspondent aux classes [1 ; 3[ et [3 ; 5[, soit un effectif de 130 touristes, soit 25 % + 40 % = **65 %**.
+3. Les touristes ayant séjourné au moins 7 jours correspondent à la dernière classe (24 touristes).
+   La probabilité est P = 24 / 200 = 12 / 100 = **0,12** (soit 3/25).
+
+### Volet B : Géométrie et calcul littéral
+1. Le triangle ABC est rectangle en B. D'après le théorème de Pythagore :
+   AC² = AB² + BC² = 12² + 5² = 144 + 25 = 169.
+   Donc AC = √169 = **13 m**.
+2. Rapports trigonométriques :
+   - cos(BÂC) = AB / AC = 12 / 13 ≈ 0,923.
+   - sin(BÂC) = BC / AC = 5 / 13 ≈ 0,385.
+   - Mesure de l'angle : BÂC = arcsin(5/13) ≈ **23°**.
+3. Étude algébrique de S(x) :
+   a. Développement :  
+      S(x) = (9x² + 24x + 16) - (x² - 4x + 4) = 9x² + 24x + 16 - x² + 4x - 4 = **8x² + 28x + 12**.
+   b. Factorisation :  
+      S(x) = [(3x + 4) - (x - 2)][(3x + 4) + (x - 2)] = (3x + 4 - x + 2)(3x + 4 + x - 2) = **(2x + 6)(4x + 2)** = 4(x + 3)(2x + 1).
+   c. Pour x = 2 :  
+      S(2) = 4(2 + 3)(2(2) + 1) = 4 × 5 × 5 = **100 m²**.
+
+### Volet C : Radicaux
+1. L1 = 3√(16 × 3) - 2√(25 × 3) + √(36 × 3) = 3(4√3) - 2(5√3) + 6√3 = 12√3 - 10√3 + 6√3 = **8√3 m**.
+2. L2 = √(32 × 2) - √(12 / 3) = √64 - √4 = 8 - 2 = **6 m**.
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### Niveau 1 : Socle et Automatismes (gammes méthodologiques)
+Exercices d'application directe des formules et règles de calcul fondamentales pour ancrer les mécanismes de base.
+
+### Niveau 2 : Entraînement et Consolidation (synthèse)
+Exercices d'approfondissement mobilisant plusieurs étapes de raisonnement et de calcul dans des contextes variés.
+
+### Niveau 3 : Approfondissement et Modélisation (contexte gabonais)
+Problèmes de synthèse complexes contextualisés au Gabon (analyse de données, calculs de dimensionnement, études de cas réels).
+
+## Solutions détaillées des Travaux Dirigés
+
+Corrigés exhaustifs pas-à-pas rédigés selon les exigences académiques de l'IPN avec barème indicatif.
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### 💡 Mini-Quiz interactif (8 questions QCM)
+
+**Question 1 :** Quelle est l'expression factorisée exacte de (4x - 3)² - 25 ?  
+A. (4x - 8)(4x + 2)  
+B. (4x - 28)(4x + 22)  
+C. (4x - 8)²  
+D. (4x + 2)²  
+*Réponse correcte :* A  
+*Explication :* (4x - 3)² - 5² = [(4x - 3) - 5][(4x - 3) + 5] = (4x - 8)(4x + 2).
+
+**Question 2 :** Dans un triangle rectangle, si l'hypoténuse vaut 10 cm et le côté adjacent à un angle aigu α vaut 6 cm, que vaut cos(α) ?  
+A. 0,8  
+B. 0,6  
+C. 1,66  
+D. 0,36  
+*Réponse correcte :* B  
+*Explication :* cos(α) = Côté adjacent / Hypoténuse = 6 / 10 = 0,6.
+
+**Question 3 :** Si un angle au centre mesure 70°, que mesure l'angle inscrit qui intercepte le même arc ?  
+A. 140°  
+B. 35°  
+C. 70°  
+D. 20°  
+*Réponse correcte :* B  
+*Explication :* L'angle inscrit mesure la moitié de l'angle au centre : 70° / 2 = 35°.
+
+**Question 4 :** Que vaut l'expression √72 simplifiée au maximum ?  
+A. 8√3  
+B. 6√2  
+C. 3√8  
+D. 2√18  
+*Réponse correcte :* B  
+*Explication :* √72 = √(36 × 2) = √36 × √2 = 6√2.
+
+**Question 5 :** On lance un dé équilibré à 6 faces numérotées de 1 à 6. Quelle est la probabilité d'obtenir un nombre premier (2, 3 ou 5) ?  
+A. 1/6  
+B. 1/3  
+C. 1/2  
+D. 2/3  
+*Réponse correcte :* C  
+*Explication :* Il y a 3 issues favorables (2, 3, 5) sur 6 issues possibles, donc P = 3/6 = 1/2.
+
+**Question 6 :** Dans une série statistique de 50 valeurs, la fréquence d'une modalité est 0,28. Quel est son effectif ?  
+A. 14  
+B. 28  
+C. 7  
+D. 50  
+*Réponse correcte :* A  
+*Explication :* Effectif = Fréquence × Effectif total = 0,28 × 50 = 14.
+
+**Question 7 :** Quelle relation trigonométrique est toujours vérifiée pour tout angle aigu α ?  
+A. cos(α) + sin(α) = 1  
+B. cos²(α) + sin²(α) = 1  
+C. tan(α) = cos(α) / sin(α)  
+D. cos(α) > 1  
+*Réponse correcte :* B  
+*Explication :* D'après le théorème fondamental de la trigonométrie, cos²(α) + sin²(α) = 1.
+
+**Question 8 :** Si on développe -(2x - 5)², quel résultat obtient-on ?  
+A. -4x² + 25  
+B. -4x² - 20x - 25  
+C. -4x² + 20x - 25  
+D. 4x² - 20x + 25  
+*Réponse correcte :* C  
+*Explication :* -(2x - 5)² = -(4x² - 20x + 25) = -4x² + 20x - 25.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.

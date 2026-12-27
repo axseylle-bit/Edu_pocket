@@ -1,99 +1,363 @@
-# DIVISION DANS N PPCM PGCD ET TRIANGLES RECTANGLES
-**Classe : 5ème · Trimestre 3 · Palier 5 · Quota officiel : 4 h/semaine (2 leçons de 50 min + 2 séances TD/remédiation de 50 min)**
-*Ministère de l'Éducation Nationale – Institut Pédagogique National (IPN/IGS Gabon) · Progression Officielle 2026–2027 (Norme APC 50 min)*
+# SÉQUENCE 22 & 23 : DIVISION DANS N (PGCD ET PPCM) ET TRIANGLES RECTANGLES
 
----
-## I. FICHES DE LEÇONS APC OFFICIELLES (50 MIN — 4 MOMENTS / 8 ÉTAPES)
-
-## FICHE DE LEÇON 22.1 : Décomposition en produit de facteurs premiers : PPCM et PGCD
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Numériques
-- **Classe :** 5ème | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 5 :** À la fin du palier 5, l’élève doit pouvoir résoudre une situation problème faisant intervenir : la décomposition en produit de facteurs premiers (PPCM et PGCD), le triangle rectangle et son cercle circonscrit, les opérations et comparaisons sur les fractions (somme, différence, produit), la proportionnalité (vitesse, débit, masse volumique, échelle, pourcentage), ainsi que le losange et le carré.
-- **Séquence :** Séquence 22 : Division dans ℕ (partie B) — Produits de facteurs premiers (PPCM ; PGCD).
-- **Objectifs spécifiques :** • Décomposer tout entier naturel en produit de facteurs premiers. • Calculer le PPCM et le PGCD de deux entiers pour résoudre des problèmes de partage ou de périodicité.
-- **Termes nouveaux :** Décomposition en facteurs premiers, PPCM (plus petit multiple commun), PGCD (plus grand diviseur commun).
-- **Matériel pédagogique :** Tableau, craies de couleur.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 5ème. / Progression & Curriculum Maths 5ème (IPN Gabon).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Rappelle la liste des nombres premiers < 20 : 2, 3, 5, 7, 11, 13, 17, 19. | Récitent la liste et décomposent 12 = 2² × 3. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous apprenons à décomposer un entier en facteurs premiers pour trouver le PGCD et le PPCM de deux nombres. » | Notent le titre de la leçon 22.1. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Situation : « Au port de Libreville, deux vedettes partent ensemble à 8 h : l’une revient toutes les 12 h, l’autre toutes les 18 h. Après combien d’heures repartiront-elles ensemble ? Et quel est le plus grand nombre de lots identiques qu’on peut faire avec 12 cartons et 18 caisses ? » | Décomposent 12 = 2² × 3 et 18 = 2 × 3² → PPCM(12 ; 18) = 2² × 3² = 36 h ; PGCD(12 ; 18) = 2 × 3 = 6 lots. |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite : 1. **Décomposition** : On divise successivement par 2, 3, 5, 7… jusqu’à obtenir 1. 2. **PGCD(a ; b)** : Produit des facteurs premiers **communs** affectés de leur **plus petit exposant**. 3. **PPCM(a ; b)** : Produit de **tous** les facteurs premiers (communs ou non) affectés de leur **plus grand exposant**. | Recopient les deux règles en couleur pour ne jamais les inverser. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | Exercice : Décomposer 60 et 84 en produits de facteurs premiers, puis calculer PGCD(60 ; 84) et PPCM(60 ; 84). Rendre 60/84 irréductible. | 60 = 2² × 3 × 5 ; 84 = 2² × 3 × 7 → PGCD = 2² × 3 = 12 ; PPCM = 2² × 3 × 5 × 7 = 420 ; 60/84 = 5/7. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Quel est le PGCD de 15 et 25 ? Leur PPCM ? » | Répondent : PGCD = 5 ; PPCM = 75. |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice à la maison** : Décomposer 48 et 72, puis calculer PGCD(48 ; 72) et PPCM(48 ; 72). | Notent l’exercice à faire. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 22 – Leçon 22.1 : Facteurs premiers, PGCD et PPCM. » | Rangent leurs affaires. |
-
-**Observations / Bilan de séance :** ___________________________________________
+**Discipline :** Mathématiques  
+**Classe :** Cinquième (5ème) – Collège  
+**Trimestre :** 3ème Trimestre  
+**Palier 5 :** Arithmétique avancée, Géométrie du triangle et Écritures fractionnaires  
+**Semaine de l'année :** Semaine 23 (Semaine 1 du 3ème Trimestre)  
+**Quota horaire :** 4 heures hebdomadaires (réparties en 2 séances de 2 heures)  
+**Programme officiel :** IPN Gabon (Institut Pédagogique National) 2026–2027  
 
 ---
 
-## FICHE DE LEÇON 23.1 : Triangle rectangle : angles complémentaires et cercle circonscrit
-- **Établissement :** [À compléter] | **Ville :** [À compléter] | **Discipline :** Mathématiques | **Activités :** Géométriques
-- **Classe :** 5ème | **Effectif :** …… | **Présents :** …… | **Absents :** …… | **Date :** ……/……/2027 | **Durée :** 50 min
-- **Nom de l'enseignant :** [À compléter] | **Téléphone :** [À compléter]
-- **Compétence du Palier 5 :** À la fin du palier 5, l’élève doit pouvoir résoudre une situation problème faisant intervenir : la décomposition en produit de facteurs premiers (PPCM et PGCD), le triangle rectangle et son cercle circonscrit, les opérations et comparaisons sur les fractions (somme, différence, produit), la proportionnalité (vitesse, débit, masse volumique, échelle, pourcentage), ainsi que le losange et le carré.
-- **Séquence :** Séquence 23 : Triangles particuliers (partie B) — Triangles rectangles.
-- **Objectifs spécifiques :** • Utiliser le fait que les deux angles aigus d’un triangle rectangle sont complémentaires (et sa réciproque). • Utiliser la propriété du cercle circonscrit au triangle rectangle (centre = milieu de l’hypoténuse).
-- **Termes nouveaux :** Triangle rectangle, hypoténuse, angles aigus complémentaires, cercle circonscrit de diamètre l’hypoténuse.
-- **Matériel pédagogique :** Équerre, compas, règle graduée, craies de couleur.
-- **Documents élèves / Bibliographie :** Cahier de cours, CIAM 5ème. / Progression & Curriculum Maths 5ème (IPN Gabon).
-
-| Moment | Étape (Durée) | Activités du professeur | Activités des élèves / Erreurs / Remédiation |
-| :--- | :--- | :--- | :--- |
-| **1. Explorer** | Étape 1 : Vérification des prérequis (5 min) | Corrige l’exercice maison (PGCD = 24 ; PPCM = 144). Rappelle la somme des angles d’un triangle. | Répondent : 180°. |
-| **1. Explorer** | Étape 2 : Annonce des objectifs (2 min) | Annonce : « Aujourd’hui, nous découvrons deux propriétés puissantes du triangle rectangle : ses angles aigus et son cercle circonscrit. » | Notent le titre de la leçon 23.1. |
-| **2. Analyser** | Étape 3 : Activité de découverte (10 min) | Activité : Trace un cercle de diamètre [BC] = 6 cm (centre O) et place un point A sur le cercle. Fait mesurer mes BÂC à l’équerre et vérifier OA = OB = OC. | Constatent que l’angle BÂC est un angle droit (90°) et que O (milieu de l’hypoténuse [BC]) est le centre du cercle circonscrit ! |
-| **3. Synthétiser** | Étape 4 : Phase institutionnelle (15 min) | Trace écrite avec figures codées : 1. **Angles aigus** : Dans un triangle rectangle, les deux angles aigus sont **complémentaires** (somme = 90°). *Réciproque* : si deux angles d’un triangle sont complémentaires, alors ce triangle est rectangle. 2. **Cercle circonscrit** : Si ABC est rectangle en A, alors le centre de son cercle circonscrit est le **milieu O de l’hypoténuse [BC]** (et **OA = OB = OC = BC ÷ 2**). 3. **Réciproque** : Si un triangle ABC est inscrit dans un cercle de diamètre [BC], alors il est **rectangle en A**. | Recopient les propriétés directes et réciproques. |
-| **3. Synthétiser** | Étape 5 : Application (11 min) | Exercice : 1) Dans MNP, mes M̂ = 37° et mes N̂ = 53°. Démontrer que MNP est rectangle en P. 2) ABC est rectangle en A avec BC = 10 cm et O milieu de [BC]. Calculer OA. | 1) 37° + 53° = 90° ⇒ mes P̂ = 90° ⇒ rectangle en P. 2) OA = BC ÷ 2 = 5 cm. |
-| **3. Synthétiser** | Étape 6 : Appropriation (3 min) | Question flash : « Quel est le rayon du cercle circonscrit à un triangle rectangle d’hypoténuse 12 cm ? » | Répondent : 12 ÷ 2 = 6 cm. |
-| **4. Réinvestir** | Étape 7 : Clôture (2 min) | **Exercice à la maison** : Tracer un cercle de diamètre [EF] = 7 cm, placer G sur ce cercle tel que EG = 4 cm. Démontrer que EFG est rectangle en G. | Notent l’exercice à faire. |
-| **4. Réinvestir** | Étape 8 : Cahier de texte (2 min) | Inscrit : « Séquence 23 – Leçon 23.1 : Propriétés du triangle rectangle et cercle circonscrit. » | Rangent leurs instruments. |
-
-**Observations / Bilan de séance :** ___________________________________________
-
 ---
-## II. TRAVAUX DIRIGÉS, EXERCICES GRADUÉS & REMÉDIATION (AVEC CORRIGÉS)
 
-## FICHE TD – SÉQUENCE 22 : Division dans ℕ B : facteurs premiers, PPCM et PGCD
-*Trimestre 3 · Palier 5 · Activités Numériques*
+## I. Situation-problème contextualisée & Cadrage officiel (Gabon)
 
-### SÉANCE 3 (50 min) — Travaux Dirigés & Exercices gradués
-1. **Application directe :** Décomposer en produit de facteurs premiers : 60 ; 84 ; 120 ; 180.
-2. **Entraînement guidé :** À l'aide des décompositions, calculer PGCD(60 ; 84) et PPCM(60 ; 84).
-3. **Approfondissement :** Simplifier la fraction 84/120 en utilisant PGCD(84 ; 120).
-
-**Éléments de corrigé (Séance 3) :** 1) 60 = 2²×3×5 ; 84 = 2²×3×7 ; 120 = 2³×3×5 ; 180 = 2²×3²×5. 2) PGCD(60 ; 84) = 2²×3 = 12 ; PPCM(60 ; 84) = 2²×3×5×7 = 420. 3) PGCD(84 ; 120) = 12 → 84/120 = 7/10.
-
-### SÉANCE 4 (50 min) — Problème de transfert (contexte gabonais) & Remédiation ciblée
-**Problème :** À la gare routière de Libreville, deux bus partent ensemble à 6 h 00 : le bus A vers Ntoum toutes les 24 min et le bus B vers Kango toutes les 36 min. À quelle heure repartiront-ils ensemble pour la première fois ?
-
-**Corrigé détaillé (Séance 4) :** 24 = 2³ × 3 et 36 = 2² × 3². PPCM(24 ; 36) = 2³ × 3² = 72 min = 1 h 12 min. Ils repartiront ensemble à 7 h 12 min.
-
-**Erreurs fréquentes à anticiper & Remédiation :** Confondre PGCD (facteurs communs aux plus petits exposants) et PPCM (tous les facteurs aux plus grands exposants).
-
-**Observations / Suivi des acquis de la semaine :** ___________________________________________
+### 🎯 Compétences visées de la séquence
+À l'issue de cette séquence, l'élève de 5ème sera capable de :
+1. Déterminer le PGCD (Plus Grand Commun Diviseur) et le PPCM (Plus Petit Commun Multiple) de deux entiers naturels à l'aide de leur décomposition en produit de facteurs premiers.
+2. Résoudre des situations concrètes de répartition équitable (problèmes de partage sans reste via le PGCD) et de synchronisation d'événements périodiques (rencontres cycliques via le PPCM).
+3. Définir le triangle rectangle, identifier l'hypoténuse comme le plus long côté opposé à l'angle droit et démontrer que ses deux angles aigus sont complémentaires (leur somme vaut 90°).
+4. Énoncer et appliquer la propriété fondamentale du cercle circonscrit à un triangle rectangle : le centre du cercle circonscrit est le milieu de l'hypoténuse, et la médiane issue de l'angle droit mesure la moitié de l'hypoténuse.
 
 ---
 
-## FICHE TD – SÉQUENCE 23 : Triangles particuliers B : triangles rectangles et cercle circonscrit
-*Trimestre 3 · Palier 5 · Activités Géométriques*
+### 🧭 Tableau d'organisation didactique (4 phases IPN)
 
-### SÉANCE 3 (50 min) — Travaux Dirigés & Exercices gradués
-1. **Application directe :** Construire un triangle ABC rectangle en A tel que AB = 6 cm et AC = 4,5 cm. Calculer son aire.
-2. **Entraînement guidé :** Dans un triangle EFG rectangle en E, on sait que mes F = 34°. Calculer mes G en justifiant.
-3. **Approfondissement :** Soit MNP un triangle rectangle en M tel que NP = 8 cm et I le milieu de [NP]. Calculer IM et préciser le centre et le rayon du cercle circonscrit à MNP.
+| Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Matériel |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phase 1 : Mobilisation des prérequis** | 20 minutes | Fait rappeler la décomposition en facteurs premiers (vue au Palier 3) et la définition d'un angle droit (équerre). | Décompose 24 et 36 en facteurs premiers, trace un triangle rectangle et repère l'angle droit. | Ardoise, cahier de brouillon, équerre. |
+| **Phase 2 : Acquisition & Institutionnalisation** | 45 minutes | Formalise les méthodes de calcul du PGCD (produit des facteurs communs avec les plus petits exposants) et du PPCM (produit de tous les facteurs avec les plus grands exposants). Démontre la propriété du cercle circonscrit au triangle rectangle. | Note les définitions du PGCD/PPCM et la propriété du triangle rectangle inscrit dans un demi-cercle. Trace le cercle au compas. | Cahier de cours, compas, règle graduée. |
+| **Phase 3 : Consolidation & Entraînement** | 40 minutes | Propose des exercices de calculs de PGCD/PPCM et de constructions géométriques de cercles circonscrits. | Résout les exercices d'arithmétique et démontre des égalités de longueurs dans des triangles rectangles. | Fiches de TD PhiloPocket, cahier d'exercices. |
+| **Phase 4 : Évaluation & Intégration** | 15 minutes | Administre un test flash de 3 questions (PGCD de deux nombres, angle complémentaire, rayon du cercle circonscrit). | Répond individuellement et auto-évalue sa rigueur. | Fiche de diagnostic flash. |
 
-**Éléments de corrigé (Séance 3) :** 1) A = (6 × 4,5) ÷ 2 = 13,5 cm². 2) Dans un triangle rectangle, les deux angles aigus sont complémentaires : mes G = 90° − 34° = 56°. 3) Centre I (milieu de l'hypoténuse [NP]), rayon R = NP/2 = 4 cm, donc IM = 4 cm.
+---
 
-### SÉANCE 4 (50 min) — Problème de transfert (contexte gabonais) & Remédiation ciblée
-**Problème :** Un maçon trace un cercle de diamètre [AB] = 10 cm et place un point C sur ce cercle. Quelle est la nature du triangle ABC ? Si mes Â = 38°, calculer mes B.
 
-**Corrigé détaillé (Séance 4) :** Tout triangle inscrit dans un cercle ayant pour diamètre un de ses côtés est rectangle : ABC est rectangle en C. Donc mes B = 90° − 38° = 52°.
+---
 
-**Erreurs fréquentes à anticiper & Remédiation :** Confondre l'hypoténuse avec un côté de l'angle droit ; oublier de diviser par 2 dans l'aire du triangle rectangle.
+## II. Cours structuré et Savoirs fondamentaux
 
-**Observations / Suivi des acquis de la semaine :** ___________________________________________
+### 🟢 PREMIÈRE SÉANCE (2 HEURES) : ARITHMÉTIQUE – PGCD, PPCM ET APPLICATIONS CONCRÈTES
+
+### 1. Situation-problème introductive (Contexte gabonais)
+À la gare ferroviaire d'Owendo, deux rames de transport de fret minéralier de la SETRAG circulent sur la ligne du Transgabonais :
+- Le train Minier A effectue un aller-retour complet vers Ndjolé tous les **12 jours**.
+- Le train Minier B effectue un aller-retour vers Booué tous les **18 jours**.
+Aujourd'hui, 1er octobre, les deux trains partent ensemble de la gare d'Owendo.  
+*Dans combien de jours se retrouveront-ils à nouveau simultanément au départ d'Owendo ?*
+
+D'autre part, le chef de gare dispose de **72 gilets de sécurité orange** et de **54 casques de protection**. Il souhaite former le plus grand nombre d'équipes de maintenance identiques contenant chacune le même nombre de gilets et de casques, sans qu'il ne reste aucun équipement.  
+*Combien d'équipes au maximum peut-il former ?*
+
+---
+
+### 2. Cours magistral : PGCD et PPCM par les Facteurs Premiers
+
+#### A. Le PGCD (Plus Grand Commun Diviseur)
+- **Définition :** Le PGCD de deux entiers naturels a et b est le plus grand nombre entier qui divise à la fois a et b. On le note **PGCD(a, b)**.
+- **Règle de calcul pratique :**  
+  Pour calculer le PGCD de deux nombres :  
+  1. On décompose chaque nombre en produit de facteurs premiers.  
+  2. On multiplie uniquement les **facteurs premiers communs**, chacun étant affecté de son **plus petit exposant**.
+
+*Exemple pour 72 et 54 :*  
+- 72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = **2³ × 3²**  
+- 54 = 2 × 27 = 2 × 3 × 9 = 2 × 3 × 3 × 3 = **2¹ × 3³**  
+Facteurs communs : 2 et 3.  
+Plus petit exposant pour 2 : 1 (soit 2¹).  
+Plus petit exposant pour 3 : 2 (soit 3²).  
+**PGCD(72, 54) = 2¹ × 3² = 2 × 9 = 18**.  
+Le chef de gare peut former au maximum **18 équipes identiques**.  
+Chaque équipe recevra : 72 ÷ 18 = 4 gilets et 54 ÷ 18 = 3 casques.
+
+#### B. Le PPCM (Plus Petit Commun Multiple)
+- **Définition :** Le PPCM de deux entiers non nuls a et b est le plus petit entier naturel non nul qui est un multiple à la fois de a et de b. On le note **PPCM(a, b)**.
+- **Règle de calcul pratique :**  
+  Pour calculer le PPCM de deux nombres :  
+  1. On décompose chaque nombre en produit de facteurs premiers.  
+  2. On multiplie **tous les facteurs premiers** (communs et non communs), chacun étant affecté de son **plus grand exposant**.
+
+*Exemple pour 12 et 18 :*  
+- 12 = 2² × 3¹  
+- 18 = 2¹ × 3²  
+Tous les facteurs : 2 et 3.  
+Plus grand exposant pour 2 : 2 (soit 2² = 4).  
+Plus grand exposant pour 3 : 2 (soit 3² = 9).  
+**PPCM(12, 18) = 2² × 3² = 4 × 9 = 36**.  
+Les deux trains miniers se retrouveront au départ dans exactement **36 jours** !
+
+---
+
+### 3. Astuces PhiloPocket 💡 & Pièges à éviter ⚠️
+
+> 💡 **L'Astuce PhiloPocket : Comment mémoriser PGCD vs PPCM ?**  
+> - **PGCD :** C'est un **Diviseur**, donc le résultat est **plus petit** ou égal aux nombres de départ. On prend les facteurs communs avec le *plus petit* exposant ! (Problèmes de découpage, de partage équitable, de sachets identiques).  
+> - **PPCM :** C'est un **Multiple**, donc le résultat est **plus grand** ou égal aux nombres de départ. On prend tous les facteurs avec le *plus grand* exposant ! (Problèmes de feux clignotants, de coïncidences d'horaires, de tours de piste).
+
+---
+
+### 🔵 DEUXIÈME SÉANCE (2 HEURES) : GÉOMÉTRIE – LE TRIANGLE RECTANGLE ET SON CERCLE CIRCONSCRIT
+
+### 1. Vocabulaire et Propriétés angulaires du Triangle Rectangle
+- Soit un triangle ABC rectangle en A :  
+  - Le sommet A est le sommet de l'angle droit (90°).  
+  - Les côtés [AB] et [AC] sont les côtés de l'angle droit.  
+  - Le côté **[BC]**, opposé à l'angle droit, est appelé l'**hypoténuse**. C'est le côté le plus long du triangle.
+- **Propriété des angles :**  
+  Dans un triangle rectangle, la somme des deux angles aigus est égale à **90°**. On dit que les angles aigus sont **complémentaires**.  
+  *Exemple :* Si ang(B) = 35°, alors ang(C) = 90° - 35° = 55°.
+
+```
+                  B
+                  | \
+                  |   \
+                  |     \  Hypoténuse [BC]
+                  |       \
+                  A________C
+                 Angle droit en A (90°)
+```
+
+---
+
+### 2. Le Cercle Circonscrit à un Triangle Rectangle
+
+> **Théorème fondamental du cercle circonscrit :**  
+> Si un triangle ABC est rectangle en A, alors son cercle circonscrit a pour **centre le milieu O de son hypoténuse [BC]** et pour **diamètre l'hypoténuse [BC]**.  
+> Le rayon du cercle circonscrit vaut : **R = BC / 2**.
+
+```
+                         B
+                       /   \
+                     /   O   \  (O est le milieu de [BC])
+                   /     |     \
+                 A-------+-------C
+                 OA = OB = OC = R
+```
+
+> **Propriété de la médiane :**  
+> Dans un triangle ABC rectangle en A, la médiane issue du sommet de l'angle droit [AO] mesure la moitié de l'hypoténuse :  
+> **OA = BC / 2 = OB = OC**.
+
+---
+
+
+---
+
+## III. Travaux Dirigés progressifs (Niveaux 1, 2 et 3) — [Palier Essentiel]
+
+### 📝 Fiche de Travaux Dirigés (TD) à 3 niveaux
+
+### Niveau 1 : Application directe et automatismes (Socle fondamental)
+
+**Exercice 1.1 : Décompositions et PGCD / PPCM**  
+1. Écrire la décomposition en produit de facteurs premiers de :  
+   a) 40  
+   b) 60  
+2. En déduire :  
+   a) PGCD(40, 60)  
+   b) PPCM(40, 60)  
+
+**Exercice 1.2 : Angles dans un triangle rectangle**  
+Soit EFG un triangle rectangle en E.  
+1. Quel est le nom de l'hypoténuse ?  
+2. Si l'angle ang(EFG) mesure 42°, calculer la mesure de l'angle ang(EGF).  
+
+**Exercice 1.3 : Cercle circonscrit**  
+Soit IJK un triangle rectangle en I tel que l'hypoténuse JK = 8 cm.  
+1. Où se situe le centre O du cercle circonscrit au triangle IJK ?  
+2. Quel est le rayon de ce cercle circonscrit ?  
+3. Que vaut la longueur du segment [OI] ? Justifier.  
+
+---
+
+### Niveau 2 : Entraînement et consolidation (Analyse et justification)
+
+**Exercice 2.1 : Rendre une fraction irréductible via le PGCD**  
+On considère la fraction 168 / 264.  
+1. Décomposer 168 et 264 en facteurs premiers.  
+2. Calculer PGCD(168, 264).  
+3. Simplifier la fraction 168 / 264 en une seule étape pour obtenir la fraction irréductible.  
+
+**Exercice 2.2 : Propriété réciproque du cercle**  
+Soit un cercle de centre O et de diamètre [AB] mesurant 10 cm. Soit M un point quelconque du cercle distinct de A et B.  
+1. Quelle est la longueur OM ?  
+2. Quelle est la nature du triangle ABM ? Justifier par une propriété du cours.  
+
+---
+
+### Niveau 3 : Problème de synthèse en contexte gabonais (Compétence intégrée)
+
+**Problème : Aménagement d'un ponton maritime à Port-Gentil**  
+Dans la zone portuaire de Port-Gentil, une entreprise d'ingénierie côtière installe un ponton d'amarrage triangulaire sécurisé pour vedettes rapides.  
+Le ponton est matérialisé par un triangle ABC rectangle en A.  
+Les deux côtés de quai mesurent AB = 30 mètres et AC = 40 mètres. L'hypoténuse [BC] mesure exactement 50 mètres.  
+
+1. **Partie Géométrique : La balise centrale**  
+   Les ingénieurs installent une bouée lumineuse de repérage en un point O situé exactement au milieu du côté [BC].  
+   a) Justifier que le point O est le centre du cercle circonscrit au triangle ABC.  
+   b) Calculer le rayon de ce cercle de sécurité.  
+   c) Démontrer que la distance entre la bouée O et le sommet A de l'angle droit est exactement de 25 mètres.  
+   d) Si l'angle ang(ABC) mesure 53°, quelle est la mesure de l'angle ang(ACB) ?  
+
+2. **Partie Arithmétique : Signalisation et Ravitaillement**  
+   a) La balise de la bouée O émet un éclat lumineux vert toutes les **15 secondes**, tandis que le phare du port émet un éclat blanc toutes les **25 secondes**.  
+   À 20h00, les deux feux s'allument exactement au même instant.  
+   Après combien de secondes clignoteront-ils à nouveau ensemble ? Exprimer ce délai en minutes et secondes.  
+   b) Pour sécuriser l'embarcadère, le contremaître dispose de **180 mètres de chaîne d'acier** et de **120 bouées flottantes**.  
+   Il veut assembler un maximum de tronçons de sécurité identiques sans qu'il ne reste aucun maillon ni aucune bouée.  
+   - Déterminer le nombre maximal de tronçons identiques réalisables à l'aide du PGCD.  
+   - Quelle sera la composition de chaque tronçon ?  
+
+---
+
+
+## Solutions détaillées des Travaux Dirigés
+
+### Corrigé Niveau 1
+- **Exercice 1.1 :**  
+  1. 40 = 2 × 2 × 2 × 5 = **2³ × 5** ; 60 = 2 × 2 × 3 × 5 = **2² × 3 × 5**. (1 pt)  
+  2. a) PGCD(40, 60) = 2² × 5 = 4 × 5 = **20**. (1 pt)  
+     b) PPCM(40, 60) = 2³ × 3 × 5 = 8 × 3 × 5 = **120**. (1 pt)  
+
+- **Exercice 1.2 :**  
+  1. L'hypoténuse est le côté opposé à l'angle droit en E, soit le segment **[FG]**. (0,5 pt)  
+  2. Les angles aigus sont complémentaires : ang(EGF) = 90° - 42° = **48°**. (1 pt)  
+
+- **Exercice 1.3 :**  
+  1. Le centre O est le **milieu de l'hypoténuse [JK]**. (0,5 pt)  
+  2. Rayon = JK / 2 = 8 / 2 = **4 cm**. (0,5 pt)  
+  3. [OI] est la médiane issue de l'angle droit, donc OI = JK / 2 = **4 cm** (ou I appartient au cercle de centre O et de rayon 4 cm). (1 pt)  
+
+---
+
+### Corrigé Niveau 2
+- **Exercice 2.1 :**  
+  1. 168 = 2³ × 3 × 7 ; 264 = 2³ × 3 × 11. (1 pt)  
+  2. PGCD(168, 264) = 2³ × 3 = 8 × 3 = **24**. (1 pt)  
+  3. En divisant par 24 : 168 / 264 = (168 ÷ 24) / (264 ÷ 24) = **7/11**. La fraction 7/11 est irréductible. (1 pt)  
+
+- **Exercice 2.2 :**  
+  1. O étant le centre du cercle et M un point du cercle, OM est un rayon : OM = 10 / 2 = **5 cm**. (1 pt)  
+  2. Le triangle ABM est inscrit dans le cercle de diamètre l'un de ses côtés [AB]. Par conséquent, le triangle ABM est **rectangle en M**. (1 pt)  
+
+---
+
+### Corrigé Niveau 3 (Ponton de Port-Gentil)
+1. **Partie Géométrique :**  
+   a) ABC étant un triangle rectangle en A, son cercle circonscrit a pour diamètre son hypoténuse [BC] et pour centre le milieu O de cette hypoténuse. (1 pt)  
+   b) Rayon R = BC / 2 = 50 / 2 = **25 mètres**. (1 pt)  
+   c) Le point A est situé sur le cercle circonscrit, donc la distance OA est un rayon du cercle : OA = R = **25 mètres** (propriété de la médiane de l'angle droit). (1,5 pt)  
+   d) ang(ACB) = 90° - 53° = **37°**. (1 pt)  
+
+2. **Partie Arithmétique :**  
+   a) 15 = 3 × 5 et 25 = 5².  
+      PPCM(15, 25) = 3 × 5² = 3 × 25 = **75 secondes**.  
+      Les deux feux clignoteront à nouveau ensemble après 75 s, soit **1 minute et 15 secondes** (à 20h01min15s). (1,5 pt)  
+   b) 180 = 2² × 3² × 5 ; 120 = 2³ × 3 × 5.  
+      PGCD(180, 120) = 2² × 3 × 5 = 4 × 3 × 5 = **60**.  
+      Le contremaître peut former au maximum **60 tronçons identiques**.  
+      Chaque tronçon contiendra : 180 ÷ 60 = **3 mètres de chaîne** et 120 ÷ 60 = **2 bouées**. (2 pts)  
+
+---
+
+
+---
+
+## IV. Situation d'Évaluation Sommative & Grille critériée IPN (sur 20 points) — [Palier Confort]
+
+### ❓ Mini-Quiz PhiloPocket (8 questions interactives QCM)
+
+### Question 1
+Quel est le PGCD de 24 et 36 ?  
+- A) 6  
+- B) 12  
+- C) 72  
+- D) 4  
+> **Réponse : B**  
+> *Explication :* 24 = 2³ × 3 et 36 = 2² × 3². PGCD = 2² × 3 = 12.
+
+---
+
+### Question 2
+Quel est le PPCM de 6 et 8 ?  
+- A) 48  
+- B) 2  
+- C) 24  
+- D) 14  
+> **Réponse : C**  
+> *Explication :* 6 = 2 × 3 et 8 = 2³. PPCM = 2³ × 3 = 8 × 3 = 24.
+
+---
+
+### Question 3
+Dans un triangle rectangle, comment appelle-t-on le côté situé en face de l'angle droit ?  
+- A) La médiatrice  
+- B) L'hypoténuse  
+- C) La hauteur  
+- D) La diagonale  
+> **Réponse : B**  
+> *Explication :* L'hypoténuse est le côté opposé à l'angle droit et c'est le plus long côté du triangle rectangle.
+
+---
+
+### Question 4
+Si un triangle est rectangle en B et que l'angle en A mesure 62°, quelle est la mesure de l'angle en C ?  
+- A) 62°  
+- B) 118°  
+- C) 28°  
+- D) 90°  
+> **Réponse : C**  
+> *Explication :* Les deux angles aigus sont complémentaires : 90° - 62° = 28°.
+
+---
+
+### Question 5
+Où se trouve le centre du cercle circonscrit à un triangle rectangle ?  
+- A) À l'intérieur du triangle au centre de gravité  
+- B) Au sommet de l'angle droit  
+- C) Au milieu de l'hypoténuse  
+- D) À l'extérieur du triangle  
+> **Réponse : C**  
+> *Explication :* D'après le théorème du cercle circonscrit, son centre est exactement le milieu de l'hypoténuse.
+
+---
+
+### Question 6
+Si l'hypoténuse d'un triangle rectangle mesure 14 cm, quelle est la longueur de la médiane issue de l'angle droit ?  
+- A) 14 cm  
+- B) 7 cm  
+- C) 28 cm  
+- D) On ne peut pas savoir sans les autres côtés  
+> **Réponse : B**  
+> *Explication :* La médiane issue de l'angle droit est égale au rayon du cercle circonscrit, soit la moitié de l'hypoténuse : 14 / 2 = 7 cm.
+
+---
+
+### Question 7
+Deux feux tricolores clignotent l'un toutes les 4 secondes, l'autre toutes les 6 secondes. Après combien de secondes se déclenchent-ils en même temps ?  
+- A) 24 s  
+- B) 10 s  
+- C) 12 s  
+- D) 2 s  
+> **Réponse : C**  
+> *Explication :* C'est le PPCM de 4 et 6 : multiples de 4 (4, 8, 12...), multiples de 6 (6, 12...). Le plus petit multiple commun est 12 secondes.
+
+---
+
+### Question 8
+Si un fleuriste à Libreville a 30 roses et 45 lys, quel est le nombre maximal de bouquets identiques qu'il peut composer ?  
+- A) 5 bouquets  
+- B) 15 bouquets  
+- C) 30 bouquets  
+- D) 3 bouquets  
+> **Réponse : B**  
+> *Explication :* Le PGCD de 30 et 45 est 15 (30 = 15 × 2 et 45 = 15 × 3). Il peut faire 15 bouquets identiques de 2 roses et 3 lys.
+
+
+### Grille critériée officielle IPN (Barème sur 20 points)
+- **Critère C1 (Pertinence de la production - 6 points) :** Adéquation de la réponse avec la situation, sélection correcte des informations et outils.
+- **Critère C2 (Correction des démarches et calculs - 6 points) :** Justesse des théorèmes appliqués, précision des résultats et conformité des formules.
+- **Critère C3 (Cohérence globale - 6 points) :** Logique d'enchaînement, concordance entre démarches et conclusions, rigueur argumentative.
+- **Critère C4 (Perfectionnement et présentation - 2 points) :** Soin de la copie, propreté des tracés/schémas et clarté de la rédaction.
