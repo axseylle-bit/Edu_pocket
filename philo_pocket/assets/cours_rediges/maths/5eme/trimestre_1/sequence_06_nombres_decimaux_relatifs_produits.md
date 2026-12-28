@@ -42,10 +42,10 @@
 ### 1. Découverte de la règle des signes
 Considérons une dette ou une perte d'argent de 500 FCFA, notée **-500 FCFA**.
 * Si un commerçant subit cette perte 3 fois de suite, son bilan total est :  
-  (-500) + (-500) + (-500) = **-1 500 FCFA**.  
-  On écrit donc naturellement : **3 × (-500) = -1 500**.
-* Si l'on annule 3 dettes de 500 FCFA (ce qui revient à retirer 3 fois un nombre négatif), on gagne 1 500 FCFA :  
-  **(-3) × (-500) = +1 500 FCFA**.
+  (-500) + (-500) + (-500) = **-$1\,500$ FCFA**.  
+  On écrit donc naturellement : **3 × (-500) = -$1\,500$**.
+* Si l'on annule 3 dettes de 500 FCFA (ce qui revient à retirer 3 fois un nombre négatif), on gagne $1\,500$ FCFA :  
+  **(-3) × (-500) = +$1\,500$ FCFA**.
 
 ---
 
@@ -124,9 +124,9 @@ Pour calculer un produit de plusieurs facteurs relatifs :
 * **Le carré de tout nombre relatif est TOUJOURS POSITIF ou nul :**  
   * (+5)² = (+5) × (+5) = **+25**  
   * (-5)² = (-5) × (-5) = **+25** (car le produit de deux négatifs est positif).  
-* **LE GRAND PIÈGE : Distinction entre (-a)² et -a² :**  
+* **LE GRAND PIÈGE : Distinction entre (-a)² et -$a^{2}$ :**  
   * **(-3)²** = (-3) × (-3) = **+9** (l'exposant 2 porte sur tout le nombre avec son signe).  
-  * **-3²** = -(3 × 3) = **-9** (l'exposant 2 ne porte que sur 3, le signe - reste devant).  
+  * **-$3^{2}$** = -(3 × 3) = **-9** (l'exposant 2 ne porte que sur 3, le signe - reste devant).  
 
 ---
 
@@ -153,7 +153,7 @@ Calculer mentalement les produits suivants :
 #### Exercice 2
 1. Calculer :  
    a) (-4)²  
-   b) -4²  
+   b) -$4^{2}$  
    c) (+6)²  
    d) (-1)³  
    e) (-1)⁴  
@@ -189,9 +189,9 @@ Compléter chaque égalité par le nombre relatif qui convient :
 #### Exercice 5 (Situation problème)
 Une coopérative de pêche artisanale basée à Lambaréné au bord du fleuve Ogooué gère ses finances au trimestre.
 Durant la saison des pluies, elle subit des aléas techniques modélisés par des bilans hebdomadaires :
-* **Pannes de moteurs hors-bord :** 4 semaines consécutives avec une perte nette de **15 000 FCFA par semaine** due aux réparations (notée -15 000 FCFA par semaine).
-* **Ventes de carpes et capitaines fumés :** 6 livraisons à des restaurants de Libreville rapportant chacune un bénéfice net de **35 000 FCFA** (noté +35 000 FCFA par livraison).
-* **Pertes de carburant :** 3 incidents de fuite de fûts de pirogue occasionnant chacun une perte financière de **8 000 FCFA** (notée -8 000 FCFA).
+* **Pannes de moteurs hors-bord :** 4 semaines consécutives avec une perte nette de **$15\,000$ FCFA par semaine** due aux réparations (notée -$15\,000$ FCFA par semaine).
+* **Ventes de carpes et capitaines fumés :** 6 livraisons à des restaurants de Libreville rapportant chacune un bénéfice net de **$35\,000$ FCFA** (noté +$35\,000$ FCFA par livraison).
+* **Pertes de carburant :** 3 incidents de fuite de fûts de pirogue occasionnant chacun une perte financière de **$8\,000$ FCFA** (notée -$8\,000$ FCFA).
 * **Ristourne exceptionnelle :** La mairie de Lambaréné accorde une aide financière égale à l'opposé de 2 fois la perte totale de carburant.
 
 1. Écrire le calcul du montant total des réparations de moteurs sous la forme d'un produit d'un entier par un nombre relatif, puis effectuer le calcul.
@@ -216,7 +216,7 @@ Durant la saison des pluies, elle subit des aléas techniques modélisés par de
 
 ### Corrigé Exercice 2
 1. a) (-4)² = (-4) × (-4) = **+16**  
-   b) -4² = -(4 × 4) = **-16**  
+   b) -$4^{2}$ = -(4 × 4) = **-16**  
    c) (+6)² = **+36**  
    d) (-1)³ = (-1) × (-1) × (-1) = **-1**  
    e) (-1)⁴ = (-1) × (-1) × (-1) × (-1) = **+1**  
@@ -243,18 +243,18 @@ Durant la saison des pluies, elle subit des aléas techniques modélisés par de
 
 ### Corrigé Exercice 5 (Situation gabonaise)
 1. **Pannes de moteurs :**  
-   Montant = 4 × (-15 000 FCFA) = **-60 000 FCFA** (perte de 60 000 FCFA).  
+   Montant = 4 × (-$15\,000$ FCFA) = **-$60\,000$ FCFA** (perte de $60\,000$ FCFA).  
 2. **Ventes de poisson :**  
-   Montant = 6 × (+35 000 FCFA) = **+210 000 FCFA** (gain de 210 000 FCFA).  
+   Montant = 6 × (+$35\,000$ FCFA) = **+$210\,000$ FCFA** (gain de $210\,000$ FCFA).  
 3. **Pertes de carburant :**  
-   Montant = 3 × (-8 000 FCFA) = **-24 000 FCFA** (perte de 24 000 FCFA).  
+   Montant = 3 × (-$8\,000$ FCFA) = **-$24\,000$ FCFA** (perte de $24\,000$ FCFA).  
 4. **Ristourne de la mairie :**  
-   2 fois la perte de carburant = 2 × (-24 000) = -48 000 FCFA.  
-   L'opposé de -48 000 FCFA est **+48 000 FCFA**.  
+   2 fois la perte de carburant = 2 × (-$24\,000$) = -$48\,000$ FCFA.  
+   L'opposé de -$48\,000$ FCFA est **+$48\,000$ FCFA**.  
 5. **Bilan financier final :**  
-   Bilan = (-60 000) + (+210 000) + (-24 000) + (+48 000)  
-   Bilan = (210 000 + 48 000) - (60 000 + 24 000) = 258 000 - 84 000 = **+174 000 FCFA**.  
-   **Conclusion :** Le résultat étant positif, la coopérative réalise un **bénéfice net de 174 000 FCFA**.
+   Bilan = (-$60\,000$) + (+$210\,000$) + (-$24\,000$) + (+$48\,000$)  
+   Bilan = ($210\,000$ + $48\,000$) - ($60\,000$ + $24\,000$) = $258\,000$ - $84\,000$ = **+$174\,000$ FCFA**.  
+   **Conclusion :** Le résultat étant positif, la coopérative réalise un **bénéfice net de $174\,000$ FCFA**.
 
 ---
 
@@ -288,7 +288,7 @@ C) +49
 D) +14  
 *Réponse :* **C**. *Explication :* (-7)² = (-7) × (-7) = +49.
 
-**Question 5 :** Que vaut l'expression -6² (sans parenthèses) ?  
+**Question 5 :** Que vaut l'expression -$6^{2}$ (sans parenthèses) ?  
 A) +36  
 B) -36  
 C) -12  

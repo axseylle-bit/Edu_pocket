@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Montre un morceau de craie et une baguette de bois de 20 cm.<br>• Demande : « La droite (AB) était infinie. Peut-on mesurer cette baguette ? Pourquoi a-t-elle une longueur précise alors qu'une droite n'en a pas ? » | • Observent la baguette.<br>• Répondent : « Elle a deux bouts ! Elle commence d'un côté et s'arrête de l'autre. »<br>• Constatent qu'on peut poser la règle dessus pour connaître sa taille. | **Problématique 1 :**<br>Comment appelle-t-on une portion de droite limitée par deux extrémités ? Comment écrire et mesurer sa longueur ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait placer deux points A et B distants de 6 cm sur le cahier.<br>• Fait tracer la ligne reliant directement A à B sans dépasser.<br>• Pose la question piège : « Comment doit-on noter cette ligne avec des crochets ou des parenthèses ? Que vaut sa mesure ? » | • Tracent le trait entre A et B en s'arrêtant exactement aux extrémités.<br>• Réinvestissent la règle du mur fermé : « Comme c'est fermé des deux côtés, il faut deux crochets : [AB] ! »<br>• Mesurent et trouvent 6 cm. | **Découverte fondamentale :**<br>1. Le morceau de droite limité par deux points s'appelle un **segment** : noté **[AB]**.<br>2. La mesure de ce segment est un nombre appelé sa **longueur** : notée **AB** (sans crochets). |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Définit le **segment** [AB], ses **extrémités** A et B.<br>• Établit la distinction capitale : [AB] est la figure géométrique, AB est un nombre en centimètres.<br>• Rappelle l'utilisation correcte du zéro de la règle graduée.<br>• Présente le tableau de conversion des unités de longueur (m, dm, cm, mm). | • Notent soigneusement la définition et les exemples.<br>• Recopient le tableau des unités.<br>• S'exercent à écrire : [AB] a pour longueur AB = 6 cm. | **Trace écrite de la Séance 1 :**<br>• Définition du segment [AB] = [BA].<br>• Longueur : AB = BA = 6 cm.<br>• 1 m = 10 dm = 100 cm = 1 000 mm. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Définit le **segment** [AB], ses **extrémités** A et B.<br>• Établit la distinction capitale : [AB] est la figure géométrique, AB est un nombre en centimètres.<br>• Rappelle l'utilisation correcte du zéro de la règle graduée.<br>• Présente le tableau de conversion des unités de longueur (m, dm, cm, mm). | • Notent soigneusement la définition et les exemples.<br>• Recopient le tableau des unités.<br>• S'exercent à écrire : [AB] a pour longueur AB = 6 cm. | **Trace écrite de la Séance 1 :**<br>• Définition du segment [AB] = [BA].<br>• Longueur : AB = BA = 6 cm.<br>• 1 m = 10 dm = 100 cm = $1\,000$ mm. |
 | **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  1. Écrire le symbole du segment reliant M et P.<br>  2. Tracer un segment [EF] de longueur EF = 4,5 cm.<br>  3. Convertir 75 mm en centimètres. | • Tracent avec précision à la règle graduée.<br>• Répondent : [MP], EF = 4,5 cm = 45 mm, 75 mm = 7,5 cm.<br>• Lèvent les ardoises au signal. | **Validation & Remédiation :**<br>Correction des élèves qui placent le bord de la règle au lieu de la graduation 0. |
 
 ---
@@ -85,7 +85,7 @@ Un segment est fermé à ses deux extrémités. On utilise donc **deux crochets 
 * **Définition :**   La **longueur** du segment [AB] est la distance qui sépare les points A et B.   Elle se note simplement **AB** ou **BA** (sans crochets ni parenthèses).   *Exemple :* On écrit [AB] a pour longueur AB = 5 cm.
 
 > [!CAUTION]
-> **L'erreur grave d'écriture à bannir :**   > On n'écrit JAMAIS [AB] = 5 cm !   > *Pourquoi ?* Parce qu'un segment [AB] est un dessin (un ensemble de points), alors que 5 cm est une mesure (un nombre).   > **Écriture correcte :** AB = 5 cm.
+> **L'erreur grave d'écriture à bannir :**   > On n'écrit JAMAIS AB = 5 cm !   > *Pourquoi ?* Parce qu'un segment [AB] est un dessin (un ensemble de points), alors que 5 cm est une mesure (un nombre).   > **Écriture correcte :** AB = 5 cm.
 
 ---
 
@@ -110,7 +110,7 @@ L'unité légale internationale de mesure de longueur est le **mètre** (noté m
 | | | 1 | 0 |
 | | | 4 | 5 |
 
-* 1 m = 10 dm = 100 cm = 1 000 mm
+* 1 m = 10 dm = 100 cm = $1\,000$ mm
 * 1 cm = 10 mm
 * 4,5 cm = 45 mm
 * 250 mm = 25 cm = 2,5 dm
@@ -182,7 +182,7 @@ En géométrie, le compas n'est pas seulement fait pour tracer des cercles : c'e
 
 #### Exercice 1.1 : Notations et Distinctions (3 points)
 1. Complète avec la notation qui convient : (EF), [EF], [EF) ou EF :   a. Pour désigner la ligne droite infinie passant par E et F, on écrit ................ .   b. Pour désigner le segment limité par E et F, on écrit ................ .   c. Pour désigner la mesure de la distance entre E et F (6 cm), on écrit ................ .   d. Pour désigner la demi-droite d'origine E passant par F, on écrit ................ .
-2. Corrige les écritures incorrectes suivantes :   a. [CD] = 7,2 cm   b. La longueur (AB) mesure 12 mm   c. Le point M appartient à la longueur AB
+2. Corrige les écritures incorrectes suivantes :   a. CD = 7,2 cm   b. La longueur (AB) mesure 12 mm   c. Le point M appartient à la longueur AB
 
 #### Exercice 1.2 : Mesures et Conversions Usuelles (3 points)
 1. Convertis les longueurs suivantes dans l'unité demandée :   a. 8 cm = ................ mm   b. 135 mm = ................ cm   c. 2,4 m = ................ cm   d. 450 cm = ................ m
@@ -233,7 +233,7 @@ On considère trois points A, B et C alignés dans cet ordre sur une droite (d).
 ---
 
 ### Question 3
-**Énoncé :** Combien de millimètres y a-t-il dans 1 centimètre ?   - **A)** 100 mm   - **B)** 10 mm   - **C)** 1 000 mm   - **D)** 0,1 mm   * **Bonne réponse :** B   * **Explication :** 1 cm = 10 mm. Chaque centimètre de la règle est divisé en 10 petits millimètres.
+**Énoncé :** Combien de millimètres y a-t-il dans 1 centimètre ?   - **A)** 100 mm   - **B)** 10 mm   - **C)** $1\,000$ mm   - **D)** 0,1 mm   * **Bonne réponse :** B   * **Explication :** 1 cm = 10 mm. Chaque centimètre de la règle est divisé en 10 petits millimètres.
 
 ---
 
@@ -294,8 +294,8 @@ On considère trois points A, B et C alignés dans cet ordre sur une droite (d).
 ### Corrigé Exercice 3 & Grille d'Évaluation Critériée IPN (Barème sur 7 points)
 
 #### Solution détaillée :
-1. **Portillon en P (milieu de [AB]) :**   AP = PB = $\dfrac{AB}{2}$ = \frac{12 m}{2} = 6 mètres
-2. **Piquets intermédiaires M et N :**   - M est le milieu de [AP] : AM = MP = $\dfrac{AP}{2}$ = \frac{6 m}{2} = 3 mètres.   - N est le milieu de [PB] : PN = NB = $\dfrac{PB}{2}$ = \frac{6 m}{2} = 3 mètres.   *Constat géométrique :* Les quatre intervalles formés ([AM], [MP], [PN], [NB]) ont tous exactement la même longueur : **3 mètres chacun**.
+1. **Portillon en P (milieu de $[AB]$) :**   $AP = PB = \dfrac{AB}{2} = \dfrac{12}{2} = 6$ mètres
+2. **Piquets intermédiaires M et N :**   - M est le milieu de $[AP]$ : $AM = MP = \dfrac{AP}{2} = \dfrac{6}{2} = 3$ mètres.   - N est le milieu de $[PB]$ : $PN = NB = \dfrac{PB}{2} = \dfrac{6}{2} = 3$ mètres.   *Constat géométrique :* Les quatre intervalles formés ($[AM]$, $[MP]$, $[PN]$, $[NB]$) ont tous exactement la même longueur : **3 mètres chacun**.
 3. **Nombre de lattes d'okoumé :**   - Chaque intervalle mesure 3 m = 300 cm.   - Chaque latte mesure 150 cm.   - Nombre de lattes par intervalle :   300 ÷ 150 = 2 lattes   - Nombre total d'intervalles : il y a 4 intervalles (AM, MP, PN, NB).   - Nombre total de lattes nécessaires :   Total = 4 × 2 = 8 lattes de bois d'okoumé
 
 ---
@@ -308,7 +308,7 @@ On considère trois points A, B et C alignés dans cet ordre sur une droite (d).
 | **C2 : Utilisation des outils géométriques** | • Exactitude des calculs de division (12 ÷ 2 = 6 et 6 ÷ 2 = 3).<br>• Calcul exact des lattes : 300 ÷ 150 = 2 lattes par section, soit 8 lattes au total.<br>• Respect rigoureux des notations géométriques ([AB], AP, AM). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement déductif structuré étape par étape.<br>• Phrases de conclusion claires répondant à chaque question.<br>• Présence des unités à toutes les étapes de calcul (m, cm, lattes). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Propreté du raisonnement, clarté des conversions, mise en valeur soignée du résultat final (8 lattes). | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
 
 ---
 

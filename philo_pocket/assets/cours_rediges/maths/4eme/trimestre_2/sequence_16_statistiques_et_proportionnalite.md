@@ -94,9 +94,9 @@ Dans un diagramme circulaire (camembert), la mesure de l'angle de chaque secteur
   *Exemple :* Dans un collège de Libreville de 850 élèves, 60% sont des filles.  
   Nombre de filles = 850 × ($\dfrac{60}{100}$) = 850 × 0,60 = **510 filles**.
 - **Calculer une réduction :**  
-  Un sac de riz coûte 15 000 FCFA. Il bénéficie d'une remise de 20%.  
-  Montant remise = 15 000 × 0,20 = 3 000 FCFA.  
-  Nouveau prix = 15 000 - 3 000 = **12 000 FCFA**.
+  Un sac de riz coûte $15\,000$ FCFA. Il bénéficie d'une remise de 20%.  
+  Montant remise = $15\,000$ × 0,20 = $3\,000$ FCFA.  
+  Nouveau prix = $15\,000$ - $3\,000$ = **$12\,000$ FCFA**.
 
 ---
 
@@ -104,7 +104,7 @@ Dans un diagramme circulaire (camembert), la mesure de l'angle de chaque secteur
 L'**échelle (E)** d'un plan ou d'une carte est le coefficient de proportionnalité qui permet de passer des dimensions réelles aux dimensions représentées, **exprimées dans la même unité** :
 **Échelle = Distance sur le plan / Distance réelle**
 - *Exemple :* Une carte est à l'échelle **$\dfrac{1}{1}$ 000 000** (un millionième).
-  Cela signifie que 1 cm sur la carte représente 1 000 000 cm dans la réalité, soit **10 kilomètres** (car 1 km = 100 000 cm = 10⁵ cm).
+  Cela signifie que 1 cm sur la carte représente $1\,000\,000$ cm dans la réalité, soit **10 kilomètres** (car 1 km = $100\,000$ cm = 10⁵ cm).
   Si la distance Libreville – Lambaréné mesure 24 cm sur cette carte, la distance réelle vaut :  
   Distance réelle = 24 × 10 km = **240 km**.
 
@@ -121,7 +121,7 @@ La vitesse moyenne **v** d'un mobile parcourant une distance **d** pendant une d
    - 2,5 h = 2h + 0,5 h = 2h + (0,5 × 60 min) = **2h 30 min** (et non 2h 50 min !).  
    - 1h 45 min = 1h + $\dfrac{45}{60}$ h = 1h + 0,75 h = **1,75 heure**.
 2. **Entre km/h et m/s :**  
-   - 1 km/h = 1 000 $\dfrac{m}{3}$ 600 s = (1 / 3,6) m/s.  
+   - 1 km/h = $\dfrac{1\,000\,\text{m}}{3\,600\,\text{s}}$ = $\dfrac{1}{3{,}6}$ m/s.  
    - Pour passer de **m/s à km/h**, on **multiplie par 3,6**.  
    - Pour passer de **km/h à m/s**, on **divise par 3,6**.  
    *Exemple :* 20 m/s = 20 × 3,6 = **72 km/h**.
@@ -173,9 +173,9 @@ Une classe de 4ème compte 30 élèves. Le professeur de mathématiques relève 
 
 **Exercice 3 : Soldes et pourcentages dans un grand magasin de Libreville**
 Lors d'une promotion commerciale à Mbolo (Libreville) :
-1. Un ordinateur portable affiché à 320 000 FCFA bénéficie d'une remise de 15%.
+1. Un ordinateur portable affiché à $320\,000$ FCFA bénéficie d'une remise de 15%.
    Quel est le nouveau prix de l'ordinateur ?
-2. Le prix d'une imprimante passe de 80 000 FCFA à 68 000 FCFA.
+2. Le prix d'une imprimante passe de $80\,000$ FCFA à $68\,000$ FCFA.
    a) Quel est le montant de la réduction en FCFA ?
    b) Calculer le pourcentage de réduction appliqué.
 
@@ -218,16 +218,16 @@ Un camion gros porteur transportant des denrées alimentaires effectue le trajet
 **Exercice 2 :** (2 pts)
 1. a) 2h 30 min = 2 + $\dfrac{30}{60}$ = **2,5 heures**. (0,5 pt)  
    b) v = $\dfrac{d}{t}$ = $\dfrac{180}{2}$,5 = **72 km/h**. (0,5 pt)
-2. Distance réelle = 8 cm × 50 000 = 400 000 cm.  
-   400 000 cm = **4 000 mètres** = **4 kilomètres**. (1 pt)
+2. Distance réelle = 8 cm × $50\,000$ = $400\,000$ cm.  
+   $400\,000$ cm = **$4\,000$ mètres** = **4 kilomètres**. (1 pt)
 
 ---
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
-1. Remise = 320 000 × 0,15 = 48 000 FCFA.  
-   Nouveau prix = 320 000 - 48 000 = **272 000 FCFA**. (1 pt)
-2. a) Réduction = 80 000 - 68 000 = **12 000 FCFA**. (0,5 pt)  
+1. Remise = $320\,000$ × 0,15 = $48\,000$ FCFA.  
+   Nouveau prix = $320\,000$ - $48\,000$ = **$272\,000$ FCFA**. (1 pt)
+2. a) Réduction = $80\,000$ - $68\,000$ = **$12\,000$ FCFA**. (0,5 pt)  
    b) Taux = (12 $\dfrac{000}{80}$ 000) × 100 = 0,15 × 100 = **15 %**. (1 pt)
 
 **Exercice 4 :** (2,5 pts)
@@ -242,8 +242,8 @@ Un camion gros porteur transportant des denrées alimentaires effectue le trajet
    b) Durée totale = 4h + 7h 40 min = **11 heures et 40 minutes**. (0,75 pt)  
    c) En heures décimales : 11h 40 min = 11 + $\dfrac{40}{60}$ = 11 + $\dfrac{2}{3}$ ≈ 11,667 heures.  
    Vitesse moyenne globale = $\dfrac{700}{11}$,667 ≈ **60 km/h**. (0,75 pt)
-2. Distance réelle = 700 km = 700 000 m = 70 000 000 cm.  
-   Échelle = $\dfrac{35}{70}$ 000 000 = (35 ÷ 35) / (70 000 000 ÷ 35) = **$\dfrac{1}{2}$ 000 000**.  
+2. Distance réelle = 700 km = $700\,000$ m = $70\,000\,000$ cm.  
+   Échelle = $\dfrac{35}{70}$ 000 000 = (35 ÷ 35) / ($70\,000\,000$ ÷ 35) = **$\dfrac{1}{2}$ 000 000**.  
    L'échelle de la carte est de **$\dfrac{1}{2}$ 000 000** (1 cm représente 20 km). (1 pt)
 
 ---
@@ -298,16 +298,16 @@ Sur une carte à l'échelle $\dfrac{1}{100}$ 000, quelle distance réelle repré
 - C) 50 km
 - D) 500 km
 *Réponse correcte :* **B**  
-*Explication :* 5 cm × 100 000 = 500 000 cm = 5 000 m = 5 km.
+*Explication :* 5 cm × $100\,000$ = $500\,000$ cm = $5\,000$ m = 5 km.
 
 ### Question 6
-Un article coûte 20 000 FCFA. Quel est son prix après une augmentation de 10% ?
-- A) 22 000 FCFA
-- B) 21 000 FCFA
-- C) 18 000 FCFA
-- D) 20 100 FCFA
+Un article coûte $20\,000$ FCFA. Quel est son prix après une augmentation de 10% ?
+- A) $22\,000$ FCFA
+- B) $21\,000$ FCFA
+- C) $18\,000$ FCFA
+- D) $20\,100$ FCFA
 *Réponse correcte :* **A**  
-*Explication :* Augmentation = 20 000 × 0,10 = 2 000 FCFA. Nouveau prix = 20 000 + 2 000 = 22 000 FCFA.
+*Explication :* Augmentation = $20\,000$ × 0,10 = $2\,000$ FCFA. Nouveau prix = $20\,000$ + $2\,000$ = $22\,000$ FCFA.
 
 ### Question 7
 Quelle est la formule correcte pour calculer la durée t en fonction de la distance d et de la vitesse v ?

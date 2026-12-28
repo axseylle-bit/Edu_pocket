@@ -32,7 +32,7 @@ Le régisseur du port doit répartir l'intégralité de ces récipients dans un 
 On considère l'expression algébrique :
 A(x) = (3x - 5)² - (x + 2)²
 1. Développer, réduire et ordonner A(x).
-2. Factoriser A(x) en utilisant l'identité remarquable a² - b².
+2. Factoriser A(x) en utilisant l'identité remarquable $a^{2}$ - $b^{2}$.
 3. Résoudre dans ℝ l'équation : (2x - 7)(4x - 3) = 0.
 4. Calculer la valeur exacte de A($\sqrt{3}$) sous la forme a + b$\sqrt{3}$.
 
@@ -67,12 +67,12 @@ On donne les points E(2 ; 3), F(6 ; 1) et G(4 ; 7).
 Pour assurer la traversée des passagers entre Port-Gentil et le port môle de Libreville, la compagnie maritime Ogooué-Maritime étudie deux aspects :
 
 **Section A : Comparaison des formules tarifaires (4,5 points)**
-- **Tarif 1 (Plein tarif) :** 35 000 FCFA par traversée simple sans carte.
-- **Tarif 2 (Carte Gabon Pass) :** Achat d'une carte d'abonnement annuelle de 60 000 FCFA, puis 20 000 FCFA par traversée simple.
+- **Tarif 1 (Plein tarif) :** $35\,000$ FCFA par traversée simple sans carte.
+- **Tarif 2 (Carte Gabon Pass) :** Achat d'une carte d'abonnement annuelle de $60\,000$ FCFA, puis $20\,000$ FCFA par traversée simple.
 1. Exprimer en fonction du nombre x de traversées annuelles :
    a) Le montant total $P_1$(x) payé avec le Tarif 1.
    b) Le montant total $P_2$(x) payé avec le Tarif 2.
-2. Représenter graphiquement les fonctions $P_1$ et $P_2$ dans un repère (unités : 1 cm pour 1 traversée en abscisse, 1 cm pour 20 000 FCFA en ordonnée).
+2. Représenter graphiquement les fonctions $P_1$ et $P_2$ dans un repère (unités : 1 cm pour 1 traversée en abscisse, 1 cm pour $20\,000$ FCFA en ordonnée).
 3. Déterminer algébriquement le nombre de traversées pour lequel les deux tarifs sont équivalents.
 4. Un commerçant prévoit d'effectuer 6 allers-retours dans l'année (soit 12 traversées simples). Quel est le tarif le plus avantageux et quelle est l'économie réalisée ?
 
@@ -122,9 +122,9 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
 
 #### Exercice 1
 1. Décompositions en facteurs premiers :
-   - 756 = 2 × 378 = 2² × 189 = 2² × 3 × 63 = 2² × 3³ × 7 = **2² × 3³ × 7**.
-   - 540 = 2 × 270 = 2² × 135 = 2² × 3 × 45 = 2² × 3³ × 5 = **2² × 3³ × 5**.
-2. PGCD(756 ; 540) = 2² × 3³ = 4 × 27 = **108**.
+   - 756 = 2 × 378 = $2^{2}$ × 189 = $2^{2}$ × 3 × 63 = $2^{2}$ × $3^{3}$ × 7 = **$2^{2}$ × $3^{3}$ × 7**.
+   - 540 = 2 × 270 = $2^{2}$ × 135 = $2^{2}$ × 3 × 45 = $2^{2}$ × $3^{3}$ × 5 = **$2^{2}$ × $3^{3}$ × 5**.
+2. PGCD(756 ; 540) = $2^{2}$ × $3^{3}$ = 4 × 27 = **108**.
 3. Le nombre maximal de conteneurs identiques est de **108 conteneurs**.
 4. Composition d'un conteneur :
    - Barils d'eau : 756 ÷ 108 = **7 barils d'eau**.
@@ -134,9 +134,9 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
 
 #### Exercice 2
 1. Développer A(x) :
-   A(x) = (9x² - 30x + 25) - (x² + 4x + 4)
-   A(x) = 9x² - 30x + 25 - x² - 4x - 4
-   **A(x) = 8x² - 34x + 21**.
+   A(x) = ($9x^{2}$ - 30x + 25) - ($x^{2}$ + 4x + 4)
+   A(x) = $9x^{2}$ - 30x + 25 - $x^{2}$ - 4x - 4
+   **A(x) = $8x^{2}$ - 34x + 21**.
 2. Factoriser A(x) :
    A(x) = [(3x - 5) - (x + 2)] × [(3x - 5) + (x + 2)]
    A(x) = (3x - 5 - x - 2)(3x - 5 + x + 2)
@@ -155,16 +155,16 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
 
 #### Exercice 3
 1. Dans le triangle SOA rectangle en O :
-   g² = SO² + OA² = 24² + 7² = 576 + 49 = 625.
+   $g^{2}$ = $SO^{2}$ + $OA^{2}$ = $24^{2}$ + $7^{2}$ = 576 + 49 = 625.
    **g = $\sqrt{625}$ = 25 mètres**.
 2. Angle du patron latéral :
    α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{7}{25}$) × 360° = 0,28 × 360° = **100,8° ≈ 101°**.
 3. Volume total :
-   V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × 3,1416 × 7² × 24 = ($\dfrac{1}{3}$) × 3,1416 × 49 × 24 = 3,1416 × 49 × 8 = **1 231,5 m³**.
+   V = ($\dfrac{1}{3}$) × π × $r^{2}$ × h = ($\dfrac{1}{3}$) × 3,1416 × $7^{2}$ × 24 = ($\dfrac{1}{3}$) × 3,1416 × 49 × 24 = 3,1416 × 49 × 8 = **1 231,5 m³**.
 4. a) Coefficient de réduction :
       k = SO' / SO = $\dfrac{6}{24}$ = **$\dfrac{1}{4}$ = 0,25**.
    b) Volume du petit cône :
-      V' = k³ × V = ($\dfrac{1}{4}$)³ × 1 231,5 = ($\dfrac{1}{64}$) × 1 231,5 ≈ **19,24 m³**.
+      V' = $k^{3}$ × V = ($\dfrac{1}{4}$)³ × 1 231,5 = ($\dfrac{1}{64}$) × 1 231,5 ≈ **19,24 m³**.
       Volume du tronc de cône :
       V_tronc = V - V' = 1 231,5 - 19,24 = **1 212,26 m³**.
 
@@ -173,13 +173,13 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
    - EF(6 - 2 ; 1 - 3) = **EF(4 ; -2)**.
    - EG(4 - 2 ; 7 - 3) = **EG(2 ; 4)**.
 2. Distances :
-   - EF² = 4² + (-2)² = 16 + 4 = 20  =>  **EF = $\sqrt{20}$ = 2$\sqrt{5}$ cm**.
-   - EG² = 2² + 4² = 4 + 16 = 20  =>  **EG = $\sqrt{20}$ = 2$\sqrt{5}$ cm**.
-   - FG² = (4 - 6)² + (7 - 1)² = (-2)² + 6² = 4 + 36 = 40  =>  **FG = $\sqrt{40}$ = 2$\sqrt{10}$ cm**.
+   - $EF^{2}$ = $4^{2}$ + (-2)² = 16 + 4 = 20  =>  **EF = $\sqrt{20}$ = 2$\sqrt{5}$ cm**.
+   - $EG^{2}$ = $2^{2}$ + $4^{2}$ = 4 + 16 = 20  =>  **EG = $\sqrt{20}$ = 2$\sqrt{5}$ cm**.
+   - $FG^{2}$ = (4 - 6)² + (7 - 1)² = (-2)² + $6^{2}$ = 4 + 36 = 40  =>  **FG = $\sqrt{40}$ = 2$\sqrt{10}$ cm**.
 3. Dans le triangle EFG :
-   EF² + EG² = 20 + 20 = 40.
-   FG² = 40.
-   Comme FG² = EF² + EG², d'après la réciproque du théorème de Pythagore, le triangle **EFG est rectangle en E**. De plus, comme EF = EG, il est **rectangle et isocèle en E**.
+   $EF^{2}$ + $EG^{2}$ = 20 + 20 = 40.
+   $FG^{2}$ = 40.
+   Comme $FG^{2}$ = $EF^{2}$ + $EG^{2}$, d'après la réciproque du théorème de Pythagore, le triangle **EFG est rectangle en E**. De plus, comme EF = EG, il est **rectangle et isocèle en E**.
 4. a) $\overrightarrow{EH}$ = $\overrightarrow{EF}$ + $\overrightarrow{EG}$
       $x_H$ - $x_E$ = 4 + 2 = 6  =>  $x_H$ = 2 + 6 = 8.
       $y_H$ - $y_E$ = -2 + 4 = 2  =>  $y_H$ = 3 + 2 = 5.
@@ -192,24 +192,24 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
 ### Solution Troisième Partie
 
 #### Section A
-1. a) **$P_1$(x) = 35 000x**.
-   b) **$P_2$(x) = 20 000x + 60 000**.
+1. a) **$P_1$(x) = $35\,000$x**.
+   b) **$P_2$(x) = $20\,000$x + $60\,000$**.
 2. Les deux fonctions sont affines représentées par des droites sécantes.
 3. Seuil de rentabilité :
-   35 000x = 20 000x + 60 000
-   15 000x = 60 000  =>  **x = 60 $\dfrac{000}{15}$ 000 = 4 traversées**.
-   Pour 4 traversées, les deux tarifs coûtent 140 000 FCFA.
+   $35\,000$x = $20\,000$x + $60\,000$
+   $15\,000$x = $60\,000$  =>  **x = 60 $\dfrac{000}{15}$ 000 = 4 traversées**.
+   Pour 4 traversées, les deux tarifs coûtent $140\,000$ FCFA.
 4. Pour 12 traversées (6 allers-retours) :
-   - Tarif 1 : 35 000 × 12 = 420 000 FCFA.
-   - Tarif 2 : 20 000 × 12 + 60 000 = 240 000 + 60 000 = 300 000 FCFA.
+   - Tarif 1 : $35\,000$ × 12 = $420\,000$ FCFA.
+   - Tarif 2 : $20\,000$ × 12 + $60\,000$ = $240\,000$ + $60\,000$ = $300\,000$ FCFA.
    Le **Tarif 2 (Gabon Pass) est beaucoup plus avantageux**.
-   Économie réalisée : 420 000 - 300 000 = **120 000 FCFA**.
+   Économie réalisée : $420\,000$ - $300\,000$ = **$120\,000$ FCFA**.
 
 #### Section B
 1. Tableau statistique :
    - [0 ; 15[ : Centre = 7,5 | Effectif = 18 | ECC = 18 | ni × ci = 135
    - [15 ; 30[ : Centre = 22,5 | Effectif = 42 | ECC = 60 | ni × ci = 945
-   - [30 ; 45[ : Centre = 37,5 | Effectif = 36 | ECC = 96 | ni × ci = 1 350
+   - [30 ; 45[ : Centre = 37,5 | Effectif = 36 | ECC = 96 | ni × ci = $1\,350$
    - [45 ; 60[ : Centre = 52,5 | Effectif = 16 | ECC = 112 | ni × ci = 840
    - [60 ; 75[ : Centre = 67,5 | Effectif = 8 | ECC = 120 | ni × ci = 540
    - Total : Effectif = 120 | Somme ni × ci = 3 810.
@@ -237,13 +237,13 @@ Quelle est la forme irréductible de la fraction $\dfrac{540}{756}$ ?
 *Explication :* PGCD(540 ; 756) = 108. On a 540 ÷ 108 = 5 et 756 ÷ 108 = 7, d'où $\dfrac{5}{7}$.
 
 **Question 2 :**  
-Quelle est la factorisation de 4x² - 25 ?  
+Quelle est la factorisation de $4x^{2}$ - 25 ?  
 - A) (2x - 5)²  
 - B) (2x + 5)²  
 - C) (2x - 5)(2x + 5)  
 - D) (4x - 5)(x + 5)  
 *Réponse correcte :* C  
-*Explication :* C'est l'identité remarquable a² - b² = (a - b)(a + b) avec a = 2x et b = 5.
+*Explication :* C'est l'identité remarquable $a^{2}$ - $b^{2}$ = (a - b)(a + b) avec a = 2x et b = 5.
 
 **Question 3 :**  
 Un cône a un rayon de 7 m et une hauteur de 24 m. Sa génératrice mesure :  
@@ -264,13 +264,13 @@ Si deux vecteurs ont pour coordonnées u(4 ; -2) et v(2 ; 4), que peut-on dire d
 *Explication :* En géométrie repérée, xx' + yy' = 4(2) + (-2)(4) = 8 - 8 = 0. Les deux vecteurs sont orthogonaux.
 
 **Question 5 :**  
-Quel est le seuil d'équivalence entre f(x) = 35 000x et g(x) = 20 000x + 60 000 ?  
+Quel est le seuil d'équivalence entre f(x) = $35\,000$x et g(x) = $20\,000$x + $60\,000$ ?  
 - A) x = 3  
 - B) x = 4  
 - C) x = 5  
 - D) x = 6  
 *Réponse correcte :* B  
-*Explication :* 35 000x - 20 000x = 60 000 => 15 000x = 60 000 => x = 4.
+*Explication :* $35\,000$x - $20\,000$x = $60\,000$ => $15\,000$x = $60\,000$ => x = 4.
 
 **Question 6 :**  
 Lorsqu'un cône est réduit à l'échelle k = $\dfrac{1}{4}$, son volume est divisé par :  
@@ -279,10 +279,10 @@ Lorsqu'un cône est réduit à l'échelle k = $\dfrac{1}{4}$, son volume est div
 - C) 64  
 - D) 256  
 *Réponse correcte :* C  
-*Explication :* Le volume est multiplié par k³ = ($\dfrac{1}{4}$)³ = $\dfrac{1}{64}$, ce qui équivaut à diviser le volume par 64.
+*Explication :* Le volume est multiplié par $k^{3}$ = ($\dfrac{1}{4}$)³ = $\dfrac{1}{64}$, ce qui équivaut à diviser le volume par 64.
 
 **Question 7 :**  
-L'âge moyen d'une série où les produits effectifs × centres totalisent 3 810 pour 120 personnes est :  
+L'âge moyen d'une série où les produits effectifs × centres totalisent $3\,810$ pour 120 personnes est :  
 - A) 28,5 ans  
 - B) 31,75 ans  
 - C) 34,2 ans  

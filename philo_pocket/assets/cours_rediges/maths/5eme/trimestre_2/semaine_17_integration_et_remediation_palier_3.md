@@ -49,7 +49,7 @@ Au terme du Palier 3, l'élève de 5ème doit être capable d'intégrer de mani�
 
 #### Pilier 2 : Division dans N et Nombres premiers
 - **Nombre premier :** Nombre entier naturel qui admet exactement deux diviseurs distincts : 1 et lui-même (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47...). 0 et 1 ne sont pas premiers. 2 est le seul nombre premier pair.
-- **Décomposition :** Tout entier non premier supérieur à 1 peut s'écrire sous forme d'un produit unique de nombres premiers (exemple : 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5).
+- **Décomposition :** Tout entier non premier supérieur à 1 peut s'écrire sous forme d'un produit unique de nombres premiers (exemple : 60 = 2 × 2 × 3 × 5 = $2^{2}$ × 3 × 5).
 
 #### Pilier 3 : Triangles particuliers et Inégalité triangulaire
 - **Inégalité triangulaire :** Pour trois points A, B et C : AB + BC ≥ AC. Un triangle est constructible si et seulement si la plus grande longueur est strictement inférieure à la somme des deux autres longueurs. Si AB + BC = AC, les points A, B et C sont alignés et B appartient au segment [AC].
@@ -100,7 +100,7 @@ La demi-ferme de gauche est un triangle ABC tel que AB = 6 m, BC = 8 m et AC = 5
 1. Justifier rigoureusement que le triangle ABC est bien constructible en énonçant l'inégalité triangulaire.
 2. La demi-ferme de droite est le triangle A'B'C', symétrique de ABC par rapport à la droite (D).
    a) Sans mesurer, donner les longueurs exactes des côtés A'B', B'C' et A'C'. Citer la propriété de la symétrie axiale qui le garantit.
-   b) Si l'angle au sommet B mesure 38°, quelle est la mesure exacte de l'angle B' ? Justifier.
+   b) Si l'angle au sommet B mesure 38°, quelle est la mesure exacte de l'angle $\widehat{B}$' ? Justifier.
 
 #### Étape 2 : Distribution des paniers de pique-nique (Arithmétique)
 Le gérant de l'éco-lodge prépare des paniers de produits du terroir pour les randonneurs. Il dispose de **120 sachets de mangues séchées** et de **84 bouteilles de jus de corossol**.  
@@ -111,7 +111,7 @@ Il veut confectionner le plus grand nombre possible de paniers identiques conten
 4. Combien de sachets de mangues et de bouteilles de jus y aura-t-il dans chaque panier ?
 
 #### Étape 3 : Gestion de l'eau solaire (Fractions)
-La réserve d'eau de pluie du complexe est alimentée par une citerne de 1 800 litres. Pendant une journée d'excursion :
+La réserve d'eau de pluie du complexe est alimentée par une citerne de $1\,800$ litres. Pendant une journée d'excursion :
 - La cuisine utilise **$\dfrac{2}{9}$** du volume total de la citerne.
 - Les douches et sanitaires utilisent **$\dfrac{5}{18}$** du volume total de la citerne.
 - L'arrosage du potager biologique consomme **$\dfrac{1}{6}$** du volume total de la citerne.
@@ -163,14 +163,14 @@ d) Longueurs : 12 cm, 5 cm, 7 cm.
    - A'B' = AB = **6 m**  
    - B'C' = BC = **8 m**  
    - A'C' = AC = **5 m** (2 pts)  
-   b) La symétrie axiale conserve les mesures des angles. Comme B' est le symétrique de B, l'angle B' mesure exactement **38°**. (2 pts)
+   b) La symétrie axiale conserve les mesures des angles. Comme B' est le symétrique de B, l'angle $\widehat{B}$' mesure exactement **38°**. (2 pts)
 
 #### Étape 2 : Paniers de pique-nique (7 points)
 1. **Décomposition en facteurs premiers :**  
-   - 120 = 2 × 60 = 2 × 2 × 30 = 2 × 2 × 2 × 15 = **2³ × 3 × 5** (ou 2 × 2 × 2 × 3 × 5). (1,5 pt)  
-   - 84 = 2 × 42 = 2 × 2 × 21 = **2² × 3 × 7** (ou 2 × 2 × 3 × 7). (1,5 pt)  
-2. **Diviseurs communs :** Les facteurs premiers communs sont 2 (avec l'exposant minimal 2, soit 2² = 4) et 3.  
-   Les diviseurs communs sont donc les diviseurs de 2² × 3 = 12, c'est-à-dire : **1, 2, 3, 4, 6 et 12**. (1,5 pt)  
+   - 120 = 2 × 60 = 2 × 2 × 30 = 2 × 2 × 2 × 15 = **$2^{3}$ × 3 × 5** (ou 2 × 2 × 2 × 3 × 5). (1,5 pt)  
+   - 84 = 2 × 42 = 2 × 2 × 21 = **$2^{2}$ × 3 × 7** (ou 2 × 2 × 3 × 7). (1,5 pt)  
+2. **Diviseurs communs :** Les facteurs premiers communs sont 2 (avec l'exposant minimal 2, soit $2^{2}$ = 4) et 3.  
+   Les diviseurs communs sont donc les diviseurs de $2^{2}$ × 3 = 12, c'est-à-dire : **1, 2, 3, 4, 6 et 12**. (1,5 pt)  
 3. **Nombre maximal de paniers :** C'est le plus grand diviseur commun, soit **12 paniers**. (1 pt)  
 4. **Contenu de chaque panier :**  
    - Mangues séchées : 120 ÷ 12 = **10 sachets**.  
@@ -184,14 +184,14 @@ d) Longueurs : 12 cm, 5 cm, 7 cm.
 2. **Comparaison et ordre croissant :**  
    $\dfrac{3}{18}$ < $\dfrac{4}{18}$ < $\dfrac{5}{18}$, ce qui donne : **$\dfrac{1}{6}$ < $\dfrac{2}{9}$ < $\dfrac{5}{18}$**.  
    L'activité qui consomme le plus d'eau est le poste **douches et sanitaires** ($\dfrac{5}{18}$). (1,5 pt)  
-3. **Calcul des volumes en litres (pour 1 800 L) :**  
-   - Cuisine : (1 800 × 4) ÷ 18 = **400 litres** (ou 1 800 × $\dfrac{2}{9}$). (1 pt)  
-   - Douches : (1 800 × 5) ÷ 18 = **500 litres**. (1 pt)  
-   - Arrosage : (1 800 × 3) ÷ 18 = **300 litres** (ou 1 800 × $\dfrac{1}{6}$). (1 pt)  
+3. **Calcul des volumes en litres (pour $1\,800$ L) :**  
+   - Cuisine : ($1\,800$ × 4) ÷ 18 = **400 litres** (ou $1\,800$ × $\dfrac{2}{9}$). (1 pt)  
+   - Douches : ($1\,800$ × 5) ÷ 18 = **500 litres**. (1 pt)  
+   - Arrosage : ($1\,800$ × 3) ÷ 18 = **300 litres** (ou $1\,800$ × $\dfrac{1}{6}$). (1 pt)  
 4. **Volume restant et fraction irréductible :**  
-   - Volume total consommé : 400 + 500 + 300 = 1 200 litres.  
-   - Volume restant : 1 800 - 1 200 = **600 litres**. (0,5 pt)  
-   - Fraction restante : $\dfrac{600}{1}$ 800 = (600 ÷ 600) / (1 800 ÷ 600) = **$\dfrac{1}{3}$**.  
+   - Volume total consommé : 400 + 500 + 300 = $1\,200$ litres.  
+   - Volume restant : $1\,800$ - $1\,200$ = **600 litres**. (0,5 pt)  
+   - Fraction restante : $\dfrac{600}{1}$ 800 = (600 ÷ 600) / ($1\,800$ ÷ 600) = **$\dfrac{1}{3}$**.  
    Il reste exactement $\dfrac{1}{3}$ de la citerne. (0,5 pt)  
 
 ---
@@ -229,10 +229,10 @@ Peut-on construire un triangle dont les côtés mesurent 10 cm, 4 cm et 5 cm ?
 La décomposition en produit de facteurs premiers de 72 est :  
 - A) 8 × 9  
 - B) 2 × 36  
-- C) 2³ × 3²  
+- C) $2^{3}$ × $3^{2}$  
 - D) 2 × 2 × 18  
 > **Réponse : C**  
-> *Explication :* Une décomposition en facteurs premiers ne doit contenir QUE des nombres premiers : 72 = 8 × 9 = 2³ × 3². 8 et 9 ne sont pas premiers.
+> *Explication :* Une décomposition en facteurs premiers ne doit contenir QUE des nombres premiers : 72 = 8 × 9 = $2^{3}$ × $3^{2}$. 8 et 9 ne sont pas premiers.
 
 ---
 

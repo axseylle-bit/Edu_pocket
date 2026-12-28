@@ -91,7 +91,7 @@ Soient I et J deux intervalles de R :
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, un artisan métallurgiste fabrique des portails coulissants :
 La largeur d'une ouverture x (en mètres) est mesurée avec une tolérance : **2,48 ≤ x ≤ 2,52**.
-Le coût de peinture antirouille dépend de la formule : **C(x) = 5 000x + 12 000** FCFA.
+Le coût de peinture antirouille dépend de la formule : **C(x) = $5\,000$x + $12\,000$** FCFA.
 1. Quel est le coût minimal de la peinture ? Quel est le coût maximal ?
 2. Quelle est la précision (amplitude) de l'encadrement de x ?
 3. Donner un encadrement du coût total C(x).
@@ -163,11 +163,11 @@ Pour encadrer **-3x + 10** sachant que **1 ≤ x ≤ 4** :
 ### Niveau 3 : Situation de contrôle qualité du ciment
 À la cimenterie de **Ntoum**, la masse m (en kg) d'un sac de ciment doit respecter la norme : **m ∈ [49,5 ; 50,5]**.
 Un camion charge 80 sacs de ciment.
-Le poids à vide du camion est de 4 500 kg avec une incertitude de 50 kg : **P_vide ∈ [4 450 ; 4 550]**.
+Le poids à vide du camion est de $4\,500$ kg avec une incertitude de 50 kg : **P_vide ∈ [$4\,450$ ; $4\,550$]**.
 1. Encadrer la masse totale M_sacs des 80 sacs de ciment.
 2. Encadrer la masse totale P_total du camion chargé (P_total = P_vide + M_sacs).
 3. Quelle est l'amplitude de l'encadrement du camion chargé ?
-4. Le pont-bascule autorise un passage si P_total ≤ 8 600 kg. Le camion chargé est-il certain de pouvoir franchir le pont en toute conformité ?
+4. Le pont-bascule autorise un passage si P_total ≤ $8\,600$ kg. Le camion chargé est-il certain de pouvoir franchir le pont en toute conformité ?
 
 ---
 
@@ -207,12 +207,12 @@ Le poids à vide du camion est de 4 500 kg avec une incertitude de 50 kg : **P_v
 
 ### Niveau 3
 1. 49,5 ≤ m ≤ 50,5. Pour 80 sacs :  
-   80 × 49,5 ≤ M_sacs ≤ 80 × 50,5 => **3 960 kg ≤ M_sacs ≤ 4 040 kg**.
+   80 × 49,5 ≤ M_sacs ≤ 80 × 50,5 => **$3\,960$ kg ≤ M_sacs ≤ $4\,040$ kg**.
 2. On additionne membre à membre les encadrements :  
-   4 450 + 3 960 ≤ P_total ≤ 4 550 + 4 040 => **8 410 kg ≤ P_total ≤ 8 590 kg**.
-3. Amplitude = 8 590 - 8 410 = **180 kg**.
-4. La masse maximale possible du camion chargé est de 8 590 kg.  
-   Comme 8 590 kg < 8 600 kg, le camion est absolument certain de respecter la norme de passage quel que soit le cas de chargement.
+   $4\,450$ + $3\,960$ ≤ P_total ≤ $4\,550$ + $4\,040$ => **$8\,410$ kg ≤ P_total ≤ $8\,590$ kg**.
+3. Amplitude = $8\,590$ - $8\,410$ = **180 kg**.
+4. La masse maximale possible du camion chargé est de $8\,590$ kg.  
+   Comme $8\,590$ kg < $8\,600$ kg, le camion est absolument certain de respecter la norme de passage quel que soit le cas de chargement.
 
 ---
 

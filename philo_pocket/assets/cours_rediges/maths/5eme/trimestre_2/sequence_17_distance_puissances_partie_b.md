@@ -31,7 +31,7 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Matériel |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1 : Mobilisation des prérequis** | 20 minutes | Rappelle les notions de droites perpendiculaires, d'équerre, de rayon d'un cercle et les puissances de 10 simples (vues au Palier 1 : 10² = 100, 10³ = 1000). | Trace une perpendiculaire à la règle et à l'équerre, identifie le centre et le rayon d'un cercle, calcule 10⁴ et 2³. | Règle graduée, équerre, compas, cahier d'exercices. |
+| **Phase 1 : Mobilisation des prérequis** | 20 minutes | Rappelle les notions de droites perpendiculaires, d'équerre, de rayon d'un cercle et les puissances de 10 simples (vues au Palier 1 : $10^{2}$ = 100, $10^{3}$ = 1000). | Trace une perpendiculaire à la règle et à l'équerre, identifie le centre et le rayon d'un cercle, calcule 10⁴ et $2^{3}$. | Règle graduée, équerre, compas, cahier d'exercices. |
 | **Phase 2 : Acquisition & Institutionnalisation** | 45 minutes | Définit la distance d'un point à une droite et la tangente au cercle. Formalise les 3 formules sur les puissances de 10 et l'écriture scientifique. | Expérimente avec l'équerre le plus court chemin, trace la tangente au compas et note les propriétés algébriques des exposants. | Cahier de cours, schémas colorés, tableau. |
 | **Phase 3 : Consolidation & Entraînement** | 40 minutes | Propose des exercices d'application directe : constructions géométriques de tangentes, simplification d'expressions littérales avec des puissances de 10. | Construit les figures, applique les formules d'addition et de soustraction des exposants, convertit en notation scientifique. | Fiches de TD PhiloPocket, calculatrice de collège. |
 | **Phase 4 : Évaluation & Intégration** | 15 minutes | Administre un mini-test de 3 questions (distance/tangente, calcul de puissance, notation scientifique) avec correction flash. | Traite individuellement les questions et auto-évalue sa rigueur géométrique et calculatoire. | Fiche de diagnostic rapide. |
@@ -102,9 +102,9 @@ Pour raccorder la station P au pipeline (D) avec un tuyau en acier très coûteu
 
 ### 1. Rappel actif (10 minutes)
 Calculer mentalement :
-- 10² = 100
-- 10³ = 1 000
-- 10⁶ = 1 000 000 (un million)
+- $10^{2}$ = 100
+- $10^{3}$ = $1\,000$
+- 10⁶ = $1\,000\,000$ (un million)
 - 2⁴ = 2 × 2 × 2 × 2 = 16
 
 ---
@@ -117,22 +117,22 @@ Pour tout nombre relatif a et tout entier naturel non nul n :
 - **a** est la **base**.  
 - **n** est l'**exposant**.  
 - *Cas particuliers :* Pour tout a ≠ 0, **a¹ = a** et **a⁰ = 1**.  
-*Exemples :* 3³ = 3 × 3 × 3 = 27 ; 5² = 25 ; (-2)³ = (-2) × (-2) × (-2) = -8.
+*Exemples :* $3^{3}$ = 3 × 3 × 3 = 27 ; $5^{2}$ = 25 ; (-2)³ = (-2) × (-2) × (-2) = -8.
 
 #### B. Les 3 Règles d'or sur les puissances de 10
 Pour tous entiers naturels m et p :
 
 1. **Règle du Produit :**  
    **10ᵐ × 10ᵖ = 10ᵐ⁺ᵖ**  
-   *Preuve :* 10² × 10³ = (10 × 10) × (10 × 10 × 10) = 10 × 10 × 10 × 10 × 10 = 10⁵ (2 + 3 = 5).
+   *Preuve :* $10^{2}$ × $10^{3}$ = (10 × 10) × (10 × 10 × 10) = 10 × 10 × 10 × 10 × 10 = 10⁵ (2 + 3 = 5).
 
 2. **Règle du Quotient (avec m ≥ p) :**  
    **10ᵐ / 10ᵖ = 10ᵐ⁻ᵖ**  
-   *Preuve :* 10⁵ / 10² = 100 $\dfrac{000}{100}$ = 1 000 = 10³ (5 - 2 = 3).
+   *Preuve :* 10⁵ / $10^{2}$ = 100 $\dfrac{000}{100}$ = $1\,000$ = $10^{3}$ (5 - 2 = 3).
 
 3. **Règle de la Puissance de puissance :**  
    **(10ᵐ)ᵖ = 10ᵐˣᵖ**  
-   *Preuve :* (10²)³ = 10² × 10² × 10² = 10²⁺²⁺² = 10⁶ (2 × 3 = 6).
+   *Preuve :* ($10^{2}$)³ = $10^{2}$ × $10^{2}$ × $10^{2}$ = $10^{2}$⁺²⁺² = 10⁶ (2 × 3 = 6).
 
 #### C. L'Écriture (ou Notation) Scientifique
 - **Définition :** L'écriture scientifique d'un grand nombre décimal positif est son écriture sous la forme :  
@@ -142,9 +142,9 @@ Pour tous entiers naturels m et p :
   - **n** est un entier relatif (entier positif pour les grands nombres en 5ème).
 
 *Exemples concrets du Gabon :*
-- La superficie totale du Gabon est d'environ 267 667 km².  
+- La superficie totale du Gabon est d'environ $267\,667$ km².  
   En notation scientifique : 2,67667 × 10⁵ km².
-- Le budget d'investissement d'une province gabonaise est de 4 500 000 000 FCFA.  
+- Le budget d'investissement d'une province gabonaise est de $4\,500\,000\,000$ FCFA.  
   En notation scientifique : **4,5 × 10⁹ FCFA**.
 
 ---
@@ -172,10 +172,10 @@ Sur une feuille quadrillée :
 **Exercice $1{,}3$ : Calculs de puissances de 10**  
 Écrire sous la forme 10ⁿ (où n est un entier) :  
 A = 10⁴ × 10⁵  
-B = 10⁷ × 10²  
-C = 10⁸ / 10³  
+B = 10⁷ × $10^{2}$  
+C = 10⁸ / $10^{3}$  
 D = 10⁶ / 10⁶  
-E = (10³)²  
+E = ($10^{3}$)²  
 F = (10⁴)⁵  
 
 ---
@@ -184,15 +184,15 @@ F = (10⁴)⁵
 
 **Exercice $2{,}1$ : Simplification d'expressions combinées**  
 Écrire chaque expression sous la forme d'une seule puissance de 10 :  
-G = (10³ × 10⁴) / 10²  
-H = (10²)⁴ × 10³  
-K = (10⁵ / 10²) × (10³)²  
+G = ($10^{3}$ × 10⁴) / $10^{2}$  
+H = ($10^{2}$)⁴ × $10^{3}$  
+K = (10⁵ / $10^{2}$) × ($10^{3}$)²  
 
 **Exercice $2{,}2$ : Écriture scientifique**  
 Donner l'écriture scientifique de chacun des nombres suivants :  
-a) 75 000  
-b) 3 800 000  
-c) 425 × 10³  
+a) $75\,000$  
+b) $3\,800\,000$  
+c) 425 × $10^{3}$  
 d) 0,08 × 10⁶  
 
 **Exercice $2{,}3$ : Raisonnement géométrique**  
@@ -229,7 +229,7 @@ Dans la province du Woleu-Ntem, l'Agence Nationale des Infrastructures Numériqu
    a) Exprimer le nombre total d'octets transférés en 1 minute (60 secondes) sous forme scientifique.  
    b) Un serveur de stockage national à Libreville dispose d'une capacité de 5 téraoctets, soit **5 × 10¹² octets**.  
    Combien de paquets de **10⁶ octets** (1 mégaoctet) peut contenir ce serveur ? Écrire le résultat sous la forme d'une puissance de 10.  
-   c) Le coût total des travaux d'infrastructure s'élève à 1 850 000 000 FCFA. Écrire ce montant en notation scientifique.  
+   c) Le coût total des travaux d'infrastructure s'élève à $1\,850\,000\,000$ FCFA. Écrire ce montant en notation scientifique.  
 
 ---
 
@@ -248,25 +248,25 @@ Dans la province du Woleu-Ntem, l'Agence Nationale des Infrastructures Numériqu
 
 - **Exercice $1{,}3$ :**  
   - A = 10⁴ × 10⁵ = 10⁴⁺⁵ = **10⁹**. (0,5 pt)  
-  - B = 10⁷ × 10² = 10⁷⁺² = **10⁹**. (0,5 pt)  
-  - C = 10⁸ / 10³ = 10⁸⁻³ = **10⁵**. (0,5 pt)  
+  - B = 10⁷ × $10^{2}$ = 10⁷⁺² = **10⁹**. (0,5 pt)  
+  - C = 10⁸ / $10^{3}$ = 10⁸⁻³ = **10⁵**. (0,5 pt)  
   - D = 10⁶ / 10⁶ = 10⁶⁻⁶ = 10⁰ = **1** (ou 10⁰). (0,5 pt)  
-  - E = (10³)² = 10³ˣ² = **10⁶**. (0,5 pt)  
-  - F = (10⁴)⁵ = 10⁴ˣ⁵ = **10²⁰**. (0,5 pt)  
+  - E = ($10^{3}$)² = $10^{3}$ˣ² = **10⁶**. (0,5 pt)  
+  - F = (10⁴)⁵ = 10⁴ˣ⁵ = **$10^{2}$⁰**. (0,5 pt)  
 
 ---
 
 ### Corrigé Niveau 2
 - **Exercice $2{,}1$ :**  
-  - G = (10³ × 10⁴) / 10² = 10⁷ / 10² = 10⁷⁻² = **10⁵**. (1 pt)  
-  - H = (10²)⁴ × 10³ = 10⁸ × 10³ = 10⁸⁺³ = **10¹¹**. (1 pt)  
-  - K = (10⁵ / 10²) × (10³)² = 10³ × 10⁶ = 10³⁺⁶ = **10⁹**. (1 pt)  
+  - G = ($10^{3}$ × 10⁴) / $10^{2}$ = 10⁷ / $10^{2}$ = 10⁷⁻² = **10⁵**. (1 pt)  
+  - H = ($10^{2}$)⁴ × $10^{3}$ = 10⁸ × $10^{3}$ = 10⁸⁺³ = **10¹¹**. (1 pt)  
+  - K = (10⁵ / $10^{2}$) × ($10^{3}$)² = $10^{3}$ × 10⁶ = $10^{3}$⁺⁶ = **10⁹**. (1 pt)  
 
 - **Exercice $2{,}2$ :**  
-  a) 75 000 = **7,5 × 10⁴**. (0,5 pt)  
-  b) 3 800 000 = **3,8 × 10⁶**. (0,5 pt)  
-  c) 425 × 10³ = 4,25 × 10² × 10³ = **4,25 × 10⁵**. (1 pt)  
-  d) 0,08 × 10⁶ = 8 × 10⁻² × 10⁶ = **8 × 10⁴** (ou 80 000 = 8 × 10⁴). (1 pt)  
+  a) $75\,000$ = **7,5 × 10⁴**. (0,5 pt)  
+  b) $3\,800\,000$ = **3,8 × 10⁶**. (0,5 pt)  
+  c) 425 × $10^{3}$ = 4,25 × $10^{2}$ × $10^{3}$ = **4,25 × 10⁵**. (1 pt)  
+  d) 0,08 × 10⁶ = 8 × 10⁻² × 10⁶ = **8 × 10⁴** (ou $80\,000$ = 8 × 10⁴). (1 pt)  
 
 - **Exercice $2{,}3$ :**  
   1. Comme le triangle ABC est rectangle en B, la droite (AB) est perpendiculaire à la droite (BC) au point B. Le pied de la perpendiculaire de A sur (BC) est donc B. La distance de A à (BC) est la longueur AB = **4 cm**. (1 pt)  
@@ -282,9 +282,9 @@ Dans la province du Woleu-Ntem, l'Agence Nationale des Infrastructures Numériqu
    c) La distance du centre P à la droite (D) est égale à PH = 600 m, ce qui correspond exactement au rayon R = 600 m du disque de couverture. La route (D) est donc **tangente** à la zone circulaire au point H. (1,5 pt)  
 
 2. **Partie Numérique :**  
-   a) En 60 secondes : (2,5 × 10⁸) × 60 = 150 × 10⁸ = 1,5 × 10² × 10⁸ = **1,5 × 10¹⁰ octets**. (1,5 pt)  
+   a) En 60 secondes : (2,5 × 10⁸) × 60 = 150 × 10⁸ = 1,5 × $10^{2}$ × 10⁸ = **1,5 × 10¹⁰ octets**. (1,5 pt)  
    b) Nombre de paquets : (5 × 10¹²) / 10⁶ = 5 × 10¹²⁻⁶ = **5 × 10⁶ paquets** (soit 5 millions de paquets). (1,5 pt)  
-   c) 1 850 000 000 FCFA = **1,85 × 10⁹ FCFA**. (1 pt)  
+   c) $1\,850\,000\,000$ FCFA = **1,85 × 10⁹ FCFA**. (1 pt)  
 
 ---
 
@@ -329,10 +329,10 @@ Une droite (T) est tangente à un cercle de centre O et de rayon R en un point A
 ---
 
 ### Question 4
-Que vaut le produit 10⁵ × 10³ ?  
+Que vaut le produit 10⁵ × $10^{3}$ ?  
 - A) 10¹⁵  
 - B) 10⁸  
-- C) 10²  
+- C) $10^{2}$  
 - D) 20⁸  
 > **Réponse : B**  
 > *Explication :* D'après la règle du produit de puissances de même base : 10ᵐ × 10ᵖ = 10ᵐ⁺ᵖ. Ici, 5 + 3 = 8, donc 10⁸.
@@ -343,7 +343,7 @@ Que vaut le produit 10⁵ × 10³ ?
 Que vaut le quotient 10⁹ / 10⁴ ?  
 - A) 10¹³  
 - B) 10⁵  
-- C) 10³⁶  
+- C) $10^{3}$⁶  
 - D) 10⁻⁵  
 > **Réponse : B**  
 > *Explication :* D'après la règle du quotient : 10ᵐ / 10ᵖ = 10ᵐ⁻ᵖ. Ici, 9 - 4 = 5, donc 10⁵.
@@ -351,7 +351,7 @@ Que vaut le quotient 10⁹ / 10⁴ ?
 ---
 
 ### Question 6
-L'expression (10³)² est égale à :  
+L'expression ($10^{3}$)² est égale à :  
 - A) 10⁵  
 - B) 10⁶  
 - C) 10⁹  
@@ -362,13 +362,13 @@ L'expression (10³)² est égale à :
 ---
 
 ### Question 7
-Quelle est l'écriture scientifique correcte du nombre 840 000 ?  
+Quelle est l'écriture scientifique correcte du nombre $840\,000$ ?  
 - A) 84 × 10⁴  
 - B) 8,4 × 10⁵  
 - C) 0,84 × 10⁶  
 - D) 8,4 × 10⁻⁵  
 > **Réponse : B**  
-> *Explication :* La notation scientifique impose un seul chiffre non nul avant la virgule (ici 8) : 840 000 = 8,4 × 100 000 = 8,4 × 10⁵.
+> *Explication :* La notation scientifique impose un seul chiffre non nul avant la virgule (ici 8) : $840\,000$ = 8,4 × $100\,000$ = 8,4 × 10⁵.
 
 ---
 

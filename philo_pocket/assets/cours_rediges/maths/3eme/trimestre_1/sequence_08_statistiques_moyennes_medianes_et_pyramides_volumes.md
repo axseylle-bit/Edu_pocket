@@ -112,7 +112,7 @@ Le patron d'une pyramide régulière à base carrée est constitué :
 
 #### C. Formules fondamentales d'aire et de volume
 1. **Aire de la base (B) :**
-   - Si la base est un carré de côté c : **B = c²**.
+   - Si la base est un carré de côté c : **B = $c^{2}$**.
    - Si la base est un rectangle de dimensions L et l : **B = L × l**.
    - Si la base est un triangle de base b et hauteur relative h_t : **B = (b × h_t) / 2**.
 2. **Volume d'une pyramide (V) :**
@@ -121,9 +121,9 @@ Le patron d'une pyramide régulière à base carrée est constitué :
 
 *Exemple pratique d'application :*
 Pour le silo d'Oyem :
-- Aire de la base : B = 4² = 16 m².
+- Aire de la base : B = $4^{2}$ = 16 m².
 - Volume du silo : V = ($\dfrac{1}{3}$) × 16 × 6 = (16 × 6) / 3 = $\dfrac{96}{3}$ = **32 m³**.
-Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
+Sachant que 1 m³ = $1\,000$ litres, le silo a une capacité de $32\,000$ litres.
 
 ---
 
@@ -188,7 +188,7 @@ Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
    b. L'effectif total N = 9 est impair (2×4 + 1). La médiane est la 5ème valeur ordonnée : Médiane = **15 ans**.
    c. Étendue = 18 - 13 = **5 ans**.
 2. 
-   a. B = c² = 5² = **25 cm²**.
+   a. B = $c^{2}$ = $5^{2}$ = **25 cm²**.
    b. V = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 25 × 9 = 25 × 3 = **75 cm³**.
 3. B = 8 × 6 = 48 cm². V = ($\dfrac{1}{3}$) × 48 × 10 = 16 × 10 = **160 cm³**.
 
@@ -207,13 +207,13 @@ Sachant que 1 m³ = 1 000 litres, le silo a une capacité de 32 000 litres.
    a. O est le centre du carré et I est le milieu de [BC], donc OI = $\dfrac{AB}{2}$ = $\dfrac{6}{2}$ = 3 cm.
    b. La hauteur [SO] est perpendiculaire au plan de la base (ABCD), donc en particulier à la droite (OI) qui est incluse dans ce plan. Le triangle SOI est donc rectangle en O.
    c. D'après le théorème de Pythagore dans le triangle SOI rectangle en O :
-      SI² = SO² + OI² = 4² + 3² = 16 + 9 = 25. Donc SI = $\sqrt{25}$ = 5 cm.
+      $SI^{2}$ = $SO^{2}$ + $OI^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25. Donc SI = $\sqrt{25}$ = 5 cm.
    d. Chaque face latérale est un triangle de base BC = 6 cm et de hauteur SI = 5 cm.
       Aire d'une face = (6 × 5) / 2 = 15 cm².
       Il y a 4 faces latérales identiques : Aire latérale totale = 4 × 15 = **60 cm²**.
 
 ### Niveau 3
-1. B = 12² = 144 m².
+1. B = $12^{2}$ = 144 m².
    Volume = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 144 × 8 = 48 × 8 = **384 m³**.
 2. Dans le triangle rectangle formé par le sommet, le centre de la base et le milieu d'un côté :
    Demi-côté = $\dfrac{12}{2}$ = 6 m. Hauteur = 8 m.
@@ -268,7 +268,7 @@ B. 90 cm³
 C. 60 cm³  
 D. 30 cm³  
 *Réponse correcte :* C  
-*Explication :* B = 6² = 36 cm². V = ($\dfrac{1}{3}$) × 36 × 5 = 12 × 5 = 60 cm³.
+*Explication :* B = $6^{2}$ = 36 cm². V = ($\dfrac{1}{3}$) × 36 × 5 = 12 × 5 = 60 cm³.
 
 **Question 5 :** Quel est le centre de la classe [20 ; 30[ ?  
 A. 50  

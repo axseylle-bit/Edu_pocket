@@ -43,9 +43,9 @@
 ### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : LES PUISSANCES DE 10 D'EXPOSANTS ENTIERS RELATIFS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
-Au Gabon, la Compagnie Minière de l'Ogooué (COMILOG) à **Moanda** extrait environ **7 500 000 tonnes** de minerai de manganèse par an.
-Sachant qu'une tonne équivaut à 1 000 kg et qu'un kilogramme équivaut à 1 000 grammes :
-- La masse extraite en grammes s'écrit : 7 500 000 000 000 g (sept mille cinq cents milliards de grammes).
+Au Gabon, la Compagnie Minière de l'Ogooué (COMILOG) à **Moanda** extrait environ **$7\,500\,000$ tonnes** de minerai de manganèse par an.
+Sachant qu'une tonne équivaut à $1\,000$ kg et qu'un kilogramme équivaut à $1\,000$ grammes :
+- La masse extraite en grammes s'écrit : $7\,500\,000\,000\,000$ g (sept mille cinq cents milliards de grammes).
 À l'opposé, au Centre International de Recherches Médicales de Franceville (CIRMF), un virologue mesure le diamètre d'un virus tropical : **0,000 000 085 mètre**.
 
 Écrire, lire et manipuler ces nombres avec autant de zéros est fastidieux et entraîne de fréquentes erreurs de calcul.  
@@ -59,11 +59,11 @@ Comment les puissances de 10 permettent-elles une notation claire, universelle e
 Pour tout entier naturel n ≥ 1 :
 - **10ⁿ = 10 × 10 × ... × 10 (n facteurs 10) = 1 suivi de n zéros**.
   - 10¹ = 10 (un zéro)
-  - 10² = 100 (deux zéros - cent)
-  - 10³ = 1 000 (trois zéros - mille, préfixe *kilo*)
-  - 10⁶ = 1 000 000 (six zéros - un million, préfixe *méga*)
-  - 10⁹ = 1 000 000 000 (neuf zéros - un milliard, préfixe *giga*)
-  - 10¹² = 1 000 000 000 000 (douze zéros - mille milliards, préfixe *téra*)
+  - $10^{2}$ = 100 (deux zéros - cent)
+  - $10^{3}$ = $1\,000$ (trois zéros - mille, préfixe *kilo*)
+  - 10⁶ = $1\,000\,000$ (six zéros - un million, préfixe *méga*)
+  - 10⁹ = $1\,000\,000\,000$ (neuf zéros - un milliard, préfixe *giga*)
+  - 10¹² = $1\,000\,000\,000\,000$ (douze zéros - mille milliards, préfixe *téra*)
 - Par convention : **10⁰ = 1**.
 
 #### B. Exposants entiers négatifs (Les infiniment petits)
@@ -78,13 +78,13 @@ Pour tout entier naturel n ≥ 1 :
 #### C. Propriétés opératoires fondamentales sur les puissances de 10
 Pour tous entiers relatifs m et p :
 1. **Produit :** 10ᵐ × 10ᵖ = 10ᵐ⁺ᵖ
-   - Exemple : 10⁵ × 10³ = 10⁵⁺³ = 10⁸
-   - Exemple : 10⁷ × 10⁻⁴ = 10⁷⁺⁽⁻⁴⁾ = 10³
+   - Exemple : 10⁵ × $10^{3}$ = 10⁵⁺³ = 10⁸
+   - Exemple : 10⁷ × 10⁻⁴ = 10⁷⁺⁽⁻⁴⁾ = $10^{3}$
 2. **Quotient :** 10ᵐ / 10ᵖ = 10ᵐ⁻ᵖ
-   - Exemple : 10⁶ / 10² = 10⁶⁻² = 10⁴
+   - Exemple : 10⁶ / $10^{2}$ = 10⁶⁻² = 10⁴
    - Exemple : 10⁴ / 10⁻³ = 10⁴⁻⁽⁻³⁾ = 10⁴⁺³ = 10⁷
 3. **Puissance d'une puissance :** (10ᵐ)ᵖ = 10ᵐˣᵖ
-   - Exemple : (10³)² = 10³ˣ² = 10⁶
+   - Exemple : ($10^{3}$)² = $10^{3}$ˣ² = 10⁶
    - Exemple : (10⁻²)⁴ = 10⁽⁻²⁾ˣ⁴ = 10⁻⁸
 
 ---
@@ -95,7 +95,7 @@ Pour tous entiers relatifs m et p :
 > Le nombre d'exposant négatif indique exactement le nombre total de zéros situés à gauche du 1, virgule comprise !  
 > 10⁻⁴ = **0,000**1 (4 zéros au total).  
 > 
-> ⚠️ **Piège classique : Ne pas confondre 10⁻³ avec -1 000 !**
+> ⚠️ **Piège classique : Ne pas confondre 10⁻³ avec -$1\,000$ !**
 > Une puissance de 10 est TOUJOURS strictement positive : 10⁻³ = +0,001 (ce n'est pas un nombre négatif, c'est une fraction positive $\dfrac{1}{1000}$).
 
 ---
@@ -111,9 +111,9 @@ où :
 
 #### Exemples guidés de conversion :
 1. **Grands nombres (n > 0) :**
-   - 45 000 = **4,5 × 10⁴** (la virgule a été déplacée de 4 rangs vers la gauche).
-   - 7 500 000 000 000 = **7,5 × 10¹²**.
-   - 345,8 = **3,458 × 10²**.
+   - $45\,000$ = **4,5 × 10⁴** (la virgule a été déplacée de 4 rangs vers la gauche).
+   - $7\,500\,000\,000\,000$ = **7,5 × 10¹²**.
+   - 345,8 = **3,458 × $10^{2}$**.
 2. **Petits nombres (n < 0) :**
    - 0,007 2 = **7,2 × 10⁻³** (la virgule a été déplacée de 3 rangs vers la droite).
    - 0,000 000 085 = **8,5 × 10⁻⁸**.
@@ -122,13 +122,13 @@ où :
 ---
 
 ### 2. Méthode pour calculer un produit ou quotient en écriture scientifique
-Soit l'expression : **A = (6 × 10⁵ × 3,5 × 10⁻²) / (1,5 × 10³)**
+Soit l'expression : **A = (6 × 10⁵ × 3,5 × 10⁻²) / (1,5 × $10^{3}$)**
 - **Étape 1 :** Séparer les nombres décimaux et les puissances de 10 :  
-  A = ( (6 × 3,5) / 1,5 ) × ( (10⁵ × 10⁻²) / 10³ )
+  A = ( (6 × 3,5) / 1,5 ) × ( (10⁵ × 10⁻²) / $10^{3}$ )
 - **Étape 2 :** Calculer la partie décimale :  
   (6 × 3,5) / 1,5 = $\dfrac{21}{1}$,5 = **14**.
 - **Étape 3 :** Simplifier la puissance de 10 :  
-  (10⁵⁺⁽⁻²⁾) / 10³ = 10³ / 10³ = 10³⁻³ = 10⁰ = **1**.
+  (10⁵⁺⁽⁻²⁾) / $10^{3}$ = $10^{3}$ / $10^{3}$ = $10^{3}$⁻³ = 10⁰ = **1**.
 - **Étape 4 :** Ajuster pour avoir l'écriture scientifique :  
   A = 14 × 10⁰ = **1,4 × 10¹**.
 
@@ -155,12 +155,12 @@ Soit l'expression : **A = (6 × 10⁵ × 3,5 × 10⁻²) / (1,5 × 10³)**
 
 **Exercice 1 : Écritures décimales et puissances de 10**
 1. Donner l'écriture décimale des nombres suivants :
-   a) 10⁴ ; b) 10⁻³ ; c) 10⁰ ; d) 10⁻⁵ ; e) 3,45 × 10² ; f) 8,2 × 10⁻².
+   a) 10⁴ ; b) 10⁻³ ; c) 10⁰ ; d) 10⁻⁵ ; e) 3,45 × $10^{2}$ ; f) 8,2 × 10⁻².
 2. Écrire sous la forme d'une seule puissance de 10 :
    a) 10⁵ × 10⁴
    b) 10⁻² × 10⁻⁴
-   c) 10⁸ / 10³
-   d) 10⁻⁵ / 10²
+   c) 10⁸ / $10^{3}$
+   d) 10⁻⁵ / $10^{2}$
    e) (10⁴)³
    f) (10⁻²)⁻³
 
@@ -168,7 +168,7 @@ Soit l'expression : **A = (6 × 10⁵ × 3,5 × 10⁻²) / (1,5 × 10³)**
 Parmi les écritures suivantes, indiquer celles qui sont en écriture scientifique. Pour celles qui ne le sont pas, justifier pourquoi :
 1. A = 3,8 × 10⁵
 2. B = 0,7 × 10⁻⁴
-3. C = 24 × 10³
+3. C = 24 × $10^{3}$
 4. D = 9,99 × 10⁻¹
 5. E = 1 × 10⁸
 
@@ -178,15 +178,15 @@ Parmi les écritures suivantes, indiquer celles qui sont en écriture scientifiq
 
 **Exercice 3 : Conversion en écriture scientifique**
 Écrire chacun des nombres suivants en écriture scientifique :
-1. A = 52 000 000
+1. A = $52\,000\,000$
 2. B = 0,000 041 8
 3. C = 375 × 10⁴
 4. D = 0,005 6 × 10⁻³
-5. E = -8 400 000
+5. E = -$8\,400\,000$
 
 **Exercice 4 : Calculs complets**
 Calculer et donner le résultat sous forme d'écriture scientifique, puis sous forme décimale :
-1. F = (4 × 10⁶ × 1,5 × 10⁻³) / (2 × 10²)
+1. F = (4 × 10⁶ × 1,5 × 10⁻³) / (2 × $10^{2}$)
 2. G = (3 × 10⁻⁴ × 5 × 10⁷) / (6 × 10⁻¹)
 
 ---
@@ -195,13 +195,13 @@ Calculer et donner le résultat sous forme d'écriture scientifique, puis sous f
 
 **Exercice 5 : Données macroéconomiques et géographiques du Gabon**
 1. **Superficie forestière du Gabon :**  
-   Le territoire gabonais est couvert à 88 % par la forêt équatoriale, soit environ 220 000 kilomètres carrés.  
-   a) Exprimer cette superficie en mètres carrés (m²), sachant que 1 km² = 1 000 000 m² = 10⁶ m².  
+   Le territoire gabonais est couvert à 88 % par la forêt équatoriale, soit environ $220\,000$ kilomètres carrés.  
+   a) Exprimer cette superficie en mètres carrés (m²), sachant que 1 km² = $1\,000\,000$ m² = 10⁶ m².  
    b) Écrire le résultat en notation scientifique.
 2. **Production pétrolière au large de Port-Gentil :**  
    Un champ pétrolier offshore produit environ 3,6 × 10⁴ barils de brut par jour.  
    a) Combien de barils produit-il en une année de 365 jours ? Donner la réponse en écriture scientifique.  
-   b) Sachant que la masse d'un baril de pétrole est d'environ 1,4 × 10² kg, calculer la masse totale annuelle en kg produite par ce champ pétrolier. Donner la réponse en écriture scientifique et son ordre de grandeur.
+   b) Sachant que la masse d'un baril de pétrole est d'environ 1,4 × $10^{2}$ kg, calculer la masse totale annuelle en kg produite par ce champ pétrolier. Donner la réponse en écriture scientifique et son ordre de grandeur.
 
 ---
 
@@ -210,13 +210,13 @@ Calculer et donner le résultat sous forme d'écriture scientifique, puis sous f
 
 ### Corrigé Niveau 1
 **Exercice 1 :** (0,5 pt par question = 3 pts)
-1. a) 10⁴ = **10 000** ; b) 10⁻³ = **0,001** ; c) 10⁰ = **1** ; d) 10⁻⁵ = **0,00001** ; e) 3,45 × 10² = **345** ; f) 8,2 × 10⁻² = **0,082**.
+1. a) 10⁴ = **$10\,000$** ; b) 10⁻³ = **0,001** ; c) 10⁰ = **1** ; d) 10⁻⁵ = **0,00001** ; e) 3,45 × $10^{2}$ = **345** ; f) 8,2 × 10⁻² = **0,082**.
 2. a) 10⁵⁺⁴ = **10⁹** ; b) 10⁻²⁺⁽⁻⁴⁾ = **10⁻⁶** ; c) 10⁸⁻³ = **10⁵** ; d) 10⁻⁵⁻² = **10⁻⁷** ; e) 10⁴ˣ³ = **10¹²** ; f) 10⁽⁻²⁾ˣ⁽⁻³⁾ = **10⁶**.
 
 **Exercice 2 :** (0,5 pt par question = 2,5 pts)
 1. A = 3,8 × 10⁵ : **OUI** (3,8 est compris entre 1 et 10).
 2. B = 0,7 × 10⁻⁴ : **NON** car 0,7 < 1 (il faut un chiffre non nul avant la virgule : 7 × 10⁻⁵).
-3. C = 24 × 10³ : **NON** car 24 ≥ 10 (il faut 2,4 × 10⁴).
+3. C = 24 × $10^{3}$ : **NON** car 24 ≥ 10 (il faut 2,4 × 10⁴).
 4. D = 9,99 × 10⁻¹ : **OUI** (9,99 est compris entre 1 et 10).
 5. E = 1 × 10⁸ : **OUI** (1 est compris entre 1 et 10).
 
@@ -226,21 +226,21 @@ Calculer et donner le résultat sous forme d'écriture scientifique, puis sous f
 **Exercice 3 :** (0,5 pt par nombre = 2,5 pts)
 1. A = **5,2 × 10⁷**
 2. B = **4,18 × 10⁻⁵**
-3. C = 375 × 10⁴ = 3,75 × 10² × 10⁴ = **3,75 × 10⁶**
+3. C = 375 × 10⁴ = 3,75 × $10^{2}$ × 10⁴ = **3,75 × 10⁶**
 4. D = 0,005 6 × 10⁻³ = 5,6 × 10⁻³ × 10⁻³ = **5,6 × 10⁻⁶**
 5. E = **-8,4 × 10⁶**
 
 **Exercice 4 :** (1 pt par calcul = 2 pts)
-1. F = ( (4 × 1,5) / 2 ) × ( (10⁶ × 10⁻³) / 10² ) = ($\dfrac{6}{2}$) × (10³ / 10²) = 3 × 10¹ = **3 × 10¹** (forme scientifique) = **30** (forme décimale).
-2. G = ( (3 × 5) / 6 ) × ( (10⁻⁴ × 10⁷) / 10⁻¹ ) = ($\dfrac{15}{6}$) × (10³ / 10⁻¹) = 2,5 × 10³⁻⁽⁻¹⁾ = **2,5 × 10⁴** (forme scientifique) = **25 000** (forme décimale).
+1. F = ( (4 × 1,5) / 2 ) × ( (10⁶ × 10⁻³) / $10^{2}$ ) = ($\dfrac{6}{2}$) × ($10^{3}$ / $10^{2}$) = 3 × 10¹ = **3 × 10¹** (forme scientifique) = **30** (forme décimale).
+2. G = ( (3 × 5) / 6 ) × ( (10⁻⁴ × 10⁷) / 10⁻¹ ) = ($\dfrac{15}{6}$) × ($10^{3}$ / 10⁻¹) = 2,5 × $10^{3}$⁻⁽⁻¹⁾ = **2,5 × 10⁴** (forme scientifique) = **$25\,000$** (forme décimale).
 
 ---
 
 ### Corrigé Niveau 3 (Économie et Géographie du Gabon) (3 pts)
-1. a) Surface = 220 000 × 10⁶ m² = 220 000 000 000 m². (0,5 pt)  
+1. a) Surface = $220\,000$ × 10⁶ m² = $220\,000\,000\,000$ m². (0,5 pt)  
    b) En écriture scientifique : **2,2 × 10¹¹ m²**. (0,5 pt)
-2. a) Production annuelle = 3,6 × 10⁴ × 365 = 1 314 × 10⁴ = **1,314 × 10⁷ barils**. (1 pt)  
-   b) Masse totale = (1,314 × 10⁷) × (1,4 × 10²) = (1,314 × 1,4) × (10⁷ × 10²)  
+2. a) Production annuelle = 3,6 × 10⁴ × 365 = $1\,314$ × 10⁴ = **1,314 × 10⁷ barils**. (1 pt)  
+   b) Masse totale = (1,314 × 10⁷) × (1,4 × $10^{2}$) = (1,314 × 1,4) × (10⁷ × $10^{2}$)  
    Masse = 1,8396 × 10⁹ kg = **1,8396 × 10⁹ kg**.  
    Ordre de grandeur : 1,8396 est proche de 2, soit **2 × 10⁹ kg** (2 millions de tonnes). (1 pt)
 
@@ -255,7 +255,7 @@ Calculer et donner le résultat sous forme d'écriture scientifique, puis sous f
 
 ### Question 1
 Quelle est l'écriture décimale du nombre 10⁻⁴ ?
-- A) -10 000
+- A) -$10\,000$
 - B) 0,0004
 - C) 0,0001
 - D) 0,00001
@@ -265,11 +265,11 @@ Quelle est l'écriture décimale du nombre 10⁻⁴ ?
 ### Question 2
 Quelle est la forme simplifiée sous une seule puissance de 10 de 10⁵ × 10⁻² ?
 - A) 10⁻¹⁰
-- B) 10³
+- B) $10^{3}$
 - C) 10⁷
 - D) 10⁻³
 *Réponse correcte :* **B**  
-*Explication :* Règle d'addition des exposants : 10⁵⁺⁽⁻²⁾ = 10⁵⁻² = 10³.
+*Explication :* Règle d'addition des exposants : 10⁵⁺⁽⁻²⁾ = 10⁵⁻² = $10^{3}$.
 
 ### Question 3
 Laquelle de ces écritures est une écriture scientifique correcte ?
@@ -299,13 +299,13 @@ Que vaut le quotient 10⁴ / 10⁻³ ?
 *Explication :* Règle de soustraction des exposants : 10⁴⁻⁽⁻³⁾ = 10⁴⁺³ = 10⁷.
 
 ### Question 6
-Quelle est la valeur de (10³)² ?
+Quelle est la valeur de ($10^{3}$)² ?
 - A) 10⁵
 - B) 10⁶
 - C) 10⁹
 - D) 100⁶
 *Réponse correcte :* **B**  
-*Explication :* Puissance d'une puissance : 10³ˣ² = 10⁶ = 1 000 000.
+*Explication :* Puissance d'une puissance : $10^{3}$ˣ² = 10⁶ = $1\,000$ 000.
 
 ### Question 7
 Quel est l'ordre de grandeur du nombre 8,7 × 10⁵ ?

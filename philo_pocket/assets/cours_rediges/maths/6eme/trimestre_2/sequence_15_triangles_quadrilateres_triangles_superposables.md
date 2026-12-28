@@ -178,8 +178,8 @@ Pour construire le triangle ABC tel que **AB = 7 cm**, **AC = 5 cm** et **BC = 4
 | Quadrilatère | Propriétés des Côtés | Propriétés des Angles | Propriétés des Diagonales | Formule du Périmètre |
 | :--- | :--- | :--- | :--- | :---: |
 | **Le Rectangle** | Côtés opposés parallèles et de même longueur (L et l). | 4 angles droits (90°). | Ont la **même longueur** et se coupent en leur milieu. | **P = 2 × (L + l)** |
-| **Le Losange** | **4 côtés de même longueur** (c). Côtés opposés parallèles. | Angles opposés égaux deux à deux. | Sont **perpendiculaires (⊥)** et se coupent en leur milieu. | **P = 4 × c** |
-| **Le Carré** | **4 côtés de même longueur** (c). C'est à la fois un rectangle et un losange ! | 4 angles droits (90°). | Sont **perpendiculaires (⊥)**, ont la **même longueur** et se coupent en leur milieu. | **P = 4 × c** |
+| **Le Losange** | **4 côtés de même longueur** (c). Côtés opposés parallèles. | Angles opposés égaux deux à deux. | Sont **perpendiculaires ($\perp$)** et se coupent en leur milieu. | **P = 4 × c** |
+| **Le Carré** | **4 côtés de même longueur** (c). C'est à la fois un rectangle et un losange ! | 4 angles droits (90°). | Sont **perpendiculaires ($\perp$)**, ont la **même longueur** et se coupent en leur milieu. | **P = 4 × c** |
 | **Le Trapèze** | Possède **deux côtés opposés parallèles** (la grande base B et la petite base b). | Variables. | Se coupent en un point intérieur quelconque. | Somme des 4 côtés |
 
 > [!NOTE]
@@ -287,7 +287,7 @@ Schéma du terrain :
 2. **Étape 2 :** Calculer le périmètre individuel de la parcelle rectangulaire B seule.
 3. **Étape 3 :** On souhaite poser un grillage de protection tout autour du **périmètre extérieur global** du domaine complet (les deux parcelles réunies, sans grillage sur la séparation intérieure).
    * Calculer la longueur totale de grillage nécessaire (en mètres).
-4. **Étape 4 :** Le rouleau de grillage galvanisé de 25 mètres coûte **35 000 FCFA** au magasin de bricolage.
+4. **Étape 4 :** Le rouleau de grillage galvanisé de 25 mètres coûte **$35\,000$ FCFA** au magasin de bricolage.
    * Combien de rouleaux entiers de 25 mètres le club doit-il commander ?
    * Quel sera le coût total de cet achat de grillage ?
 
@@ -322,7 +322,7 @@ Schéma du terrain :
    - Longueur totale de grillage = 60 + 66 = **126 mètres**.  
    *(Autre méthode : 90 + 96 − 2 × 30 = 186 − 60 = 126 m).*
 4. * Nombre de rouleaux : 126 ÷ 25 = 5,04. Il faut donc acheter **6 rouleaux entiers** de 25 m.  
-   * Coût total : 6 × 35 000 = **210 000 FCFA**.
+   * Coût total : 6 × $35\,000$ = **$210\,000$ FCFA**.
 
 ---
 

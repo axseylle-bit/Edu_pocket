@@ -45,7 +45,7 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Ndjolé** (Moyen-Ogooué), un planteur possède une ferme située au point F, à l'écart de la Route Nationale 1 (représentée par une droite (d)).
 Il souhaite creuser une piste rectiligne pour relier sa ferme à la route afin d'évacuer ses régimes de bananes vers Libreville. 
-Le coût de terrassement étant de 50 000 FCFA par mètre linéaire de piste, le planteur veut impérativement que cette piste soit la plus courte possible.
+Le coût de terrassement étant de $50\,000$ FCFA par mètre linéaire de piste, le planteur veut impérativement que cette piste soit la plus courte possible.
 - Vers quel point de la route (d) doit-il diriger les engins de terrassement ?
 - Quelle propriété géométrique garantit que cette trajectoire sera la plus économique ?
 
@@ -63,7 +63,7 @@ Soit une droite (d) et un point A n'appartenant pas à (d).
 
 #### B. Théorème fondamental de la plus courte distance
 Pour tout point M de la droite (d) distinct du point H :
-- Le triangle AHM est un **triangle rectangle en H** (car (AH) ⊥ (d)).
+- Le triangle AHM est un **triangle rectangle en H** (car (AH) $\perp$ (d)).
 - Dans le triangle rectangle AHM, le côté opposé à l'angle droit est le segment **[AM]**, qui est l'**hypoténuse**.
 - Dans tout triangle rectangle, l'hypoténuse est le plus grand des trois côtés.
 - Par conséquent, on a toujours : **AH < AM**.
@@ -76,7 +76,7 @@ Pour tout point M de la droite (d) distinct du point H :
   Une droite (T) est dite **tangente au cercle (C) en un point A** si elle coupe le cercle en **un seul point de contact A**.
 - **Propriété caractéristique :**
   - La droite (T) est tangente au cercle (C) en A si et seulement si **(T) est perpendiculaire au rayon [OA] en A** :  
-    **(T) ⊥ (OA) en A**.
+    **(T) $\perp$ (OA) en A**.
   - La distance du centre O à la droite tangente (T) est exactement égale au rayon R du cercle : **d(O, (T)) = OA = R**.
   - Si un point M de (T) est distinct de A, alors OM > R : tous les autres points de la droite sont strictement extérieurs au cercle.
 
@@ -101,7 +101,7 @@ Pour tout point M de la droite (d) distinct du point H :
 ### 1. Définition et Écartement Constant
 Soient deux droites (d₁) et (d₂) strictement parallèles : (d₁) // (d₂).
 - Choisissons un point A quelconque sur la droite (d₁).
-- Soit H son projeté orthogonal sur la droite (d₂) : (AH) ⊥ (d₂).
+- Soit H son projeté orthogonal sur la droite (d₂) : (AH) $\perp$ (d₂).
 - Comme (d₁) // (d₂), la droite (AH) est également perpendiculaire à (d₁) en A.
 - Quel que soit le point choisi sur (d₁), la distance de ce point à la droite (d₂) est constante.
 - **Définition :** La **distance entre deux droites parallèles** (d₁) et (d₂) est la distance d'un point quelconque de l'une à l'autre droite.
@@ -172,7 +172,7 @@ La Société d'Exploitation du Transgabonais (SETRAG) entretient les voies ferr�
 **Exercice 1 :** (2,5 pts)
 1. a) On place un côté de l'angle droit de l'équerre le long de (d), on trace une perpendiculaire en un point H, puis on mesure 4 cm sur cette perpendiculaire pour placer P. (0,75 pt)  
    b) Par définition, PH = **4 cm** (c'est la distance du point P à la droite (d)). (0,5 pt)  
-   c) Comme (PH) ⊥ (d) et K appartient à (d), le triangle PHK est un **triangle rectangle en H**. (0,5 pt)  
+   c) Comme (PH) $\perp$ (d) et K appartient à (d), le triangle PHK est un **triangle rectangle en H**. (0,5 pt)  
    d) Dans le triangle rectangle PHK, [PK] est l'hypoténuse. Donc PK > PH, c'est-à-dire **PK > 4 cm**. (0,75 pt)
 
 **Exercice 2 :** (2,5 pts)
@@ -187,7 +187,7 @@ La Société d'Exploitation du Transgabonais (SETRAG) entretient les voies ferr�
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
-1. Le triangle ABC est rectangle en B, donc (AB) ⊥ (BC). Le projeté orthogonal de A sur (BC) est donc le point B. La distance de A à (BC) est la longueur **AB = 6 cm**. (0,75 pt)
+1. Le triangle ABC est rectangle en B, donc (AB) $\perp$ (BC). Le projeté orthogonal de A sur (BC) est donc le point B. La distance de A à (BC) est la longueur **AB = 6 cm**. (0,75 pt)
 2. De même, le projeté orthogonal de C sur (AB) est B. La distance de C à (AB) est la longueur **BC = 8 cm**. (0,75 pt)
 3. a) Dans le triangle ABH rectangle en H, [AB] est l'hypoténuse, donc BH < AB (BH < 6 cm). Dans le triangle CBH rectangle en H, [BC] est l'hypoténuse, donc BH < BC (BH < 8 cm). (0,5 pt)  
    b) Le segment [BH] représente la **distance du point B à la droite (AC)** (hauteur issue de B). (0,5 pt)
@@ -281,7 +281,7 @@ Dans un triangle EFG rectangle en F, quelle est la distance du point E à la dro
 - C) La longueur FG
 - D) La moitié de EG
 *Réponse correcte :* **A**  
-*Explication :* Le triangle étant rectangle en F, la perpendiculaire à (FG) passant par E est la droite (EF). La distance est donc la longueur du segment EF.
+*Explication :* Le triangle étant rectangle en F, la perpendiculaire à (FG) passant par E est la droite (EF). La distance est donc la longueur du segment $[EF]$.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

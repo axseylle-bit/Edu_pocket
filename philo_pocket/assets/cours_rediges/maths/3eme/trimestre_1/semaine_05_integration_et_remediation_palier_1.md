@@ -103,8 +103,8 @@ Deux câbles de haubanage ont des longueurs respectives :
 
 | Domaine | Erreur typique observée | Cause de l'erreur | Règle de remédiation immédiate |
 | :--- | :--- | :--- | :--- |
-| **Calcul littéral** | Écrire (a + b)² = a² + b² | Oubli systématique du double produit 2ab | Toujours écrire : (a + b)² = a² + **2ab** + b² avec des parenthèses de contrôle. |
-| **Calcul littéral** | Signe moins devant parenthèses : -(x - 3)² = -x² - 6x + 9 | Erreur de distribution du signe moins | Développer d'abord l'intérieur entre crochets : -[x² - 6x + 9] = **-x² + 6x - 9**. |
+| **Calcul littéral** | Écrire (a + b)² = $a^{2}$ + $b^{2}$ | Oubli systématique du double produit 2ab | Toujours écrire : (a + b)² = $a^{2}$ + **2ab** + $b^{2}$ avec des parenthèses de contrôle. |
+| **Calcul littéral** | Signe moins devant parenthèses : -(x - 3)² = -$x^{2}$ - 6x + 9 | Erreur de distribution du signe moins | Développer d'abord l'intérieur entre crochets : -[$x^{2}$ - 6x + 9] = **-$x^{2}$ + 6x - 9**. |
 | **Radicaux** | Écrire $\sqrt{a + b}$ = $\sqrt{a}$ + $\sqrt{b}$ | Confusion avec la multiplication | Seules les règles sur le produit et quotient sont valables : $\sqrt{a×b}$ = $\sqrt{a}$ × $\sqrt{b}$. |
 | **Trigonométrie** | Inversion cosinus et sinus | Mauvaise mémorisation des côtés adjacent/opposé | Se repérer à l'angle droit et mémoriser l'acronyme **CAH - SOH - TOA**. |
 | **Angles cercle** | Confondre angle au centre et angle inscrit | Non-identification du sommet (centre O ou point du cercle) | Si sommet = centre O => angle au centre. Si sommet sur le cercle => angle inscrit (moitié de l'angle au centre). |
@@ -119,7 +119,7 @@ Deux câbles de haubanage ont des longueurs respectives :
    - B = (3 + 2$\sqrt{5}$)² - (3 - 2$\sqrt{5}$)²
 2. Factoriser complètement :
    - F1(x) = (5x - 1)² - 64
-   - F2(x) = 25x² - 30x + 9
+   - F2(x) = $25x^{2}$ - 30x + 9
 
 #### Atelier 2 : Consolidation de la géométrie du triangle rectangle et du cercle
 1. Soit un triangle MNP rectangle en N avec MN = 9 cm et MP = 15 cm.
@@ -139,7 +139,7 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
 2. Pour sécuriser l'installation contre le vent, un système d'ancrage en acier nécessite des tiges de longueurs :
    T = 4$\sqrt{12}$ - $\sqrt{27}$ + $\sqrt{300}$.
    Exprimer T sous la forme k$\sqrt{3}$ où k est un entier relatif.
-3. La tension maximale admissible de l'ancrage est donnée par P(x) = 16x² - 81.
+3. La tension maximale admissible de l'ancrage est donnée par P(x) = $16x^{2}$ - 81.
    a. Factoriser P(x).
    b. Pour quelle valeur de x la tension P(x) est-elle nulle ?
 4. La répartition des 80 espèces d'oiseaux recensées est la suivante :
@@ -172,7 +172,7 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
 
 ### Volet B : Géométrie et calcul littéral
 1. Le triangle ABC est rectangle en B. D'après le théorème de Pythagore :
-   AC² = AB² + BC² = 12² + 5² = 144 + 25 = 169.
+   $AC^{2}$ = $AB^{2}$ + $BC^{2}$ = $12^{2}$ + $5^{2}$ = 144 + 25 = 169.
    Donc AC = $\sqrt{169}$ = **13 m**.
 2. Rapports trigonométriques :
    - cos($\widehat{BAC}$) = $\dfrac{AB}{AC}$ = $\dfrac{12}{13}$ ≈ 0,923.
@@ -180,7 +180,7 @@ Une passerelle d'observation suspendue relie deux tours A et B ancrées sur une 
    - Mesure de l'angle : $\widehat{BAC}$ = arcsin($\dfrac{5}{13}$) ≈ **23°**.
 3. Étude algébrique de S(x) :
    a. Développement :  
-      S(x) = (9x² + 24x + 16) - (x² - 4x + 4) = 9x² + 24x + 16 - x² + 4x - 4 = **8x² + 28x + 12**.
+      S(x) = ($9x^{2}$ + 24x + 16) - ($x^{2}$ - 4x + 4) = $9x^{2}$ + 24x + 16 - $x^{2}$ + 4x - 4 = **$8x^{2}$ + 28x + 12**.
    b. Factorisation :  
       S(x) = [(3x + 4) - (x - 2)][(3x + 4) + (x - 2)] = (3x + 4 - x + 2)(3x + 4 + x - 2) = **(2x + 6)(4x + 2)** = 4(x + 3)(2x + 1).
    c. Pour x = 2 :  
@@ -223,7 +223,7 @@ B. (4x - 28)(4x + 22)
 C. (4x - 8)²  
 D. (4x + 2)²  
 *Réponse correcte :* A  
-*Explication :* (4x - 3)² - 5² = [(4x - 3) - 5][(4x - 3) + 5] = (4x - 8)(4x + 2).
+*Explication :* (4x - 3)² - $5^{2}$ = [(4x - 3) - 5][(4x - 3) + 5] = (4x - 8)(4x + 2).
 
 **Question 2 :** Dans un triangle rectangle, si l'hypoténuse vaut 10 cm et le côté adjacent à un angle aigu α vaut 6 cm, que vaut cos(α) ?  
 A. 0,8  
@@ -267,19 +267,19 @@ D. 50
 
 **Question 7 :** Quelle relation trigonométrique est toujours vérifiée pour tout angle aigu α ?  
 A. cos(α) + sin(α) = 1  
-B. cos²(α) + sin²(α) = 1  
+B. $\cos^{2}$(α) + $\sin^{2}$(α) = 1  
 C. tan(α) = cos(α) / sin(α)  
 D. cos(α) > 1  
 *Réponse correcte :* B  
-*Explication :* D'après le théorème fondamental de la trigonométrie, cos²(α) + sin²(α) = 1.
+*Explication :* D'après le théorème fondamental de la trigonométrie, $\cos^{2}$(α) + $\sin^{2}$(α) = 1.
 
 **Question 8 :** Si on développe -(2x - 5)², quel résultat obtient-on ?  
-A. -4x² + 25  
-B. -4x² - 20x - 25  
-C. -4x² + 20x - 25  
-D. 4x² - 20x + 25  
+A. -$4x^{2}$ + 25  
+B. -$4x^{2}$ - 20x - 25  
+C. -$4x^{2}$ + 20x - 25  
+D. $4x^{2}$ - 20x + 25  
 *Réponse correcte :* C  
-*Explication :* -(2x - 5)² = -(4x² - 20x + 25) = -4x² + 20x - 25.
+*Explication :* -(2x - 5)² = -($4x^{2}$ - 20x + 25) = -$4x^{2}$ + 20x - 25.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

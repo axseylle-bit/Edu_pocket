@@ -72,7 +72,7 @@
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
-| **1. Motivation / Situation de départ** *(15 min)* | • Pose un cas de commerce au marché de Franceville : « Un commerçant a 10 000 FCFA dans sa caisse (+10 000). Il doit payer une facture de 6 000 FCFA (-6 000). Que lui reste-t-il ? Que se passerait-il si sa facture était de 15 000 FCFA ? » | • Répondent :<br>  - Cas 1 : 10 000 - 6 000 = +4 000 FCFA (il lui reste de l'argent).<br>  - Cas 2 : Il donne ses 10 000 FCFA mais doit encore 5 000 FCFA : son solde est de -5 000 FCFA ! | **Problématique 2 :**<br>Comment additionner deux nombres de signes différents ? Qui gagne entre le positif et le négatif ? Comment calculer rapidement une longue chaîne d'additions ? |
+| **1. Motivation / Situation de départ** *(15 min)* | • Pose un cas de commerce au marché de Franceville : « Un commerçant a $10\,000$ FCFA dans sa caisse (+$10\,000$). Il doit payer une facture de $6\,000$ FCFA (-$6\,000$). Que lui reste-t-il ? Que se passerait-il si sa facture était de $15\,000$ FCFA ? » | • Répondent :<br>  - Cas 1 : $10\,000$ - $6\,000$ = +$4\,000$ FCFA (il lui reste de l'argent).<br>  - Cas 2 : Il donne ses $10\,000$ FCFA mais doit encore $5\,000$ FCFA : son solde est de -$5\,000$ FCFA ! | **Problématique 2 :**<br>Comment additionner deux nombres de signes différents ? Qui gagne entre le positif et le négatif ? Comment calculer rapidement une longue chaîne d'additions ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait observer les distances à zéro :<br>  - Dans (+10) + (-6) : 10 > 6. Le positif est plus fort : résultat positif (+4).<br>  - Dans (+10) + (-15) : 15 > 10. Le négatif est plus fort : résultat négatif (-5).<br>• Fait calculer la somme : S = (+7) + (-12) + (+8) + (-3) + (+12) + (-5).<br>• Invite à observer les termes opposés (-12 et +12). | • Découvrent la règle des signes contraires : **le résultat prend le signe de la plus grande distance à zéro**, et on fait la soustraction des distances !<br>• Pour la somme S :<br>  - Remarquent que (-12) + (+12) = 0 (on les barre !).<br>  - Regroupent les positifs : +7 + 8 = +15.<br>  - Regroupent les négatifs : -3 + -5 = -8.<br>  - Somme finale : (+15) + (-8) = +7 ! | **Découverte fondamentale 2 :**<br>• **Signes contraires :**<br>  1. Signe du plus fort (plus grande distance à zéro).<br>  2. Différence (soustraction) des distances.<br>• **Astuce des sommes multiples :**<br>  1. Éliminer les opposés.<br>  2. Regrouper les positifs d'un côté et les négatifs de l'autre. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Formalise la règle des signes contraires.<br>• Présente la méthode experte de calcul des sommes de plusieurs nombres.<br>• Introduit l'écriture simplifiée sans parenthèses : (+7) + (-4) s'écrit simplement **7 - 4 = 3** ; (-8) + (+5) s'écrit **-8 + 5 = -3**. | • Recopient le cours, les règles encadrées et les exemples détaillés avec flèches de couleur.<br>• Notent la technique d'écriture simplifiée. | **Trace écrite Séance 2 :**<br>• Règle des signes contraires.<br>• Méthode de calcul des sommes multiples.<br>• Écritures simplifiées. |
 | **4. Évaluation Formative 2** *(25 min)* | • Trois calculs sur feuille :<br>  1. (+15) + (-9)<br>  2. (-20) + (+8)<br>  3. A = (+6) + (-14) + (+10) + (-6) + (+4) | • Calculent :<br>  1. +6 (car 15 > 9 et 15 - 9 = 6).<br>  2. -12 (car 20 > 8 et 20 - 8 = 12).<br>  3. Les termes +6 et -6 s'annulent. Reste (+10 + 4) + (-14) = 14 - 14 = 0 ! | **Validation & Remédiation :**<br>Faire verbaliser : "qui a la plus grande distance à zéro ?". |
@@ -224,7 +224,7 @@ Au niveau 6ème et pour la suite du collège, on allège les écritures en suppr
    Pense toujours en termes d'argent dans ta poche :  
    - Les positifs (+), c'est ce que tu **gagnes** ou ce que tu as dans la poche.  
    - Les négatifs (-), c'est ce que tu **dépenses** ou ce que tu dois au boutiquier.  
-   *Si tu as 2 000 FCFA (+2 000) et que tu achètes pour 3 500 FCFA (-3 500), tu as une dette de 1 500 FCFA : (+2 000) + (-3 500) = **-1 500 FCFA** !*
+   *Si tu as $2\,000$ FCFA (+$2\,000$) et que tu achètes pour $3\,500$ FCFA (-$3\,500$), tu as une dette de $1\,500$ FCFA : (+$2\,000$) + (-$3\,500$) = **-$1\,500$ FCFA** !*
 2. **La loi du plus fort :**  
    Dans l'addition de signes contraires, le résultat porte TOUJOURS le signe du "champion" (celui qui a le plus gros chiffre en valeur absolue). Si les négatifs sont plus gros, la réponse est négative !
 3. **Chasse aux opposés : le raccourci magique :**  
@@ -287,15 +287,15 @@ Monsieur Nguema tient une quincaillerie de proximité au carrefour du marché Nk
 * Chaque rentrée d'argent (vente de marchandises, remboursement d'un client) est notée avec un **signe positif (+)**.
 * Chaque sortie d'argent (achat de stock, transport, facture SEEG, avance sur salaire d'un apprenti) est notée avec un **signe négatif (-)**.
 
-Au début de la semaine (lundi matin à l'ouverture), le solde initial de la caisse de Monsieur Nguema est de **+120 000 FCFA**.
+Au début de la semaine (lundi matin à l'ouverture), le solde initial de la caisse de Monsieur Nguema est de **+$120\,000$ FCFA**.
 
 Voici le relevé exact de toutes les opérations de la semaine du lundi au samedi :
-* **Lundi :** Vente d'outillage : **+85 000 FCFA** ; Paiement de la facture d'électricité SEEG : **-45 000 FCFA**.
-* **Mardi :** Achat de peinture auprès d'un grossiste d'Oloumi : **-130 000 FCFA** ; Vente de pinceaux et rouleaux : **+30 000 FCFA**.
-* **Mercredi :** Règlement en espèces d'un client fidèle : **+90 000 FCFA** ; Achat de carburant pour la camionnette : **-25 000 FCFA**.
-* **Jeudi :** Réparation urgente de la toiture de la boutique : **-60 000 FCFA** ; Vente de serrures et cadenas : **+75 000 FCFA**.
-* **Vendredi :** Commande de ciment : **-150 000 FCFA** ; Vente de brouettes et pelles : **+130 000 FCFA**.
-* **Samedi :** Vente exceptionnelle de fin de semaine : **+110 000 FCFA** ; Avance sur salaire de l'apprenti : **-30 000 FCFA**.
+* **Lundi :** Vente d'outillage : **+$85\,000$ FCFA** ; Paiement de la facture d'électricité SEEG : **-$45\,000$ FCFA**.
+* **Mardi :** Achat de peinture auprès d'un grossiste d'Oloumi : **-$130\,000$ FCFA** ; Vente de pinceaux et rouleaux : **+$30\,000$ FCFA**.
+* **Mercredi :** Règlement en espèces d'un client fidèle : **+$90\,000$ FCFA** ; Achat de carburant pour la camionnette : **-$25\,000$ FCFA**.
+* **Jeudi :** Réparation urgente de la toiture de la boutique : **-$60\,000$ FCFA** ; Vente de serrures et cadenas : **+$75\,000$ FCFA**.
+* **Vendredi :** Commande de ciment : **-$150\,000$ FCFA** ; Vente de brouettes et pelles : **+$130\,000$ FCFA**.
+* **Samedi :** Vente exceptionnelle de fin de semaine : **+$110\,000$ FCFA** ; Avance sur salaire de l'apprenti : **-$30\,000$ FCFA**.
 
 **Consignes pour l'élève de 6ème :**
 1. **Bilan journalier :**
@@ -306,8 +306,8 @@ Voici le relevé exact de toutes les opérations de la semaine du lundi au samed
    * Regrouper la totalité des recettes positives (+), puis la totalité des dépenses négatives (-).
    * Calculer le résultat financier net global généré par l'activité de la semaine.
 3. **Solde final de la caisse le samedi soir :**
-   * En ajoutant ce résultat net au solde initial du lundi matin (+120 000 FCFA), déterminer le montant exact présent dans la caisse de Monsieur Nguema le samedi soir à la fermeture.
-   * Monsieur Nguema doit verser 150 000 FCFA à sa tontine familiale le dimanche matin. Aura-t-il suffisamment d'argent en caisse pour honorer son engagement sans s'endetter ? Quel montant lui restera-t-il après le paiement de sa tontine ?
+   * En ajoutant ce résultat net au solde initial du lundi matin (+$120\,000$ FCFA), déterminer le montant exact présent dans la caisse de Monsieur Nguema le samedi soir à la fermeture.
+   * Monsieur Nguema doit verser $150\,000$ FCFA à sa tontine familiale le dimanche matin. Aura-t-il suffisamment d'argent en caisse pour honorer son engagement sans s'endetter ? Quel montant lui restera-t-il après le paiement de sa tontine ?
 
 ---
 
@@ -344,26 +344,26 @@ Voici le relevé exact de toutes les opérations de la semaine du lundi au samed
 
 ### Corrigé Niveau 3 (Situation Marché Nkembo)
 1. **Bilan journalier :**
-   * Lundi : (+85 000) + (-45 000) = **+40 000 FCFA** (Bénéfice).
-   * Mardi : (+30 000) + (-130 000) = **-100 000 FCFA** (Déficit).
-   * Mercredi : (+90 000) + (-25 000) = **+65 000 FCFA** (Bénéfice).
-   * Jeudi : (+75 000) + (-60 000) = **+15 000 FCFA** (Bénéfice).
-   * Vendredi : (+130 000) + (-150 000) = **-20 000 FCFA** (Déficit).
-   * Samedi : (+110 000) + (-30 000) = **+80 000 FCFA** (Bénéfice).
+   * Lundi : (+$85\,000$) + (-$45\,000$) = **+$40\,000$ FCFA** (Bénéfice).
+   * Mardi : (+$30\,000$) + (-$130\,000$) = **-$100\,000$ FCFA** (Déficit).
+   * Mercredi : (+$90\,000$) + (-$25\,000$) = **+$65\,000$ FCFA** (Bénéfice).
+   * Jeudi : (+$75\,000$) + (-$60\,000$) = **+$15\,000$ FCFA** (Bénéfice).
+   * Vendredi : (+$130\,000$) + (-$150\,000$) = **-$20\,000$ FCFA** (Déficit).
+   * Samedi : (+$110\,000$) + (-$30\,000$) = **+$80\,000$ FCFA** (Bénéfice).
 2. **Bilan global de la semaine :**
    * Total des recettes (+) :  
-     85 000 + 30 000 + 90 000 + 75 000 + 130 000 + 110 000 = **+520 000 FCFA**.
+     $85\,000$ + $30\,000$ + $90\,000$ + $75\,000$ + $130\,000$ + $110\,000$ = **+$520\,000$ FCFA**.
    * Total des dépenses (-) :  
-     -45 000 - 130 000 - 25 000 - 60 000 - 150 000 - 30 000 = **-440 000 FCFA**.
+     -$45\,000$ - $130\,000$ - $25\,000$ - $60\,000$ - $150\,000$ - $30\,000$ = **-$440\,000$ FCFA**.
    * Résultat financier net de la semaine :  
-     (+520 000) + (-440 000) = **+80 000 FCFA** (Bénéfice net global de la semaine).
+     (+$520\,000$) + (-$440\,000$) = **+$80\,000$ FCFA** (Bénéfice net global de la semaine).
 3. **Solde final et tontine :**
    * Solde en caisse le samedi soir :  
-     Solde initial + Résultat de la semaine = (+120 000) + (+80 000) = **+200 000 FCFA**.
-   * Paiement de la tontine (150 000 FCFA) :  
-     Comme 200 000 FCFA > 150 000 FCFA, Monsieur Nguema a largement assez d'argent liquide pour payer sa tontine sans s'endetter.
+     Solde initial + Résultat de la semaine = (+$120\,000$) + (+$80\,000$) = **+$200\,000$ FCFA**.
+   * Paiement de la tontine ($150\,000$ FCFA) :  
+     Comme $200\,000$ FCFA > $150\,000$ FCFA, Monsieur Nguema a largement assez d'argent liquide pour payer sa tontine sans s'endetter.
    * Reste en caisse après la tontine :  
-     200 000 - 150 000 = **50 000 FCFA**.
+     $200\,000$ - $150\,000$ = **$50\,000$ FCFA**.
 
 ---
 

@@ -149,7 +149,7 @@ Parmi les figures suivantes, indiquer celles qui possèdent un centre de symétr
 5. Un triangle équilatéral de côté 5 cm.
 
 #### Exercice 2
-1. Tracer un parallélogramme KLMN tel que KL = 6 cm, LM = 4 cm et l'angle K-L-M = 60°.
+1. Tracer un parallélogramme KLMN tel que KL = 6 cm, LM = 4 cm et l'angle $\widehat{K}$-L-M = 60°.
 2. Tracer les diagonales [KM] et [LN]. Noter O leur point d'intersection.
 3. Quel est le symétrique du point K par rapport à O ? Du point L ?
 4. Expliquer pourquoi O est le centre de symétrie de ce parallélogramme.

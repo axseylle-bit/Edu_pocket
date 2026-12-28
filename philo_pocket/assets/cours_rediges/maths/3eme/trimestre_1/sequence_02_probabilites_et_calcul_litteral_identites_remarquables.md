@@ -19,9 +19,9 @@
 1. **Comprendre et utiliser le vocabulaire des probabilités** : expérience aléatoire, issue, événement élémentaire, univers Ω, événement certain (probabilité 1), événement impossible (probabilité 0).
 2. **Calculer la probabilité d'un événement dans une situation d'équiprobabilité** : P(A) = nombre d'issues favorables / nombre total d'issues possibles.
 3. **Maîtriser et développer les trois identités remarquables fondamentales** :
-   - Carré d'une somme : **(a + b)² = a² + 2ab + b²**
-   - Carré d'une différence : **(a - b)² = a² - 2ab + b²**
-   - Produit de la somme par la différence : **(a - b)(a + b) = a² - b²**
+   - Carré d'une somme : **(a + b)² = $a^{2}$ + 2ab + $b^{2}$**
+   - Carré d'une différence : **(a - b)² = $a^{2}$ - 2ab + $b^{2}$**
+   - Produit de la somme par la différence : **(a - b)(a + b) = $a^{2}$ - $b^{2}$**
 4. **Réduire et ordonner une expression littérale développée** selon les puissances décroissantes de l'inconnue x.
 5. **Résoudre des problèmes de tirages au sort et d'optimisation d'aires** en contexte gabonais (loterie de la fête patronale à Lambaréné, agrandissement d'une parcelle maraîchère carrée à Ntoum).
 
@@ -105,45 +105,45 @@ Lorsque toutes les issues ont exactement la **même chance de se produire** (on 
 
 #### A. Identité Remarquable n°1 : Le Carré d'une Somme
 Pour tous nombres réels a et b :  
-**(a + b)² = a² + 2ab + b²**
+**(a + b)² = $a^{2}$ + 2ab + $b^{2}$**
 
 *Démonstration algébrique :*  
-(a + b)² = (a + b)(a + b) = a × a + a × b + b × a + b × b = a² + ab + ab + b² = **a² + 2ab + b²**.  
+(a + b)² = (a + b)(a + b) = a × a + a × b + b × a + b × b = $a^{2}$ + ab + ab + $b^{2}$ = **$a^{2}$ + 2ab + $b^{2}$**.  
 Le terme **2ab** est appelé le **double produit**.
 
 *Exemples types de développement :*
-1. (x + 5)² = x² + 2 × x × 5 + 5² = **x² + 10x + 25**.
-2. (3x + 4)² = (3x)² + 2 × (3x) × 4 + 4² = **9x² + 24x + 16**.  
-   *(Attention : (3x)² = 3² × x² = 9x² et non pas 3x² !)*
+1. (x + 5)² = $x^{2}$ + 2 × x × 5 + $5^{2}$ = **$x^{2}$ + 10x + 25**.
+2. (3x + 4)² = (3x)² + 2 × (3x) × 4 + $4^{2}$ = **$9x^{2}$ + 24x + 16**.  
+   *(Attention : (3x)² = $3^{2}$ × $x^{2}$ = $9x^{2}$ et non pas $3x^{2}$ !)*
 
 #### B. Identité Remarquable n°2 : Le Carré d'une Différence
 Pour tous nombres réels a et b :  
-**(a - b)² = a² - 2ab + b²**
+**(a - b)² = $a^{2}$ - 2ab + $b^{2}$**
 
 *Démonstration algébrique :*  
-(a - b)² = (a - b)(a - b) = a × a - a × b - b × a + (-b) × (-b) = a² - ab - ab + b² = **a² - 2ab + b²**.
+(a - b)² = (a - b)(a - b) = a × a - a × b - b × a + (-b) × (-b) = $a^{2}$ - ab - ab + $b^{2}$ = **$a^{2}$ - 2ab + $b^{2}$**.
 
 *Exemples types de développement :*
-1. (x - 7)² = x² - 2 × x × 7 + 7² = **x² - 14x + 49**.
-2. (2x - 3)² = (2x)² - 2 × (2x) × 3 + 3² = **4x² - 12x + 9**.
-3. (5x - 1)² = (5x)² - 2 × (5x) × 1 + 1² = **25x² - 10x + 1**.
+1. (x - 7)² = $x^{2}$ - 2 × x × 7 + $7^{2}$ = **$x^{2}$ - 14x + 49**.
+2. (2x - 3)² = (2x)² - 2 × (2x) × 3 + $3^{2}$ = **$4x^{2}$ - 12x + 9**.
+3. (5x - 1)² = (5x)² - 2 × (5x) × 1 + $1^{2}$ = **$25x^{2}$ - 10x + 1**.
 
 #### C. Identité Remarquable n°3 : Produit d'une Somme par une Différence
 Pour tous nombres réels a et b :  
-**(a - b)(a + b) = a² - b²**
+**(a - b)(a + b) = $a^{2}$ - $b^{2}$**
 
 *Démonstration algébrique :*  
-(a - b)(a + b) = a² + ab - ba - b² = **a² - b²** (les termes opposés +ab et -ba s'annulent !).
+(a - b)(a + b) = $a^{2}$ + ab - ba - $b^{2}$ = **$a^{2}$ - $b^{2}$** (les termes opposés +ab et -ba s'annulent !).
 
 *Exemples types de développement :*
-1. (x - 6)(x + 6) = x² - 6² = **x² - 36**.
-2. (4x - 5)(4x + 5) = (4x)² - 5² = **16x² - 25**.
-3. (7 + 2x)(7 - 2x) = 7² - (2x)² = **49 - 4x²**.
+1. (x - 6)(x + 6) = $x^{2}$ - $6^{2}$ = **$x^{2}$ - 36**.
+2. (4x - 5)(4x + 5) = (4x)² - $5^{2}$ = **$16x^{2}$ - 25**.
+3. (7 + 2x)(7 - 2x) = $7^{2}$ - (2x)² = **49 - $4x^{2}$**.
 
 #### D. Application au calcul mental rapide
-- 101² = (100 + 1)² = 100² + 2 × 100 × 1 + 1² = 10 000 + 200 + 1 = **10 201**.
-- 99² = (100 - 1)² = 100² - 2 × 100 × 1 + 1² = 10 000 - 200 + 1 = **9 801**.
-- 52 × 48 = (50 + 2)(50 - 2) = 50² - 2² = 2 500 - 4 = **2 496**.
+- $101^{2}$ = (100 + 1)² = $100^{2}$ + 2 × 100 × 1 + $1^{2}$ = $10\,000$ + 200 + 1 = **$10\,201$**.
+- $99^{2}$ = (100 - 1)² = $100^{2}$ - 2 × 100 × 1 + $1^{2}$ = $10\,000$ - 200 + 1 = **$9\,801$**.
+- 52 × 48 = (50 + 2)(50 - 2) = $50^{2}$ - $2^{2}$ = $2\,500$ - 4 = **$2\,496$**.
 
 ---
 
@@ -169,8 +169,8 @@ Pour tous nombres réels a et b :
    e) E = (3x - 5)²  
    f) F = (5x - 2)(5x + 2)  
 3. Calculer astucieusement sans calculatrice :  
-   a) 102²  
-   b) 98²  
+   a) $102^{2}$  
+   b) $98^{2}$  
    c) 31 × 29  
 
 ### Niveau 2 : Entraînement & Consolidation (synthèse)
@@ -195,8 +195,8 @@ a) Exprimer l'aire initiale A₁ du champ en fonction de x.
 b) Exprimer l'aire finale A₂ du champ agrandi en fonction de x. Développer et réduire cette expression.  
 c) En déduire l'augmentation d'aire S = A₂ - A₁ gagnée par le planteur en fonction de x.  
 d) Si le champ initial avait un côté x = 30 mètres, quelle est l'aire supplémentaire gagnée ?  
-e) Pour fêter l'agrandissement, le planteur organise un tirage au sort parmi ses 25 ouvriers agricoles : 1 ouvrier gagne une prime de 50 000 FCFA, 4 ouvriers gagnent une prime de 20 000 FCFA, et les autres reçoivent un pagne souvenir.  
-   Quelle est la probabilité qu'un ouvrier pris au hasard gagne une prime d'au moins 20 000 FCFA ?
+e) Pour fêter l'agrandissement, le planteur organise un tirage au sort parmi ses 25 ouvriers agricoles : 1 ouvrier gagne une prime de $50\,000$ FCFA, 4 ouvriers gagnent une prime de $20\,000$ FCFA, et les autres reçoivent un pagne souvenir.  
+   Quelle est la probabilité qu'un ouvrier pris au hasard gagne une prime d'au moins $20\,000$ FCFA ?
 
 ---
 
@@ -211,22 +211,22 @@ c) Strictement supérieur à 4 = {5 ; 6} => P(C) = $\dfrac{2}{6}$ = **$\dfrac{1}
 d) Inférieur ou égal à 6 = événement certain => P(D) = $\dfrac{6}{6}$ = **1** (1 pt)
 
 ### Exercice 2 (3 points)
-a) A = x² + 12x + 36 (0,5 pt)  
-b) B = x² - 16x + 64 (0,5 pt)  
-c) C = x² - 81 (0,5 pt)  
-d) D = 4x² + 12x + 9 (0,5 pt)  
-e) E = 9x² - 30x + 25 (0,5 pt)  
-f) F = 25x² - 4 (0,5 pt)
+a) A = $x^{2}$ + 12x + 36 (0,5 pt)  
+b) B = $x^{2}$ - 16x + 64 (0,5 pt)  
+c) C = $x^{2}$ - 81 (0,5 pt)  
+d) D = $4x^{2}$ + 12x + 9 (0,5 pt)  
+e) E = $9x^{2}$ - 30x + 25 (0,5 pt)  
+f) F = $25x^{2}$ - 4 (0,5 pt)
 
 ### Exercice 3 (3 points)
-a) 102² = (100 + 2)² = 10 000 + 400 + 4 = **10 404** (1 pt)  
-b) 98² = (100 - 2)² = 10 000 - 400 + 4 = **9 604** (1 pt)  
-c) 31 × 29 = (30 + 1)(30 - 1) = 30² - 1² = 900 - 1 = **899** (1 pt)
+a) $102^{2}$ = (100 + 2)² = $10\,000$ + 400 + 4 = **$10\,404$** (1 pt)  
+b) $98^{2}$ = (100 - 2)² = $10\,000$ - 400 + 4 = **$9\,604$** (1 pt)  
+c) 31 × 29 = (30 + 1)(30 - 1) = $30^{2}$ - $1^{2}$ = 900 - 1 = **899** (1 pt)
 
 ### Exercice 4 (4 points)
-a) G = (4x² + 4x + 1) + (9x² - 12x + 4) = **13x² - 8x + 5** (1,5 pt)  
-b) H = (16x² - 24x + 9) - (4x² - 25) = 16x² - 24x + 9 - 4x² + 25 = **12x² - 24x + 34** (1,5 pt)  
-c) I = 2(9x² - 24x + 16) - 3(x² + 4x + 4) = 18x² - 48x + 32 - 3x² - 12x - 12 = **15x² - 60x + 20** (1 pt)
+a) G = ($4x^{2}$ + 4x + 1) + ($9x^{2}$ - 12x + 4) = **$13x^{2}$ - 8x + 5** (1,5 pt)  
+b) H = ($16x^{2}$ - 24x + 9) - ($4x^{2}$ - 25) = $16x^{2}$ - 24x + 9 - $4x^{2}$ + 25 = **$12x^{2}$ - 24x + 34** (1,5 pt)  
+c) I = 2($9x^{2}$ - 24x + 16) - 3($x^{2}$ + 4x + 4) = $18x^{2}$ - 48x + 32 - $3x^{2}$ - 12x - 12 = **$15x^{2}$ - 60x + 20** (1 pt)
 
 ### Exercice 5 (2 points)
 a) Total N = 15 + 10 + 5 = **30 billes**. (0,5 pt)  
@@ -234,11 +234,11 @@ b) P(Rouge) = $\dfrac{15}{30}$ = **$\dfrac{1}{2}$ = 0,5**. (0,75 pt)
 c) Billes non jaunes = 15 + 10 = 25 billes => P(Non jaune) = $\dfrac{25}{30}$ = **$\dfrac{5}{6}$**. (0,75 pt)
 
 ### Exercice 6 (4 points)
-a) Aire initiale : A₁ = **x² m²**. (0,5 pt)  
-b) Aire finale : A₂ = (x + 4)² = **x² + 8x + 16 m²**. (1 pt)  
-c) Augmentation d'aire : S = A₂ - A₁ = (x² + 8x + 16) - x² = **8x + 16 m²**. (1 pt)  
+a) Aire initiale : A₁ = **$x^{2}$ m²**. (0,5 pt)  
+b) Aire finale : A₂ = (x + 4)² = **$x^{2}$ + 8x + 16 m²**. (1 pt)  
+c) Augmentation d'aire : S = A₂ - A₁ = ($x^{2}$ + 8x + 16) - $x^{2}$ = **8x + 16 m²**. (1 pt)  
 d) Pour x = 30 m : S = 8 × 30 + 16 = 240 + 16 = **256 m²**. (0,75 pt)  
-e) Ouvriers gagnant ≥ 20 000 FCFA : 1 + 4 = 5 ouvriers sur 25.  
+e) Ouvriers gagnant ≥ $20\,000$ FCFA : 1 + 4 = 5 ouvriers sur 25.  
    P = $\dfrac{5}{25}$ = **$\dfrac{1}{5}$ = 0,20 (soit 20 %)**. (0,75 pt)
 
 ---
@@ -251,28 +251,28 @@ e) Ouvriers gagnant ≥ 20 000 FCFA : 1 + 4 = 5 ouvriers sur 25.
 ### ❓ Mini-Quiz interactif PhiloPocket (8 QCM)
 
 **Question 1 :** Quel est le développement correct de l'expression (2x + 5)² ?  
-A. 4x² + 25  
-B. 4x² + 10x + 25  
-C. 4x² + 20x + 25  
-D. 2x² + 20x + 25  
+A. $4x^{2}$ + 25  
+B. $4x^{2}$ + 10x + 25  
+C. $4x^{2}$ + 20x + 25  
+D. $2x^{2}$ + 20x + 25  
 *Réponse correcte :* C  
-*Explication :* (a+b)² = a² + 2ab + b² => (2x)² + 2 × (2x) × 5 + 5² = 4x² + 20x + 25.
+*Explication :* (a+b)² = $a^{2}$ + 2ab + $b^{2}$ => (2x)² + 2 × (2x) × 5 + $5^{2}$ = $4x^{2}$ + 20x + 25.
 
 **Question 2 :** Quel est le résultat développé de (3x - 4)² ?  
-A. 9x² - 16  
-B. 9x² - 24x + 16  
-C. 9x² - 12x + 16  
-D. 9x² + 24x - 16  
+A. $9x^{2}$ - 16  
+B. $9x^{2}$ - 24x + 16  
+C. $9x^{2}$ - 12x + 16  
+D. $9x^{2}$ + 24x - 16  
 *Réponse correcte :* B  
-*Explication :* (a-b)² = a² - 2ab + b² => (3x)² - 2 × (3x) × 4 + 4² = 9x² - 24x + 16.
+*Explication :* (a-b)² = $a^{2}$ - 2ab + $b^{2}$ => (3x)² - 2 × (3x) × 4 + $4^{2}$ = $9x^{2}$ - 24x + 16.
 
 **Question 3 :** Quelle expression est égale à (7x - 3)(7x + 3) ?  
-A. 49x² - 9  
-B. 49x² + 9  
-C. 49x² - 42x - 9  
-D. 14x² - 9  
+A. $49x^{2}$ - 9  
+B. $49x^{2}$ + 9  
+C. $49x^{2}$ - 42x - 9  
+D. $14x^{2}$ - 9  
 *Réponse correcte :* A  
-*Explication :* (a-b)(a+b) = a² - b² => (7x)² - 3² = 49x² - 9.
+*Explication :* (a-b)(a+b) = $a^{2}$ - $b^{2}$ => (7x)² - $3^{2}$ = $49x^{2}$ - 9.
 
 **Question 4 :** Dans une expérience aléatoire où toutes les issues sont équiprobables, comment calcule-t-on la probabilité d'un événement A ?  
 A. P(A) = Total des issues / Issues favorables  
@@ -299,20 +299,20 @@ D. 100
 *Explication :* Un événement certain se réalise toujours, sa probabilité vaut exactement 1 (ou 100 %).
 
 **Question 7 :** Quelle est la valeur du calcul mental 51 × 49 en utilisant l'identité remarquable (a+b)(a-b) ?  
-A. 2 499  
-B. 2 501  
-C. 2 500  
-D. 2 490  
+A. $2\,499$  
+B. $2\,501$  
+C. $2\,500$  
+D. $2\,490$  
 *Réponse correcte :* A  
-*Explication :* (50 + 1)(50 - 1) = 50² - 1² = 2 500 - 1 = 2 499.
+*Explication :* (50 + 1)(50 - 1) = $50^{2}$ - $1^{2}$ = $2\,500$ - 1 = 2 499.
 
 **Question 8 :** Si on développe -(x - 3)², quelle expression exacte obtient-on ?  
-A. -x² - 9  
-B. -x² + 6x - 9  
-C. -x² - 6x - 9  
-D. x² - 6x + 9  
+A. -$x^{2}$ - 9  
+B. -$x^{2}$ + 6x - 9  
+C. -$x^{2}$ - 6x - 9  
+D. $x^{2}$ - 6x + 9  
 *Réponse correcte :* B  
-*Explication :* -(x - 3)² = -(x² - 6x + 9) = -x² + 6x - 9 (le signe moins s'applique à tous les termes).
+*Explication :* -(x - 3)² = -($x^{2}$ - 6x + 9) = -$x^{2}$ + 6x - 9 (le signe moins s'applique à tous les termes).
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

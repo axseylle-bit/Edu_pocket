@@ -36,7 +36,7 @@
    - Énoncer les conventions d'écriture simplifiée :
      - Le signe de multiplication (×) peut être omis devant une lettre ou devant une parenthèse : 4 × x s'écrit **4x** ; 3 × (x + 5) s'écrit **3(x + 5)**.
      - 1 × x s'écrit simplement **x**.
-     - x × x s'écrit **x²** (se lit « x au carré »).
+     - x × x s'écrit **$x^{2}$** (se lit « x au carré »).
    - Connaître la règle de **substitution** : pour calculer la valeur numérique d'une expression littérale, on remplace la lettre par la valeur numérique donnée en rétablissant les signes de multiplication sous-entendus.
 
 2. **Savoir-faire (Habiletés opératoires) :**
@@ -171,7 +171,7 @@ Pour alléger l'écriture mathématique et éviter de confondre la lettre **x** 
 > 3. Le nombre 1 multiplié par une lettre s'écrit simplement la lettre :  
 >    - 1 × x s'écrit **x**  
 > 4. Une lettre multipliée par elle-même s'écrit avec la notation carré :  
->    - x × x s'écrit **x²** (se lit « x au carré »).
+>    - x × x s'écrit **$x^{2}$** (se lit « x au carré »).
 
 > [!CAUTION]
 > **Attention :** On ne supprime JAMAIS le signe × entre deux nombres !  
@@ -202,12 +202,12 @@ L'expression littérale du résultat final en fonction de x est donc :
 > 3. On effectue les calculs en respectant les priorités opératoires habituelles.
 
 #### Exemple guidé :
-Soit l'expression : **A = 3x² + 5x - 4**.  
+Soit l'expression : **A = $3x^{2}$ + 5x - 4**.  
 Calculons la valeur de A pour **x = 2** :
 * On remplace x par 2 en rétablissant les multiplications :  
-  A = 3 × (2²) + 5 × 2 - 4  
+  A = 3 × ($2^{2}$) + 5 × 2 - 4  
 * On calcule les puissances et multiplications :  
-  2² = 2 × 2 = 4  
+  $2^{2}$ = 2 × 2 = 4  
   A = 3 × 4 + 5 × 2 - 4  
   A = 12 + 10 - 4  
   A = 22 - 4 = **18**.  
@@ -224,11 +224,11 @@ Calculons la valeur de A pour **x = 2** :
    Dès qu'un programme de calcul dit : « Multiplie le **résultat** par... » ou « Élève le **résultat** au carré », cela signifie que tu dois enfermer tout ce qui a été fait avant dans de grandes parenthèses **(...)** avant de multiplier !
 3. **Le réflexe de vérification sur plusieurs nombres :**  
    Si tu veux vérifier si ton expression littérale est correcte, choisis un nombre simple (comme 0 ou 1). Fais le programme étape par étape à la main, puis calcule la valeur de ton expression littérale avec ce nombre. Si tu trouves le même résultat, ta formule est juste !
-4. **Distinction capitale : 2x et x² :**  
+4. **Distinction capitale : 2x et $x^{2}$ :**  
    Ne confonds jamais :  
    - **2x = x + x** (le double de x).  
-   - **x² = x × x** (x multiplié par x).  
-   *Pour x = 5 : 2x = 2 × 5 = 10, alors que x² = 5 × 5 = 25 !*
+   - **$x^{2}$ = x × x** (x multiplié par x).  
+   *Pour x = 5 : 2x = 2 × 5 = 10, alors que $x^{2}$ = 5 × 5 = 25 !*
 
 ---
 
@@ -274,7 +274,7 @@ On considère le programme de calcul $P_2$ :
 On donne les expressions littérales suivantes :
 * F = 4x + 9
 * G = 2(3x - 1)
-* H = x² + 3x + 2
+* H = $x^{2}$ + 3x + 2
 Calculer la valeur de chacune de ces trois expressions pour :
 1. x = 3
 2. x = 5
@@ -326,7 +326,7 @@ Madame Obone voyage de nuit avec ses 5 enfants (soit un groupe de **6 personnes 
   2. B = **9b** (on écrit toujours le chiffre devant la lettre)
   3. C = **4(a + 8)**
   4. D = **z + 6w**
-  5. E = **y² + 3y**
+  5. E = **$y^{2}$ + 3y**
 
 ### Corrigé Niveau 2
 * **Exercice 3 :**
@@ -339,15 +339,15 @@ Madame Obone voyage de nuit avec ses 5 enfants (soit un groupe de **6 personnes 
   1. Pour x = 3 :  
      - F = 4 × 3 + 9 = 12 + 9 = **21**  
      - G = 2(3 × 3 - 1) = 2(9 - 1) = 2 × 8 = **16**  
-     - H = 3² + 3 × 3 + 2 = 9 + 9 + 2 = **20**
+     - H = $3^{2}$ + 3 × 3 + 2 = 9 + 9 + 2 = **20**
   2. Pour x = 5 :  
      - F = 4 × 5 + 9 = 20 + 9 = **29**  
      - G = 2(3 × 5 - 1) = 2(15 - 1) = 2 × 14 = **28**  
-     - H = 5² + 3 × 5 + 2 = 25 + 15 + 2 = **42**
+     - H = $5^{2}$ + 3 × 5 + 2 = 25 + 15 + 2 = **42**
   3. Pour x = 0 :  
      - F = 4 × 0 + 9 = 0 + 9 = **9**  
      - G = 2(3 × 0 - 1) = 2(0 - 1) -> Hors programme 6ème pour G si négatif, on teste avec des entiers naturels.  
-     - H = 0² + 3 × 0 + 2 = 0 + 0 + 2 = **2**.
+     - H = $0^{2}$ + 3 × 0 + 2 = 0 + 0 + 2 = **2**.
 
 ### Corrigé Niveau 3 (Situation Gare Routière Sogatra)
 1. **Modélisation de la régie publique (Sogatra) :**
@@ -356,15 +356,15 @@ Madame Obone voyage de nuit avec ses 5 enfants (soit un groupe de **6 personnes 
    * Prix de nuit (avec la taxe de 200 FCFA) :  
      P_nuit = 500x - 300 + 200 = **500x - 100**.
    * Montant payé par Madame Obone (groupe de x = 6 personnes) de nuit :  
-     P_nuit = 500 × 6 - 100 = 3 000 - 100 = **2 900 FCFA**.
+     P_nuit = 500 × 6 - 100 = $3\,000$ - 100 = **$2\,900$ FCFA**.
 2. **Modélisation de la formule des clandestins :**
    * Expression littérale :  
      **P_clando = 450x + 400**
    * Montant pour x = 6 personnes :  
-     P_clando = 450 × 6 + 400 = 2 700 + 400 = **3 100 FCFA**.
+     P_clando = 450 × 6 + 400 = $2\,700$ + 400 = **$3\,100$ FCFA**.
 3. **Comparaison et décision citoyenne :**
-   * Comparaison : 2 900 FCFA (Sogatra) < 3 100 FCFA (clandos).  
-     La régie publique est la plus avantageuse : Madame Obone économise **3 100 - 2 900 = 200 FCFA**.
+   * Comparaison : $2\,900$ FCFA (Sogatra) < $3\,100$ FCFA (clandos).  
+     La régie publique est la plus avantageuse : Madame Obone économise **$3\,100$ - $2\,900$ = 200 FCFA**.
    * Arguments civiques :  
      1. Les bus officiels sont assurés et contrôlés techniquement (sécurité des passagers).  
      2. L'achat de tickets officiels finance les services publics gabonais et les routes nationales, contrairement au secteur informel non déclaré.
@@ -402,11 +402,11 @@ Quelle est la valeur de l'expression 5x + 3 pour x = 4 ?
 #### Question 3
 Comment simplifie-t-on l'écriture de l'expression y × y ?
 - [ ] A) 2y
-- [x] B) y²
+- [x] B) $y^{2}$
 - [ ] C) yy
 - [ ] D) y + y
 > **Explication didactique :**  
-> *Bonne réponse : B.* Un nombre ou une lettre multiplié par lui-même s'écrit sous forme de carré : y × y = y². (À ne pas confondre avec y + y = 2y).
+> *Bonne réponse : B.* Un nombre ou une lettre multiplié par lui-même s'écrit sous forme de carré : y × y = $y^{2}$. (À ne pas confondre avec y + y = 2y).
 
 ---
 
@@ -444,13 +444,13 @@ Quelle écriture est équivalente à l'expression 2 × (x + 5) ?
 ---
 
 #### Question 7
-Quelle est la valeur de l'expression x² + 1 pour x = 5 ?
+Quelle est la valeur de l'expression $x^{2}$ + 1 pour x = 5 ?
 - [ ] A) 11
 - [x] B) 26
 - [ ] C) 25
 - [ ] D) 10
 > **Explication didactique :**  
-> *Bonne réponse : B.* x² = 5 × 5 = 25. Donc x² + 1 = 25 + 1 = 26.
+> *Bonne réponse : B.* $x^{2}$ = 5 × 5 = 25. Donc $x^{2}$ + 1 = 25 + 1 = 26.
 
 ---
 

@@ -96,8 +96,8 @@
 
 Dans la vie quotidienne, les nombres positifs ordinaires (1, 2, 3...) ne suffisent pas à décrire toutes les situations. On a besoin d'une référence zéro et de deux sens opposés :
 * **En météo :** Température de +30 °C au Gabon contre -15 °C en hiver dans les pays tempérés.
-* **En géographie :** Le mont Bengoué culmine à +1 070 mètres d'altitude, alors que les fosses marines de l'océan Atlantique descendent à -3 000 mètres sous le niveau de la mer.
-* **En économie :** Avoir 25 000 FCFA sur son compte bancaire (+25 000 FCFA) ou avoir une dette de 10 000 FCFA envers un commerçant (-10 000 FCFA).
+* **En géographie :** Le mont Bengoué culmine à +$1\,070$ mètres d'altitude, alors que les fosses marines de l'océan Atlantique descendent à -$3\,000$ mètres sous le niveau de la mer.
+* **En économie :** Avoir $25\,000$ FCFA sur son compte bancaire (+$25\,000$ FCFA) ou avoir une dette de $10\,000$ FCFA envers un commerçant (-$10\,000$ FCFA).
 
 ---
 
@@ -179,7 +179,7 @@ Pour comparer deux nombres relatifs sans tracer la droite graduée à chaque foi
 1. **Règle 1 : Entre un nombre positif et un nombre négatif**  
    Tout nombre positif est **strictement supérieur** à n'importe quel nombre négatif :  
    - **+3 > -50**  *(3 est plus grand que -50)*  
-   - **-1 000 < +1**  *(-1 000 est plus petit que +1)*
+   - **-$1\,000$ < +1**  *(-$1\,000$ est plus petit que +1)*
 2. **Règle 2 : Comparaison avec zéro (0)**  
    - Zéro est plus petit que tous les nombres positifs : **0 < +4**.  
    - Zéro est plus grand que tous les nombres négatifs : **0 > -8**.
@@ -215,8 +215,8 @@ Pour comparer deux nombres relatifs sans tracer la droite graduée à chaque foi
    Le sous-sol -3 est plus bas que le sous-sol -1 : donc **-3 < -1** !
 2. **L'astuce de la dette d'argent :**  
    Demande-toi quelle est la situation la plus avantageuse :  
-   Vaut-il mieux devoir 2 000 FCFA (-2 000) ou devoir 10 000 FCFA (-10 000) ?  
-   On est plus riche quand on doit 2 000 FCFA que quand on doit 10 000 FCFA : donc **-2 000 > -10 000** !
+   Vaut-il mieux devoir $2\,000$ FCFA (-$2\,000$) ou devoir $10\,000$ FCFA (-$10\,000$) ?  
+   On est plus riche quand on doit $2\,000$ FCFA que quand on doit $10\,000$ FCFA : donc **-$2\,000$ > -$10\,000$** !
 3. **Attention au piège de l'apparence des chiffres négatifs :**  
    Ne te laisse pas tromper par la taille apparente du nombre !  
    99 est plus grand que 2, mais **-99 est beaucoup plus petit que -2** !
@@ -285,11 +285,11 @@ Le directeur financier et le capitaine de port dressent le bilan à l'aide des n
 
 2. **Bilan des opérations financières de la semaine (en FCFA) :**  
    Les recettes (bénéfices d'exploitation) sont comptabilisées avec un signe positif (+), et les dépenses ou pertes sont notées avec un signe négatif (-) :  
-   * Lundi : Réparation urgente d'un moteur : **-150 000 FCFA**.  
-   * Mardi : Transport de fret de bois d'okoumé : **+350 000 FCFA**.  
-   * Mercredi : Paiement du carburant gazole : **-85 000 FCFA**.  
-   * Jeudi : Pénalité municipale de retard : **-40 000 FCFA**.  
-   * Vendredi : Transport de passagers vers Port-Gentil : **+220 000 FCFA**.
+   * Lundi : Réparation urgente d'un moteur : **-$150\,000$ FCFA**.  
+   * Mardi : Transport de fret de bois d'okoumé : **+$350\,000$ FCFA**.  
+   * Mercredi : Paiement du carburant gazole : **-$85\,000$ FCFA**.  
+   * Jeudi : Pénalité municipale de retard : **-$40\,000$ FCFA**.  
+   * Vendredi : Transport de passagers vers Port-Gentil : **+$220\,000$ FCFA**.
 
 **Consignes pour l'élève de 6ème :**
 1. **Étude des altitudes et profondeurs :**
@@ -338,10 +338,10 @@ Le directeur financier et le capitaine de port dressent le bilan à l'aide des n
      La barge s'enfonce à 2,8 m sous l'eau alors que l'épave est déjà présente dès 1,9 m de profondeur : **la barge va percuter l'épave** ! Le passage est impossible et dangereux.
 2. **Transactions financières :**
    * Classement des 3 dépenses de la plus coûteuse à la moins chère :  
-     **-150 000 FCFA < -85 000 FCFA < -40 000 FCFA**.  
-     *(La réparation de 150 000 FCFA est la plus lourde dépense).*
-   * Total des recettes (+) : +350 000 + 220 000 = **+570 000 FCFA**.  
-   * Total des dépenses (-) : -150 000 - 85 000 - 40 000 = **-275 000 FCFA**.
+     **-$150\,000$ FCFA < -$85\,000$ FCFA < -$40\,000$ FCFA**.  
+     *(La réparation de $150\,000$ FCFA est la plus lourde dépense).*
+   * Total des recettes (+) : +$350\,000$ + $220\,000$ = **+$570\,000$ FCFA**.  
+   * Total des dépenses (-) : -$150\,000$ - $85\,000$ - $40\,000$ = **-$275\,000$ FCFA**.
 
 ---
 

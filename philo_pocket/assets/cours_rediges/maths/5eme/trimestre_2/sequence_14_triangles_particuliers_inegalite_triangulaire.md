@@ -88,7 +88,7 @@ Comme MP = MN + NP (8 = 3 + 5), le point N est situé sur le segment [MP] et les
 
 ### 1. Protocole de construction d'un triangle au compas
 Pour construire un triangle ABC connaissant AB = 6 cm, AC = 5 cm et BC = 4 cm :
-1. Tracer à la règle le plus grand côté [AB] = 6 cm.
+1. Tracer à la règle le plus grand côté AB = 6 cm.
 2. Ouvrir le compas à 5 cm, piquer en A et tracer un arc de cercle au-dessus de [AB].
 3. Ouvrir le compas à 4 cm, piquer en B et tracer un second arc de cercle qui vient couper le premier au point C.
 4. Relier les segments [AC] et [BC] à la règle.
@@ -193,7 +193,7 @@ Sur les relevés topographiques GPS :
 4. **Triangle UVW :** 6 < 6 + 6 = 12. Les trois côtés sont égaux : le triangle est **constructible** (triangle équilatéral).
 
 ### Corrigé Exercice 2
-1. Tracé de la base [BC] = 5 cm, puis au compas ouverture de 6,5 cm piquée en B puis en C. Intersection en A.  
+1. Tracé de la base BC = 5 cm, puis au compas ouverture de 6,5 cm piquée en B puis en C. Intersection en A.  
 2. Les angles A-B-C et A-C-B mesurent environ **67°** chacun. On constate qu'ils ont la même mesure.  
 3. Somme des angles = 180°. Angle $\widehat{BAC}$ = 180° - (67° + 67°) = 180° - 134° = **46°**.
 

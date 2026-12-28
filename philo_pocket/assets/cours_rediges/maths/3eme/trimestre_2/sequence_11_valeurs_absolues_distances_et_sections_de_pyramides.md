@@ -22,8 +22,8 @@
 4. **Comprendre et caractériser la section d'une pyramide par un plan parallèle à la base** : la section est un polygone de même nature que la base, et ses côtés sont parallèles à ceux de la base.
 5. **Appliquer les coefficients d'agrandissement et de réduction k (0 < k < 1)** :
    - Les longueurs sont multipliées par **k**.
-   - Les aires sont multipliées par **k²**.
-   - Les volumes sont multipliés par **k³**.
+   - Les aires sont multipliées par **$k^{2}$**.
+   - Les volumes sont multipliés par **$k^{3}$**.
 6. **Résoudre des problèmes de régulation thermique et de stockage géométrique** au Gabon (écart de température sous serre à Oyem, troncs de silos coniques à Lambaréné).
 
 ---
@@ -33,9 +33,9 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un écart de température sur un thermomètre à mercure à Oyem et la découpe horizontale d'un cône de stockage de café. | Mesure la distance géométrique sans signe négatif. Constate la réduction proportionnelle de la maquette découpée. | Thermomètre gradué, solide découpé, ardoise. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la valeur absolue |x| et la distance AB = |$x_B$ - $x_A$|. Énonce les lois d'échelle de réduction k, k², k³ sur les pyramides. | Note la définition de la valeur absolue (toujours positive). Écrit les formules d'aire k²×B et volume k³×V pour la petite pyramide réduite. | Cahier de cours : règles de calcul et théorèmes d'agrandissement/réduction. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la valeur absolue |x| et la distance AB = |$x_B$ - $x_A$|. Énonce les lois d'échelle de réduction k, $k^{2}$, $k^{3}$ sur les pyramides. | Note la définition de la valeur absolue (toujours positive). Écrit les formules d'aire $k^{2}$×B et volume $k^{3}$×V pour la petite pyramide réduite. | Cahier de cours : règles de calcul et théorèmes d'agrandissement/réduction. |
 | **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des calculs de distances entre abscisses négatives et positives (ex: A(-5) et B(3)) et des calculs de volumes réduits. | Résout les équations |x - 3| = 5. Calcule les volumes réduits avec k = $\dfrac{1}{2}$ ou k = $\dfrac{2}{3}$. | Fiche de TD niveaux 1 et 2, règle graduée. |
-| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'une trémie de dosage minier à Moanda et le mini-quiz PhiloPocket. | Mobilise sections de pyramides et lois k³ pour vérifier la capacité de la trémie. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
+| **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'une trémie de dosage minier à Moanda et le mini-quiz PhiloPocket. | Mobilise sections de pyramides et lois $k^{3}$ pour vérifier la capacité de la trémie. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
 
@@ -116,14 +116,14 @@ Le **coefficient de réduction k** est le rapport entre une longueur de la petit
 #### C. Effet de l'échelle k sur les longueurs, les aires et les volumes
 Dans un agrandissement ou une réduction de rapport k :
 1. Toute **longueur** est multipliée par **k** : L' = k × L.
-2. Toute **aire** est multipliée par **k²** : Aire' = **k² × Aire**.
-3. Tout **volume** est multiplié par **k³** : Volume' = **k³ × Volume**.
+2. Toute **aire** est multipliée par **$k^{2}$** : Aire' = **$k^{2}$ × Aire**.
+3. Tout **volume** est multiplié par **$k^{3}$** : Volume' = **$k^{3}$ × Volume**.
 
 *Application numérique au réservoir de Lambaréné :*
 - Rapport de réduction : k = SO' / SO = $\dfrac{3}{6}$ = **$\dfrac{1}{2}$** = 0,5.
 - Côté de la surface d'eau : c' = k × c = ($\dfrac{1}{2}$) × 4 = **2 m**.
-- Aire de la section d'eau : Aire' = k² × Aire = ($\dfrac{1}{2}$)² × 16 = ($\dfrac{1}{4}$) × 16 = **4 m²**.
-- Volume d'eau restant : V' = k³ × V = ($\dfrac{1}{2}$)³ × 32 = ($\dfrac{1}{8}$) × 32 = **4 m³**.
+- Aire de la section d'eau : Aire' = $k^{2}$ × Aire = ($\dfrac{1}{2}$)² × 16 = ($\dfrac{1}{4}$) × 16 = **4 m²**.
+- Volume d'eau restant : V' = $k^{3}$ × V = ($\dfrac{1}{2}$)³ × 32 = ($\dfrac{1}{8}$) × 32 = **4 m³**.
 *Conclusion remarquable :* Bien que la hauteur soit divisée par 2, le volume d'eau restant n'est pas la moitié, mais seulement le **huitième ($\dfrac{1}{8}$)** du volume initial !
 
 ---
@@ -193,19 +193,19 @@ Une trémie industrielle d'évacuation de manganèse a la forme d'un tronc de py
 1. 
    - A = |π - 4| : comme π ≈ 3,14 < 4, π - 4 < 0, donc |π - 4| = -(π - 4) = **4 - π**.
    - B = |$\sqrt{2}$ - 1| : comme $\sqrt{2}$ ≈ 1,414 > 1, $\sqrt{2}$ - 1 > 0, donc |$\sqrt{2}$ - 1| = **$\sqrt{2}$ - 1**.
-   - C = |3 - 2$\sqrt{5}$| : 3² = 9 et (2$\sqrt{5}$)² = 20. Comme 9 < 20, 3 < 2$\sqrt{5}$, donc |3 - 2$\sqrt{5}$| = **2$\sqrt{5}$ - 3**.
+   - C = |3 - 2$\sqrt{5}$| : $3^{2}$ = 9 et (2$\sqrt{5}$)² = 20. Comme 9 < 20, 3 < 2$\sqrt{5}$, donc |3 - 2$\sqrt{5}$| = **2$\sqrt{5}$ - 3**.
 2. 
-   a. $V_1$ = k³ × V = ($\dfrac{2}{3}$)³ × 270 = ($\dfrac{8}{27}$) × 270 = 8 × 10 = **80 cm³**.  
+   a. $V_1$ = $k^{3}$ × V = ($\dfrac{2}{3}$)³ × 270 = ($\dfrac{8}{27}$) × 270 = 8 × 10 = **80 cm³**.  
    b. $V_2$ = V - $V_1$ = 270 - 80 = **190 cm³**.
 3. |2x - 6| = 10 équivaut à 2x - 6 = 10 (2x = 16 => x = 8) ou 2x - 6 = -10 (2x = -4 => x = -2). S = {-2 ; 8}.
 
 ### Niveau 3
-1. Base = 6² = 36 m².  
+1. Base = $6^{2}$ = 36 m².  
    V_total = ($\dfrac{1}{3}$) × 36 × 10 = 12 × 10 = **120 m³**.
 2. k = $\dfrac{h}{H}$ = $\dfrac{4}{10}$ = **$\dfrac{2}{5}$ = 0,4**.
-3. V_petit = k³ × V_total = (0,4)³ × 120 = 0,064 × 120 = **7,68 m³** (ou ($\dfrac{8}{125}$) × 120 = $\dfrac{48}{5}$ = 9,6 m³ si k = 4/10 simplifié : attention (4/10)³ = 64/1000 = 0,064 ; 0,064 × 120 = 7,68 m³).
+3. V_petit = $k^{3}$ × V_total = (0,4)³ × 120 = 0,064 × 120 = **7,68 m³** (ou ($\dfrac{8}{125}$) × 120 = $\dfrac{48}{5}$ = 9,6 m³ si k = 4/10 simplifié : attention (4/10)³ = 64/1000 = 0,064 ; 0,064 × 120 = 7,68 m³).
 4. V_trémie = V_total - V_petit = 120 - 7,68 = **112,32 m³**.  
-   En litres : 112,32 × 1 000 = **112 320 litres**.
+   En litres : 112,32 × $1\,000$ = **$112\,320$ litres**.
 5. |T - 45| ≤ 3 équivaut à la distance entre T et 45 inférieure ou égale à 3 :  
    45 - 3 ≤ T ≤ 45 + 3, soit **42 °C ≤ T ≤ 48 °C**. L'intervalle est [42 ; 48].
 
@@ -240,7 +240,7 @@ B. $\dfrac{1}{9}$
 C. $\dfrac{1}{27}$  
 D. 3  
 *Réponse correcte :* C  
-*Explication :* Le volume est multiplié par k³ : ($\dfrac{1}{3}$)³ = $\dfrac{1}{27}$.
+*Explication :* Le volume est multiplié par $k^{3}$ : ($\dfrac{1}{3}$)³ = $\dfrac{1}{27}$.
 
 **Question 4 :** Quelles sont les solutions de l'équation |x - 5| = 2 ?  
 A. S = {3 ; 7}  
@@ -272,12 +272,12 @@ B. 9 cm²
 C. 6 cm²  
 D. 4,5 cm²  
 *Réponse correcte :* B  
-*Explication :* L'aire est multipliée par k² : ($\dfrac{1}{2}$)² × 36 = ($\dfrac{1}{4}$) × 36 = 9 cm².
+*Explication :* L'aire est multipliée par $k^{2}$ : ($\dfrac{1}{2}$)² × 36 = ($\dfrac{1}{4}$) × 36 = 9 cm².
 
 **Question 8 :** Que vaut $\sqrt{x^{2}}$ lorsque x est un nombre négatif ?  
 A. x  
 B. -x  
-C. x²  
+C. $x^{2}$  
 D. 0  
 *Réponse correcte :* B  
 *Explication :* Pour tout réel x, $\sqrt{x^{2}}$ = |x|. Si x est négatif, |x| = -x (qui est positif).

@@ -15,14 +15,14 @@ Un entrepreneur de Franceville (province du Haut-Ogooué) monte un atelier de s�
 
 1. **Achat de tee-shirts et de casquettes (Système à 2 inconnues) :**
    Il effectue deux commandes auprès d'un grossiste textile de Libreville :
-   - Commande 1 : 40 tee-shirts et 30 casquettes pour un montant total de 290 000 FCFA.
-   - Commande 2 : 25 tee-shirts et 50 casquettes pour un montant total de 275 000 FCFA.
+   - Commande 1 : 40 tee-shirts et 30 casquettes pour un montant total de $290\,000$ FCFA.
+   - Commande 2 : 25 tee-shirts et 50 casquettes pour un montant total de $275\,000$ FCFA.
    L'entrepreneur souhaite connaître le prix d'achat unitaire d'un tee-shirt et d'une casquette.
 
 2. **Choix du forfait de télécommunication (Fonctions affines) :**
    Pour la gestion de ses commandes en ligne, il compare deux abonnements internet mobile proposés par les opérateurs de téléphonie au Gabon :
    - **Formule A (Sans engagement) :** 0 FCFA d'abonnement fixe, mais 250 FCFA par gigaoctet (Go) consommé.
-   - **Formule B (Abonnement pro) :** Abonnement mensuel fixe de 4 500 FCFA plus 100 FCFA par gigaoctet consommé.
+   - **Formule B (Abonnement pro) :** Abonnement mensuel fixe de $4\,500$ FCFA plus 100 FCFA par gigaoctet consommé.
 
 **Défis posés aux élèves de 3ème :**
 - Modéliser la commande textile sous forme d'un système de deux équations à deux inconnues et calculer le prix unitaire d'un tee-shirt et d'une casquette.
@@ -43,29 +43,29 @@ On désigne par des lettres (généralement x et y) les grandeurs cherchées en 
 
 #### Étape 2 : Mise en équations du texte
 On traduit chaque phrase ou condition du problème par une égalité mathématique.
-- Commande 1 : 40x + 30y = 290 000
-- Commande 2 : 25x + 50y = 275 000
+- Commande 1 : 40x + 30y = $290\,000$
+- Commande 2 : 25x + 50y = $275\,000$
 
 #### Étape 3 : Résolution algébrique du système
 On résout le système par substitution ou combinaison linéaire.
 Simplifions d'abord les équations en divisant par 10 :
-{ 4x + 3y = 29 000   (E1)
-{ 2,5x + 5y = 27 500 (ou en divisant par 25 : x + 2y = 11 000) (E2)
+{ 4x + 3y = $29\,000$   (E1)
+{ 2,5x + 5y = $27\,500$ (ou en divisant par 25 : x + 2y = $11\,000$) (E2)
 
-À partir de (E2) simplifiée : x = 11 000 - 2y.
+À partir de (E2) simplifiée : x = $11\,000$ - 2y.
 Substituons dans (E1) :
-4(11 000 - 2y) + 3y = 29 000
-44 000 - 8y + 3y = 29 000
--5y = 29 000 - 44 000 = -15 000
-y = -15 000 / (-5) = 3 000 FCFA.
+4($11\,000$ - 2y) + 3y = $29\,000$
+$44\,000$ - 8y + 3y = $29\,000$
+-5y = $29\,000$ - $44\,000$ = -$15\,000$
+y = -$15\,000$ / (-5) = $3\,000$ FCFA.
 
 Calcul de x :
-x = 11 000 - 2(3 000) = 11 000 - 6 000 = 5 000 FCFA.
+x = $11\,000$ - 2($3\,000$) = $11\,000$ - $6\,000$ = $5\,000$ FCFA.
 
 #### Étape 4 : Vérification et conclusion contextualisée
-- 40 × 5 000 + 30 × 3 000 = 200 000 + 90 000 = 290 000 FCFA (exact).
-- 25 × 5 000 + 50 × 3 000 = 125 000 + 150 000 = 275 000 FCFA (exact).
-Conclusion : Un tee-shirt coûte **5 000 FCFA** et une casquette coûte **3 000 FCFA**.
+- 40 × $5\,000$ + 30 × $3\,000$ = $200\,000$ + $90\,000$ = $290\,000$ FCFA (exact).
+- 25 × $5\,000$ + 50 × $3\,000$ = $125\,000$ + $150\,000$ = $275\,000$ FCFA (exact).
+Conclusion : Un tee-shirt coûte **$5\,000$ FCFA** et une casquette coûte **$3\,000$ FCFA**.
 
 ---
 
@@ -78,17 +78,17 @@ Conclusion : Un tee-shirt coûte **5 000 FCFA** et une casquette coûte **3 000 
 #### 2. Détermination du seuil de rentabilité
 Le seuil de rentabilité est la valeur de x pour laquelle deux offres ont exactement le même coût :
 **f(x) = g(x)**  c'est-à-dire :
-250x = 100x + 4 500
-250x - 100x = 4 500
-150x = 4 500  =>  **x = 4 $\dfrac{500}{150}$ = 30 Go**.
+250x = 100x + $4\,500$
+250x - 100x = $4\,500$
+150x = $4\,500$  =>  **x = 4 $\dfrac{500}{150}$ = 30 Go**.
 
 #### 3. Interprétation graphique et prise de décision
 - Pour une consommation **inférieure à 30 Go** : la droite de la Formule A est en dessous de celle de la Formule B, donc la Formule A est la moins chère.
 - Pour une consommation **supérieure à 30 Go** : la droite de la Formule B passe en dessous de celle de la Formule A, donc la Formule B devient plus avantageuse.
 Pour l'entrepreneur de Franceville consommant 40 Go :
-Formule A : 250 × 40 = 10 000 FCFA.
-Formule B : 4 500 + 100 × 40 = 8 500 FCFA.
-La Formule B lui fait économiser 1 500 FCFA par mois.
+Formule A : 250 × 40 = $10\,000$ FCFA.
+Formule B : $4\,500$ + 100 × 40 = $8\,500$ FCFA.
+La Formule B lui fait économiser $1\,500$ FCFA par mois.
 
 ---
 
@@ -97,7 +97,7 @@ La Formule B lui fait économiser 1 500 FCFA par mois.
 ### Niveau 1 : Applications directes du cours (4 points)
 
 #### Exercice 1.1
-À la buvette d'un collège de Port-Gentil, 2 jus de bissap et 3 beignets coûtent 1 300 FCFA. Un jus de bissap et 4 beignets coûtent 1 150 FCFA.
+À la buvette d'un collège de Port-Gentil, 2 jus de bissap et 3 beignets coûtent $1\,300$ FCFA. Un jus de bissap et 4 beignets coûtent $1\,150$ FCFA.
 Déterminer le prix d'un jus de bissap et le prix d'un beignet.
 
 #### Exercice 1.2
@@ -118,7 +118,7 @@ Si on augmente sa longueur de 5 mètres et qu'on diminue sa largeur de 3 mètres
 #### Exercice 2.2 : Tarifs de photocopie
 Un imprimeur de Libreville propose deux tarifs pour les livrets scolaires :
 - Tarif 1 : 35 FCFA la page sans abonnement.
-- Tarif 2 : Carte annuelle de 3 000 FCFA, puis 20 FCFA la page.
+- Tarif 2 : Carte annuelle de $3\,000$ FCFA, puis 20 FCFA la page.
 1. Exprimer le prix payé $P_1$(x) et $P_2$(x) en fonction du nombre de pages x.
 2. À partir de combien de pages le Tarif 2 devient-il plus rentable que le Tarif 1 ?
 
@@ -128,11 +128,11 @@ Un imprimeur de Libreville propose deux tarifs pour les livrets scolaires :
 
 #### Exercice 3.1 : Transport fluvial de marchandises sur l'Ogooué
 Une coopérative de Lambaréné transporte des régimes de bananes et des sacs de manioc par pirogue à moteur vers Port-Gentil.
-- Une pirogue peut transporter au maximum une charge totale de 1 200 kg.
-- Un régime de bananes pèse en moyenne 25 kg et rapporte un bénéfice net de 2 000 FCFA.
-- Un sac de manioc pèse 40 kg et rapporte un bénéfice net de 3 500 FCFA.
+- Une pirogue peut transporter au maximum une charge totale de $1\,200$ kg.
+- Un régime de bananes pèse en moyenne 25 kg et rapporte un bénéfice net de $2\,000$ FCFA.
+- Un sac de manioc pèse 40 kg et rapporte un bénéfice net de $3\,500$ FCFA.
 
-1. Lors du voyage aller du lundi, la pirogue est chargée au maximum (1 200 kg) avec un total de 36 colis (régimes de bananes et sacs de manioc combinés).
+1. Lors du voyage aller du lundi, la pirogue est chargée au maximum ($1\,200$ kg) avec un total de 36 colis (régimes de bananes et sacs de manioc combinés).
    a) Poser le système d'équations correspondant à ce chargement.
    b) Calculer le nombre de régimes de bananes et le nombre de sacs de manioc transportés.
    c) Calculer le bénéfice net total généré par ce voyage.
@@ -140,7 +140,7 @@ Une coopérative de Lambaréné transporte des régimes de bananes et des sacs d
 2. Étude comparée du carburant :
    Pour le trajet, le transporteur a le choix entre deux motorisations :
    - Moteur Classique : consommation de 15 litres par heure sans entretien préalable.
-   - Moteur Éco-Performant : révision de 18 000 FCFA, mais consommation réduite à 9 litres par heure.
+   - Moteur Éco-Performant : révision de $18\,000$ FCFA, mais consommation réduite à 9 litres par heure.
    Sachant que le litre de carburant pirogue coûte 600 FCFA :
    a) Exprimer le coût total C1(t) et C2(t) pour t heures de navigation.
    b) Déterminer le nombre d'heures de navigation à partir duquel le moteur Éco-Performant est rentabilisé.
@@ -151,20 +151,20 @@ Une coopérative de Lambaréné transporte des régimes de bananes et des sacs d
 
 ### Solution 1.1
 Soit x le prix du jus de bissap et y le prix d'un beignet :
-{ 2x + 3y = 1 300  (E1)
-{ x + 4y = 1 150   (E2)
-De (E2), x = 1 150 - 4y.
-Dans (E1) : 2(1 150 - 4y) + 3y = 1 300
-2 300 - 8y + 3y = 1 300
--5y = 1 300 - 2 300 = -1 000  =>  y = 200 FCFA.
-Puis x = 1 150 - 4(200) = 1 150 - 800 = 350 FCFA.
+{ 2x + 3y = $1\,300$  (E1)
+{ x + 4y = $1\,150$   (E2)
+De (E2), x = $1\,150$ - 4y.
+Dans (E1) : 2($1\,150$ - 4y) + 3y = $1\,300$
+$2\,300$ - 8y + 3y = $1\,300$
+-5y = $1\,300$ - $2\,300$ = -$1\,000$  =>  y = 200 FCFA.
+Puis x = $1\,150$ - 4(200) = $1\,150$ - 800 = 350 FCFA.
 Un jus de bissap coûte **350 FCFA** et un beignet coûte **200 FCFA**.
 
 ### Solution 1.2
-1. f(10) = 150 × 10 = **1 500**.
-   g(10) = 80 × 10 + 1 400 = 800 + 1 400 = **2 200**.
-2. 150x = 80x + 1 400
-   70x = 1 400  =>  **x = 20**.
+1. f(10) = 150 × 10 = **$1\,500$**.
+   g(10) = 80 × 10 + $1\,400$ = 800 + $1\,400$ = **$2\,200$**.
+2. 150x = 80x + $1\,400$
+   70x = $1\,400$  =>  **x = 20**.
 
 ### Solution 2.1
 1. Soit L la longueur et l la largeur :
@@ -183,30 +183,30 @@ Un jus de bissap coûte **350 FCFA** et un beignet coûte **200 FCFA**.
    La longueur initiale est **42 m** et la largeur initiale est **26 m**.
 
 ### Solution 2.2
-1. $P_1$(x) = **35x** et $P_2$(x) = **20x + 3 000**.
-2. Seuil : 35x = 20x + 3 000  =>  15x = 3 000  =>  x = 200 pages.
+1. $P_1$(x) = **35x** et $P_2$(x) = **20x + $3\,000$**.
+2. Seuil : 35x = 20x + $3\,000$  =>  15x = $3\,000$  =>  x = 200 pages.
    À partir de **201 pages**, le Tarif 2 devient strictement plus économique.
 
 ### Solution 3.1
 1. a) Soit x le nombre de régimes de bananes et y le nombre de sacs de manioc :
       { x + y = 36          (Nombre total de colis)
-      { 25x + 40y = 1 200   (Masse totale en kg)
+      { 25x + 40y = $1\,200$   (Masse totale en kg)
    b) De x + y = 36, on tire x = 36 - y.
-      25(36 - y) + 40y = 1 200
-      900 - 25y + 40y = 1 200
+      25(36 - y) + 40y = $1\,200$
+      900 - 25y + 40y = $1\,200$
       15y = 300  =>  **y = 20 sacs de manioc**.
       x = 36 - 20 = **16 régimes de bananes**.
    c) Bénéfice net :
-      B = 16 × 2 000 + 20 × 3 500 = 32 000 + 70 000 = **102 000 FCFA**.
+      B = 16 × $2\,000$ + 20 × $3\,500$ = $32\,000$ + $70\,000$ = **$102\,000$ FCFA**.
 
 2. a) Coût horaire en carburant :
-      Moteur Classique : 15 L × 600 FCFA = 9 000 FCFA/heure.
-      Donc **C1(t) = 9 000t**.
-      Moteur Éco : 9 L × 600 FCFA = 5 400 FCFA/heure.
-      Donc **C2(t) = 5 400t + 18 000**.
+      Moteur Classique : 15 L × 600 FCFA = $9\,000$ FCFA/heure.
+      Donc **C1(t) = $9\,000$t**.
+      Moteur Éco : 9 L × 600 FCFA = $5\,400$ FCFA/heure.
+      Donc **C2(t) = $5\,400$t + $18\,000$**.
    b) Seuil de rentabilité :
-      9 000t = 5 400t + 18 000
-      3 600t = 18 000  =>  **t = 18 $\dfrac{000}{3}$ 600 = 5 heures**.
+      $9\,000$t = $5\,400$t + $18\,000$
+      $3\,600$t = $18\,000$  =>  **t = 18 $\dfrac{000}{3}$ 600 = 5 heures**.
       À partir de **5 heures de navigation**, le moteur Éco-Performant devient plus rentable.
 
 ---
@@ -232,31 +232,31 @@ Un éleveur de Mouila a des poules et des moutons. Il compte 20 têtes et 56 pat
 *Explication :* Soit p les poules (2 pattes) et m les moutons (4 pattes) : p + m = 20 et 2p + 4m = 56. De p = 20 - m : 2(20 - m) + 4m = 56 => 40 + 2m = 56 => 2m = 16 => m = 8.
 
 **Question 3 :**  
-Quelle est la représentation graphique de la fonction affine f(x) = 300x + 2 000 ?  
+Quelle est la représentation graphique de la fonction affine f(x) = 300x + $2\,000$ ?  
 - A) Une droite passant par l'origine O(0 ; 0).  
-- B) Une droite coupant l'axe des ordonnées en y = 2 000 avec une pente de 300.  
+- B) Une droite coupant l'axe des ordonnées en y = $2\,000$ avec une pente de 300.  
 - C) Une parabole orientée vers le haut.  
-- D) Un cercle de centre (0 ; 2 000).  
+- D) Un cercle de centre (0 ; $2\,000$).  
 *Réponse correcte :* B  
-*Explication :* Une fonction affine y = ax + b a pour courbe une droite. L'ordonnée à l'origine est b = 2 000 et le coefficient directeur est a = 300.
+*Explication :* Une fonction affine y = ax + b a pour courbe une droite. L'ordonnée à l'origine est b = $2\,000$ et le coefficient directeur est a = 300.
 
 **Question 4 :**  
-Le coût d'un abonnement est f(x) = 150x + 1 200 et un autre est g(x) = 250x. Pour quelle valeur de x les deux abonnements sont-ils équivalents ?  
+Le coût d'un abonnement est f(x) = 150x + $1\,200$ et un autre est g(x) = 250x. Pour quelle valeur de x les deux abonnements sont-ils équivalents ?  
 - A) x = 6  
 - B) x = 8  
 - C) x = 12  
 - D) x = 15  
 *Réponse correcte :* C  
-*Explication :* 250x = 150x + 1 200 => 100x = 1 200 => x = 12.
+*Explication :* 250x = 150x + $1\,200$ => 100x = $1\,200$ => x = 12.
 
 **Question 5 :**  
-Si le coût fixe d'une salle des fêtes à Moanda est de 50 000 FCFA et le traiteur coûte 3 500 FCFA par invité, quelle fonction modélise la dépense totale pour n invités ?  
-- A) C(n) = 53 500n  
-- B) C(n) = 3 500n + 50 000  
-- C) C(n) = 50 000n + 3 500  
-- D) C(n) = $\dfrac{n}{3}$ 500 + 50 000  
+Si le coût fixe d'une salle des fêtes à Moanda est de $50\,000$ FCFA et le traiteur coûte $3\,500$ FCFA par invité, quelle fonction modélise la dépense totale pour n invités ?  
+- A) C(n) = $53\,500$n  
+- B) C(n) = $3\,500$n + $50\,000$  
+- C) C(n) = $50\,000$n + $3\,500$  
+- D) C(n) = $\dfrac{n}{3}$ 500 + $50\,000$  
 *Réponse correcte :* B  
-*Explication :* La dépense totale est la somme de la part variable proportionnelle aux invités (3 500n) et de la part fixe (50 000).
+*Explication :* La dépense totale est la somme de la part variable proportionnelle aux invités ($3\,500$n) et de la part fixe ($50\,000$).
 
 **Question 6 :**  
 Dans un repère, que représente l'abscisse du point d'intersection de deux fonctions de coût C1(x) et C2(x) ?  

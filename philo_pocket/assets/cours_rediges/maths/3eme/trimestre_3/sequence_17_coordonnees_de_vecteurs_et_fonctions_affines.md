@@ -47,8 +47,8 @@
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Libreville**, une société de livraison de colis express propose deux tarifs :
-- **Tarif 1 (Livraison classique) :** Le client paie 1 500 FCFA par kilogramme de colis transporté.
-- **Tarif 2 (Livraison express prioritaire) :** Le client paie un abonnement mensuel fixe de 5 000 FCFA plus 1 000 FCFA par kilogramme transporté.
+- **Tarif 1 (Livraison classique) :** Le client paie $1\,500$ FCFA par kilogramme de colis transporté.
+- **Tarif 2 (Livraison express prioritaire) :** Le client paie un abonnement mensuel fixe de $5\,000$ FCFA plus $1\,000$ FCFA par kilogramme transporté.
 Soit x la masse en kilogrammes d'un colis.
 1. Exprimer le prix $P_1$(x) payé avec le Tarif 1 en fonction de x. S'agit-il d'une situation de proportionnalité ?
 2. Exprimer le prix $P_2$(x) payé avec le Tarif 2 en fonction de x. Pourquoi n'est-ce pas une situation de proportionnalité stricte ?
@@ -63,8 +63,8 @@ Soit x la masse en kilogrammes d'un colis.
   **f(x) = a × x**  (où a est un nombre réel fixé appelé **coefficient** de linéarité).
 - Une fonction linéaire modélise une **situation de proportionnalité**.
 - **Image et Antécédent :**
-  - L'**image** de x est f(x). Pour calculer l'image de 6 par f(x) = 1 500x, on calcule : f(6) = 1 500 × 6 = 9 000.
-  - L'**antécédent** d'un nombre y est le nombre x tel que f(x) = y. Pour trouver l'antécédent de 15 000, on résout : 1 500x = 15 000 => x = 10 kg.
+  - L'**image** de x est f(x). Pour calculer l'image de 6 par f(x) = $1\,500$x, on calcule : f(6) = $1\,500$ × 6 = 9 000.
+  - L'**antécédent** d'un nombre y est le nombre x tel que f(x) = y. Pour trouver l'antécédent de 15 000, on résout : $1\,500$x = $15\,000$ => x = 10 kg.
 
 #### B. Fonction affine
 - **Définition :** Une **fonction affine** est une fonction g qui, à tout nombre réel x, associe :
@@ -146,7 +146,7 @@ La norme d'un vecteur $\vec{u}$(x ; y), notée ||u||, correspond à la distance 
 ### Niveau 3 : Problème d'optimisation d'un abonnement de téléphonie
 Une compagnie de télécommunications à **Libreville** propose deux formules d'appels :
 - Formule A (Sans abonnement) : 60 FCFA la minute de communication.
-- Formule B (Avec abonnement) : Abonnement mensuel de 1 800 FCFA plus 30 FCFA la minute de communication.
+- Formule B (Avec abonnement) : Abonnement mensuel de $1\,800$ FCFA plus 30 FCFA la minute de communication.
 Soit x le nombre de minutes de communication dans le mois.
 1. Exprimer le montant de la facture mensuelle fA(x) pour la Formule A, et fB(x) pour la Formule B.
 2. Préciser la nature de chaque fonction fA et fB.
@@ -186,16 +186,16 @@ Soit x le nombre de minutes de communication dans le mois.
       Le point D a pour coordonnées **D(-5 ; -4)**.
 
 ### Niveau 3
-1. fA(x) = **60x** et fB(x) = **30x + 1 800**.
+1. fA(x) = **60x** et fB(x) = **30x + $1\,800$**.
 2. fA est une **fonction linéaire** (situation de proportionnalité). fB est une **fonction affine** non linéaire.
 3. 
-   - Pour 30 min : fA(30) = 60 × 30 = 1 800 FCFA. fB(30) = 30(30) + 1 800 = 900 + 1 800 = 2 700 FCFA. (Formule A plus avantageuse).
-   - Pour 90 min : fA(90) = 60 × 90 = 5 400 FCFA. fB(90) = 30(90) + 1 800 = 2 700 + 1 800 = 4 500 FCFA. (Formule B plus avantageuse).
+   - Pour 30 min : fA(30) = 60 × 30 = $1\,800$ FCFA. fB(30) = 30(30) + $1\,800$ = 900 + $1\,800$ = $2\,700$ FCFA. (Formule A plus avantageuse).
+   - Pour 90 min : fA(90) = 60 × 90 = $5\,400$ FCFA. fB(90) = 30(90) + $1\,800$ = $2\,700$ + $1\,800$ = $4\,500$ FCFA. (Formule B plus avantageuse).
 4. Tracé des droites : (dA) passe par (0 ; 0) et (30 ; 1800). (dB) passe par (0 ; 1800) et (60 ; 3600).
-5. Égalité : 60x = 30x + 1 800 => 30x = 1 800 => x = 1 $\dfrac{800}{30}$ = **60 minutes**.  
+5. Égalité : 60x = 30x + $1\,800$ => 30x = $1\,800$ => x = 1 $\dfrac{800}{30}$ = **60 minutes**.  
    - Pour moins de 60 minutes : la formule A est la plus économique.  
    - Pour plus de 60 minutes : la formule B est la plus économique.  
-   Pour un utilisateur consommant 80 minutes par mois, il faut lui conseiller la **Formule B** (coût B = 30×80 + 1 800 = 4 200 FCFA vs coût A = 60×80 = 4 800 FCFA, soit une économie de 600 FCFA).
+   Pour un utilisateur consommant 80 minutes par mois, il faut lui conseiller la **Formule B** (coût B = 30×80 + $1\,800$ = $4\,200$ FCFA vs coût A = 60×80 = $4\,800$ FCFA, soit une économie de 600 FCFA).
 
 ---
 
@@ -257,7 +257,7 @@ D. $\sqrt{28}$
 **Question 7 :** Quelle fonction modélise une situation de proportionnalité ?  
 A. f(x) = 3x + 2  
 B. f(x) = 3x  
-C. f(x) = x²  
+C. f(x) = $x^{2}$  
 D. f(x) = 5  
 *Réponse correcte :* B  
 *Explication :* Seules les fonctions linéaires f(x) = ax traduisent la proportionnalité directe.

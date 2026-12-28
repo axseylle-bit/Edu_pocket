@@ -110,10 +110,10 @@ Plan et infrastructures du Centre de Booué :
 
 4. **Comptabilité des excursions touristiques (Somme de relatifs) :**  
    Le gérant note les mouvements financiers de la caisse durant les 4 jours du week-end (en FCFA) :  
-   * Jeudi : Vente de billets de safari : **+140 000 FCFA** ; Achat de gilets de sauvetage : **-80 000 FCFA**.  
-   * Vendredi : Approvisionnement en carburant pirogue : **-50 000 FCFA** ; Billets d'entrée : **+95 000 FCFA**.  
-   * Samedi : Visite guidée d'un groupe scolaire : **+180 000 FCFA** ; Réparation du moteur hors-bord : **-140 000 FCFA**.  
-   * Dimanche : Location de jumelles et guides : **+65 000 FCFA** ; Frais de repas des écogardes : **-45 000 FCFA**.  
+   * Jeudi : Vente de billets de safari : **+$140\,000$ FCFA** ; Achat de gilets de sauvetage : **-$80\,000$ FCFA**.  
+   * Vendredi : Approvisionnement en carburant pirogue : **-$50\,000$ FCFA** ; Billets d'entrée : **+$95\,000$ FCFA**.  
+   * Samedi : Visite guidée d'un groupe scolaire : **+$180\,000$ FCFA** ; Réparation du moteur hors-bord : **-$140\,000$ FCFA**.  
+   * Dimanche : Location de jumelles et guides : **+$65\,000$ FCFA** ; Frais de repas des écogardes : **-$45\,000$ FCFA**.  
    * Écrire l'expression globale et calculer le bénéfice net total réalisé par le centre touristique sur les 4 jours.
 
 ---
@@ -130,7 +130,7 @@ Plan et infrastructures du Centre de Booué :
    Le thermomètre de la chambre froide indique **-14 °C**.  
    Suite à une coupure de courant nocturne de 2 heures, la température remonte de **+6 °C**. Puis, lors de la remise en marche des générateurs à l'aube, la température baisse de nouveau de **-8 °C**.
 3. **Parcelle maraîchère en forme de cerf-volant symétrique :**  
-   Le domaine est délimité par une figure à axe de symétrie (d). La moitié gauche du champ a un périmètre de 180 m et une superficie de 1 450 m².
+   Le domaine est délimité par une figure à axe de symétrie (d). La moitié gauche du champ a un périmètre de 180 m et une superficie de $1\,450$ m².
 
 *Tâches attendues de l'élève :*
 1. Calculer l'angle d'inclinaison de la bissectrice des panneaux solaires. Décrire la construction de cette bissectrice au compas.
@@ -144,7 +144,7 @@ Plan et infrastructures du Centre de Booué :
 | Critères d'Évaluation | Poids | Indicateurs Observables de Maîtrise |
 | :--- | :---: | :--- |
 | **C1 : Pertinence de la production** *(Compréhension du problème)* | **6 points** | • Identification de la bissectrice et de la division de l'angle 72° par 2.<br>• Mobilisation correcte de la droite graduée et de la relation d'équidistance de la tour P aux deux rives.<br>• Traduction exacte des données financières en nombres relatifs positifs (+) et négatifs (-). |
-| **C2 : Utilisation correcte des outils mathématiques** *(Rigueur des calculs et théorèmes)* | **8 points** | • Calcul exact des demi-angles : 72° ÷ 2 = 36°.<br>• Énoncé précis du théorème d'équidistance : distance à la rive Sud = distance à la rive Nord = 28 mètres.<br>• Rangement exact des altitudes : -6 m < -2,5 m < +8,5 m < +15 m.<br>• Addition exacte des profondeurs : (-2,5) + (-3,5) = -6 mètres.<br>• Propriété de conservation de la symétrie axiale : aire = 16,5 m² et angle = 48°.<br>• Somme des relatifs : Recettes = +480 000 FCFA ; Dépenses = -315 000 FCFA ; Solde net = +165 000 FCFA (avec élimination astucieuse des opposés +140 000 et -140 000). |
+| **C2 : Utilisation correcte des outils mathématiques** *(Rigueur des calculs et théorèmes)* | **8 points** | • Calcul exact des demi-angles : 72° ÷ 2 = 36°.<br>• Énoncé précis du théorème d'équidistance : distance à la rive Sud = distance à la rive Nord = 28 mètres.<br>• Rangement exact des altitudes : -6 m < -2,5 m < +8,5 m < +15 m.<br>• Addition exacte des profondeurs : (-2,5) + (-3,5) = -6 mètres.<br>• Propriété de conservation de la symétrie axiale : aire = 16,5 m² et angle = 48°.<br>• Somme des relatifs : Recettes = +$480\,000$ FCFA ; Dépenses = -$315\,000$ FCFA ; Solde net = +$165\,000$ FCFA (avec élimination astucieuse des opposés +$140\,000$ et -$140\,000$). |
 | **C3 : Cohérence interne de la démarche** *(Logique et articulation)* | **4 points** | • Enchaînement chronologique sans rupture.<br>• Unités conformes à chaque étape (° pour les angles, m pour les distances et altitudes, m² pour les aires, FCFA pour l'argent).<br>• Phrases de conclusion claires et rigoureuses. |
 | **C4 : Perfectionnement & Qualité de la présentation** *(Soin et rigueur)* | **2 points** | • Clarté de la copie, lisibilité des calculs algébriques, résultats mis en valeur. |
 
@@ -218,20 +218,20 @@ Plan et infrastructures du Centre de Booué :
 
 ### Tâche 4 : Comptabilité des excursions touristiques
 1. **Expression globale des opérations financières de la semaine :**  
-   S = (+140 000) + (-80 000) + (-50 000) + (+95 000) + (+180 000) + (-140 000) + (+65 000) + (-45 000)
+   S = (+$140\,000$) + (-$80\,000$) + (-$50\,000$) + (+$95\,000$) + (+$180\,000$) + (-$140\,000$) + (+$65\,000$) + (-$45\,000$)
 2. **Simplification par les termes opposés :**  
-   On observe immédiatement les termes opposés **(+140 000)** le jeudi et **(-140 000)** le samedi :  
-   (+140 000) + (-140 000) = 0. On les élimine !
+   On observe immédiatement les termes opposés **(+$140\,000$)** le jeudi et **(-$140\,000$)** le samedi :  
+   (+$140\,000$) + (-$140\,000$) = 0. On les élimine !
 3. **Regroupement des recettes positives (+) :**  
-   Recettes = (+95 000) + (+180 000) + (+65 000) = **+340 000 FCFA**.  
-   *(En ajoutant les 140 000 FCFA initiaux : Total recettes = 140 000 + 340 000 = 480 000 FCFA).*
+   Recettes = (+$95\,000$) + (+$180\,000$) + (+$65\,000$) = **+$340\,000$ FCFA**.  
+   *(En ajoutant les $140\,000$ FCFA initiaux : Total recettes = $140\,000$ + $340\,000$ = $480\,000$ FCFA).*
 4. **Regroupement des dépenses négatives (-) :**  
-   Dépenses = (-80 000) + (-50 000) + (-45 000) = **-175 000 FCFA**.  
-   *(Avec les 140 000 FCFA de moteur : Total dépenses = -175 000 - 140 000 = -315 000 FCFA).*
+   Dépenses = (-$80\,000$) + (-$50\,000$) + (-$45\,000$) = **-$175\,000$ FCFA**.  
+   *(Avec les $140\,000$ FCFA de moteur : Total dépenses = -$175\,000$ - $140\,000$ = -$315\,000$ FCFA).*
 5. **Résultat net global du week-end :**  
-   Bénéfice net = (+340 000) + (-175 000) = **+165 000 FCFA**.  
-   *(Ou 480 000 - 315 000 = +165 000 FCFA).*  
-   Le centre écotouristique de Booué a réalisé un **bénéfice net positif de 165 000 FCFA** sur son week-end d'activité.
+   Bénéfice net = (+$340\,000$) + (-$175\,000$) = **+$165\,000$ FCFA**.  
+   *(Ou $480\,000$ - $315\,000$ = +$165\,000$ FCFA).*  
+   Le centre écotouristique de Booué a réalisé un **bénéfice net positif de $165\,000$ FCFA** sur son week-end d'activité.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

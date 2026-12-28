@@ -18,7 +18,7 @@
 À l'issue de cette séquence, l'élève de 5ème sera capable de :
 1. Calculer l'aire latérale d'un prisme droit à l'aide de la formule : Aire latérale = Périmètre de base × hauteur (P × h).
 2. Calculer l'aire totale (Aire latérale + 2 × Aire de base) et le volume d'un prisme droit à l'aide de la formule : Volume = Aire de base × hauteur (B × h).
-3. Effectuer des conversions d'unités de volume et de capacité (1 dm³ = 1 L ; 1 m³ = 1 000 L ; 1 cm³ = 1 mL).
+3. Effectuer des conversions d'unités de volume et de capacité (1 dm³ = 1 L ; 1 m³ = $1\,000$ L ; 1 cm³ = 1 mL).
 4. Comprendre la notion d'égalité mathématique et vérifier si un nombre donné est solution d'une équation.
 5. Résoudre algébriquement des équations fondamentales du premier degré à une inconnue de types :
    - x + a = b
@@ -88,14 +88,14 @@ Le volume mesure l'espace intérieur occupé par le solide.
 
 #### C. Correspondances indispensables des unités de volume et de capacité
 - **1 dm³ = 1 Litre (L)**
-- **1 m³ = 1 000 dm³ = 1 000 Litres**
+- **1 m³ = $1\,000$ dm³ = $1\,000$ Litres**
 - **1 cm³ = 1 millilitre (mL)**
-- **1 Litre = 1 000 mL = 1 000 cm³**
+- **1 Litre = $1\,000$ mL = $1\,000$ cm³**
 
 *Résolution pour la citerne de Ntoum :*  
 - Aire de la base triangulaire : B = (1,5 × 2) / 2 = $\dfrac{3}{2}$ = **1,5 m²**.  
 - Volume de la citerne : V = B × h = 1,5 × 4 = **6 m³**.  
-- En litres : 6 m³ = 6 × 1 000 = **6 000 Litres d'eau** !
+- En litres : 6 m³ = 6 × $1\,000$ = **$6\,000$ Litres d'eau** !
 
 ---
 
@@ -163,7 +163,7 @@ c) Base triangulaire d'aire B = 14 m² et hauteur h = 5 m.
 **Exercice $1{,}2$ : Conversions d'unités**  
 Compléter :  
 a) 4,5 m³ = ... dm³ = ... Litres  
-b) 7 500 cm³ = ... dm³ = ... Litres  
+b) $7\,500$ cm³ = ... dm³ = ... Litres  
 c) 350 Litres = ... m³  
 d) 2,8 dm³ = ... cm³  
 
@@ -192,8 +192,8 @@ On considère l'équation : 3 × x + 5 = 26.
 2. Le nombre 7 est-il solution de cette équation ? Justifier.  
 
 **Exercice $2{,}3$ : Petits problèmes avec mise en équation**  
-1. Paul achète un cahier à 1 200 FCFA et un livre. Il paie au total 4 500 FCFA. Écrire une équation permettant de trouver le prix x du livre, puis résoudre cette équation.  
-2. Un taxi-clando à Libreville prend 6 passagers qui paient tous le même tarif. La recette totale du trajet est de 3 000 FCFA. Trouver le tarif x payé par chaque passager.  
+1. Paul achète un cahier à $1\,200$ FCFA et un livre. Il paie au total $4\,500$ FCFA. Écrire une équation permettant de trouver le prix x du livre, puis résoudre cette équation.  
+2. Un taxi-clando à Libreville prend 6 passagers qui paient tous le même tarif. La recette totale du trajet est de $3\,000$ FCFA. Trouver le tarif x payé par chaque passager.  
 
 ---
 
@@ -224,10 +224,10 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
 
 2. **Partie B : Algèbre et Équations (Gestion du camion-citerne)**  
    Pendant une longue période sans pluie, le collège fait venir un camion-citerne pour compléter la réserve.  
-   Le camion facture un forfait fixe de déplacement de **15 000 FCFA**, plus **2 500 FCFA par mètre cube (m³)** d'eau livrée.  
+   Le camion facture un forfait fixe de déplacement de **$15\,000$ FCFA**, plus **$2\,500$ FCFA par mètre cube (m³)** d'eau livrée.  
    a) Si le collège commande un volume de x mètres cubes d'eau, exprimer le montant total de la facture **F** en fonction de x.  
-   b) L'intendant du collège reçoit une facture totale de **45 000 FCFA**.  
-      - Écrire l'équation correspondante : 15 000 + 2 500 × x = 45 000.  
+   b) L'intendant du collège reçoit une facture totale de **$45\,000$ FCFA**.  
+      - Écrire l'équation correspondante : $15\,000$ + $2\,500$ × x = 45 000.  
       - Résoudre cette équation étape par étape pour déterminer le volume exact d'eau x livré par le camion.  
    c) La cuve était-elle vide avant la livraison ? Justifier.  
 
@@ -243,10 +243,10 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
   c) V = 14 × 5 = **70 m³**. (0,5 pt)  
 
 - **Exercice $1{,}2$ :**  
-  a) 4,5 m³ = **4 500 dm³** = **4 500 Litres**. (0,5 pt)  
-  b) 7 500 cm³ = **7,5 dm³** = **7,5 Litres**. (0,5 pt)  
+  a) 4,5 m³ = **$4\,500$ dm³** = **$4\,500$ Litres**. (0,5 pt)  
+  b) $7\,500$ cm³ = **7,5 dm³** = **7,5 Litres**. (0,5 pt)  
   c) 350 Litres = 350 dm³ = **0,35 m³**. (0,5 pt)  
-  d) 2,8 dm³ = **2 800 cm³**. (0,5 pt)  
+  d) 2,8 dm³ = **$2\,800$ cm³**. (0,5 pt)  
 
 - **Exercice $1{,}3$ :**  
   a) x = 24 - 9 = **15**. (0,5 pt)  
@@ -270,8 +270,8 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
   2. Pour x = 7 : Membre de gauche = 3 × 7 + 5 = 21 + 5 = 26. Comme 26 = 26, 7 est **la solution** de l'équation. (1 pt)  
 
 - **Exercice $2{,}3$ :**  
-  1. Équation : 1 200 + x = 4 500. D'où x = 4 500 - 1 200 = **3 300 FCFA**. (1 pt)  
-  2. Équation : 6 × x = 3 000. D'où x = 3 000 ÷ 6 = **500 FCFA** par passager. (1 pt)  
+  1. Équation : $1\,200$ + x = 4 500. D'où x = $4\,500$ - $1\,200$ = **$3\,300$ FCFA**. (1 pt)  
+  2. Équation : 6 × x = 3 000. D'où x = $3\,000$ ÷ 6 = **500 FCFA** par passager. (1 pt)  
 
 ---
 
@@ -279,17 +279,17 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
 1. **Partie A : Contenance**  
    a) Aire du triangle de base : B = (b × h_triangle) / 2 = (2 × 1,8) / 2 = **1,8 m²**. (1 pt)  
    b) Volume de la cuve : V = B × h = 1,8 × 5 = **9 m³**. (1 pt)  
-   c) Capacité en Litres : 9 m³ = 9 × 1 000 = **9 000 Litres**. (1 pt)  
+   c) Capacité en Litres : 9 m³ = 9 × $1\,000$ = **$9\,000$ Litres**. (1 pt)  
    d) Périmètre de base = 2 + 2,1 + 2,1 = 6,2 mètres.  
       Aire latérale = P × h = 6,2 × 5 = **31 m²**. (1,5 pt)  
 
 2. **Partie B : Facture et Équation**  
-   a) Facture : F = 15 000 + 2 500 × x. (1 pt)  
+   a) Facture : F = $15\,000$ + $2\,500$ × x. (1 pt)  
    b) Résolution :  
-      15 000 + 2 500 × x = 45 000  
-      2 500 × x = 45 000 - 15 000  
-      2 500 × x = 30 000  
-      x = 30 000 ÷ 2 500 = **12 m³**. (2 pts)  
+      $15\,000$ + $2\,500$ × x = $45\,000$  
+      $2\,500$ × x = $45\,000$ - $15\,000$  
+      $2\,500$ × x = $30\,000$  
+      x = $30\,000$ ÷ $2\,500$ = **12 m³**. (2 pts)  
    c) Non, le volume livré est de 12 m³, or la cuve ne peut contenir que 9 m³. Une partie a donc été livrée dans d'autres bacs ou la cuve ne pouvait pas tout contenir d'un seul coup (le volume livré dépasse la cuve de 3 m³). (1 pt)  
 
 ---
@@ -316,10 +316,10 @@ Quelle est la formule du volume d'un prisme droit ?
 Combien de litres contient exactement un volume de 1 m³ ?  
 - A) 10 Litres  
 - B) 100 Litres  
-- C) 1 000 Litres  
-- D) 10 000 Litres  
+- C) $1\,000$ Litres  
+- D) $10\,000$ Litres  
 > **Réponse : C**  
-> *Explication :* 1 m³ = 1 000 dm³ = 1 000 Litres d'eau.
+> *Explication :* 1 m³ = $1\,000$ dm³ = $1\,000$ Litres d'eau.
 
 ---
 

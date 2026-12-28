@@ -44,8 +44,8 @@
 ### Atelier 1 : Remédiation sur les Rationnels et l'Écriture Scientifique
 - **Erreur type 1 :** Laisser un signe « - » au dénominateur : 7 / (-4) (Non conforme).
   - *Correction :* Écrire immédiatement (-7) / 4 ou -($\dfrac{7}{4}$).
-- **Erreur type 2 :** Écriture scientifique non normalisée : 0,35 × 10⁴ ou 35 × 10² (FAUX).
-  - *Correction :* Il faut impérativement un chiffre non nul avant la virgule : 3,5 × 10³.
+- **Erreur type 2 :** Écriture scientifique non normalisée : 0,35 × 10⁴ ou 35 × $10^{2}$ (FAUX).
+  - *Correction :* Il faut impérativement un chiffre non nul avant la virgule : 3,5 × $10^{3}$.
 - **Exercice flash 1 :**  
   Comparer A = (-5) / 6 et B = (-7) / 8.  
   *Solution flash :* Dénominateur commun positif 24. A = (-20) / 24 et B = (-21) / 24.  
@@ -66,7 +66,7 @@
 - **Erreur type :** Confondre le théorème direct (2 milieux -> parallèle + demi-longueur) et la réciproque (1 milieu + parallèle -> 2ème milieu).
 - **Exercice flash 3 :**  
   Dans le triangle ABC, M est milieu de [AB] et N est milieu de [AC]. Si BC = 14,8 cm, que vaut MN ?  
-  *Solution flash :* D'après le 2ème théorème des milieux, MN = $\dfrac{BC}{2}$ = 14,$\dfrac{8}{2}$ = **7,4 cm**.
+  *Solution flash :* D'après le 2ème théorème des milieux, MN = $\dfrac{BC}{2}$ = $\dfrac{14{,}8}{2}$ = **7,4 cm**.
 
 ---
 
@@ -143,16 +143,16 @@ Sur la zone de triage ferroviaire :
 2. Profondeur réelle à l'échelle = $\dfrac{30}{5}$ = 6 cm.  
    Longueur sur la fuyante dessinée = 6 cm × 0,6 = **3,6 cm**. (2 pts)
 3. Il y aura **3 arêtes en traits pointillés cachés** (celles issues du sommet inférieur arrière). La face arrière est identique à la face avant (rectangle de 8 cm × 2 cm). (1 pt)
-4. Volume réel = Longueur × Hauteur × Profondeur = 40 × 10 × 30 = **12 000 m³**. (1 pt)
+4. Volume réel = Longueur × Hauteur × Profondeur = 40 × 10 × 30 = **$12\,000$ m³**. (1 pt)
 
 #### Partie B : Écriture scientifique et fret (5 points)
 1. M₂ = 5,6 × 10⁷ = 0,56 × 10⁸ kg. (1 pt)
 2. M_totale = 8,4 × 10⁸ + 0,56 × 10⁸ = (8,4 + 0,56) × 10⁸ = 8,96 × 10⁸ kg.  
    En écriture scientifique : **8,96 × 10⁸ kg**. (2 pts)
 3. Nombre de conteneurs :  
-   N = (8,96 × 10⁸) / (2 × 10⁴) = (8,$\dfrac{96}{2}$) × 10⁸⁻⁴ = 4,48 × 10⁴ conteneurs.  
+   N = (8,96 × 10⁸) / (2 × 10⁴) = ($\dfrac{8{,}96}{2}$) × 10⁸⁻⁴ = 4,48 × 10⁴ conteneurs.  
    - En écriture scientifique : **4,48 × 10⁴**.  
-   - En écriture décimale : **44 800 conteneurs**. (2 pts)
+   - En écriture décimale : **$44\,800$ conteneurs**. (2 pts)
 
 #### Partie C : Nombres rationnels et budget (5 points)
 1. Dénominateur commun : multiples de 12 (12, 24, 36) et de 8 (8, 16, 24, 32). Le plus petit multiple commun non nul est bien **24**. (1 pt)
@@ -161,10 +161,10 @@ Sur la zone de triage ferroviaire :
    Comme $\dfrac{10}{24}$ > $\dfrac{9}{24}$, c'est **l'État gabonais** qui est le premier financeur. (1,5 pt)
 3. Somme des deux parts = $\dfrac{10}{24}$ + $\dfrac{9}{24}$ = $\dfrac{19}{24}$.  
    Part de la BDEAC = 1 - $\dfrac{19}{24}$ = $\dfrac{24}{24}$ - $\dfrac{19}{24}$ = **$\dfrac{5}{24}$**. (1,5 pt)
-4. Montants en FCFA (Budget = 12 000 000 000 FCFA) :  
-   - État gabonais : 12 000 000 000 × ($\dfrac{10}{24}$) = **5 000 000 000 FCFA** (5 milliards).  
-   - Transitaires : 12 000 000 000 × ($\dfrac{9}{24}$) = **4 500 000 000 FCFA** (4,5 milliards).  
-   - BDEAC : 12 000 000 000 × ($\dfrac{5}{24}$) = **2 500 000 000 FCFA** (2,5 milliards).  
+4. Montants en FCFA (Budget = $12\,000\,000\,000$ FCFA) :  
+   - État gabonais : $12\,000\,000\,000$ × ($\dfrac{10}{24}$) = **$5\,000\,000\,000$ FCFA** (5 milliards).  
+   - Transitaires : $12\,000\,000\,000$ × ($\dfrac{9}{24}$) = **$4\,500\,000\,000$ FCFA** (4,5 milliards).  
+   - BDEAC : $12\,000\,000\,000$ × ($\dfrac{5}{24}$) = **$2\,500\,000\,000$ FCFA** (2,5 milliards).  
    Total : 5 + 4,5 + 2,5 = 12 milliards FCFA. (1 pt)
 
 #### Partie D : Géométrie et droite des milieux (5 points)

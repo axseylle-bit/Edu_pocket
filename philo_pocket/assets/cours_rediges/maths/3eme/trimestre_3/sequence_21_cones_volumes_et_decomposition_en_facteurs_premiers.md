@@ -5,7 +5,7 @@
 **Trimestre :** 3  
 **Semaine IPN :** Semaine 26 (Séquences 42 et 43)  
 **Domaines :** Géométrie dans l'espace / Arithmétique & Nombres  
-**Références IPN Gabon :** Programme officiel 2026-2027 – Volume du cône de révolution, section plane et tronc de cône (coefficient k, k³), et décomposition en produit de facteurs premiers, PGCD et fractions irréductibles.
+**Références IPN Gabon :** Programme officiel 2026-2027 – Volume du cône de révolution, section plane et tronc de cône (coefficient k, $k^{3}$), et décomposition en produit de facteurs premiers, PGCD et fractions irréductibles.
 
 ---
 
@@ -35,11 +35,11 @@
 
 #### 1. Volume d'un cône de révolution
 Le volume V d'un cône de révolution de rayon de base r et de hauteur h est égal au tiers du volume d'un cylindre de même base et de même hauteur :
-**V = ($\dfrac{1}{3}$) × Aire de base × hauteur = ($\dfrac{1}{3}$) × π × r² × h**
+**V = ($\dfrac{1}{3}$) × Aire de base × hauteur = ($\dfrac{1}{3}$) × π × $r^{2}$ × h**
 
 *Exemple didactique :*
 Pour le cône de dosage de Mouila (r = 10 cm, h = 30 cm) :
-V = ($\dfrac{1}{3}$) × π × 10² × 30 = ($\dfrac{1}{3}$) × π × 100 × 30 = 1 000 × π cm³ ≈ 3 141,6 cm³ (soit environ 3,14 litres).
+V = ($\dfrac{1}{3}$) × π × $10^{2}$ × 30 = ($\dfrac{1}{3}$) × π × 100 × 30 = $1\,000$ × π cm³ ≈ 3 141,6 cm³ (soit environ 3,14 litres).
 
 #### 2. Section plane parallèle à la base : réduction et tronc de cône
 Lorsqu'on coupe un cône de révolution de sommet S, de hauteur h = SO et de rayon r = OA par un plan parallèle à sa base passant par O' sur [SO] :
@@ -53,19 +53,19 @@ Le rapport de réduction est le nombre positif k < 1 tel que :
 
 Conséquences fondamentales sur les grandeurs :
 1. Les **longueurs** sont multipliées par **k** : h' = k × h et r' = k × r.
-2. Les **aires** (bases, surfaces latérales) sont multipliées par **k²** : Aire(petite base) = k² × Aire(grande base).
-3. Les **volumes** sont multipliés par **k³** : **V(petit cône) = k³ × V(grand cône)**.
+2. Les **aires** (bases, surfaces latérales) sont multipliées par **$k^{2}$** : Aire(petite base) = $k^{2}$ × Aire(grande base).
+3. Les **volumes** sont multipliés par **$k^{3}$** : **V(petit cône) = $k^{3}$ × V(grand cône)**.
 
 #### 4. Calcul du volume du tronc de cône
 Le volume du tronc de cône s'obtient par soustraction :
-**V(tronc) = V(grand cône) - V(petit cône) = V(grand cône) × (1 - k³)**
+**V(tronc) = V(grand cône) - V(petit cône) = V(grand cône) × (1 - $k^{3}$)**
 
 *Exemple numérique :*
 SO = 30 cm, SO' = 18 cm.
 k = $\dfrac{18}{30}$ = $\dfrac{3}{5}$ = 0,6.
-k³ = 0,6³ = 0,216.
-V(petit cône) = 0,216 × 1 000π = 216π cm³.
-V(tronc) = 1 000π - 216π = 784π cm³ ≈ 2 463 cm³.
+$k^{3}$ = 0,$6^{3}$ = 0,216.
+V(petit cône) = 0,216 × $1\,000$π = 216π cm³.
+V(tronc) = $1\,000$π - 216π = 784π cm³ ≈ $2\,463$ cm³.
 
 ---
 
@@ -83,8 +83,8 @@ Tout nombre entier naturel supérieur ou égal à 2 se décompose de manière un
 On divise successivement par les nombres premiers (2, puis 3, puis 5, 7, 11...) jusqu'à obtenir un quotient égal à 1.
 
 *Exemple de 504 et 360 :*
-- 504 = 2 × 252 = 2² × 126 = 2³ × 63 = 2³ × 3² × 7.
-- 360 = 2 × 180 = 2² × 90 = 2³ × 45 = 2³ × 3² × 5.
+- 504 = 2 × 252 = $2^{2}$ × 126 = $2^{3}$ × 63 = $2^{3}$ × $3^{2}$ × 7.
+- 360 = 2 × 180 = $2^{2}$ × 90 = $2^{3}$ × 45 = $2^{3}$ × $3^{2}$ × 5.
 
 #### 3. PGCD (Plus Grand Commun Diviseur)
 Le PGCD de deux entiers naturels a et b, noté PGCD(a ; b), est le plus grand entier qui divise à la fois a et b.
@@ -92,10 +92,10 @@ Le PGCD de deux entiers naturels a et b, noté PGCD(a ; b), est le plus grand en
 *Règle par décomposition en facteurs premiers :*
 Le PGCD est le produit de tous les **facteurs premiers communs** aux deux nombres, affectés chacun du **plus petit exposant** avec lequel ils apparaissent.
 
-Pour 504 = 2³ × 3² × 7 et 360 = 2³ × 3² × 5 :
+Pour 504 = $2^{3}$ × $3^{2}$ × 7 et 360 = $2^{3}$ × $3^{2}$ × 5 :
 Facteurs communs : 2 (plus petit exposant : 3) et 3 (plus petit exposant : 2).
 Le facteur 5 n'est présent que dans 360, et 7 que dans 504.
-Donc : **PGCD(504 ; 360) = 2³ × 3² = 8 × 9 = 72**.
+Donc : **PGCD(504 ; 360) = $2^{3}$ × $3^{2}$ = 8 × 9 = 72**.
 
 #### 4. Application aux fractions irréductibles
 Une fraction est dite **irréductible** si son numérateur et son dénominateur n'ont aucun diviseur commun autre que 1 (ils sont dits "premiers entre eux").
@@ -142,7 +142,7 @@ La coopérative agricole de Mouila produit de l'huile de palme raffinée et util
 1. Calculer le volume total du réservoir conique en m³ (arrondir au millième près).
 2. Déterminer le coefficient de réduction k correspondant au niveau de l'alarme.
 3. Calculer le volume d'huile présent dans le réservoir lorsque l'alarme se déclenche.
-4. Pour l'emballage, le savonnier dispose de 1 176 savons carrés et 784 savons ovales.
+4. Pour l'emballage, le savonnier dispose de $1\,176$ savons carrés et 784 savons ovales.
    a) Quel est le nombre maximal de cartons identiques qu'il peut préparer ?
    b) Combien chaque carton contiendra-t-il de savons carrés et de savons ovales ?
 
@@ -151,14 +151,14 @@ La coopérative agricole de Mouila produit de l'huile de palme raffinée et util
 ## Solutions détaillées des Travaux Dirigés
 
 ### Solution 1.1
-V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × π × 6² × 10 = ($\dfrac{1}{3}$) × π × 36 × 10 = 120π cm³.
+V = ($\dfrac{1}{3}$) × π × $r^{2}$ × h = ($\dfrac{1}{3}$) × π × $6^{2}$ × 10 = ($\dfrac{1}{3}$) × π × 36 × 10 = 120π cm³.
 Valeur approchée (avec π ≈ 3,14159) :
 V ≈ 120 × 3,14159 ≈ **377 cm³**.
 
 ### Solution 1.2
 1. Décompositions :
-   84 = 2 × 42 = 2² × 21 = **2² × 3 × 7**.
-   126 = 2 × 63 = 2 × 3² × 7 = **2 × 3² × 7**.
+   84 = 2 × 42 = $2^{2}$ × 21 = **$2^{2}$ × 3 × 7**.
+   126 = 2 × 63 = 2 × $3^{2}$ × 7 = **2 × $3^{2}$ × 7**.
 2. Facteurs communs avec les plus petits exposants :
    2¹ × 3¹ × 7¹ = 2 × 3 × 7 = **42**.
    Donc **PGCD(84 ; 126) = 42**.
@@ -167,7 +167,7 @@ V ≈ 120 × 3,14159 ≈ **377 cm³**.
 
 ### Solution 2.1
 1. k = h' / h = $\dfrac{8}{20}$ = $\dfrac{2}{5}$ = **0,4**.
-2. V(petit cône) = k³ × V = (0,4)³ × 600 = 0,064 × 600 = **38,4 cm³**.
+2. V(petit cône) = $k^{3}$ × V = (0,4)³ × 600 = 0,064 × 600 = **38,4 cm³**.
 3. V(tronc) = V - V(petit cône) = 600 - 38,4 = **561,6 cm³**.
 
 ### Solution 2.2
@@ -176,23 +176,23 @@ V ≈ 120 × 3,14159 ≈ **377 cm³**.
    315 = 63 × 5 + 0
    Le dernier reste non nul est 63, donc **PGCD(693 ; 315) = 63**.
 2. Décomposition :
-   693 = 3² × 7 × 11
-   315 = 3² × 5 × 7
-   Facteurs communs : 3² × 7 = 9 × 7 = 63. Le résultat est confirmé !
+   693 = $3^{2}$ × 7 × 11
+   315 = $3^{2}$ × 5 × 7
+   Facteurs communs : $3^{2}$ × 7 = 9 × 7 = 63. Le résultat est confirmé !
 
 ### Solution 3.1
 1. Volume total :
-   V = ($\dfrac{1}{3}$) × π × R² × H = ($\dfrac{1}{3}$) × π × (1,5)² × 3 = π × 2,25 ≈ **7,069 m³**.
-2. k = h' / H = 1,$\dfrac{8}{3}$ = **0,6** (ou $\dfrac{3}{5}$).
+   V = ($\dfrac{1}{3}$) × π × $R^{2}$ × H = ($\dfrac{1}{3}$) × π × (1,5)² × 3 = π × 2,25 ≈ **7,069 m³**.
+2. k = h' / H = $\dfrac{1{,}8}{3}$ = **0,6** (ou $\dfrac{3}{5}$).
 3. Volume d'huile à l'alarme :
-   V_alarme = k³ × V = (0,6)³ × 7,0686 = 0,216 × 7,0686 ≈ **1,527 m³** (soit environ 1 527 litres).
+   V_alarme = $k^{3}$ × V = (0,6)³ × 7,0686 = 0,216 × 7,0686 ≈ **1,527 m³** (soit environ $1\,527$ litres).
 4. a) On cherche PGCD(1176 ; 784) :
-      1 176 = 784 × 1 + 392
+      $1\,176$ = 784 × 1 + 392
       784 = 392 × 2 + 0
       Le dernier reste non nul est 392.
       On peut préparer au maximum **392 cartons identiques**.
    b) Composition de chaque carton :
-      Savons carrés : 1 176 ÷ 392 = **3 savons carrés**.
+      Savons carrés : $1\,176$ ÷ 392 = **3 savons carrés**.
       Savons ovales : 784 ÷ 392 = **2 savons ovales**.
 
 ---
@@ -201,12 +201,12 @@ V ≈ 120 × 3,14159 ≈ **377 cm³**.
 
 **Question 1 :**  
 Quelle est la formule exacte du volume V d'un cône de révolution de rayon r et de hauteur h ?  
-- A) V = π × r² × h  
-- B) V = ($\dfrac{1}{3}$) × π × r² × h  
-- C) V = ($\dfrac{4}{3}$) × π × r³  
+- A) V = π × $r^{2}$ × h  
+- B) V = ($\dfrac{1}{3}$) × π × $r^{2}$ × h  
+- C) V = ($\dfrac{4}{3}$) × π × $r^{3}$  
 - D) V = 2 × π × r × h  
 *Réponse correcte :* B  
-*Explication :* Le volume d'un cône vaut le tiers de l'aire de sa base circulaire (πr²) multipliée par sa hauteur h.
+*Explication :* Le volume d'un cône vaut le tiers de l'aire de sa base circulaire (π$r^{2}$) multipliée par sa hauteur h.
 
 **Question 2 :**  
 Si un cône est réduit avec un rapport k = 0,5, par quel facteur son volume est-il multiplié ?  
@@ -215,7 +215,7 @@ Si un cône est réduit avec un rapport k = 0,5, par quel facteur son volume est
 - C) 0,125  
 - D) 0,05  
 *Réponse correcte :* C  
-*Explication :* Dans une réduction de rapport k, les volumes sont multipliés par k³. Ici k³ = (0,5)³ = 0,125 (soit $\dfrac{1}{8}$).
+*Explication :* Dans une réduction de rapport k, les volumes sont multipliés par $k^{3}$. Ici $k^{3}$ = (0,5)³ = 0,125 (soit $\dfrac{1}{8}$).
 
 **Question 3 :**  
 Lequel des nombres suivants est un nombre premier ?  
@@ -228,12 +228,12 @@ Lequel des nombres suivants est un nombre premier ?
 
 **Question 4 :**  
 Quelle est la décomposition en produit de facteurs premiers du nombre 180 ?  
-- A) 2² × 3² × 5  
-- B) 2³ × 3 × 5  
+- A) $2^{2}$ × $3^{2}$ × 5  
+- B) $2^{3}$ × 3 × 5  
 - C) 4 × 9 × 5  
-- D) 2 × 3³ × 5  
+- D) 2 × $3^{3}$ × 5  
 *Réponse correcte :* A  
-*Explication :* 180 = 2 × 90 = 2² × 45 = 2² × 3² × 5. Les facteurs 4 et 9 ne sont pas premiers, ce qui élimine l'option C.
+*Explication :* 180 = 2 × 90 = $2^{2}$ × 45 = $2^{2}$ × $3^{2}$ × 5. Les facteurs 4 et 9 ne sont pas premiers, ce qui élimine l'option C.
 
 **Question 5 :**  
 Quel est le PGCD des nombres 72 et 108 ?  
@@ -242,7 +242,7 @@ Quel est le PGCD des nombres 72 et 108 ?
 - C) 36  
 - D) 72  
 *Réponse correcte :* C  
-*Explication :* 72 = 2³ × 3² et 108 = 2² × 3³. Les facteurs communs avec les plus petits exposants sont 2² × 3² = 4 × 9 = 36.
+*Explication :* 72 = $2^{3}$ × $3^{2}$ et 108 = $2^{2}$ × $3^{3}$. Les facteurs communs avec les plus petits exposants sont $2^{2}$ × $3^{2}$ = 4 × 9 = 36.
 
 **Question 6 :**  
 Quelle est la forme irréductible de la fraction $\dfrac{45}{60}$ ?  
@@ -260,7 +260,7 @@ Un cône de volume 270 cm³ est sectionné par un plan parallèle à la base au 
 - C) 10 cm³  
 - D) 81 cm³  
 *Réponse correcte :* C  
-*Explication :* V' = k³ × V = ($\dfrac{1}{3}$)³ × 270 = ($\dfrac{1}{27}$) × 270 = 10 cm³.
+*Explication :* V' = $k^{3}$ × V = ($\dfrac{1}{3}$)³ × 270 = ($\dfrac{1}{27}$) × 270 = 10 cm³.
 
 **Question 8 :**  
 Deux nombres a et b sont dits "premiers entre eux" si :  

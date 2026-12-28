@@ -21,7 +21,7 @@
    - Démontrer le parallélisme ou le non-parallélisme de droites par la réciproque et la contraposée du théorème de Thalès.
    - Rendre rationnel un dénominateur en utilisant les expressions conjuguées.
    - Manipuler la valeur absolue pour calculer des distances sur une droite graduée et résoudre des équations du type |x - a| = r.
-   - Appliquer les coefficients de réduction k, k² et k³ sur les sections planes de pyramides.
+   - Appliquer les coefficients de réduction k, $k^{2}$ et $k^{3}$ sur les sections planes de pyramides.
    - Traduire des conditions réelles par des intervalles de R, calculer leur intersection et leur réunion, et encadrer des grandeurs composées.
 2. **Identifier ses obstacles d'apprentissage** à travers l'analyse de sa production et la grille critériée IPN.
 3. **Mettre en œuvre des activités correctives ciblées** pour consolider ses compétences avant d'aborder le Palier 4.
@@ -35,7 +35,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Diagnostic & Consignes** | 1 séance de 50 min | Présente le Grand Problème d'Intégration de la station d'eau de Makokou et explicite les critères C1, C2, C3. | Analyse l'énoncé, identifie les contraintes métriques et planifie ses calculs. | Fiche descriptive, grille critériée IPN. |
 | **2. Production autonome (Évaluation)** | 2 séances de 50 min | Administre l'épreuve sommativo-formative en conditions individuelles d'examen. | Résout les trois volets du problème, justifie avec rigueur le parallélisme et les lois de réduction. | Copie d'évaluation, calculatrice, instruments de géométrie. |
-| **3. Analyse d'erreurs & Remédiation** | 2 séances de 50 min | Anime 3 ateliers différenciés : Atelier 1 (Intervalles et encadrements), Atelier 2 (Radicaux conjugués et Thalès), Atelier 3 (Sections de pyramides k³). | Corrige sa copie, identifie les erreurs de méthode (inversion de bornes, oubli d'ordre dans Thalès) et résout les fiches d'exercices ciblées. | Fiches de remédiation, tableau. |
+| **3. Analyse d'erreurs & Remédiation** | 2 séances de 50 min | Anime 3 ateliers différenciés : Atelier 1 (Intervalles et encadrements), Atelier 2 (Radicaux conjugués et Thalès), Atelier 3 (Sections de pyramides $k^{3}$). | Corrige sa copie, identifie les erreurs de méthode (inversion de bornes, oubli d'ordre dans Thalès) et résout les fiches d'exercices ciblées. | Fiches de remédiation, tableau. |
 | **4. Post-évaluation & Validation** | 1 séance de 50 min | Administre le mini-quiz interactif PhiloPocket pour valider le franchissement du Palier 3. | Répond aux 8 questions de contrôle pour mesurer ses progrès. | Mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
@@ -81,7 +81,7 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 
 ### 2. Barème et critères d'évaluation IPN
 - **Critère C1 (Pertinence des outils mathématiques choisis) :** 8 points  
-  - Choix de la réciproque de Thalès, de la formule du volume d'une pyramide, des coefficients d'échelle k³, et de la méthode du conjugué.
+  - Choix de la réciproque de Thalès, de la formule du volume d'une pyramide, des coefficients d'échelle $k^{3}$, et de la méthode du conjugué.
 - **Critère C2 (Justesse mathématique et rigueur des calculs) :** 8 points  
   - Calculs numériques exacts, respect de la condition d'ordre dans Thalès, encadrement correct avec amplitude 0,01.
 - **Critère C3 (Qualité de la rédaction et communication) :** 4 points  
@@ -96,8 +96,8 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 | Domaine | Erreur typique observée | Cause de l'erreur | Règle de remédiation immédiate |
 | :--- | :--- | :--- | :--- |
 | **Thalès (Réciproque)** | Conclure au parallélisme sans vérifier l'ordre des points | Oubli de la condition géométrique d'alignement dans le même ordre | Toujours écrire : « Les points ..., ... et ..., ... sont alignés dans le même ordre, et comme rapport 1 = rapport 2, alors ($d_1$) // ($d_2$) ». |
-| **Radicaux conjugués** | Multiplier par (a + $\sqrt{b}$) seulement au numérateur ou oublier de changer le signe | Confusion avec la réduction au même dénominateur | Multiplier numérateur **ET** dénominateur par le conjugué exact (a - $\sqrt{b}$) pour former a² - b². |
-| **Réduction géométrique** | Multiplier le volume par k au lieu de k³ | Oubli des dimensions (longueur = 1D, aire = 2D, volume = 3D) | Retenir : Longueur × k ; Aire × **k²** ; Volume × **k³**. |
+| **Radicaux conjugués** | Multiplier par (a + $\sqrt{b}$) seulement au numérateur ou oublier de changer le signe | Confusion avec la réduction au même dénominateur | Multiplier numérateur **ET** dénominateur par le conjugué exact (a - $\sqrt{b}$) pour former $a^{2}$ - $b^{2}$. |
+| **Réduction géométrique** | Multiplier le volume par k au lieu de $k^{3}$ | Oubli des dimensions (longueur = 1D, aire = 2D, volume = 3D) | Retenir : Longueur × k ; Aire × **$k^{2}$** ; Volume × **$k^{3}$**. |
 | **Intervalles & Inégalités** | Multiplier par -1 sans inverser les bornes : si 2 ≤ x ≤ 5 alors -2 ≤ -x ≤ -5 | Incompréhension de l'ordre sur les négatifs | Multiplier par un négatif inverse les inégalités : **-5 ≤ -x ≤ -2**. |
 | **Valeur absolue** | Écrire |-8| = -8 ou |x - 3| = -2 a pour solution x = 1 | Oubli qu'une valeur absolue est toujours positive ou nulle | Une valeur absolue ne peut jamais être égale à un nombre strictement négatif (équation impossible). |
 
@@ -150,12 +150,12 @@ Dans la province de l'Ogooué-Ivindo, un campement écotouristique installe une 
    Comme $\dfrac{2}{3}$ ≠ $\dfrac{5}{8}$, les rapports ne sont pas égaux. D'après la contraposée de Thalès, les droites (EF) et (AC) ne sont pas parallèles.
 
 ### Volet B : Réservoir pyramidal
-1. Base = 6² = 36 m².  
+1. Base = $6^{2}$ = 36 m².  
    V_total = ($\dfrac{1}{3}$) × 36 × 9 = 12 × 9 = **108 m³**.
 2. k = $\dfrac{h}{H}$ = $\dfrac{3}{9}$ = **$\dfrac{1}{3}$**.
-3. V_boues = k³ × V_total = ($\dfrac{1}{3}$)³ × 108 = ($\dfrac{1}{27}$) × 108 = **4 m³**.
+3. V_boues = $k^{3}$ × V_total = ($\dfrac{1}{3}$)³ × 108 = ($\dfrac{1}{27}$) × 108 = **4 m³**.
 4. Volume d'eau claire (tronc) : V_eau = V_total - V_boues = 108 - 4 = **104 m³**.  
-   En litres : 104 × 1 000 = **104 000 litres**.
+   En litres : 104 × $1\,000$ = **$104\,000$ litres**.
 
 ### Volet C : Tolérance et calcul numérique
 1. I = [150 ; 250] et J = [80 ; 180].  
@@ -207,7 +207,7 @@ B. 9
 C. 27  
 D. 81  
 *Réponse correcte :* C  
-*Explication :* Le volume est multiplié par k³ : 3³ = 27.
+*Explication :* Le volume est multiplié par $k^{3}$ : $3^{3}$ = 27.
 
 **Question 3 :** Quelle condition indispensable garantit que (MN) // (BC) lorsque $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ ?  
 A. Les points doivent être alignés dans le même ordre  
@@ -247,7 +247,7 @@ B. 16 cm³
 C. 8 cm³  
 D. 4 cm³  
 *Réponse correcte :* C  
-*Explication :* V' = k³ × V = ($\dfrac{1}{2}$)³ × 64 = ($\dfrac{1}{8}$) × 64 = 8 cm³.
+*Explication :* V' = $k^{3}$ × V = ($\dfrac{1}{2}$)³ × 64 = ($\dfrac{1}{8}$) × 64 = 8 cm³.
 
 **Question 8 :** L'équation |x + 5| = -3 admet :  
 A. Une solution unique x = -8  

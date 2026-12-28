@@ -19,8 +19,8 @@
 1. **Comprendre et utiliser la notion d'événement contraire** : pour tout événement A, son contraire noté Ā vérifie P(Ā) = 1 - P(A).
 2. **Construire et exploiter un arbre pondéré de probabilités** pour modéliser une expérience aléatoire à deux épreuves successives indépendantes.
 3. **Calculer la probabilité d'une issue composée** en multipliant les probabilités rencontrées le long du chemin sur l'arbre pondéré.
-4. **Énoncer avec précision la réciproque du théorème de Pythagore** : dans un triangle ABC, si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés (BC² = AB² + AC²), alors le triangle ABC est rectangle en A.
-5. **Démontrer qu'un triangle n'est pas rectangle** en utilisant la contraposée du théorème de Pythagore (BC² ≠ AB² + AC²).
+4. **Énoncer avec précision la réciproque du théorème de Pythagore** : dans un triangle ABC, si le carré du plus grand côté est égal à la somme des carrés des deux autres côtés ($BC^{2}$ = $AB^{2}$ + $AC^{2}$), alors le triangle ABC est rectangle en A.
+5. **Démontrer qu'un triangle n'est pas rectangle** en utilisant la contraposée du théorème de Pythagore ($BC^{2}$ ≠ $AB^{2}$ + $AC^{2}$).
 6. **Résoudre des situations d'expertise industrielle et de maçonnerie** au Gabon (règle des maçons 3-4-5 pour l'équerre d'un bâtiment à Mouila, contrôle qualité de fûts d'huile de palme à Mouila-Bifoun).
 
 ---
@@ -50,7 +50,7 @@ Pour s'assurer que l'angle entre le mur nord et le mur est est parfaitement droi
 - De A à C, le long du mur est, il mesure exactement AC = 3,6 m.
 - En tendant un ruban d'acier en diagonale de B à C, il lit BC = 6,0 m.
 1. Quel est le côté le plus long de ce triangle de piquets ?
-2. Calculer séparément le carré de BC d'une part, et la somme AB² + AC² d'autre part.
+2. Calculer séparément le carré de BC d'une part, et la somme $AB^{2}$ + $AC^{2}$ d'autre part.
 3. Les deux résultats sont-ils égaux ? Que peut-on conclure sur l'angle $\widehat{BAC}$ et la perpendicularité des deux murs ?
 
 ---
@@ -64,19 +64,19 @@ L'angle droit est situé au sommet opposé au plus long côté (qui devient l'hy
 #### B. Protocole de rédaction rigoureux en 3 étapes (Exigence IPN Gabon)
 Pour prouver qu'un triangle ABC est rectangle :
 1. **Étape 1 :** Identifier le plus grand côté et calculer son carré de façon **isolée** :  
-   BC² = 6² = **36**.
+   $BC^{2}$ = $6^{2}$ = **36**.
 2. **Étape 2 :** Calculer la somme des carrés des deux autres côtés de façon **isolée** :  
-   AB² + AC² = 4,8² + 3,6² = 23,04 + 12,96 = **36**.
+   $AB^{2}$ + $AC^{2}$ = 4,$8^{2}$ + 3,$6^{2}$ = 23,04 + 12,96 = **36**.
 3. **Étape 3 :** Constater l'égalité et conclure en citant le théorème :  
-   On constate que **BC² = AB² + AC²**.  
+   On constate que **$BC^{2}$ = $AB^{2}$ + $AC^{2}$**.  
    Donc, d'après la **réciproque du théorème de Pythagore**, le triangle ABC est rectangle en A.
 
 #### C. Démontrer qu'un triangle n'est pas rectangle (Contraposée)
 Si, après calculs isolés, le carré du plus grand côté **n'est pas égal** à la somme des carrés des deux autres côtés :
 - *Exemple :* Triangle RST avec RS = 5 cm, ST = 7 cm et RT = 8 cm.
-  - Le plus grand côté est [RT] : RT² = 8² = **64**.
-  - Somme des deux autres carrés : RS² + ST² = 5² + 7² = 25 + 49 = **74**.
-  - Comme 64 ≠ 74, on a **RT² ≠ RS² + ST²**.
+  - Le plus grand côté est [RT] : $RT^{2}$ = $8^{2}$ = **64**.
+  - Somme des deux autres carrés : $RS^{2}$ + $ST^{2}$ = $5^{2}$ + $7^{2}$ = 25 + 49 = **74**.
+  - Comme 64 ≠ 74, on a **$RT^{2}$ ≠ $RS^{2}$ + $ST^{2}$**.
   - Si le triangle était rectangle, l'égalité de Pythagore serait vérifiée. Comme elle ne l'est pas, le triangle RST **n'est pas rectangle** (contraposée de Pythagore).
 
 ---
@@ -162,14 +162,14 @@ Sur la carte maritime du SHOM :
 
 ### Niveau 1
 1. Le plus long côté est KM = 15 cm.
-   - KM² = 15² = 225.
-   - KL² + LM² = 9² + 12² = 81 + 144 = 225.
-   On constate que KM² = KL² + LM².
+   - KM² = $15^{2}$ = 225.
+   - $KL^{2}$ + $LM^{2}$ = $9^{2}$ + $12^{2}$ = 81 + 144 = 225.
+   On constate que KM² = $KL^{2}$ + $LM^{2}$.
    D'après la réciproque du théorème de Pythagore, le triangle KLM est rectangle en L.
 2. Le plus grand côté est DF = 11 cm.
-   - DF² = 11² = 121.
-   - DE² + EF² = 7² + 8² = 49 + 64 = 113.
-   Comme 121 ≠ 113, DF² ≠ DE² + EF².
+   - $DF^{2}$ = $11^{2}$ = 121.
+   - $DE^{2}$ + $EF^{2}$ = $7^{2}$ + $8^{2}$ = 49 + 64 = 113.
+   Comme 121 ≠ 113, $DF^{2}$ ≠ $DE^{2}$ + $EF^{2}$.
    Le triangle DEF n'est pas rectangle.
 3. 
    a. Effectif total = 12 + 8 = 20 stylos. P(Bleu) = $\dfrac{12}{20}$ = $\dfrac{3}{5}$ = 0,6.
@@ -186,15 +186,15 @@ Sur la carte maritime du SHOM :
       P(V ; R) = ($\dfrac{2}{5}$) × ($\dfrac{3}{5}$) = $\dfrac{6}{25}$ = 0,24.
       P(Différentes) = $\dfrac{6}{25}$ + $\dfrac{6}{25}$ = $\dfrac{12}{25}$ = 0,48.
 2. Le plus grand côté est BC = 6 cm.
-   - BC² = 6² = 36.
-   - AB² + AC² = (2$\sqrt{5}$)² + 4² = (4 × 5) + 16 = 20 + 16 = 36.
-   Comme BC² = AB² + AC², d'après la réciproque du théorème de Pythagore, ABC est un triangle rectangle en A.
+   - $BC^{2}$ = $6^{2}$ = 36.
+   - $AB^{2}$ + $AC^{2}$ = (2$\sqrt{5}$)² + $4^{2}$ = (4 × 5) + 16 = 20 + 16 = 36.
+   Comme $BC^{2}$ = $AB^{2}$ + $AC^{2}$, d'après la réciproque du théorème de Pythagore, ABC est un triangle rectangle en A.
 
 ### Niveau 3
 1. Le plus grand côté est AB = 40 km.
-   - AB² = 40² = 1 600.
-   - PA² + PB² = 24² + 32² = 576 + 1 024 = 1 600.
-   On constate que AB² = PA² + PB². D'après la réciproque du théorème de Pythagore, le triangle APB est rectangle en P.
+   - $AB^{2}$ = $40^{2}$ = 1 600.
+   - $PA^{2}$ + $PB^{2}$ = $24^{2}$ + $32^{2}$ = 576 + $1\,024$ = 1 600.
+   On constate que $AB^{2}$ = $PA^{2}$ + $PB^{2}$. D'après la réciproque du théorème de Pythagore, le triangle APB est rectangle en P.
 2. 
    a. Arbre pondéré :
       - Nœud 1 : Traversée réussie T (0,9) ou Échec T̄ (0,1).
@@ -218,7 +218,7 @@ B. Triangle rectangle
 C. Triangle isocèle  
 D. Triangle équilatéral  
 *Réponse correcte :* B  
-*Explication :* 10² = 100 et 6² + 8² = 36 + 64 = 100. Comme 10² = 6² + 8², le triangle est rectangle.
+*Explication :* $10^{2}$ = 100 et $6^{2}$ + $8^{2}$ = 36 + 64 = 100. Comme $10^{2}$ = $6^{2}$ + $8^{2}$, le triangle est rectangle.
 
 **Question 2 :** Si la probabilité d'un événement A est 0,73, quelle est la probabilité de son événement contraire Ā ?  
 A. 0,73  
@@ -253,12 +253,12 @@ D. 0,125
 *Explication :* P(Cœur puis Cœur) = 0,25 × 0,25 = 0,0625 (soit $\dfrac{1}{16}$).
 
 **Question 6 :** Soit un triangle de côtés 5 cm, 12 cm et 14 cm. Quelle égalité permet de savoir s'il est rectangle ?  
-A. 14² = 196 et 5² + 12² = 169  
-B. 14² = 169 et 5² + 12² = 196  
-C. 14 + 12 = 26 et 5² = 25  
-D. 12² = 144 et 5 × 14 = 70  
+A. $14^{2}$ = 196 et $5^{2}$ + $12^{2}$ = 169  
+B. $14^{2}$ = 169 et $5^{2}$ + $12^{2}$ = 196  
+C. 14 + 12 = 26 et $5^{2}$ = 25  
+D. $12^{2}$ = 144 et 5 × 14 = 70  
 *Réponse correcte :* A  
-*Explication :* 14² = 196 et 5² + 12² = 25 + 144 = 169. Comme 196 ≠ 169, le triangle n'est pas rectangle.
+*Explication :* $14^{2}$ = 196 et $5^{2}$ + $12^{2}$ = 25 + 144 = 169. Comme 196 ≠ 169, le triangle n'est pas rectangle.
 
 **Question 7 :** Quelle est la somme des probabilités des branches issues d'un même nœud dans un arbre pondéré ?  
 A. 0  
@@ -274,7 +274,7 @@ B. Oui, rectangle en A
 C. Oui, rectangle en B  
 D. Oui, rectangle en C  
 *Réponse correcte :* B  
-*Explication :* Le plus grand côté est BC = 4 (4² = 16). AB² + AC² = ($\sqrt{7}$)² + 3² = 7 + 9 = 16. Donc BC² = AB² + AC² : le triangle est rectangle en A.
+*Explication :* Le plus grand côté est BC = 4 ($4^{2}$ = 16). $AB^{2}$ + $AC^{2}$ = ($\sqrt{7}$)² + $3^{2}$ = 7 + 9 = 16. Donc $BC^{2}$ = $AB^{2}$ + $AC^{2}$ : le triangle est rectangle en A.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

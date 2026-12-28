@@ -99,7 +99,7 @@ La moyenne simple d'une série de valeurs x₁, x₂, ..., xₙ est le quotient 
 Un élève de 4ème au CES Mamadou Lewo de Franceville a obtenu les notes suivantes en devoirs maison : 14 ; 11 ; 16 ; 13 ; 18.  
 Somme des notes = 14 + 11 + 16 + 13 + 18 = 72.  
 Nombre de notes N = 5.  
-Moyenne = $\dfrac{72}{5}$ = **14,$\dfrac{4}{20}$**.
+Moyenne = $\dfrac{72}{5}$ = **14,4 / 20**.
 
 #### B. Moyenne pondérée (avec effectifs ou coefficients)
 Lorsque les valeurs xᵢ ont des effectifs ou des coefficients nᵢ différents, on utilise la **moyenne pondérée** :  
@@ -119,7 +119,7 @@ Calcul de la moyenne pondérée :
 2. Somme totale des coefficients :  
    1 + 1 + 2 + 4 = **8**.
 3. Moyenne trimestrielle :  
-   M = $\dfrac{99}{8}$ = **12,$\dfrac{375}{20}$** (soit environ 12,$\dfrac{38}{20}$ au centième près).
+   M = $\dfrac{99}{8}$ = **12,375 / 20** (soit environ 12,38 / 20 au centième près).
 
 ---
 
@@ -209,7 +209,7 @@ vecteur $\overrightarrow{AD}$ + vecteur $\overrightarrow{CB}$ = (vecteur $\overr
 ### Exercice 6 (4 points)
 a) 4 + 6 + 11 + 5 + 4 = **30 élèves**. (1 pt)  
 b) Somme = (8×4) + (10×6) + (12×11) + (14×5) + (16×4) = 32 + 60 + 132 + 70 + 64 = **358**.  
-   Moyenne = $\dfrac{358}{30}$ ≈ **11,$\dfrac{93}{20}$**. (2 pts)  
+   Moyenne = $\dfrac{358}{30}$ ≈ **11,93 / 20**. (2 pts)  
 c) Élèves ayant ≥ 10 : 6 + 11 + 5 + 4 = 26 élèves.  
    Pourcentage = ($\dfrac{26}{30}$) × 100 ≈ **86,67 %**. (1 pt)
 
@@ -218,7 +218,7 @@ a) Total = (15×3) + (20×7) + (25×8) + (30×5) + (35×2) = 45 + 140 + 200 + 15
 b) Moyenne = $\dfrac{605}{25}$ = **24,2 sacs par planteur**. (1 pt)  
 c) Trajectoire : vecteur $\overrightarrow{OA}$ + vecteur $\overrightarrow{AB}$ = **vecteur $\overrightarrow{OB}$** (d'après Chasles). (1 pt)  
    Dans le triangle OAB rectangle en A, d'après le théorème de Pythagore :  
-   OB² = OA² + AB² = 400² + 300² = 160 000 + 90 000 = 250 000.  
+   $OB^{2}$ = $OA^{2}$ + $AB^{2}$ = $400^{2}$ + $300^{2}$ = $160\,000$ + $90\,000$ = 250 000.  
    OB = $\sqrt{250}$ 000 = **500 mètres**. (1 pt)
 
 ---
@@ -292,7 +292,7 @@ B. 5 km
 C. 1 km  
 D. 12 km  
 *Réponse correcte :* B  
-*Explication :* Dans le triangle ABC rectangle en B, d'après Pythagore : AC² = AB² + BC² = 3² + 4² = 9 + 16 = 25, donc AC = $\sqrt{25}$ = 5 km.
+*Explication :* Dans le triangle ABC rectangle en B, d'après Pythagore : $AC^{2}$ = $AB^{2}$ + $BC^{2}$ = $3^{2}$ + $4^{2}$ = 9 + 16 = 25, donc AC = $\sqrt{25}$ = 5 km.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

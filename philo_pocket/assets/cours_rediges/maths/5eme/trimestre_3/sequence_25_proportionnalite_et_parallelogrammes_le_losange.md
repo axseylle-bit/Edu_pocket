@@ -48,9 +48,9 @@
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Au marché de Mont-Bouët à Libreville, un grossiste vend du café moulu de l'Ogooué-Lolo :
-- 3 paquets de café coûtent **4 500 FCFA**.
+- 3 paquets de café coûtent **$4\,500$ FCFA**.
 - Une cliente souhaite acheter **7 paquets**.
-- Un autre commerçant dispose de **18 000 FCFA** et veut savoir combien de paquets il peut acquérir.
+- Un autre commerçant dispose de **$18\,000$ FCFA** et veut savoir combien de paquets il peut acquérir.
 
 Comment modéliser ces achats à l'aide d'un tableau de proportionnalité et calculer rapidement les valeurs manquantes ?
 
@@ -61,9 +61,9 @@ Comment modéliser ces achats à l'aide d'un tableau de proportionnalité et cal
 #### A. Tableau et Coefficient de proportionnalité
 - Deux grandeurs sont proportionnelles si l'on passe des valeurs de la première ligne à celles de la deuxième ligne en **multipliant toujours par un même nombre non nul**, appelé le **coefficient de proportionnalité**.
 - Dans notre exemple :  
-  Coefficient k = 4 500 ÷ 3 = **1 500 FCFA par paquet**.  
-  - Pour 7 paquets : 7 × 1 500 = **10 500 FCFA**.  
-  - Pour 18 000 FCFA : 18 000 ÷ 1 500 = **12 paquets**.
+  Coefficient k = $4\,500$ ÷ 3 = **$1\,500$ FCFA par paquet**.  
+  - Pour 7 paquets : 7 × $1\,500$ = **$10\,500$ FCFA**.  
+  - Pour $18\,000$ FCFA : $18\,000$ ÷ $1\,500$ = **12 paquets**.
 
 #### B. La Quatrième Proportionnelle et le Produit en Croix
 Dans un tableau de proportionnalité à quatre cases :
@@ -80,9 +80,9 @@ On en déduit la valeur de l'inconnue x :
 #### C. Calculer un Pourcentage
 Appliquer un pourcentage de **p %** à une quantité **Q**, c'est multiplier cette quantité par **$\dfrac{p}{100}$** :  
 **Valeur = Q × ($\dfrac{p}{100}$)**  
-*Exemple :* Lors d'une promotion dans un magasin d'électroménager à Akanda, un téléviseur affiché à 180 000 FCFA bénéficie d'une remise de 15 %.  
-- Montant de la réduction : 180 000 × $\dfrac{15}{100}$ = 180 000 × 0,15 = **27 000 FCFA**.  
-- Prix après réduction : 180 000 - 27 000 = **153 000 FCFA**.
+*Exemple :* Lors d'une promotion dans un magasin d'électroménager à Akanda, un téléviseur affiché à $180\,000$ FCFA bénéficie d'une remise de 15 %.  
+- Montant de la réduction : $180\,000$ × $\dfrac{15}{100}$ = $180\,000$ × 0,15 = **$27\,000$ FCFA**.  
+- Prix après réduction : $180\,000$ - $27\,000$ = **$153\,000$ FCFA**.
 
 ---
 
@@ -162,7 +162,7 @@ Appliquer un pourcentage de **p %** à une quantité **Q**, c'est multiplier cet
 Compléter les tableaux de proportionnalité suivants à l'aide du produit en croix ou du coefficient :  
 a) Tableau 1 :  
 | Quantité (kg) | 4 | 7 |  
-| Prix (FCFA) | 6 000 | **x** |  
+| Prix (FCFA) | $6\,000$ | **x** |  
 
 b) Tableau 2 :  
 | Distance (km) | 120 | **y** |  
@@ -170,10 +170,10 @@ b) Tableau 2 :
 
 **Exercice $1{,}2$ : Pourcentages directs**  
 Calculer sans calculatrice :  
-a) 10 % de 45 000 FCFA  
+a) 10 % de $45\,000$ FCFA  
 b) 25 % de 80 litres  
 c) 50 % de 240 élèves  
-d) 20 % de 15 000 FCFA  
+d) 20 % de $15\,000$ FCFA  
 
 **Exercice $1{,}3$ : Propriétés du losange**  
 Soit ABCD un losange de centre O tel que AB = 6 cm, AC = 8 cm et BD = 6 cm.  
@@ -192,7 +192,7 @@ Soit ABCD un losange de centre O tel que AB = 6 cm, AC = 8 cm et BD = 6 cm.
 3. Dans un triangle isocèle ABC en A, on construit le symétrique D de A par rapport au milieu I de [BC]. Quelle est la nature exacte du quadrilatère ABDC ? Démontrer.  
 
 **Exercice $2{,}2$ : Situation commerciale**  
-Un sac de ciment coûte habituellement 5 500 FCFA. Pendant une promotion de rentrée, le quincaillier accorde une remise de 12 %.  
+Un sac de ciment coûte habituellement $5\,500$ FCFA. Pendant une promotion de rentrée, le quincaillier accorde une remise de 12 %.  
 1. Quel est le montant de la réduction ?  
 2. Quel est le nouveau prix payé par le client ?  
 3. Un artisan maçon achète 40 sacs avec cette promotion. Combien économise-t-il au total ?  
@@ -229,7 +229,7 @@ Un sac de ciment coûte habituellement 5 500 FCFA. Pendant une promotion de rent
 2. **Partie Proportionnalité & Budget de fabrication :**  
    Pour fabriquer un panneau, la coopérative utilise des perles de couleur et des tiges de rotin naturel.  
    a) Il faut 150 grammes de perles pour couvrir une surface de 600 cm². Quelle masse totale de perles en grammes faut-il pour recouvrir la surface complète du losange ?  
-   b) Le coût des matières premières pour un panneau s'élève à 35 000 FCFA.  
+   b) Le coût des matières premières pour un panneau s'élève à $35\,000$ FCFA.  
    La coopérative réalise un bénéfice de 35 % sur le prix de revient.  
    - Calculer le montant du bénéfice en FCFA.  
    - Déterminer le prix de vente d'un panneau à l'hôtel.  
@@ -242,14 +242,14 @@ Un sac de ciment coûte habituellement 5 500 FCFA. Pendant une promotion de rent
 
 ### Corrigé Niveau 1
 - **Exercice $1{,}1$ :**  
-  a) x = (7 × 6 000) ÷ 4 = 42 000 ÷ 4 = **10 500 FCFA**. (1 pt)  
+  a) x = (7 × $6\,000$) ÷ 4 = $42\,000$ ÷ 4 = **$10\,500$ FCFA**. (1 pt)  
   b) Coefficient = 120 ÷ 8 = 15 $\dfrac{km}{L}$. y = 14 × 15 = **210 km** (ou (120 × 14) / 8 = 210 km). (1 pt)  
 
 - **Exercice $1{,}2$ :**  
-  a) 10 % de 45 000 = 45 000 ÷ 10 = **4 500 FCFA**. (0,5 pt)  
+  a) 10 % de $45\,000$ = $45\,000$ ÷ 10 = **$4\,500$ FCFA**. (0,5 pt)  
   b) 25 % de 80 = 80 ÷ 4 = **20 litres**. (0,5 pt)  
   c) 50 % de 240 = 240 ÷ 2 = **120 élèves**. (0,5 pt)  
-  d) 20 % de 15 000 = 15 000 ÷ 5 = **3 000 FCFA**. (0,5 pt)  
+  d) 20 % de $15\,000$ = $15\,000$ ÷ 5 = **$3\,000$ FCFA**. (0,5 pt)  
 
 - **Exercice $1{,}3$ :**  
   1. Par définition du losange, ses 4 côtés sont égaux : BC = CD = DA = AB = **6 cm**. (0,5 pt)  
@@ -266,9 +266,9 @@ Un sac de ciment coûte habituellement 5 500 FCFA. Pendant une promotion de rent
   3. Par construction, I est le milieu de [BC] et de [AD]. Le quadrilatère ABDC a ses diagonales qui se coupent en leur milieu, c'est donc un parallélogramme. De plus, ABC étant isocèle en A, on a AB = AC. Deux côtés consécutifs sont donc égaux. Le quadrilatère ABDC est donc un **losange**. (1,5 pt)  
 
 - **Exercice $2{,}2$ :**  
-  1. Montant de la réduction : 5 500 × $\dfrac{12}{100}$ = **660 FCFA**. (1 pt)  
-  2. Nouveau prix : 5 500 - 660 = **4 840 FCFA**. (1 pt)  
-  3. Économie pour 40 sacs : 40 × 660 = **26 400 FCFA**. (1 pt)  
+  1. Montant de la réduction : $5\,500$ × $\dfrac{12}{100}$ = **660 FCFA**. (1 pt)  
+  2. Nouveau prix : $5\,500$ - 660 = **$4\,840$ FCFA**. (1 pt)  
+  3. Économie pour 40 sacs : 40 × 660 = **$26\,400$ FCFA**. (1 pt)  
 
 ---
 
@@ -278,17 +278,17 @@ Un sac de ciment coûte habituellement 5 500 FCFA. Pendant une promotion de rent
    b) Les diagonales se coupent en leur milieu :  
       OA = $\dfrac{AC}{2}$ = $\dfrac{72}{2}$ = **36 cm** ; OB = $\dfrac{BD}{2}$ = $\dfrac{96}{2}$ = **48 cm**. (1 pt)  
    c) Périmètre du losange : P = 4 × AB = 4 × 60 = **240 cm** (soit 2,40 m). (1 pt)  
-   d) Aire du losange : A = (D × d) / 2 = (96 × 72) / 2 = 6 $\dfrac{912}{2}$ = **3 456 cm²**. (1,5 pt)  
+   d) Aire du losange : A = (D × d) / 2 = (96 × 72) / 2 = 6 $\dfrac{912}{2}$ = **$3\,456$ cm²**. (1,5 pt)  
 
 2. **Partie Proportionnalité & Budget :**  
    a) Masse de perles : La masse est proportionnelle à la surface.  
-      M = (3 456 × 150) ÷ 600 = 518 400 ÷ 600 = **864 grammes**. (1,5 pt)  
-   b) Bénéfice : 35 000 × $\dfrac{35}{100}$ = **12 250 FCFA**.  
-      Prix de vente unitaire : 35 000 + 12 250 = **47 250 FCFA**. (1,5 pt)  
+      M = ($3\,456$ × 150) ÷ 600 = $518\,400$ ÷ 600 = **864 grammes**. (1,5 pt)  
+   b) Bénéfice : $35\,000$ × $\dfrac{35}{100}$ = **$12\,250$ FCFA**.  
+      Prix de vente unitaire : $35\,000$ + $12\,250$ = **$47\,250$ FCFA**. (1,5 pt)  
    c) Commande de 12 panneaux :  
-      - Prix total brut : 12 × 47 250 = 567 000 FCFA.  
-      - Montant de la remise (8 %) : 567 000 × $\dfrac{8}{100}$ = 45 360 FCFA.  
-      - Prix net payé par l'hôtel : 567 000 - 45 360 = **521 640 FCFA**. (1,5 pt)  
+      - Prix total brut : 12 × $47\,250$ = $567\,000$ FCFA.  
+      - Montant de la remise (8 %) : $567\,000$ × $\dfrac{8}{100}$ = $45\,360$ FCFA.  
+      - Prix net payé par l'hôtel : $567\,000$ - $45\,360$ = **$521\,640$ FCFA**. (1,5 pt)  
 
 ---
 
@@ -344,24 +344,24 @@ Quelle est l'aire d'un losange dont les diagonales mesurent 10 cm et 6 cm ?
 ---
 
 ### Question 5
-Si 5 litres de carburant coûtent 3 500 FCFA, combien coûtent 8 litres ?  
-- A) 4 200 FCFA  
-- B) 5 600 FCFA  
-- C) 7 000 FCFA  
-- D) 2 800 FCFA  
+Si 5 litres de carburant coûtent $3\,500$ FCFA, combien coûtent 8 litres ?  
+- A) $4\,200$ FCFA  
+- B) $5\,600$ FCFA  
+- C) $7\,000$ FCFA  
+- D) $2\,800$ FCFA  
 > **Réponse : B**  
-> *Explication :* Le prix du litre est 3 500 ÷ 5 = 700 FCFA. Pour 8 litres : 8 × 700 = 5 600 FCFA.
+> *Explication :* Le prix du litre est $3\,500$ ÷ 5 = 700 FCFA. Pour 8 litres : 8 × 700 = $5\,600$ FCFA.
 
 ---
 
 ### Question 6
-Que représente 25 % d'un montant de 200 000 FCFA ?  
-- A) 25 000 FCFA  
-- B) 50 000 FCFA  
-- C) 100 000 FCFA  
-- D) 75 000 FCFA  
+Que représente 25 % d'un montant de $200\,000$ FCFA ?  
+- A) $25\,000$ FCFA  
+- B) $50\,000$ FCFA  
+- C) $100\,000$ FCFA  
+- D) $75\,000$ FCFA  
 > **Réponse : B**  
-> *Explication :* 25 % correspond au quart du montant : 200 000 ÷ 4 = 50 000 FCFA.
+> *Explication :* 25 % correspond au quart du montant : $200\,000$ ÷ 4 = $50\,000$ FCFA.
 
 ---
 

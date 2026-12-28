@@ -207,7 +207,7 @@ Sur le plan à l'échelle (1 cm représente 10 mètres) :
    Le quadrilatère ABA'C a ses côtés opposés parallèles deux à deux : c'est un parallélogramme.
 
 ### Corrigé Exercice 4 (Situation gabonaise)
-1. **Schéma à l'échelle :** 80 m correspond à 8 cm sur le plan. On trace [AB] = 8 cm, on place O avec OA = 5 cm et OB = 6 cm, puis on construit A' et B' tels que O soit le milieu de [AA'] et [BB'].
+1. **Schéma à l'échelle :** 80 m correspond à 8 cm sur le plan. On trace AB = 8 cm, on place O avec OA = 5 cm et OB = 6 cm, puis on construit A' et B' tels que O soit le milieu de [AA'] et [BB'].
 2. **Affirmation du chef de chantier :** Il a **tort**. En vertu des propriétés géométriques de la symétrie centrale, le symétrique d'un segment est un segment de même longueur (conservation des longueurs). Le segment [A'B'] étant le symétrique de [AB] par rapport au poste O, on a obligatoirement **A'B' = AB = 80 mètres**.
 3. **Parallélisme des voies :** Le symétrique d'une droite par rapport à un point est une droite parallèle. La droite (A'B') est la symétrique de la droite (AB) par rapport au point O, donc **(AB) // (A'B')**. Deux droites parallèles du plan ne se coupent jamais : le nouveau rail ne croisera donc jamais l'ancien.
 

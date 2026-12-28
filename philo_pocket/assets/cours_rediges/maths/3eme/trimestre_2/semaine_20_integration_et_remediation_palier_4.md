@@ -22,7 +22,7 @@
    - Propriétés et constructions des polygones réguliers inscrits (angle au centre 360°/n).
    - Résolution de systèmes d'inéquations à une inconnue par intersection d'intervalles et représentation sur droite graduée.
    - Résolution méthodique de problèmes concrets du premier degré en 4 étapes.
-   - Calculs de dimensions, d'aires et de volumes de pyramides et troncs de pyramides avec les lois d'échelle k, k² et k³.
+   - Calculs de dimensions, d'aires et de volumes de pyramides et troncs de pyramides avec les lois d'échelle k, $k^{2}$ et $k^{3}$.
 2. **Aborder une épreuve standardisée en conditions d'examen blanc BEPC** (durée 2 heures, barème sur 20 points).
 3. **Mettre en œuvre des stratégies d'auto-régulation et de remédiation** sur les notions sensibles du trimestre.
 4. **Résoudre un grand devoir d'intégration d'aménagement aéroportuaire et logistique au Gabon** (aéroport international de Franceville-Mvengue).
@@ -64,8 +64,8 @@
    c. Représenter l'ensemble des solutions du système sur une droite graduée.
 3. **Exercice 3 : Problème du premier degré (2 points)**  
    Une coopérative maraîchère de Franceville vend des régimes de bananes et des ananas :  
-   Un régime de bananes coûte 2 500 FCFA de plus qu'un ananas.  
-   Pour l'achat de 4 régimes de bananes et de 6 ananas, un commerçant paie exactement 35 000 FCFA.  
+   Un régime de bananes coûte $2\,500$ FCFA de plus qu'un ananas.  
+   Pour l'achat de 4 régimes de bananes et de 6 ananas, un commerçant paie exactement $35\,000$ FCFA.  
    En rédigeant les 4 étapes de la démarche, déterminer le prix d'un ananas et celui d'un régime de bananes.
 
 ---
@@ -142,11 +142,11 @@ Au terminal de fret de Franceville, un convoyeur à bande transporteuse charge d
    c. Sur la droite graduée : zone comprise entre 4 (crochet fermé vers la droite) et 6 (crochet ouvert vers la droite).
 3. Résolution du problème en 4 étapes :  
    - Étape 1 : Soit x le prix d'un ananas (en FCFA).  
-   - Étape 2 : Le régime de bananes coûte (x + 2 500) FCFA.  
-     Équation : 4(x + 2 500) + 6x = 35 000.  
-   - Étape 3 : 4x + 10 000 + 6x = 35 000 => 10x = 25 000 => x = 2 500 FCFA.  
-   - Étape 4 : Vérification : 4 × 5 000 + 6 × 2 500 = 20 000 + 15 000 = 35 000 FCFA.  
-     **Conclusion :** Un ananas coûte **2 500 FCFA** et un régime de bananes coûte **5 000 FCFA**.
+   - Étape 2 : Le régime de bananes coûte (x + $2\,500$) FCFA.  
+     Équation : 4(x + $2\,500$) + 6x = 35 000.  
+   - Étape 3 : 4x + $10\,000$ + 6x = $35\,000$ => 10x = $25\,000$ => x = $2\,500$ FCFA.  
+   - Étape 4 : Vérification : 4 × $5\,000$ + 6 × $2\,500$ = $20\,000$ + $15\,000$ = $35\,000$ FCFA.  
+     **Conclusion :** Un ananas coûte **$2\,500$ FCFA** et un régime de bananes coûte **$5\,000$ FCFA**.
 
 ### PARTIE B : Activités géométriques et spatiales
 1. 
@@ -156,9 +156,9 @@ Au terminal de fret de Franceville, un convoyeur à bande transporteuse charge d
       sin(30°) = **$\dfrac{1}{2}$ = 0,5**.
 2. 
    a. Hexagone : Angle au centre = 360° / 6 = **60°**. Angle au sommet = **120°**.  
-   b. $V_1$ = ($\dfrac{1}{3}$) × 10² × 15 = ($\dfrac{1}{3}$) × 100 × 15 = 100 × 5 = **500 cm³**.  
+   b. $V_1$ = ($\dfrac{1}{3}$) × $10^{2}$ × 15 = ($\dfrac{1}{3}$) × 100 × 15 = 100 × 5 = **500 cm³**.  
    c. k = $\dfrac{2}{5}$ = 0,4.  
-      V_sommet = k³ × $V_1$ = ($\dfrac{2}{5}$)³ × 500 = ($\dfrac{8}{125}$) × 500 = 8 × 4 = **32 cm³**.  
+      V_sommet = $k^{3}$ × $V_1$ = ($\dfrac{2}{5}$)³ × 500 = ($\dfrac{8}{125}$) × 500 = 8 × 4 = **32 cm³**.  
       V_tronc = 500 - 32 = **468 cm³**.
 
 ### PARTIE C : Grand problème d'intégration
@@ -169,7 +169,7 @@ Au terminal de fret de Franceville, un convoyeur à bande transporteuse charge d
    **SH = 20$\sqrt{3}$ mètres ≈ 34,64 m**.
 2. Trémie à sable (tronc de pyramide) :  
    Rapport k = $\dfrac{3}{6}$ = $\dfrac{1}{2}$.  
-   Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × 6² × 8 = ($\dfrac{1}{3}$) × 36 × 8 = 12 × 8 = 96 m³.  
+   Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × $6^{2}$ × 8 = ($\dfrac{1}{3}$) × 36 × 8 = 12 × 8 = 96 m³.  
    Volume sommet coupé : V_sommet = ($\dfrac{1}{2}$)³ × 96 = ($\dfrac{1}{8}$) × 96 = 12 m³.  
    a. Volume utile V_trémie = 96 - 12 = **84 m³**.  
    b. Comme 45 m³ < 84 m³, la trémie ne débordera absolument pas (elle sera remplie à un peu plus de la moitié).
@@ -207,7 +207,7 @@ B. $\sqrt{5}$ - 1
 C. 2($\sqrt{5}$ + 1)  
 D. 4$\sqrt{5}$  
 *Réponse correcte :* A  
-*Explication :* [4($\sqrt{5}$ + 1)] / [($\sqrt{5}$)² - 1²] = [4($\sqrt{5}$ + 1)] / 4 = $\sqrt{5}$ + 1.
+*Explication :* [4($\sqrt{5}$ + 1)] / [($\sqrt{5}$)² - $1^{2}$] = [4($\sqrt{5}$ + 1)] / 4 = $\sqrt{5}$ + 1.
 
 **Question 2 :** Dans un repère orthonormé, quelle est la distance entre A(2 ; 3) et B(5 ; 7) ?  
 A. 7  

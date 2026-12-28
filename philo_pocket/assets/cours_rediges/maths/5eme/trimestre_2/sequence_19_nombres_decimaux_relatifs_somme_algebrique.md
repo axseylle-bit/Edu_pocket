@@ -196,24 +196,24 @@ Calculer les valeurs numériques des expressions suivantes :
 
 **Problème : La trésorerie de la Coopérative Agricole de Kango**  
 À Kango, dans l'Estuaire, une coopérative de producteurs de manioc et de bananes suit rigoureusement l'état de son compte bancaire tout au long du mois de février.  
-Au 1er février, le compte bancaire de la coopérative présente un solde initial créditeur de **+350 000 FCFA**.  
+Au 1er février, le compte bancaire de la coopérative présente un solde initial créditeur de **+$350\,000$ FCFA**.  
 
 Au cours du mois, le trésorier enregistre les opérations suivantes (exprimées en FCFA) :  
-1. *03 février :* Achat d'engrais et de petit outillage : **dépense de 180 000 FCFA**.  
-2. *08 février :* Vente de bananes plantains au marché d'Oloumi : **recette de 420 000 FCFA**.  
-3. *12 février :* Réparation d'une camionnette de transport : **facture payée de 260 000 FCFA**.  
-4. *16 février :* Subvention d'encouragement de la Chambre d'Agriculture : **virement reçu de 500 000 FCFA**.  
-5. *20 février :* Paiement de la main-d'œuvre des ouvriers agricoles : **dépense de 480 000 FCFA**.  
-6. *24 février :* Remboursement par un client d'un crédit non payé : **entrée de 150 000 FCFA**.  
-7. *28 février :* Frais bancaires et tenue de compte prélevés par la banque : **débit de 25 000 FCFA**.  
-8. *28 février :* Annulation par la banque d'un prélèvement indûment facturé la semaine précédente : **restitution de 25 000 FCFA**.  
+1. *03 février :* Achat d'engrais et de petit outillage : **dépense de $180\,000$ FCFA**.  
+2. *08 février :* Vente de bananes plantains au marché d'Oloumi : **recette de $420\,000$ FCFA**.  
+3. *12 février :* Réparation d'une camionnette de transport : **facture payée de $260\,000$ FCFA**.  
+4. *16 février :* Subvention d'encouragement de la Chambre d'Agriculture : **virement reçu de $500\,000$ FCFA**.  
+5. *20 février :* Paiement de la main-d'œuvre des ouvriers agricoles : **dépense de $480\,000$ FCFA**.  
+6. *24 février :* Remboursement par un client d'un crédit non payé : **entrée de $150\,000$ FCFA**.  
+7. *28 février :* Frais bancaires et tenue de compte prélevés par la banque : **débit de $25\,000$ FCFA**.  
+8. *28 février :* Annulation par la banque d'un prélèvement indûment facturé la semaine précédente : **restitution de $25\,000$ FCFA**.  
 
 **Questions :**  
 1. Écrire une seule expression algébrique globale notée **S** représentant l'enchaînement de toutes les opérations du mois (en incluant le solde initial).  
 2. Identifier deux opérations qui s'annulent mutuellement (termes opposés) et simplifier l'expression.  
 3. Calculer le solde du compte au 28 février en regroupant astucieusement les termes positifs et les termes négatifs.  
 4. Le compte de la coopérative est-il créditeur (positif) ou débiteur (négatif) à la fin du mois ? Quel est le montant exact disponible ?  
-5. La coopérative souhaite investir 500 000 FCFA dans l'achat d'un nouveau broyeur de manioc au début du mois de mars. Dispose-t-elle des fonds nécessaires sur son compte sans recourir à un découvert bancaire ?  
+5. La coopérative souhaite investir $500\,000$ FCFA dans l'achat d'un nouveau broyeur de manioc au début du mois de mars. Dispose-t-elle des fonds nécessaires sur son compte sans recourir à un découvert bancaire ?  
 
 ---
 
@@ -260,22 +260,22 @@ Au cours du mois, le trésorier enregistre les opérations suivantes (exprimées
 
 ### Corrigé Niveau 3 (Coopérative de Kango)
 1. **Expression globale S (en FCFA) :**  
-   S = 350 000 - 180 000 + 420 000 - 260 000 + 500 000 - 480 000 + 150 000 - 25 000 + 25 000. (2 pts)  
+   S = $350\,000$ - $180\,000$ + $420\,000$ - $260\,000$ + $500\,000$ - $480\,000$ + $150\,000$ - $25\,000$ + 25 000. (2 pts)  
 2. **Élimination des termes opposés :**  
-   Les deux dernières opérations (-25 000 et +25 000) sont opposées : -25 000 + 25 000 = 0.  
+   Les deux dernières opérations (-$25\,000$ et +$25\,000$) sont opposées : -$25\,000$ + $25\,000$ = 0.  
    L'expression simplifiée devient :  
-   S = 350 000 - 180 000 + 420 000 - 260 000 + 500 000 - 480 000 + 150 000. (1 pt)  
+   S = $350\,000$ - $180\,000$ + $420\,000$ - $260\,000$ + $500\,000$ - $480\,000$ + 150 000. (1 pt)  
 3. **Calcul par regroupement :**  
    - Somme des termes positifs (crédits) :  
-     350 000 + 420 000 + 500 000 + 150 000 = **1 420 000 FCFA**. (1,5 pt)  
+     $350\,000$ + $420\,000$ + $500\,000$ + $150\,000$ = **$1\,420\,000$ FCFA**. (1,5 pt)  
    - Somme des termes négatifs (débits) :  
-     -180 000 - 260 000 - 480 000 = **-920 000 FCFA**. (1,5 pt)  
+     -$180\,000$ - $260\,000$ - $480\,000$ = **-$920\,000$ FCFA**. (1,5 pt)  
    - Solde final :  
-     S = 1 420 000 - 920 000 = **+500 000 FCFA**. (1 pt)  
+     S = $1\,420\,000$ - $920\,000$ = **+$500\,000$ FCFA**. (1 pt)  
 4. **État du compte :**  
-   Le solde est positif, le compte est donc **créditeur**. Le montant disponible est exactement de **500 000 FCFA**. (1 pt)  
+   Le solde est positif, le compte est donc **créditeur**. Le montant disponible est exactement de **$500\,000$ FCFA**. (1 pt)  
 5. **Décision d'investissement :**  
-   Le broyeur coûte exactement 500 000 FCFA et le solde bancaire disponible est de 500 000 FCFA. La coopérative peut donc réaliser cet achat comptant sans découvert (le solde deviendra alors 0 FCFA). (1 pt)  
+   Le broyeur coûte exactement $500\,000$ FCFA et le solde bancaire disponible est de $500\,000$ FCFA. La coopérative peut donc réaliser cet achat comptant sans découvert (le solde deviendra alors 0 FCFA). (1 pt)  
 
 ---
 
@@ -353,13 +353,13 @@ Que vaut 15 - (7 + 8) ?
 ---
 
 ### Question 7
-Si un commerçant à Ntoum commence la journée avec un solde de -15 000 FCFA et réalise un bénéfice de 40 000 FCFA, son nouveau solde est :  
-- A) -55 000 FCFA  
-- B) +55 000 FCFA  
-- C) +25 000 FCFA  
-- D) -25 000 FCFA  
+Si un commerçant à Ntoum commence la journée avec un solde de -$15\,000$ FCFA et réalise un bénéfice de $40\,000$ FCFA, son nouveau solde est :  
+- A) -$55\,000$ FCFA  
+- B) +$55\,000$ FCFA  
+- C) +$25\,000$ FCFA  
+- D) -$25\,000$ FCFA  
 > **Réponse : C**  
-> *Explication :* -15 000 + 40 000 = +25 000 FCFA.
+> *Explication :* -$15\,000$ + $40\,000$ = +$25\,000$ FCFA.
 
 ---
 

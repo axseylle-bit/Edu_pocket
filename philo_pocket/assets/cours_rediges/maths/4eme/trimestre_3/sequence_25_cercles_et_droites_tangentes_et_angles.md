@@ -80,7 +80,7 @@ Soit (D) la tangente en A au cercle de centre O et de rayon R.
 Pour tout point M de la droite (D) distinct de A :  
 Le triangle **OAM est un triangle rectangle en A**.  
 D'après le théorème de Pythagore :  
-**OM² = OA² + AM² = R² + AM²**.
+**$OM^{2}$ = $OA^{2}$ + $AM^{2}$ = $R^{2}$ + $AM^{2}$**.
 
 ---
 
@@ -150,13 +150,13 @@ Si M et N sont deux points du cercle situés du même côté de la corde [AB] :
 ### Niveau 3 : Approfondissement & Contextualisation gabonaise
 7. **Problème : Le Phare du Cap Lopez à Port-Gentil**  
 À la pointe extrême de l'île Mandji à Port-Gentil, le phare historique du Cap Lopez s'élève au-dessus de l'océan Atlantique.
-On modélise la courbure de la surface marine par un cercle de centre O (centre de la Terre) et de rayon **R = 6 400 km**.
+On modélise la courbure de la surface marine par un cercle de centre O (centre de la Terre) et de rayon **R = $6\,400$ km**.
 La lanterne du phare culmine au point P, à une hauteur h au-dessus du niveau de l'eau, tel que OP = R + h.
 Le rayon lumineux émis par le phare rase l'horizon maritime en un point de contact H : la ligne de visée (PH) est donc la **tangente** au cercle terrestre au point H.
 Un navigateur situé sur la passerelle d'un navire à l'horizon H se trouve à une distance de visée **PH = 32 km**.
 a) Justifier que le triangle OPH est un triangle rectangle en H.  
 b) Écrire l'égalité de Pythagore reliant OP, OH et PH.  
-c) En remplaçant par les valeurs numériques, calculer la distance OP².  
+c) En remplaçant par les valeurs numériques, calculer la distance $OP^{2}$.  
 d) En déduire la distance OP en kilomètres (arrondir à 10⁻⁴ km près).  
 e) Calculer la hauteur h = OP - R du phare en kilomètres, puis convertir cette hauteur en mètres.
 
@@ -173,7 +173,7 @@ c) d = 4,5 cm < R => la droite est **sécante** au cercle (2 points d'intersecti
 ### Exercice 2 (3 points)
 (T) étant la tangente en A, la droite (T) est perpendiculaire au rayon [OA]. Le triangle OAM est donc **rectangle en A**. (1,5 pt)  
 D'après le théorème de Pythagore dans OAM :  
-OM² = OA² + AM² = 4² + 3² = 16 + 9 = 25  
+$OM^{2}$ = $OA^{2}$ + $AM^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25  
 OM = $\sqrt{25}$ = **5 cm**. (1,5 pt)
 
 ### Exercice 3 (3 points)
@@ -185,8 +185,8 @@ b) L'angle inscrit vaut la moitié de l'angle au centre :
 ### Exercice 4 (3 points)
 a) La droite (MT) étant tangente en T au cercle de centre O, elle est perpendiculaire au rayon [OT]. Donc le triangle OTM est **rectangle en T**. (1,5 pt)  
 b) D'après Pythagore dans OTM rectangle en T :  
-   OM² = OT² + MT² => 13² = 5² + MT²  
-   169 = 25 + MT² => MT² = 169 - 25 = 144  
+   $OM^{2}$ = $OT^{2}$ + $MT^{2}$ => $13^{2}$ = $5^{2}$ + $MT^{2}$  
+   169 = 25 + $MT^{2}$ => $MT^{2}$ = 169 - 25 = 144  
    MT = $\sqrt{144}$ = **12 cm**. (1,5 pt)
 
 ### Exercice 5 (2 points)
@@ -194,17 +194,17 @@ a) L'angle au centre associé au diamètre [BC] est l'angle plat angle $\widehat
 b) L'angle inscrit angle $\widehat{BAC}$ vaut la moitié : 180° / 2 = **90°**. On retrouve le théorème : tout triangle inscrit dans un cercle dont un côté est un diamètre est rectangle ! (1 pt)
 
 ### Exercice 6 (2 points)
-(D) tangente en A => (D) ⊥ (AB).  
-(D') tangente en B => (D') ⊥ (AB).  
+(D) tangente en A => (D) $\perp$ (AB).  
+(D') tangente en B => (D') $\perp$ (AB).  
 Deux droites perpendiculaires à une même troisième droite sont parallèles entre elles : donc **(D) // (D')**. (2 pts)
 
 ### Exercice 7 (4 points)
 a) La ligne de visée (PH) étant tangente au cercle en H, elle est perpendiculaire au rayon terrestre [OH]. Le triangle OPH est donc **rectangle en H**. (1 pt)  
-b) D'après Pythagore : OP² = OH² + PH² = R² + PH². (1 pt)  
-c) OP² = 6 400² + 32² = 40 960 000 + 1 024 = **40 961 024 km²**. (0,5 pt)  
-d) OP = $\sqrt{40}$ 961 024 ≈ **6 400,0800 km**. (0,5 pt)  
-e) Hauteur h = OP - R = 6 400,0800 - 6 400 = 0,0800 km.  
-   Conversion en mètres : 0,0800 × 1 000 = **80 mètres**. (1 pt)
+b) D'après Pythagore : $OP^{2}$ = $OH^{2}$ + $PH^{2}$ = $R^{2}$ + $PH^{2}$. (1 pt)  
+c) $OP^{2}$ = $6\,400$² + $32^{2}$ = $40\,960\,000$ + $1\,024$ = **$40\,961\,024$ km²**. (0,5 pt)  
+d) OP = $\sqrt{40\,961\,024}$ ≈ **$6\,400{,}0800$ km**. (0,5 pt)  
+e) Hauteur h = OP - R = 6 400,0800 - $6\,400$ = 0,0800 km.  
+   Conversion en mètres : 0,0800 × $1\,000$ = **80 mètres**. (1 pt)
 
 ---
 
@@ -253,7 +253,7 @@ B. 10 cm
 C. 2 cm  
 D. 48 cm  
 *Réponse correcte :* B  
-*Explication :* OTM est rectangle en T. Par Pythagore : OM² = OT² + MT² = 6² + 8² = 36 + 64 = 100 => OM = 10 cm.
+*Explication :* OTM est rectangle en T. Par Pythagore : $OM^{2}$ = $OT^{2}$ + $MT^{2}$ = $6^{2}$ + $8^{2}$ = 36 + 64 = 100 => OM = 10 cm.
 
 **Question 6 :** Combien de points communs partagent une droite sécante et un cercle ?  
 A. 0  

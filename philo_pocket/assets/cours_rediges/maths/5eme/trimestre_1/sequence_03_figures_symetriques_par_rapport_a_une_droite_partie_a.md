@@ -52,7 +52,7 @@ Soit (d) une droite du plan et M un point quelconque.
    Le symétrique du point M par rapport à la droite (d) est le point M' tel que :  
    > **La droite (d) est la médiatrice du segment [MM'].**  
    Cela signifie deux conditions indispensables :
-   * La droite (d) est perpendiculaire au segment [MM'] : **(d) ⊥ (MM')**.
+   * La droite (d) est perpendiculaire au segment [MM'] : **(d) $\perp$ (MM')**.
    * La droite (d) coupe le segment [MM'] en son milieu H : **MH = HM'**.
 
 2. **Deuxième cas : Le point M appartient à la droite (d)**  
@@ -137,7 +137,7 @@ Tracer une droite verticale (d). Placer un point A situé à 3 cm à gauche de (
 #### Exercice 2
 Soit un triangle EFG tel que EF = 5 cm, EG = 6 cm et l'angle $\widehat{FEG}$ = 50°. Soit (d) une droite ne coupant pas le triangle.
 1. Construire le triangle E'F'G' symétrique du triangle EFG par rapport à la droite (d).
-2. Sans mesurer, déterminer la longueur E'F' et la mesure de l'angle F'Ê'G'. Justifier par les propriétés du cours.
+2. Sans mesurer, déterminer la longueur E'F' et la mesure de l'angle $\widehat{F}$'Ê'G'. Justifier par les propriétés du cours.
 
 ---
 
@@ -186,7 +186,7 @@ Sur le plan de taille du masque :
 1. On construit point par point E', F' et G' symétriques respectifs de E, F et G par rapport à (d), puis on relie les segments.
 2. **Propriétés de conservation :**
    * La symétrie axiale conserve les longueurs. Donc **E'F' = EF = 5 cm**.
-   * La symétrie axiale conserve la mesure des angles. Donc **mesure de l'angle F'Ê'G' = mesure de l'angle $\widehat{FEG}$ = 50°**.
+   * La symétrie axiale conserve la mesure des angles. Donc **mesure de l'angle $\widehat{F}$'Ê'G' = mesure de l'angle $\widehat{FEG}$ = 50°**.
 
 ### Corrigé Exercice 3
 1. Comme la droite (d) passe par O, le point O appartient à (d). Son symétrique par rapport à (d) est donc **le point O lui-même** (point invariant).
@@ -203,7 +203,7 @@ Sur le plan de taille du masque :
 2. **Œil droit :**  
    * Le centre G' est le symétrique de G par rapport à (d). Par conservation des distances à l'axe, G' est situé exactement à **3 cm de l'axe (d)**.  
    * Par conservation des longueurs, le rayon de l'œil droit est exactement égal à celui de l'œil gauche : **2 cm**.
-3. **Erreur de l'apprenti :** L'apprenti se trompe. La symétrie axiale conserve rigoureusement la mesure des angles (les angles sont conservant les distances). Donc la mesure de l'angle G'-T'-P' est rigoureusement égale à **72°**, et non 108°.
+3. **Erreur de l'apprenti :** L'apprenti se trompe. La symétrie axiale conserve rigoureusement la mesure des angles (les angles sont conservant les distances). Donc la mesure de l'angle $\widehat{G}$'-T'-P' est rigoureusement égale à **72°**, et non 108°.
 4. **Scarification centrale :** Les points situés sur l'axe de symétrie (d) sont des points invariants (leur distance à l'axe est nulle). Lors du pliage le long de (d), ils ne changent pas de position et se superposent à eux-mêmes.
 
 ---

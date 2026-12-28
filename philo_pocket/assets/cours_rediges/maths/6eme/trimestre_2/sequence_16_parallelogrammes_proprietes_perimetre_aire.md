@@ -42,7 +42,7 @@
 
 2. **Savoir-faire (Habiletés opératoires) :**
    - Construire un parallélogramme à la règle et au compas (méthode du 4ème sommet au compas).
-   - Tracer avec précision la hauteur relative à une base donnée à l'aide de l'équerre et la coder par un angle droit (⊥).
+   - Tracer avec précision la hauteur relative à une base donnée à l'aide de l'équerre et la coder par un angle droit ($\perp$).
    - Calculer le périmètre d'un parallélogramme.
    - Calculer l'aire d'un parallélogramme en identifiant correctement la base et sa hauteur associée.
 
@@ -72,7 +72,7 @@
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Découpe un parallélogramme en papier. Trace une hauteur perpendiculaire à la base.<br>• Découpe le petit triangle rectangle obtenu sur le côté et le déplace de l'autre côté : magique, la figure devient un **rectangle parfait** !<br>• Demande : « Quelle est l'aire de ce rectangle ? Que vaut donc l'aire du parallélogramme ? » | • Observent avec émerveillement la transformation : le parallélogramme a exactement la même aire qu'un rectangle de même base et de même hauteur !<br>• Découvrent la formule : **Aire = Base × Hauteur**. | **Problématique 2 :**<br>Comment calculer le périmètre et l'aire d'un parallélogramme ? Comment ne pas confondre le côté oblique et la hauteur ? |
-| **2. Recherche & Découverte** *(35 min)* | • Fait tracer plusieurs hauteurs possibles sur un parallélogramme (à l'intérieur et depuis un sommet extérieur).<br>• Fait calculer l'aire d'un parallélogramme de base B = 8 cm et de hauteur h = 5 cm (Aire = 8 × 5 = 40 cm²).<br>• Fait calculer son périmètre avec des côtés de 8 cm et 6 cm : P = 2 × (8 + 6) = 28 cm. | • Comprennent que la **hauteur est toujours perpendiculaire (⊥)** à la base, et qu'elle est différente du côté oblique.<br>• Appliquent : Aire = B × h et Périmètre = 2 × (a + b). | **Découverte fondamentale 2 :**<br>• La **hauteur h** est un segment perpendiculaire à la base B.<br>• **Périmètre = 2 × (a + b)**.<br>• **Aire = Base × Hauteur = B × h**. |
+| **2. Recherche & Découverte** *(35 min)* | • Fait tracer plusieurs hauteurs possibles sur un parallélogramme (à l'intérieur et depuis un sommet extérieur).<br>• Fait calculer l'aire d'un parallélogramme de base B = 8 cm et de hauteur h = 5 cm (Aire = 8 × 5 = 40 cm²).<br>• Fait calculer son périmètre avec des côtés de 8 cm et 6 cm : P = 2 × (8 + 6) = 28 cm. | • Comprennent que la **hauteur est toujours perpendiculaire ($\perp$)** à la base, et qu'elle est différente du côté oblique.<br>• Appliquent : Aire = B × h et Périmètre = 2 × (a + b). | **Découverte fondamentale 2 :**<br>• La **hauteur h** est un segment perpendiculaire à la base B.<br>• **Périmètre = 2 × (a + b)**.<br>• **Aire = Base × Hauteur = B × h**. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Définit la hauteur relative à une base.<br>• Encadre les formules du périmètre et de l'aire.<br>• Met en garde contre le piège classique : multiplier les deux côtés au lieu de multiplier la base par la hauteur ! | • Notent les formules et schémas cotés.<br>• Entourent la hauteur en rouge pour bien la distinguer du côté oblique. | **Trace écrite Séance 2 :**<br>• Définition de la hauteur.<br>• Formules : P = 2 × (a + b) et Aire = B × h.<br>• Exemple complet rédigé. |
 | **4. Évaluation Formative 2** *(25 min)* | • Exercice au tableau : Calculer l'aire d'un parallélogramme dont la base mesure 12 cm et la hauteur relative 4,5 cm. | • Calculent : Aire = 12 × 4,5 = 54 cm².<br>• Validation collective. | **Validation & Remédiation :**<br>Insister : l'aire s'exprime en cm², le périmètre en cm. |
 
@@ -148,7 +148,7 @@ Pour construire le parallélogramme ABCD connaissant **AB = 6 cm**, **BC = 4 cm*
 
 * **Définition :**  
   La **hauteur** d'un parallélogramme relative à une base est la distance (l'écartement perpendiculaire) entre les deux droites parallèles qui portent cette base.
-* C'est un segment de droite qui part d'un sommet et qui coupe la base opposée **perpendiculairement (à angle droit ⊥)**.
+* C'est un segment de droite qui part d'un sommet et qui coupe la base opposée **perpendiculairement (à angle droit $\perp$)**.
 
 ```text
        A ------------------- B
@@ -283,7 +283,7 @@ Les dimensions de ce terrain sont :
 1. **Étape 1 (Clôture basse de protection) :**
    * On pose une bordure en bois décoratif tout autour du massif pour empêcher le piétinement.
    * Calculer la longueur totale de bordure nécessaire (périmètre en mètres).
-   * La bordure en bois coûte **3 500 FCFA le mètre linéaire**. Calculer le coût total de la bordure.
+   * La bordure en bois coûte **$3\,500$ FCFA le mètre linéaire**. Calculer le coût total de la bordure.
 2. **Étape 2 (Engazonnement et fleurs) :**
    * Calculer l'aire totale de ce massif floral en mètres carrés (m²).
    * Pour recouvrir entièrement le terrain, les jardiniers plantent 8 plants de fleurs par mètre carré.  
@@ -318,7 +318,7 @@ Les dimensions de ce terrain sont :
 
 ### Corrigé Niveau 3 (Mairie de Lambaréné) :
 1. * Périmètre = 2 × (16 + 10) = 2 × 26 = **52 mètres**.
-   * Coût de la bordure : 52 × 3 500 = **182 000 FCFA**.
+   * Coût de la bordure : 52 × $3\,500$ = **$182\,000$ FCFA**.
 2. * Aire = Base × Hauteur = 16 × 7,5 = **120 m²**.
    * Nombre de plants de fleurs : 120 × 8 = **960 plants**.
 3. Consommation d'eau : 120 × 5 = **600 litres d'eau par jour**.

@@ -24,7 +24,7 @@
 | :--- | :--- | :--- |
 | **Séquence 11 : Pavé droit** | 6 faces rectangulaires, 8 sommets, 12 arêtes, perspective cavalière, patrons. | Aire totale = 2 × (L × l + L × h + l × h)<br>Volume = L × l × h<br>Équivalence : 1 dm³ = 1 L. |
 | **Séquence 12 : Fractions** | Numérateur, dénominateur, fractions égales, fraction irréductible, écriture décimale. | Simplification de fractions.<br>Calcul de la fraction d'une quantité : (N ÷ b) × a. |
-| **Séquence 13 : Le Cube** | 6 faces carrées égales, 8 sommets, 12 arêtes égales, les 11 patrons du cube. | Aire totale = 6 × c²<br>Volume = c × c × c = c³<br>Longueur totale des arêtes = 12 × c. |
+| **Séquence 13 : Le Cube** | 6 faces carrées égales, 8 sommets, 12 arêtes égales, les 11 patrons du cube. | Aire totale = 6 × $c^{2}$<br>Volume = c × c × c = $c^{3}$<br>Longueur totale des arêtes = 12 × c. |
 | **Séquence 15 : Triangles & Quadrilatères** | Triangle rectangle, isocèle, équilatéral, triangles superposables, rectangle, losange, carré. | Constructions au compas et à la règle.<br>Calcul de périmètres de figures complexes réunies. |
 
 ---
@@ -84,9 +84,9 @@ Schéma du réfectoire et de ses équipements :
 ```
 
 *Données chiffrées du projet :*
-* **1. La Peinture du réfectoire :** Le maçon doit peindre les 4 murs verticaux (aire latérale). La pièce possède une porte de 2 m² et 4 fenêtres de 1,5 m² chacune qui ne sont pas peintes. Un pot de peinture recouvre 20 m² et coûte **18 000 FCFA**.
+* **1. La Peinture du réfectoire :** Le maçon doit peindre les 4 murs verticaux (aire latérale). La pièce possède une porte de 2 m² et 4 fenêtres de 1,5 m² chacune qui ne sont pas peintes. Un pot de peinture recouvre 20 m² et coûte **$18\,000$ FCFA**.
 * **2. L'Approvisionnement en eau potable :** La cuve cubique de 2 m d'arête est remplie d'eau potable. Chaque jour de cantine, les cuisinières utilisent les **$\dfrac{3}{8}$** de la contenance totale de la cuve pour la préparation des repas et le nettoyage.
-* **3. Le Budget total :** La subvention totale allouée par la coopérative est de **600 000 FCFA**. Les dépenses prévues sont :
+* **3. Le Budget total :** La subvention totale allouée par la coopérative est de **$600\,000$ FCFA**. Les dépenses prévues sont :
   - Les **$\dfrac{2}{5}$** du budget sont consacrés à l'achat des tables et bancs en bois.
   - Le **tiers ($\dfrac{1}{3}$)** du budget restant est consacré à la peinture et aux fournitures.
   - Le reste est gardé en réserve pour l'achat de denrées alimentaires.
@@ -125,7 +125,7 @@ Le terrain comprend :
 *Tâches demandées :*
 1. **Étape 1 :** Calculer le périmètre extérieur total de la clôture à poser en mètres.
 2. **Étape 2 :** Calculer l'aire de la parcelle rectangulaire en m². Déterminer la surface en m² occupée par les tomates et piments, puis la surface occupée par les concombres et gombos.
-3. **Étape 3 :** Calculer le volume du bac d'eau en m³ et sa capacité maximale en litres. Si les arroseurs consomment 5 000 litres d'eau par arrosage complet, combien d'arrosages complets le bac plein permet-il de réaliser ?
+3. **Étape 3 :** Calculer le volume du bac d'eau en m³ et sa capacité maximale en litres. Si les arroseurs consomment $5\,000$ litres d'eau par arrosage complet, combien d'arrosages complets le bac plein permet-il de réaliser ?
 
 ---
 
@@ -134,7 +134,7 @@ Le terrain comprend :
 | Critères d'Évaluation | Indicateurs de Réussite (Ce que l'élève doit produire) | Barème |
 | :--- | :--- | :---: |
 | **Critère 1 : Pertinence (CP)** | • Identifie correctement les formules d'aire latérale et de volume du pavé et du cube.<br>• Identifie la méthode pour calculer la fraction d'une quantité (N ÷ b) × a.<br>• Exclut le côté intérieur commun dans le calcul du périmètre global clôturé. | **/ 6 points** |
-| **Critère 2 : Utilisation correcte des outils (CM)** | • Calcul exact de l'aire latérale : 2 × (L + l) × h = 2 × (12 + 8) × 3 = 120 m².<br>• Conversion correcte des volumes en capacités : 1 m³ = 1 000 L.<br>• Exactitude des calculs de fractions et des simplifications.<br>• Bonne gestion des arrondis supérieurs pour les pots de peinture. | **/ 8 points** |
+| **Critère 2 : Utilisation correcte des outils (CM)** | • Calcul exact de l'aire latérale : 2 × (L + l) × h = 2 × (12 + 8) × 3 = 120 m².<br>• Conversion correcte des volumes en capacités : 1 m³ = $1\,000$ L.<br>• Exactitude des calculs de fractions et des simplifications.<br>• Bonne gestion des arrondis supérieurs pour les pots de peinture. | **/ 8 points** |
 | **Critère 3 : Cohérence de la réponse (CC)** | • Enchaînement logique sans rupture entre les étapes successives.<br>• Présence d'unités adaptées à chaque étape (m, m², m³, L, FCFA).<br>• Phrases de conclusion claires répondant à chaque question posée. | **/ 4 points** |
 | **Critère 4 : Perfectionnement (CP)** | • Copie propre, schémas géométriques soignés codés à la règle.<br>• Clarté et élégance des calculs détaillés. | **/ 2 points** |
 | **Total Général** | **Évaluation sur 20 points (Norme IPN 6ème)** | **/ 20 points** |
@@ -153,27 +153,27 @@ Le terrain comprend :
 3. **Pots de peinture :**  
    Nombre de pots = 112 ÷ 20 = 5,6.  
    Comme on ne peut acheter qu'un nombre entier de pots, il faut acheter **6 pots entiers**.  
-   **Coût de la peinture :** 6 × 18 000 = **108 000 FCFA**.
+   **Coût de la peinture :** 6 × $18\,000$ = **$108\,000$ FCFA**.
 
 ### Étape 2 : Gestion de l'eau potable
 1. **Volume de la cuve cubique :**  
    V = c × c × c = 2 × 2 × 2 = **8 m³**.  
-   En litres d'eau : 8 m³ = 8 000 dm³ = **8 000 litres**.
+   En litres d'eau : 8 m³ = $8\,000$ dm³ = **$8\,000$ litres**.
 2. **Consommation quotidienne (les $\dfrac{3}{8}$) :**  
-   Consommation = (8 000 ÷ 8) × 3 = 1 000 × 3 = **3 000 litres par jour**.
+   Consommation = ($8\,000$ ÷ 8) × 3 = $1\,000$ × 3 = **$3\,000$ litres par jour**.
 3. **Autonomie :**  
-   8 000 ÷ 3 000 = 2,66 jours.  
-   La cuve permet de couvrir **2 jours entiers** de cantine (il ne restera que 2 000 L le 3ème jour).
+   $8\,000$ ÷ $3\,000$ = 2,66 jours.  
+   La cuve permet de couvrir **2 jours entiers** de cantine (il ne restera que $2\,000$ L le 3ème jour).
 
 ### Étape 3 : Répartition budgétaire
-1. **Mobilier en bois (les $\dfrac{2}{5}$ de 600 000 FCFA) :**  
-   (600 000 ÷ 5) × 2 = 120 000 × 2 = **240 000 FCFA**.
+1. **Mobilier en bois (les $\dfrac{2}{5}$ de $600\,000$ FCFA) :**  
+   ($600\,000$ ÷ 5) × 2 = $120\,000$ × 2 = **$240\,000$ FCFA**.
 2. **Budget restant intermédiaire :**  
-   600 000 − 240 000 = 360 000 FCFA.  
+   $600\,000$ − $240\,000$ = $360\,000$ FCFA.  
    **Peinture et fournitures (le tiers du reste) :**  
-   360 000 ÷ 3 = **120 000 FCFA**.
+   $360\,000$ ÷ 3 = **$120\,000$ FCFA**.
 3. **Montant final pour les denrées alimentaires :**  
-   360 000 − 120 000 = **240 000 FCFA**.
+   $360\,000$ − $120\,000$ = **$240\,000$ FCFA**.
 
 ---
 

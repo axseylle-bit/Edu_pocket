@@ -289,9 +289,9 @@ Parmi les trois figures ci-dessous, expliquer pourquoi la figure B et la figure 
 
 2. **Partie B : Fabrication et Budget**  
    a) À l'échelle $\dfrac{1}{2}$ : la hauteur devient 9 cm, les côtés du triangle deviennent 3 cm, et la bande déroulée mesure 9 cm sur 9 cm. Croquis soigné. (1,5 pt)  
-   b) Coût total brut : 500 × 120 = **60 000 FCFA**. (1 pt)  
-   c) Remise de 5 % : 60 000 × $\dfrac{5}{100}$ = **3 000 FCFA**.  
-      Prix net payé : 60 000 - 3 000 = **57 000 FCFA**. (1,5 pt)  
+   b) Coût total brut : 500 × 120 = **$60\,000$ FCFA**. (1 pt)  
+   c) Remise de 5 % : $60\,000$ × $\dfrac{5}{100}$ = **$3\,000$ FCFA**.  
+      Prix net payé : $60\,000$ - $3\,000$ = **$57\,000$ FCFA**. (1,5 pt)  
 
 ---
 

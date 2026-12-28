@@ -25,7 +25,7 @@
 
 | Phase didactique | Durée indicative | Activités du professeur | Activités de l'élève | Traces écrites & Matériel |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1 : Mobilisation des prérequis** | 15 minutes | Présente un compte bancaire ou une tirelire : gains (+5 000 FCFA) et dépenses (-3 000 FCFA). | Calcule mentalement les bilans nets sur des situations de la vie courante. | Ardoise, tableau. |
+| **Phase 1 : Mobilisation des prérequis** | 15 minutes | Présente un compte bancaire ou une tirelire : gains (+$5\,000$ FCFA) et dépenses (-$3\,000$ FCFA). | Calcule mentalement les bilans nets sur des situations de la vie courante. | Ardoise, tableau. |
 | **Phase 2 : Acquisition & Institutionnalisation** | 50 minutes | Énonce les deux règles d'addition (même signe / signes contraires) puis démontre la règle fondamentale de la soustraction : « Soustraire, c'est ajouter l'opposé ». | Note les règles, encadre les formules, applique sur des exemples guidés avec des couleurs pour les signes. | Cahier de cours, règles surlignées. |
 | **Phase 3 : Consolidation & Entraînement** | 35 minutes | Propose des exercices de transformation de soustractions en additions et des calculs en chaîne. | Transforme a - b en a + (-b), supprime les parenthèses inutiles et calcule sans erreur. | Fiche de TD, calcul mental. |
 | **Phase 4 : Évaluation & Intégration** | 20 minutes | Soumet le problème des variations du niveau d'eau du fleuve Ogooué à Lambaréné. | Modélise la hauteur de l'eau par une somme de relatifs et interprète le résultat. | Cahier d'évaluation. |
@@ -50,7 +50,7 @@ Pour additionner deux nombres relatifs de même signe :
   * Le signe commun est **-**.  
   * On additionne les distances : 4 + 7 = 11.  
   * Donc : (-4) + (-7) = **-11**.  
-  *(Interprétation concrète : perdre 4 000 FCFA puis perdre 7 000 FCFA, c'est avoir perdu au total 11 000 FCFA).*
+  *(Interprétation concrète : perdre $4\,000$ FCFA puis perdre $7\,000$ FCFA, c'est avoir perdu au total $11\,000$ FCFA).*
 * (-12,5) + (-3,2) = **-15,7**.
 
 ---

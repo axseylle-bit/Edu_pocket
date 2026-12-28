@@ -47,7 +47,7 @@ La **médiatrice d'un segment** est la droite qui vérifie simultanément deux c
 #### Notation et codage :
 Si (Δ) est la médiatrice d'un segment [AB] et coupe [AB] au point I :
 * I est le milieu de [AB], donc **IA = IB**.
-* La droite (Δ) est perpendiculaire à la droite (AB) : **(Δ) ⊥ (AB)**.
+* La droite (Δ) est perpendiculaire à la droite (AB) : **(Δ) $\perp$ (AB)**.
 * On code toujours sur la figure : le symbole de l'angle droit en I et les marques identiques sur [IA] et [IB].
 
 ---
@@ -178,7 +178,7 @@ Pour garantir une équité parfaite entre les deux communautés villageoises :
 ### 🎓 CORRIGÉ INTÉGRAL DU TD (GUIDE ENSEIGNANT & ÉLÈVE)
 
 ### Corrigé Exercice 1
-1. et 2. On trace [EF] = 6,4 cm, milieu I à 3,2 cm, et on trace la perpendiculaire (d) à [EF] en I.
+1. et 2. On trace EF = 6,4 cm, milieu I à 3,2 cm, et on trace la perpendiculaire (d) à [EF] en I.
 3. On place M sur (d) avec IM = 4 cm.
 4. **Nature du triangle MEF :**  
    Comme M appartient à la médiatrice (d) du segment [EF], le point M est équidistant de E et F (ME = MF).  

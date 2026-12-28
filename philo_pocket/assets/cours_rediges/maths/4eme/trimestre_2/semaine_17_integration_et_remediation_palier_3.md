@@ -44,7 +44,7 @@
 
 ### Atelier 1 : Choisir le bon outil géométrique (Pythagore, Thalès ou Cosinus ?)
 - **Tu as un triangle RECTANGLE et tu connais 2 LONGUEURS ?**  
-  -> Utilise **PYTHAGORE** : BC² = AB² + AC².
+  -> Utilise **PYTHAGORE** : $BC^{2}$ = $AB^{2}$ + $AC^{2}$.
 - **Tu as des DROITES PARALLÈLES coupant deux sécantes ?**  
   -> Utilise **THALÈS** : $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
 - **Tu as un triangle RECTANGLE et tu as un ANGLE et une LONGUEUR ?**  
@@ -89,7 +89,7 @@ Le pylône central vertical [SH] est ancré au milieu du tablier horizontal de l
    **A(x) = (3x + 5)(2x - 4)**.  
    Développer et réduire l'expression A(x). *(2 points)*
 2. Le coût d'achat des câbles accessoires et raccords hydrauliques est donné par l'équation budgétaire :  
-   **80 000x + 600 000 = 30 000x + 1 850 000** (en FCFA), où x représente le nombre de kits de serrage à haute résistance.  
+   **$80\,000$x + $600\,000$ = $30\,000$x + $1\,850\,000$** (en FCFA), où x représente le nombre de kits de serrage à haute résistance.  
    Résoudre cette équation pour déterminer le nombre x de kits commandés. *(3 points)*
 
 #### Partie C : Arithmétique et conditionnement des dalles de béton (4 points)
@@ -126,7 +126,7 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
 
 #### Partie A : Haubans (Pythagore et Cosinus) (6 points)
 1. Dans le triangle SHA rectangle en H, d'après Pythagore :  
-   SA² = SH² + HA² = 24² + 18² = 576 + 324 = 900.  
+   $SA^{2}$ = $SH^{2}$ + $HA^{2}$ = $24^{2}$ + $18^{2}$ = 576 + 324 = 900.  
    SA = $\sqrt{900}$ = **30 mètres**. (2 pts)
 2. cos(SAH) = Côté adjacent / Hypoténuse = $\dfrac{HA}{SA}$ = $\dfrac{18}{30}$ = **0,6**. (1 pt)  
    Angle SAH = arccos(0,6) ≈ **53°** (53,13°). (1 pt)
@@ -137,15 +137,15 @@ Le chef de chantier souhaite répartir l'ensemble de ces matériaux en lots d'in
 
 #### Partie B : Double distributivité et équation (5 points)
 1. A(x) = (3x + 5)(2x - 4) = 3x × 2x + 3x × (-4) + 5 × 2x + 5 × (-4)  
-   A(x) = 6x² - 12x + 10x - 20 = **6x² - 2x - 20**. (2 pts)
-2. 80 000x + 600 000 = 30 000x + 1 850 000  
-   80 000x - 30 000x = 1 850 000 - 600 000  
-   50 000x = 1 250 000  
-   x = 1 250 $\dfrac{000}{50}$ 000 = **25**.  
+   A(x) = $6x^{2}$ - 12x + 10x - 20 = **$6x^{2}$ - 2x - 20**. (2 pts)
+2. $80\,000$x + $600\,000$ = $30\,000$x + $1\,850\,000$  
+   $80\,000$x - $30\,000$x = $1\,850\,000$ - $600\,000$  
+   $50\,000$x = $1\,250\,000$  
+   x = $\dfrac{1\,250\,000}{50\,000}$ = **25**.  
    Il y a exactement **25 kits de serrage** commandés. (3 pts)
 
 #### Partie C : Arithmétique (PGCD) (4 points)
-1. 144 = 2⁴ × 3² ; 96 = 2⁵ × 3¹. (1 pt)
+1. 144 = 2⁴ × $3^{2}$ ; 96 = 2⁵ × 3¹. (1 pt)
 2. PGCD(144, 96) = 2⁴ × 3¹ = 16 × 3 = **48**. (1,5 pt)
 3. On peut équiper au maximum **48 travées identiques**.  
    Chaque travée recevra :  
@@ -194,16 +194,16 @@ Dans un triangle rectangle dont les côtés de l'angle droit mesurent 6 cm et 8 
 - C) 100 cm
 - D) 48 cm
 *Réponse correcte :* **B**  
-*Explication :* 6² + 8² = 36 + 64 = 100, et $\sqrt{100}$ = 10 cm.
+*Explication :* $6^{2}$ + $8^{2}$ = 36 + 64 = 100, et $\sqrt{100}$ = 10 cm.
 
 ### Question 2
 Quelle est la forme développée et réduite de (2x + 1)(x - 3) ?
-- A) 2x² - 5x - 3
-- B) 2x² - 3
-- C) 2x² - 6x - 3
-- D) 2x² + 5x - 3
+- A) $2x^{2}$ - 5x - 3
+- B) $2x^{2}$ - 3
+- C) $2x^{2}$ - 6x - 3
+- D) $2x^{2}$ + 5x - 3
 *Réponse correcte :* **A**  
-*Explication :* 2x × x - 6x + x - 3 = 2x² - 5x - 3.
+*Explication :* 2x × x - 6x + x - 3 = $2x^{2}$ - 5x - 3.
 
 ### Question 3
 Quel est le PGCD de 60 et 90 ?
@@ -212,7 +212,7 @@ Quel est le PGCD de 60 et 90 ?
 - C) 30
 - D) 180
 *Réponse correcte :* **C**  
-*Explication :* 60 = 2² × 3 × 5 et 90 = 2 × 3² × 5. Facteurs communs avec plus petits exposants : 2 × 3 × 5 = 30.
+*Explication :* 60 = $2^{2}$ × 3 × 5 et 90 = 2 × $3^{2}$ × 5. Facteurs communs avec plus petits exposants : 2 × 3 × 5 = 30.
 
 ### Question 4
 Dans un triangle ABC, M est sur [AB], N est sur [AC], et (MN) // (BC). Quelle est l'égalité de Thalès ?

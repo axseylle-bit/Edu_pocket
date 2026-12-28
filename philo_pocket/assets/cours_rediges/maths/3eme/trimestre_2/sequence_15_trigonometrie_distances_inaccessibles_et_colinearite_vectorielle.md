@@ -35,8 +35,8 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le calcul de la hauteur d'une falaise abrupte aux chutes de Djidji par double visée théodolite et le repérage de pirogues sur une carte côtière. | Fait un schéma avec deux triangles rectangles emboîtés. Repère les déplacements horizontaux et verticaux sur quadrillage. | Carte côtière, théodolite schématisé, ardoise. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la formule des coordonnées du vecteur $\overrightarrow{AB}(x_B - x_A ; y_B - y_A)$ et la condition de colinéarité $x \times y' - x' \times y = 0$. Formalise la méthode des deux visées trigonométriques. | Calcule les coordonnées de vecteurs sur cahier. Applique la formule de distance euclidienne et résout le système trigonométrique. | Cahier de cours : repère orthonormé $(O, I, J)$, formules encadrées. |
-| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices : calcul de coordonnées, colinéarité de vecteurs, nature de quadrilatères (parallélogramme via égalité de vecteurs). | Teste la colinéarité via le déterminant $x \times y' - x' \times y$. Calcule les longueurs de segments et vérifie Pythagore dans le repère. | Fiche de TD niveaux 1 et 2, papier millimétré. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Démontre la formule des coordonnées du vecteur $\overrightarrow{AB}(x_B - x_A ; y_B - y_A)$ et la condition de colinéarité $x \times y' - x' \times y = 0$. Formalise la méthode des deux visées trigonométriques. | Calcule les coordonnées de vecteurs sur cahier. Applique la formule de distance entre deux points dans un repère orthonormé et résout le système trigonométrique. | Cahier de cours : repère orthonormé $(O, I, J)$, formules encadrées. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices : calcul de coordonnées, colinéarité de vecteurs, nature de quadrilatères (parallélogramme via égalité de vecteurs). | Teste la colinéarité via le produit en croix $x \times y' - x' \times y$. Calcule les longueurs de segments et vérifie Pythagore dans le repère. | Fiche de TD niveaux 1 et 2, papier millimétré. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet la validation du balisage d'un chenal navigable à Port-Gentil et le mini-quiz PhiloPocket. | Mobilise trigonométrie et coordonnées vectorielles pour valider la trajectoire de la vedette. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
@@ -140,7 +140,7 @@ Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont égaux et colin
 
 ### Niveau 2 : Colinéarité et nature de quadrilatère
 1. On donne les vecteurs $\vec{u}(4 ; -6)$ et $\vec{v}(-6 ; 9)$.
-   a. Calculer le déterminant $(4 \times 9 - (-6) \times (-6))$.
+   a. Calculer le produit en croix $(4 \times 9 - (-6) \times (-6))$.
    b. Les vecteurs $\vec{u}$ et $\vec{v}$ sont-ils colinéaires ? Quel est le coefficient $k$ tel que $\vec{v} = k \times \vec{u}$ ?
 2. On donne quatre points : $P(2 ; 1)$, $Q(7 ; 3)$, $R(8 ; 8)$ et $S(3 ; 6)$.
    a. Calculer les coordonnées des vecteurs $\overrightarrow{PQ}$ et $\overrightarrow{SR}$.
@@ -179,7 +179,7 @@ Au large du **Cap Lopez** (Port-Gentil), trois balises de navigation sont positi
 ### Niveau 2
 1. 
    a. $4 \times 9 - (-6) \times (-6) = 36 - 36 = 0$.  
-   b. Le déterminant étant nul, les vecteurs $\vec{u}$ et $\vec{v}$ sont **colinéaires**.  
+   b. Ce produit en croix étant nul, les vecteurs $\vec{u}$ et $\vec{v}$ sont **colinéaires**.  
       $k = \dfrac{-6}{4} =$ **$-1{,}5 = -\dfrac{3}{2}$** (on vérifie que $-1{,}5 \times (-6) = 9$).
 2. 
    a. 
@@ -243,7 +243,7 @@ B. $x \times y' - x' \times y = 0$
 C. $x + x' = y + y'$  
 D. $\dfrac{x}{y} = \dfrac{x'}{y'}$  
 *Réponse correcte :* B  
-*Explication :* Deux vecteurs sont colinéaires si et seulement si leur déterminant $x \times y' - x' \times y$ est nul.
+*Explication :* Deux vecteurs sont colinéaires si et seulement si le produit en croix $x \times y' - x' \times y$ est nul.
 
 **Question 5 :** Quelles sont les coordonnées du milieu du segment $[AB]$ avec $A(4 ; -2)$ et $B(2 ; 6)$ ?  
 A. $(6 ; 4)$  

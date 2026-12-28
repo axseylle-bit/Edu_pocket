@@ -15,7 +15,7 @@
    * Repérage et calcul de distance sur la droite graduée : Distance = $x_B$ - $x_A$.
    * Somme de deux nombres relatifs (même signe / signes contraires).
    * Soustraction de deux nombres relatifs (ajouter l'opposé : a - b = a + (-b)).
-   * Produit de deux ou plusieurs facteurs relatifs (règle des signes, carrés (-a)² vs -a²).
+   * Produit de deux ou plusieurs facteurs relatifs (règle des signes, carrés (-a)² vs -$a^{2}$).
 2. **L'arithmétique des puissances :** calcul de aⁿ, priorités opératoires et puissances de 10.
 3. **La géométrie déductive et instrumentée :**
    * Symétrie centrale et symétrie axiale (définitions, constructions, propriétés de conservation).
@@ -99,18 +99,18 @@ TRANSFORMATIONS & DROITES REMARQUABLES                         ANGLES
 ### Problème 1 : Gestion économique et logistique portuaire (Port-Gentil)
 Une société d'armement maritime basée au port de Port-Gentil gère les rotations d'une flotte de navires de servitude offshore.
 Au cours du mois de novembre, le chef comptable enregistre les transactions suivantes :
-* **Carburant marin :** 3 achats consécutifs de fuel lourd, chacun représentant une dépense de **120 000 FCFA** (notée -120 000 FCFA par achat).
-* **Prestations de remorquage :** 4 remorquages de barges pétrolières facturés chacun **+250 000 FCFA**.
-* **Pénalités de retard :** 2 retards de livraison sanctionnés chacun par une amende de **-35 000 FCFA**.
-* **Primes d'amarrage :** Un bonus d'amarrage calculé par l'expression : P = (-5)² × 10³ FCFA.
+* **Carburant marin :** 3 achats consécutifs de fuel lourd, chacun représentant une dépense de **$120\,000$ FCFA** (notée -$120\,000$ FCFA par achat).
+* **Prestations de remorquage :** 4 remorquages de barges pétrolières facturés chacun **+$250\,000$ FCFA**.
+* **Pénalités de retard :** 2 retards de livraison sanctionnés chacun par une amende de **-$35\,000$ FCFA**.
+* **Primes d'amarrage :** Un bonus d'amarrage calculé par l'expression : P = (-5)² × $10^{3}$ FCFA.
 
 1. Écrire le calcul du montant total du carburant sous la forme d'un produit, puis calculer sa valeur en FCFA.
 2. Écrire le calcul du gain des remorquages sous forme d'un produit, puis calculer sa valeur en FCFA.
 3. Calculer la valeur exacte de la prime d'amarrage P.
 4. Calculer le solde net final du compte d'exploitation de la société pour ce mois.
 5. Sur une échelle de performance financière graduée en centaines de milliers de FCFA où le point O(0) représente l'équilibre budgétaire :
-   * Placer le point C représentant le carburant (-360 000 FCFA, noté -3,6).
-   * Placer le point R représentant les remorquages (+1 000 000 FCFA, noté +10).
+   * Placer le point C représentant le carburant (-$360\,000$ FCFA, noté -3,6).
+   * Placer le point R représentant les remorquages (+$1\,000\,000$ FCFA, noté +10).
    * Calculer la distance géométrique CR entre ces deux points sur la droite graduée.
 
 ---
@@ -142,28 +142,28 @@ Les trois sommets de cette zone triangulaire sont notés **A, B et C** :
 
 ### Corrigé Problème 1 (Numérique et relatif)
 1. **Dépense de carburant :**  
-   Montant = 3 × (-120 000 FCFA) = **-360 000 FCFA** (dépense de 360 000 FCFA).  
+   Montant = 3 × (-$120\,000$ FCFA) = **-$360\,000$ FCFA** (dépense de $360\,000$ FCFA).  
 2. **Gain des remorquages :**  
-   Montant = 4 × (+250 000 FCFA) = **+1 000 000 FCFA** (gain de 1 million FCFA).  
+   Montant = 4 × (+$250\,000$ FCFA) = **+$1\,000\,000$ FCFA** (gain de 1 million FCFA).  
 3. **Prime d'amarrage P :**  
-   P = (-5)² × 10³ = (+25) × 1 000 = **+25 000 FCFA**.  
+   P = (-5)² × $10^{3}$ = (+25) × $1\,000$ = **+$25\,000$ FCFA**.  
 4. **Solde net final :**  
-   * Pénalités de retard : 2 × (-35 000) = -70 000 FCFA.  
-   * Solde = (-360 000) + (+1 000 000) + (-70 000) + (+25 000)  
-   * Positifs = 1 000 000 + 25 000 = +1 025 000 FCFA.  
-   * Négatifs = -360 000 - 70 000 = -430 000 FCFA.  
-   * Solde final = 1 025 000 - 430 000 = **+595 000 FCFA**.  
-   * La société réalise un **bénéfice net de 595 000 FCFA**.  
+   * Pénalités de retard : 2 × (-$35\,000$) = -$70\,000$ FCFA.  
+   * Solde = (-$360\,000$) + (+$1\,000\,000$) + (-$70\,000$) + (+$25\,000$)  
+   * Positifs = $1\,000\,000$ + $25\,000$ = +$1\,025\,000$ FCFA.  
+   * Négatifs = -$360\,000$ - $70\,000$ = -$430\,000$ FCFA.  
+   * Solde final = $1\,025\,000$ - $430\,000$ = **+$595\,000$ FCFA**.  
+   * La société réalise un **bénéfice net de $595\,000$ FCFA**.  
 5. **Distance CR sur la droite graduée :**  
    * $x_R$ = +10 et $x_C$ = -3,6. La plus grande abscisse est +10.  
    * Distance CR = (+10) - (-3,6) = 10 + 3,6 = **13,6 unités**.  
-   * En FCFA réels : 13,6 × 100 000 = 1 360 000 FCFA.
+   * En FCFA réels : 13,6 × $100\,000$ = $1\,360\,000$ FCFA.
 
 ### Corrigé Problème 2 (Géométrie déductive)
 1. **Tracé du triangle :** Segment [AC] de 10 cm, puis au compas un arc de rayon 8 cm centré en A et un arc de rayon 6 cm centré en C. L'intersection donne le sommet B.  
 2. **Nature du triangle :**  
    * On constate que l'angle en B est droit (90°).  
-   * Vérification arithmétique (théorème de Pythagore) : AB² + BC² = 8² + 6² = 64 + 36 = 100 = 10² = AC².  
+   * Vérification arithmétique (théorème de Pythagore) : $AB^{2}$ + $BC^{2}$ = $8^{2}$ + $6^{2}$ = 64 + 36 = 100 = $10^{2}$ = $AC^{2}$.  
    * Le triangle ABC est un **triangle rectangle en B**, d'hypoténuse [AC].  
 3. **Position du lampadaire O :**  
    * Pour que OA = OB = OC, le point O doit être le point d'intersection des médiatrices des côtés du triangle ABC (centre du cercle circonscrit).  
@@ -222,12 +222,12 @@ C) Le parallélogramme
 D) Le trapèze rectangle  
 *Réponse :* **D**. *Explication :* Un trapèze (non parallélogramme) ne possède aucun centre de symétrie.
 
-**Question 7 :** Que vaut l'expression -5² ?  
+**Question 7 :** Que vaut l'expression -$5^{2}$ ?  
 A) +25  
 B) -25  
 C) -10  
 D) +10  
-*Réponse :* **B**. *Explication :* Sans parenthèses, le carré ne porte que sur 5 : -5² = -(5 × 5) = -25 (alors que (-5)² = +25).
+*Réponse :* **B**. *Explication :* Sans parenthèses, le carré ne porte que sur 5 : -$5^{2}$ = -(5 × 5) = -25 (alors que (-5)² = +25).
 
 **Question 8 :** Si un point M vérifie MA = MB, que peut-on affirmer avec certitude ?  
 A) M est le milieu de [AB]  

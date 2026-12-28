@@ -28,7 +28,7 @@
 
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de charpentier gabonais : dimensionner la poutre diagonale d'un pan de toit incliné de 3 m de hauteur et 4 m de portée horizontale. | Recherche par le quadrillage ou puzzle d'aires carrées (3² + 4² = 9 + 16 = 25 = 5²). Constate la relation des carrés. | Puzzle géométrique de Pythagore, équerre, calculatrice. |
+| **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de charpentier gabonais : dimensionner la poutre diagonale d'un pan de toit incliné de 3 m de hauteur et 4 m de portée horizontale. | Recherche par le quadrillage ou puzzle d'aires carrées ($3^{2}$ + $4^{2}$ = 9 + 16 = 25 = $5^{2}$). Constate la relation des carrés. | Puzzle géométrique de Pythagore, équerre, calculatrice. |
 | **2. Apprentissage systématique** | 1 séance de 50 min | Énonce le théorème direct de Pythagore, formalise la méthode de rédaction IPN, introduit la touche racine carrée √, puis enseigne la double distributivité en calcul littéral. | Note les définitions, apprend le modèle de rédaction obligatoire en 3 étapes (Données / Égalité de Pythagore / Calcul), s'exerce sur le développement double. | Cahier de cours : théorème encadré, modèle de rédaction type, formule de double distributivité. |
 | **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices d'entraînement gradués : calculs d'hypoténuse, calculs d'un côté de l'angle droit, développements doubles et factorisations simples. | Travaille individuellement puis confronte ses résultats en binôme ; vérifie la cohérence géométrique (hypoténuse = plus grand côté). | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'aménagement d'un ponton d'accostage à Lambaréné et un mini-quiz d'auto-évaluation. | Mobilise le théorème de Pythagore et la double distributivité pour calculer des longueurs et exprimer une aire totale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
@@ -62,24 +62,24 @@ Soit un triangle ABC **rectangle en A**.
 - Le côté [BC], opposé à l'angle droit, est l'**hypoténuse** (le plus grand côté).
 - Les côtés [AB] et [AC] sont les côtés de l'angle droit.
 - **L'égalité de Pythagore s'écrit :**
-  **BC² = AB² + AC²**
+  **$BC^{2}$ = $AB^{2}$ + $AC^{2}$**
 
 #### C. Cas 1 : Calculer la longueur de l'hypoténuse
 *Exemple guidé :* Soit ABC un triangle rectangle en A tel que AB = 6 cm et AC = 8 cm. Calculer BC.
 - **1. Données :** Le triangle ABC est rectangle en A.
 - **2. Propriété :** D'après le théorème de Pythagore, on a :  
-  BC² = AB² + AC²
+  $BC^{2}$ = $AB^{2}$ + $AC^{2}$
 - **3. Calculs :**  
-  BC² = 6² + 8² = 36 + 64 = 100  
+  $BC^{2}$ = $6^{2}$ + $8^{2}$ = 36 + 64 = 100  
   BC = $\sqrt{100}$ = **10 cm**.
 
 #### D. Cas 2 : Calculer la longueur d'un côté de l'angle droit
 *Exemple guidé :* Soit MNP un triangle rectangle en M tel que l'hypoténuse NP = 13 cm et MN = 5 cm. Calculer MP.
 - **1. Données :** Le triangle MNP est rectangle en M.
-- **2. Égalité de Pythagore :** NP² = MN² + MP²  
-  On isole le côté cherché : **MP² = NP² - MN²**
+- **2. Égalité de Pythagore :** $NP^{2}$ = $MN^{2}$ + $MP^{2}$  
+  On isole le côté cherché : **$MP^{2}$ = $NP^{2}$ - $MN^{2}$**
 - **3. Calculs :**  
-  MP² = 13² - 5² = 169 - 25 = 144  
+  $MP^{2}$ = $13^{2}$ - $5^{2}$ = 169 - 25 = 144  
   MP = $\sqrt{144}$ = **12 cm**.
 
 ---
@@ -87,11 +87,11 @@ Soit un triangle ABC **rectangle en A**.
 ### 3. Astuces PhiloPocket 💡 & Pièges à éviter ⚠️
 
 > 💡 **Astuce PhiloPocket : Comment ne jamais se tromper de signe ?**
-> - Tu cherches l'**HYPOTÉNUSE** (le plus grand côté) ? Tu fais une **ADDITION** : BC² = AB² + AC².
-> - Tu cherches un **$\widehat{COT}$É DE L'ANGLE DROIT** ? Tu fais une **SOUSTRACTION** (le grand carré moins le petit) : AB² = BC² - AC².
+> - Tu cherches l'**HYPOTÉNUSE** (le plus grand côté) ? Tu fais une **ADDITION** : $BC^{2}$ = $AB^{2}$ + $AC^{2}$.
+> - Tu cherches un **$\widehat{COT}$É DE L'ANGLE DROIT** ? Tu fais une **SOUSTRACTION** (le grand carré moins le petit) : $AB^{2}$ = $BC^{2}$ - $AC^{2}$.
 > 
 > ⚠️ **Piège classique : Ne pas oublier la racine carrée finale !**
-> Trouver BC² = 100 ne signifie pas que le côté mesure 100 cm ! Il faut impérativement extraire la racine carrée : BC = $\sqrt{100}$ = 10 cm.
+> Trouver $BC^{2}$ = 100 ne signifie pas que le côté mesure 100 cm ! Il faut impérativement extraire la racine carrée : BC = $\sqrt{100}$ = 10 cm.
 
 ---
 
@@ -107,14 +107,14 @@ Pour tous nombres relatifs a, b, c et d :
 - **Exemple 1 (termes positifs) :**  
   A = (2x + 3)(x + 5)  
   A = 2x × x + 2x × 5 + 3 × x + 3 × 5  
-  A = 2x² + 10x + 3x + 15  
-  **Forme réduite : A = 2x² + 13x + 15**.
+  A = $2x^{2}$ + 10x + 3x + 15  
+  **Forme réduite : A = $2x^{2}$ + 13x + 15**.
 
 - **Exemple 2 (avec des signes négatifs - Attention aux règles des signes !) :**  
   B = (3x - 4)(2x - 5)  
   B = 3x × 2x + 3x × (-5) + (-4) × 2x + (-4) × (-5)  
-  B = 6x² - 15x - 8x + 20  
-  **Forme réduite : B = 6x² - 23x + 20**.
+  B = $6x^{2}$ - 15x - 8x + 20  
+  **Forme réduite : B = $6x^{2}$ - 23x + 20**.
 
 ---
 
@@ -125,7 +125,7 @@ Pour tous nombres relatifs a, b, c et d :
 
 #### Exemples :
 - C = 5x + 15 = 5 × x + 5 × 3 = **5(x + 3)**.
-- D = 7x² - 14x = 7x × x - 7x × 2 = **7x(x - 2)**.
+- D = $7x^{2}$ - 14x = 7x × x - 7x × 2 = **7x(x - 2)**.
 
 ---
 
@@ -160,13 +160,13 @@ Un poteau électrique vertical [AB] de 8 mètres de haut est maintenu par un câ
 1. Faire un schéma géométrique annoté.
 2. Calculer la longueur exacte du câble [BC].
 3. Un second câble [BD] de renfort est ancré à 10 mètres du pied du poteau (AD = 10 m).
-   a) Calculer la valeur exacte de BD².
+   a) Calculer la valeur exacte de $BD^{2}$.
    b) En déduire la longueur BD arrondie au centimètre près (à 0,01 m près).
 
 **Exercice 4 : Développements et réductions complexes**
 Développer et réduire les expressions :
 1. E = (2x + 1)(3x - 4) + (x - 2)(x + 5)
-2. F = 2(3x - 1)(x + 2) - (4x² - 5x + 3)
+2. F = 2(3x - 1)(x + 2) - ($4x^{2}$ - 5x + 3)
 
 ---
 
@@ -181,7 +181,7 @@ Le dispositif forme une structure triangulaire rectangle :
 2. Pour sécuriser l'embarquement des caisses de poissons, une plaque rectangulaire métallique antidérapante recouvre le ponton. Sa longueur est de (2x + 3) mètres et sa largeur est de (x + 1) mètres.
    a) Exprimer l'aire A(x) de cette plaque sous forme d'un produit, puis sous forme développée et réduite.
    b) Pour x = 2 mètres, calculer l'aire de la plaque.
-   c) Si le mètre carré de tôle galvanisée coûte 18 000 FCFA, calculer le coût d'achat de la plaque pour x = 2 mètres.
+   c) Si le mètre carré de tôle galvanisée coûte $18\,000$ FCFA, calculer le coût d'achat de la plaque pour x = 2 mètres.
 
 ---
 
@@ -191,17 +191,17 @@ Le dispositif forme une structure triangulaire rectangle :
 ### Corrigé Niveau 1
 **Exercice 1 :** (2 pts)
 1. Dans le triangle EFG rectangle en E, d'après Pythagore :  
-   FG² = EF² + EG² = 9² + 12² = 81 + 144 = 225.  
+   $FG^{2}$ = $EF^{2}$ + $EG^{2}$ = $9^{2}$ + $12^{2}$ = 81 + 144 = 225.  
    FG = $\sqrt{225}$ = **15 cm**. (1 pt)
 2. Dans le triangle RST rectangle en R :  
-   RT² = ST² - RS² = 15² - 12² = 225 - 144 = 81.  
+   $RT^{2}$ = $ST^{2}$ - $RS^{2}$ = $15^{2}$ - $12^{2}$ = 225 - 144 = 81.  
    RT = $\sqrt{81}$ = **9 cm**. (1 pt)
 
 **Exercice 2 :** (0,5 pt par expression = 2 pts)
-1. A = x² + 7x + 4x + 28 = **x² + 11x + 28**
-2. B = 2x² + 2x + 3x + 3 = **2x² + 5x + 3**
-3. C = 3x² + 12x - 2x - 8 = **3x² + 10x - 8**
-4. D = 6x² - 2x - 15x + 5 = **6x² - 17x + 5**
+1. A = $x^{2}$ + 7x + 4x + 28 = **$x^{2}$ + 11x + 28**
+2. B = $2x^{2}$ + 2x + 3x + 3 = **$2x^{2}$ + 5x + 3**
+3. C = $3x^{2}$ + 12x - 2x - 8 = **$3x^{2}$ + 10x - 8**
+4. D = $6x^{2}$ - 2x - 15x + 5 = **$6x^{2}$ - 17x + 5**
 
 ---
 
@@ -209,25 +209,25 @@ Le dispositif forme une structure triangulaire rectangle :
 **Exercice 3 :** (2,5 pts)
 1. Schéma codé avec angle droit en A (0,5 pt).
 2. Dans le triangle ABC rectangle en A :  
-   BC² = AB² + AC² = 8² + 6² = 64 + 36 = 100 => BC = $\sqrt{100}$ = **10 mètres**. (1 pt)
-3. a) BD² = AB² + AD² = 8² + 10² = 64 + 100 = **164**. (0,5 pt)  
+   $BC^{2}$ = $AB^{2}$ + $AC^{2}$ = $8^{2}$ + $6^{2}$ = 64 + 36 = 100 => BC = $\sqrt{100}$ = **10 mètres**. (1 pt)
+3. a) $BD^{2}$ = $AB^{2}$ + $AD^{2}$ = $8^{2}$ + $10^{2}$ = 64 + 100 = **164**. (0,5 pt)  
    b) BD = $\sqrt{164}$ ≈ **12,81 mètres**. (0,5 pt)
 
 **Exercice 4 :** (2,5 pts)
-1. E = (6x² - 8x + 3x - 4) + (x² + 5x - 2x - 10)  
-   E = (6x² - 5x - 4) + (x² + 3x - 10) = **7x² - 2x - 14**. (1,25 pt)
-2. F = 2(3x² + 6x - x - 2) - (4x² - 5x + 3) = 2(3x² + 5x - 2) - 4x² + 5x - 3  
-   F = 6x² + 10x - 4 - 4x² + 5x - 3 = **2x² + 15x - 7**. (1,25 pt)
+1. E = ($6x^{2}$ - 8x + 3x - 4) + ($x^{2}$ + 5x - 2x - 10)  
+   E = ($6x^{2}$ - 5x - 4) + ($x^{2}$ + 3x - 10) = **$7x^{2}$ - 2x - 14**. (1,25 pt)
+2. F = 2($3x^{2}$ + 6x - x - 2) - ($4x^{2}$ - 5x + 3) = 2($3x^{2}$ + 5x - 2) - $4x^{2}$ + 5x - 3  
+   F = $6x^{2}$ + 10x - 4 - $4x^{2}$ + 5x - 3 = **$2x^{2}$ + 15x - 7**. (1,25 pt)
 
 ---
 
 ### Corrigé Niveau 3 (Ponton de Port-Gentil) (3 pts)
 1. Dans le triangle rectangle formé par le quai, le sol et la passerelle :  
-   L² = h² + d² => d² = L² - h² = 6,5² - 2,5² = 42,25 - 6,25 = 36.  
+   $L^{2}$ = $h^{2}$ + $d^{2}$ => $d^{2}$ = $L^{2}$ - $h^{2}$ = 6,$5^{2}$ - 2,$5^{2}$ = 42,25 - 6,25 = 36.  
    d = $\sqrt{36}$ = **6 mètres**. (1 pt)
-2. a) A(x) = (2x + 3)(x + 1) = 2x² + 2x + 3x + 3 = **2x² + 5x + 3** m². (1 pt)  
+2. a) A(x) = (2x + 3)(x + 1) = $2x^{2}$ + 2x + 3x + 3 = **$2x^{2}$ + 5x + 3** m². (1 pt)  
    b) Pour x = 2 m : A(2) = 2 × (2)² + 5 × 2 + 3 = 2 × 4 + 10 + 3 = 8 + 10 + 3 = **21 m²**. (0,5 pt)  
-   c) Coût total = 21 × 18 000 = **378 000 FCFA**. (0,5 pt)
+   c) Coût total = 21 × $18\,000$ = **$378\,000$ FCFA**. (0,5 pt)
 
 ---
 
@@ -240,12 +240,12 @@ Le dispositif forme une structure triangulaire rectangle :
 
 ### Question 1
 Dans un triangle IJK rectangle en I, quelle est l'égalité de Pythagore correcte ?
-- A) IJ² = IK² + JK²
-- B) JK² = IJ² + IK²
-- C) IK² = IJ² + JK²
+- A) $IJ^{2}$ = $IK^{2}$ + $JK^{2}$
+- B) $JK^{2}$ = $IJ^{2}$ + $IK^{2}$
+- C) $IK^{2}$ = $IJ^{2}$ + $JK^{2}$
 - D) JK = IJ + IK
 *Réponse correcte :* **B**  
-*Explication :* Le sommet de l'angle droit est I, donc l'hypoténuse opposée est [JK]. L'égalité s'écrit JK² = IJ² + IK².
+*Explication :* Le sommet de l'angle droit est I, donc l'hypoténuse opposée est [JK]. L'égalité s'écrit $JK^{2}$ = $IJ^{2}$ + $IK^{2}$.
 
 ### Question 2
 Si les côtés de l'angle droit d'un triangle rectangle mesurent 3 cm et 4 cm, quelle est la longueur de l'hypoténuse ?
@@ -254,7 +254,7 @@ Si les côtés de l'angle droit d'un triangle rectangle mesurent 3 cm et 4 cm, q
 - C) 25 cm
 - D) 12 cm
 *Réponse correcte :* **B**  
-*Explication :* Hypoténuse² = 3² + 4² = 9 + 16 = 25. La racine carrée de 25 est 5 cm.
+*Explication :* Hypoténuse² = $3^{2}$ + $4^{2}$ = 9 + 16 = 25. La racine carrée de 25 est 5 cm.
 
 ### Question 3
 Dans un triangle rectangle, l'hypoténuse mesure 10 cm et un côté mesure 6 cm. Que mesure le troisième côté ?
@@ -263,25 +263,25 @@ Dans un triangle rectangle, l'hypoténuse mesure 10 cm et un côté mesure 6 cm.
 - C) 16 cm
 - D) 64 cm
 *Réponse correcte :* **B**  
-*Explication :* Côté² = 10² - 6² = 100 - 36 = 64. La racine carrée de 64 est 8 cm.
+*Explication :* Côté² = $10^{2}$ - $6^{2}$ = 100 - 36 = 64. La racine carrée de 64 est 8 cm.
 
 ### Question 4
 Quelle est la forme développée et réduite de (x + 2)(x + 3) ?
-- A) x² + 6
-- B) x² + 5x + 6
+- A) $x^{2}$ + 6
+- B) $x^{2}$ + 5x + 6
 - C) 2x + 5
-- D) x² + 6x + 5
+- D) $x^{2}$ + 6x + 5
 *Réponse correcte :* **B**  
-*Explication :* Par double distributivité : x × x + x × 3 + 2 × x + 2 × 3 = x² + 3x + 2x + 6 = x² + 5x + 6.
+*Explication :* Par double distributivité : x × x + x × 3 + 2 × x + 2 × 3 = $x^{2}$ + 3x + 2x + 6 = $x^{2}$ + 5x + 6.
 
 ### Question 5
 Quelle est la forme développée de (2x - 1)(x + 4) ?
-- A) 2x² + 7x - 4
-- B) 2x² - 4
-- C) 2x² + 8x - 4
-- D) 2x² - 7x - 4
+- A) $2x^{2}$ + 7x - 4
+- B) $2x^{2}$ - 4
+- C) $2x^{2}$ + 8x - 4
+- D) $2x^{2}$ - 7x - 4
 *Réponse correcte :* **A**  
-*Explication :* 2x × x + 2x × 4 + (-1) × x + (-1) × 4 = 2x² + 8x - x - 4 = 2x² + 7x - 4.
+*Explication :* 2x × x + 2x × 4 + (-1) × x + (-1) × 4 = $2x^{2}$ + 8x - x - 4 = $2x^{2}$ + 7x - 4.
 
 ### Question 6
 Quelle est la factorisation de 6x + 18 ?

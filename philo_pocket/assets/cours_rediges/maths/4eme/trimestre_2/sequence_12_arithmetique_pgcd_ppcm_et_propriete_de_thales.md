@@ -59,9 +59,9 @@ Il souhaite composer des colis cadeaux identiques contenant chacun le même nomb
   1. Décomposer chaque nombre en produit de facteurs premiers (2, 3, 5, 7, 11...).
   2. Le PGCD est le produit des facteurs premiers **communs**, chacun étant affecté de son **plus petit exposant**.
 - *Exemple d'Oyem :* Déterminer PGCD(120, 180).
-  - 120 = 2³ × 3¹ × 5¹
-  - 180 = 2² × 3² × 5¹
-  - Facteurs communs avec les plus petits exposants : 2² × 3¹ × 5¹ = 4 × 3 × 5 = **60**.
+  - 120 = $2^{3}$ × 3¹ × 5¹
+  - 180 = $2^{2}$ × $3^{2}$ × 5¹
+  - Facteurs communs avec les plus petits exposants : $2^{2}$ × 3¹ × 5¹ = 4 × 3 × 5 = **60**.
   - **PGCD(120, 180) = 60**.
   - Le gérant peut confectionner au maximum **60 colis** (chacun avec $\dfrac{120}{60}$ = 2 sacs de cacao et $\dfrac{180}{60}$ = 3 sacs de café).
 
@@ -73,9 +73,9 @@ Pour rendre une fraction irréductible en une seule étape, on divise son numér
 - **Définition :** Le **PPCM(a, b)** est le plus petit entier naturel non nul qui est multiple à la fois de a et de b.
 - **Règle pratique :** C'est le produit de **tous les facteurs premiers** (communs ou non), chacun affecté de son **plus grand exposant**.
 - *Exemple :* Déterminer PPCM(12, 18).
-  - 12 = 2² × 3¹
-  - 18 = 2¹ × 3²
-  - Facteurs avec plus grands exposants : 2² × 3² = 4 × 9 = **36**.
+  - 12 = $2^{2}$ × 3¹
+  - 18 = 2¹ × $3^{2}$
+  - Facteurs avec plus grands exposants : $2^{2}$ × $3^{2}$ = 4 × 9 = **36**.
   - **PPCM(12, 18) = 36**.
 
 ---
@@ -185,11 +185,11 @@ En se couchant au sol au point O, son œil aligne parfaitement le sommet du bât
 
 ### Corrigé Niveau 1
 **Exercice 1 :** (2 pts)
-1. 84 = 2² × 3 × 7  
-   126 = 2 × 3² × 7. (0,5 pt)
+1. 84 = $2^{2}$ × 3 × 7  
+   126 = 2 × $3^{2}$ × 7. (0,5 pt)
 2. PGCD(84, 126) = 2¹ × 3¹ × 7¹ = **42**. (0,5 pt)
 3. $\dfrac{84}{126}$ = (84 ÷ 42) / (126 ÷ 42) = **$\dfrac{2}{3}$**. (0,5 pt)
-4. 15 = 3 × 5 ; 20 = 2² × 5. PPCM(15, 20) = 2² × 3 × 5 = **60**. (0,5 pt)
+4. 15 = 3 × 5 ; 20 = $2^{2}$ × 5. PPCM(15, 20) = $2^{2}$ × 3 × 5 = **60**. (0,5 pt)
 
 **Exercice 2 :** (2 pts)
 1. Comme (DE) // (BC), d'après Thalès : $\dfrac{AD}{AB}$ = $\dfrac{AE}{AC}$ = $\dfrac{DE}{BC}$. (0,5 pt)
@@ -201,8 +201,8 @@ En se couchant au sol au point O, son œil aligne parfaitement le sommet du bât
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
-1. 45 = 3² × 5 ; 30 = 2 × 3 × 5. (0,5 pt)
-2. PPCM(45, 30) = 2 × 3² × 5 = 2 × 9 × 5 = **90 minutes** (soit 1h30). (1 pt)
+1. 45 = $3^{2}$ × 5 ; 30 = 2 × 3 × 5. (0,5 pt)
+2. PPCM(45, 30) = 2 × $3^{2}$ × 5 = 2 × 9 × 5 = **90 minutes** (soit 1h30). (1 pt)
 3. 6h00 + 1h30 = **7h30**. Les deux bus repartiront ensemble à 7h30. (1 pt)
 
 **Exercice 4 :** (2,5 pts)
@@ -238,11 +238,11 @@ En se couchant au sol au point O, son œil aligne parfaitement le sommet du bât
 ### Question 1
 Quelle est la décomposition en produit de facteurs premiers de 36 ?
 - A) 4 × 9
-- B) 2² × 3²
-- C) 6²
-- D) 2³ × 3
+- B) $2^{2}$ × $3^{2}$
+- C) $6^{2}$
+- D) $2^{3}$ × 3
 *Réponse correcte :* **B**  
-*Explication :* Les facteurs premiers sont 2 et 3 : 2² × 3² = 4 × 9 = 36.
+*Explication :* Les facteurs premiers sont 2 et 3 : $2^{2}$ × $3^{2}$ = 4 × 9 = 36.
 
 ### Question 2
 Quel est le PGCD de 24 et 36 ?
@@ -251,7 +251,7 @@ Quel est le PGCD de 24 et 36 ?
 - C) 72
 - D) 4
 *Réponse correcte :* **B**  
-*Explication :* 24 = 2³ × 3 et 36 = 2² × 3². Facteurs communs avec plus petits exposants : 2² × 3 = 12.
+*Explication :* 24 = $2^{3}$ × 3 et 36 = $2^{2}$ × $3^{2}$. Facteurs communs avec plus petits exposants : $2^{2}$ × 3 = 12.
 
 ### Question 3
 Quel est le PPCM de 6 et 8 ?

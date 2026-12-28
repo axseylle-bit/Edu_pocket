@@ -17,7 +17,7 @@
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'apprenant de 4ème sera capable de :
 1. **Supprimer correctement des parenthèses** précédées d'un signe « + » ou d'un signe « - » dans une expression littérale.
-2. **Identifier et regrouper les termes semblables** (termes de même degré en x², en x, et termes constants).
+2. **Identifier et regrouper les termes semblables** (termes de même degré en $x^{2}$, en x, et termes constants).
 3. **Réduire une somme algébrique** littérale pour la mettre sous sa forme la plus simple et ordonnée.
 4. **Appliquer la distributivité simple** de la multiplication sur l'addition et la soustraction : k(a + b) = ka + kb.
 5. **Modéliser des situations financières et économiques gabonaises** (recettes, charges, marges commerciales d'une coopérative de transport ou de vente vivrière) par des expressions littérales simplifiées.
@@ -45,13 +45,13 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 M. Ndong exploite un minibus de transport sur la ligne **Libreville – Oyem**.
 Pour un aller-retour :
-- Ses recettes brutes s'élèvent à : **R = 150x + 80 000** (en FCFA), où x représente le nombre de colis transportés.
-- Ses dépenses fixes d'entretien et péage s'élèvent à : **D₁ = 45 000 FCFA**.
-- Ses dépenses de carburant et imprévus s'élèvent à : **D₂ = 30x + 15 000** (en FCFA).
+- Ses recettes brutes s'élèvent à : **R = 150x + $80\,000$** (en FCFA), où x représente le nombre de colis transportés.
+- Ses dépenses fixes d'entretien et péage s'élèvent à : **D₁ = $45\,000$ FCFA**.
+- Ses dépenses de carburant et imprévus s'élèvent à : **D₂ = 30x + $15\,000$** (en FCFA).
 
 Pour calculer son bénéfice net B, il doit soustraire l'ensemble de ses dépenses à ses recettes :
 **B = R - (D₁ + D₂)**  
-**B = (150x + 80 000) - [45 000 + (30x + 15 000)]**
+**B = (150x + $80\,000$) - [$45\,000$ + (30x + $15\,000$)]**
 
 Comment retirer ces parenthèses sans commettre d'erreur de signe afin d'obtenir une formule simple et rapide à calculer ?
 
@@ -78,9 +78,9 @@ Dans une somme algébrique, on peut **supprimer les parenthèses précédées du
 - **Exemple 1 :** A = 7x - (4x + 9)  
   On supprime les parenthèses et on change le signe de chaque terme intérieur (+4x devient -4x, et +9 devient -9) :  
   A = 7x - 4x - 9 = **3x - 9**.
-- **Exemple 2 :** B = 5x² - (-2x² + 3x - 8)  
+- **Exemple 2 :** B = $5x^{2}$ - (-$2x^{2}$ + 3x - 8)  
   Changement de tous les signes intérieurs :  
-  B = 5x² + 2x² - 3x + 8 = **7x² - 3x + 8**.
+  B = $5x^{2}$ + $2x^{2}$ - 3x + 8 = **$7x^{2}$ - 3x + 8**.
 
 ---
 
@@ -110,7 +110,7 @@ Pour tous nombres relatifs k, a et b :
 
 #### Exemples types :
 - C = 4(3x - 5) = 4 × 3x - 4 × 5 = **12x - 20**.
-- D = -2x(5x + 3) = (-2x) × (5x) + (-2x) × 3 = **-10x² - 6x**.
+- D = -2x(5x + 3) = (-2x) × (5x) + (-2x) × 3 = **-$10x^{2}$ - 6x**.
 
 ---
 
@@ -119,22 +119,22 @@ Pour tous nombres relatifs k, a et b :
 
 #### Méthode en 3 étapes :
 1. **Développer** et supprimer toutes les parenthèses selon les règles de priorité.
-2. **Regrouper** les termes en x², puis les termes en x, puis les termes constants numériques.
+2. **Regrouper** les termes en $x^{2}$, puis les termes en x, puis les termes constants numériques.
 3. **Calculer** les coefficients de chaque famille de termes.
 
 #### Exemple complet étape par étape :
-Soit l'expression **E = 3x(2x - 4) - (5x² - 7x + 2) + 8x - 11**
+Soit l'expression **E = 3x(2x - 4) - ($5x^{2}$ - 7x + 2) + 8x - 11**
 - Étape 1 (Développement et suppression des parenthèses) :  
-  3x(2x - 4) = 6x² - 12x  
-  -(5x² - 7x + 2) = -5x² + 7x - 2  
-  Donc : E = 6x² - 12x - 5x² + 7x - 2 + 8x - 11
+  3x(2x - 4) = $6x^{2}$ - 12x  
+  -($5x^{2}$ - 7x + 2) = -$5x^{2}$ + 7x - 2  
+  Donc : E = $6x^{2}$ - 12x - $5x^{2}$ + 7x - 2 + 8x - 11
 - Étape 2 (Regroupement par famille de termes) :  
-  E = (6x² - 5x²) + (-12x + 7x + 8x) + (-2 - 11)
+  E = ($6x^{2}$ - $5x^{2}$) + (-12x + 7x + 8x) + (-2 - 11)
 - Étape 3 (Réduction finale) :  
-  6x² - 5x² = 1x² = x²  
+  $6x^{2}$ - $5x^{2}$ = $1x^{2}$ = $x^{2}$  
   -12x + 7x + 8x = 3x  
   -2 - 11 = -13  
-  **Forme réduite : E = x² + 3x - 13**.
+  **Forme réduite : E = $x^{2}$ + 3x - 13**.
 
 ---
 
@@ -152,8 +152,8 @@ Supprimer les parenthèses puis réduire les expressions :
 1. A = 5x + (3x - 8)
 2. B = 9x - (4x + 6)
 3. C = 12 - (7 - 2x)
-4. D = (6x² - 2x + 3) + (4x² + 5x - 7)
-5. E = (8x² + 3x - 1) - (5x² - 4x + 9)
+4. D = ($6x^{2}$ - 2x + 3) + ($4x^{2}$ + 5x - 7)
+5. E = ($8x^{2}$ + 3x - 1) - ($5x^{2}$ - 4x + 9)
 
 **Exercice 2 : Développements simples**
 Développer et réduire chaque expression :
@@ -169,7 +169,7 @@ Développer et réduire chaque expression :
 **Exercice 3 : Développements et réductions combinés**
 Développer, supprimer les parenthèses et réduire au maximum :
 1. J = 4(2x - 3) - 3(5x - 2)
-2. K = 2x(x + 4) - (3x² - 5x + 6)
+2. K = 2x(x + 4) - ($3x^{2}$ - 5x + 6)
 3. L = 5 - [2x - (3x + 4)] + 7x
 
 **Exercice 4 : Test d'égalité de deux expressions**
@@ -189,7 +189,7 @@ Au centre de cette parcelle, elle réserve un hangar de stockage rectangulaire d
 1. Exprimer en fonction de x le périmètre extérieur P(x) de la parcelle. Réduire l'expression.
 2. Calculer le périmètre pour x = 15 mètres.
 3. La surface cultivée S(x) est égale à l'aire totale de la parcelle diminuée de l'aire du hangar de stockage.
-   a) Sachant que l'aire totale développée de la parcelle vaut : Aire_totale = 8x² + 40x + 50.
+   a) Sachant que l'aire totale développée de la parcelle vaut : Aire_totale = $8x^{2}$ + 40x + 50.
    b) Calculer l'aire du hangar.
    c) En déduire l'expression réduite de la surface cultivée S(x).
    d) Calculer la surface cultivée pour x = 10 mètres.
@@ -204,21 +204,21 @@ Au centre de cette parcelle, elle réserve un hangar de stockage rectangulaire d
 - A = 5x + 3x - 8 = **8x - 8**
 - B = 9x - 4x - 6 = **5x - 6**
 - C = 12 - 7 + 2x = **2x + 5**
-- D = 6x² - 2x + 3 + 4x² + 5x - 7 = (6+4)x² + (-2+5)x + (3-7) = **10x² + 3x - 4**
-- E = 8x² + 3x - 1 - 5x² + 4x - 9 = (8-5)x² + (3+4)x + (-1-9) = **3x² + 7x - 10**
+- D = $6x^{2}$ - 2x + 3 + $4x^{2}$ + 5x - 7 = (6+4)$x^{2}$ + (-2+5)x + (3-7) = **$10x^{2}$ + 3x - 4**
+- E = $8x^{2}$ + 3x - 1 - $5x^{2}$ + 4x - 9 = (8-5)$x^{2}$ + (3+4)x + (-1-9) = **$3x^{2}$ + 7x - 10**
 
 **Exercice 2 :** (0,5 pt par expression = 2 pts)
 - F = 3 × 4x - 3 × 7 = **12x - 21**
 - G = -5 × 2x + (-5) × 3 = **-10x - 15**
-- H = 2x × 3x - 2x × 4 = **6x² - 8x**
-- I = -4x × 2 - (-4x) × 3x = -8x + 12x² = **12x² - 8x**
+- H = 2x × 3x - 2x × 4 = **$6x^{2}$ - 8x**
+- I = -4x × 2 - (-4x) × 3x = -8x + $12x^{2}$ = **$12x^{2}$ - 8x**
 
 ---
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (1 pt par expression = 3 pts)
 - J = (8x - 12) - (15x - 6) = 8x - 12 - 15x + 6 = **-7x - 6**
-- K = 2x² + 8x - 3x² + 5x - 6 = **-x² + 13x - 6**
+- K = $2x^{2}$ + 8x - $3x^{2}$ + 5x - 6 = **-$x^{2}$ + 13x - 6**
 - L = 5 - [2x - 3x - 4] + 7x = 5 - [-x - 4] + 7x = 5 + x + 4 + 7x = **8x + 9**
 
 **Exercice 4 :** (1,5 pt)
@@ -232,8 +232,8 @@ Au centre de cette parcelle, elle réserve un hangar de stockage rectangulaire d
    P(x) = 2 × (6x + 15) = **12x + 30**. (1 pt)
 2. Pour x = 15 m : P(15) = 12 × 15 + 30 = 180 + 30 = **210 mètres**. (0,5 pt)
 3. a) Aire du hangar = 8 m × 5 m = **40 m²**. (0,5 pt)  
-   b) S(x) = (8x² + 40x + 50) - 40 = **8x² + 40x + 10**. (0,5 pt)  
-   c) Pour x = 10 m : S(10) = 8 × (10)² + 40 × 10 + 10 = 8 × 100 + 400 + 10 = 800 + 400 + 10 = **1 210 m²**. (0,5 pt)
+   b) S(x) = ($8x^{2}$ + 40x + 50) - 40 = **$8x^{2}$ + 40x + 10**. (0,5 pt)  
+   c) Pour x = 10 m : S(10) = 8 × (10)² + 40 × 10 + 10 = 8 × 100 + 400 + 10 = 800 + 400 + 10 = **$1\,210$ m²**. (0,5 pt)
 
 ---
 
@@ -272,31 +272,31 @@ En développant 5(2x - 3), on obtient :
 *Explication :* Par distributivité simple : 5 × 2x - 5 × 3 = 10x - 15.
 
 ### Question 4
-Que donne la réduction de l'expression (3x² + 5x) - (x² - 2x) ?
-- A) 2x² + 3x
-- B) 2x² + 7x
-- C) 4x² + 3x
-- D) 2x² - 7x
+Que donne la réduction de l'expression ($3x^{2}$ + 5x) - ($x^{2}$ - 2x) ?
+- A) $2x^{2}$ + 3x
+- B) $2x^{2}$ + 7x
+- C) $4x^{2}$ + 3x
+- D) $2x^{2}$ - 7x
 *Réponse correcte :* **B**  
-*Explication :* On supprime les parenthèses : 3x² + 5x - x² + 2x. On réduit : (3x² - x²) + (5x + 2x) = 2x² + 7x.
+*Explication :* On supprime les parenthèses : $3x^{2}$ + 5x - $x^{2}$ + 2x. On réduit : ($3x^{2}$ - $x^{2}$) + (5x + 2x) = $2x^{2}$ + 7x.
 
 ### Question 5
 Que vaut le produit (-3x) × (-4x) ?
 - A) -12x
 - B) +12x
-- C) -12x²
-- D) +12x²
+- C) -$12x^{2}$
+- D) +$12x^{2}$
 *Réponse correcte :* **D**  
-*Explication :* Règle des signes : (-) × (-) = (+). 3 × 4 = 12, et x × x = x². Le résultat est donc +12x².
+*Explication :* Règle des signes : (-) × (-) = (+). 3 × 4 = 12, et x × x = $x^{2}$. Le résultat est donc +$12x^{2}$.
 
 ### Question 6
-Peut-on réduire la somme 5x² + 3x en un seul terme ?
-- A) Oui, cela fait 8x³
-- B) Oui, cela fait 8x²
+Peut-on réduire la somme $5x^{2}$ + 3x en un seul terme ?
+- A) Oui, cela fait $8x^{3}$
+- B) Oui, cela fait $8x^{2}$
 - C) Non, car ce ne sont pas des termes de même nature
-- D) Oui, cela fait 15x²
+- D) Oui, cela fait $15x^{2}$
 *Réponse correcte :* **C**  
-*Explication :* 5x² et 3x ne sont pas de la même famille (x² est d'exposant 2, x est d'exposant 1). Ils ne peuvent pas s'additionner.
+*Explication :* $5x^{2}$ et 3x ne sont pas de la même famille ($x^{2}$ est d'exposant 2, x est d'exposant 1). Ils ne peuvent pas s'additionner.
 
 ### Question 7
 Quelle est la forme développée et réduite de -2(4 - 3x) ?

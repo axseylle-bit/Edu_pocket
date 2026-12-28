@@ -210,7 +210,7 @@ Sur les rives de l'Ogooué à Lambaréné, une famille rénove une grande case c
    a) Calculer la surface totale à couvrir pour les **deux grands versants trapézoïdaux réunis**.  
    b) Une tôle ondulée galvanisée standard couvre une surface utile de **1,8 m²**.  
       Combien de tôles entières au minimum faut-il acheter pour couvrir les deux versants ?  
-   c) Une tôle coûte **7 500 FCFA** à la quincaillerie locale.  
+   c) Une tôle coûte **$7\,500$ FCFA** à la quincaillerie locale.  
       Calculer le montant total de l'achat des tôles.  
    d) Le quincaillier applique une TVA de 18 % mais accorde une remise pour achat groupé de 8 %. Calculer le montant net payé par la famille.  
 
@@ -260,12 +260,12 @@ Sur les rives de l'Ogooué à Lambaréné, une famille rénove une grande case c
 2. **Partie Économique :**  
    a) Surface des deux versants : 36 × 2 = **72 m²**. (1 pt)  
    b) Nombre de tôles : 72 ÷ 1,8 = **40 tôles entières**. (1 pt)  
-   c) Coût brut des tôles : 40 × 7 500 = **300 000 FCFA**. (1 pt)  
+   c) Coût brut des tôles : 40 × $7\,500$ = **$300\,000$ FCFA**. (1 pt)  
    d) Calcul avec remise de 8 % :  
-      Remise = 300 000 × $\dfrac{8}{100}$ = 24 000 FCFA.  
-      Prix remisé = 300 000 - 24 000 = 276 000 FCFA.  
-      TVA de 18 % = 276 000 × $\dfrac{18}{100}$ = 49 680 FCFA.  
-      Montant net à payer = 276 000 + 49 680 = **325 680 FCFA**. (1,5 pt)  
+      Remise = $300\,000$ × $\dfrac{8}{100}$ = $24\,000$ FCFA.  
+      Prix remisé = $300\,000$ - $24\,000$ = $276\,000$ FCFA.  
+      TVA de 18 % = $276\,000$ × $\dfrac{18}{100}$ = $49\,680$ FCFA.  
+      Montant net à payer = $276\,000$ + $49\,680$ = **$325\,680$ FCFA**. (1,5 pt)  
 
 ---
 

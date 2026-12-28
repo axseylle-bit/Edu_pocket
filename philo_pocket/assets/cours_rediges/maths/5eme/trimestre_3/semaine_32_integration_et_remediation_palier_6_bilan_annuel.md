@@ -127,11 +127,11 @@ Le gaz naturel liquéfié est stocké dans une cuve géante en forme de prisme d
    b) Calculer la vitesse moyenne de la vedette en km/h.  
 
 #### Étape 4 : Budget de maintenance et Équations (Algèbre)
-Pour l'entretien annuel du complexe, la direction alloue un budget global de **18 500 000 FCFA**.  
-1. Après avoir payé les salaires des techniciens pour un montant de 11 300 000 FCFA, il reste une somme consacrée à l'achat de **x pièces de rechange** valant 120 000 FCFA l'unité.  
-   a) Écrire l'équation modélisant cette dépense : 11 300 000 + 120 000 × x = 18 500 000.  
+Pour l'entretien annuel du complexe, la direction alloue un budget global de **$18\,500\,000$ FCFA**.  
+1. Après avoir payé les salaires des techniciens pour un montant de $11\,300\,000$ FCFA, il reste une somme consacrée à l'achat de **x pièces de rechange** valant $120\,000$ FCFA l'unité.  
+   a) Écrire l'équation modélisant cette dépense : $11\,300\,000$ + $120\,000$ × x = $18\,500$ 000.  
    b) Résoudre l'équation pour déterminer le nombre exact de pièces achetées.  
-2. Une remise de 8 % a été accordée sur un lot d'outillage affiché à 2 500 000 FCFA. Calculer le montant de la remise et le prix net payé.  
+2. Une remise de 8 % a été accordée sur un lot d'outillage affiché à $2\,500\,000$ FCFA. Calculer le montant de la remise et le prix net payé.  
 
 ---
 
@@ -171,23 +171,23 @@ Un terrain en forme de trapèze a une grande base de 45 m, une petite base de 25
 
 #### Étape 2 : Le Réservoir de Gaz (5 points)
 1. Volume : V = B × h = 45 × 16 = **720 m³**. (1,5 pt)  
-2. Capacité en Litres : 720 m³ = 720 × 1 000 = **720 000 Litres**. (1 pt)  
+2. Capacité en Litres : 720 m³ = 720 × $1\,000$ = **$720\,000$ Litres**. (1 pt)  
 3. Temps de vidange : t = $\dfrac{V}{D}$ébit = 720 ÷ 120 = **6 heures** pile. (2,5 pts)  
 
 #### Étape 3 : Logistique maritime (5 points)
-1. Échelle $\dfrac{1}{250}$ 000 : 1 cm représente 250 000 cm = 2,5 km.  
+1. Échelle $\dfrac{1}{250}$ 000 : 1 cm représente $250\,000$ cm = 2,5 km.  
    Distance réelle = 18 × 2,5 = **45 kilomètres**. (2 pts)  
 2. a) Durée de 07h45 à 09h15 : **1 heure et 30 minutes**.  
       En heures décimales : 1 h 30 min = 1 + $\dfrac{30}{60}$ = **1,5 heure**. (1,5 pt)  
    b) Vitesse moyenne : v = $\dfrac{d}{t}$ = 45 ÷ 1,5 = **30 km/h**. (1,5 pt)  
 
 #### Étape 4 : Budget et Équations (5 points)
-1. a) Équation : 11 300 000 + 120 000 × x = 18 500 000. (1 pt)  
-   b) 120 000 × x = 18 500 000 - 11 300 000  
-      120 000 × x = 7 200 000  
-      x = 7 200 000 ÷ 120 000 = **60 pièces de rechange**. (2 pts)  
-2. Remise : 2 500 000 × $\dfrac{8}{100}$ = **200 000 FCFA**.  
-   Prix net payé : 2 500 000 - 200 000 = **2 300 000 FCFA**. (2 pts)  
+1. a) Équation : $11\,300\,000$ + $120\,000$ × x = $18\,500$ 000. (1 pt)  
+   b) $120\,000$ × x = $18\,500\,000$ - $11\,300\,000$  
+      $120\,000$ × x = $7\,200\,000$  
+      x = $7\,200\,000$ ÷ $120\,000$ = **60 pièces de rechange**. (2 pts)  
+2. Remise : $2\,500\,000$ × $\dfrac{8}{100}$ = **$200\,000$ FCFA**.  
+   Prix net payé : $2\,500\,000$ - $200\,000$ = **$2\,300\,000$ FCFA**. (2 pts)  
 
 ---
 
@@ -278,11 +278,11 @@ Quelle est la vitesse d'une voiture qui parcourt 120 km en 1 h 30 min (1,5 h) ?
 ### Question 8
 Combien de litres contient un réservoir de 2,5 m³ ?  
 - A) 250 L  
-- B) 2 500 L  
-- C) 25 000 L  
+- B) $2\,500$ L  
+- C) $25\,000$ L  
 - D) 25 L  
 > **Réponse : B**  
-> *Explication :* 1 m³ = 1 000 L, donc 2,5 m³ = 2 500 Litres.
+> *Explication :* 1 m³ = $1\,000$ L, donc 2,5 m³ = $2\,500$ Litres.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

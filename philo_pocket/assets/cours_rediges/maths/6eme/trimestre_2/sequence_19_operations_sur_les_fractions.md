@@ -72,9 +72,9 @@
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Pose le problème suivant : « Un paquet de sucre pèse $\dfrac{3}{4}$ de kg. Si j'achète 5 paquets identiques, quelle masse totale de sucre ai-je achetée ? »<br>• Demande : « Quelle opération mathématique traduit cette répétition ? » | • Écrivent : $\dfrac{3}{4}$ + $\dfrac{3}{4}$ + $\dfrac{3}{4}$ + $\dfrac{3}{4}$ + $\dfrac{3}{4}$ = $\dfrac{15}{4}$ kg.<br>• Constatent que c'est une multiplication : 5 × ($\dfrac{3}{4}$).<br>• Remarquent que 5 × 3 = 15, le dénominateur reste 4 ! | **Problématique 2 :**<br>Comment multiplier une fraction par un nombre entier ? Comment multiplier deux fractions entre elles ? Que signifie « prendre une fraction d'un nombre » ? |
-| **2. Recherche & Découverte** *(35 min)* | • Fait calculer : 4 × ($\dfrac{2}{9}$) = (4 × 2) / 9 = $\dfrac{8}{9}$.<br>• Introduit le produit de deux fractions : prendre la moitié ($\dfrac{1}{2}$) des trois quarts ($\dfrac{3}{4}$) d'une feuille. Fait plier la feuille en 4 verticalement, puis en 2 horizontalement.<br>• Constatent qu'il y a 8 petits rectangles au total (4 × 2) et que 3 sont coloriés (3 × 1) : $\dfrac{1}{2}$ × $\dfrac{3}{4}$ = (1 × 3) / (2 × 4) = $\dfrac{3}{8}$ !<br>• Pose un problème d'argent : « Calculer les $\dfrac{2}{5}$ de 10 000 FCFA ». | • Découvrent la règle du produit : on multiplie les numérateurs entre eux ET les dénominateurs entre eux !<br>• Pour $\dfrac{2}{5}$ de 10 000 FCFA :<br>  Méthode 1 : 10 000 ÷ 5 = 2 000, puis 2 000 × 2 = 4 000 FCFA.<br>  Méthode 2 : 10 000 × 2 = 20 000, puis 20 000 ÷ 5 = 4 000 FCFA. | **Découverte fondamentale 2 :**<br>• **k × ($\dfrac{a}{b}$) = (k × a) / b**.<br>• **($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a × c) / (b × d)**.<br>• Prendre une fraction d'une quantité, c'est **multiplier** cette quantité par la fraction :<br>  **Fraction d'une grandeur = Grandeur × ($\dfrac{a}{b}$)**. |
+| **2. Recherche & Découverte** *(35 min)* | • Fait calculer : 4 × ($\dfrac{2}{9}$) = (4 × 2) / 9 = $\dfrac{8}{9}$.<br>• Introduit le produit de deux fractions : prendre la moitié ($\dfrac{1}{2}$) des trois quarts ($\dfrac{3}{4}$) d'une feuille. Fait plier la feuille en 4 verticalement, puis en 2 horizontalement.<br>• Constatent qu'il y a 8 petits rectangles au total (4 × 2) et que 3 sont coloriés (3 × 1) : $\dfrac{1}{2}$ × $\dfrac{3}{4}$ = (1 × 3) / (2 × 4) = $\dfrac{3}{8}$ !<br>• Pose un problème d'argent : « Calculer les $\dfrac{2}{5}$ de $10\,000$ FCFA ». | • Découvrent la règle du produit : on multiplie les numérateurs entre eux ET les dénominateurs entre eux !<br>• Pour $\dfrac{2}{5}$ de $10\,000$ FCFA :<br>  Méthode 1 : $10\,000$ ÷ 5 = 2 000, puis $2\,000$ × 2 = $4\,000$ FCFA.<br>  Méthode 2 : $10\,000$ × 2 = 20 000, puis $20\,000$ ÷ 5 = $4\,000$ FCFA. | **Découverte fondamentale 2 :**<br>• **k × ($\dfrac{a}{b}$) = (k × a) / b**.<br>• **($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a × c) / (b × d)**.<br>• Prendre une fraction d'une quantité, c'est **multiplier** cette quantité par la fraction :<br>  **Fraction d'une grandeur = Grandeur × ($\dfrac{a}{b}$)**. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Formalise la règle de multiplication par un entier et du produit de deux fractions.<br>• Détaille les 3 démarches équivalentes pour prendre la fraction d'un nombre et met en avant la méthode la plus astucieuse (diviser d'abord par le dénominateur pour manipuler de petits nombres).<br>• Enseigne la simplification avant de calculer les produits pour éviter les grands nombres. | • Recopient les formules encadrées et les 3 démarches de calcul.<br>• Notent l'astuce de vocabulaire : dans un problème, le mot « **de** » ou « **d'un** » après une fraction se traduit TOUJOURS par une **multiplication (×)**. | **Trace écrite Séance 2 :**<br>• Multiplication par un entier : k × ($\dfrac{a}{b}$) = (k×a)/b.<br>• Produit de deux fractions : ($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a×c)/(b×d).<br>• Règle pour prendre une fraction d'une grandeur.<br>• Problèmes types résolus. |
-| **4. Évaluation Formative 2** *(25 min)* | • Deux exercices d'application directe :<br>  1. Calculer : $\dfrac{3}{5}$ × $\dfrac{7}{4}$, puis $\dfrac{2}{3}$ × $\dfrac{9}{4}$.<br>  2. Ali reçoit 15 000 FCFA pour son anniversaire. Il dépense les $\dfrac{2}{3}$ de son argent pour acheter un sac d'école au marché Mont-Bouët. Combien coûte son sac ? Combien lui reste-t-il ? | • Réalisent les calculs :<br>  1. $\dfrac{3}{5}$ × 7/4 = 21/20 ; 2/3 × $\dfrac{9}{4}$ = $\dfrac{18}{12}$ = $\dfrac{3}{2}$.<br>  2. Dépense = (15 000 ÷ 3) × 2 = 5 000 × 2 = 10 000 FCFA.<br>  Reste = 15 000 - 10 000 = 5 000 FCFA (soit $\dfrac{1}{3}$). | **Validation & Remédiation :**<br>Faire verbaliser la signification concrète : 10 000 FCFA c'est bien les deux tiers de 15 000 FCFA. |
+| **4. Évaluation Formative 2** *(25 min)* | • Deux exercices d'application directe :<br>  1. Calculer : $\dfrac{3}{5}$ × $\dfrac{7}{4}$, puis $\dfrac{2}{3}$ × $\dfrac{9}{4}$.<br>  2. Ali reçoit $15\,000$ FCFA pour son anniversaire. Il dépense les $\dfrac{2}{3}$ de son argent pour acheter un sac d'école au marché Mont-Bouët. Combien coûte son sac ? Combien lui reste-t-il ? | • Réalisent les calculs :<br>  1. $\dfrac{3}{5}$ × 7/4 = 21/20 ; 2/3 × $\dfrac{9}{4}$ = $\dfrac{18}{12}$ = $\dfrac{3}{2}$.<br>  2. Dépense = ($15\,000$ ÷ 3) × 2 = $5\,000$ × 2 = $10\,000$ FCFA.<br>  Reste = $15\,000$ - $10\,000$ = $5\,000$ FCFA (soit $\dfrac{1}{3}$). | **Validation & Remédiation :**<br>Faire verbaliser la signification concrète : $10\,000$ FCFA c'est bien les deux tiers de $15\,000$ FCFA. |
 
 ---
 
@@ -224,11 +224,11 @@ Prendre une fraction **$\dfrac{a}{b}$** d'un nombre ou d'une grandeur concrète 
 
 Pour effectuer ce calcul en pratique, il existe trois démarches équivalentes. L'élève choisit la plus facile mentalement :
 
-| Démarche | Description | Exemple : Calculer les $\dfrac{3}{4}$ de 20 000 FCFA |
+| Démarche | Description | Exemple : Calculer les $\dfrac{3}{4}$ de $20\,000$ FCFA |
 | :--- | :--- | :--- |
-| **Méthode 1 : Diviser d'abord (La plus astucieuse !)** | On divise la quantité par le dénominateur, puis on multiplie le résultat par le numérateur. *(Idéal pour garder des petits nombres).* | (20 000 ÷ 4) × 3 = 5 000 × 3 = **15 000 FCFA** |
-| **Méthode 2 : Multiplier d'abord** | On multiplie la quantité par le numérateur, puis on divise par le dénominateur. | (20 000 × 3) ÷ 4 = 60 000 ÷ 4 = **15 000 FCFA** |
-| **Méthode 3 : Écriture décimale** | On calcule la valeur décimale de la fraction, puis on multiplie par la grandeur. | $\dfrac{3}{4}$ = 0,75  <br>20 000 × 0,75 = **15 000 FCFA** |
+| **Méthode 1 : Diviser d'abord (La plus astucieuse !)** | On divise la quantité par le dénominateur, puis on multiplie le résultat par le numérateur. *(Idéal pour garder des petits nombres).* | ($20\,000$ ÷ 4) × 3 = $5\,000$ × 3 = **$15\,000$ FCFA** |
+| **Méthode 2 : Multiplier d'abord** | On multiplie la quantité par le numérateur, puis on divise par le dénominateur. | ($20\,000$ × 3) ÷ 4 = $60\,000$ ÷ 4 = **$15\,000$ FCFA** |
+| **Méthode 3 : Écriture décimale** | On calcule la valeur décimale de la fraction, puis on multiplie par la grandeur. | $\dfrac{3}{4}$ = 0,75  <br>$20\,000$ × 0,75 = **$15\,000$ FCFA** |
 
 ---
 
@@ -243,7 +243,7 @@ Pour effectuer ce calcul en pratique, il existe trois démarches équivalentes. 
    Avant de multiplier de gros nombres, regarde si tu peux simplifier en haut et en bas.  
    Par exemple, pour calculer ($\dfrac{5}{7}$) × ($\dfrac{7}{9}$), le nombre 7 apparaît au numérateur et au dénominateur : on peut les simplifier immédiatement pour trouver directement **$\dfrac{5}{9}$** sans poser de grands calculs !
 4. **Vérifie toujours ton ordre de grandeur :**  
-   Si tu prends une fraction inférieure à 1 (comme $\dfrac{3}{4}$ ou $\dfrac{2}{5}$) d'une somme, le résultat DOIT être plus petit que la somme de départ. Si tu trouves 25 000 FCFA pour les $\dfrac{3}{4}$ de 20 000 FCFA, tu sais immédiatement que tu t'es trompé !
+   Si tu prends une fraction inférieure à 1 (comme $\dfrac{3}{4}$ ou $\dfrac{2}{5}$) d'une somme, le résultat DOIT être plus petit que la somme de départ. Si tu trouves $25\,000$ FCFA pour les $\dfrac{3}{4}$ de $20\,000$ FCFA, tu sais immédiatement que tu t'es trompé !
 
 ---
 
@@ -283,7 +283,7 @@ Calculer et simplifier au maximum :
 
 #### Exercice 4 : Prise de fraction d'une grandeur concrète
 Calculer avec la méthode la plus rapide :
-1. Les $\dfrac{3}{5}$ d'une somme de 25 000 FCFA.
+1. Les $\dfrac{3}{5}$ d'une somme de $25\,000$ FCFA.
 2. Les $\dfrac{2}{3}$ d'un trajet de 90 km entre Libreville et Ntoum.
 3. Les $\dfrac{3}{4}$ d'une heure (en minutes).
 4. Les $\dfrac{5}{8}$ d'un sac de farine de manioc de 40 kg.
@@ -294,14 +294,14 @@ Calculer avec la méthode la plus rapide :
 
 #### Situation : La Coopérative Agricole Féminine d'Oyem (Woleu-Ntem)
 
-Madame Ondo est la présidente de la coopérative agricole « *Femmes Vaillantes du Grand Nord* », située à la périphérie d'Oyem. La coopérative exploite une grande parcelle maraîchère rectangulaire d'une superficie totale de **6 000 m²**.
+Madame Ondo est la présidente de la coopérative agricole « *Femmes Vaillantes du Grand Nord* », située à la périphérie d'Oyem. La coopérative exploite une grande parcelle maraîchère rectangulaire d'une superficie totale de **$6\,000$ m²**.
 
 Lors de la dernière assemblée générale, les membres ont décidé d'organiser l'exploitation de la terre pour la saison des pluies de la manière suivante :
 * **Les $\dfrac{2}{5}$ de la parcelle totale** sont consacrés à la culture du piment rouge d'Oyem et de l'aubergine locale.
 * **Le $\dfrac{1}{3}$ de la parcelle totale** est réservé à la culture du manioc doux pour la fabrication de bâtons de manioc.
 * **Le reste de la parcelle** est laissé pour la pépinière de tomates et les allées de circulation.
 
-De plus, la coopérative a récolté au total **1 800 kg de tubercules de manioc**.
+De plus, la coopérative a récolté au total **$1\,800$ kg de tubercules de manioc**.
 * Elles transforment les **$\dfrac{3}{4}$ de cette récolte** en bâtons de manioc vendus sur le marché central d'Oyem au prix de **500 FCFA le lot de 3 bâtons** (sachant qu'avec 1 kg de manioc, elles fabriquent exactement 1 bâton de manioc).
 * Le quart restant ($\dfrac{1}{4}$) est vendu directement en tubercules frais aux grossistes de passage vers le Cameroun au prix de **300 FCFA le kg**.
 
@@ -309,7 +309,7 @@ De plus, la coopérative a récolté au total **1 800 kg de tubercules de manioc
 1. **Gestion de l'espace agricole :**
    - Calculer la fraction totale de la parcelle occupée conjointement par le piment et le manioc (calculer $\dfrac{2}{5}$ + $\dfrac{1}{3}$).
    - En déduire la fraction de la parcelle qui reste disponible pour la pépinière de tomates et les allées.
-   - Calculer la superficie exacte en m² occupée par chacune des trois zones (piment, manioc, pépinière). Vérifier que la somme fait bien 6 000 m².
+   - Calculer la superficie exacte en m² occupée par chacune des trois zones (piment, manioc, pépinière). Vérifier que la somme fait bien $6\,000$ m².
 2. **Gestion financière de la récolte :**
    - Calculer la masse de manioc (en kg) transformée en bâtons, puis la masse vendue en tubercules frais.
    - Combien de bâtons de manioc ont été fabriqués ? Combien de lots de 3 bâtons cela représente-t-il ?
@@ -343,7 +343,7 @@ De plus, la coopérative a récolté au total **1 800 kg de tubercules de manioc
   4. N = (2 × 3) / (9 × 4) = $\dfrac{6}{36}$ = **$\dfrac{1}{6}$**
   5. P = (5 × 4) / (8 × 15) = $\dfrac{20}{120}$ = **$\dfrac{1}{6}$**
 * **Exercice 4 :**
-  1. (25 000 ÷ 5) × 3 = 5 000 × 3 = **15 000 FCFA**
+  1. ($25\,000$ ÷ 5) × 3 = $5\,000$ × 3 = **$15\,000$ FCFA**
   2. (90 ÷ 3) × 2 = 30 × 2 = **60 km**
   3. (60 min ÷ 4) × 3 = 15 × 3 = **45 minutes**
   4. (40 ÷ 8) × 5 = 5 × 5 = **25 kg**
@@ -359,22 +359,22 @@ De plus, la coopérative a récolté au total **1 800 kg de tubercules de manioc
      La parcelle entière vaut $\dfrac{15}{15}$.  
      Reste = $\dfrac{15}{15}$ - $\dfrac{11}{15}$ = **$\dfrac{4}{15}$**.
    - Calcul des superficies :  
-     - Zone piment ($\dfrac{6}{15}$ ou $\dfrac{2}{5}$ de 6 000 m²) : (6 000 ÷ 5) × 2 = 1 200 × 2 = **2 400 m²**.  
-     - Zone manioc ($\dfrac{5}{15}$ ou $\dfrac{1}{3}$ de 6 000 m²) : 6 000 ÷ 3 = **2 000 m²**.  
-     - Zone pépinière et allées ($\dfrac{4}{15}$ de 6 000 m²) : (6 000 ÷ 15) × 4 = 400 × 4 = **1 600 m²**.  
-     *Vérification :* 2 400 + 2 000 + 1 600 = 6 000 m². Le compte est exact !
+     - Zone piment ($\dfrac{6}{15}$ ou $\dfrac{2}{5}$ de $6\,000$ m²) : ($6\,000$ ÷ 5) × 2 = $1\,200$ × 2 = **$2\,400$ m²**.  
+     - Zone manioc ($\dfrac{5}{15}$ ou $\dfrac{1}{3}$ de $6\,000$ m²) : $6\,000$ ÷ 3 = **$2\,000$ m²**.  
+     - Zone pépinière et allées ($\dfrac{4}{15}$ de $6\,000$ m²) : ($6\,000$ ÷ 15) × 4 = 400 × 4 = **$1\,600$ m²**.  
+     *Vérification :* $2\,400$ + $2\,000$ + $1\,600$ = $6\,000$ m². Le compte est exact !
 2. **Gestion financière de la récolte :**
    - Répartition du manioc :  
-     - Masse transformée en bâtons ($\dfrac{3}{4}$ de 1 800 kg) : (1 800 ÷ 4) × 3 = 450 × 3 = **1 350 kg**.  
-     - Masse vendue en tubercules frais ($\dfrac{1}{4}$ de 1 800 kg) : 1 800 ÷ 4 = **450 kg** *(ou 1 800 - 1 350 = 450 kg)*.
+     - Masse transformée en bâtons ($\dfrac{3}{4}$ de $1\,800$ kg) : ($1\,800$ ÷ 4) × 3 = 450 × 3 = **$1\,350$ kg**.  
+     - Masse vendue en tubercules frais ($\dfrac{1}{4}$ de $1\,800$ kg) : $1\,800$ ÷ 4 = **450 kg** *(ou $1\,800$ - $1\,350$ = 450 kg)*.
    - Nombre de bâtons et de lots :  
-     - 1 350 kg donnent **1 350 bâtons de manioc**.  
-     - Nombre de lots de 3 bâtons = 1 350 ÷ 3 = **450 lots**.
+     - $1\,350$ kg donnent **$1\,350$ bâtons de manioc**.  
+     - Nombre de lots de 3 bâtons = $1\,350$ ÷ 3 = **450 lots**.
    - Recettes financières :  
-     - Vente des bâtons : 450 lots × 500 FCFA = **225 000 FCFA**.  
-     - Vente des tubercules frais : 450 kg × 300 FCFA = **135 000 FCFA**.  
+     - Vente des bâtons : 450 lots × 500 FCFA = **$225\,000$ FCFA**.  
+     - Vente des tubercules frais : 450 kg × 300 FCFA = **$135\,000$ FCFA**.  
    - **Revenu global total de la coopérative :**  
-     225 000 + 135 000 = **360 000 FCFA**.
+     $225\,000$ + $135\,000$ = **$360\,000$ FCFA**.
 
 ---
 
@@ -440,13 +440,13 @@ Comment calcule-t-on le produit de deux fractions ($\dfrac{a}{b}$) × ($\dfrac{c
 ---
 
 #### Question 6
-Que valent les $\dfrac{3}{4}$ de 1 200 FCFA ?
+Que valent les $\dfrac{3}{4}$ de $1\,200$ FCFA ?
 - [ ] A) 300 FCFA
 - [ ] B) 400 FCFA
 - [x] C) 900 FCFA
-- [ ] D) 1 600 FCFA
+- [ ] D) $1\,600$ FCFA
 > **Explication didactique :**  
-> *Bonne réponse : C.* On effectue (1 200 ÷ 4) × 3 = 300 × 3 = 900 FCFA.
+> *Bonne réponse : C.* On effectue ($1\,200$ ÷ 4) × 3 = 300 × 3 = 900 FCFA.
 
 ---
 

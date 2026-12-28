@@ -17,7 +17,7 @@
 ### 🎯 Compétences du Palier 1 à intégrer et valider
 À l'issue de ce premier palier d'apprentissage, l'élève de 4ème doit être capable de mobiliser conjointement les ressources suivantes :
 1. **Calcul littéral :** Traduire un programme de calcul, développer, supprimer des parenthèses précédées de « + » ou « - », et réduire une expression littérale.
-2. **Géométrie dans l'espace :** Identifier la sphère et la boule, calculer leur aire et leur volume à l'aide des formules Aire = 4 × π × R² et Volume = ($\dfrac{4}{3}$) × π × R³.
+2. **Géométrie dans l'espace :** Identifier la sphère et la boule, calculer leur aire et leur volume à l'aide des formules Aire = 4 × π × $R^{2}$ et Volume = ($\dfrac{4}{3}$) × π × $R^{3}$.
 3. **Puissances d'un nombre relatif :** Calculer et simplifier des écritures avec des puissances d'exposants entiers naturels, déterminer le signe et appliquer les priorités opératoires.
 4. **Géométrie du plan :** Construire des figures symétriques par symétrie centrale et orthogonale, utiliser les propriétés de conservation pour démontrer un parallélisme, une égalité de longueurs ou d'angles.
 5. **Résolution d'une situation complexe d'intégration :** Articuler ces savoirs mathématiques pour résoudre un problème de la vie courante ou d'ingénierie en contexte gabonais.
@@ -45,8 +45,8 @@
 - **Rappel règle d'or :**
   - 3⁴ = 3 × 3 × 3 × 3 = 81.
   - (-5)² = (-5) × (-5) = +25 (exposant pair, résultat positif).
-  - -5² = -(5 × 5) = -25 (le signe moins n'est pas dans la puissance).
-- **Exercice flash 1 :** Calculer A = 2 × 3² - (-4)² + 10⁰.  
+  - -$5^{2}$ = -(5 × 5) = -25 (le signe moins n'est pas dans la puissance).
+- **Exercice flash 1 :** Calculer A = 2 × $3^{2}$ - (-4)² + 10⁰.  
   *Solution flash :* A = 2 × 9 - 16 + 1 = 18 - 16 + 1 = **3**.
 
 ---
@@ -62,12 +62,12 @@
 ---
 
 ### Atelier 3 : Remédiation sur la Boule et les Symétries
-- **Erreur type :** Utiliser le diamètre au lieu du rayon dans la formule du volume : Volume = ($\dfrac{4}{3}$) × π × D³ (FAUX ! Il faut R = $\dfrac{D}{2}$).
+- **Erreur type :** Utiliser le diamètre au lieu du rayon dans la formule du volume : Volume = ($\dfrac{4}{3}$) × π × $D^{3}$ (FAUX ! Il faut R = $\dfrac{D}{2}$).
 - **Rappel formule :**
-  - Aire sphère = 4 × π × R²
-  - Volume boule = ($\dfrac{4}{3}$) × π × R³
+  - Aire sphère = 4 × π × $R^{2}$
+  - Volume boule = ($\dfrac{4}{3}$) × π × $R^{3}$
 - **Exercice flash 3 :** Un ballon d'entraînement a un diamètre de 20 cm. Quel est son rayon ? Quelle est son aire exacte en fonction de π ?  
-  *Solution flash :* Rayon R = $\dfrac{20}{2}$ = 10 cm. Aire = 4 × π × 10² = 4 × π × 100 = **400π cm²** (soit environ 1 256,6 cm²).
+  *Solution flash :* Rayon R = $\dfrac{20}{2}$ = 10 cm. Aire = 4 × π × $10^{2}$ = 4 × π × 100 = **400π cm²** (soit environ 1 256,6 cm²).
 
 ---
 
@@ -83,14 +83,14 @@ L'architecte en chef et l'ingénieur travaux soumettent les plans au bureau d'é
 Pour garantir l'autonomie en eau potable des sportifs et des installations sanitaires, un réservoir surélevé en forme de boule parfaite de rayon **R = 3 mètres** est installé.
 1. Calculer la surface extérieure totale de cette sphère métallique à peindre avec un revêtement antirouille étanche. Donner la valeur exacte en fonction de π, puis une valeur arrondie au m² près (prendre π ≈ 3,14). *(2 points)*
 2. Un pot de peinture spéciale protège exactement 15 m² de surface. Combien de pots entiers faut-il commander pour appliquer deux couches protectrices complètes ? *(1 point)*
-3. Calculer la capacité volumique maximale de ce réservoir sphérique. Donner la valeur exacte en m³ en fonction de π, puis arrondir au litre près (rappel : 1 m³ = 1 000 litres). *(2 points)*
+3. Calculer la capacité volumique maximale de ce réservoir sphérique. Donner la valeur exacte en m³ en fonction de π, puis arrondir au litre près (rappel : 1 m³ = $1\,000$ litres). *(2 points)*
 
 #### Partie B : Calcul littéral et billetterie des gradins (6 points)
 La tribune officielle comporte des places assises dont le tarif varie selon l'affiche du match.
 Le responsable financier établit la formule de recette prévisionnelle suivante en fonction du nombre x de billets VIP vendus :
-**R(x) = 15 000x + 500 000** (en FCFA).
+**R(x) = $15\,000$x + $500\,000$** (en FCFA).
 Les charges d'organisation, de sécurité et d'électricité s'élèvent à :
-**C(x) = (5 000x + 150 000) + (2 000x + 70 000)** (en FCFA).
+**C(x) = ($5\,000$x + $150\,000$) + ($2\,000$x + $70\,000$)** (en FCFA).
 1. Développer et réduire l'expression des charges totales C(x). *(2 points)*
 2. Le bénéfice net B(x) de la commune est donné par la différence : B(x) = R(x) - C(x).
    Écrire l'expression de B(x), supprimer les parenthèses et réduire cette expression au maximum. *(2 points)*
@@ -99,7 +99,7 @@ Les charges d'organisation, de sécurité et d'électricité s'élèvent à :
 
 #### Partie C : Éclairage solaire et calculs de puissances (4 points)
 Le terrain est éclairé la nuit par 4 mâts équipés de projecteurs solaires LED à très haut rendement.
-Chaque mât comporte 2³ blocs optiques, et chaque bloc optique contient 2⁵ micro-LEDs de 2² watts chacune.
+Chaque mât comporte $2^{3}$ blocs optiques, et chaque bloc optique contient 2⁵ micro-LEDs de $2^{2}$ watts chacune.
 1. Exprimer le nombre total de micro-LEDs par mât sous la forme d'une seule puissance de 2. *(1 point)*
 2. Exprimer la puissance lumineuse totale d'un mât en watts sous la forme d'une seule puissance de 2, puis calculer sa valeur numérique exacte. *(1,5 point)*
 3. Calculer la puissance totale déployée pour l'ensemble des 4 mâts du stade. L'exprimer sous forme d'une puissance de 2. *(1,5 point)*
@@ -129,37 +129,37 @@ Le panneau ABCD a pour centre le point O. Ses dimensions sont AB = 6 m et BC = 2
 
 #### Partie A : Réservoir sphérique (5 points)
 1. Aire de la sphère :
-   - Formule : Aire = 4 × π × R² = 4 × π × 3² = 4 × π × 9 = **36π m²** (valeur exacte). *(1 pt)*
+   - Formule : Aire = 4 × π × $R^{2}$ = 4 × π × $3^{2}$ = 4 × π × 9 = **36π m²** (valeur exacte). *(1 pt)*
    - Valeur approchée : 36 × 3,14 = **113,04 m²** (soit environ 113 m²). *(1 pt)*
 2. Nombre de pots de peinture :
    - Pour 2 couches complètes : surface à couvrir = 113,04 × 2 = 226,08 m².
-   - Nombre de pots = 226,$\dfrac{08}{15}$ ≈ 15,07 pots.
+   - Nombre de pots = $\dfrac{226{,}08}{15}$ ≈ 15,07 pots.
    - Il faut obligatoirement commander **16 pots entiers**. *(1 pt)*
 3. Capacité volumique :
-   - Volume = ($\dfrac{4}{3}$) × π × R³ = ($\dfrac{4}{3}$) × π × 3³ = ($\dfrac{4}{3}$) × π × 27 = 4 × π × 9 = **36π m³** (valeur exacte). *(1 pt)*
-   - En litres : 36 × 3,14159... ≈ 113,097 m³ = **113 097 litres**. *(1 pt)*
+   - Volume = ($\dfrac{4}{3}$) × π × $R^{3}$ = ($\dfrac{4}{3}$) × π × $3^{3}$ = ($\dfrac{4}{3}$) × π × 27 = 4 × π × 9 = **36π m³** (valeur exacte). *(1 pt)*
+   - En litres : 36 × 3,14159... ≈ 113,097 m³ = **$113\,097$ litres**. *(1 pt)*
 
 #### Partie B : Calcul littéral (6 points)
-1. C(x) = (5 000x + 150 000) + (2 000x + 70 000)  
-   C(x) = 5 000x + 150 000 + 2 000x + 70 000  
-   C(x) = **7 000x + 220 000** FCFA. *(2 pts)*
+1. C(x) = ($5\,000$x + $150\,000$) + ($2\,000$x + $70\,000$)  
+   C(x) = $5\,000$x + $150\,000$ + $2\,000$x + $70\,000$  
+   C(x) = **$7\,000$x + $220\,000$** FCFA. *(2 pts)*
 2. B(x) = R(x) - C(x)  
-   B(x) = (15 000x + 500 000) - (7 000x + 220 000)  
+   B(x) = ($15\,000$x + $500\,000$) - ($7\,000$x + $220\,000$)  
    Suppression des parenthèses avec inversion des signes :  
-   B(x) = 15 000x + 500 000 - 7 000x - 220 000  
-   B(x) = (15 000 - 7 000)x + (500 000 - 220 000)  
-   B(x) = **8 000x + 280 000** FCFA. *(2 pts)*
+   B(x) = $15\,000$x + $500\,000$ - $7\,000$x - $220\,000$  
+   B(x) = ($15\,000$ - $7\,000$)x + ($500\,000$ - $220\,000$)  
+   B(x) = **$8\,000$x + $280\,000$** FCFA. *(2 pts)*
 3. Pour x = 80 billets VIP :  
-   B(80) = 8 000 × 80 + 280 000 = 640 000 + 280 000 = **920 000 FCFA**. *(2 pts)*
+   B(80) = $8\,000$ × 80 + $280\,000$ = $640\,000$ + $280\,000$ = **$920\,000$ FCFA**. *(2 pts)*
 
 #### Partie C : Projecteurs solaires et puissances (4 points)
 1. Nombre de micro-LEDs par mât :  
-   N = 2³ × 2⁵ = 2³⁺⁵ = **2⁸ micro-LEDs** (soit 256 LEDs). *(1 pt)*
+   N = $2^{3}$ × 2⁵ = $2^{3}$⁺⁵ = **2⁸ micro-LEDs** (soit 256 LEDs). *(1 pt)*
 2. Puissance d'un mât :  
-   P_mât = 2⁸ × 2² = 2⁸⁺² = **2¹⁰ watts**. *(1 pt)*  
-   Valeur exacte : 2¹⁰ = **1 024 watts**. *(0,5 pt)*
+   P_mât = 2⁸ × $2^{2}$ = 2⁸⁺² = **2¹⁰ watts**. *(1 pt)*  
+   Valeur exacte : 2¹⁰ = **$1\,024$ watts**. *(0,5 pt)*
 3. Puissance des 4 mâts :  
-   4 = 2². Donc P_totale = 2² × 2¹⁰ = 2²⁺¹⁰ = **2¹² watts** (soit 4 096 watts). *(1,5 pt)*
+   4 = $2^{2}$. Donc P_totale = $2^{2}$ × 2¹⁰ = $2^{2}$⁺¹⁰ = **2¹² watts** (soit $4\,096$ watts). *(1,5 pt)*
 
 #### Partie D : Géométrie et symétries (5 points)
 1. Dans le rectangle ABCD de centre O, le point O est le milieu des diagonales [AC] et [BD].  
@@ -204,7 +204,7 @@ Quelle est l'aire exacte d'une sphère de rayon R = 5 cm ?
 - C) 100π cm²
 - D) 500π cm²
 *Réponse correcte :* **C**  
-*Explication :* Aire = 4 × π × R² = 4 × π × 5² = 4 × π × 25 = 100π cm².
+*Explication :* Aire = 4 × π × $R^{2}$ = 4 × π × $5^{2}$ = 4 × π × 25 = 100π cm².
 
 ### Question 2
 Quelle est l'expression simplifiée de 5 - (2x - 3) ?
@@ -216,7 +216,7 @@ Quelle est l'expression simplifiée de 5 - (2x - 3) ?
 *Explication :* On change les signes à l'intérieur de la parenthèse : 5 - 2x + 3 = 8 - 2x.
 
 ### Question 3
-Combien vaut 2⁴ × 2³ ?
+Combien vaut 2⁴ × $2^{3}$ ?
 - A) 2¹²
 - B) 4⁷
 - C) 2⁷
@@ -243,22 +243,22 @@ Quelle transformation conserve l'alignement et transforme toute droite en une dr
 *Explication :* La symétrie centrale est la seule symétrie qui transforme toujours une droite en une droite strictement parallèle.
 
 ### Question 6
-Quelle est la valeur de (3²)³ ?
+Quelle est la valeur de ($3^{2}$)³ ?
 - A) 3⁵
 - B) 3⁶
 - C) 9⁶
 - D) 3⁸
 *Réponse correcte :* **B**  
-*Explication :* Règle de puissance de puissance : (aᵐ)ᵖ = aᵐˣᵖ. Ici : 3²ˣ³ = 3⁶ = 729.
+*Explication :* Règle de puissance de puissance : (aᵐ)ᵖ = aᵐˣᵖ. Ici : $3^{2}$ˣ³ = 3⁶ = 729.
 
 ### Question 7
 Quelle est la forme développée et réduite de -3x(2x - 5) ?
-- A) -6x² - 15x
-- B) -6x² + 15x
-- C) 6x² + 15x
-- D) -5x² + 15x
+- A) -$6x^{2}$ - 15x
+- B) -$6x^{2}$ + 15x
+- C) $6x^{2}$ + 15x
+- D) -$5x^{2}$ + 15x
 *Réponse correcte :* **B**  
-*Explication :* Par distributivité : (-3x) × (2x) + (-3x) × (-5) = -6x² + 15x.
+*Explication :* Par distributivité : (-3x) × (2x) + (-3x) × (-5) = -$6x^{2}$ + 15x.
 
 ### Question 8
 Si une figure F a un périmètre de 28 cm, quel est le périmètre de son symétrique par rapport à une droite (d) ?

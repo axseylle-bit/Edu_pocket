@@ -211,7 +211,7 @@ Une entreprise d'énergie solaire installe des panneaux photovoltaïques sur le 
 1. Pour capter un maximum d'ensoleillement, chaque panneau [AB] de 2 mètres de longueur est incliné d'un angle de 20° par rapport au toit horizontal [AC] (triangle ABC rectangle en C) :
    a) Calculer la longueur de l'emprise horizontale AC du panneau sur le toit, arrondie au centimètre.
 2. Pour l'ensemble de l'installation, le devis financier proposé à la clinique s'écrit sous forme d'une équation :
-   Le coût total s'élève à 1 450 000 FCFA. Il comprend un forfait d'onduleur et pose de 250 000 FCFA, et l'achat de n panneaux solaires identiques coûtant 150 000 FCFA l'unité.
+   Le coût total s'élève à $1\,450\,000$ FCFA. Il comprend un forfait d'onduleur et pose de $250\,000$ FCFA, et l'achat de n panneaux solaires identiques coûtant $150\,000$ FCFA l'unité.
    a) Écrire une équation d'inconnue n traduisant cette situation.
    b) Résoudre cette équation pour déterminer le nombre exact n de panneaux solaires installés.
 
@@ -238,7 +238,7 @@ Une entreprise d'énergie solaire installe des panneaux photovoltaïques sur le 
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
-1. a) MP² = MN² + NP² = 6² + 8² = 36 + 64 = 100 => MP = $\sqrt{100}$ = **10 cm**. (0,75 pt)  
+1. a) $MP^{2}$ = $MN^{2}$ + $NP^{2}$ = $6^{2}$ + $8^{2}$ = 36 + 64 = 100 => MP = $\sqrt{100}$ = **10 cm**. (0,75 pt)  
    b) cos(NMP) = $\dfrac{MN}{MP}$ = $\dfrac{6}{10}$ = **0,6**. (0,5 pt)  
    c) Angle NMP = arccos(0,6) ≈ **53°** (53,13°). (0,5 pt)
 2. cos(DEF) = $\dfrac{DE}{EF}$ => cos(35°) = $\dfrac{5}{EF}$ => EF = 5 / cos(35°) ≈ $\dfrac{5}{0}$,819 = **6,1 cm**. (0,75 pt)
@@ -255,11 +255,11 @@ Une entreprise d'énergie solaire installe des panneaux photovoltaïques sur le 
    cos(20°) = $\dfrac{AC}{AB}$ = $\dfrac{AC}{2}$  
    AC = 2 × cos(20°) ≈ 2 × 0,9397 ≈ **1,88 mètre** (soit 188 cm). (1 pt)
 2. a) L'équation traduisant la facture est :  
-   **150 000n + 250 000 = 1 450 000**. (0,75 pt)  
+   **$150\,000$n + $250\,000$ = $1\,450\,000$**. (0,75 pt)  
    b) Résolution :  
-   150 000n = 1 450 000 - 250 000  
-   150 000n = 1 200 000  
-   n = 1 200 $\dfrac{000}{150}$ 000 = **8**.  
+   $150\,000$n = $1\,450\,000$ - $250\,000$  
+   $150\,000$n = $1\,200\,000$  
+   n = $\dfrac{1\,200\,000}{150\,000}$ = **8**.  
    L'installation comprend exactement **8 panneaux solaires**. (0,75 pt)
 
 ---

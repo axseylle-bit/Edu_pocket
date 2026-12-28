@@ -55,7 +55,7 @@ Au terme de ce Palier 5, l'apprenant de 4ème doit maîtriser et mobiliser de ma
 • (ax + b)(cx + d) = 0        • Troncature à 10⁻ⁿ           • Bissectrices concourantes
   => A = 0  ou  B = 0         • Arrondi (si 5..9 => +1)       en I (centre cercle inscrit)
 • ax + b < c                  • Valeur défaut / excès       • Réciproque de Pythagore :
-• Si × ou ÷ par négatif :     • Amplitude d'encadrement       Si BC² = AB² + AC²
+• Si × ou ÷ par négatif :     • Amplitude d'encadrement       Si $BC^{2}$ = $AB^{2}$ + $AC^{2}$
   INVERSION DU SENS !                                         alors rectangle en A
 -------------------------------------------------------------------------
 
@@ -72,8 +72,8 @@ Au terme de ce Palier 5, l'apprenant de 4ème doit maîtriser et mobiliser de ma
 - 💡 *Remède PhiloPocket :* La règle ne fonctionne qu'avec une **multiplication** ! S'il y a un signe +, on développe ou on réduit : x + 2 + x - 5 = 0 => 2x - 3 = 0 => x = 1,5.
 
 #### Piège n°3 : La pétition de principe dans la réciproque de Pythagore
-- ⚠️ *Erreur classique :* Commencer la rédaction par « On a BC² = AB² + AC² donc 100 = 64 + 36 ».
-- 💡 *Remède PhiloPocket :* On ne sait pas encore si le triangle est rectangle ! On doit impérativement calculer **séparément** d'un côté BC² = 100, et d'un autre côté AB² + AC² = 36 + 64 = 100, puis constater l'égalité.
+- ⚠️ *Erreur classique :* Commencer la rédaction par « On a $BC^{2}$ = $AB^{2}$ + $AC^{2}$ donc 100 = 64 + 36 ».
+- 💡 *Remède PhiloPocket :* On ne sait pas encore si le triangle est rectangle ! On doit impérativement calculer **séparément** d'un côté $BC^{2}$ = 100, et d'un autre côté $AB^{2}$ + $AC^{2}$ = 36 + 64 = 100, puis constater l'égalité.
 
 #### Piège n°4 : Confondre troncature et arrondi
 - ⚠️ *Erreur classique :* Donner 3,66 comme arrondi de $\dfrac{11}{3}$ = 3,6666...
@@ -105,12 +105,12 @@ Ce bassin doit être le plus grand possible et être tangent aux trois côtés d
    Calculer la valeur exacte du rayon r du bassin en mètres.
 
 #### Partie C : Rentabilité et seuil d'exploitation
-La production de piments de Koulamoutou engendre des coûts fixes mensuels de **120 000 FCFA** (entretien motopompe, gardiennage) et un coût variable de **800 FCFA** par panier récolté.
-Chaque panier est vendu aux grossistes de Libreville au prix de **2 000 FCFA**.
+La production de piments de Koulamoutou engendre des coûts fixes mensuels de **$120\,000$ FCFA** (entretien motopompe, gardiennage) et un coût variable de **800 FCFA** par panier récolté.
+Chaque panier est vendu aux grossistes de Libreville au prix de **$2\,000$ FCFA**.
 On note x le nombre de paniers récoltés et vendus au cours du mois.
 1. Exprimer en fonction de x le coût total C(x) et la recette totale R(x).
 2. Le bénéfice mensuel est défini par B(x) = R(x) - C(x).  
-   Montrer que B(x) = 1 200x - 120 000.
+   Montrer que B(x) = $1\,200$x - 120 000.
 3. Écrire et résoudre l'inéquation permettant de déterminer le nombre minimal de paniers que l'agronome doit vendre pour réaliser un bénéfice strictement positif (B(x) > 0).
 
 #### Partie D : Tarification promotionnelle et équation-produit
@@ -126,13 +126,13 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
 ### Partie A : Géométrie & Réciproque de Pythagore (5 points)
 1. **Démonstration de l'angle droit :**  
    - Le plus grand côté est [BC].  
-     BC² = 125² = **15 625**. (1 pt)  
+     $BC^{2}$ = $125^{2}$ = **$15\,625$**. (1 pt)  
    - Somme des carrés des deux autres côtés :  
-     AB² + AC² = 75² + 100² = 5 625 + 10 000 = **15 625**. (1 pt)  
-   - On constate que **BC² = AB² + AC²**.  
+     $AB^{2}$ + $AC^{2}$ = $75^{2}$ + $100^{2}$ = $5\,625$ + $10\,000$ = **$15\,625$**. (1 pt)  
+   - On constate que **$BC^{2}$ = $AB^{2}$ + $AC^{2}$**.  
      D'après la **réciproque du théorème de Pythagore**, le triangle ABC est **rectangle en A**. (1 pt)  
 2. **Aire de la parcelle :**  
-   Aire = (AB × AC) / 2 = (75 × 100) / 2 = 7 $\dfrac{500}{2}$ = **3 750 m²**. (2 pts)
+   Aire = (AB × AC) / 2 = (75 × 100) / 2 = 7 $\dfrac{500}{2}$ = **$3\,750$ m²**. (2 pts)
 
 ### Partie B : Cercle inscrit & Bissectrices (5 points)
 1. Le centre I du bassin est le **centre du cercle inscrit**, qui est le **point de concours des trois bissectrices intérieures** du triangle ABC. (2 pts)  
@@ -142,12 +142,12 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
 
 ### Partie C : Inéquations & Seuil de rentabilité (5 points)
 1. Coût total : C(x) = 800x + 120 000.  
-   Recette totale : R(x) = 2 000x. (1 pt)  
-2. Bénéfice : B(x) = 2 000x - (800x + 120 000) = 2 000x - 800x - 120 000 = **1 200x - 120 000**. (1 pt)  
+   Recette totale : R(x) = $2\,000$x. (1 pt)  
+2. Bénéfice : B(x) = $2\,000$x - (800x + $120\,000$) = $2\,000$x - 800x - $120\,000$ = **$1\,200$x - $120\,000$**. (1 pt)  
 3. Condition de bénéfice strictement positif :  
-   B(x) > 0 <=> 1 200x - 120 000 > 0  
-   1 200x > 120 000  
-   x > 120 $\dfrac{000}{1}$ 200  (comme 1 200 > 0, le sens est conservé)  
+   B(x) > 0 <=> $1\,200$x - $120\,000$ > 0  
+   $1\,200$x > $120\,000$  
+   x > 120 $\dfrac{000}{1}$ 200  (comme $1\,200$ > 0, le sens est conservé)  
    **x > 100**. (2 pts)  
    L'agronome doit vendre au minimum **101 paniers** pour dégager un bénéfice net. (1 pt)
 
@@ -157,7 +157,7 @@ Résolution de M(x) = 0 :
 D'après la propriété du produit nul, un produit de facteurs est nul si et seulement si l'un au moins des facteurs est nul. (1 pt)  
 - Soit 3x - 6 = 0 => 3x = 6 => x = $\dfrac{6}{3}$ = **2**. (2 pts)  
 - Soit 10 - 2x = 0 => -2x = -10 => x = -10 / (-2) = **5**. (2 pts)  
-La marge est nulle si le prix unitaire est fixé à **2 000 FCFA** (x = 2) ou à **5 000 FCFA** (x = 5).
+La marge est nulle si le prix unitaire est fixé à **$2\,000$ FCFA** (x = 2) ou à **$5\,000$ FCFA** (x = 5).
 
 ---
 
@@ -212,11 +212,11 @@ D. x ≤ 3
 
 **Question 4 :** Un triangle a pour côtés 20 cm, 21 cm et 29 cm. Ce triangle est-il rectangle ?  
 A. Non, car 20 + 21 ≠ 29  
-B. Oui, car 29² = 841 et 20² + 21² = 400 + 441 = 841  
+B. Oui, car $29^{2}$ = 841 et $20^{2}$ + $21^{2}$ = 400 + 441 = 841  
 C. Non, car 841 est un nombre impair  
 D. On ne peut pas savoir  
 *Réponse correcte :* B  
-*Explication :* 29² = 841 et 20² + 21² = 400 + 441 = 841. D'après la réciproque de Pythagore, il est rectangle.
+*Explication :* $29^{2}$ = 841 et $20^{2}$ + $21^{2}$ = 400 + 441 = 841. D'après la réciproque de Pythagore, il est rectangle.
 
 **Question 5 :** Quel est l'arrondi au centième du quotient rationnel $\dfrac{19}{7}$ = 2,71428... ?  
 A. 2,71  
@@ -242,7 +242,7 @@ D. 0,05
 *Réponse correcte :* B  
 *Explication :* L'amplitude est 12,5 - 12,4 = 0,1 (soit 10⁻¹).
 
-**Question 8 :** Si un triangle vérifie AB² + BC² = AC², quel est le sommet de l'angle droit ?  
+**Question 8 :** Si un triangle vérifie $AB^{2}$ + $BC^{2}$ = $AC^{2}$, quel est le sommet de l'angle droit ?  
 A. A  
 B. C  
 C. B  

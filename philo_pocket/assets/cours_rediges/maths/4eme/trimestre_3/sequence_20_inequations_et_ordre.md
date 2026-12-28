@@ -47,8 +47,8 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Oyem**, la coopérative scolaire du Lycée d'État Richard Nguema Bekale gère l'approvisionnement de sa cantine en régimes de bananes plantains.
 Deux grossistes proposent leurs tarifs pour une commande de x régimes :
-- Grossiste A (marché Ngouéma) : Prix = 3 500 × x + 5 000 FCFA (livraison comprise).
-- Grossiste B (marché Oyem-Centre) : Prix = 3 500 × x + 7 500 FCFA.
+- Grossiste A (marché Ngouéma) : Prix = $3\,500$ × x + $5\,000$ FCFA (livraison comprise).
+- Grossiste B (marché Oyem-Centre) : Prix = $3\,500$ × x + $7\,500$ FCFA.
 L'économe du lycée affirme : « Quel que soit le nombre x de régimes commandés (x > 0), le grossiste A sera toujours strictement moins cher que le grossiste B. »
 Comment le prouver mathématiquement en étudiant la différence entre les deux tarifs ?
 
@@ -65,9 +65,9 @@ Soient a et b deux nombres relatifs ou rationnels :
 
 *Exemple d'application :*  
 Pour l'économe d'Oyem :  
-Prix A - Prix B = (3 500x + 5 000) - (3 500x + 7 500)  
-Prix A - Prix B = 3 500x + 5 000 - 3 500x - 7 500 = -2 500 FCFA.  
-Comme -2 500 < 0, on a bien **Prix A - Prix B < 0**, ce qui prouve que **Prix A < Prix B**, quel que soit x.
+Prix A - Prix B = ($3\,500$x + $5\,000$) - ($3\,500$x + $7\,500$)  
+Prix A - Prix B = $3\,500$x + $5\,000$ - $3\,500$x - $7\,500$ = -$2\,500$ FCFA.  
+Comme -$2\,500$ < 0, on a bien **Prix A - Prix B < 0**, ce qui prouve que **Prix A < Prix B**, quel que soit x.
 
 #### B. Ordre et Addition / Soustraction
 **Propriété 1 :**  
@@ -166,8 +166,8 @@ Sur la droite graduée orientée de gauche à droite, -5 est situé à gauche de
 ### Niveau 3 : Approfondissement & Contextualisation gabonaise
 7. **Problème : Transport de cacao entre Oyem et Libreville**  
 Un transporteur routier facture le transport de sacs de cacao du Woleu-Ntem vers Libreville selon deux formules :
-- **Tarif Économique :** Forfait fixe de 45 000 FCFA plus 2 500 FCFA par sac transporté.
-- **Tarif Express :** Forfait fixe de 15 000 FCFA plus 3 500 FCFA par sac transporté.
+- **Tarif Économique :** Forfait fixe de $45\,000$ FCFA plus $2\,500$ FCFA par sac transporté.
+- **Tarif Express :** Forfait fixe de $15\,000$ FCFA plus $3\,500$ FCFA par sac transporté.
 On note n le nombre de sacs de cacao transportés.
 a) Exprimer le montant T₁(n) du tarif économique et T₂(n) du tarif express en fonction de n.  
 b) Écrire l'inégalité traduisant la condition : « Le tarif économique est strictement plus avantageux que le tarif express ».  
@@ -206,14 +206,14 @@ a) 2 ≤ x ≤ 6 => 6 ≤ 3x ≤ 18 => **7 ≤ 3x + 1 ≤ 19** (1 pt)
 b) Multiplions par -2 (inversion) : -12 ≤ -2x ≤ -4. Ajoutons 10 : **-2 ≤ -2x + 10 ≤ 6** (1 pt)
 
 ### Exercice 6 (1 point)
-(a + 3)² - (a - 3)² = (a² + 6a + 9) - (a² - 6a + 9) = 12a. Si a > 0, 12a > 0 donc (a + 3)² > (a - 3)². (1 pt)
+(a + 3)² - (a - 3)² = ($a^{2}$ + 6a + 9) - ($a^{2}$ - 6a + 9) = 12a. Si a > 0, 12a > 0 donc (a + 3)² > (a - 3)². (1 pt)
 
 ### Exercice 7 (3 points)
-a) T₁(n) = 2 500n + 45 000 et T₂(n) = 3 500n + 15 000. (0,5 pt)  
-b) T₁(n) < T₂(n) <=> 2 500n + 45 000 < 3 500n + 15 000. (0,5 pt)  
-c) 2 500n - 3 500n < 15 000 - 45 000  
-   -1 000n < -30 000  
-   n > -30 000 / (-1 000)  (on divise par -1 000 < 0, le sens s'inverse !)  
+a) T₁(n) = $2\,500$n + $45\,000$ et T₂(n) = $3\,500$n + 15 000. (0,5 pt)  
+b) T₁(n) < T₂(n) <=> $2\,500$n + $45\,000$ < $3\,500$n + 15 000. (0,5 pt)  
+c) $2\,500$n - $3\,500$n < $15\,000$ - $45\,000$  
+   -$1\,000$n < -$30\,000$  
+   n > -$30\,000$ / (-$1\,000$)  (on divise par -$1\,000$ < 0, le sens s'inverse !)  
    **n > 30**. (1,5 pt)  
 d) Le tarif économique devient strictement plus avantageux à partir de **31 sacs** de cacao. (0,5 pt)
 
@@ -274,13 +274,13 @@ D. Multiplier par (-0,5)
 *Réponse correcte :* C  
 *Explication :* L'addition et la soustraction conservent toujours le sens de l'inégalité, quel que soit le nombre ajouté ou soustrait.
 
-**Question 7 :** Un producteur d'Oyem vend des régimes de bananes. Ses recettes R(x) = 2 000x doivent être strictement supérieures à ses coûts C(x) = 1 200x + 16 000. Quelle inéquation traduit cette condition ?  
-A. 800x > 16 000  
-B. 800x < 16 000  
-C. 3 200x > 16 000  
-D. 2 000x < 1 200x  
+**Question 7 :** Un producteur d'Oyem vend des régimes de bananes. Ses recettes R(x) = $2\,000$x doivent être strictement supérieures à ses coûts C(x) = $1\,200$x + 16 000. Quelle inéquation traduit cette condition ?  
+A. 800x > $16\,000$  
+B. 800x < $16\,000$  
+C. $3\,200$x > $16\,000$  
+D. $2\,000$x < $1\,200$x  
 *Réponse correcte :* A  
-*Explication :* 2 000x > 1 200x + 16 000 équivaut à 2 000x - 1 200x > 16 000, soit 800x > 16 000 (ce qui donne x > 20).
+*Explication :* $2\,000$x > $1\,200$x + $16\,000$ équivaut à $2\,000$x - $1\,200$x > 16 000, soit 800x > $16\,000$ (ce qui donne x > 20).
 
 **Question 8 :** Si x > -3, quelle affirmation est FAUSSE ?  
 A. x + 3 > 0  

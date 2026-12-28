@@ -193,8 +193,8 @@ Les résultats sont regroupés en classes de dépenses :
 
 a) Quelle est l'amplitude de chaque classe de dépense ?  
 b) Dresser le tableau des fréquences en pourcentages et des effectifs cumulés croissants (ECC).  
-c) Déterminer le pourcentage de ménages qui dépensent moins de 30 000 FCFA par semaine en tubercules.  
-d) Déterminer le nombre de ménages qui dépensent au moins 20 000 FCFA par semaine.  
+c) Déterminer le pourcentage de ménages qui dépensent moins de $30\,000$ FCFA par semaine en tubercules.  
+d) Déterminer le nombre de ménages qui dépensent au moins $20\,000$ FCFA par semaine.  
 e) Calculer les angles en degrés pour construire un diagramme circulaire représentant cette répartition budgétaire. Tracer le diagramme circulaire avec un rayon de 5 cm.
 
 ---
@@ -229,11 +229,11 @@ c) Note strictement inférieure à 12 : note ≤ 11, soit l'ECC de 11 = **26 él
 Tracé soigné du diagramme en bâtons : axes gradués étiquetés, bâtons verticaux bien distincts et de hauteurs proportionnelles aux effectifs. (2 pts)
 
 ### Exercice 6 (5 points)
-a) Amplitude = 10 - 0 = 20 - 10 = **10 milliers de FCFA** (soit 10 000 FCFA). (0,5 pt)  
+a) Amplitude = 10 - 0 = 20 - 10 = **10 milliers de FCFA** (soit $10\,000$ FCFA). (0,5 pt)  
 b) Fréquences en % : $\dfrac{30}{200}$ = 15 % ; $\dfrac{70}{200}$ = 35 % ; $\dfrac{60}{200}$ = 30 % ; $\dfrac{30}{200}$ = 15 % ; $\dfrac{10}{200}$ = 5 %.  
    ECC : 30 ; 100 ; 160 ; 190 ; 200. (1,5 pt)  
-c) Moins de 30 000 FCFA (classe [0;10[, [10;20[, [20;30[) : ECC de 30 = 160 ménages, soit $\dfrac{160}{200}$ = **80 %**. (1 pt)  
-d) Au moins 20 000 FCFA (classes de 20 à 50) : 60 + 30 + 10 = **100 ménages** (soit 50 %). (1 pt)  
+c) Moins de $30\,000$ FCFA (classe [0;10[, [10;20[, [20;30[) : ECC de 30 = 160 ménages, soit $\dfrac{160}{200}$ = **80 %**. (1 pt)  
+d) Au moins $20\,000$ FCFA (classes de 20 à 50) : 60 + 30 + 10 = **100 ménages** (soit 50 %). (1 pt)  
 e) Angles : 15 % × 360° = **54°** ; 35 % × 360° = **126°** ; 30 % × 360° = **108°** ; 15 % × 360° = **54°** ; 5 % × 360° = **18°**.  
    Tracé précis au rapporteur du cercle avec les 5 secteurs légendés. (1 pt)
 

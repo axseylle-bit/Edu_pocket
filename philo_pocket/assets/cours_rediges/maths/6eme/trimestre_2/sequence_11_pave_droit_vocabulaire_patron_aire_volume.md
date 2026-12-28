@@ -73,8 +73,8 @@
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Présente une cuve d'eau miniature ou une boîte rectangulaire.<br>• Demande : « Deux questions se posent : 1) Combien de peinture faut-il pour peindre l'extérieur ? 2) Combien de litres d'eau peut-elle contenir à l'intérieur ? Confond-on la surface et le contenu ? » | • Répondent : « La peinture recouvre la surface extérieure (l'aire). L'eau remplit tout l'espace intérieur (le volume/capacité) ». | **Problématique 2 :**<br>Comment calculer l'aire totale des parois d'un pavé droit ? Comment calculer son volume et le convertir en litres d'eau ? |
 | **2. Recherche & Découverte** *(35 min)* | • Activité de pavage : fait empiler des petits cubes de 1 cm d'arête (1 cm³) au fond d'une boîte de dimensions L = 5 cm, l = 3 cm, h = 2 cm.<br>• Guide : « Combien de cubes sur la première couche au sol ? Combien d'étages empile-t-on ? Combien de cubes en tout ? » | • Constatent que le fond contient 5 × 3 = 15 petits cubes.<br>• Comme la hauteur est de 2 cm, on pose 2 couches identiques : 15 × 2 = 30 petits cubes !<br>• Conjecturent la formule : V = L × l × h.<br>• Expérience du cube de 1 dm d'arête rempli avec une bouteille d'eau de 1 L. | **Découverte fondamentale 2 :**<br>• Aire totale = Somme des 6 faces.<br>• **Volume = L × l × h = Aire de base × h**.<br>• **Pont magique :** **1 dm³ = 1 litre d'eau !** |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Énonce les formules encadrées : aire latérale, aire totale, volume.<br>• Présente le tableau de conversion des volumes (3 colonnes par tranche d'unité : m³, dm³, cm³).<br>• Aligne les unités de contenance (kL, hL, daL, L, dL, cL, mL) sous les dm³ et cm³. | • Notent les formules et le tableau de conversion.<br>• S'entraînent à placer 1 m³ = 1 000 dm³ = 1 000 L et 1 cm³ = 1 mL. | **Trace écrite Séance 2 :**<br>• Formules : Aire totale et V = L × l × h.<br>• Tableau universel Volume/Capacité.<br>• Règle d'or : toutes les dimensions doivent être dans la même unité ! |
-| **4. Évaluation Formative 2** *(25 min)* | • Problème concret : calculer le volume et la contenance en litres d'un bac de réserve d'eau de L = 2 m, l = 1 m, h = 1,5 m. | • Calculent : V = 2 × 1 × 1,5 = 3 m³.<br>• Convertissent : 3 m³ = 3 000 dm³ = 3 000 L. | **Validation & Remédiation :**<br>Éviter l'erreur fréquente consistant à oublier d'harmoniser les unités avant le produit. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Énonce les formules encadrées : aire latérale, aire totale, volume.<br>• Présente le tableau de conversion des volumes (3 colonnes par tranche d'unité : m³, dm³, cm³).<br>• Aligne les unités de contenance (kL, hL, daL, L, dL, cL, mL) sous les dm³ et cm³. | • Notent les formules et le tableau de conversion.<br>• S'entraînent à placer 1 m³ = $1\,000$ dm³ = $1\,000$ L et 1 cm³ = 1 mL. | **Trace écrite Séance 2 :**<br>• Formules : Aire totale et V = L × l × h.<br>• Tableau universel Volume/Capacité.<br>• Règle d'or : toutes les dimensions doivent être dans la même unité ! |
+| **4. Évaluation Formative 2** *(25 min)* | • Problème concret : calculer le volume et la contenance en litres d'un bac de réserve d'eau de L = 2 m, l = 1 m, h = 1,5 m. | • Calculent : V = 2 × 1 × 1,5 = 3 m³.<br>• Convertissent : 3 m³ = $3\,000$ dm³ = $3\,000$ L. | **Validation & Remédiation :**<br>Éviter l'erreur fréquente consistant à oublier d'harmoniser les unités avant le produit. |
 
 ---
 
@@ -200,7 +200,7 @@ Ou sous forme factorisée :
 > * Aire du fond et couvercle : 2 × (20 × 15) = 2 × 300 = 600 cm².  
 > * Aire avant et arrière : 2 × (20 × 10) = 2 × 200 = 400 cm².  
 > * Aire gauche et droite : 2 × (15 × 10) = 2 × 150 = 300 cm².  
-> * **Aire totale :** 600 + 400 + 300 = **1 300 cm²**.
+> * **Aire totale :** 600 + 400 + 300 = **$1\,300$ cm²**.
 
 ---
 
@@ -220,8 +220,8 @@ Puisque (L × l) représente l'**aire de la base**, on a aussi :
 
 > **Exemple guidé :**  
 > Pour la boîte précédente (L = 20 cm, l = 15 cm, h = 10 cm) :  
-> **V = 20 × 15 × 10 = 300 × 10 = 3 000 cm³**
-> Le volume de la boîte est de **3 000 cm³** (trois mille centimètres cubes).
+> **V = 20 × 15 × 10 = 300 × 10 = $3\,000$ cm³**
+> Le volume de la boîte est de **$3\,000$ cm³** (trois mille centimètres cubes).
 
 ---
 
@@ -232,9 +232,9 @@ L'unité principale internationale de volume est le **mètre cube** (noté **m³
 > [!WARNING]
 > **Règle fondamentale des conversions de volume :**  
 > Puisque le volume s'exprime en 3 dimensions (3D), **chaque unité de volume comporte 3 colonnes** dans le tableau de conversion !
-> * 1 m³ = 1 000 dm³
-> * 1 dm³ = 1 000 cm³
-> * 1 cm³ = 1 000 mm³
+> * 1 m³ = $1\,000$ dm³
+> * 1 dm³ = $1\,000$ cm³
+> * 1 cm³ = $1\,000$ mm³
 
 ---
 
@@ -243,7 +243,7 @@ L'unité principale internationale de volume est le **mètre cube** (noté **m³
 Quand on remplit un solide creux avec un liquide (eau, jus, huile), on utilise les unités de capacité : le **litre** (**L**).
 
 **1 dm³ = 1 litre (L)**
-**1 m³ = 1 000 litres (L)**
+**1 m³ = $1\,000$ litres (L)**
 **1 cm³ = 1 millilitre (mL) = 0,001 L**
 
 #### Tableau universel de conversion (Volumes & Capacités) :
@@ -255,8 +255,8 @@ Quand on remplit un solide creux avec un liquide (eau, jus, huile), on utilise l
 | | | **1** | 0 | 0 | 0 | | | | | | |
 
 * **Lecture directe :**
-  - **1 dm³ = 1 L = 1 000 cm³ = 1 000 mL**.
-  - **2,5 m³ = 2 500 dm³ = 2 500 L**.
+  - **1 dm³ = 1 L = $1\,000$ cm³ = $1\,000$ mL**.
+  - **2,5 m³ = $2\,500$ dm³ = $2\,500$ L**.
 
 ---
 
@@ -309,7 +309,7 @@ Compléter les égalités suivantes :
 1. 6 dm³ = .................... cm³
 2. 8,5 dm³ = .................... L
 3. 3 m³ = .................... dm³ = .................... L
-4. 4 500 cm³ = .................... dm³ = .................... L
+4. $4\,500$ cm³ = .................... dm³ = .................... L
 
 ---
 
@@ -327,7 +327,7 @@ Une entreprise de cosmétiques à Libreville commercialise une lotion dans un é
 
 ### Exercice 2.2 : Déterminer la dimension manquante (Séance 2 - 2 points)
 Un aquarium parallélépipédique a pour longueur 60 cm et pour largeur 30 cm.
-Son propriétaire y verse 72 000 cm³ d'eau, et l'aquarium est alors rempli exactement à ras bord.
+Son propriétaire y verse $72\,000$ cm³ d'eau, et l'aquarium est alors rempli exactement à ras bord.
 * Calculer la hauteur (h) de cet aquarium.
 
 ### Exercice 2.3 : Analyse critique de patrons (Séance 1 - 2 points)
@@ -369,10 +369,10 @@ Les dimensions intérieures de cette cuve sont :
   1. V = 5 × 3,5 × 1,5 = **26,25 cm³**.
   2. V = 6 × 4 × 3 = **72 m³**.
 * **Ex $1{,}3$ :** 
-  1. 6 dm³ = 6 000 cm³.
+  1. 6 dm³ = $6\,000$ cm³.
   2. 8,5 dm³ = 8,5 L.
-  3. 3 m³ = 3 000 dm³ = 3 000 L.
-  4. 4 500 cm³ = 4,5 dm³ = 4,5 L.
+  3. 3 m³ = $3\,000$ dm³ = $3\,000$ L.
+  4. $4\,500$ cm³ = 4,5 dm³ = 4,5 L.
 
 ### Corrigé Niveau 2 :
 * **Ex $2{,}1$ :**
@@ -380,17 +380,17 @@ Les dimensions intérieures de cette cuve sont :
   2. Aire latérale = 2 × (12 × 5) + 2 × (8 × 5) = 120 + 80 = **200 cm²**.
   3. Aire totale = 2 × 96 + 200 = 192 + 200 = **392 cm²**.
 * **Ex $2{,}2$ :**
-  Aire de base = 60 × 30 = 1 800 cm².  
+  Aire de base = 60 × 30 = $1\,800$ cm².  
   h = Volume / Aire base = 72 $\dfrac{000}{1}$ 800 = **40 cm**. La hauteur de l'aquarium est de 40 cm.
 * **Ex $2{,}3$ :**
   Le cas B est impossible car un pavé droit n'a que 6 faces (jamais 7). Le cas C est impossible car les deux faces superposables se rabattraient l'une sur l'autre, laissant un côté ouvert.
 
 ### Corrigé Niveau 3 (Situation Kinguélé) :
 1. V = 2,5 × 1,6 × 1,2 = **4,8 m³**.
-2. 4,8 m³ = 4 800 dm³ = **4 800 litres**.
+2. 4,8 m³ = $4\,800$ dm³ = **$4\,800$ litres**.
 3. Nombre de jours d'autonomie : 4 $\dfrac{800}{400}$ = **12 jours** complets.
 4. * Aire latérale à peindre : 2 × (2,5 × 1,2) + 2 × (1,6 × 1,2) = 6 + 3,84 = **9,84 m²**.
-   * Nombre de pots nécessaires : 9,$\dfrac{84}{5}$ = 1,968. Il faut donc acheter **2 pots entiers** de peinture.
+   * Nombre de pots nécessaires : $\dfrac{9{,}84}{5}$ = 1,968. Il faut donc acheter **2 pots entiers** de peinture.
 
 ---
 
@@ -455,12 +455,12 @@ Un pavé droit mesure 5 cm de long, 4 cm de large et 2 cm de haut. Son volume es
 
 ### Question 6 (Attention aux unités !)
 Un bac mesure 1 m de long, 50 cm de large et 20 cm de haut. Quel est son volume en cm³ ?
-* A) 1 × 50 × 20 = 1 000 cm³
-* B) 100 × 50 × 20 = 100 000 cm³
-* C) 1 000 × 50 × 20 = 1 000 000 cm³
+* A) 1 × 50 × 20 = $1\,000$ cm³
+* B) 100 × 50 × 20 = $100\,000$ cm³
+* C) $1\,000$ × 50 × 20 = $1\,000\,000$ cm³
 * D) 170 cm³
 * **Bonne réponse : B**
-* *Justification didactique :* Il faut convertir 1 m = 100 cm avant de multiplier : 100 × 50 × 20 = 100 000 cm³ (soit 100 L).
+* *Justification didactique :* Il faut convertir 1 m = 100 cm avant de multiplier : 100 × 50 × 20 = $100\,000$ cm³ (soit 100 L).
 
 ---
 

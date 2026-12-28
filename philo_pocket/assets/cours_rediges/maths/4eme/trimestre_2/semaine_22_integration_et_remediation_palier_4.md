@@ -20,7 +20,7 @@
 2. **Médianes et centre de gravité :** Exploiter la propriété de position de G aux deux tiers d'une médiane pour calculer des segments ou déterminer des équilibres mécaniques.
 3. **Statistiques et représentations :** Calculer des fréquences décimales et pourcentages, et construire un diagramme circulaire d'angles proportionnels.
 4. **Proportionnalité et vitesse :** Résoudre des problèmes de pourcentages d'évolution, d'échelles cartographiques et de cinématique (v = $\dfrac{d}{t}$).
-5. **Agrandissements, réductions et cylindre droit :** Maîtriser l'action des puissances de k (k pour les longueurs, k² pour les aires, k³ pour les volumes) et calculer l'aire latérale et le volume d'un cylindre (V = π × R² × h).
+5. **Agrandissements, réductions et cylindre droit :** Maîtriser l'action des puissances de k (k pour les longueurs, $k^{2}$ pour les aires, $k^{3}$ pour les volumes) et calculer l'aire latérale et le volume d'un cylindre (V = π × $R^{2}$ × h).
 6. **Repérage dans le plan cartésien :** Lire et placer des coordonnées relatives (x ; y) dans les 4 quadrants, calculer les coordonnées du milieu d'un segment et reconnaître un parallélogramme.
 
 ---
@@ -41,11 +41,11 @@
 
 ### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ATELIERS DE REMÉDIATION DU PALIER 4
 
-### Atelier 1 : Remédiation sur les Échelles d'Agrandissement (k, k², k³)
+### Atelier 1 : Remédiation sur les Échelles d'Agrandissement (k, $k^{2}$, $k^{3}$)
 - **Erreur type :** Multiplier le volume par le même coefficient que les longueurs.  
-  Si une maquette est 10 fois plus petite (k = 0,1), son volume est divisé par 10³ = 1 000 (et non par 10 !).
+  Si une maquette est 10 fois plus petite (k = 0,1), son volume est divisé par $10^{3}$ = $1\,000$ (et non par 10 !).
 - **Exercice flash 1 :** Un flacon de parfum cylindrique de 50 cm³ est agrandi d'un rapport k = 2. Quel est le volume du grand flacon ?  
-  *Solution flash :* Volume' = 50 × 2³ = 50 × 8 = **400 cm³**.
+  *Solution flash :* Volume' = 50 × $2^{3}$ = 50 × 8 = **400 cm³**.
 
 ---
 
@@ -78,8 +78,8 @@ Pour coller les panneaux de contreplaqué, l'usine stocke de la colle polymère 
 - Le diamètre de chaque cuve est D = 4 mètres (rayon R = 2 m).
 - La hauteur de chaque cuve est h = 5 mètres.
 1. Calculer l'aire latérale exacte de chaque cuve en fonction de π, puis en donner une valeur approchée au m² près (prendre π ≈ 3,14). *(1,5 point)*
-2. Calculer le volume intérieur d'une cuve en m³ (en fonction de π), puis arrondir au millier de litres près (rappel : 1 m³ = 1 000 litres). *(2 points)*
-3. Si la consommation journalière de colle est de 4 000 litres, combien de jours de production les deux cuves remplies permettent-elles d'assurer ? *(1,5 point)*
+2. Calculer le volume intérieur d'une cuve en m³ (en fonction de π), puis arrondir au millier de litres près (rappel : 1 m³ = $1\,000$ litres). *(2 points)*
+3. Si la consommation journalière de colle est de $4\,000$ litres, combien de jours de production les deux cuves remplies permettent-elles d'assurer ? *(1,5 point)*
 
 #### Partie B : Logistique de transport et vitesse moyenne (5 points)
 Les grumes d'Okoumé sont acheminées depuis une exploitation forestière située près de Ndjolé jusqu'à l'usine de Nkok par grumiers :
@@ -109,7 +109,7 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
    a) Dresser un tableau statistique indiquant l'effectif, la fréquence décimale et le pourcentage de chaque catégorie. *(1,5 point)*
    b) Calculer l'angle du secteur circulaire correspondant à la catégorie Choix 2 pour la réalisation d'un diagramme circulaire. *(1 point)*
 2. Pour l'entretien annuel des scies rubans, le coût total C facturé par l'artisan s'exprime par l'équation :  
-   **12 000x + 80 000 = 200 000** (en FCFA), où x représente le nombre d'heures de main-d'œuvre spécialisée.  
+   **$12\,000$x + $80\,000$ = $200\,000$** (en FCFA), où x représente le nombre d'heures de main-d'œuvre spécialisée.  
    Résoudre cette équation pour déterminer le nombre d'heures travaillées. *(2,5 points)*
 
 ---
@@ -129,9 +129,9 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
 #### Partie A : Cuves cylindriques (5 points)
 1. Aire latérale d'une cuve = 2 × π × R × h = 2 × π × 2 × 5 = **20π m²** (valeur exacte). *(0,75 pt)*  
    Valeur approchée : 20 × 3,14 = **62,8 m²** (soit environ 63 m²). *(0,75 pt)*
-2. Volume d'une cuve = π × R² × h = π × 2² × 5 = π × 4 × 5 = **20π m³** (valeur exacte). *(1 pt)*  
-   Valeur approchée : 20 × 3,14159... ≈ 62,83 m³ = **62 830 litres** (soit 63 000 L au millier près). *(1 pt)*
-3. Capacité totale des 2 cuves = 2 × 62 830 = 125 660 litres.  
+2. Volume d'une cuve = π × $R^{2}$ × h = π × $2^{2}$ × 5 = π × 4 × 5 = **20π m³** (valeur exacte). *(1 pt)*  
+   Valeur approchée : 20 × 3,14159... ≈ 62,83 m³ = **$62\,830$ litres** (soit $63\,000$ L au millier près). *(1 pt)*
+3. Capacité totale des 2 cuves = 2 × $62\,830$ = $125\,660$ litres.  
    Autonomie = 125 $\dfrac{660}{4}$ 000 ≈ 31,4 jours.  
    Les cuves assurent **31 jours complets** de production. *(1,5 pt)*
 
@@ -162,9 +162,9 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
    - Choix 3 : Effectif = 100 ; Fréquence = $\dfrac{100}{500}$ = **0,20** ; Pourcentage = **20 %**.  
    b) Angle pour Choix 2 : 0,30 × 360° = **108°**. (1 pt)
 2. Équation d'entretien :  
-   12 000x + 80 000 = 200 000  
-   12 000x = 200 000 - 80 000  
-   12 000x = 120 000  
+   $12\,000$x + $80\,000$ = $200\,000$  
+   $12\,000$x = $200\,000$ - $80\,000$  
+   $12\,000$x = $120\,000$  
    x = 120 $\dfrac{000}{12}$ 000 = **10 heures**.  
    L'artisan a travaillé pendant exactement **10 heures**. (2,5 pts)
 
@@ -211,7 +211,7 @@ Si un solide de volume 15 dm³ est réduit d'un rapport k = 0,5, quel est le nou
 - C) 1,875 dm³
 - D) 0,5 dm³
 *Réponse correcte :* **C**  
-*Explication :* Le volume est multiplié par k³ : 15 × (0,5)³ = 15 × 0,125 = 1,875 dm³.
+*Explication :* Le volume est multiplié par $k^{3}$ : 15 × (0,5)³ = 15 × 0,125 = 1,875 dm³.
 
 ### Question 3
 Combien vaut 2 heures et 45 minutes en heures décimales ?

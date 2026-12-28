@@ -81,7 +81,7 @@ PALIER 6 ($T_3$ S6-10) : Somme de vecteurs (Chasles, parallélogramme), Moyenne 
 
 #### Réflexe n°4 : Prisme droit vs Cylindre droit
 - Un **prisme droit** a des bases polygonales (triangles, rectangles...) : V = Aire_base × h.
-- Un **cylindre droit** a des bases circulaires de rayon R : V = π × R² × h.
+- Un **cylindre droit** a des bases circulaires de rayon R : V = π × $R^{2}$ × h.
 
 ---
 
@@ -135,9 +135,9 @@ a) Vérifier que l'effectif total est bien de 30 jours.
 b) Calculer le nombre total de touristes accueillis durant le mois.  
 c) Calculer la moyenne journalière de touristes accueillis à la Pointe Denis.
 2. **Seuil de rentabilité et inéquation :**  
-Les charges fixes quotidiennes du restaurant s'élèvent à **90 000 FCFA**.  
-Le coût variable par repas servi est de **2 500 FCFA**.  
-Chaque touriste paie son menu au tarif forfaitaire de **6 000 FCFA**.  
+Les charges fixes quotidiennes du restaurant s'élèvent à **$90\,000$ FCFA**.  
+Le coût variable par repas servi est de **$2\,500$ FCFA**.  
+Chaque touriste paie son menu au tarif forfaitaire de **$6\,000$ FCFA**.  
 On note n le nombre de repas servis dans une journée.  
 a) Exprimer le coût total journalier C(n) et la recette totale R(n) en fonction de n.  
 b) Écrire l'inéquation traduisant la condition : « Le restaurant réalise un bénéfice strictement positif (R(n) > C(n)) ».  
@@ -150,15 +150,15 @@ c) Résoudre cette inéquation et en déduire le nombre minimal de repas à serv
 ### Exercice 1 : Vecteurs et Pythagore (4 points)
 1. vecteur $\overrightarrow{OA}$ + vecteur $\overrightarrow{AD}$ = **vecteur $\overrightarrow{OD}$** d'après la relation de Chasles. (1 pt)  
 2. Dans le triangle OAD rectangle en A, d'après le théorème de Pythagore :  
-   OD² = OA² + AD² = 12² + 5² = 144 + 25 = 169.  
+   $OD^{2}$ = $OA^{2}$ + $AD^{2}$ = $12^{2}$ + $5^{2}$ = 144 + 25 = 169.  
    OD = $\sqrt{169}$ = **13 km**. (2 pts)  
 3. W = vecteur $\overrightarrow{OD}$ - vecteur $\overrightarrow{AD}$ + vecteur $\overrightarrow{AO}$ = vecteur $\overrightarrow{OD}$ + vecteur $\overrightarrow{DA}$ + vecteur $\overrightarrow{AO}$  
    W = vecteur $\overrightarrow{OA}$ + vecteur $\overrightarrow{AO}$ = **vecteur nul $\vec{0}$**. (1 pt)
 
 ### Exercice 2 : Prisme droit et Triangles (6 points)
 1. a) ABC étant isocèle en A, la hauteur issue de A est aussi la médiane de [BC], donc H est le milieu de [BC]. BH = $\dfrac{8}{2}$ = **4 mètres**. (0,5 pt)  
-   b) ABH est rectangle en H : AB² = AH² + BH² => 5² = AH² + 4²  
-   25 = AH² + 16 => AH² = 9 => AH = $\sqrt{9}$ = **3 mètres**. (1,5 pt)  
+   b) ABH est rectangle en H : $AB^{2}$ = $AH^{2}$ + $BH^{2}$ => $5^{2}$ = $AH^{2}$ + $4^{2}$  
+   25 = $AH^{2}$ + 16 => $AH^{2}$ = 9 => AH = $\sqrt{9}$ = **3 mètres**. (1,5 pt)  
 2. Aire base ABC = (BC × AH) / 2 = (8 × 3) / 2 = $\dfrac{24}{2}$ = **12 m²**. (1 pt)  
 3. Volume toiture = Aire base × longueur = 12 × 15 = **180 m³**. (1,5 pt)  
 4. Chaque pan de toiture est un rectangle de largeur 5 m (côté AB ou AC) et de longueur 15 m :  
@@ -169,19 +169,19 @@ c) Résoudre cette inéquation et en déduire le nombre minimal de repas à serv
 1. Croquis clair montrant le cercle de centre S, le rayon [ST], la droite tangente (PT) et l'angle droit en T. (1 pt)  
 2. La droite (PT) étant la tangente au cercle en T, elle est perpendiculaire au rayon [ST]. Le triangle STP est donc **rectangle en T**. (1,5 pt)  
 3. Dans le triangle STP rectangle en T, d'après Pythagore :  
-   SP² = ST² + PT² => 500² = 400² + PT²  
-   250 000 = 160 000 + PT² => PT² = 250 000 - 160 000 = 90 000  
+   $SP^{2}$ = $ST^{2}$ + $PT^{2}$ => $500^{2}$ = $400^{2}$ + $PT^{2}$  
+   $250\,000$ = $160\,000$ + $PT^{2}$ => $PT^{2}$ = $250\,000$ - $160\,000$ = $90\,000$  
    PT = $\sqrt{90}$ 000 = **300 mètres**. (1,5 pt)
 
 ### Exercice 4 : Statistiques et Inéquations (6 points)
 1. a) 6 + 12 + 8 + 4 = **30 jours**. (0,5 pt)  
-   b) Total touristes = (20×6) + (35×12) + (50×8) + (60×4) = 120 + 420 + 400 + 240 = **1 180 touristes**. (1 pt)  
+   b) Total touristes = (20×6) + (35×12) + (50×8) + (60×4) = 120 + 420 + 400 + 240 = **$1\,180$ touristes**. (1 pt)  
    c) Moyenne journalière = 1 $\dfrac{180}{30}$ ≈ **39,33 touristes par jour**. (1 pt)  
-2. a) C(n) = 2 500n + 90 000 et R(n) = 6 000n. (1 pt)  
-   b) R(n) > C(n) <=> 6 000n > 2 500n + 90 000. (0,5 pt)  
-   c) 6 000n - 2 500n > 90 000  
-      3 500n > 90 000  
-      n > 90 $\dfrac{000}{3}$ 500  (3 500 > 0, le sens est conservé)  
+2. a) C(n) = $2\,500$n + $90\,000$ et R(n) = $6\,000$n. (1 pt)  
+   b) R(n) > C(n) <=> $6\,000$n > $2\,500$n + 90 000. (0,5 pt)  
+   c) $6\,000$n - $2\,500$n > $90\,000$  
+      $3\,500$n > $90\,000$  
+      n > 90 $\dfrac{000}{3}$ 500  ($3\,500$ > 0, le sens est conservé)  
       n > 25,71... (1,5 pt)  
       Le restaurant doit servir au minimum **26 repas** par jour pour faire un bénéfice net. (0,5 pt)
 
@@ -266,7 +266,7 @@ B. Rectangle en B
 C. Rectangle en A  
 D. Équilatéral  
 *Réponse correcte :* B  
-*Explication :* 10² = 100 et 6² + 8² = 36 + 64 = 100. D'après la réciproque de Pythagore, le triangle est rectangle au sommet opposé à [AC], c'est-à-dire en B.
+*Explication :* $10^{2}$ = 100 et $6^{2}$ + $8^{2}$ = 36 + 64 = 100. D'après la réciproque de Pythagore, le triangle est rectangle au sommet opposé à [AC], c'est-à-dire en B.
 
 **Question 8 :** Quelle est la solution de l'inéquation -4x ≤ -20 ?  
 A. x ≤ 5  

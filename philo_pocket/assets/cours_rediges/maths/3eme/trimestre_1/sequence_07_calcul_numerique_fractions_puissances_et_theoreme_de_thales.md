@@ -45,9 +45,9 @@
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Franceville**, une coopérative agricole conditionne des sacs d'arachides et de maïs pour les commerçants du marché Poto-Poto.
-Elle dispose de **840 kg** d'arachides et de **1 176 kg** de maïs.
+Elle dispose de **840 kg** d'arachides et de **$1\,176$ kg** de maïs.
 Le gérant veut préparer le plus grand nombre possible de cartons identiques contenant chacun le même nombre entier de kilos d'arachides et de maïs, sans qu'il ne reste rien.
-1. Que représente le nombre maximal de cartons pour les nombres 840 et 1 176 ?
+1. Que représente le nombre maximal de cartons pour les nombres 840 et $1\,176$ ?
 2. Utiliser l'algorithme d'Euclide pour calculer le PGCD de 840 et 1 176.
 3. Déterminer la composition exacte de chaque carton et rendre la fraction $\dfrac{840}{1}$ 176 irréductible.
 
@@ -63,16 +63,16 @@ Le gérant veut préparer le plus grand nombre possible de cartons identiques co
   Le PGCD(a, b) est égal au PGCD(b, r). On recommence jusqu'à obtenir un **reste nul**.
   Le PGCD est le **dernier reste non nul**.
 
-*Exemple pratique : PGCD(1 176 ; 840)*
-- 1 176 = 840 × 1 + 336
+*Exemple pratique : PGCD($1\,176$ ; 840)*
+- $1\,176$ = 840 × 1 + 336
 - 840 = 336 × 2 + 168
 - 336 = 168 × 2 + 0
-Le dernier reste non nul est 168, donc **PGCD(1 176 ; 840) = 168**.
+Le dernier reste non nul est 168, donc **PGCD($1\,176$ ; 840) = 168**.
 
 #### B. Fractions irréductibles
 Une fraction $\dfrac{a}{b}$ est dite **irréductible** lorsque son numérateur et son dénominateur sont premiers entre eux.
 Pour simplifier une fraction au maximum en une seule étape, on divise le numérateur et le dénominateur par leur PGCD :
-$\dfrac{840}{1}$ 176 = (840 ÷ 168) / (1 176 ÷ 168) = **$\dfrac{5}{7}$**.
+$\dfrac{840}{1}$ 176 = (840 ÷ 168) / ($1\,176$ ÷ 168) = **$\dfrac{5}{7}$**.
 
 #### C. Puissances et écriture scientifique
 Pour tout nombre relatif a non nul et tous entiers relatifs m et n :
@@ -81,7 +81,7 @@ Pour tout nombre relatif a non nul et tous entiers relatifs m et n :
 3. **($a^{m}$$)^{n}$ = $a^{m × n}$**
 4. **$a^{-n}$ = 1 / $a^{n}$** (avec $a^{0}$ = 1).
 - **Écriture scientifique :** C'est l'écriture d'un nombre sous la forme **a × 10^p** où a est un nombre décimal ayant un seul chiffre non nul avant la virgule (1 ≤ a < 10 ou -10 < a ≤ -1) et p est un entier relatif.
-  *Exemples :* 45 600 000 = **4,56 × 10^7** ; 0,000 38 = **3,8 × 10^(-4)**.
+  *Exemples :* $45\,600\,000$ = **4,56 × 10^7** ; 0,000 38 = **3,8 × 10^(-4)**.
 
 ---
 
@@ -134,11 +134,11 @@ Dans une égalité de rapports $\dfrac{a}{b}$ = $\dfrac{c}{d}$, le produit en cr
 ### Niveau 1 : Calculs directs et automatismes
 1. Calculer le PGCD de 315 et 210 par l'algorithme d'Euclide. En déduire la forme irréductible de la fraction $\dfrac{210}{315}$.
 2. Écrire sous forme d'une seule puissance d'un entier :
-   A = 2³ × 2⁵  
+   A = $2^{3}$ × 2⁵  
    B = 5⁷ / 5⁴  
-   C = (3²)⁴  
-   D = 10^(-3) × 10⁸ / 10²
-3. Donner l'écriture scientifique des nombres : X = 74 500 000 et Y = 0,000 052.
+   C = ($3^{2}$)⁴  
+   D = 10^(-3) × 10⁸ / $10^{2}$
+3. Donner l'écriture scientifique des nombres : X = $74\,500\,000$ et Y = 0,000 052.
 4. Soit un triangle ABC avec AB = 8 cm, AC = 10 cm et BC = 12 cm. Un point M est sur [AB] avec AM = 3 cm. La droite parallèle à (BC) passant par M coupe [AC] en N.
    Calculer les longueurs AN et MN.
 
@@ -148,7 +148,7 @@ Dans une égalité de rapports $\dfrac{a}{b}$ = $\dfrac{c}{d}$, le produit en cr
    a. Justifier l'égalité des rapports de Thalès.
    b. Calculer la longueur OD.
    c. Calculer la longueur AC.
-2. On donne : K = (3 × 10² × 1,2 × 10^(-5)) / (15 × 10^(-2)).
+2. On donne : K = (3 × $10^{2}$ × 1,2 × 10^(-5)) / (15 × 10^(-2)).
    a. Donner l'écriture décimale de K.
    b. Donner l'écriture scientifique de K.
 
@@ -177,9 +177,9 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
    Fraction irréductible : $\dfrac{210}{315}$ = (210 ÷ 105) / (315 ÷ 105) = $\dfrac{2}{3}$.
 2. 
    - A = $2^{3+5}$ = 2⁸.
-   - B = $5^{7-4}$ = 5³.
+   - B = $5^{7-4}$ = $5^{3}$.
    - C = $3^{2×4}$ = 3⁸.
-   - D = 10^(-3+8) / 10² = 10⁵ / 10² = 10^(5-2) = 10³.
+   - D = 10^(-3+8) / $10^{2}$ = 10⁵ / $10^{2}$ = 10^(5-2) = $10^{3}$.
 3. X = 7,45 × 10⁷ ; Y = 5,2 × 10^(-5).
 4. Dans le triangle ABC, M ∈ [AB], N ∈ [AC] et (MN) // (BC).
    D'après le théorème de Thalès : $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
@@ -197,7 +197,7 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
    c. Calcul de AC :  
       $\dfrac{5}{7}$,5 = $\dfrac{AC}{6}$ => AC = (5 × 6) / 7,5 = $\dfrac{30}{7}$,5 = 4 cm.
 2. 
-   K = (3 × 1,$\dfrac{2}{15}$) × (10² × 10^(-5) / 10^(-2)) = (3,$\dfrac{6}{15}$) × (10^(-3) / 10^(-2))  
+   K = (3 × $\dfrac{1{,}2}{15}$) × ($10^{2}$ × 10^(-5) / 10^(-2)) = ($\dfrac{3{,}6}{15}$) × (10^(-3) / 10^(-2))  
    K = 0,24 × 10^(-1) = 0,024.  
    a. Écriture décimale : K = 0,024.  
    b. Écriture scientifique : K = 2,4 × 10^(-2).
@@ -212,7 +212,7 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
    Donc SA = 80 × 3 = 240 m.
 4. HA = SA - SH = 240 - 80 = 160 m.
 5. Dans le triangle SHP rectangle en H :  
-   SP² = SH² + HP² = 80² + 30² = 6 400 + 900 = 7 300, donc SP = $\sqrt{7}$ 300 ≈ 85,44 m.  
+   $SP^{2}$ = $SH^{2}$ + $HP^{2}$ = $80^{2}$ + $30^{2}$ = $6\,400$ + 900 = 7 300, donc SP = $\sqrt{7}$ 300 ≈ 85,44 m.  
    Comme $\dfrac{SP}{SD}$ = $\dfrac{1}{3}$, la longueur totale du câble est SD = 3 × SP = 3$\sqrt{7}$ 300 = 3$\sqrt{100 × 73}$ = 30$\sqrt{73}$ m ≈ 256,32 m.
 
 ---
@@ -243,7 +243,7 @@ D. $\dfrac{6}{14}$
 **Question 3 :** Quelle est l'écriture scientifique du nombre 0,004 05 ?  
 A. 40,5 × 10^(-4)  
 B. 4,05 × 10^(-3)  
-C. 4,05 × 10³  
+C. 4,05 × $10^{3}$  
 D. 405 × 10^(-5)  
 *Réponse correcte :* B  
 *Explication :* On décale la virgule de 3 rangs vers la droite pour avoir 4,05 (entre 1 et 10), donc 4,05 × 10^(-3).
@@ -252,7 +252,7 @@ D. 405 × 10^(-5)
 A. 10^(-3)  
 B. 10^(11)  
 C. 10^(-28)  
-D. 10³  
+D. $10^{3}$  
 *Réponse correcte :* A  
 *Explication :* 10⁴ × 10^(-7) = 10^(4 + (-7)) = 10^(-3).
 
@@ -272,13 +272,13 @@ D. Nombres décimaux
 *Réponse correcte :* C  
 *Explication :* Par définition, deux entiers sont premiers entre eux lorsque leur plus grand commun diviseur est égal à 1.
 
-**Question 7 :** Que vaut le nombre (2³)² ?  
+**Question 7 :** Que vaut le nombre ($2^{3}$)² ?  
 A. 2⁵ = 32  
 B. 2⁶ = 64  
 C. 2⁹ = 512  
 D. 12  
 *Réponse correcte :* B  
-*Explication :* ($a^{m}$$)^{n}$ = $a^{m×n}$, donc (2³)² = $2^{3×2}$ = 2⁶ = 64.
+*Explication :* ($a^{m}$$)^{n}$ = $a^{m×n}$, donc ($2^{3}$)² = $2^{3×2}$ = 2⁶ = 64.
 
 **Question 8 :** Dans le théorème de Thalès, quelle condition géométrique indispensable doit être vérifiée pour écrire l'égalité des rapports ?  
 A. Les droites doivent être perpendiculaires  

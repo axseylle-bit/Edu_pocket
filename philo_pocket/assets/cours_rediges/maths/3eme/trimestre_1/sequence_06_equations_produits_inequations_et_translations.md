@@ -46,8 +46,8 @@
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Bitam**, une coopérative agricole transporte des sacs de tubercules de manioc vers Libreville :
-- Le camion facture un forfait de prise en charge fixe de **35 000 FCFA** plus **2 500 FCFA** par sac transporté.
-- Le budget alloué par la coopérative ne peut pas dépasser **160 000 FCFA**.
+- Le camion facture un forfait de prise en charge fixe de **$35\,000$ FCFA** plus **$2\,500$ FCFA** par sac transporté.
+- Le budget alloué par la coopérative ne peut pas dépasser **$160\,000$ FCFA**.
 1. Si x représente le nombre de sacs transportés, exprimer le coût total de transport en fonction de x.
 2. Écrire une inéquation traduisant la contrainte financière de la coopérative.
 3. Résoudre cette inéquation et déterminer le nombre maximal de sacs que la coopérative peut transporter sans excéder son budget.
@@ -153,9 +153,9 @@ La translation conserve :
 
 ### Niveau 3 : Problème de gestion agricole et aménagement
 À **Bitam**, un exploitant d'hévéas veut acquérir une parcelle de terrain rectangulaire de largeur 20 m et de longueur (3x + 10) m.
-Le prix du mètre carré est de 1 500 FCFA.
+Le prix du mètre carré est de $1\,500$ FCFA.
 1. Exprimer l'aire A(x) de la parcelle en fonction de x.
-2. L'exploitant dispose d'une enveloppe budgétaire maximale de 3 600 000 FCFA pour l'achat du terrain.
+2. L'exploitant dispose d'une enveloppe budgétaire maximale de $3\,600\,000$ FCFA pour l'achat du terrain.
    Écrire l'inéquation traduisant cette condition et déterminer la valeur maximale de x.
 3. Pour délimiter la parcelle, il installe une borne au point P(x). La tension du câble de délimitation est modélisée par l'équation (2x - 30)(x + 5) = 0.
    Quelle valeur de x supérieure à 0 annule cette tension ?
@@ -195,11 +195,11 @@ Le prix du mètre carré est de 1 500 FCFA.
 
 ### Niveau 3
 1. Aire du rectangle : A(x) = Longueur × largeur = 20(3x + 10) = 60x + 200 m².
-2. Coût du terrain = A(x) × 1 500 = (60x + 200) × 1 500 = 90 000x + 300 000 FCFA.
+2. Coût du terrain = A(x) × $1\,500$ = (60x + 200) × $1\,500$ = $90\,000$x + $300\,000$ FCFA.
    Condition budgétaire :  
-   90 000x + 300 000 ≤ 3 600 000  
-   90 000x ≤ 3 300 000  
-   x ≤ 3 300 $\dfrac{000}{90}$ 000 = $\dfrac{330}{9}$ = $\dfrac{110}{3}$ ≈ 36,67 m.  
+   $90\,000$x + $300\,000$ ≤ $3\,600\,000$  
+   $90\,000$x ≤ $3\,300\,000$  
+   x ≤ $\dfrac{3\,300\,000}{90\,000}$ = $\dfrac{330}{9}$ = $\dfrac{110}{3}$ ≈ 36,67 m.  
    La valeur maximale de x est $\dfrac{110}{3}$ m (soit environ 36,66 m).
 3. (2x - 30)(x + 5) = 0 équivaut à 2x - 30 = 0 (x = 15) ou x + 5 = 0 (x = -5).  
    La valeur positive est x = 15 m.
@@ -253,13 +253,13 @@ D. Toute la droite
 *Réponse correcte :* B  
 *Explication :* Les solutions sont strictement inférieures à 7 (à gauche de 7), et 7 est exclu donc le crochet est tourné vers l'extérieur (la droite).
 
-**Question 6 :** Quelles sont les solutions de l'équation x² - 16 = 0 ?  
+**Question 6 :** Quelles sont les solutions de l'équation $x^{2}$ - 16 = 0 ?  
 A. S = {4}  
 B. S = {16}  
 C. S = {-4 ; 4}  
 D. S = {8 ; -8}  
 *Réponse correcte :* C  
-*Explication :* x² - 16 = (x - 4)(x + 4) = 0. Les solutions sont x = 4 ou x = -4.
+*Explication :* $x^{2}$ - 16 = (x - 4)(x + 4) = 0. Les solutions sont x = 4 ou x = -4.
 
 **Question 7 :** Si un triangle A'B'C' est l'image d'un triangle ABC d'aire 24 cm² par une translation, quelle est l'aire de A'B'C' ?  
 A. 48 cm²  

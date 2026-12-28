@@ -83,13 +83,13 @@ Un sac d'arachides pèse 25 kg et un carton de manioc pèse 20 kg.
 
 #### 1. Définition du rapport tangente
 Dans un triangle ABC rectangle en A :
-Pour l'un quelconque des deux angles aigus (par exemple l'angle B) :
-- Le côté adjacent à l'angle B est [AB].
-- Le côté opposé à l'angle B est [AC].
+Pour l'un quelconque des deux angles aigus (par exemple l'angle $\widehat{B}$) :
+- Le côté adjacent à l'angle $\widehat{B}$ est [AB].
+- Le côté opposé à l'angle $\widehat{B}$ est [AC].
 - L'hypoténuse est [BC].
 
 Par définition :
-**tan(B) = (longueur du côté opposé à l'angle B) / (longueur du côté adjacent à l'angle B) = $\dfrac{AC}{AB}$**
+**tan(B) = (longueur du côté opposé à l'angle $\widehat{B}$) / (longueur du côté adjacent à l'angle $\widehat{B}$) = $\dfrac{AC}{AB}$**
 
 *Remarque essentielle :*
 Contrairement au cosinus et au sinus qui sont toujours strictement compris entre 0 et 1 pour un angle aigu, la tangente peut être supérieure à 1 (lorsque le côté opposé est plus long que le côté adjacent, c'est-à-dire quand l'angle est supérieur à 45°).
@@ -97,8 +97,8 @@ Contrairement au cosinus et au sinus qui sont toujours strictement compris entre
 #### 2. Relations trigonométriques fondamentales
 Pour tout angle aigu de mesure α :
 1. **tan(α) = sin(α) / cos(α)**
-2. **cos²(α) + sin²(α) = 1**
-3. **1 + tan²(α) = 1 / cos²(α)**
+2. **$\cos^{2}$(α) + $\sin^{2}$(α) = 1**
+3. **1 + $\tan^{2}$(α) = 1 / $\cos^{2}$(α)**
 
 *Démonstration de tan(α) = sin(α) / cos(α) :*
 sin(B) = $\dfrac{AC}{BC}$ et cos(B) = $\dfrac{AB}{BC}$.
@@ -192,10 +192,10 @@ Vérification dans (E1) : 4(2) - 3(-1) = 8 + 3 = 11 (vrai).
 Solution : **S = {(2 ; -1)}**.
 
 ### Solution 2.2
-1. On sait que cos²(β) + sin²(β) = 1.
-   ($\dfrac{4}{5}$)² + sin²(β) = 1
-   $\dfrac{16}{25}$ + sin²(β) = 1
-   sin²(β) = 1 - $\dfrac{16}{25}$ = $\dfrac{9}{25}$.
+1. On sait que $\cos^{2}$(β) + $\sin^{2}$(β) = 1.
+   ($\dfrac{4}{5}$)² + $\sin^{2}$(β) = 1
+   $\dfrac{16}{25}$ + $\sin^{2}$(β) = 1
+   $\sin^{2}$(β) = 1 - $\dfrac{16}{25}$ = $\dfrac{9}{25}$.
    Comme β est un angle aigu, sin(β) > 0, donc **sin(β) = $\sqrt{\dfrac{9}{25}}$ = $\dfrac{3}{5}$**.
 2. tan(β) = sin(β) / cos(β) = ($\dfrac{3}{5}$) / ($\dfrac{4}{5}$) = ($\dfrac{3}{5}$) × ($\dfrac{5}{4}$) = **$\dfrac{3}{4}$ = 0,75**.
 
@@ -243,7 +243,7 @@ Dans un triangle RST rectangle en R, la tangente de l'angle $\widehat{RST}$ est 
 - C) $\dfrac{RT}{RS}$  
 - D) $\dfrac{RS}{RT}$  
 *Réponse correcte :* C  
-*Explication :* Par définition, la tangente est le rapport du côté opposé sur le côté adjacent. Le côté opposé à l'angle S est [RT] et le côté adjacent est [RS]. Donc tan(RST) = $\dfrac{RT}{RS}$.
+*Explication :* Par définition, la tangente est le rapport du côté opposé sur le côté adjacent. Le côté opposé à l'angle $\widehat{S}$ est [RT] et le côté adjacent est [RS]. Donc tan(RST) = $\dfrac{RT}{RS}$.
 
 **Question 4 :**  
 Sachant que sin(x) = 0,6 et cos(x) = 0,8 pour un angle aigu x, que vaut tan(x) ?  
@@ -252,7 +252,7 @@ Sachant que sin(x) = 0,6 et cos(x) = 0,8 pour un angle aigu x, que vaut tan(x) ?
 - C) 0,75  
 - D) 1,33  
 *Réponse correcte :* C  
-*Explication :* On utilise la formule tan(x) = sin(x) / cos(x) = 0,$\dfrac{6}{0}$,8 = $\dfrac{6}{8}$ = $\dfrac{3}{4}$ = 0,75.
+*Explication :* On utilise la formule tan(x) = sin(x) / cos(x) = $\dfrac{0{,}6}{0{,}8}$ = $\dfrac{6}{8}$ = $\dfrac{3}{4}$ = 0,75.
 
 **Question 5 :**  
 Quelle est la valeur exacte de tan(45°) ?  

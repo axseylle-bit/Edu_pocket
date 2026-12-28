@@ -66,10 +66,10 @@ GÉOMÉTRIE DU PLAN           NOMBRES RELATIFS                 ARITHMÉTIQUE
 ### 2. Atelier de remédiation : Les 4 pièges classiques à désamorcer
 
 #### Piège n°1 : Confondre puissance et multiplication
-* **Erreur fréquente :** Écrire 3² = 6 ou 2³ = 6.
+* **Erreur fréquente :** Écrire $3^{2}$ = 6 ou $2^{3}$ = 6.
 * **Correction rigoureuse :** L'exposant indique le nombre de fois où la base est multipliée par elle-même :  
-  * 3² = 3 × 3 = **9**.  
-  * 2³ = 2 × 2 × 2 = **8**.  
+  * $3^{2}$ = 3 × 3 = **9**.  
+  * $2^{3}$ = 2 × 2 × 2 = **8**.  
 
 #### Piège n°2 : Comparer des nombres négatifs
 * **Erreur fréquente :** Penser que -8 > -3 parce que 8 > 3.
@@ -81,8 +81,8 @@ GÉOMÉTRIE DU PLAN           NOMBRES RELATIFS                 ARITHMÉTIQUE
 * **Symétrie axiale (par rapport à une droite d) :** La droite (d) est la médiatrice du segment [MM'].
 
 #### Piège n°4 : Oublier la priorité des puissances
-* **Erreur fréquente :** Dans 5 + 2 × 3², faire (5 + 2) × 3² = 7 × 9 = 63.
-* **Correction rigoureuse :** La puissance se calcule en premier : 3² = 9, puis la multiplication : 2 × 9 = 18, puis l'addition : 5 + 18 = **23**.
+* **Erreur fréquente :** Dans 5 + 2 × $3^{2}$, faire (5 + 2) × $3^{2}$ = 7 × 9 = 63.
+* **Correction rigoureuse :** La puissance se calcule en premier : $3^{2}$ = 9, puis la multiplication : 2 × 9 = 18, puis l'addition : 5 + 18 = **23**.
 
 ---
 
@@ -98,11 +98,11 @@ GÉOMÉTRIE DU PLAN           NOMBRES RELATIFS                 ARITHMÉTIQUE
 
 ### Exercice d'intégration 1 : Numérique et Calculs (Moanda et Transgabonais)
 Pour moderniser les installations de la gare de marchandises de Moanda, la Société d'Exploitation du Transgabonais (SETRAG) commande du matériel technique :
-* 10² roulements à billes métalliques à 4 × 10³ FCFA l'unité.
+* $10^{2}$ roulements à billes métalliques à 4 × $10^{3}$ FCFA l'unité.
 * 2⁴ feux de signalisation ferroviaire à 5 × 10⁴ FCFA l'unité.
-* 3² caisses de pièces de rechange à 10⁵ FCFA la caisse.
+* $3^{2}$ caisses de pièces de rechange à 10⁵ FCFA la caisse.
 
-1. Écrire sous forme d'un nombre entier simple : 10² ; 2⁴ ; 3².
+1. Écrire sous forme d'un nombre entier simple : $10^{2}$ ; 2⁴ ; $3^{2}$.
 2. Calculer le montant partiel de chaque commande :
    * Montant A des roulements à billes.
    * Montant B des feux de signalisation.
@@ -130,20 +130,20 @@ Dans la réserve écologique du parc de la Lopé, trois postes de surveillance d
 
 ### Corrigé Exercice 1 (Numérique)
 1. **Valeurs entières :**  
-   * 10² = 10 × 10 = **100**  
+   * $10^{2}$ = 10 × 10 = **100**  
    * 2⁴ = 2 × 2 × 2 × 2 = **16**  
-   * 3² = 3 × 3 = **9**  
+   * $3^{2}$ = 3 × 3 = **9**  
 2. **Montants partiels :**  
-   * Montant A = 100 × (4 × 1 000 FCFA) = 100 × 4 000 = **400 000 FCFA** (soit 4 × 10⁵ FCFA).  
-   * Montant B = 16 × (5 × 10 000 FCFA) = 16 × 50 000 = **800 000 FCFA** (soit 8 × 10⁵ FCFA).  
-   * Montant C = 9 × 100 000 FCFA = **900 000 FCFA** (soit 9 × 10⁵ FCFA).  
+   * Montant A = 100 × (4 × $1\,000$ FCFA) = 100 × $4\,000$ = **$400\,000$ FCFA** (soit 4 × 10⁵ FCFA).  
+   * Montant B = 16 × (5 × $10\,000$ FCFA) = 16 × $50\,000$ = **$800\,000$ FCFA** (soit 8 × 10⁵ FCFA).  
+   * Montant C = 9 × $100\,000$ FCFA = **$900\,000$ FCFA** (soit 9 × 10⁵ FCFA).  
 3. **Dépense totale :**  
-   * Total = 400 000 + 800 000 + 900 000 = **2 100 000 FCFA**.  
+   * Total = $400\,000$ + $800\,000$ + $900\,000$ = **$2\,100\,000$ FCFA**.  
    * En lettres : **Deux millions cent mille francs CFA**.  
    * Sous la forme a × 10ⁿ : **2,1 × 10⁶ FCFA** (ou 21 × 10⁵ FCFA).
 
 ### Corrigé Exercice 2 (Géométrie)
-1. **Tracé de la figure :** [AB] = 8 cm, milieu I à 4 cm, médiatrice (d) perpendiculaire en I, C sur (d) à 5 cm de I, D tel que C soit le milieu de [AD], B' tel que C soit le milieu de [BB'].
+1. **Tracé de la figure :** AB = 8 cm, milieu I à 4 cm, médiatrice (d) perpendiculaire en I, C sur (d) à 5 cm de I, D tel que C soit le milieu de [AD], B' tel que C soit le milieu de [BB'].
 2. **Nature du triangle CAB :**  
    * On sait que C appartient à la droite (d), médiatrice de [AB].  
    * Or, d'après la propriété caractéristique de la médiatrice, tout point de la médiatrice d'un segment est équidistant de ses extrémités.  
@@ -160,12 +160,12 @@ Dans la réserve écologique du parc de la Lopé, trois postes de surveillance d
 
 ### 🎯 QUIZ BILAN DU PALIER 1 (8 QUESTIONS QCM)
 
-**Question 1 :** Quelle est la valeur de l'expression 2 + 5 × 3² ?  
+**Question 1 :** Quelle est la valeur de l'expression 2 + 5 × $3^{2}$ ?  
 A) 63  
 B) 47  
 C) 147  
 D) 27  
-*Réponse :* **B**. *Explication :* Priorité à la puissance : 3² = 9. Puis multiplication : 5 × 9 = 45. Puis addition : 2 + 45 = 47.
+*Réponse :* **B**. *Explication :* Priorité à la puissance : $3^{2}$ = 9. Puis multiplication : 5 × 9 = 45. Puis addition : 2 + 45 = 47.
 
 **Question 2 :** Parmi ces quatre nombres relatifs, quel est le plus petit ?  
 A) -1,8  
@@ -190,9 +190,9 @@ D) Isocèle en E
 
 **Question 5 :** Que vaut le nombre 10⁶ ?  
 A) 60  
-B) 100 000  
-C) 1 000 000  
-D) 6 000 000  
+B) $100\,000$  
+C) $1\,000\,000$  
+D) $6\,000\,000$  
 *Réponse :* **C**. *Explication :* 10⁶ correspond au chiffre 1 suivi de 6 zéros, soit un million.
 
 **Question 6 :** Quel est l'opposé du nombre -3,7 ?  

@@ -205,7 +205,7 @@ Résoudre dans R le système :
 2. 
    a et b. Les diagonales [AC] et [BD] sont des diamètres, donc elles ont la même longueur (2R = 10 cm) et se coupent en leur milieu O. Un quadrilatère dont les diagonales se coupent en leur milieu avec la même longueur et sont perpendiculaires est un **carré**.  
    c. Le carré est constitué de 4 triangles rectangles isocèles d'aire (R × R) / 2 = $\dfrac{25}{2}$ = 12,5 cm².  
-      Aire(ABCD) = 4 × 12,5 = **50 cm²** (ou côté c = $\sqrt{5^{2} + 5^{2}}$ = $\sqrt{50}$, c² = 50 cm²).
+      Aire(ABCD) = 4 × 12,5 = **50 cm²** (ou côté c = $\sqrt{5^{2} + 5^{2}}$ = $\sqrt{50}$, $c^{2}$ = 50 cm²).
 
 ### Niveau 3
 1. Octogone (n = 8) : Angle au centre $\widehat{AOB}$ = 360° / 8 = **45°**.

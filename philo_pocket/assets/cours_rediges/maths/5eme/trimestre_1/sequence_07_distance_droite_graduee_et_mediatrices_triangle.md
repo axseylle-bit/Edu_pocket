@@ -163,8 +163,8 @@ Dans la ville de Franceville (province du Haut-Ogooué), la mairie et l'Agence N
 
 Sur le plan de la ville à l'échelle (1 cm représente 200 mètres) :
 * La distance entre le Lycée Amogho (A) et le Lycée Technique (B) est de 800 mètres (soit 4 cm sur le plan).
-* La distance entre le Lycée Technique (B) et le Collège Mamadou Lewo (C) est de 1 000 mètres (soit 5 cm sur le plan).
-* La distance entre le Lycée Amogho (A) et le Collège Mamadou Lewo (C) est de 1 200 mètres (soit 6 cm sur le plan).
+* La distance entre le Lycée Technique (B) et le Collège Mamadou Lewo (C) est de $1\,000$ mètres (soit 5 cm sur le plan).
+* La distance entre le Lycée Amogho (A) et le Collège Mamadou Lewo (C) est de $1\,200$ mètres (soit 6 cm sur le plan).
 
 Pour assurer une parfaite égalité de débit et de puissance de signal :
 * L'antenne relais (notée **Point P**) doit être située **exactement à la même distance des trois établissements** : **PA = PB = PC**.
@@ -206,7 +206,7 @@ La distance MN = 6 signifie que N peut se situer soit à droite, soit à gauche 
 Les deux abscisses possibles sont donc **+1,8** et **-10,2**.
 
 ### Corrigé Exercice 5 (Situation gabonaise)
-1. **Tracé à l'échelle :** AB = 4 cm (800 m), BC = 5 cm (1 000 m), AC = 6 cm (1 200 m).  
+1. **Tracé à l'échelle :** AB = 4 cm (800 m), BC = 5 cm ($1\,000$ m), AC = 6 cm ($1\,200$ m).  
 2. **Emplacement de l'antenne P :**  
    * Pour que PA = PB, P doit appartenir à la médiatrice du segment [AB].  
    * Pour que PB = PC, P doit appartenir à la médiatrice du segment [BC].  

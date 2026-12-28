@@ -20,7 +20,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 | **Titre de la leçon :** Intégration des Ressources du Palier 1 et Remédiation Pédagogique Différenciée | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 6 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Compétence visée du Palier 1 :** Traiter avec succès une situation complexe mobilisant les nombres entiers naturels, les multiples, les nombres décimaux, le repérage, ainsi que les configurations géométriques de base (droites, demi-droites, segments, droites perpendiculaires et parallèles). |
-| **Ressources intégrées (Séquences 1 à 5) :**<br>• Séquence 1 : Nombres entiers naturels, numération et multiples.<br>• Séquence 2 : Droites, demi-droites, alignement et appartenance (∈, ∉).<br>• Séquence 3 : Segments, mesure, unités de longueur et milieu.<br>• Séquence 4 : Nombres décimaux, comparaison, encadrement et demi-droite graduée.<br>• Séquence 5 : Droites perpendiculaires (⊥), droites parallèles (//) et les 3 théorèmes fondamentaux. |
+| **Ressources intégrées (Séquences 1 à 5) :**<br>• Séquence 1 : Nombres entiers naturels, numération et multiples.<br>• Séquence 2 : Droites, demi-droites, alignement et appartenance (∈, ∉).<br>• Séquence 3 : Segments, mesure, unités de longueur et milieu.<br>• Séquence 4 : Nombres décimaux, comparaison, encadrement et demi-droite graduée.<br>• Séquence 5 : Droites perpendiculaires ($\perp$), droites parallèles (//) et les 3 théorèmes fondamentaux. |
 
 ---
 
@@ -52,18 +52,18 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ### SUJET OFFICIEL RÉGULATEUR : L'Aménagement de la Ferme Scolaire d'Akanda (20 Points)
 
-> **Contexte gabonais :**   > Dans le cadre du programme national de reverdissement et d'autonomie alimentaire en milieu scolaire, le Collège Public d'Akanda (province de l'Estuaire) lance l'aménagement d'une ferme pédagogique maraîchère.   > La coopérative scolaire dispose d'un terrain rectangulaire et d'un budget initial de **600 000 FCFA**.   > Le club de jeunes agriculteurs sollicite la classe de 6ème pour valider les plans d'aménagement, les commandes de matériel et le bilan des premières récoltes.
+> **Contexte gabonais :**   > Dans le cadre du programme national de reverdissement et d'autonomie alimentaire en milieu scolaire, le Collège Public d'Akanda (province de l'Estuaire) lance l'aménagement d'une ferme pédagogique maraîchère.   > La coopérative scolaire dispose d'un terrain rectangulaire et d'un budget initial de **$600\,000$ FCFA**.   > Le club de jeunes agriculteurs sollicite la classe de 6ème pour valider les plans d'aménagement, les commandes de matériel et le bilan des premières récoltes.
 > 
 > **Document 1 : Le Budget et les Achats de Matériel**
 > - Les plants de piments sont vendus en pépinière par caisses de **15 plants**. La coopérative a commandé exactement **180 plants**.
-> - Les sacs d'engrais organique coûtent **12 500 FCFA** l'unité. La commande comprend **16 sacs**.
-> - La clôture grillagée coûte **240 000 FCFA** et le système d'irrigation **110 000 FCFA**.
+> - Les sacs d'engrais organique coûtent **$12\,500$ FCFA** l'unité. La commande comprend **16 sacs**.
+> - La clôture grillagée coûte **$240\,000$ FCFA** et le système d'irrigation **$110\,000$ FCFA**.
 > 
 > **Document 2 : Le Plan Géométrique des Allées et Clôtures**
 > - L'Allée Principale est modélisée par une droite ($d_1$).
 > - L'Allée des Serres est modélisée par une droite ($d_2$) qui a été tracée de façon à être rigoureusement parallèle à l'Allée Principale : **($d_1$) // ($d_2$)**.
-> - Le canal d'arrosage (C_1) traverse l'Allée Principale à angle droit : **(C_1) ⊥ ($d_1$)**.
-> - Un second canal (C_2) est creusé perpendiculairement à l'Allée des Serres : **(C_2) ⊥ ($d_2$)**.
+> - Le canal d'arrosage (C_1) traverse l'Allée Principale à angle droit : **(C_1) $\perp$ ($d_1$)**.
+> - Un second canal (C_2) est creusé perpendiculairement à l'Allée des Serres : **(C_2) $\perp$ ($d_2$)**.
 > - La clôture principale est représentée par un segment rectiligne [AB] mesurant **16 mètres** de long.
 > - Le portail d'entrée principal P est placé exactement au milieu du segment [AB].
 > - Deux abreuvoirs pour les volailles sont installés aux points M (milieu de [AP]) et N (milieu de [PB]).
@@ -82,7 +82,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 #### Tâche 1 : Arithmétique & Gestion Budgétaire (5 points)
 1. Démontre que le nombre de plants commandés (180) est un multiple du nombre de plants par caisse (15). Combien de caisses complètes la coopérative va-t-elle recevoir ?
 2. Calcule le montant total dépensé pour les 16 sacs d'engrais organique.
-3. Calcule la dépense totale de l'aménagement (engrais + clôture + irrigation).   Reste-t-il de l'argent sur le budget initial de 600 000 FCFA ? Si oui, calcule le montant restant et écris ce montant en chiffres et en toutes lettres.
+3. Calcule la dépense totale de l'aménagement (engrais + clôture + irrigation).   Reste-t-il de l'argent sur le budget initial de $600\,000$ FCFA ? Si oui, calcule le montant restant et écris ce montant en chiffres et en toutes lettres.
 
 #### Tâche 2 : Notations et Mesures de Longueurs (5 points)
 1. Quelle est la différence de sens et de symbole entre :   a. La clôture physique [AB]   b. La mesure de la clôture AB = 16 m
@@ -109,11 +109,11 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 
 | Critères d'Évaluation | Indicateurs Précis Observables en Mathématiques | Pondération | Barème |
 | :--- | :--- | :---: | :---: |
-| **C1 : Pertinence de la production** | • Identification correcte de la relation de multiplicité (180 = 15 × k).<br>• Choix adapté des opérations pour le budget et le reliquat.<br>• Traduction correcte du plan géométrique (allées parallèles, canaux ⊥).<br>• Utilisation adéquate des fractions décimales et de l'ordre des décimaux. | **25 %** | **5,0 pts** |
-| **C2 : Utilisation correcte des outils mathématiques** | • Exactitude des calculs arithmétiques (180 ÷ 15 = 12 ; 16 × 12 500 = 200 000).<br>• Respect absolu des notations : crochets [AB] pour l'objet, lettres sans crochets AB pour la mesure.<br>• Calcul exact des milieux : AP = 8 m, AM = 4 m.<br>• Énoncé exact des théorèmes de géométrie (Théorème 2 puis Théorème 1).<br>• Rangement croissant exact des décimaux : 12,09 < 12,375 < 12,4 < 12,85. | **40 %** | **8,0 pts** |
+| **C1 : Pertinence de la production** | • Identification correcte de la relation de multiplicité (180 = 15 × k).<br>• Choix adapté des opérations pour le budget et le reliquat.<br>• Traduction correcte du plan géométrique (allées parallèles, canaux $\perp$).<br>• Utilisation adéquate des fractions décimales et de l'ordre des décimaux. | **25 %** | **5,0 pts** |
+| **C2 : Utilisation correcte des outils mathématiques** | • Exactitude des calculs arithmétiques (180 ÷ 15 = 12 ; 16 × $12\,500$ = $200\,000$).<br>• Respect absolu des notations : crochets [AB] pour l'objet, lettres sans crochets AB pour la mesure.<br>• Calcul exact des milieux : AP = 8 m, AM = 4 m.<br>• Énoncé exact des théorèmes de géométrie (Théorème 2 puis Théorème 1).<br>• Rangement croissant exact des décimaux : 12,09 < 12,375 < 12,4 < 12,85. | **40 %** | **8,0 pts** |
 | **C3 : Cohérence interne du raisonnement** | • Enchaînement déductif sans rupture (*On sait que / Or / Donc*).<br>• Réutilisation logique des résultats intermédiaires dans la tâche suivante.<br>• Présence des unités appropriées à chaque étape (FCFA, m, cm, mm, kg).<br>• Conclusion explicite répondant à chaque question du problème. | **25 %** | **5,0 pts** |
 | **C4 : Critère de perfectionnement & Rigueur** | • Propreté irréprochable de la copie et des tracés à l'équerre/règle.<br>• Orthographe exacte des montants en lettres (*Cinquante mille francs CFA*).<br>• Clarté de la mise en page et mise en valeur soignée des résultats finaux. | **10 %** | **2,0 pts** |
-| **TOTAL GÉNÉRAL** | **Évaluation Complète du Palier 1** | **100 %** | **20,$\dfrac{0}{20}$,0 pts** |
+| **TOTAL GÉNÉRAL** | **Évaluation Complète du Palier 1** | **100 %** | **20,0 / 20,0 pts** |
 
 ---
 
@@ -121,23 +121,23 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 
 ### Corrigé Tâche 1 : Arithmétique & Budget (5 points)
 1. **Plants de piments :**   On effectue la division : 180 ÷ 15 = 12. Comme 180 = 15 × 12, 180 est bien un multiple de 15.   La coopérative va recevoir exactement **12 caisses complètes**. *(1,5 pt)*
-2. **Coût des engrais :**   16 × 12 500 = 200 000 FCFA *(1,0 pt)*
-3. **Dépense totale et reliquat :**   - Dépense totale : 200 000 + 240 000 + 110 000 = 550 000 FCFA.   - Comme 550 000 < 600 000, il reste effectivement de l'argent.   - Reliquat : 600 000 - 550 000 = 50 000 FCFA.   - En chiffres : **50 000 FCFA**   - En toutes lettres : **Cinquante mille francs CFA**. *(2,5 pts)*
+2. **Coût des engrais :**   16 × $12\,500$ = $200\,000$ FCFA *(1,0 pt)*
+3. **Dépense totale et reliquat :**   - Dépense totale : $200\,000$ + $240\,000$ + $110\,000$ = $550\,000$ FCFA.   - Comme $550\,000$ < 600 000, il reste effectivement de l'argent.   - Reliquat : $600\,000$ - $550\,000$ = $50\,000$ FCFA.   - En chiffres : **$50\,000$ FCFA**   - En toutes lettres : **Cinquante mille francs CFA**. *(2,5 pts)*
 
 ---
 
 ### Corrigé Tâche 2 : Notations et Longueurs (5 points)
 1. **Différence fondamentale :**   - **[AB]** (avec crochets) représente le **segment physique de clôture**, c'est une figure géométrique formée d'une infinité de points.   - **AB** (sans crochets) représente la **longueur numérique** mesurée entre A et B (16 m). *(1,0 pt)*
-2. **Distance AP :** Comme P est le milieu de [AB], on a :   AP = $\dfrac{AB}{2}$ = \frac{16 m}{2} = 8 mètres *(1,0 pt)*
-3. **Distances intermédiaires :**   - M est le milieu de [AP] ⇒ AM = MP = \frac{8 m}{2} = 4 mètres.   - N est le milieu de [PB] ⇒ PN = NB = \frac{8 m}{2} = 4 mètres.   *Constat :* Les 4 intervalles ont la **même longueur exacte de 4 mètres chacun**. *(1,5 pt)*
+2. **Distance AP :** Comme P est le milieu de $[AB]$, on a :   $AP = \dfrac{AB}{2} = \dfrac{16}{2} = 8$ mètres *(1,0 pt)*
+3. **Distances intermédiaires :**   - M est le milieu de $[AP]$ ⇒ $AM = MP = \dfrac{8}{2} = 4$ mètres.   - N est le milieu de $[PB]$ ⇒ $PN = NB = \dfrac{8}{2} = 4$ mètres.   *Constat :* Les 4 intervalles ont la **même longueur exacte de 4 mètres chacun**. *(1,5 pt)*
 4. **Conversions de la distance AK = 45 cm :**   - En millimètres : 45 cm = **450 mm**.   - En mètres : 45 cm = **0,45 m**. *(1,5 pt)*
 
 ---
 
 ### Corrigé Tâche 3 : Analyse et Démonstrations Géométriques (5 points)
 1. *(Figure soignée à la règle et à l'équerre avec codages des angles droits et tracé parallèle)*. *(1,0 pt)*
-2. **Démonstration de (C_1) ⊥ ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (C_1) ⊥ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(C_1) ⊥ ($d_2$)**. *(2,0 pts)*
-3. **Démonstration de (C_1) // (C_2) :**   - **On sait que :** (C_1) ⊥ ($d_2$) *(d'après la question précédente)* et (C_2) ⊥ ($d_2$) *(d'après le document 2)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(C_1) // (C_2)**. *(2,0 pts)*
+2. **Démonstration de (C_1) $\perp$ ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (C_1) $\perp$ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(C_1) $\perp$ ($d_2$)**. *(2,0 pts)*
+3. **Démonstration de (C_1) // (C_2) :**   - **On sait que :** (C_1) $\perp$ ($d_2$) *(d'après la question précédente)* et (C_2) $\perp$ ($d_2$) *(d'après le document 2)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(C_1) // (C_2)**. *(2,0 pts)*
 
 ---
 
@@ -177,7 +177,7 @@ Complète par < ou > en utilisant l'astuce des zéros :
 
 #### Exercice $R_3$ (Remédiation Théorème) :
 Complète la démonstration suivante :
-- **On sait que :** (AB) ⊥ (d) et (CD) ⊥ (d).
+- **On sait que :** (AB) $\perp$ (d) et (CD) $\perp$ (d).
 - **Or :** Si deux droites sont ................................... à une même droite, alors elles sont ................................... entre elles.
 - **Donc :** ................................... .
 
@@ -216,7 +216,7 @@ Complète la démonstration suivante :
 ---
 
 ### Question 7
-**Énoncé :** Si ($d_1$) ⊥ (d) et ($d_2$) ⊥ (d), que peut-on affirmer pour ($d_1$) et ($d_2$) ?   - **A)** ($d_1$) ⊥ ($d_2$)   - **B)** ($d_1$) // ($d_2$)   - **C)** Elles sont sécantes   - **D)** On ne peut pas savoir   * **Bonne réponse :** B   * **Explication :** Deux perpendiculaires à une même troisième droite sont toujours parallèles entre elles (Théorème 1).
+**Énoncé :** Si ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d), que peut-on affirmer pour ($d_1$) et ($d_2$) ?   - **A)** ($d_1$) $\perp$ ($d_2$)   - **B)** ($d_1$) // ($d_2$)   - **C)** Elles sont sécantes   - **D)** On ne peut pas savoir   * **Bonne réponse :** B   * **Explication :** Deux perpendiculaires à une même troisième droite sont toujours parallèles entre elles (Théorème 1).
 
 ---
 

@@ -49,7 +49,7 @@ Soient A et B deux points quelconques d'images A' et B' par l'homothétie de rap
 2. **Effet sur les distances :** **A'B' = |k| × AB**.
    - Si |k| > 1, c'est un **agrandissement** de rapport |k|.
    - Si |k| < 1, c'est une **réduction** de rapport |k|.
-3. **Effet sur les aires :** **Aire(figure image) = k² × Aire(figure initiale)**.
+3. **Effet sur les aires :** **Aire(figure image) = $k^{2}$ × Aire(figure initiale)**.
 4. **Conservations :** L'homothétie conserve :
    - L'alignement des points.
    - Le parallélisme et l'orthogonalité.
@@ -59,8 +59,8 @@ Soient A et B deux points quelconques d'images A' et B' par l'homothétie de rap
 *Exemple de la fresque du musée :*
 k = 2,5. Le triangle initial a pour côtés 6 cm, 8 cm et 10 cm.
 - Nouveaux côtés : A'B' = 2,5 × 6 = 15 cm ; A'C' = 2,5 × 8 = 20 cm ; B'C' = 2,5 × 10 = 25 cm.
-- Comme 6² + 8² = 36 + 64 = 100 = 10², le triangle ABC est rectangle et son aire est (6 × 8) / 2 = 24 cm².
-- Aire du triangle image : Aire' = k² × Aire = (2,5)² × 24 = 6,25 × 24 = 150 cm².
+- Comme $6^{2}$ + $8^{2}$ = 36 + 64 = 100 = $10^{2}$, le triangle ABC est rectangle et son aire est (6 × 8) / 2 = 24 cm².
+- Aire du triangle image : Aire' = $k^{2}$ × Aire = (2,5)² × 24 = 6,25 × 24 = 150 cm².
 
 ---
 
@@ -80,7 +80,7 @@ La **rotation de centre O et d'angle θ**, notée R(O, θ), est la transformatio
 #### 2. Propriétés fondamentales de la rotation
 La rotation conserve toutes les grandeurs géométriques :
 - **Conservation des distances :** Si A' et B' sont les images de A et B, alors **A'B' = AB**.
-- **Conservation des angles :** Si A'B'C' est l'image de ABC, alors l'angle A'B'C' a la même mesure que ABC.
+- **Conservation des angles :** Si A'B'C' est l'image de ABC, alors l'angle $\widehat{A}$'B'C' a la même mesure que ABC.
 - **Conservation de l'alignement :** L'image d'une droite est une droite.
 - **Conservation du parallélisme et de l'orthogonalité :** L'image de deux droites parallèles est un couple de droites parallèles.
 - **Conservation des aires et des périmètres :** Une figure et son image par rotation ont exactement la même aire et le même périmètre.
@@ -114,7 +114,7 @@ Soit un cercle (C) de centre I et de rayon R = 4 cm, ayant pour aire A.
 On lui applique une homothétie de rapport k = -1,5.
 1. Quel est le rayon R' du cercle image (C') ?
 2. Calculer l'aire exacte de (C) et celle de (C') en fonction de π.
-3. Vérifier que Aire(C') = k² × Aire(C).
+3. Vérifier que Aire(C') = $k^{2}$ × Aire(C).
 
 #### Exercice 2.2 : Triangle équilatéral et rotation
 Soit ABC un triangle équilatéral direct de côté 6 cm.
@@ -152,13 +152,13 @@ Pour concevoir un pavage décoratif en marbre dans un salon d'honneur, un archit
    Dans le sens horaire (sens des aiguilles d'une montre en partant du haut-gauche), l'ordre des sommets est A -> B -> C -> D.
    L'image de A par la rotation de centre O et d'angle 90° dans le sens horaire est le **point B**.
 2. La rotation conserve les aires. L'aire du carré image est identique à celle du carré initial :
-   Aire = 5² = **25 cm²**.
+   Aire = $5^{2}$ = **25 cm²**.
 
 ### Solution 2.1
 1. Le rayon du cercle image est R' = |k| × R = |-1,5| × 4 = 1,5 × 4 = **6 cm**.
-2. Aire(C) = π × R² = π × 4² = **16π cm²**.
-   Aire(C') = π × R'² = π × 6² = **36π cm²**.
-3. k² × Aire(C) = (-1,5)² × 16π = 2,25 × 16π = 36π cm².
+2. Aire(C) = π × $R^{2}$ = π × $4^{2}$ = **16π cm²**.
+   Aire(C') = π × R'² = π × $6^{2}$ = **36π cm²**.
+3. $k^{2}$ × Aire(C) = (-1,5)² × 16π = 2,25 × 16π = 36π cm².
    La propriété est parfaitement vérifiée.
 
 ### Solution 2.2
@@ -201,7 +201,7 @@ Si une figure F d'aire 16 cm² subit une homothétie de rapport k = 2, quelle es
 - C) 64 cm²  
 - D) 128 cm²  
 *Réponse correcte :* C  
-*Explication :* Une homothétie de rapport k multiplie les aires par k². Ici k² = 2² = 4, donc Aire(F') = 4 × 16 = 64 cm².
+*Explication :* Une homothétie de rapport k multiplie les aires par $k^{2}$. Ici $k^{2}$ = $2^{2}$ = 4, donc Aire(F') = 4 × 16 = 64 cm².
 
 **Question 3 :**  
 Une homothétie de rapport k = -1 est exactement équivalente à :  

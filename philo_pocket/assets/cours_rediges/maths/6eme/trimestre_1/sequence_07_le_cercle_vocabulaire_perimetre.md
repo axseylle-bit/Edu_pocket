@@ -25,7 +25,7 @@
 
 À l'issue de cette séquence d'apprentissage de 4 heures, l'élève de 6ème doit être capable de :
 
-1. **Savoirs (Connaissances théoriques) :**   - Définir le cercle de centre O et de rayon R comme l'ensemble de tous les points du plan situés à la distance R du point O.   - Définir et distinguer rigoureusement les notions : centre, rayon (segment et longueur), diamètre (segment et longueur), corde, arc de cercle.   - Différencier sans ambiguïté le **cercle** (la ligne frontière fermée) et le **disque** (la surface pleine délimitée par le cercle).   - Connaître la formule du périmètre du cercle : P = 2 × π × R = π × D, ainsi que la valeur approchée courante π \approx 3,14.
+1. **Savoirs (Connaissances théoriques) :**   - Définir le cercle de centre O et de rayon R comme l'ensemble de tous les points du plan situés à la distance R du point O.   - Définir et distinguer rigoureusement les notions : centre, rayon (segment et longueur), diamètre (segment et longueur), corde, arc de cercle.   - Différencier sans ambiguïté le **cercle** (la ligne frontière fermée) et le **disque** (la surface pleine délimitée par le cercle).   - Connaître la formule du périmètre du cercle : P = 2 × π × R = π × D, ainsi que la valeur approchée courante π ≈ 3,14.
 
 2. **Savoir-faire (Habiletés opératoires) :**   - Utiliser correctement et avec précision le compas pour tracer un cercle connaissant son centre et son rayon, ou son diamètre.   - Repérer et caractériser la position d'un point par rapport à un cercle : intérieur (OM < R), sur le cercle (OM = R), extérieur (OM > R).   - Calculer la longueur du diamètre connaissant le rayon (D = 2 × R) et inversement le rayon connaissant le diamètre (R = $\dfrac{D}{2}$).   - Calculer le périmètre (longueur de la circonférence) d'un cercle à partir de son rayon ou de son diamètre.
 
@@ -68,7 +68,7 @@
 * Vérification des cercles tracés à la maison. Contrôle du point d'ancrage de la mine et du rayon exact au double décimètre.
 
 ### Phase 2 : Activité de découverte de π & Notion de périmètre (45 minutes)
-* **Expérience de terrain :**   - Le professeur présente une boîte cylindrique de conserve ou de lait concentré (diamètre D = 10 cm).   - Il enroule une ficelle exactement un tour autour du bord, coupe la ficelle et la déroule le long de la règle graduée : elle mesure environ 31,4 cm.   - On calcule le rapport : 31,$\dfrac{4}{10}$ = 3,14.   - Il répète l'expérience avec un rouleau de ruban adhésif (D = 6 cm, tour \approx 18,8 cm, 18,$\dfrac{8}{6}$ \approx 3,133).
+* **Expérience de terrain :**   - Le professeur présente une boîte cylindrique de conserve ou de lait concentré (diamètre D = 10 cm).   - Il enroule une ficelle exactement un tour autour du bord, coupe la ficelle et la déroule le long de la règle graduée : elle mesure environ 31,4 cm.   - On calcule le rapport : $\dfrac{31{,}4}{10}$ = 3,14.   - Il répète l'expérience avec un rouleau de ruban adhésif (D = 6 cm, tour ≈ 18,8 cm, $\dfrac{18{,}8}{6}$ ≈ 3,133).
 * **Observation guidée :** Le tour du cercle est toujours un peu plus de 3 fois plus grand que son diamètre ! Ce nombre magique s'appelle π (prononcé « pi »), et vaut environ 3,14.
 * **Formule déduite :**   Périmètre  P = π × D = 2 × π × R
 
@@ -152,7 +152,7 @@ C'est un nombre infini qui ne se termine jamais :
 π = 3,1415926535...
 
 En classe de 6ème selon le programme IPN Gabon, on utilise toujours la **valeur approchée au centième** :
-π \approx 3,14   (ou la fraction  $\dfrac{22}{7}$ )
+π ≈ 3,14   (ou la fraction  $\dfrac{22}{7}$ )
 
 ### B. Formule du Périmètre (ou Longueur de la circonférence)
 Le **périmètre** d'un cercle, noté P, correspond à la longueur totale de la ligne arrondie lorsqu'on la déroule en ligne droite.
@@ -165,9 +165,9 @@ Le **périmètre** d'un cercle, noté P, correspond à la longueur totale de la 
 * **π** : environ 3,14.
 
 ### C. Exemples d'application guidés
-* **Exemple 1 : Connaissant le rayon**   Calculons le périmètre d'un cercle de rayon R = 5 cm.   P = 2 × π × R   P \approx 2 × 3,14 × 5   P \approx (2 × 5) × 3,14 = 10 × 3,14 = 31,4 cm
+* **Exemple 1 : Connaissant le rayon**   Calculons le périmètre d'un cercle de rayon R = 5 cm.   P = 2 × π × R   P ≈ 2 × 3,14 × 5   P ≈ (2 × 5) × 3,14 = 10 × 3,14 = 31,4 cm
 
-* **Exemple 2 : Connaissant le diamètre**   Calculons le périmètre d'une roue de vélo de diamètre D = 60 cm.   P = π × D   P \approx 3,14 × 60 = 188,4 cm
+* **Exemple 2 : Connaissant le diamètre**   Calculons le périmètre d'une roue de vélo de diamètre D = 60 cm.   P = π × D   P ≈ 3,14 × 60 = 188,4 cm
 
 ---
 
@@ -237,7 +237,7 @@ Recopier et compléter le tableau suivant :
 | .................... | 25 m |
 
 ### Exercice 1.3 : Calculs élémentaires de périmètre (2 points)
-En prenant π \approx 3,14 :
+En prenant π ≈ 3,14 :
 1. Calculer le périmètre d'un cercle de rayon R = 10 cm.
 2. Calculer le périmètre d'un cercle de diamètre D = 20 mm.
 3. Calculer le périmètre d'un cercle de rayon R = 2,5 m.
@@ -265,7 +265,7 @@ Pour chacun de ces trois points, préciser en justifiant par une comparaison s'i
 ### Exercice 2.3 : Demi-cercle et figure composée (2 points)
 Une piste d'entraînement au stade d'Oyem est formée d'un rectangle de longueur 80 m et de largeur 40 m, complété à chacune de ses deux largeurs par un demi-cercle de diamètre 40 m.
 1. Réaliser un schéma à main levée de la piste.
-2. Les deux demi-cercles réunis forment un cercle complet. Calculer le périmètre de ce cercle complet (avec π \approx 3,14).
+2. Les deux demi-cercles réunis forment un cercle complet. Calculer le périmètre de ce cercle complet (avec π ≈ 3,14).
 3. En déduire la longueur totale d'un tour complet de piste pour un coureur.
 
 ---
@@ -282,8 +282,8 @@ L'ingénieur des travaux publics a prévu deux interventions :
 2. **Pose d'un ruban d'arrosage automatique circulaire :** À l'intérieur du rond-point, à exactement **2 mètres** en retrait du bord extérieur tout le tour, les jardiniers souhaitent poser un tuyau circulaire d'arrosage goutte-à-goutte de même centre O (cercle concentrique).
 
 *Données de coût :*
-- Les bordures en béton coûtent **4 500 FCFA** le mètre linéaire posé.
-- On prendra pour tous les calculs la valeur approchée : π \approx 3,14.
+- Les bordures en béton coûtent **$4\,500$ FCFA** le mètre linéaire posé.
+- On prendra pour tous les calculs la valeur approchée : π ≈ 3,14.
 
 *Tâches demandées :*
 1. **Étape 1 :** Calculer le rayon extérieur du rond-point.
@@ -364,7 +364,7 @@ Quelle est la formule correcte du périmètre d'un cercle de rayon R et de diam�
 ---
 
 ### Question 7 (Calcul approché avec π)
-Un cercle a un diamètre de 10 cm. Avec π \approx 3,14, son périmètre mesure :
+Un cercle a un diamètre de 10 cm. Avec π ≈ 3,14, son périmètre mesure :
 * A) 31,4 cm
 * B) 62,8 cm
 * C) 15,7 cm
@@ -408,9 +408,9 @@ Pour tracer un cercle dont le diamètre mesure 12 cm, quel écartement doit-on d
 | **12,5 m** | 25 m | R = 25 ÷ 2 |
 
 ### Exercice 1.3 : Calculs de périmètre
-1. Pour R = 10 cm :   P = 2 × π × R \approx 2 × 3,14 × 10 = 20 × 3,14 = **62,8 cm**
-2. Pour D = 20 mm :   P = π × D \approx 3,14 × 20 = **62,8 mm**
-3. Pour R = 2,5 m :   P = 2 × π × R \approx 2 × 2,5 × 3,14 = 5 × 3,14 = **15,7 m**
+1. Pour R = 10 cm :   P = 2 × π × R ≈ 2 × 3,14 × 10 = 20 × 3,14 = **62,8 cm**
+2. Pour D = 20 mm :   P = π × D ≈ 3,14 × 20 = **62,8 mm**
+3. Pour R = 2,5 m :   P = 2 × π × R ≈ 2 × 2,5 × 3,14 = 5 × 3,14 = **15,7 m**
 
 ---
 
@@ -430,7 +430,7 @@ Le rayon du cercle est R = 4,5 cm.
 
 ### Exercice 2.3
 1. Schéma : rectangle central avec deux arrondis aux deux bouts.
-2. Les deux demi-cercles de diamètre 40 m forment un cercle complet de diamètre D = 40 m.   Périmètre du cercle formé :   P_{cercle} = π × D \approx 3,14 × 40 = **125,6 m**
+2. Les deux demi-cercles de diamètre 40 m forment un cercle complet de diamètre D = 40 m.   Périmètre du cercle formé :   P_{cercle} = π × D ≈ 3,14 × 40 = **125,6 m**
 3. **Longueur totale du tour de piste :**   Le tour de piste comprend les deux longueurs rectilignes du rectangle plus les deux demi-cercles :   L = 80 m + 80 m + 125,6 m = 160 + 125,6 = **285,6 m**   Un coureur parcourt donc **285,6 mètres** à chaque tour.
 
 ---
@@ -445,21 +445,21 @@ R = $\dfrac{D}{2}$ = $\dfrac{14}{2}$ = **7 mètres**
 ### Étape 2 : Longueur de la bordure extérieure (Périmètre)
 La bordure extérieure suit exactement la circonférence du cercle de diamètre D = 14 m.
 P = π × D
-P \approx 3,14 × 14
+P ≈ 3,14 × 14
 Posons la multiplication :
 3,14 × 14 = 3,14 × 10 + 3,14 × 4 = 31,4 + 12,56 = **43,96 mètres**
 La bordure extérieure mesure donc **43,96 mètres**.
 
 ### Étape 3 : Coût total de la bordure en FCFA
-Chaque mètre linéaire posé coûte 4 500 FCFA.
-Montant total = 43,96 × 4 500
+Chaque mètre linéaire posé coûte $4\,500$ FCFA.
+Montant total = 43,96 × $4\,500$
 Calcul :
-43,96 × 4 500 = 43,96 × 450 × 10 = 197 820 FCFA
-Le montant total à prévoir par la mairie d'Akanda est de **197 820 FCFA**.
+43,96 × $4\,500$ = 43,96 × 450 × 10 = $197\,820$ FCFA
+Le montant total à prévoir par la mairie d'Akanda est de **$197\,820$ FCFA**.
 
 ### Étape 4 : Tuyau d'arrosage intérieur
 - **Rayon du cercle intérieur :**   Le tuyau est situé à 2 m en retrait du bord extérieur.   R_{intérieur} = R_{extérieur} - 2 m = 7 m - 2 m = **5 mètres**
-- **Longueur du tuyau d'arrosage :**   C'est le périmètre du cercle intérieur de rayon R_{intérieur} = 5 m :   P_{tuyau} = 2 × π × R_{intérieur}   P_{tuyau} \approx 2 × 3,14 × 5 = (2 × 5) × 3,14 = 10 × 3,14 = **31,4 mètres**   Il faudra donc exactement **31,4 mètres** de tuyau d'arrosage.
+- **Longueur du tuyau d'arrosage :**   C'est le périmètre du cercle intérieur de rayon R_{intérieur} = 5 m :   P_{tuyau} = 2 × π × R_{intérieur}   P_{tuyau} ≈ 2 × 3,14 × 5 = (2 × 5) × 3,14 = 10 × 3,14 = **31,4 mètres**   Il faudra donc exactement **31,4 mètres** de tuyau d'arrosage.
 
 ---
 
@@ -468,10 +468,10 @@ Le montant total à prévoir par la mairie d'Akanda est de **197 820 FCFA**.
 | Critères d'évaluation (Norme IPN Gabon) | Indicateurs observables de réussite | Barème |
 | :--- | :--- | :---: |
 | **Critère 1 : Pertinence de la production (C1)** | - L'élève identifie correctement le problème comme un calcul de périmètres de cercles.<br>- Distinction claire entre diamètre (14 m), rayon (7 m) et rayon réduit (5 m). | **2,0 pts** |
-| **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Application exacte des formules P = π × D et P = 2 × π × R.<br>- Remplacement rigoureux de π par 3,14.<br>- Multiplication correcte par le prix unitaire (4 500 FCFA). | **2,0 pts** |
-| **Critère 3 : Cohérence de la réponse (C3)** | - Calculs numériques sans erreur : P_1 = 43,96 m, Coût = 197 820 FCFA, R_2 = 5 m, P_2 = 31,4 m.<br>- Enchaînement logique des étapes de résolution. | **2,0 pts** |
+| **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Application exacte des formules P = π × D et P = 2 × π × R.<br>- Remplacement rigoureux de π par 3,14.<br>- Multiplication correcte par le prix unitaire ($4\,500$ FCFA). | **2,0 pts** |
+| **Critère 3 : Cohérence de la réponse (C3)** | - Calculs numériques sans erreur : P_1 = 43,96 m, Coût = $197\,820$ FCFA, R_2 = 5 m, P_2 = 31,4 m.<br>- Enchaînement logique des étapes de résolution. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable des unités de mesure (mètres, FCFA).<br>- Clarté de la mise en page et phrases de conclusion bien formulées. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
 
 
 ## Solutions détaillées des Travaux Dirigés

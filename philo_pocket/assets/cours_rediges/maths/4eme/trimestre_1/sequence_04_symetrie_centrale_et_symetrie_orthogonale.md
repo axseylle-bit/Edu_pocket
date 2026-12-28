@@ -64,7 +64,7 @@ Comment caractériser géométriquement ces deux transformations et comment cons
 #### B. La symétrie orthogonale (par rapport à une droite (d))
 - **Définition :** Dire que le point M' est le symétrique du point M par rapport à la droite (d) signifie que **la droite (d) est la médiatrice du segment [MM']**.
   - Cela implique deux conditions géométriques strictes :
-    1. La droite (d) est perpendiculaire au segment [MM'] en un point H : (d) ⊥ (MM').
+    1. La droite (d) est perpendiculaire au segment [MM'] en un point H : (d) $\perp$ (MM').
     2. Le point H d'intersection est le milieu de [MM'] : MH = HM'.
 - Si le point M appartient déjà à la droite (d), son symétrique est M lui-même (tout point de l'axe est invariant).
 - **Méthode de construction à l'équerre et au compas :**
@@ -95,7 +95,7 @@ Les deux symétries conservent les dimensions, mais présentent une différence 
 | :--- | :--- | :--- |
 | **Conservation des longueurs** | Oui : A'B' = AB | Oui : A'B' = AB |
 | **Conservation de l'alignement** | Oui : si A, B, C sont alignés, A', B', C' le sont. | Oui : l'image d'une droite est une droite. |
-| **Conservation des angles** | Oui : l'angle A'B'C' a la même mesure que ABC. | Oui : l'angle A'B'C' a la même mesure que ABC. |
+| **Conservation des angles** | Oui : l'angle $\widehat{A}$'B'C' a la même mesure que ABC. | Oui : l'angle $\widehat{A}$'B'C' a la même mesure que ABC. |
 | **Conservation des aires** | Oui : Aire(F') = Aire(F). | Oui : Aire(F') = Aire(F). |
 | **Image d'une droite** | **Une droite toujours PARALLÈLE : (A'B') // (AB)** | Une droite sécante à l'axe au même point. |
 | **Orientation des figures** | Conserve le sens de lecture / rotation. | Inverse le sens (effet miroir gauche/droite). |

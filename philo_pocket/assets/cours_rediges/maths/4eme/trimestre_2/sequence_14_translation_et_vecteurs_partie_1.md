@@ -57,7 +57,7 @@ Quelle est la nature géométrique du quadrilatère formé par les quatre points
 La translation qui transforme le point A en le point B est caractérisée par :
 1. **Une direction :** celle de la droite (AB).
 2. **Un sens :** de A vers B (la flèche pointe vers B).
-3. **Une longueur (ou distance) :** la longueur du segment AB.
+3. **Une longueur (ou distance) :** la longueur du segment $[AB]$.
 
 #### B. Définition mathématique par le parallélogramme
 Soient A et B deux points distincts du plan.

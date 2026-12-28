@@ -35,7 +35,7 @@
    - Énoncer l'égalité fondamentale de la **division euclidienne** : **D = d × q + r**, avec la condition obligatoire : **r < d** (le reste est strictement inférieur au diviseur).
    - Distinguer la **division euclidienne** (quotient entier et reste) de la **division décimale** (on place la virgule et on poursuit le calcul des dixièmes, centièmes...).
    - Distinguer un **quotient décimal exact** (le reste devient 0) d'un **quotient approché** (la division ne se termine jamais).
-   - Connaître la règle du calcul mental pour **diviser par 10, 100 ou 1 000** (déplacer la virgule de 1, 2 ou 3 rangs vers la gauche).
+   - Connaître la règle du calcul mental pour **diviser par 10, 100 ou $1\,000$** (déplacer la virgule de 1, 2 ou 3 rangs vers la gauche).
 
 2. **Savoir-faire (Habiletés opératoires) :**
    - Poser et effectuer avec rigueur une division euclidienne d'un grand nombre entier par un diviseur à 1 ou 2 chiffres.
@@ -59,18 +59,18 @@
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Pose le problème du transport en taxi-clando à Libreville : *« 47 passagers attendent au carrefour GP pour aller à Nzeng-Ayong. Chaque taxi peut prendre exactement 4 passagers. Combien de taxis pleins partent ? Combien de passagers attendent dans le dernier taxi ? »* | • Effectuent la recherche avec les tables : 4 × 10 = 40, 4 × 11 = 44, 4 × 12 = 48 (trop grand !).<br>• Concluent : 11 taxis pleins (44 personnes) et 3 passagers dans le 12ème taxi.<br>• Identifient les 4 nombres : 47, 4, 11 et 3. | **Problématique 1 :**<br>Qu'est-ce qu'une division euclidienne ? Quel est le rôle du reste et quelle règle absolue doit-il respecter ? |
 | **2. Recherche & Découverte** *(35 min)* | • Institutionnalise la potence de division : 47 ÷ 4.<br>• Nomme les 4 acteurs : Dividende = 47, diviseur = 4, quotient = 11, reste = 3.<br>• Fait vérifier : 47 = (4 × 11) + 3.<br>• Question piège : « Si un élève trouve comme quotient 10 et comme reste 7, sa division est-elle juste ? » | • Observent : 4 × 10 + 7 = 47, le total est bon MAIS il reste 7 personnes, donc on pouvait remplir un autre taxi !<br>• Énoncent la règle d'or : **Le reste doit toujours être plus petit que le diviseur (r < d)**. | **Découverte fondamentale 1 :**<br>• Formule officielle : **D = d × q + r** avec **r < d**.<br>• Si r = 0, la division tombe juste (D est un multiple de d).<br>• L'algorithme se déroule en 3 étapes répétées : *Je prends, Je cherche le multiple, Je soustrais, J'abaisse*. |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Présente la méthode pas à pas de la potence avec un diviseur à 2 chiffres (ex : 1 458 ÷ 12).<br>• Encadre la formule fondamentale et la condition r < d.<br>• Montre la technique d'estimation du quotient avec les ordres de grandeur. | • Notent le cours et les définitions.<br>• Posent et résolvent 1 458 ÷ 12 au cahier : trouvent quotient = 121, reste = 6.<br>• Vérifient : (12 × 121) + 6 = 1 452 + 6 = 1 458. | **Trace écrite Séance 1 :**<br>• Vocabulaire : Dividende, diviseur, quotient, reste.<br>• Égalité : D = d × q + r (r < d).<br>• Exemple complet détaillé de potence. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Présente la méthode pas à pas de la potence avec un diviseur à 2 chiffres (ex : $1\,458$ ÷ 12).<br>• Encadre la formule fondamentale et la condition r < d.<br>• Montre la technique d'estimation du quotient avec les ordres de grandeur. | • Notent le cours et les définitions.<br>• Posent et résolvent $1\,458$ ÷ 12 au cahier : trouvent quotient = 121, reste = 6.<br>• Vérifient : (12 × 121) + 6 = $1\,452$ + 6 = 1 458. | **Trace écrite Séance 1 :**<br>• Vocabulaire : Dividende, diviseur, quotient, reste.<br>• Égalité : D = d × q + r (r < d).<br>• Exemple complet détaillé de potence. |
 | **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  1. Poser et calculer 258 ÷ 6.<br>  2. Dans la division par 7, quels sont tous les restes possibles ? (0, 1, 2, 3, 4, 5, 6). | • Répondent sur ardoise.<br>• Correction immédiate. | **Validation & Remédiation :**<br>Remédier à l'erreur fréquente consistant à oublier d'écrire un zéro au quotient quand un nombre abaissé est trop petit. |
 
 ---
 
-#### 🔵 SÉANCE 2 (50 MIN) : LA DIVISION DÉCIMALE ET DIVISION RAPIDE PAR 10, 100, 1 000
+#### 🔵 SÉANCE 2 (50 MIN) : LA DIVISION DÉCIMALE ET DIVISION RAPIDE PAR 10, 100, $1\,000$
 *Objectif spécifique :* Poursuivre la division après la virgule (quotient décimal), arrondir un quotient et diviser mentalement par 10, 100, 1 000.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
-| **1. Motivation / Situation de départ** *(15 min)* | • Propose le partage de 45 000 FCFA entre 4 frères équitablement sans rien laisser de côté.<br>• La division entière donne 11 250 FCFA, reste 0.<br>• Propose ensuite : partager 15 mètres de tissu entre 4 couturières. Quelle longueur de tissu reçoit chacune ? | • Posent 15 ÷ 4 : quotient = 3 m, il reste 3 mètres.<br>• Constatent qu'on peut couper les 3 mètres restants : 3 m = 30 dm !<br>• 30 ÷ 4 = 7 dm (reste 2 dm = 20 cm) ; 20 ÷ 4 = 5 cm.<br>• Trouvent 3,75 mètres ! | **Problématique 2 :**<br>Comment continuer une division après le reste entier ? Comment placer la virgule au quotient ? |
-| **2. Recherche & Découverte** *(35 min)* | • Enseigne le geste technique : « Quand on abaisse le chiffre des dixièmes (ou qu'on rajoute un zéro après la virgule), on **place immédiatement la virgule au quotient** ».<br>• Fait poser 37 ÷ 5 = 7,4 (quotient exact).<br>• Fait poser 10 ÷ 3 = 3,333... (quotient infini).<br>• Découverte de la division par 10, 100, 1 000 : 345 ÷ 10 = 34,5 ; 345 ÷ 100 = 3,45. | • Posent les divisions sur leur cahier.<br>• Constatent la différence entre division exacte et division approchée.<br>• Conjecturent la règle : diviser par 10, 100, 1 000 revient à décaler la virgule vers la gauche. | **Découverte fondamentale 2 :**<br>• La **division décimale** permet d'obtenir un quotient à virgule.<br>• On place la virgule au quotient dès qu'on abaisse les dixièmes.<br>• Diviser par 10, 100, 1 000 déplace la virgule de 1, 2, 3 rangs vers la gauche. |
+| **1. Motivation / Situation de départ** *(15 min)* | • Propose le partage de $45\,000$ FCFA entre 4 frères équitablement sans rien laisser de côté.<br>• La division entière donne $11\,250$ FCFA, reste 0.<br>• Propose ensuite : partager 15 mètres de tissu entre 4 couturières. Quelle longueur de tissu reçoit chacune ? | • Posent 15 ÷ 4 : quotient = 3 m, il reste 3 mètres.<br>• Constatent qu'on peut couper les 3 mètres restants : 3 m = 30 dm !<br>• 30 ÷ 4 = 7 dm (reste 2 dm = 20 cm) ; 20 ÷ 4 = 5 cm.<br>• Trouvent 3,75 mètres ! | **Problématique 2 :**<br>Comment continuer une division après le reste entier ? Comment placer la virgule au quotient ? |
+| **2. Recherche & Découverte** *(35 min)* | • Enseigne le geste technique : « Quand on abaisse le chiffre des dixièmes (ou qu'on rajoute un zéro après la virgule), on **place immédiatement la virgule au quotient** ».<br>• Fait poser 37 ÷ 5 = 7,4 (quotient exact).<br>• Fait poser 10 ÷ 3 = 3,333... (quotient infini).<br>• Découverte de la division par 10, 100, $1\,000$ : 345 ÷ 10 = 34,5 ; 345 ÷ 100 = 3,45. | • Posent les divisions sur leur cahier.<br>• Constatent la différence entre division exacte et division approchée.<br>• Conjecturent la règle : diviser par 10, 100, $1\,000$ revient à décaler la virgule vers la gauche. | **Découverte fondamentale 2 :**<br>• La **division décimale** permet d'obtenir un quotient à virgule.<br>• On place la virgule au quotient dès qu'on abaisse les dixièmes.<br>• Diviser par 10, 100, $1\,000$ déplace la virgule de 1, 2, 3 rangs vers la gauche. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Formalise la règle de pose de la division décimale.<br>• Définit la valeur approchée par défaut et par excès au dixième (0,1) et au centième (0,01).<br>• Énonce la règle du calcul mental par 10, 100, 1 000. | • Copient les exemples types encadrés.<br>• Notent le tableau récapitulatif des valeurs approchées.<br>• S'entraînent au calcul mental rapide. | **Trace écrite Séance 2 :**<br>• Technique de la division décimale.<br>• Valeur exacte vs valeur approchée.<br>• Division mentale par 10, 100, 1 000. |
 | **4. Évaluation Formative 2** *(25 min)* | • Calculs flash :<br>  1. 52 ÷ 10 = 5,2 ; 480 ÷ 100 = 4,8.<br>  2. Poser 43,5 ÷ 3 = 14,5.<br>  3. Donner la valeur approchée au dixième de 20 ÷ 7. | • Répondent sur ardoise et cahier.<br>• Auto-correction guidée. | **Validation & Remédiation :**<br>Vérifier le placement précis de la virgule au quotient. |
 
@@ -188,7 +188,7 @@ Le quotient exact de 75 ÷ 4 est le nombre décimal **18,75**.
 
 ---
 
-### 3. Calcul Mental Rapide : Diviser par 10, 100, 1 000
+### 3. Calcul Mental Rapide : Diviser par 10, 100, $1\,000$
 
 Pour diviser un nombre par 10, 100 ou 1 000, **on déplace la virgule vers la gauche** d'autant de rangs qu'il y a de zéros :
 
@@ -197,13 +197,13 @@ Pour diviser un nombre par 10, 100 ou 1 000, **on déplace la virgule vers la ga
   - 37,5 ÷ 10 = **3,75**  
   - 4 ÷ 10 = **0,4**
 * **Diviser par 100 (2 zéros) :** on déplace la virgule de **2 rangs vers la gauche**.  
-  - 2 800 ÷ 100 = **28**  
+  - $2\,800$ ÷ 100 = **28**  
   - 142 ÷ 100 = **1,42**  
   - 8,5 ÷ 100 = **0,085**
-* **Diviser par 1 000 (3 zéros) :** on déplace la virgule de **3 rangs vers la gauche**.  
-  - 75 000 ÷ 1 000 = **75**  
-  - 3 450 ÷ 1 000 = **3,45**  
-  - 50 ÷ 1 000 = **0,05**
+* **Diviser par $1\,000$ (3 zéros) :** on déplace la virgule de **3 rangs vers la gauche**.  
+  - $75\,000$ ÷ $1\,000$ = **75**  
+  - $3\,450$ ÷ $1\,000$ = **3,45**  
+  - 50 ÷ $1\,000$ = **0,05**
 
 ---
 
@@ -255,10 +255,10 @@ Poser et effectuer les divisions euclidiennes suivantes (donner le quotient enti
 ### Exercice 1.3 : Calcul mental rapide (Séance 2 - 2 points)
 Calculer sans poser l'opération :
 * 850 ÷ 10 = ....................
-* 3 400 ÷ 100 = ....................
+* $3\,400$ ÷ 100 = ....................
 * 72,5 ÷ 10 = ....................
 * 145 ÷ 100 = ....................
-* 4 500 ÷ 1 000 = ....................
+* $4\,500$ ÷ $1\,000$ = ....................
 * 9 ÷ 10 = ....................
 
 ---
@@ -291,7 +291,7 @@ Elle souhaite les vendre par sachets de 6 avocats.
 
 *Contexte :*
 Pour la préparation des épreuves blanches du BEPC et du Baccalauréat au Lycée Joseph Ambouroue Avaro de Port-Gentil, l'intendance passe une commande groupée de papier reprographie :
-* La facture globale s'élève à un montant total de **345 000 FCFA**.
+* La facture globale s'élève à un montant total de **$345\,000$ FCFA**.
 * Ce montant correspond à l'achat de **15 cartons identiques** de papier.
 * Chaque carton contient exactement **5 rames de 500 feuilles**.
 
@@ -335,10 +335,10 @@ Pour la préparation des épreuves blanches du BEPC et du Baccalauréat au Lycé
   2. Il lui reste **1 avocat**.
 
 ### Corrigé Niveau 3 (Lycée de Port-Gentil) :
-1. Prix d'un carton : 345 000 ÷ 15 = **23 000 FCFA**.
-2. Prix d'une rame : 23 000 ÷ 5 = **4 600 FCFA**.
+1. Prix d'un carton : $345\,000$ ÷ 15 = **$23\,000$ FCFA**.
+2. Prix d'une rame : $23\,000$ ÷ 5 = **$4\,600$ FCFA**.
 3. Nombre total de rames = 15 × 5 = 75 rames.  
-   Nombre total de feuilles = 75 × 500 = **37 500 feuilles**.
+   Nombre total de feuilles = 75 × 500 = **$37\,500$ feuilles**.
 4. Répartition entre 28 classes :  
    75 ÷ 28 = 2 rames (reste 19 car 28 × 2 = 56 et 75 − 56 = 19).  
    * Chaque classe reçoit **2 rames entières**.  
@@ -377,7 +377,7 @@ Le résultat du calcul 456 ÷ 100 est :
 * A) 45,6
 * B) 0,456
 * C) 4,56
-* D) 4 560
+* D) $4\,560$
 * **Bonne réponse : C**
 * *Justification didactique :* On déplace la virgule de 2 rangs vers la gauche : 4,56.
 
@@ -399,7 +399,7 @@ Le quotient exact de 624 divisé par 6 est :
 * A) 14
 * B) 104
 * C) 140
-* D) 1 004
+* D) $1\,004$
 * **Bonne réponse : B**
 * *Justification didactique :* 6 ÷ 6 = 1. On abaisse 2 : 2 < 6, on met un 0 au quotient ! On abaisse 4 : 24 ÷ 6 = 4. Résultat : 104.
 
@@ -416,8 +416,8 @@ Si la division de 72 par 8 donne un reste égal à 0, cela signifie que :
 
 ---
 
-### Question 7 (Division par 1 000)
-Quel est le résultat de 78 ÷ 1 000 ?
+### Question 7 (Division par $1\,000$)
+Quel est le résultat de 78 ÷ $1\,000$ ?
 * A) 0,78
 * B) 0,078
 * C) 0,0078

@@ -211,15 +211,15 @@ La mairie de Franceville entreprend la réfection du plateau sportif du gymnase 
 1. **Partie A : Géométrie et Équerrage du tracé**  
    Le terrain officiel ABCD est un rectangle de longueur L = 28 m et de largeur l = 15 m.  
    a) Calculer le périmètre total des lignes extérieures à peindre en blanc.  
-   b) Pour s'assurer que le terrain forme un rectangle parfait, le chef de chantier mesure la diagonale [AC]. À l'aide d'un calcul approché, il sait que le carré de la diagonale vaut : AC² = 28² + 15² = 784 + 225 = 1 009, ce qui donne AC ≈ 31,76 m.  
+   b) Pour s'assurer que le terrain forme un rectangle parfait, le chef de chantier mesure la diagonale [AC]. À l'aide d'un calcul approché, il sait que le carré de la diagonale vaut : $AC^{2}$ = $28^{2}$ + $15^{2}$ = 784 + 225 = 1 009, ce qui donne AC ≈ 31,76 m.  
    Si la seconde diagonale [BD] mesurée au sol vaut exactement 31,76 m et que les côtés opposés sont égaux deux à deux, démontrer que le terrain est parfaitement rectangulaire.  
    c) Le point central O est le centre du terrain (intersection des diagonales). À quelle distance de chaque sommet A, B, C et D se situe le point O ?  
 
 2. **Partie B : Revêtement de sol et Budget (Arithmétique & Gestion)**  
    Le sol est recouvert d'un parquet vitrifié en bois d'okoumé traité.  
    a) Calculer l'aire totale de la surface de jeu en m².  
-   b) Le bois d'okoumé usiné coûte 18 500 FCFA le mètre carré posé. Calculer le coût total du revêtement de sol.  
-   c) Pour l'inauguration, la mairie fait poser une plinthe de protection tout autour du terrain. Un mètre linéaire de plinthe coûte 4 500 FCFA. Calculer la dépense pour les plinthes.  
+   b) Le bois d'okoumé usiné coûte $18\,500$ FCFA le mètre carré posé. Calculer le coût total du revêtement de sol.  
+   c) Pour l'inauguration, la mairie fait poser une plinthe de protection tout autour du terrain. Un mètre linéaire de plinthe coûte $4\,500$ FCFA. Calculer la dépense pour les plinthes.  
    d) Écrire le montant total des travaux du gymnase sous forme scientifique.  
 
 ---
@@ -238,7 +238,7 @@ La mairie de Franceville entreprend la réfection du plateau sportif du gymnase 
   a) P = 2 × (12 + 5) = 2 × 17 = **34 cm** ; Aire = 12 × 5 = **60 cm²**. (1 pt)  
   b) P = 2 × (8,5 + 4) = 2 × 12,5 = **25 m** ; Aire = 8,5 × 4 = **34 m²**. (1 pt)  
   c) Demi-périmètre = L + l = 220 m. Donc l = 220 - 150 = **70 m**.  
-     P = 2 × 220 = **440 m** ; Aire = 150 × 70 = **10 500 m²**. (1 pt)  
+     P = 2 × 220 = **440 m** ; Aire = 150 × 70 = **$10\,500$ m²**. (1 pt)  
 
 - **Exercice $1{,}3$ :**  
   Étapes de construction :  
@@ -264,7 +264,7 @@ La mairie de Franceville entreprend la réfection du plateau sportif du gymnase 
   2. On a L = l + 20 et L + l = 70.  
      Donc (l + 20) + l = 70, soit 2 × l = 70 - 20 = 50 m.  
      D'où l = 50 ÷ 2 = **25 m**, et L = 25 + 20 = **45 m**. (1,5 pt)  
-  3. Aire = L × l = 45 × 25 = **1 125 m²**. (1 pt)  
+  3. Aire = L × l = 45 × 25 = **$1\,125$ m²**. (1 pt)  
 
 ---
 
@@ -277,9 +277,9 @@ La mairie de Franceville entreprend la réfection du plateau sportif du gymnase 
 
 2. **Partie B : Revêtement et Budget**  
    a) Aire du terrain : A = 28 × 15 = **420 m²**. (1 pt)  
-   b) Coût du parquet : 420 × 18 500 = **7 770 000 FCFA**. (1,5 pt)  
-   c) Dépense pour les plinthes (périmètre de 86 m) : 86 × 4 500 = **387 000 FCFA**. (1 pt)  
-   d) Montant total : 7 770 000 + 387 000 = **8 157 000 FCFA**.  
+   b) Coût du parquet : 420 × $18\,500$ = **$7\,770\,000$ FCFA**. (1,5 pt)  
+   c) Dépense pour les plinthes (périmètre de 86 m) : 86 × $4\,500$ = **$387\,000$ FCFA**. (1 pt)  
+   d) Montant total : $7\,770\,000$ + $387\,000$ = **$8\,157\,000$ FCFA**.  
       En notation scientifique : **8,157 × 10⁶ FCFA**. (1,5 pt)  
 
 ---
@@ -375,7 +375,7 @@ Sur un chantier à Port-Gentil, un maçon mesure un quadrilatère dont les côt�
 - C) 6 m  
 - D) 12 m  
 > **Réponse : B**  
-> *Explication :* Dans le triangle rectangle de côtés 3 m et 4 m, la diagonale hypoténuse vérifie : 3² + 4² = 9 + 16 = 25 = 5². La diagonale doit mesurer exactement 5 mètres.
+> *Explication :* Dans le triangle rectangle de côtés 3 m et 4 m, la diagonale hypoténuse vérifie : $3^{2}$ + $4^{2}$ = 9 + 16 = 25 = $5^{2}$. La diagonale doit mesurer exactement 5 mètres.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

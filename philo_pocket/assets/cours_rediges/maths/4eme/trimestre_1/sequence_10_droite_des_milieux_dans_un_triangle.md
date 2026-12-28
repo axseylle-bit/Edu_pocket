@@ -171,7 +171,7 @@ Pour rigidifier la structure et supporter le faux-plafond, le charpentier pose d
 2. Une seconde poutre [RS] relie le milieu R de [AM] au milieu S de [AN].
    a) Démontrer que (RS) est parallèle à (MN), puis à (BC).
    b) Calculer la longueur exacte de la poutre [RS].
-3. Sachant que le mètre linéaire de poutre rabotée en Okoumé coûte 4 500 FCFA, calculer le coût total d'achat du bois pour ces deux poutres de renfort [MN] et [RS].
+3. Sachant que le mètre linéaire de poutre rabotée en Okoumé coûte $4\,500$ FCFA, calculer le coût total d'achat du bois pour ces deux poutres de renfort [MN] et [RS].
 
 ---
 
@@ -212,11 +212,11 @@ Pour rigidifier la structure et supporter le faux-plafond, le charpentier pose d
 
 ### Corrigé Niveau 3 (Charpente du Lycée de Mouila) (2,5 pts)
 1. a) Dans le triangle ABC, M est le milieu de [AB] et N est le milieu de [AC]. D'après le premier théorème des milieux, **(MN) est parallèle à (BC)** (la poutre est donc parfaitement horizontale). (0,5 pt)  
-   b) D'après le deuxième théorème des milieux : MN = $\dfrac{BC}{2}$ = 8,$\dfrac{4}{2}$ = **4,2 mètres**. (0,5 pt)
+   b) D'après le deuxième théorème des milieux : MN = $\dfrac{BC}{2}$ = $\dfrac{8{,}4}{2}$ = **4,2 mètres**. (0,5 pt)
 2. a) Dans le triangle AMN, R est milieu de [AM] et S est milieu de [AN], donc (RS) // (MN). Comme (MN) // (BC), alors par transitivité **(RS) // (BC)**. (0,5 pt)  
-   b) RS = $\dfrac{MN}{2}$ = 4,$\dfrac{2}{2}$ = **2,1 mètres**. (0,5 pt)
+   b) RS = $\dfrac{MN}{2}$ = $\dfrac{4{,}2}{2}$ = **2,1 mètres**. (0,5 pt)
 3. Longueur totale de bois = MN + RS = 4,2 m + 2,1 m = 6,3 mètres.  
-   Coût total = 6,3 × 4 500 = **28 350 FCFA**. (0,5 pt)
+   Coût total = 6,3 × $4\,500$ = **$28\,350$ FCFA**. (0,5 pt)
 
 ---
 
@@ -229,7 +229,7 @@ Pour rigidifier la structure et supporter le faux-plafond, le charpentier pose d
 
 ### Question 1
 Dans un triangle EFG, I est le milieu de [EF] et J est le milieu de [EG]. Quelle relation géométrique est vérifiée par les droites (IJ) et (FG) ?
-- A) (IJ) ⊥ (FG)
+- A) (IJ) $\perp$ (FG)
 - B) (IJ) // (FG)
 - C) (IJ) et (FG) sont sécantes en E
 - D) Aucune relation particulière

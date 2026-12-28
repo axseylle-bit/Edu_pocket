@@ -46,11 +46,11 @@ Pour calculer le PPCM de deux entiers naturels a et b :
 2. Le PPCM est le produit de **tous les facteurs premiers** (communs et non communs) figurant dans les décompositions, affectés chacun de son **plus grand exposant**.
 
 *Exemple didactique (le problème de Makokou) :*
-- 45 = 9 × 5 = 3² × 5.
-- 60 = 4 × 15 = 2² × 3 × 5.
+- 45 = 9 × 5 = $3^{2}$ × 5.
+- 60 = 4 × 15 = $2^{2}$ × 3 × 5.
 Facteurs présents : 2, 3 et 5.
 Plus grands exposants respectifs : 2 pour le facteur 2, 2 pour le facteur 3, 1 pour le facteur 5.
-**PPCM(45 ; 60) = 2² × 3² × 5 = 4 × 9 × 5 = 180**.
+**PPCM(45 ; 60) = $2^{2}$ × $3^{2}$ × 5 = 4 × 9 × 5 = 180**.
 Les deux véhicules se retrouveront donc après 180 minutes (soit 3 heures), c'est-à-dire à 9h00 du matin.
 
 #### 3. Relation fondamentale entre PGCD et PPCM
@@ -153,9 +153,9 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
 ## Solutions détaillées des Travaux Dirigés
 
 ### Solution 1.1
-1. 24 = 2³ × 3 et 36 = 2² × 3².
-2. PPCM(24 ; 36) = 2³ × 3² = 8 × 9 = **72**.
-3. PGCD(24 ; 36) = 2² × 3 = 12.
+1. 24 = $2^{3}$ × 3 et 36 = $2^{2}$ × $3^{2}$.
+2. PPCM(24 ; 36) = $2^{3}$ × $3^{2}$ = 8 × 9 = **72**.
+3. PGCD(24 ; 36) = $2^{2}$ × 3 = 12.
    PGCD × PPCM = 12 × 72 = 864.
    24 × 36 = 864. La relation est exacte.
 
@@ -164,8 +164,8 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
 2. Centre : c = (10 + 16) / 2 = $\dfrac{26}{2}$ = **13**.
 
 ### Solution 2.1
-1. 28 = 2² × 7 et 42 = 2 × 3 × 7.
-   PPCM(28 ; 42) = 2² × 3 × 7 = 4 × 3 × 7 = **84 dents**.
+1. 28 = $2^{2}$ × 7 et 42 = 2 × 3 × 7.
+   PPCM(28 ; 42) = $2^{2}$ × 3 × 7 = 4 × 3 × 7 = **84 dents**.
 2. Nombre de tours :
    Roue A : 84 ÷ 28 = **3 tours**.
    Roue B : 84 ÷ 42 = **2 tours**.
@@ -173,7 +173,7 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
 ### Solution 2.2
 1. Moyenne pondérée :
    M = (4×8 + 8×10 + 10×12 + 6×15 + 2×18) / 30
-   M = (32 + 80 + 120 + 90 + 36) / 30 = $\dfrac{358}{30}$ ≈ **11,$\dfrac{93}{20}$**.
+   M = (32 + 80 + 120 + 90 + 36) / 30 = $\dfrac{358}{30}$ ≈ **11,93 / 20**.
 2. Médiane :
    Effectif total N = 30. $\dfrac{N}{2}$ = 15.
    Effectifs cumulés :
@@ -194,7 +194,7 @@ Reprenons les données de la situation-problème des 80 nouveau-nés :
    - Total : Effectif = 80 | Somme ni × ci = 250,0.
 
 2. Masse moyenne :
-   Moyenne = 250,$\dfrac{0}{80}$ = **3,125 kg** (soit environ 3 kg et 125 g).
+   Moyenne = $\dfrac{250{,}0}{80}$ = **3,125 kg** (soit environ 3 kg et 125 g).
 
 3. Classe médiane :
    Effectif total N = 80. La moitié de l'effectif est $\dfrac{N}{2}$ = 40.
@@ -222,7 +222,7 @@ Quel est le PPCM des nombres 12 et 18 ?
 - C) 36  
 - D) 72  
 *Réponse correcte :* C  
-*Explication :* 12 = 2² × 3 et 18 = 2 × 3². PPCM = 2² × 3² = 4 × 9 = 36.
+*Explication :* 12 = $2^{2}$ × 3 et 18 = 2 × $3^{2}$. PPCM = $2^{2}$ × $3^{2}$ = 4 × 9 = 36.
 
 **Question 2 :**  
 Sachant que PGCD(a ; b) = 6 et a × b = 540, quelle est la valeur de PPCM(a ; b) ?  
@@ -258,7 +258,7 @@ Trois lampes clignotent respectivement toutes les 4 secondes, toutes les 6 secon
 - C) 24 secondes  
 - D) 48 secondes  
 *Réponse correcte :* C  
-*Explication :* On cherche PPCM(4 ; 6 ; 8). 4 = 2², 6 = 2 × 3, 8 = 2³. Le PPCM est 2³ × 3 = 8 × 3 = 24 secondes.
+*Explication :* On cherche PPCM(4 ; 6 ; 8). 4 = $2^{2}$, 6 = 2 × 3, 8 = $2^{3}$. Le PPCM est $2^{3}$ × 3 = 8 × 3 = 24 secondes.
 
 **Question 6 :**  
 Quelle est l'étendue de la série de données { 3 ; 7 ; 12 ; 15 ; 24 ; 31 } ?  

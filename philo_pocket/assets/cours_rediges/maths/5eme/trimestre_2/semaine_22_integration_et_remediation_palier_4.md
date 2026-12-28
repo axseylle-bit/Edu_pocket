@@ -78,8 +78,8 @@ Au terme du Palier 4 et du 2ème Trimestre de la classe de 5ème, l'élève doit
 20 - (5 - 8) = 20 - 5 + 8 = 15 + 8 = **23** (ou en calculant dans la parenthèse : 20 - (-3) = 20 + 3 = 23).
 
 #### Remédiation 2 : Confondre les formules sur les puissances de 10
-*Erreur d'élève :* 10⁴ × 10³ = 10¹² (l'élève a multiplié les exposants au lieu de les additionner).  
-*Correction guidée :* Quand on multiplie deux puissances de 10, on **additionne** les zéros (les exposants) : 10⁴ × 10³ = 10⁴⁺³ = **10⁸** (10 000 × 1 000 = 10 000 000 = 10⁷). Attention : 4 + 3 = 7, donc 10⁷ ! On ne multiplie les exposants que pour la puissance de puissance : (10⁴)³ = 10¹².
+*Erreur d'élève :* 10⁴ × $10^{3}$ = 10¹² (l'élève a multiplié les exposants au lieu de les additionner).  
+*Correction guidée :* Quand on multiplie deux puissances de 10, on **additionne** les zéros (les exposants) : 10⁴ × $10^{3}$ = 10⁴⁺³ = **10⁸** ($10\,000$ × $1\,000$ = $10\,000\,000$ = 10⁷). Attention : 4 + 3 = 7, donc 10⁷ ! On ne multiplie les exposants que pour la puissance de puissance : (10⁴)³ = 10¹².
 
 ---
 
@@ -130,7 +130,7 @@ Une barge navigue en suivant une trajectoire rectiligne matérialisée par une d
    b) Calculer le solde net de la semaine en regroupant les termes positifs et négatifs.  
 2. **Volumes de minerai et puissances de dix :**  
    Le port a exporté au cours du trimestre **2,4 × 10⁶ tonnes** de manganèse.  
-   Une tonne équivaut à 1 000 kg (soit 10³ kg).  
+   Une tonne équivaut à $1\,000$ kg (soit $10^{3}$ kg).  
    a) Exprimer la masse totale de minerai exporté en kilogrammes sous forme d'une puissance de 10, puis en écriture scientifique.  
    b) La valeur marchande moyenne d'une tonne de minerai est de **1,5 × 10⁵ FCFA**.  
    Calculer la valeur totale en FCFA du minerai exporté pendant le trimestre. Donner le résultat en écriture scientifique.  
@@ -149,9 +149,9 @@ Une barge navigue en suivant une trajectoire rectiligne matérialisée par une d
    A = 10⁶ × 10⁴  
    B = 10⁹ / 10⁵  
    C = (10⁴)³  
-   D = (10² × 10⁵) / 10³  
+   D = ($10^{2}$ × 10⁵) / $10^{3}$  
 2. Donner la notation scientifique de :  
-   E = 450 000 000  
+   E = $450\,000\,000$  
    F = 0,000 78 × 10⁹  
 
 ### Exercice 2 : Sommes algébriques
@@ -176,7 +176,7 @@ K = -14,5 + 8,2 - 5,5 + 11,8 - 3,0
 1. **Périmètre du rectangle :**  
    P = 2 × (L + l) = 2 × (140 + 60) = 2 × 200 = **400 mètres**. (1 pt)  
 2. **Aire de stockage :**  
-   Aire = L × l = 140 × 60 = **8 400 m²**. (1 pt)  
+   Aire = L × l = 140 × 60 = **$8\,400$ m²**. (1 pt)  
 3. **Propriétés des diagonales :**  
    a) ABCD étant un rectangle, ses diagonales ont la même longueur (AC = BD) et se coupent en leur milieu O.  
    Par conséquent : OA = OC = $\dfrac{AC}{2}$ et OB = OD = $\dfrac{BD}{2}$.  
@@ -203,9 +203,9 @@ K = -14,5 + 8,2 - 5,5 + 11,8 - 3,0
    b) Regroupement et calcul :  
    - Positifs : 62 + 38 = 100  
    - Négatifs : -17 - 15 = -32  
-   - Solde net : T = 100 - 32 = **+68 millions de FCFA** (soit 68 000 000 FCFA). (1,5 pt)  
+   - Solde net : T = 100 - 32 = **+68 millions de FCFA** (soit $68\,000\,000$ FCFA). (1,5 pt)  
 2. **Minerai de manganèse :**  
-   a) En kilogrammes : (2,4 × 10⁶) × 10³ = 2,4 × 10⁶⁺³ = **2,4 × 10⁹ kg**.  
+   a) En kilogrammes : (2,4 × 10⁶) × $10^{3}$ = 2,4 × 10⁶⁺³ = **2,4 × 10⁹ kg**.  
    Il s'agit déjà d'une écriture scientifique (car 1 ≤ 2,4 < 10). (2 pts)  
    b) Valeur totale :  
    V = (2,4 × 10⁶) × (1,5 × 10⁵) = (2,4 × 1,5) × (10⁶ × 10⁵)  
@@ -224,9 +224,9 @@ K = -14,5 + 8,2 - 5,5 + 11,8 - 3,0
 
 ### Question 1
 Que vaut le produit : 10⁷ × 10⁴ ?  
-- A) 10²⁸  
+- A) $10^{2}$⁸  
 - B) 10¹¹  
-- C) 10³  
+- C) $10^{3}$  
 - D) 20¹¹  
 > **Réponse : B**  
 > *Explication :* On additionne les exposants : 7 + 4 = 11, donc 10¹¹.
@@ -278,13 +278,13 @@ Deux droites coupées par une sécante forment des angles alternes-internes de 4
 ---
 
 ### Question 6
-Quelle est l'écriture scientifique du nombre 52 000 000 ?  
+Quelle est l'écriture scientifique du nombre $52\,000\,000$ ?  
 - A) 52 × 10⁶  
 - B) 5,2 × 10⁷  
 - C) 0,52 × 10⁸  
 - D) 5,2 × 10⁻⁷  
 > **Réponse : B**  
-> *Explication :* 52 000 000 = 5,2 × 10 000 000 = 5,2 × 10⁷ (avec un seul chiffre non nul avant la virgule).
+> *Explication :* $52\,000\,000$ = 5,2 × $10\,000\,000$ = 5,2 × 10⁷ (avec un seul chiffre non nul avant la virgule).
 
 ---
 
@@ -303,10 +303,10 @@ Combien vaut l'expression : -18 + 25 - 18 + 11 ?
 Quelle est l'aire d'un terrain rectangulaire de longueur 50 m et de largeur 20 m ?  
 - A) 140 m²  
 - B) 100 m²  
-- C) 1 000 m²  
+- C) $1\,000$ m²  
 - D) 70 m²  
 > **Réponse : C**  
-> *Explication :* Aire = Longueur × largeur = 50 m × 20 m = 1 000 m².
+> *Explication :* Aire = Longueur × largeur = 50 m × 20 m = $1\,000$ m².
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

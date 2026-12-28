@@ -172,7 +172,7 @@ Pour restaurer la façade d'un bâtiment officiel à **Mouila**, un mosaïste co
    c. La symétrie centrale et la translation conservent les longueurs. Donc $A_1B_1$ = AB = 6 cm et $A_2B_2$ = AB = 6 cm.
 
 ### Niveau 2
-1. X = ($\sqrt{3}$)² - 1² = 3 - 1 = 2. Comme 2 est un entier positif, X ∈ N.
+1. X = ($\sqrt{3}$)² - $1^{2}$ = 3 - 1 = 2. Comme 2 est un entier positif, X ∈ N.
 2. Y = $\dfrac{7}{25}$ = (7 × 4) / (25 × 4) = $\dfrac{28}{100}$ = $\dfrac{28}{10}$². Y s'écrit bien sous la forme $\dfrac{a}{10}$^n avec a = 28 et n = 2, donc Y ∈ D (Y = 0,28).
 3. $\dfrac{1}{7}$ = 0,142857142857... La division ne « s'arrête » jamais (reste jamais nul), le développement décimal est infini périodique (période $142\,857$). Donc $\dfrac{1}{7}$ n'est pas un décimal, c'est un rationnel non décimal ($\dfrac{1}{7}$ ∈ Q et $\dfrac{1}{7}$ ∉ D).
 4. 
@@ -247,7 +247,7 @@ B. -2
 C. 4  
 D. $\sqrt{7}$  
 *Réponse correcte :* B  
-*Explication :* Identité a² - b² : ($\sqrt{7}$)² - 3² = 7 - 9 = -2. C'est un entier relatif (Z).
+*Explication :* Identité $a^{2}$ - $b^{2}$ : ($\sqrt{7}$)² - $3^{2}$ = 7 - 9 = -2. C'est un entier relatif (Z).
 
 **Question 8 :** Comment s'appelle le nombre dont le carré vaut 2 ?  
 A. 1  

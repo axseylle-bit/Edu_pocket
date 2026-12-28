@@ -8,9 +8,9 @@
 | FICHE DE PRÉPARATION PÉDAGOGIQUE — MATHÉMATIQUES 6ème |
 | :--- |
 | **Discipline :** Mathématiques | **Niveau :** 6ème de l'Enseignement Secondaire Général | **Volume horaire :** 4 heures |
-| **Titre de la leçon :** Droites Perpendiculaires et Droites Parallèles : Tracés, Symboles (⊥, //) et Propriétés | **Organisation :** 4 séances de 50 min |
+| **Titre de la leçon :** Droites Perpendiculaires et Droites Parallèles : Tracés, Symboles ($\perp$, //) et Propriétés | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 5 | **Classe :** 6ème (Effectif : ...... élèves) |
-| **Objectif Terminal d'Intégration (OTI) :** Identifier, nommer, tracer à la règle et à l'équerre des droites perpendiculaires et parallèles, utiliser les symboles ⊥ et //, et appliquer les trois propriétés fondamentales de déduction pour justifier une position relative dans des situations concrètes de construction et d'aménagement. |
+| **Objectif Terminal d'Intégration (OTI) :** Identifier, nommer, tracer à la règle et à l'équerre des droites perpendiculaires et parallèles, utiliser les symboles $\perp$ et //, et appliquer les trois propriétés fondamentales de déduction pour justifier une position relative dans des situations concrètes de construction et d'aménagement. |
 | **Matériel didactique & supports :**<br>• Tableau mural, règle de tableau de 1 m, grande équerre de tableau à poignée.<br>• Matériel individuel élève : règle graduée, équerre d'écolier en plastique transparent, crayon bien taillé (HB), gomme.<br>• Supports visuels : photos de carrefours à angle droit de Libreville, rails de chemin de fer parallèles, encadrements de fenêtres de la classe. |
 
 ---
@@ -18,13 +18,13 @@
 ### DÉROULEMENT DIDACTIQUE PAR SÉANCE (NORME IPN GABON)
 
 #### 🟢 SÉANCE 1 (50 MIN) : LES DROITES PERPENDICULAIRES
-*Objectif spécifique :* Définir l'orthogonalité, utiliser le symbole ⊥, coder l'angle droit, et maîtriser le geste technique de tracé de la perpendiculaire passant par un point donné.
+*Objectif spécifique :* Définir l'orthogonalité, utiliser le symbole $\perp$, coder l'angle droit, et maîtriser le geste technique de tracé de la perpendiculaire passant par un point donné.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Fait observer le coin supérieur du tableau de la classe et le croisement de deux carrelages au sol.<br>• Demande : « Quel instrument du cartable permet de vérifier que ces deux lignes se croisent parfaitement droit sans pencher ? » | • Observent les coins droits.<br>• Répondent : « C'est l'équerre ! »<br>• Évoquent le terme d'**angle droit** appris à l'école primaire. | **Problématique 1 :**<br>Qu'est-ce que deux droites perpendiculaires ? Comment les tracer avec une précision absolue à la règle et à l'équerre ? |
-| **2. Recherche & Découverte** *(35 min)* | • Fait tracer une droite (d) sur une feuille.<br>• Fait plier la feuille de sorte que la droite se superpose exactement sur elle-même.<br>• Fait déplier et repasser le pli au crayon. Fait vérifier le coin avec l'équerre. | • Constatent que le pli coupe la droite en formant 4 angles droits identiques.<br>• Placant l'angle droit de leur équerre dans le creux des deux droites : l'ajustement est parfait.<br>• Découvrent le symbole ⊥. | **Découverte fondamentale :**<br>Deux droites sont **perpendiculaires** lorsqu'elles se coupent en formant un **angle droit** (90°).<br>On note : ($d_1$) ⊥ ($d_2$). |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement les droites perpendiculaires.<br>• Présente le symbole international ⊥ et le codage par un petit carré à l'intersection.<br>• Décompose la technique de tracé en 3 étapes :<br>  1. Poser un côté de l'angle droit de l'équerre sur la droite (d).<br>  2. Faire glisser l'équerre jusqu'au point A.<br>  3. Tracer le long de l'autre côté et prolonger à la règle. | • Notent le cours et dessinent le petit carré de codage.<br>• Pratiquent le geste de tracé en deux cas :<br>  - Cas 1 : le point A est sur la droite (A ∈ (d)).<br>  - Cas 2 : le point A est hors de la droite (A ∉ (d)). | **Trace écrite de la Séance 1 :**<br>• Définition : ($d_1$) ⊥ ($d_2$).<br>• Le codage de l'angle droit.<br>• Propriété : Par un point donné, il passe **une seule et unique droite perpendiculaire** à une droite donnée. |
+| **2. Recherche & Découverte** *(35 min)* | • Fait tracer une droite (d) sur une feuille.<br>• Fait plier la feuille de sorte que la droite se superpose exactement sur elle-même.<br>• Fait déplier et repasser le pli au crayon. Fait vérifier le coin avec l'équerre. | • Constatent que le pli coupe la droite en formant 4 angles droits identiques.<br>• Placant l'angle droit de leur équerre dans le creux des deux droites : l'ajustement est parfait.<br>• Découvrent le symbole $\perp$. | **Découverte fondamentale :**<br>Deux droites sont **perpendiculaires** lorsqu'elles se coupent en formant un **angle droit** (90°).<br>On note : ($d_1$) $\perp$ ($d_2$). |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement les droites perpendiculaires.<br>• Présente le symbole international $\perp$ et le codage par un petit carré à l'intersection.<br>• Décompose la technique de tracé en 3 étapes :<br>  1. Poser un côté de l'angle droit de l'équerre sur la droite (d).<br>  2. Faire glisser l'équerre jusqu'au point A.<br>  3. Tracer le long de l'autre côté et prolonger à la règle. | • Notent le cours et dessinent le petit carré de codage.<br>• Pratiquent le geste de tracé en deux cas :<br>  - Cas 1 : le point A est sur la droite (A ∈ (d)).<br>  - Cas 2 : le point A est hors de la droite (A ∉ (d)). | **Trace écrite de la Séance 1 :**<br>• Définition : ($d_1$) $\perp$ ($d_2$).<br>• Le codage de l'angle droit.<br>• Propriété : Par un point donné, il passe **une seule et unique droite perpendiculaire** à une droite donnée. |
 | **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise et feuille :<br>  « Trace une droite oblique (d) et place un point M en dehors. Trace la droite (d') perpendiculaire à (d) passant par M. Code l'angle droit. » | • Exécutent le tracé à l'équerre et à la règle.<br>• Vérifient mutuellement la précision avec l'équerre du voisin. | **Validation & Remédiation :**<br>Correction des tracés qui s'arrêtent à l'équerre sans être prolongés à la règle des deux côtés. |
 
 ---
@@ -36,8 +36,8 @@
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Montre les deux rails du Transgabonais ou les deux bords opposés d'une règle graduée.<br>• Demande : « Ces deux lignes peuvent-elles se croiser un jour si on les prolonge à l'infini ? Comment appelle-t-on de telles droites ? » | • Répondent : « Non, elles ne se toucheront jamais, sinon le train déraille ! »<br>• Donnent le mot : **droites parallèles**. | **Problématique 2 :**<br>Comment définir et tracer des droites parallèles ? Quelles propriétés permettent de prouver que deux droites sont parallèles ou perpendiculaires ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait tracer une droite (d).<br>• Fait tracer deux perpendiculaires distinctes ($d_1$) et ($d_2$) à cette même droite (d).<br>• Demande : « Que remarquez-vous pour ($d_1$) et ($d_2$) ? Peuvent-elles se couper ? » | • Tracent les deux perpendiculaires.<br>• Mesurent l'écartement entre ($d_1$) et ($d_2$) à plusieurs endroits : l'écart reste toujours exactement le même !<br>• Conjecturent que ($d_1$) et ($d_2$) sont parallèles. | **Découverte du Théorème 1 :**<br>Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont **parallèles entre elles** ! |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement les droites parallèles : notées ($d_1$) // ($d_2$).<br>• Enseigne la technique officielle du **glissement équerre + règle**.<br>• Énonce et démontre les **3 théorèmes fondamentaux** de géométrie de 6ème.<br>• Montre comment rédiger une démonstration en 3 temps : *Données → Propriété → Conclusion*. | • Notent les 3 théorèmes encadrés en rouge.<br>• Apprennent la technique du rail (règle fixe, équerre mobile).<br>• Rédigent leur premier raisonnement déductif complet. | **Trace écrite de la Séance 2 :**<br>• Définition : ($d_1$) // ($d_2$).<br>• **Théorème 1 :** Si ($d_1$) ⊥ (d) et ($d_2$) ⊥ (d), alors ($d_1$) // ($d_2$).<br>• **Théorème 2 :** Si ($d_1$) // ($d_2$) et ($d_3$) ⊥ ($d_1$), alors ($d_3$) ⊥ ($d_2$).<br>• **Théorème 3 :** Si ($d_1$) // ($d_2$) et ($d_2$) // ($d_3$), alors ($d_1$) // ($d_3$). |
-| **4. Évaluation Formative 2** *(25 min)* | • Exercice de déduction sur ardoise :<br>  « On sait que (AB) // (CD) et que (EF) ⊥ (AB). Que peut-on affirmer pour (EF) et (CD) ? Quelle propriété justifie ta réponse ? » | • Répondent : (EF) ⊥ (CD).<br>• Citent le Théorème 2. | **Validation & Remédiation :**<br>Apprentissage de la rédaction rigoureuse sans abréviation abusive. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement les droites parallèles : notées ($d_1$) // ($d_2$).<br>• Enseigne la technique officielle du **glissement équerre + règle**.<br>• Énonce et démontre les **3 théorèmes fondamentaux** de géométrie de 6ème.<br>• Montre comment rédiger une démonstration en 3 temps : *Données → Propriété → Conclusion*. | • Notent les 3 théorèmes encadrés en rouge.<br>• Apprennent la technique du rail (règle fixe, équerre mobile).<br>• Rédigent leur premier raisonnement déductif complet. | **Trace écrite de la Séance 2 :**<br>• Définition : ($d_1$) // ($d_2$).<br>• **Théorème 1 :** Si ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d), alors ($d_1$) // ($d_2$).<br>• **Théorème 2 :** Si ($d_1$) // ($d_2$) et ($d_3$) $\perp$ ($d_1$), alors ($d_3$) $\perp$ ($d_2$).<br>• **Théorème 3 :** Si ($d_1$) // ($d_2$) et ($d_2$) // ($d_3$), alors ($d_1$) // ($d_3$). |
+| **4. Évaluation Formative 2** *(25 min)* | • Exercice de déduction sur ardoise :<br>  « On sait que (AB) // (CD) et que (EF) $\perp$ (AB). Que peut-on affirmer pour (EF) et (CD) ? Quelle propriété justifie ta réponse ? » | • Répondent : (EF) $\perp$ (CD).<br>• Citent le Théorème 2. | **Validation & Remédiation :**<br>Apprentissage de la rédaction rigoureuse sans abréviation abusive. |
 
 ---
 
@@ -62,7 +62,7 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 * **Définition :**   Deux droites sont dites **perpendiculaires** lorsqu'elles sont sécantes et se coupent en formant un **angle droit** (un angle de 90°).
 
-* **Le Symbole Officiel : ⊥**   Pour écrire que la droite ($d_1$) est perpendiculaire à la droite ($d_2$), on utilise le symbole **⊥** (qui ressemble à une équerre inversée) :   ($d_1$) ⊥ ($d_2$)   ou   (AB) ⊥ (CD)
+* **Le Symbole Officiel : $\perp$**   Pour écrire que la droite ($d_1$) est perpendiculaire à la droite ($d_2$), on utilise le symbole **$\perp$** (qui ressemble à une équerre inversée) :   ($d_1$) $\perp$ ($d_2$)   ou   (AB) $\perp$ (CD)
 
 * **Le Codage Géométrique :**   Sur une figure, on marque l'angle droit en dessinant un **petit carré** au point de rencontre des deux droites.
 
@@ -124,14 +124,14 @@ Au collège, en géométrie, on ne se contente plus de dire *« je le vois sur m
 #### 🌟 THÉORÈME 1 : Deux perpendiculaires à une même droite
 > **Énoncé officiel :**   > Si deux droites sont perpendiculaires à une **même** troisième droite, alors elles sont **parallèles entre elles**.
 > 
-> **Schéma de déduction :**   > Si ($d_1$) ⊥ (d) et ($d_2$) ⊥ (d), alors **($d_1$) // ($d_2$)**.
+> **Schéma de déduction :**   > Si ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d), alors **($d_1$) // ($d_2$)**.
 
 ---
 
 #### 🌟 THÉORÈME 2 : Perpendiculaire et Parallèle
 > **Énoncé officiel :**   > Si deux droites sont parallèles, toute droite perpendiculaire à l'une est **obligatoirement perpendiculaire à l'autre**.
 > 
-> **Schéma de déduction :**   > Si ($d_1$) // ($d_2$) et ($d_3$) ⊥ ($d_1$), alors **($d_3$) ⊥ ($d_2$)**.
+> **Schéma de déduction :**   > Si ($d_1$) // ($d_2$) et ($d_3$) $\perp$ ($d_1$), alors **($d_3$) $\perp$ ($d_2$)**.
 
 ---
 
@@ -158,7 +158,7 @@ Au collège, en géométrie, on ne se contente plus de dire *« je le vois sur m
 ### NIVEAU 1 : EXERCICES D'AUTOMATISATION & TRACÉS (6 points)
 
 #### Exercice 1.1 : Vocabulaire et Symboles (3 points)
-1. Traduis les phrases suivantes à l'aide des symboles mathématiques (⊥ ou //) :   a. « La droite (AB) est perpendiculaire à la droite (CD) ».   b. « La droite ($d_1$) est parallèle à la droite ($d_2$) ».   c. « La droite (xy) coupe la droite (zt) en formant un angle droit ».
+1. Traduis les phrases suivantes à l'aide des symboles mathématiques ($\perp$ ou //) :   a. « La droite (AB) est perpendiculaire à la droite (CD) ».   b. « La droite ($d_1$) est parallèle à la droite ($d_2$) ».   c. « La droite (xy) coupe la droite (zt) en formant un angle droit ».
 2. Réponds par **VRAI** ou **FAUX** :   a. Deux droites perpendiculaires sont toujours sécantes.   b. Deux droites parallèles se coupent très loin au bout de la feuille.   c. Par un point donné, on peut faire passer plusieurs droites perpendiculaires à une même droite.   d. Si deux droites ne se coupent pas, elles sont parallèles.
 
 #### Exercice 1.2 : Tracés Directs (3 points)
@@ -173,12 +173,12 @@ Sur une feuille blanche ou à grands carreaux :
 #### Exercice 2.1 : Application du Théorème 1 (3,5 points)
 On considère la figure suivante :
 - Trois droites (d), ($d_1$) et ($d_2$).
-- On donne : ($d_1$) ⊥ (d) et ($d_2$) ⊥ (d).
+- On donne : ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d).
 1. Fais un schéma soigné représentant cette situation en codant les angles droits.
 2. Démontre rigoureusement que les droites ($d_1$) et ($d_2$) sont parallèles en utilisant la méthode en 3 étapes (*« On sait que... Or... Donc... »*).
 
 #### Exercice 2.2 : Application du Théorème 2 (3,5 points)
-Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes et parallèles : (r_1) // (r_2).   Un câble de signalisation (C) traverse la première voie (r_1) à angle droit : (C) ⊥ (r_1).
+Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes et parallèles : (r_1) // (r_2).   Un câble de signalisation (C) traverse la première voie (r_1) à angle droit : (C) $\perp$ (r_1).
 1. Quelle est la position du câble (C) par rapport à la deuxième voie (r_2) ?
 2. Rédige la démonstration complète pour justifier ta réponse.
 
@@ -191,8 +191,8 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 > **Le plan des géomètres indique les axes suivants :**
 > - L'Allée Principale est modélisée par une droite ($d_1$).
 > - L'Allée des Arbres est modélisée par une droite ($d_2$).
-> - Une rigole d'évacuation des eaux de pluie (R_1) a été creusée perpendiculairement à l'Allée Principale : (R_1) ⊥ ($d_1$).
-> - Une seconde rigole (R_2) a été creusée perpendiculairement à l'Allée des Arbres : (R_2) ⊥ ($d_2$).
+> - Une rigole d'évacuation des eaux de pluie (R_1) a été creusée perpendiculairement à l'Allée Principale : (R_1) $\perp$ ($d_1$).
+> - Une seconde rigole (R_2) a été creusée perpendiculairement à l'Allée des Arbres : (R_2) $\perp$ ($d_2$).
 > - Les techniciens municipaux ont vérifié que les deux allées ($d_1$) et ($d_2$) sont parfaitement parallèles : ($d_1$) // ($d_2$).
 > 
 > **Tâches demandées :**
@@ -206,7 +206,7 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 # IV. BANQUE DE QUIZ & QCM (8 QUESTIONS CLÉS PHILOPOCKET)
 
 ### Question 1
-**Énoncé :** Quel symbole mathématique signifie « est perpendiculaire à » ?   - **A)** //   - **B)** ⊥   - **C)** ∈   - **D)** =   * **Bonne réponse :** B   * **Explication :** Le symbole ⊥ indique que deux droites se coupent à angle droit.
+**Énoncé :** Quel symbole mathématique signifie « est perpendiculaire à » ?   - **A)** //   - **B)** $\perp$   - **C)** ∈   - **D)** =   * **Bonne réponse :** B   * **Explication :** Le symbole $\perp$ indique que deux droites se coupent à angle droit.
 
 ---
 
@@ -226,7 +226,7 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 ---
 
 ### Question 5
-**Énoncé :** Si ($d_1$) // ($d_2$) et que ($d_3$) ⊥ ($d_1$), que peut-on affirmer pour ($d_3$) et ($d_2$) ?   - **A)** ($d_3$) // ($d_2$)   - **B)** ($d_3$) ⊥ ($d_2$)   - **C)** On ne peut rien savoir   - **D)** ($d_3$) passe par le milieu   * **Bonne réponse :** B   * **Explication :** C'est le Théorème 2 : si deux droites sont parallèles, toute perpendiculaire à l'une est perpendiculaire à l'autre.
+**Énoncé :** Si ($d_1$) // ($d_2$) et que ($d_3$) $\perp$ ($d_1$), que peut-on affirmer pour ($d_3$) et ($d_2$) ?   - **A)** ($d_3$) // ($d_2$)   - **B)** ($d_3$) $\perp$ ($d_2$)   - **C)** On ne peut rien savoir   - **D)** ($d_3$) passe par le milieu   * **Bonne réponse :** B   * **Explication :** C'est le Théorème 2 : si deux droites sont parallèles, toute perpendiculaire à l'une est perpendiculaire à l'autre.
 
 ---
 
@@ -236,7 +236,7 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 ---
 
 ### Question 7
-**Énoncé :** Si ($d_1$) // (d) et que ($d_2$) // (d), alors :   - **A)** ($d_1$) ⊥ ($d_2$)   - **B)** ($d_1$) // ($d_2$)   - **C)** ($d_1$) coupe ($d_2$)   - **D)** Elles forment un triangle   * **Bonne réponse :** B   * **Explication :** C'est le Théorème 3 : deux droites parallèles à une même troisième sont parallèles entre elles.
+**Énoncé :** Si ($d_1$) // (d) et que ($d_2$) // (d), alors :   - **A)** ($d_1$) $\perp$ ($d_2$)   - **B)** ($d_1$) // ($d_2$)   - **C)** ($d_1$) coupe ($d_2$)   - **D)** Elles forment un triangle   * **Bonne réponse :** B   * **Explication :** C'est le Théorème 3 : deux droites parallèles à une même troisième sont parallèles entre elles.
 
 ---
 
@@ -250,7 +250,7 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 ---
 
 ### Corrigé Exercice 1.1 (Symboles et Vrai / Faux)
-1. Écritures mathématiques :   a. **(AB) ⊥ (CD)**   b. **($d_1$) // ($d_2$)**   c. **(xy) ⊥ (zt)**
+1. Écritures mathématiques :   a. **(AB) $\perp$ (CD)**   b. **($d_1$) // ($d_2$)**   c. **(xy) $\perp$ (zt)**
 2. Vrai / Faux :   a. **VRAI.** Deux droites perpendiculaires se coupent obligatoirement (en formant un angle droit).   b. **FAUX.** Des droites parallèles ne se coupent jamais, quelle que soit leur longueur.   c. **FAUX.** Il n'y en a qu'**une seule et unique**.   d. **VRAI.** Dans le plan, deux droites sans point commun sont parallèles.
 
 ### Corrigé Exercice 1.2 (Tracés et Déduction)
@@ -260,11 +260,11 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 
 ### Corrigé Exercice 2.1 (Démonstration du Théorème 1)
 1. *(Schéma soigné avec codage de deux angles droits sur la droite (d))*.
-2. **Démonstration rédigée :**   - **On sait que :** ($d_1$) ⊥ (d) et ($d_2$) ⊥ (d).   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.   - **Donc :** **($d_1$) // ($d_2$)**.
+2. **Démonstration rédigée :**   - **On sait que :** ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d).   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.   - **Donc :** **($d_1$) // ($d_2$)**.
 
 ### Corrigé Exercice 2.2 (Démonstration du Théorème 2)
-1. Le câble (C) est **perpendiculaire** à la deuxième voie (r_2) : (C) ⊥ (r_2).
-2. **Démonstration rédigée :**   - **On sait que :** (r_1) // (r_2) et (C) ⊥ (r_1).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre.   - **Donc :** **(C) ⊥ (r_2)**.
+1. Le câble (C) est **perpendiculaire** à la deuxième voie (r_2) : (C) $\perp$ (r_2).
+2. **Démonstration rédigée :**   - **On sait que :** (r_1) // (r_2) et (C) $\perp$ (r_1).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre.   - **Donc :** **(C) $\perp$ (r_2)**.
 
 ---
 
@@ -272,8 +272,8 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 
 #### Solution détaillée :
 1. *(Figure soignée à la règle et à l'équerre avec codage des angles droits en R_1 et R_2)*.
-2. **Perpendicularité de (R_1) et ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (R_1) ⊥ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(R_1) ⊥ ($d_2$)**.
-3. **Parallélisme des deux rigoles (R_1) et (R_2) :**   - **On sait que :** (R_1) ⊥ ($d_2$) *(d'après la question 2)* et (R_2) ⊥ ($d_2$) *(d'après l'énoncé)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(R_1) // (R_2)**.
+2. **Perpendicularité de (R_1) et ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (R_1) $\perp$ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(R_1) $\perp$ ($d_2$)**.
+3. **Parallélisme des deux rigoles (R_1) et (R_2) :**   - **On sait que :** (R_1) $\perp$ ($d_2$) *(d'après la question 2)* et (R_2) $\perp$ ($d_2$) *(d'après l'énoncé)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(R_1) // (R_2)**.
 4. **Affirmation de l'entrepreneur :**   L'entrepreneur a **totalement raison**.   *Justification :* Deux droites parallèles conservent un écartement (une distance) strictement constant en tout point. La largeur entre les rigoles reste donc rigoureusement la même sur toute la longueur du chantier.
 
 ---
@@ -282,11 +282,11 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 
 | Critères d'Évaluation | Indicateurs Précis Observables | Barème Attribué |
 | :--- | :--- | :---: |
-| **C1 : Pertinence** | • Choix des bons théorèmes de déduction (Théorème 2 puis Théorème 1).<br>• Identification correcte des positions relatives (\⊥ et \//).<br>• Compréhension intégrale du plan du Lycée Léon Mba. | **2,0 pts** |
+| **C1 : Pertinence** | • Choix des bons théorèmes de déduction (Théorème 2 puis Théorème 1).<br>• Identification correcte des positions relatives ($\perp$ et //).<br>• Compréhension intégrale du plan du Lycée Léon Mba. | **2,0 pts** |
 | **C2 : Utilisation des outils géométriques** | • Énoncé exact des théorèmes en toutes lettres sans invention.<br>• Respect strict de la structure en 3 étapes (*On sait que / Or / Donc*).<br>• Tracé géométrique soigné avec codage des angles droits. | **2,5 pts** |
-| **C3 : Cohérence du raisonnement** | • Enchaînement déductif sans rupture (réutilisation du résultat de la Q2 dans la Q3).<br>• Conclusion nette et affirmative sur les propos de l'entrepreneur.<br>• Respect des symboles mathématiques formels (⊥, //). | **1,5 pt** |
+| **C3 : Cohérence du raisonnement** | • Enchaînement déductif sans rupture (réutilisation du résultat de la Q2 dans la Q3).<br>• Conclusion nette et affirmative sur les propos de l'entrepreneur.<br>• Respect des symboles mathématiques formels ($\perp$, //). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Propreté du tracé, clarté exemplaire de la rédaction des preuves, mise en valeur des théorèmes. | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
 
 ---
 

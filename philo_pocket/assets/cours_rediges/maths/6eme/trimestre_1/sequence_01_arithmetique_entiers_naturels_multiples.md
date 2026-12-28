@@ -11,7 +11,7 @@
 | **Titre de la leçon :** Les Nombres Entiers Naturels : Écriture, Comparaison et Multiples | **Organisation :** 4 séances de 50 min |
 | **Palier :** Palier 1 / Semaine 1 | **Classe :** 6ème (Effectif : ...... élèves) |
 | **Objectif Terminal d'Intégration (OTI) :** Identifier, écrire en chiffres et en lettres, ranger les nombres entiers naturels par classe de numération et déterminer les multiples d'un entier naturel pour résoudre des situations de comptage, de groupement et de transaction financière (FCFA) de la vie courante. |
-| **Matériel didactique & supports :**<br>• Tableau mural, ardoises individuelles, craies de couleur.<br>• Tableau de numération mural grand format (unités simples, mille, millions, milliards).<br>• Billets et pièces de monnaie factices en Francs CFA (500, 1 000, 2 000, 5 000, 10 000 FCFA).<br>• Objets concrets de manipulation : jetons, capsules, bâtonnets de groupement. |
+| **Matériel didactique & supports :**<br>• Tableau mural, ardoises individuelles, craies de couleur.<br>• Tableau de numération mural grand format (unités simples, mille, millions, milliards).<br>• Billets et pièces de monnaie factices en Francs CFA (500, 1 000, 2 000, 5 000, $10\,000$ FCFA).<br>• Objets concrets de manipulation : jetons, capsules, bâtonnets de groupement. |
 
 ---
 
@@ -22,10 +22,10 @@
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
-| **1. Motivation / Situation de départ** *(15 min)* | • Écrit au tableau : *« Au marché de Mont-Bouët à Libreville, une commerçante fait un versement de 450 750 FCFA à la banque. »*<br>• Demande : « Comment lire cette somme sans se tromper ? Comment l'écrire en lettres sur le bordereau de banque ? » | • Observent le montant sur leur ardoise.<br>• Tentent de lire par tranches de chiffres.<br>• Émettent des remarques sur l'importance de ne pas confondre les centaines et les milliers. | **Problématique 1 :**<br>Comment bien lire, écrire et décomposer les grands nombres entiers de notre vie quotidienne ? |
-| **2. Recherche & Découverte** *(35 min)* | • Présente le tableau de numération par tranches de 3 colonnes.<br>• Fait placer les nombres 450 750 et 12 000 080.<br>• Fait observer l'espace obligatoire entre chaque famille de trois chiffres. | • Viennent placer les chiffres de droite à gauche dans les colonnes.<br>• Découvrent les tranches : unités simples, mille, millions.<br>• Comptent le nombre de chiffres de chaque nombre. | **Règle découverte :**<br>Dans un nombre, chaque chiffre a une valeur selon sa position (unités, dizaines, centaines). On sépare les tranches par un espace. |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Définit l'ensemble IN = {0 ; 1 ; 2 ; 3 ; ...}.<br>• Explique la distinction capitale entre **chiffre** et **nombre**.<br>• Présente la décomposition d'un nombre par paquets de 10, 100, 1 000.<br>• Donne les règles d'orthographe (accords de *vingt* et *cent*, invariabilité de *mille*).<br>• Explique la règle de comparaison (<, >). | • Notent la synthèse dans le cahier de cours.<br>• S'entraînent à écrire en lettres *quatre-vingts* et *quatre-vingt-cinq*.<br>• Pratiquent la décomposition sur ardoise. | **Trace écrite de la Séance 1 :**<br>• Tableau de numération.<br>• Décomposition : 450 750 = (4 × 100 000) + (5 × 10 000) + (7 × 100) + (5 × 10).<br>• Rangement : 9 850 < 12 400. |
-| **4. Évaluation Formative 1** *(25 min)* | • Dictée flash de nombres sur ardoise : 80 400 ; 3 005 020.<br>• Ranger dans l'ordre croissant trois montants en FCFA. | • Écrivent immédiatement sur ardoise et lèvent au signal.<br>• Auto-correction guidée au tableau. | **Validation & Remédiation :**<br>Correction des zéros oubliés et des traits d'union. |
+| **1. Motivation / Situation de départ** *(15 min)* | • Écrit au tableau : *« Au marché de Mont-Bouët à Libreville, une commerçante fait un versement de $450\,750$ FCFA à la banque. »*<br>• Demande : « Comment lire cette somme sans se tromper ? Comment l'écrire en lettres sur le bordereau de banque ? » | • Observent le montant sur leur ardoise.<br>• Tentent de lire par tranches de chiffres.<br>• Émettent des remarques sur l'importance de ne pas confondre les centaines et les milliers. | **Problématique 1 :**<br>Comment bien lire, écrire et décomposer les grands nombres entiers de notre vie quotidienne ? |
+| **2. Recherche & Découverte** *(35 min)* | • Présente le tableau de numération par tranches de 3 colonnes.<br>• Fait placer les nombres $450\,750$ et $12\,000$ 080.<br>• Fait observer l'espace obligatoire entre chaque famille de trois chiffres. | • Viennent placer les chiffres de droite à gauche dans les colonnes.<br>• Découvrent les tranches : unités simples, mille, millions.<br>• Comptent le nombre de chiffres de chaque nombre. | **Règle découverte :**<br>Dans un nombre, chaque chiffre a une valeur selon sa position (unités, dizaines, centaines). On sépare les tranches par un espace. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Définit l'ensemble IN = {0 ; 1 ; 2 ; 3 ; ...}.<br>• Explique la distinction capitale entre **chiffre** et **nombre**.<br>• Présente la décomposition d'un nombre par paquets de 10, 100, 1 000.<br>• Donne les règles d'orthographe (accords de *vingt* et *cent*, invariabilité de *mille*).<br>• Explique la règle de comparaison (<, >). | • Notent la synthèse dans le cahier de cours.<br>• S'entraînent à écrire en lettres *quatre-vingts* et *quatre-vingt-cinq*.<br>• Pratiquent la décomposition sur ardoise. | **Trace écrite de la Séance 1 :**<br>• Tableau de numération.<br>• Décomposition : $450\,750$ = (4 × $100\,000$) + (5 × $10\,000$) + (7 × 100) + (5 × 10).<br>• Rangement : $9\,850$ < 12 400. |
+| **4. Évaluation Formative 1** *(25 min)* | • Dictée flash de nombres sur ardoise : $80\,400$ ; $3\,005$ 020.<br>• Ranger dans l'ordre croissant trois montants en FCFA. | • Écrivent immédiatement sur ardoise et lèvent au signal.<br>• Auto-correction guidée au tableau. | **Validation & Remédiation :**<br>Correction des zéros oubliés et des traits d'union. |
 
 ---
 
@@ -60,10 +60,10 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 
 ### 1. Qu'est-ce qu'un Nombre Entier Naturel ?
 Un **nombre entier naturel** est un nombre qui sert à compter des objets, des animaux ou des personnes entières, sans virgule ni morceau :
-* 0 élève, 1 mangue, 15 cahiers, 250 pirogues, 450 000 Francs CFA sont des entiers naturels.
+* 0 élève, 1 mangue, 15 cahiers, 250 pirogues, $450\,000$ Francs CFA sont des entiers naturels.
 * Les nombres à virgule (2,5) ou négatifs ne sont **pas** des entiers naturels.
 * L'ensemble de tous les entiers naturels s'appelle IN. On peut l'écrire entre accolades :
-IN = {0 ; 1 ; 2 ; 3 ; 4 ; 5 ; ... ; 100 ; ... ; 1 000 ; ...}
+IN = {0 ; 1 ; 2 ; 3 ; 4 ; 5 ; ... ; 100 ; ... ; $1\,000$ ; ...}
 
 > [!NOTE]
 > **Le plus petit entier naturel est zéro (0).** Il n'y a pas de plus grand entier naturel car on peut toujours ajouter 1 au nombre précédent ! Deux nombres qui se suivent (comme 19 et 20) sont appelés des **entiers consécutifs**.
@@ -88,16 +88,16 @@ Pour lire facilement les grands nombres, on regroupe les chiffres par **tranches
 | | | 4 | 5 | 0 | 7 | 5 | 0 |
 | | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
 
-* Dans le nombre **450 750 FCFA** :   * Le chiffre des unités simples est 0.   * Le chiffre des dizaines simples est 5.   * Le chiffre des centaines simples est 7.   * Le chiffre des dizaines de mille est 5.   * Le chiffre des centaines de mille est 4.   * Mais attention : le **nombre de centaines** est 4 507 (c'est le nombre total de paquets de 100 contenus dans la somme).
+* Dans le nombre **$450\,750$ FCFA** :   * Le chiffre des unités simples est 0.   * Le chiffre des dizaines simples est 5.   * Le chiffre des centaines simples est 7.   * Le chiffre des dizaines de mille est 5.   * Le chiffre des centaines de mille est 4.   * Mais attention : le **nombre de centaines** est $4\,507$ (c'est le nombre total de paquets de 100 contenus dans la somme).
 
 > [!IMPORTANT]
-> **Règle d'or de l'IPN pour l'écriture des nombres :**   > Pour écrire un nombre de plus de trois chiffres, on ne met ni point, ni virgule, mais **un espace bien visible** entre chaque groupe de 3 chiffres.   > *On écrit :* **450 750** (et jamais $450{,}750$ ni 450,750).
+> **Règle d'or de l'IPN pour l'écriture des nombres :**   > Pour écrire un nombre de plus de trois chiffres, on ne met ni point, ni virgule, mais **un espace bien visible** entre chaque groupe de 3 chiffres.   > *On écrit :* **$450\,750$** (et jamais $450{,}750$ ni 450,750).
 
 ---
 
 ### 3. La Décomposition d'un Nombre (par paquets de 10, 100, 1 000...)
 Tout nombre entier peut être décomposé en montrant la valeur exacte de chacun de ses chiffres :
-450 750 = (4 × 100 000) + (5 × 10 000) + (7 × 100) + (5 × 10)
+$450\,750$ = (4 × $100\,000$) + (5 × $10\,000$) + (7 × 100) + (5 × 10)
 
 ---
 
@@ -117,8 +117,8 @@ Au Gabon, sur un chèque ou un reçu officiel, il faut savoir écrire les nombre
 > Beaucoup d'élèves hésitent entre < (plus petit) et > (plus grand).   > Imagine que le signe est la **bouche ouverte d'un crocodile très gourmand de l'Ogooué** :   > Le crocodile ouvre toujours sa grande gueule vers le **plus gros repas** !   > - 12 < 25 : la gueule s'ouvre vers 25 (car 25 est plus grand que 12).   > - 80 > 40 : la gueule s'ouvre vers 80 (car 80 est plus grand que 40).
 
 #### Méthode simple en 2 étapes pour comparer deux nombres :
-* **Étape 1 :** On compte le nombre de chiffres. Le nombre qui a le plus de chiffres est toujours le plus grand !   *Exemple :* 12 400 (5 chiffres) est plus grand que 9 850 (4 chiffres) ⇒ 12 400 > 9 850.
-* **Étape 2 :** S'ils ont le même nombre de chiffres, on les regarde de gauche à droite jusqu'au premier chiffre différent.   *Exemple :* Entre 75 840 et 75 690, les deux premiers chiffres sont les mêmes (7 et 5). Mais 8 > 6, donc 75 840 > 75 690.
+* **Étape 1 :** On compte le nombre de chiffres. Le nombre qui a le plus de chiffres est toujours le plus grand !   *Exemple :* $12\,400$ (5 chiffres) est plus grand que $9\,850$ (4 chiffres) ⇒ $12\,400$ > 9 850.
+* **Étape 2 :** S'ils ont le même nombre de chiffres, on les regarde de gauche à droite jusqu'au premier chiffre différent.   *Exemple :* Entre $75\,840$ et 75 690, les deux premiers chiffres sont les mêmes (7 et 5). Mais 8 > 6, donc $75\,840$ > 75 690.
 * **Ranger en ordre croissant :** Du plus petit au plus grand (en utilisant <).
 * **Ranger en ordre décroissant :** Du plus grand au plus petit (en utilisant >).
 
@@ -196,7 +196,7 @@ Ce sont les **multiples communs** de 3 et 4.   Le tout premier multiple commun q
 
 #### Exercice 1.1 : Lecture et Écriture (3 points)
 1. Écris en chiffres les nombres suivants en séparant bien les tranches de 3 chiffres par un espace :   a. Quarante-cinq mille huit cent vingt.   b. Trois millions deux cent quatre mille sept cents.   c. Sept cent quatre-vingts millions quinze.
-2. Écris en toutes lettres les nombres suivants :   a. 80 400   b. 12 000 080   c. 300 000
+2. Écris en toutes lettres les nombres suivants :   a. $80\,400$   b. $12\,000\,080$   c. $300\,000$
 
 #### Exercice 1.2 : Les Multiples Éléments (3 points)
 1. Parmi la liste suivante, recopie seulement les nombres qui sont des multiples de 8 :   16   ;   25   ;   32   ;   40   ;   54   ;   64   ;   70   ;   80
@@ -208,7 +208,7 @@ Ce sont les **multiples communs** de 3 et 4.   Le tout premier multiple commun q
 ### NIVEAU 2 : EXERCICES DE DÉMONSTRATION & RAISONNEMENT (7 points)
 
 #### Exercice 2.1 : Décomposition et Valeur de Position (3,5 points)
-On donne le nombre N = 4 825 306.
+On donne le nombre N = $4\,825$ 306.
 1. Donne le chiffre des dizaines de mille de N.
 2. Donne le nombre total de centaines contenues dans N.
 3. Écris la décomposition d'un nombre de N sous la forme d'une somme de produits.
@@ -226,16 +226,16 @@ On considère deux entiers naturels A = 24 et B = 36.
 ### NIVEAU 3 : PROBLÈME DE SYNTHÈSE & MODÉLISATION CONTEXTUALISÉE (7 points)
 
 #### Situation-Problème : La Coopérative Agricole de Mouila
-> **Contexte gabonais :**   > Une coopérative agricole basée à Mouila (province de la Ngounié) prépare un convoi de sacs de cacao destinés à l'exportation vers le port d'Owendo à Libreville.   > La coopérative dispose cette semaine de **1 440 sacs de cacao**.
+> **Contexte gabonais :**   > Une coopérative agricole basée à Mouila (province de la Ngounié) prépare un convoi de sacs de cacao destinés à l'exportation vers le port d'Owendo à Libreville.   > La coopérative dispose cette semaine de **$1\,440$ sacs de cacao**.
 > 
 > **Contraintes logistiques du transporteur :**
 > - Les sacs doivent d'abord être regroupés sur des palettes de **24 sacs**.
 > - Les camions de transport ne peuvent charger que des cargaisons de **120 sacs** exactement (un camion incomplet n'a pas le droit de partir).
-> - Le coût du transport par camion plein entre Mouila et Owendo s'élève à **350 000 FCFA**.
+> - Le coût du transport par camion plein entre Mouila et Owendo s'élève à **$350\,000$ FCFA**.
 > 
 > **Tâches à accomplir :**
-> 1. Démontre que le nombre total de sacs (1 440) est bien un multiple de la contenance d'une palette (24 sacs). Combien de palettes complètes cela représente-t-il ?
-> 2. Démontre que 1 440 est un multiple de la contenance d'un camion (120 sacs). Combien de camions complets seront nécessaires pour acheminer toute la récolte ?
+> 1. Démontre que le nombre total de sacs ($1\,440$) est bien un multiple de la contenance d'une palette (24 sacs). Combien de palettes complètes cela représente-t-il ?
+> 2. Démontre que $1\,440$ est un multiple de la contenance d'un camion (120 sacs). Combien de camions complets seront nécessaires pour acheminer toute la récolte ?
 > 3. Calcule le montant total des frais de transport en FCFA. Écris ce montant en chiffres et en toutes lettres sur le bon de commande.
 
 ---
@@ -278,7 +278,7 @@ On considère deux entiers naturels A = 24 et B = 36.
 ---
 
 ### Question 8
-**Énoncé :** Combien y a-t-il de dizaines entières dans le nombre 3 452 ?   - **A)** 5   - **B)** 52   - **C)** 345   - **D)** 34   * **Bonne réponse :** C   * **Explication :** Le chiffre des dizaines est 5, mais le *nombre de dizaines* contenues dans 3 452 est 345 (345 × 10 = 3 450).
+**Énoncé :** Combien y a-t-il de dizaines entières dans le nombre $3\,452$ ?   - **A)** 5   - **B)** 52   - **C)** 345   - **D)** 34   * **Bonne réponse :** C   * **Explication :** Le chiffre des dizaines est 5, mais le *nombre de dizaines* contenues dans $3\,452$ est 345 (345 × 10 = $3\,450$).
 
 ---
 
@@ -287,8 +287,8 @@ On considère deux entiers naturels A = 24 et B = 36.
 ---
 
 ### Corrigé Exercice 1.1 (Automatisation)
-1. Écriture en chiffres :   a. 45 820   b. 3 204 700   c. 780 000 015
-2. Écriture en lettres :   a. 80 400 : Quatre-vingt-mille quatre-cents.   b. 12 000 080 : Douze millions quatre-vingts.   c. 300 000 : Trois cent mille.
+1. Écriture en chiffres :   a. $45\,820$   b. $3\,204\,700$   c. $780\,000\,015$
+2. Écriture en lettres :   a. $80\,400$ : Quatre-vingt-mille quatre-cents.   b. $12\,000\,080$ : Douze millions quatre-vingts.   c. $300\,000$ : Trois cent mille.
 
 ### Corrigé Exercice 1.2 (Multiples)
 1. Multiples de 8 relevés : **16** (8 × 2), **32** (8 × 4), **40** (8 × 5), **64** (8 × 8), **80** (8 × 10).
@@ -298,11 +298,11 @@ On considère deux entiers naturels A = 24 et B = 36.
 ---
 
 ### Corrigé Exercice 2.1 (Raisonnement)
-Pour N = 4 825 306 :
+Pour N = $4\,825\,306$ :
 1. Le chiffre des dizaines de mille est **2**.
-2. Le nombre de centaines est **48 253**.
-3. décomposition d'un nombre :   N = (4 × 1 000 000) + (8 × 100 000) + (2 × 10 000) + (5 × 1 000) + (3 × 100) + 6
-4. Encadrement entre deux multiples consécutifs de 10 000 :   4 820 000 < 4 825 306 < 4 830 000
+2. Le nombre de centaines est **$48\,253$**.
+3. décomposition d'un nombre :   N = (4 × $1\,000\,000$) + (8 × $100\,000$) + (2 × $10\,000$) + (5 × $1\,000$) + (3 × 100) + 6
+4. Encadrement entre deux multiples consécutifs de $10\,000$ :   $4\,820\,000$ < $4\,825\,306$ < $4\,830\,000$
 
 ### Corrigé Exercice 2.2 (Propriété de la somme)
 1. A = 24 = 6 × 4 et B = 36 = 6 × 6. Donc A et B sont bien des multiples de 6.
@@ -315,9 +315,9 @@ Pour N = 4 825 306 :
 ### Corrigé Exercice 3 & Grille d'Évaluation Critériée IPN (Barème sur 7 points)
 
 #### Solution détaillée :
-1. **Palettes :** On effectue la division : 1 440 ÷ 24 = 60. Comme 1 440 = 24 × 60, 1 440 est bien un multiple de 24. Cela représente exactement **60 palettes complètes**.
-2. **Camions :** On effectue la division : 1 440 ÷ 120 = 12. Comme 1 440 = 120 × 12, 1 440 est bien un multiple de 120. Il faudra exactement **12 camions complets**.
-3. **Frais de transport :**   Montant total = 12 × 350 000 = 4 200 000 FCFA   - En chiffres : **4 200 000 FCFA**   - En toutes lettres : **Quatre millions deux cent mille francs CFA**.
+1. **Palettes :** On effectue la division : $1\,440$ ÷ 24 = 60. Comme $1\,440$ = 24 × 60, $1\,440$ est bien un multiple de 24. Cela représente exactement **60 palettes complètes**.
+2. **Camions :** On effectue la division : $1\,440$ ÷ 120 = 12. Comme $1\,440$ = 120 × 12, $1\,440$ est bien un multiple de 120. Il faudra exactement **12 camions complets**.
+3. **Frais de transport :**   Montant total = 12 × $350\,000$ = $4\,200\,000$ FCFA   - En chiffres : **$4\,200\,000$ FCFA**   - En toutes lettres : **Quatre millions deux cent mille francs CFA**.
 
 ---
 
@@ -326,10 +326,10 @@ Pour N = 4 825 306 :
 | Critères d'Évaluation | Indicateurs Précis Observables | Barème Attribué |
 | :--- | :--- | :---: |
 | **C1 : Pertinence** | • Identification correcte de la relation de multiplicité (a = b × k).<br>• Choix adapté de la multiplication et de la division euclidienne exacte.<br>• Prise en compte de toutes les données du problème de Mouila. | **2,0 pts** |
-| **C2 : Utilisation correcte des outils** | • Exactitude des calculs : 1 440 ÷ 24 = 60 et 1 440 ÷ 120 = 12.<br>• Calcul exact du coût : 12 × 350 000 = 4 200 000.<br>• Orthographe exacte du montant en lettres (*Quatre millions deux cent mille*). | **2,5 pts** |
+| **C2 : Utilisation correcte des outils** | • Exactitude des calculs : $1\,440$ ÷ 24 = 60 et $1\,440$ ÷ 120 = 12.<br>• Calcul exact du coût : 12 × $350\,000$ = $4\,200$ 000.<br>• Orthographe exacte du montant en lettres (*Quatre millions deux cent mille*). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement logique clair : palettes → camions → coût total.<br>• Phrases de conclusion explicites répondant directement aux questions posées.<br>• Unités mentionnées à chaque étape (palettes, camions, FCFA). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Propreté irréprochable de la copie, clarté des déductions, mise en valeur soignée des résultats finaux. | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
 
 ---
 

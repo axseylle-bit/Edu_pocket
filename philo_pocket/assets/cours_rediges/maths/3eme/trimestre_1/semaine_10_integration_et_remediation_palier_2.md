@@ -54,7 +54,7 @@
 1. **Exercice 1 : Arithmétique et puissances (2,5 points)**  
    On donne les nombres A et B :  
    A = ($\dfrac{7}{5}$) - ($\dfrac{4}{5}$) × ($\dfrac{1}{3}$)  
-   B = (3 × 10⁵ × 4 × 10^(-2)) / (6 × 10²)  
+   B = (3 × 10⁵ × 4 × 10^(-2)) / (6 × $10^{2}$)  
    a. Calculer A et donner le résultat sous forme d'une fraction irréductible.  
    b. Donner l'écriture décimale puis l'écriture scientifique de B.  
    c. Calculer le PGCD de 540 et 360 par l'algorithme d'Euclide et simplifier la fraction $\dfrac{360}{540}$.
@@ -102,7 +102,7 @@ Pour l'extension du terminal minéralier d'**Owendo**, la direction technique in
 2. Une poutre de renfort intermédiaire [MN] est fixée verticalement sous la rampe telle que (MN) soit parallèle à (BC). Le point M est situé sur [AB] à 36 m du point A.  
    Calculer la hauteur MN de cette poutre de soutien en utilisant le théorème de Thalès.  
 3. Le coût total d'installation de la rampe est modélisé par l'inéquation :  
-   **150 000x + 2 500 000 ≤ 10 000 000** où x représente le nombre de journées de travail des techniciens.  
+   **$150\,000$x + $2\,500\,000$ ≤ $10\,000\,000$** où x représente le nombre de journées de travail des techniciens.  
    Déterminer le nombre entier maximal de journées de travail permises par cette enveloppe budgétaire.
 
 ---
@@ -133,15 +133,15 @@ Le terminal logistique d'Owendo stocke le manganèse sous deux hangars pyramidau
 ### PARTIE A : Activités numériques et algébriques
 1. 
    a. A = $\dfrac{7}{5}$ - ($\dfrac{4}{5}$)×($\dfrac{1}{3}$) = $\dfrac{7}{5}$ - $\dfrac{4}{15}$ = $\dfrac{21}{15}$ - $\dfrac{4}{15}$ = **$\dfrac{17}{15}$**.  
-   b. B = (3 × $\dfrac{4}{6}$) × (10⁵ × 10^(-2) / 10²) = ($\dfrac{12}{6}$) × (10³ / 10²) = 2 × 10¹ = 20.  
+   b. B = (3 × $\dfrac{4}{6}$) × (10⁵ × 10^(-2) / $10^{2}$) = ($\dfrac{12}{6}$) × ($10^{3}$ / $10^{2}$) = 2 × 10¹ = 20.  
       Écriture décimale : **20**. Écriture scientifique : **2,0 × 10¹**.  
    c. Algorithme d'Euclide pour 540 et 360 :  
       540 = 360 × 1 + 180  
       360 = 180 × 2 + 0  
       Le PGCD est 180. Fraction irréductible : $\dfrac{360}{540}$ = (360 ÷ 180) / (540 ÷ 180) = **$\dfrac{2}{3}$**.
 2. 
-   a. E(x) = (9x² - 6x + 1) - (6x² - 2x + 15x - 5) = 9x² - 6x + 1 - (6x² + 13x - 5)  
-      E(x) = 9x² - 6x + 1 - 6x² - 13x + 5 = **3x² - 19x + 6**.  
+   a. E(x) = ($9x^{2}$ - 6x + 1) - ($6x^{2}$ - 2x + 15x - 5) = $9x^{2}$ - 6x + 1 - ($6x^{2}$ + 13x - 5)  
+      E(x) = $9x^{2}$ - 6x + 1 - $6x^{2}$ - 13x + 5 = **$3x^{2}$ - 19x + 6**.  
    b. Facteur commun (3x - 1) :  
       E(x) = (3x - 1)[(3x - 1) - (2x + 5)] = (3x - 1)(3x - 1 - 2x - 5) = **(3x - 1)(x - 6)**.  
    c. (3x - 1)(x - 6) = 0 équivaut à 3x - 1 = 0 (x = $\dfrac{1}{3}$) ou x - 6 = 0 (x = 6). S = **{$\dfrac{1}{3}$ ; 6}**.  
@@ -155,30 +155,30 @@ Le terminal logistique d'Owendo stocke le manganèse sous deux hangars pyramidau
 
 ### PARTIE B : Activités géométriques et spatiales
 1. 
-   a. Plus grand côté OA = 5 cm : OA² = 25.  
-      OD² + AD² = 4² + 3² = 16 + 9 = 25.  
-      Comme OA² = OD² + AD², d'après la réciproque de Pythagore, OAD est rectangle en D.  
+   a. Plus grand côté OA = 5 cm : $OA^{2}$ = 25.  
+      $OD^{2}$ + $AD^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25.  
+      Comme $OA^{2}$ = $OD^{2}$ + $AD^{2}$, d'après la réciproque de Pythagore, OAD est rectangle en D.  
    b. Configuration papillon : (AD) // (BC).  
-      $\dfrac{OA}{OB}$ = $\dfrac{OD}{OC}$ = $\dfrac{AD}{BC}$ => $\dfrac{4}{6}$ = 4,$\dfrac{8}{BC}$ => BC = (6 × 4,8) / 4 = 28,$\dfrac{8}{4}$ = **7,2 cm**.  
+      $\dfrac{OA}{OB}$ = $\dfrac{OD}{OC}$ = $\dfrac{AD}{BC}$ => $\dfrac{4}{6}$ = $\dfrac{4{,}8}{BC}$ => BC = (6 × 4,8) / 4 = $\dfrac{28{,}8}{4}$ = **7,2 cm**.  
    c. cos($\widehat{DAO}$) = Côté adjacent / Hypoténuse = $\dfrac{AD}{OA}$ = $\dfrac{3}{5}$ = **0,6**.
 2. 
-   a. B = a² = 6² = **36 m²**.  
+   a. B = $a^{2}$ = $6^{2}$ = **36 m²**.  
    b. V = ($\dfrac{1}{3}$) × B × h = ($\dfrac{1}{3}$) × 36 × 4 = 12 × 4 = **48 m³**.  
    c. O est le centre du carré et M est le milieu de [AB], donc OM = $\dfrac{a}{2}$ = $\dfrac{6}{2}$ = 3 m.  
       Le triangle SOM est rectangle en O. D'après Pythagore :  
-      SM² = SO² + OM² = 4² + 3² = 16 + 9 = 25. Donc SM = $\sqrt{25}$ = **5 m**.
+      $SM^{2}$ = $SO^{2}$ + $OM^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25. Donc SM = $\sqrt{25}$ = **5 m**.
 
 ### PARTIE C : Grand problème d'intégration
 1. 
-   a. Triangle ABC rectangle en B : AC² = AB² + BC² = 48² + 20² = 2 304 + 400 = 2 704.  
+   a. Triangle ABC rectangle en B : $AC^{2}$ = $AB^{2}$ + $BC^{2}$ = $48^{2}$ + $20^{2}$ = $2\,304$ + 400 = 2 704.  
       AC = $\sqrt{2}$ 704 = **52 m**.  
    b. tan($\widehat{BAC}$) = $\dfrac{BC}{AB}$ = $\dfrac{20}{48}$ = $\dfrac{5}{12}$ ≈ 0,4167.  
       À la calculatrice : arctan($\dfrac{5}{12}$) ≈ **23°**.
 2. M ∈ [AB], N ∈ [AC] et (MN) // (BC). D'après Thalès :  
    $\dfrac{AM}{AB}$ = $\dfrac{MN}{BC}$ => $\dfrac{36}{48}$ = $\dfrac{MN}{20}$ => MN = (36 × 20) / 48 = $\dfrac{720}{48}$ = **15 m**.
-3. 150 000x + 2 500 000 ≤ 10 000 000  
-   150 000x ≤ 7 500 000  
-   x ≤ 7 500 $\dfrac{000}{150}$ 000 = $\dfrac{750}{15}$ = **50 journées**.  
+3. $150\,000$x + $2\,500\,000$ ≤ $10\,000\,000$  
+   $150\,000$x ≤ $7\,500\,000$  
+   x ≤ $\dfrac{7\,500\,000}{150\,000}$ = $\dfrac{750}{15}$ = **50 journées**.  
    Le nombre maximal de journées de travail est de 50.
 
 ---
@@ -214,15 +214,15 @@ B. (x + 2)(3x + 4)
 C. (x + 4)²  
 D. (3x + 2)²  
 *Réponse correcte :* A  
-*Explication :* a² - b² = [(2x + 3) - (x - 1)][(2x + 3) + (x - 1)] = (2x + 3 - x + 1)(2x + 3 + x - 1) = (x + 4)(3x + 2).
+*Explication :* $a^{2}$ - $b^{2}$ = [(2x + 3) - (x - 1)][(2x + 3) + (x - 1)] = (2x + 3 - x + 1)(2x + 3 + x - 1) = (x + 4)(3x + 2).
 
 **Question 2 :** Dans un triangle de côtés 7 cm, 24 cm et 25 cm, que peut-on affirmer ?  
 A. Il n'est pas rectangle  
-B. Il est rectangle car 25² = 7² + 24²  
+B. Il est rectangle car $25^{2}$ = $7^{2}$ + $24^{2}$  
 C. Il est isocèle  
 D. Son aire vaut 175 cm²  
 *Réponse correcte :* B  
-*Explication :* 25² = 625 et 7² + 24² = 49 + 576 = 625. D'après la réciproque de Pythagore, il est rectangle.
+*Explication :* $25^{2}$ = 625 et $7^{2}$ + $24^{2}$ = 49 + 576 = 625. D'après la réciproque de Pythagore, il est rectangle.
 
 **Question 3 :** Quelle est la solution de l'inéquation -3x + 6 ≤ 0 ?  
 A. x ≤ 2  

@@ -84,11 +84,11 @@ Le volume d'un prisme droit est le produit de l'aire d'une base par la hauteur d
 2. **Périmètre de base :**  
    P_base = 15 + 20 + 25 = **60 cm**.
 3. **Aire latérale :**  
-   A_lat = 60 × 60 = **3 600 cm²**.
+   A_lat = 60 × 60 = **$3\,600$ cm²**.
 4. **Aire totale :**  
-   A_tot = 3 600 + 2 × 150 = 3 600 + 300 = **3 900 cm²**.
+   A_tot = $3\,600$ + 2 × 150 = $3\,600$ + 300 = **$3\,900$ cm²**.
 5. **Volume :**  
-   V = 150 × 60 = **9 000 cm³ = 9 dm³ (ou 9 litres)** de bois.
+   V = 150 × 60 = **$9\,000$ cm³ = 9 dm³ (ou 9 litres)** de bois.
 
 ---
 
@@ -183,7 +183,7 @@ La cuve intérieure a la forme exacte d'un prisme droit dont la base verticale e
 - La largeur de la cuve (hauteur du prisme) est L = 5,00 mètres.
 a) Vérifier que le triangle de base ABC est bien rectangle en A à l'aide de la réciproque de Pythagore.  
 b) Calculer l'aire en mètres carrés (m²) du triangle ABC.  
-c) Calculer le volume total de la cuve en mètres cubes (m³), puis sa capacité maximale en litres (1 m³ = 1 000 litres).  
+c) Calculer le volume total de la cuve en mètres cubes (m³), puis sa capacité maximale en litres (1 m³ = $1\,000$ litres).  
 d) Pour imperméabiliser la cuve, on applique une résine étanche sur les parois intérieures (les deux bases triangulaires et les trois parois latérales). Calculer la surface totale en m² à enduire de résine.
 
 ---
@@ -220,12 +220,12 @@ Aire du trapèze = [(10 + 6) × 4] / 2 = (16 × 4) / 2 = $\dfrac{64}{2}$ = **32 
 Volume = 32 × 15 = **480 cm³**. (1 pt)
 
 ### Exercice 7 (5 points)
-a) BC² = 3,00² = 9.  
-   AB² + AC² = 2,40² + 1,80² = 5,76 + 3,24 = 9.  
-   BC² = AB² + AC², d'après la réciproque de Pythagore, ABC est **rectangle en A**. (1 pt)  
-b) Aire base = (2,40 × 1,80) / 2 = 4,$\dfrac{32}{2}$ = **2,16 m²**. (1 pt)  
+a) $BC^{2}$ = 3,$00^{2}$ = 9.  
+   $AB^{2}$ + $AC^{2}$ = 2,$40^{2}$ + 1,$80^{2}$ = 5,76 + 3,24 = 9.  
+   $BC^{2}$ = $AB^{2}$ + $AC^{2}$, d'après la réciproque de Pythagore, ABC est **rectangle en A**. (1 pt)  
+b) Aire base = (2,40 × 1,80) / 2 = $\dfrac{4{,}32}{2}$ = **2,16 m²**. (1 pt)  
 c) Volume = 2,16 × 5,00 = **10,8 m³**. (1 pt)  
-   Capacité en litres = 10,8 × 1 000 = **10 800 litres**. (0,5 pt)  
+   Capacité en litres = 10,8 × $1\,000$ = **$10\,800$ litres**. (0,5 pt)  
 d) Périmètre base = 2,40 + 1,80 + 3,00 = 7,20 m.  
    Aire latérale = 7,20 × 5,00 = 36,00 m².  
    Aire totale = 36,00 + 2 × 2,16 = 36 + 4,32 = **40,32 m²**. (1,5 pt)
@@ -297,11 +297,11 @@ D. Un hexagone
 
 **Question 8 :** Une cuve prismatique à Ntoum contient 4,5 m³ d'eau. Combien de litres cela représente-t-il ?  
 A. 450 litres  
-B. 4 500 litres  
-C. 45 000 litres  
+B. $4\,500$ litres  
+C. $45\,000$ litres  
 D. 45 litres  
 *Réponse correcte :* B  
-*Explication :* 1 m³ équivaut à 1 000 litres, donc 4,5 m³ = 4 500 litres.
+*Explication :* 1 m³ équivaut à $1\,000$ litres, donc 4,5 m³ = $4\,500$ litres.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

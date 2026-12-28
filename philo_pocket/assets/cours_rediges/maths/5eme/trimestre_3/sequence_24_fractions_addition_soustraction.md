@@ -194,7 +194,7 @@ La récolte totale est stockée dans un entrepôt central.
    Si oui, exprimer cette réserve sous forme d'une fraction irréductible de la récolte.  
 
 3. **Application numérique en kilogrammes :**  
-   Sachant que la récolte totale pesait **6 000 kg** de cacao séché :  
+   Sachant que la récolte totale pesait **$6\,000$ kg** de cacao séché :  
    a) Déterminer la masse en kg vendue par Armand.  
    b) Déterminer la masse en kg vendue par Boris.  
    c) Déterminer la masse en kg transformée par Christian.  
@@ -258,12 +258,12 @@ La récolte totale est stockée dans un entrepôt central.
    b) Réserve restante : 1 - 19/20 = 20/20 - 19/20 = **1/20**.  
    Il reste exactement 1/20 de la récolte pour les semences. (1 pt)  
 
-3. **Application numérique (pour 6 000 kg) :**  
-   a) Armand : 6 000 × $\dfrac{2}{5}$ = (6 000 × 2) ÷ 5 = **2 400 kg**. (1 pt)  
-   b) Boris : 6 000 × 3/10 = (6 000 × 3) ÷ 10 = **1 800 kg**. (1 pt)  
-   c) Christian : 6 000 × $\dfrac{1}{4}$ = 6 000 ÷ 4 = **1 500 kg**. (1 pt)  
-   d) Réserve restante : 6 000 × 1/20 = 6 000 ÷ 20 = **300 kg**.  
-   Vérification : 2 400 + 1 800 + 1 500 + 300 = 6 000 kg. Le compte est parfait ! (1 pt)  
+3. **Application numérique (pour $6\,000$ kg) :**  
+   a) Armand : $6\,000$ × $\dfrac{2}{5}$ = ($6\,000$ × 2) ÷ 5 = **$2\,400$ kg**. (1 pt)  
+   b) Boris : $6\,000$ × 3/10 = ($6\,000$ × 3) ÷ 10 = **$1\,800$ kg**. (1 pt)  
+   c) Christian : $6\,000$ × $\dfrac{1}{4}$ = $6\,000$ ÷ 4 = **$1\,500$ kg**. (1 pt)  
+   d) Réserve restante : $6\,000$ × 1/20 = $6\,000$ ÷ 20 = **300 kg**.  
+   Vérification : $2\,400$ + $1\,800$ + $1\,500$ + 300 = $6\,000$ kg. Le compte est parfait ! (1 pt)  
 
 ---
 

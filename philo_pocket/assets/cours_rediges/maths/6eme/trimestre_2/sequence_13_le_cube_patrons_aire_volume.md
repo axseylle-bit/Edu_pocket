@@ -35,8 +35,8 @@
    - Énoncer les caractéristiques fondamentales du cube : **6 faces carrées superposables**, **8 sommets** et **12 arêtes de même longueur**.
    - Connaître les règles de la perspective cavalière appliquées au cube (face avant carrée en vraie grandeur, arêtes cachées en pointillés).
    - Savoir qu'il existe exactement **11 patrons différents** pour construire un cube.
-   - Énoncer la formule de l'**aire totale** d'un cube (Aire = 6 × c × c = 6 × c²).
-   - Énoncer la formule du **volume** d'un cube (Volume = c × c × c = c³).
+   - Énoncer la formule de l'**aire totale** d'un cube (Aire = 6 × c × c = 6 × $c^{2}$).
+   - Énoncer la formule du **volume** d'un cube (Volume = c × c × c = $c^{3}$).
 
 2. **Savoir-faire (Habiletés opératoires) :**
    - Dessiner un cube en perspective cavalière avec précision.
@@ -66,14 +66,14 @@
 ---
 
 #### 🔵 SÉANCE 2 (50 MIN) : AIRE TOTALE ET VOLUME DU CUBE
-*Objectif spécifique :* Calculer l'aire d'une face, l'aire totale (6 × c²) et le volume du cube (c × c × c = c³), et convertir en litres.
+*Objectif spécifique :* Calculer l'aire d'une face, l'aire totale (6 × $c^{2}$) et le volume du cube (c × c × c = $c^{3}$), et convertir en litres.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
-| **1. Motivation / Situation de départ** *(15 min)* | • Présente une boîte cubique en carton de 10 cm d'arête (1 dm).<br>• Demande : « 1) Combien de carton a-t-il fallu pour fabriquer les 6 faces ? 2) Combien de litres d'eau peut-elle contenir ? » | • Répondent : chaque face est un carré de 10 cm × 10 cm = 100 cm². Comme il y a 6 faces : 600 cm².<br>• Pour le volume : 10 × 10 × 10 = 1 000 cm³ = 1 dm³ = 1 Litre ! | **Problématique 2 :**<br>Quelles formules permettent de calculer rapidement l'aire totale et le volume d'un cube quelconque d'arête c ? |
-| **2. Recherche & Découverte** *(35 min)* | • Fait manipuler des petits cubes de 1 cm d'arête.<br>• Fait construire un grand cube de 3 cm d'arête.<br>• Question : « Combien de petits cubes faut-il au total ? » | • Constatent : 1ère couche = 3 × 3 = 9 cubes.<br>• Il y a 3 couches superposées : 9 × 3 = 27 petits cubes au total !<br>• Établissent la formule : Volume = c × c × c = c³.<br>• Pour l'aire totale : Aire = 6 × (c × c). | **Découverte fondamentale 2 :**<br>• Aire d'une face = c × c.<br>• **Aire totale = 6 × c × c**.<br>• **Volume = c × c × c = c³**.<br>• Si c est en cm, l'aire est en cm² et le volume en cm³. |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Énonce et encadre les formules d'aire et de volume.<br>• Présente les puissances : c² (« c au carré ») et c³ (« c au cube »).<br>• Entraîne sur des conversions vers les litres (1 dm³ = 1 L). | • Notent les formules dans le cahier.<br>• Mémorisent les cubes simples (1³ = 1, 2³ = 8, 3³ = 27, 4³ = 64, 5³ = 125, 10³ = 1 000). | **Trace écrite Séance 2 :**<br>• Aire totale = 6 × c².<br>• Volume = c³.<br>• Exemples d'application calculatoire. |
-| **4. Évaluation Formative 2** *(25 min)* | • Problème concret : Calculer le volume et la contenance en litres d'une citerne cubique de 2 m d'arête. | • Calculent : V = 2 × 2 × 2 = 8 m³.<br>• Convertissent : 8 m³ = 8 000 dm³ = 8 000 L. | **Validation & Remédiation :**<br>Attention au piège fréquent : faire 2 × 3 au lieu de 2 × 2 × 2 ! |
+| **1. Motivation / Situation de départ** *(15 min)* | • Présente une boîte cubique en carton de 10 cm d'arête (1 dm).<br>• Demande : « 1) Combien de carton a-t-il fallu pour fabriquer les 6 faces ? 2) Combien de litres d'eau peut-elle contenir ? » | • Répondent : chaque face est un carré de 10 cm × 10 cm = 100 cm². Comme il y a 6 faces : 600 cm².<br>• Pour le volume : 10 × 10 × 10 = $1\,000$ cm³ = 1 dm³ = 1 Litre ! | **Problématique 2 :**<br>Quelles formules permettent de calculer rapidement l'aire totale et le volume d'un cube quelconque d'arête c ? |
+| **2. Recherche & Découverte** *(35 min)* | • Fait manipuler des petits cubes de 1 cm d'arête.<br>• Fait construire un grand cube de 3 cm d'arête.<br>• Question : « Combien de petits cubes faut-il au total ? » | • Constatent : 1ère couche = 3 × 3 = 9 cubes.<br>• Il y a 3 couches superposées : 9 × 3 = 27 petits cubes au total !<br>• Établissent la formule : Volume = c × c × c = $c^{3}$.<br>• Pour l'aire totale : Aire = 6 × (c × c). | **Découverte fondamentale 2 :**<br>• Aire d'une face = c × c.<br>• **Aire totale = 6 × c × c**.<br>• **Volume = c × c × c = $c^{3}$**.<br>• Si c est en cm, l'aire est en cm² et le volume en cm³. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Énonce et encadre les formules d'aire et de volume.<br>• Présente les puissances : $c^{2}$ (« c au carré ») et $c^{3}$ (« c au cube »).<br>• Entraîne sur des conversions vers les litres (1 dm³ = 1 L). | • Notent les formules dans le cahier.<br>• Mémorisent les cubes simples ($1^{3}$ = 1, $2^{3}$ = 8, $3^{3}$ = 27, $4^{3}$ = 64, $5^{3}$ = 125, $10^{3}$ = $1\,000$). | **Trace écrite Séance 2 :**<br>• Aire totale = 6 × $c^{2}$.<br>• Volume = $c^{3}$.<br>• Exemples d'application calculatoire. |
+| **4. Évaluation Formative 2** *(25 min)* | • Problème concret : Calculer le volume et la contenance en litres d'une citerne cubique de 2 m d'arête. | • Calculent : V = 2 × 2 × 2 = 8 m³.<br>• Convertissent : 8 m³ = $8\,000$ dm³ = $8\,000$ L. | **Validation & Remédiation :**<br>Attention au piège fréquent : faire 2 × 3 au lieu de 2 × 2 × 2 ! |
 
 ---
 
@@ -168,14 +168,14 @@ Pour donner l'illusion du relief 3D sur le cahier plat :
 #### A. L'aire d'une face
 Chaque face du cube est un carré de côté c.  
 L'aire d'une seule face est donc :
-**Aire d'une face = c × c = c²**
+**Aire d'une face = c × c = $c^{2}$**
 
 #### B. L'aire latérale (les 4 faces verticales)
-**Aire latérale = 4 × (c × c) = 4 × c²**
+**Aire latérale = 4 × (c × c) = 4 × $c^{2}$**
 
 #### C. L'aire totale (les 6 faces du cube)
 Puisque le cube possède 6 faces carrées identiques, son **aire totale** est la somme des aires de ses 6 faces :
-**Aire totale = 6 × c × c = 6 × c²**
+**Aire totale = 6 × c × c = 6 × $c^{2}$**
 
 > **Exemple d'application :**  
 > Une boîte cubique a pour arête c = 5 cm.  
@@ -192,7 +192,7 @@ Le volume d'un pavé droit est Longueur × largeur × Hauteur.
 Pour le cube, comme les trois dimensions sont égales à c :
 
 **Volume = c × c × c**
-**V = c³  (se lit « c au cube »)**
+**V = $c^{3}$  (se lit « c au cube »)**
 
 > **Exemple d'application :**  
 > Pour la boîte cubique d'arête c = 5 cm :  
@@ -203,14 +203,14 @@ Pour le cube, comme les trois dimensions sont égales à c :
 
 ### 3. Les Cubes Usuels à Mémoriser en 6ème
 
-| Arête (c) | Aire d'une face (c²) | Aire totale (6 × c²) | Volume (c³ = c × c × c) |
+| Arête (c) | Aire d'une face ($c^{2}$) | Aire totale (6 × $c^{2}$) | Volume ($c^{3}$ = c × c × c) |
 | :---: | :---: | :---: | :---: |
 | **1 cm** | 1 cm² | 6 cm² | **1 cm³** |
 | **2 cm** | 4 cm² | 24 cm² | **8 cm³** |
 | **3 cm** | 9 cm² | 54 cm² | **27 cm³** |
 | **4 cm** | 16 cm² | 96 cm² | **64 cm³** |
 | **5 cm** | 25 cm² | 150 cm² | **125 cm³** |
-| **10 cm** (1 dm) | 100 cm² | 600 cm² | **1 000 cm³ (= 1 dm³ = 1 L)** |
+| **10 cm** (1 dm) | 100 cm² | 600 cm² | **$1\,000$ cm³ (= 1 dm³ = 1 L)** |
 
 ---
 
@@ -218,7 +218,7 @@ Pour le cube, comme les trois dimensions sont égales à c :
 
 Un réservoir cubique creux d'arête intérieure c = 1 m :
 * Volume = 1 m × 1 m × 1 m = **1 m³**.
-* En litres d'eau : 1 m³ = 1 000 dm³ = **1 000 litres**.
+* En litres d'eau : 1 m³ = $1\,000$ dm³ = **$1\,000$ litres**.
 
 Un petit dé à jouer de 1 cm d'arête :
 * Volume = 1 cm × 1 cm × 1 cm = **1 cm³**.
@@ -323,7 +323,7 @@ L'arête intérieure de cette cuve mesure exactement **c = 1,5 m**.
 * **Ex $1{,}1$ :** 1. 6 faces carrées, 8 sommets, 12 arêtes. 2. Longueur totale = 12 × 6 = **72 cm**. 3. Exactement **11 patrons**.
 * **Ex $1{,}2$ :** 
   1. Cube 1 (c = 3 cm) : Aire totale = 6 × (3 × 3) = 6 × 9 = **54 cm²** ; Volume = 3 × 3 × 3 = **27 cm³**.
-  2. Cube 2 (c = 10 cm) : Aire totale = 6 × (10 × 10) = 6 × 100 = **600 cm²** ; Volume = 10 × 10 × 10 = **1 000 cm³**.
+  2. Cube 2 (c = 10 cm) : Aire totale = 6 × (10 × 10) = 6 × 100 = **600 cm²** ; Volume = 10 × 10 × 10 = **$1\,000$ cm³**.
 * **Ex $1{,}3$ :** 
   1. 1 dm³, 1 litre d'eau.
   2. V = 2 × 2 × 2 = **8 dm³** et contient **8 litres d'eau**.
@@ -345,10 +345,10 @@ L'arête intérieure de cette cuve mesure exactement **c = 1,5 m**.
 ### Corrigé Niveau 3 (Cuve d'Akanda) :
 1. Aire totale des parois = 6 × (1,5 × 1,5) = 6 × 2,25 = **13,5 m²**.
 2. Volume intérieur = 1,5 × 1,5 × 1,5 = 2,25 × 1,5 = **3,375 m³**.
-3. Contenance : 3,375 m³ = 3 375 dm³ = **3 375 litres d'eau**.
+3. Contenance : 3,375 m³ = $3\,375$ dm³ = **$3\,375$ litres d'eau**.
 4. * Consommation quotidienne : 300 × 2,5 = **750 litres par jour**.
-   * Besoin pour la semaine (5 jours) : 750 × 5 = **3 750 litres**.
-   * Comparaison : La cuve contient 3 375 litres, or le besoin est de 3 750 litres (3 375 < 3 750).  
+   * Besoin pour la semaine (5 jours) : 750 × 5 = **$3\,750$ litres**.
+   * Comparaison : La cuve contient $3\,375$ litres, or le besoin est de $3\,750$ litres ($3\,375$ < $3\,750$).  
      **Conclusion :** L'eau ne sera **pas suffisante** pour toute la semaine, il manquera 375 litres d'eau (il faudra réapprovisionner la cuve avant le vendredi).
 
 ---

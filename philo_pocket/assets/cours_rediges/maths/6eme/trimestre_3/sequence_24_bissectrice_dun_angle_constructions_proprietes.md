@@ -307,7 +307,7 @@ Pour éclairer équitablement les deux voies navigables pendant les nuits de bru
 
 ### Corrigé Niveau 2
 * **Exercice 3 :**
-  1. Figure avec M sur [Oz), [MP] ⊥ [Ox) et [MQ] ⊥ [Oy).
+  1. Figure avec M sur [Oz), [MP] $\perp$ [Ox) et [MQ] $\perp$ [Oy).
   2. On sait que MP = 2,5 cm.
   3. **MQ = 2,5 cm**.  
      *Justification :* D'après le théorème du cours, tout point appartenant à la bissectrice d'un angle est situé à égale distance des deux côtés de cet angle. Comme M appartient à la bissectrice [Oz), sa distance au côté [Ox) est égale à sa distance au côté [Oy), donc MQ = MP = 2,5 cm.
@@ -320,12 +320,12 @@ Pour éclairer équitablement les deux voies navigables pendant les nuits de bru
      *Propriété :* L'ensemble des points équidistants des deux côtés d'un angle est la bissectrice de cet angle.
    * Mesure des angles : L'angle initial mesure 80°. La bissectrice forme deux angles de 80° ÷ 2 = **40°**.
 2. **Plan à l'échelle $\dfrac{1}{500}$ :**
-   * Distance réelle = 45 mètres = 4 500 cm.  
-     Distance sur le plan = 4 500 ÷ 500 = **9 cm**. Le point P sera placé à 9 cm du point O.
+   * Distance réelle = 45 mètres = $4\,500$ cm.  
+     Distance sur le plan = $4\,500$ ÷ 500 = **9 cm**. Le point P sera placé à 9 cm du point O.
    * *Procédure au compas :* Piquer en O, tracer un arc coupant les deux rives en A et B. Piquer en A et B avec le même écartement pour tracer deux arcs sécants en I. Tracer la demi-droite [OI). Mesurer à la règle graduée 9 cm depuis O sur cette demi-droite pour marquer l'emplacement exact du phare P.
 3. **Vérification de la sécurité :**
    * Distance mesurée sur le plan = 5,8 cm.  
-     Distance réelle sur le terrain = 5,8 cm × 500 = 2 900 cm = **29 mètres**.
+     Distance réelle sur le terrain = 5,8 cm × 500 = $2\,900$ cm = **29 mètres**.
    * *Conclusion :* 29 mètres > 25 mètres. La distance minimale de sécurité de 25 mètres est largement respectée. La construction du phare à cet emplacement est donc **pleinement validée**.
 
 ---

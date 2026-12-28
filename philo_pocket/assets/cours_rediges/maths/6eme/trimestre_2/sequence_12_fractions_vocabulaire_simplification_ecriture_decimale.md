@@ -44,7 +44,7 @@
    - Simplifier une fraction pour la rendre irréductible en utilisant les critères de divisibilité (par 2, 3, 5, 9, 10).
    - Trouver une fraction égale ayant un dénominateur imposé.
    - Donner l'écriture décimale d'une fraction (en effectuant la division a ÷ b).
-   - Calculer la fraction d'une quantité concrète (ex : prendre les $\dfrac{3}{4}$ de 20 000 FCFA).
+   - Calculer la fraction d'une quantité concrète (ex : prendre les $\dfrac{3}{4}$ de $20\,000$ FCFA).
 
 3. **Savoir-être & Attitudes :**
    - Développer le sens de la rigueur et de la justice dans le partage équitable.
@@ -74,7 +74,7 @@
 | **1. Motivation / Situation de départ** *(15 min)* | • Pose le problème du partage au marché : *« Maman Cécile achète 3 tablettes de chocolat pour ses 2 enfants. Comment partager équitablement sans rien jeter ? Combien de tablettes reçoit chaque enfant ? »* | • Répondent : « Chaque enfant prend 1 tablette entière, et on coupe la 3ème en deux. Cela fait 1 tablette et demie, soit 1,5 tablette ! ».<br>• Remarquent que 3 ÷ 2 = 1,5 = $\dfrac{3}{2}$. | **Problématique 2 :**<br>Quel est le lien entre une fraction et une division ? Tout nombre décimal peut-il s'écrire sous forme de fraction ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait poser la division de 7 par 2 (7 ÷ 2 = 3,5). Donc $\dfrac{7}{2}$ = 3,5.<br>• Fait poser la division de 1 par 3 (1 ÷ 3 = 0,3333...).<br>• Guide : « La division de 1 par 3 s'arrête-t-elle ? Peut-on écrire $\dfrac{1}{3}$ exactement sous forme de nombre à virgule ? »<br>• Situation concrète : Prendre les $\dfrac{3}{4}$ d'un sac de 20 kg de riz. Comment faire ? | • Constatent que pour $\dfrac{1}{3}$, la division ne s'arrête jamais : la fraction $\dfrac{1}{3}$ est la **valeur exacte**, alors que 0,33 n'est qu'une valeur approchée !<br>• Pour les $\dfrac{3}{4}$ de 20 kg : ils partagent 20 kg en 4 parts (5 kg), puis prennent 3 parts (15 kg). Formule : (20 ÷ 4) × 3 = 15 kg. | **Découverte fondamentale 2 :**<br>• La fraction $\dfrac{a}{b}$ est le quotient exact de a divisé par b.<br>• Pour prendre une fraction d'une quantité, on divise par le dénominateur puis on multiplie par le numérateur :<br>  Quantité × ($\dfrac{a}{b}$) = (Quantité ÷ b) × a. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Énonce les définitions : quotient exact, écriture décimale finie vs infinie.<br>• Présente les équivalences usuelles à mémoriser ($\dfrac{1}{2}$ = 0,5 ; $\dfrac{1}{4}$ = 0,25 ; $\dfrac{3}{4}$ = 0,75).<br>• Enseigne la méthode de calcul pour « prendre une fraction d'une quantité ». | • Notent les équivalences indispensables.<br>• Encadrent la règle opératoire du calcul de proportion.<br>• S'exercent sur des montants en Francs CFA. | **Trace écrite Séance 2 :**<br>• $\dfrac{a}{b}$ = a ÷ b.<br>• Équivalences décimales usuelles.<br>• Règle : Calculer la fraction d'un nombre. |
-| **4. Évaluation Formative 2** *(25 min)* | • Problème concret : Calculer les $\dfrac{2}{5}$ de 15 000 FCFA.<br>  (15 000 ÷ 5 = 3 000 ; 3 000 × 2 = 6 000 FCFA). | • Réalisent le calcul sur cahier d'exercices.<br>• Deux élèves présentent la solution au tableau. | **Validation & Remédiation :**<br>Renforcer la distinction entre diviser par le bas et multiplier par le haut. |
+| **4. Évaluation Formative 2** *(25 min)* | • Problème concret : Calculer les $\dfrac{2}{5}$ de $15\,000$ FCFA.<br>  ($15\,000$ ÷ 5 = $3\,000$ ; $3\,000$ × 2 = $6\,000$ FCFA). | • Réalisent le calcul sur cahier d'exercices.<br>• Deux élèves présentent la solution au tableau. | **Validation & Remédiation :**<br>Renforcer la distinction entre diviser par le bas et multiplier par le haut. |
 
 ---
 
@@ -228,7 +228,7 @@ Pour être rapide et efficace dans les exercices, l'élève de 6ème doit mémor
 ### 3. Calculer la Fraction d'une Quantité (Prendre une proportion)
 
 Dans la vie courante, on a très souvent besoin de prendre une fraction d'une quantité :  
-*« Prendre les $\dfrac{3}{4}$ de 20 000 FCFA »*, ou *« Manger les $\dfrac{2}{3}$ d'une boîte de 18 chocolats »*.
+*« Prendre les $\dfrac{3}{4}$ de $20\,000$ FCFA »*, ou *« Manger les $\dfrac{2}{3}$ d'une boîte de 18 chocolats »*.
 
 > [!IMPORTANT]
 > **Règle opératoire :**  
@@ -240,9 +240,9 @@ Dans la vie courante, on a très souvent besoin de prendre une fraction d'une qu
 > 2. On multiplie ensuite le résultat par le **numérateur a** (pour prendre le nombre de parts voulu).
 
 #### Exemple guidé n°1 (Argent) :
-Calculer les **$\dfrac{3}{4}$ de 20 000 FCFA** :
-1. Valeur d'un quart : 20 000 ÷ 4 = 5 000 FCFA.
-2. Valeur de 3 quarts : 5 000 × 3 = **15 000 FCFA**.
+Calculer les **$\dfrac{3}{4}$ de $20\,000$ FCFA** :
+1. Valeur d'un quart : $20\,000$ ÷ 4 = $5\,000$ FCFA.
+2. Valeur de 3 quarts : $5\,000$ × 3 = **$15\,000$ FCFA**.
 
 #### Exemple guidé n°2 (Objets) :
 Dans une classe de 6ème de 35 élèves, les **$\dfrac{3}{5}$** sont des filles. Combien y a-t-il de filles ?
@@ -329,7 +329,7 @@ Sur une demi-droite graduée d'origine O, l'unité de longueur (entre 0 et 1) me
 ### Exercice 2.2 : Calcul de parts concrètes (Séance 2 - 3 points)
 Calculer les quantités suivantes en détaillant les étapes :
 1. Les $\dfrac{2}{3}$ d'un sac de 27 kg de farine de manioc.
-2. Les $\dfrac{3}{5}$ d'une somme de 45 000 FCFA.
+2. Les $\dfrac{3}{5}$ d'une somme de $45\,000$ FCFA.
 3. Les 3/10 des 600 élèves d'un collège d'Oyem.
 
 ### Exercice 2.3 : Comparaison de deux fractions (Séance 1 & 2 - 2 points)
@@ -347,7 +347,7 @@ Deux élèves de 6ème comparent leur temps de travail personnel :
 
 *Contexte :*
 Papa Mboumba est un planteur réputé dans les environs de Mouila (province de la Ngounié).
-Cette saison, sa plantation a produit une récolte totale de **1 200 kg de fèves de cacao**.
+Cette saison, sa plantation a produit une récolte totale de **$1\,200$ kg de fèves de cacao**.
 Il organise la répartition de sa récolte de la manière suivante :
 * Il vend immédiatement les **$\dfrac{3}{5}$** de sa récolte à une coopérative agricole locale pour financer l'achat de matériel.
 * Il confie le **quart ($\dfrac{1}{4}$)** de la récolte totale à une chocolaterie artisanale de Libreville.
@@ -355,7 +355,7 @@ Il organise la répartition de sa récolte de la manière suivante :
 
 *Tâches demandées :*
 1. **Étape 1 :** Calculer la masse de cacao (en kg) vendue à la coopérative agricole.
-2. **Étape 2 :** La coopérative achète le kilogramme de cacao au prix officiel de **1 500 FCFA**.  
+2. **Étape 2 :** La coopérative achète le kilogramme de cacao au prix officiel de **$1\,500$ FCFA**.  
    Quelle somme totale d'argent Papa Mboumba encaisse-t-il auprès de la coopérative ?
 3. **Étape 3 :** Calculer la masse de cacao (en kg) livrée à la chocolaterie de Libreville.
 4. **Étape 4 :**
@@ -377,17 +377,17 @@ Il organise la répartition de sa récolte de la manière suivante :
 * **Ex $2{,}1$ :** 1. Découpée en 6 parts de 1 cm. 2. A à 1 cm de l'origine O, B à 3 cm, C à 5 cm, D à 7 cm (au-delà de 1).
 * **Ex $2{,}2$ :** 
   1. (27 ÷ 3) × 2 = 9 × 2 = **18 kg**.
-  2. (45 000 ÷ 5) × 3 = 9 000 × 3 = **27 000 FCFA**.
+  2. ($45\,000$ ÷ 5) × 3 = $9\,000$ × 3 = **$27\,000$ FCFA**.
   3. (600 ÷ 10) × 3 = 60 × 3 = **180 élèves**.
 * **Ex $2{,}3$ :** 
   1. $\dfrac{3}{4}$ d'heure = (60 ÷ 4) × 3 = 15 × 3 = 45 minutes.
   2. 45 min > 40 min, donc Yannick a travaillé plus longtemps que Sarah.
 
 ### Corrigé Niveau 3 (Situation de Mouila) :
-1. Coopérative : (1 200 ÷ 5) × 3 = 240 × 3 = **720 kg**.
-2. Montant encaissé : 720 × 1 500 = **1 080 000 FCFA**.
-3. Chocolaterie : 1 200 ÷ 4 = **300 kg**.
-4. * Reste pour la famille : 1 200 − (720 + 300) = 1 200 − 1 020 = **180 kg**.
+1. Coopérative : ($1\,200$ ÷ 5) × 3 = 240 × 3 = **720 kg**.
+2. Montant encaissé : 720 × $1\,500$ = **$1\,080\,000$ FCFA**.
+3. Chocolaterie : $1\,200$ ÷ 4 = **300 kg**.
+4. * Reste pour la famille : $1\,200$ − (720 + 300) = $1\,200$ − $1\,020$ = **180 kg**.
    * Fraction de la récolte : $\dfrac{180}{1}$ 200 = $\dfrac{18}{120}$ = (18 ÷ 6) / (120 ÷ 6) = **$\dfrac{3}{20}$**.
 
 ---
@@ -474,13 +474,13 @@ Combien valent les $\dfrac{2}{3}$ de 18 bonbons ?
 ---
 
 ### Question 8 (Problème concret en FCFA)
-Un pantalon coûte 10 000 FCFA. Le commerçant accorde une réduction équivalente au $\dfrac{1}{5}$ du prix. Quel est le montant de la réduction ?
-* A) 1 000 FCFA
-* B) 5 000 FCFA
-* C) 2 000 FCFA
-* D) 2 500 FCFA
+Un pantalon coûte $10\,000$ FCFA. Le commerçant accorde une réduction équivalente au $\dfrac{1}{5}$ du prix. Quel est le montant de la réduction ?
+* A) $1\,000$ FCFA
+* B) $5\,000$ FCFA
+* C) $2\,000$ FCFA
+* D) $2\,500$ FCFA
 * **Bonne réponse : C**
-* *Justification didactique :* 10 000 ÷ 5 = 2 000 FCFA.
+* *Justification didactique :* $10\,000$ ÷ 5 = $2\,000$ FCFA.
 
 
 ## Solutions détaillées des Travaux Dirigés

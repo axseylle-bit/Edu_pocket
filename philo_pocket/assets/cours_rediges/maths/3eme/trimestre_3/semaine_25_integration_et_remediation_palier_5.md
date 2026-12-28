@@ -47,8 +47,8 @@ Trois points clés sont repérés sur le plan de la ZES :
 ### Partie B : Optimisation économique et systèmes d'équations (6 points)
 
 Pour acheminer les grumes depuis la forêt d'Ikoy jusqu'à la plate-forme de Nkok, la société forestière étudie deux offres de transporteurs gabonais :
-- **Offre 1 (Trans-Estuaire) :** Forfait fixe de prise en charge de 40 000 FCFA plus 25 000 FCFA par tonne de bois transportée.
-- **Offre 2 (Logistique Ogooué) :** Aucun forfait fixe, mais un tarif de 30 000 FCFA par tonne de bois transportée.
+- **Offre 1 (Trans-Estuaire) :** Forfait fixe de prise en charge de $40\,000$ FCFA plus $25\,000$ FCFA par tonne de bois transportée.
+- **Offre 2 (Logistique Ogooué) :** Aucun forfait fixe, mais un tarif de $30\,000$ FCFA par tonne de bois transportée.
 
 1. Soit x la masse de bois transportée (en tonnes) et y le coût total (en FCFA).
    a) Exprimer le coût $y_1$ de l'Offre 1 en fonction de x.
@@ -106,8 +106,8 @@ La hauteur verticale de la cuve est SO = 4 mètres.
       AB(5 - 1 ; 1 - 4) = **AB(4 ; -3)**.
       AC(5 - 1 ; 7 - 4) = **AC(4 ; 3)**.
    b) Longueurs sur le plan :
-      AB² = 4² + (-3)² = 16 + 9 = 25  =>  AB = 5 unités.
-      AC² = 4² + 3² = 16 + 9 = 25  =>  AC = 5 unités.
+      $AB^{2}$ = $4^{2}$ + (-3)² = 16 + 9 = 25  =>  AB = 5 unités.
+      $AC^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25  =>  AC = 5 unités.
       Comme 1 unité = 10 mètres sur le terrain :
       **Distance réelle AB = 5 × 10 = 50 mètres**.
       **Distance réelle AC = 5 × 10 = 50 mètres**.
@@ -138,27 +138,27 @@ La hauteur verticale de la cuve est SO = 4 mètres.
 ---
 
 ### Solution Partie B
-1. a) Offre 1 : **$y_1$ = 25 000x + 40 000**.
-   b) Offre 2 : **$y_2$ = 30 000x**.
+1. a) Offre 1 : **$y_1$ = $25\,000$x + $40\,000$**.
+   b) Offre 2 : **$y_2$ = $30\,000$x**.
 2. Système :
-   { y = 25 000x + 40 000
-   { y = 30 000x
+   { y = $25\,000$x + $40\,000$
+   { y = $30\,000$x
 3. Égalisons les deux expressions :
-   30 000x = 25 000x + 40 000
-   30 000x - 25 000x = 40 000
-   5 000x = 40 000
+   $30\,000$x = $25\,000$x + $40\,000$
+   $30\,000$x - $25\,000$x = $40\,000$
+   $5\,000$x = $40\,000$
    x = 40 $\dfrac{000}{5}$ 000 = **8 tonnes**.
-   Coût correspondant : y = 30 000 × 8 = **240 000 FCFA**.
+   Coût correspondant : y = $30\,000$ × 8 = **$240\,000$ FCFA**.
 4. Interprétation :
    - Pour moins de 8 tonnes de bois, l'Offre 2 est plus économique.
-   - Pour exactement 8 tonnes, les deux offres coûtent le même prix (240 000 FCFA).
+   - Pour exactement 8 tonnes, les deux offres coûtent le même prix ($240\,000$ FCFA).
    - **Pour plus de 8 tonnes, l'Offre 1 (Trans-Estuaire) est plus avantageuse**.
 
 ---
 
 ### Solution Partie C
 1. Dans le triangle SOA rectangle en O :
-   g² = SO² + OA² = 4² + 3² = 16 + 9 = 25.
+   $g^{2}$ = $SO^{2}$ + $OA^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25.
    **g = $\sqrt{25}$ = 5 mètres**.
 2. Angle du patron latéral :
    α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{5}$) × 360° = 0,6 × 360° = **216°**.
@@ -168,7 +168,7 @@ La hauteur verticale de la cuve est SO = 4 mètres.
    b) Mesure de l'angle : arctan(0,75) ≈ 36,869°.
       L'angle $\widehat{ASO}$ mesure environ **36,9°**.
 4. Volume du réservoir conique :
-   V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × 3,14 × 3² × 4 = ($\dfrac{1}{3}$) × 3,14 × 9 × 4 = 3,14 × 3 × 4 = **37,68 m³** (soit 37 680 litres d'eau).
+   V = ($\dfrac{1}{3}$) × π × $r^{2}$ × h = ($\dfrac{1}{3}$) × 3,14 × $3^{2}$ × 4 = ($\dfrac{1}{3}$) × 3,14 × 9 × 4 = 3,14 × 3 × 4 = **37,68 m³** (soit $37\,680$ litres d'eau).
 
 ---
 
@@ -181,7 +181,7 @@ Dans un repère orthonormé, si E(2 ; -1) et F(6 ; 2), quelle est la longueur ex
 - C) $\sqrt{7}$  
 - D) 7  
 *Réponse correcte :* B  
-*Explication :* EF² = (6 - 2)² + (2 - (-1))² = 4² + 3² = 16 + 9 = 25, d'où EF = $\sqrt{25}$ = 5.
+*Explication :* $EF^{2}$ = (6 - 2)² + (2 - (-1))² = $4^{2}$ + $3^{2}$ = 16 + 9 = 25, d'où EF = $\sqrt{25}$ = 5.
 
 **Question 2 :**  
 Quelle est l'équation de la droite passant par le point P(0 ; 3) et ayant pour coefficient directeur a = -2 ?  
@@ -244,4 +244,4 @@ Quel est le volume d'un cône de rayon r = 3 cm et de hauteur h = 7 cm (prendre 
 - C) 66 cm³  
 - D) 198 cm³  
 *Réponse correcte :* C  
-*Explication :* V = ($\dfrac{1}{3}$) × π × r² × h = ($\dfrac{1}{3}$) × ($\dfrac{22}{7}$) × 9 × 7 = ($\dfrac{1}{3}$) × 22 × 9 = 22 × 3 = 66 cm³.
+*Explication :* V = ($\dfrac{1}{3}$) × π × $r^{2}$ × h = ($\dfrac{1}{3}$) × ($\dfrac{22}{7}$) × 9 × 7 = ($\dfrac{1}{3}$) × 22 × 9 = 22 × 3 = 66 cm³.

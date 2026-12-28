@@ -63,8 +63,8 @@
   **t = $\dfrac{V}{D}$**
 
 *Application pour la cuve de sirop :*  
-- Volume V = B × h = 2,4 × 3 = 7,2 m³ = **7 200 Litres**.  
-- Temps t = 7 200 ÷ 120 = **60 minutes = 1 heure** pile !
+- Volume V = B × h = 2,4 × 3 = 7,2 m³ = **$7\,200$ Litres**.  
+- Temps t = $7\,200$ ÷ 120 = **60 minutes = 1 heure** pile !
 
 #### B. Masse volumique d'un solide prismatique
 - La **masse volumique (ρ)** d'un matériau est la masse d'un mètre cube (ou d'un cm³) de ce matériau :  
@@ -90,9 +90,9 @@ Deux ouvriers ne peuvent pas la soulever seuls sans risque (charge maximale reco
 - **Distance sur le plan = Distance réelle × Échelle**
 
 *Exemple avec la carte routière du Gabon à l'échelle $\dfrac{1}{1}$ 000 000 :*  
-- L'échelle $\dfrac{1}{1}$ 000 000 signifie que **1 cm sur la carte représente 1 000 000 cm dans la réalité**.  
-- Convertissons 1 000 000 cm en kilomètres :  
-  1 000 000 cm = 10 000 m = **10 km**.  
+- L'échelle $\dfrac{1}{1}$ 000 000 signifie que **1 cm sur la carte représente $1\,000\,000$ cm dans la réalité**.  
+- Convertissons $1\,000\,000$ cm en kilomètres :  
+  $1\,000\,000$ cm = $10\,000$ m = **10 km**.  
   *1 cm sur la carte représente donc 10 km réels sur le terrain !*  
 - Si la distance mesurée à la règle entre Libreville et Kango est de 9,8 cm :  
   Distance réelle = 9,8 × 10 km = **98 kilomètres**.
@@ -160,14 +160,14 @@ c) Combien de temps faut-il à un automobiliste roulant à 80 km/h pour parcouri
 
 **Exercice $2{,}1$ : Débit et remplissage**  
 Une piscine d'un hôtel de Lambaréné a la forme d'un prisme droit d'une contenance totale de 45 m³.  
-On la remplit à l'aide d'une pompe délivrant un débit constant de 15 000 Litres par heure.  
+On la remplit à l'aide d'une pompe délivrant un débit constant de $15\,000$ Litres par heure.  
 1. Exprimer la capacité de la piscine en Litres.  
 2. Combien de temps (en heures) faudra-t-il pour la remplir complètement ?  
 3. Si le remplissage commence à 06h30 du matin, à quelle heure sera-t-elle pleine ?  
 
 **Exercice $2{,}2$ : Masse d'un bloc de granit**  
 Dans une carrière près de Makokou, on extrait un bloc de granit taillé en prisme droit à base triangulaire. La base a une aire de 1,2 m² et la hauteur est de 2,5 m.  
-La masse volumique du granit est de 2 700 kg/m³.  
+La masse volumique du granit est de $2\,700$ kg/m³.  
 1. Calculer le volume du bloc de granit.  
 2. Calculer la masse totale de ce bloc en kg, puis en tonnes.  
 
@@ -205,9 +205,9 @@ Le train Express de la SETRAG assure la liaison ferroviaire reliant la gare d'Ow
 
 ### Corrigé Niveau 1
 - **Exercice $1{,}1$ :**  
-  1. 1 cm sur la carte représente 200 000 cm = 2 000 m = **2 km** réels. (1 pt)  
-  2. Distance réelle = 5 × 2 km = **10 km** (ou 5 × 200 000 cm = 1 000 000 cm = 10 km). (1 pt)  
-  3. 40 km = 4 000 000 cm. Longueur sur la carte = 4 000 000 ÷ 200 000 = **20 cm** (ou 40 ÷ 2 = 20 cm). (1 pt)  
+  1. 1 cm sur la carte représente $200\,000$ cm = $2\,000$ m = **2 km** réels. (1 pt)  
+  2. Distance réelle = 5 × 2 km = **10 km** (ou 5 × $200\,000$ cm = $1\,000\,000$ cm = 10 km). (1 pt)  
+  3. 40 km = $4\,000\,000$ cm. Longueur sur la carte = $4\,000\,000$ ÷ $200\,000$ = **20 cm** (ou 40 ÷ 2 = 20 cm). (1 pt)  
 
 - **Exercice $1{,}2$ :**  
   1. a) 1,5 h = **1 h 30 min** ; b) 2,25 h = 2 h + 0,25 × 60 = **2 h 15 min** ; c) 4,7 h = 4 h + 0,7 × 60 = **4 h 42 min**. (1,5 pt)  
@@ -222,22 +222,22 @@ Le train Express de la SETRAG assure la liaison ferroviaire reliant la gare d'Ow
 
 ### Corrigé Niveau 2
 - **Exercice $2{,}1$ :**  
-  1. 45 m³ = 45 × 1 000 = **45 000 Litres**. (1 pt)  
-  2. Temps t = $\dfrac{V}{D}$ébit = 45 000 ÷ 15 000 = **3 heures**. (1 pt)  
+  1. 45 m³ = 45 × $1\,000$ = **$45\,000$ Litres**. (1 pt)  
+  2. Temps t = $\dfrac{V}{D}$ébit = $45\,000$ ÷ $15\,000$ = **3 heures**. (1 pt)  
   3. Heure d'achèvement : 06h30 + 3h = **09h30**. (1 pt)  
 
 - **Exercice $2{,}2$ :**  
   1. Volume du prisme : V = B × h = 1,2 × 2,5 = **3 m³**. (1,5 pt)  
-  2. Masse m = ρ × V = 2 700 × 3 = **8 100 kg**.  
-     En tonnes : 8 100 kg = **8,1 tonnes**. (1,5 pt)  
+  2. Masse m = ρ × V = $2\,700$ × 3 = **$8\,100$ kg**.  
+     En tonnes : $8\,100$ kg = **8,1 tonnes**. (1,5 pt)  
 
 ---
 
 ### Corrigé Niveau 3 (Transgabonais)
 1. **Partie A : Étude cartographique**  
-   a) L'échelle $\dfrac{1}{500}$ 000 signifie que 1 cm sur la carte représente 500 000 cm réels sur le terrain, soit **5 km**. (1 pt)  
-   b) 650 km = 65 000 000 cm.  
-      Distance sur carte = 65 000 000 ÷ 500 000 = 650 ÷ 5 = **130 cm** (soit 1,30 m). (1,5 pt)  
+   a) L'échelle $\dfrac{1}{500}$ 000 signifie que 1 cm sur la carte représente $500\,000$ cm réels sur le terrain, soit **5 km**. (1 pt)  
+   b) 650 km = $65\,000\,000$ cm.  
+      Distance sur carte = $65\,000\,000$ ÷ $500\,000$ = 650 ÷ 5 = **130 cm** (soit 1,30 m). (1,5 pt)  
    c) Distance réelle Owendo–Booué : 70 cm × 5 $\dfrac{km}{cm}$ = **350 km**. (1,5 pt)  
 
 2. **Partie B : Vitesses et Horaires**  
@@ -264,7 +264,7 @@ Que représente 1 cm sur une carte à l'échelle $\dfrac{1}{100}$ 000 ?
 - C) 10 km  
 - D) 100 km  
 > **Réponse : B**  
-> *Explication :* 100 000 cm = 1 000 m = 1 km.
+> *Explication :* $100\,000$ cm = $1\,000$ m = 1 km.
 
 ---
 
@@ -313,24 +313,24 @@ Si une voiture roule à 90 km/h pendant 20 minutes ($\dfrac{1}{3}$ d'heure), que
 ---
 
 ### Question 6
-Un réservoir de 6 000 litres est rempli par une pompe dont le débit est de 50 L/min. Combien de temps faut-il pour le remplir ?  
+Un réservoir de $6\,000$ litres est rempli par une pompe dont le débit est de 50 L/min. Combien de temps faut-il pour le remplir ?  
 - A) 50 min  
 - B) 300 minutes  
 - C) 60 minutes  
 - D) 200 minutes  
 > **Réponse : A**  
-> *Explication :* Temps = 6 000 ÷ 50 = 50 min (soit 2 heures).
+> *Explication :* Temps = $6\,000$ ÷ 50 = 50 min (soit 2 heures).
 
 ---
 
 ### Question 7
 Quelle est la masse d'un solide de volume 2 m³ ayant une masse volumique de 700 kg/m³ ?  
 - A) 350 kg  
-- B) 1 400 kg  
+- B) $1\,400$ kg  
 - C) 700 kg  
-- D) 2 800 kg  
+- D) $2\,800$ kg  
 > **Réponse : B**  
-> *Explication :* Masse = Masse volumique × Volume = 700 × 2 = 1 400 kg.
+> *Explication :* Masse = Masse volumique × Volume = 700 × 2 = $1\,400$ kg.
 
 ---
 

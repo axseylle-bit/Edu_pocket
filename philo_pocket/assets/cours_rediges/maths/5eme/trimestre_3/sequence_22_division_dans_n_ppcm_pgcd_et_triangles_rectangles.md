@@ -63,12 +63,12 @@ D'autre part, le chef de gare dispose de **72 gilets de sécurité orange** et d
   2. On multiplie uniquement les **facteurs premiers communs**, chacun étant affecté de son **plus petit exposant**.
 
 *Exemple pour 72 et 54 :*  
-- 72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = **2³ × 3²**  
-- 54 = 2 × 27 = 2 × 3 × 9 = 2 × 3 × 3 × 3 = **2¹ × 3³**  
+- 72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = **$2^{3}$ × $3^{2}$**  
+- 54 = 2 × 27 = 2 × 3 × 9 = 2 × 3 × 3 × 3 = **2¹ × $3^{3}$**  
 Facteurs communs : 2 et 3.  
 Plus petit exposant pour 2 : 1 (soit 2¹).  
-Plus petit exposant pour 3 : 2 (soit 3²).  
-**PGCD(72, 54) = 2¹ × 3² = 2 × 9 = 18**.  
+Plus petit exposant pour 3 : 2 (soit $3^{2}$).  
+**PGCD(72, 54) = 2¹ × $3^{2}$ = 2 × 9 = 18**.  
 Le chef de gare peut former au maximum **18 équipes identiques**.  
 Chaque équipe recevra : 72 ÷ 18 = 4 gilets et 54 ÷ 18 = 3 casques.
 
@@ -80,12 +80,12 @@ Chaque équipe recevra : 72 ÷ 18 = 4 gilets et 54 ÷ 18 = 3 casques.
   2. On multiplie **tous les facteurs premiers** (communs et non communs), chacun étant affecté de son **plus grand exposant**.
 
 *Exemple pour 12 et 18 :*  
-- 12 = 2² × 3¹  
-- 18 = 2¹ × 3²  
+- 12 = $2^{2}$ × 3¹  
+- 18 = 2¹ × $3^{2}$  
 Tous les facteurs : 2 et 3.  
-Plus grand exposant pour 2 : 2 (soit 2² = 4).  
-Plus grand exposant pour 3 : 2 (soit 3² = 9).  
-**PPCM(12, 18) = 2² × 3² = 4 × 9 = 36**.  
+Plus grand exposant pour 2 : 2 (soit $2^{2}$ = 4).  
+Plus grand exposant pour 3 : 2 (soit $3^{2}$ = 9).  
+**PPCM(12, 18) = $2^{2}$ × $3^{2}$ = 4 × 9 = 36**.  
 Les deux trains miniers se retrouveront au départ dans exactement **36 jours** !
 
 ---
@@ -217,9 +217,9 @@ Les deux côtés de quai mesurent AB = 30 mètres et AC = 40 mètres. L'hypotén
 
 ### Corrigé Niveau 1
 - **Exercice $1{,}1$ :**  
-  1. 40 = 2 × 2 × 2 × 5 = **2³ × 5** ; 60 = 2 × 2 × 3 × 5 = **2² × 3 × 5**. (1 pt)  
-  2. a) PGCD(40, 60) = 2² × 5 = 4 × 5 = **20**. (1 pt)  
-     b) PPCM(40, 60) = 2³ × 3 × 5 = 8 × 3 × 5 = **120**. (1 pt)  
+  1. 40 = 2 × 2 × 2 × 5 = **$2^{3}$ × 5** ; 60 = 2 × 2 × 3 × 5 = **$2^{2}$ × 3 × 5**. (1 pt)  
+  2. a) PGCD(40, 60) = $2^{2}$ × 5 = 4 × 5 = **20**. (1 pt)  
+     b) PPCM(40, 60) = $2^{3}$ × 3 × 5 = 8 × 3 × 5 = **120**. (1 pt)  
 
 - **Exercice $1{,}2$ :**  
   1. L'hypoténuse est le côté opposé à l'angle droit en E, soit le segment **[FG]**. (0,5 pt)  
@@ -234,8 +234,8 @@ Les deux côtés de quai mesurent AB = 30 mètres et AC = 40 mètres. L'hypotén
 
 ### Corrigé Niveau 2
 - **Exercice $2{,}1$ :**  
-  1. 168 = 2³ × 3 × 7 ; 264 = 2³ × 3 × 11. (1 pt)  
-  2. PGCD(168, 264) = 2³ × 3 = 8 × 3 = **24**. (1 pt)  
+  1. 168 = $2^{3}$ × 3 × 7 ; 264 = $2^{3}$ × 3 × 11. (1 pt)  
+  2. PGCD(168, 264) = $2^{3}$ × 3 = 8 × 3 = **24**. (1 pt)  
   3. En divisant par 24 : $\dfrac{168}{264}$ = (168 ÷ 24) / (264 ÷ 24) = **$\dfrac{7}{11}$**. La fraction $\dfrac{7}{11}$ est irréductible. (1 pt)  
 
 - **Exercice $2{,}2$ :**  
@@ -252,11 +252,11 @@ Les deux côtés de quai mesurent AB = 30 mètres et AC = 40 mètres. L'hypotén
    d) ang(ACB) = 90° - 53° = **37°**. (1 pt)  
 
 2. **Partie Arithmétique :**  
-   a) 15 = 3 × 5 et 25 = 5².  
-      PPCM(15, 25) = 3 × 5² = 3 × 25 = **75 secondes**.  
+   a) 15 = 3 × 5 et 25 = $5^{2}$.  
+      PPCM(15, 25) = 3 × $5^{2}$ = 3 × 25 = **75 secondes**.  
       Les deux feux clignoteront à nouveau ensemble après 75 s, soit **1 minute et 15 secondes** (à 20h01min15s). (1,5 pt)  
-   b) 180 = 2² × 3² × 5 ; 120 = 2³ × 3 × 5.  
-      PGCD(180, 120) = 2² × 3 × 5 = 4 × 3 × 5 = **60**.  
+   b) 180 = $2^{2}$ × $3^{2}$ × 5 ; 120 = $2^{3}$ × 3 × 5.  
+      PGCD(180, 120) = $2^{2}$ × 3 × 5 = 4 × 3 × 5 = **60**.  
       Le contremaître peut former au maximum **60 tronçons identiques**.  
       Chaque tronçon contiendra : 180 ÷ 60 = **3 mètres de chaîne** et 120 ÷ 60 = **2 bouées**. (2 pts)  
 
@@ -276,7 +276,7 @@ Quel est le PGCD de 24 et 36 ?
 - C) 72  
 - D) 4  
 > **Réponse : B**  
-> *Explication :* 24 = 2³ × 3 et 36 = 2² × 3². PGCD = 2² × 3 = 12.
+> *Explication :* 24 = $2^{3}$ × 3 et 36 = $2^{2}$ × $3^{2}$. PGCD = $2^{2}$ × 3 = 12.
 
 ---
 
@@ -287,7 +287,7 @@ Quel est le PPCM de 6 et 8 ?
 - C) 24  
 - D) 14  
 > **Réponse : C**  
-> *Explication :* 6 = 2 × 3 et 8 = 2³. PPCM = 2³ × 3 = 8 × 3 = 24.
+> *Explication :* 6 = 2 × 3 et 8 = $2^{3}$. PPCM = $2^{3}$ × 3 = 8 × 3 = 24.
 
 ---
 

@@ -25,7 +25,7 @@
 
 À l'issue de cette séquence d'apprentissage de 4 heures, l'élève de 6ème doit être capable de :
 
-1. **Savoirs (Connaissances théoriques) :**   - Définir la médiatrice d'un segment comme la droite qui est à la fois perpendiculaire à ce segment et qui passe par son milieu.   - Reconnaître et reproduire le double codage géométrique normalisé d'une médiatrice : le symbole d'angle droit (⊥) et les marques d'égalité de longueur sur les deux segments moitiés.   - Énoncer le théorème de l'équidistance (propriété caractéristique) :   * « Tout point de la médiatrice d'un segment est à égale distance des extrémités de ce segment. »   * « Réciproquement, tout point équidistant des extrémités d'un segment appartient à sa médiatrice. »
+1. **Savoirs (Connaissances théoriques) :**   - Définir la médiatrice d'un segment comme la droite qui est à la fois perpendiculaire à ce segment et qui passe par son milieu.   - Reconnaître et reproduire le double codage géométrique normalisé d'une médiatrice : le symbole d'angle droit ($\perp$) et les marques d'égalité de longueur sur les deux segments moitiés.   - Énoncer le théorème de l'équidistance (propriété caractéristique) :   * « Tout point de la médiatrice d'un segment est à égale distance des extrémités de ce segment. »   * « Réciproquement, tout point équidistant des extrémités d'un segment appartient à sa médiatrice. »
 
 2. **Savoir-faire (Habiletés opératoires) :**   - Construire la médiatrice d'un segment à l'aide de la règle graduée et de l'équerre (Méthode 1).   - Construire la médiatrice d'un segment uniquement à l'aide du compas et d'une règle non graduée (Méthode 2 canonique).   - Utiliser la propriété de la médiatrice pour prouver que deux longueurs sont égales (MA = MB).   - Justifier rigoureusement l'appartenance d'un point à la médiatrice sans tracer la droite.
 
@@ -51,14 +51,14 @@
 
 ### Phase 2 : Situation d'apprentissage & Découverte (40 minutes)
 * **Situation concrète :**   > *Deux villages voisins dans la province du Haut-Ogooué, Bongoville (point A) et Léconi (point B), sont reliés par une route rectiligne de 20 km. La Société d'Énergie et d'Eau du Gabon (SEEG) doit installer un transformateur électrique haute tension sur une ligne droite (d) qui coupe la route à angle droit exactement à mi-chemin.*   > *1. Quelles sont les deux propriétés géométriques que possède la ligne (d) ?*   > *2. Réaliser la figure à l'échelle (1 cm pour 2 km).*
-* **Activité des Élèves (travail individuel puis binômes) :**   - Tracé du segment [AB] = 10 cm.   - Mesure du milieu I à 5 cm. Codage des deux moitiés [IA] et [IB] par un double trait.   - Positionnement de l'angle droit de l'équerre sur le segment [AB] au point I, prolongement de la droite à la règle.   - Ajout du symbole d'angle droit en I.
+* **Activité des Élèves (travail individuel puis binômes) :**   - Tracé du segment $[AB]$ = 10 cm.   - Mesure du milieu I à 5 cm. Codage des deux moitiés [IA] et [IB] par un double trait.   - Positionnement de l'angle droit de l'équerre sur le segment [AB] au point I, prolongement de la droite à la règle.   - Ajout du symbole d'angle droit en I.
 * **Mise en commun & Synthèse (25 minutes) :**   - Formulation de la définition : « La médiatrice d'un segment est la droite qui passe par le milieu de ce segment et qui lui est perpendiculaire. »
 
 ### Phase 3 : Structuration & Trace écrite du cours (30 minutes)
 * Recopie ordonnée dans le cahier de cours : définition, double codage obligatoire, protocole de tracé à la règle et à l'équerre.
 
 ### Phase 4 : Évaluation formative (10 minutes)
-* Exercice flash : Tracer sur ardoise un segment [EF] = 7 cm oblique, et construire sa médiatrice (d) à la règle et à l'équerre.
+* Exercice flash : Tracer sur ardoise un segment $[EF]$ = 7 cm oblique, et construire sa médiatrice (d) à la règle et à l'équerre.
 
 ---
 
@@ -90,7 +90,7 @@
 La **médiatrice d'un segment** est la droite qui passe par le **milieu** de ce segment et qui lui est **perpendiculaire**.
 
 Soit [AB] un segment et I son milieu :
-La droite  (d)  est la médiatrice de  [AB] ⇔ \begin{cases} I ∈ (d)  avec  IA = IB \\ (d) ⊥ (AB) \end{cases}
+La droite  (d)  est la médiatrice de  [AB] ⇔ \begin{cases} I ∈ (d)  avec  IA = IB \\ (d) $\perp$ (AB) \end{cases}
 
 ### B. Le double codage obligatoire
 Pour qu'une figure géométrique montre clairement qu'une droite est la médiatrice d'un segment, on doit faire figurer **deux codages indispensables** :
@@ -211,7 +211,7 @@ Répondre par VRAI ou FAUX en justifiant brièvement :
 Sur les 4 figures ci-dessous, préciser dans quel(s) cas la droite (d) est la médiatrice du segment [AB] :
 - **Figure 1 :** (d) coupe [AB] en formant un angle droit, mais IA = 3 cm et IB = 5 cm.
 - **Figure 2 :** (d) coupe [AB] en son milieu I (IA = IB = 4 cm), mais l'angle en I mesure 75°.
-- **Figure 3 :** (d) coupe [AB] en I avec un angle droit (⊥) et IA = IB.
+- **Figure 3 :** (d) coupe [AB] en I avec un angle droit ($\perp$) et IA = IB.
 - **Figure 4 :** (d) passe par un point P tel que PA = PB, mais ne coupe pas le segment.
 
 ### Exercice 1.3 : Construction guidée à la règle et à l'équerre (2 points)
@@ -287,7 +287,7 @@ Pour coder complètement une médiatrice sur un dessin, quels symboles doit-on m
 * C) Un symbole d'angle droit ET les marques de longueurs égales
 * D) Deux flèches parallèles
 * **Bonne réponse : C**
-* *Justification didactique :* La médiatrice exige la double condition : perpendicularité (⊥) et milieu (longueurs égales).
+* *Justification didactique :* La médiatrice exige la double condition : perpendicularité ($\perp$) et milieu (longueurs égales).
 
 ---
 
@@ -385,7 +385,7 @@ Si A et B sont deux points situés sur un cercle de centre O, alors :
 ### 2. CORRIGÉ DU NIVEAU 2 (RAISONNEMENT)
 
 ### Exercice 2.1
-1. Tracé de [CD] = 6 cm.
+1. Tracé de CD = 6 cm.
 2. Tracé des deux arcs de compas de rayon 4 cm centrés en C et D. Tracé de la droite reliant les deux intersections.
 3. et 4. Placement d'un point S sur (\Delta) et tracé des segments [SC] et [SD].
 5. **Nature du triangle SCD :**   Puisque le point S appartient à la médiatrice (\Delta) de [CD], il est équidistant de ses extrémités C et D.   On a donc : **SC = SD**.   Un triangle ayant deux côtés de même longueur est un **triangle isocèle en S**.
@@ -410,7 +410,7 @@ Si A et B sont deux points situés sur un cercle de centre O, alors :
 - Distance réelle = 16 km.
 - Échelle : 1 cm \leftrightarrow 2 km.
 - Longueur sur le dessin : 16 ÷ 2 = **8 cm**.
-- On trace le segment [AB] = 8 cm, puis on construit sa médiatrice (d) au compas.
+- On trace le segment $[AB]$ = 8 cm, puis on construit sa médiatrice (d) au compas.
 
 ### Étape 3 : Emplacement exact sur le terrain
 - L'antenne R doit être à la fois sur la médiatrice (d) (pour l'équidistance) et sur la ligne haute tension (L) (pour l'électricité).
@@ -430,7 +430,7 @@ Si A et B sont deux points situés sur un cercle de centre O, alors :
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Conversion correcte de l'échelle (16 km \rightarrow 8 cm).<br>- Tracé soigné de la médiatrice au compas.<br>- Application rigoureuse de la propriété : R ∈ Médiatrice ⇒ RA = RB. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Déduction exacte de la distance RB = 10 km.<br>- Identification juste de la nature du triangle : triangle isocèle en R. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Soin des tracés géométriques et traits de compas visibles.<br>- Clarté de la rédaction et présence des unités de mesure (km, cm). | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
 
 
 ## Solutions détaillées des Travaux Dirigés

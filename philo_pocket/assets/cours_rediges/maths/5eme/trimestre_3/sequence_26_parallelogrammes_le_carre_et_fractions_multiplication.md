@@ -18,7 +18,7 @@
 À l'issue de cette séquence d'enseignement, l'élève de 5ème sera capable de :
 1. Définir le carré comme un quadrilatère à la fois rectangle et losange (quatre angles droits et quatre côtés de même longueur).
 2. Énoncer et exploiter les propriétés des diagonales du carré : elles sont de même longueur, perpendiculaires et se coupent en leur milieu.
-3. Identifier les quatre axes de symétrie et le centre de symétrie du carré, et calculer son périmètre (P = 4 × c) et son aire (A = c²).
+3. Identifier les quatre axes de symétrie et le centre de symétrie du carré, et calculer son périmètre (P = 4 × c) et son aire (A = $c^{2}$).
 4. Démontrer qu'un parallélogramme, un rectangle ou un losange est un carré à l'aide des critères de reconnaissance.
 5. Effectuer le produit de deux fractions en appliquant la règle : multiplier les numérateurs entre eux et les dénominateurs entre eux : ($\dfrac{a}{b}$) × ($\dfrac{c}{d}$) = (a × c) / (b × d).
 6. Simplifier astucieusement avant de multiplier (décomposition en facteurs) et calculer une fraction d'une grandeur concrète (salaires en FCFA, surfaces en hectares).
@@ -99,7 +99,7 @@ Un carré possède :
 #### E. Formules de Périmètre et d'Aire
 Pour un carré de côté c :
 - **Périmètre :** **P = 4 × c**  
-- **Aire :** **A = c × c = c²**
+- **Aire :** **A = c × c = $c^{2}$**
 
 ---
 
@@ -169,9 +169,9 @@ D = 7 × $\dfrac{5}{14}$
 
 **Exercice $1{,}3$ : Fraction d'une quantité**  
 Calculer :  
-a) Les $\dfrac{2}{3}$ de 180 000 FCFA  
+a) Les $\dfrac{2}{3}$ de $180\,000$ FCFA  
 b) Les $\dfrac{3}{5}$ de 50 kg de manioc  
-c) Les 7/10 de 1 200 élèves  
+c) Les 7/10 de $1\,200$ élèves  
 
 ---
 
@@ -215,14 +215,14 @@ G = (1 - $\dfrac{1}{3}$) × (1 - $\dfrac{1}{4}$) × (1 - $\dfrac{1}{5}$)
    - Démontrer que le triangle AOB est un triangle rectangle isocèle en O.  
 
 2. **Partie Numérique : Gestion des aliments et des recettes (Fractions)**  
-   Pour nourrir ses volailles, l'entrepreneure achète un stock mensuel de **4 800 kg de provende** (maïs et soja concassés).  
+   Pour nourrir ses volailles, l'entrepreneure achète un stock mensuel de **$4\,800$ kg de provende** (maïs et soja concassés).  
    - Au cours de la 1ère semaine, les volailles consomment **$\dfrac{1}{3}$** du stock total.  
    - Au cours de la 2ème semaine, elles consomment **$\dfrac{2}{5}$** du stock restant après la 1ère semaine.  
    a) Calculer en kg la masse d'aliment consommée la 1ère semaine.  
    b) Calculer la masse d'aliment restant à la fin de la 1ère semaine.  
    c) Calculer en kg la masse d'aliment consommée la 2ème semaine.  
    d) Exprimer la consommation de la 2ème semaine sous forme d'une fraction directe du stock initial en multipliant ($\dfrac{2}{5}$) × ($\dfrac{2}{3}$).  
-   e) La vente mensuelle des œufs génère une recette brute de 3 500 000 FCFA. Les charges d'exploitation représentent les **$\dfrac{3}{7}$** de cette recette. Calculer le bénéfice net réalisé par la ferme.  
+   e) La vente mensuelle des œufs génère une recette brute de $3\,500\,000$ FCFA. Les charges d'exploitation représentent les **$\dfrac{3}{7}$** de cette recette. Calculer le bénéfice net réalisé par la ferme.  
 
 ---
 
@@ -243,9 +243,9 @@ G = (1 - $\dfrac{1}{3}$) × (1 - $\dfrac{1}{4}$) × (1 - $\dfrac{1}{5}$)
   - D = (7 × 5) / 14 = (7 × 5) / (7 × 2) = **$\dfrac{5}{2}$**. (0,5 pt)  
 
 - **Exercice $1{,}3$ :**  
-  a) (180 000 × 2) ÷ 3 = **120 000 FCFA**. (0,5 pt)  
+  a) ($180\,000$ × 2) ÷ 3 = **$120\,000$ FCFA**. (0,5 pt)  
   b) (50 × 3) ÷ 5 = **30 kg**. (0,5 pt)  
-  c) (1 200 × 7) ÷ 10 = **840 élèves**. (0,5 pt)  
+  c) ($1\,200$ × 7) ÷ 10 = **840 élèves**. (0,5 pt)  
 
 ---
 
@@ -265,19 +265,19 @@ G = (1 - $\dfrac{1}{3}$) × (1 - $\dfrac{1}{4}$) × (1 - $\dfrac{1}{5}$)
 ### Corrigé Niveau 3 (Ferme d'Essassa)
 1. **Partie Géométrique :**  
    a) Périmètre = 4 × c = 4 × 60 = **240 mètres**. (1 pt)  
-   b) Aire = c² = 60 × 60 = **3 600 m²**. (1 pt)  
+   b) Aire = $c^{2}$ = 60 × 60 = **$3\,600$ m²**. (1 pt)  
    c) Diagonales :  
    - Les diagonales d'un carré sont perpendiculaires, donc **(AC) ⟂ (BD)**. (1 pt)  
    - Dans le triangle AOB : l'angle en O est droit (90°), et OA = OB (les demi-diagonales sont de même longueur). Le triangle AOB est donc **rectangle et isocèle en O**. (1,5 pt)  
 
 2. **Partie Numérique :**  
-   a) Consommation 1ère semaine : 4 800 × $\dfrac{1}{3}$ = **1 600 kg**. (1 pt)  
-   b) Reste fin 1ère semaine : 4 800 - 1 600 = **3 200 kg** (soit les $\dfrac{2}{3}$ du stock). (1 pt)  
-   c) Consommation 2ème semaine : 3 200 × $\dfrac{2}{5}$ = (3 200 × 2) ÷ 5 = **1 280 kg**. (1,5 pt)  
+   a) Consommation 1ère semaine : $4\,800$ × $\dfrac{1}{3}$ = **$1\,600$ kg**. (1 pt)  
+   b) Reste fin 1ère semaine : $4\,800$ - $1\,600$ = **$3\,200$ kg** (soit les $\dfrac{2}{3}$ du stock). (1 pt)  
+   c) Consommation 2ème semaine : $3\,200$ × $\dfrac{2}{5}$ = ($3\,200$ × 2) ÷ 5 = **$1\,280$ kg**. (1,5 pt)  
    d) Fraction directe : $\dfrac{2}{5}$ × $\dfrac{2}{3}$ = **$\dfrac{4}{15}$** du stock initial.  
-      Vérification : 4 800 × $\dfrac{4}{15}$ = 1 280 kg. (1 pt)  
-   e) Charges : 3 500 000 × $\dfrac{3}{7}$ = (3 500 000 ÷ 7) × 3 = 500 000 × 3 = 1 500 000 FCFA.  
-      Bénéfice net : 3 500 000 - 1 500 000 = **2 000 000 FCFA** (soit 3 500 000 × $\dfrac{4}{7}$). (1,5 pt)  
+      Vérification : $4\,800$ × $\dfrac{4}{15}$ = $1\,280$ kg. (1 pt)  
+   e) Charges : $3\,500\,000$ × $\dfrac{3}{7}$ = ($3\,500\,000$ ÷ 7) × 3 = $500\,000$ × 3 = $1\,500\,000$ FCFA.  
+      Bénéfice net : $3\,500\,000$ - $1\,500\,000$ = **$2\,000\,000$ FCFA** (soit $3\,500\,000$ × $\dfrac{4}{7}$). (1,5 pt)  
 
 ---
 
@@ -333,13 +333,13 @@ Quelle est la forme irréductible de ($\dfrac{3}{7}$) × ($\dfrac{14}{9}$) ?
 ---
 
 ### Question 5
-Que valent les $\dfrac{3}{4}$ de 80 000 FCFA ?  
-- A) 20 000 FCFA  
-- B) 60 000 FCFA  
-- C) 40 000 FCFA  
-- D) 50 000 FCFA  
+Que valent les $\dfrac{3}{4}$ de $80\,000$ FCFA ?  
+- A) $20\,000$ FCFA  
+- B) $60\,000$ FCFA  
+- C) $40\,000$ FCFA  
+- D) $50\,000$ FCFA  
 > **Réponse : B**  
-> *Explication :* (80 000 ÷ 4) × 3 = 20 000 × 3 = 60 000 FCFA.
+> *Explication :* ($80\,000$ ÷ 4) × 3 = $20\,000$ × 3 = $60\,000$ FCFA.
 
 ---
 

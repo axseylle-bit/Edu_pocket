@@ -187,7 +187,7 @@ Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs c
    m = (9 - 3) / (4 - 1) = $\dfrac{6}{3}$ = 2.  
    y = 2x + p => 3 = 2(1) + p => p = 1.  
    Équation de ($P_1P_2$) : **y = 2x + 1**.
-2. Pour $P_3$(7 ; 15) : on calcule 2 × 7 + 1 = 14 + 1 = 15 = $y_{$P_3$}$.  
+2. Pour $P_3$(7 ; 15) : on calcule 2 × 7 + 1 = 14 + 1 = 15 = $y_{P_3}$.  
    Les coordonnées de $P_3$ vérifient l'équation de la droite ($P_1P_2$), donc **les trois puits $P_1$, $P_2$ et $P_3$ sont parfaitement alignés**.
 3. La conduite secondaire est parallèle à ($P_1P_2$), donc son coefficient directeur est m = 2.  
    Elle passe par S(2 ; 8) : 8 = 2(2) + p' => 8 = 4 + p' => p' = 4.  

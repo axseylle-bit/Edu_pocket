@@ -27,7 +27,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 1 : Mobilisation des prérequis** | 15 minutes | Fait rechercher les diviseurs de 12, 15 et 7. | Écrit les divisions exactes : 12 = 1 × 12 = 2 × 6 = 3 × 4. Constate que 7 n'a que deux diviseurs. | Tableau, cahier de brouillon. |
 | **Phase 2 : Acquisition & Institutionnalisation** | 50 minutes | Définit un nombre premier (exactement 2 diviseurs : 1 et lui-même). Établit le crible d'Ératosthène jusqu'à 30. Enseigne la méthode des divisions successives pour décomposer en facteurs premiers. | Note la définition, retient pourquoi 1 n'est pas premier, pratique la décomposition en colonne avec les puissances. | Cahier de cours, règles de décomposition. |
-| **Phase 3 : Consolidation & Entraînement** | 35 minutes | Propose des nombres à décomposer : 60, 84, 180, 200. | Décompose pas à pas, écrit sous forme a² × b³ × ... | Fiche de TD, ardoise. |
+| **Phase 3 : Consolidation & Entraînement** | 35 minutes | Propose des nombres à décomposer : 60, 84, 180, 200. | Décompose pas à pas, écrit sous forme $a^{2}$ × $b^{3}$ × ... | Fiche de TD, ardoise. |
 | **Phase 4 : Évaluation & Intégration** | 20 minutes | Soumet un problème de conditionnement équitable de régimes de bananes et sacs de cacao à Oyem. | Utilise la décomposition en facteurs premiers pour trouver tous les partages possibles sans reste. | Cahier de devoir. |
 
 ---
@@ -56,9 +56,9 @@ Pour savoir si un nombre entier est divisible par un autre sans effectuer la div
 1. **Par 2 :** Son dernier chiffre (chiffre des unités) est pair : **0, 2, 4, 6 ou 8**.
 2. **Par 5 :** Son dernier chiffre est **0 ou 5**.
 3. **Par 10 :** Son dernier chiffre est **0**.
-4. **Par 4 :** Le nombre formé par ses **deux derniers chiffres** est un multiple de 4 (ex: 3 524 est divisible par 4 car 24 = 4 × 6).
+4. **Par 4 :** Le nombre formé par ses **deux derniers chiffres** est un multiple de 4 (ex: $3\,524$ est divisible par 4 car 24 = 4 × 6).
 5. **Par 3 :** La **somme de tous ses chiffres** est un multiple de 3 (ex: 471 car 4 + 7 + 1 = 12 et 12 est dans la table de 3).
-6. **Par 9 :** La **somme de tous ses chiffres** est un multiple de 9 (ex: 5 832 car 5 + 8 + 3 + 2 = 18 et 18 = 9 × 2).
+6. **Par 9 :** La **somme de tous ses chiffres** est un multiple de 9 (ex: $5\,832$ car 5 + 8 + 3 + 2 = 18 et 18 = 9 × 2).
 
 ---
 
@@ -120,14 +120,14 @@ Pour décomposer un entier en produit de facteurs premiers :
    1 |
 ```
 * Le produit des facteurs premiers est : 60 = 2 × 2 × 3 × 5.
-* En écriture avec puissances : **60 = 2² × 3 × 5**.
+* En écriture avec puissances : **60 = $2^{2}$ × 3 × 5**.
 
 #### Exemple guidé 2 : Décomposition de 84
 * 84 ÷ 2 = 42
 * 42 ÷ 2 = 21
 * 21 ÷ 3 = 7
 * 7 ÷ 7 = 1
-* En écriture avec puissances : **84 = 2² × 3 × 7**.
+* En écriture avec puissances : **84 = $2^{2}$ × 3 × 7**.
 
 ---
 
@@ -142,7 +142,7 @@ Pour décomposer un entier en produit de facteurs premiers :
 
 #### Exercice 1
 1. Parmi les nombres suivants, lesquels sont divisibles par 2 ? Par 3 ? Par 5 ? Par 9 ?  
-   Nombres : 144 ; 235 ; 510 ; 1 089 ; 720.
+   Nombres : 144 ; 235 ; 510 ; $1\,089$ ; 720.
 2. Parmi la liste suivante, identifier les nombres premiers :  
    9 ; 13 ; 21 ; 27 ; 29 ; 31 ; 39 ; 41.
 
@@ -167,8 +167,8 @@ Décomposer en produit de facteurs premiers en utilisant la disposition en colon
 
 #### Exercice 4
 On donne les décompositions de deux nombres A et B :  
-* A = 2³ × 3² × 5  
-* B = 2² × 3 × 7  
+* A = $2^{3}$ × $3^{2}$ × 5  
+* B = $2^{2}$ × 3 × 7  
 1. Calculer la valeur numérique entière de A et de B.
 2. Le nombre A est-il divisible par 10 ? Justifier sans refaire la division.
 3. Le nombre B est-il un multiple de 4 ? Justifier à l'aide de sa décomposition.
@@ -200,10 +200,10 @@ Chaque panier doit contenir exactement le même nombre de régimes de bananes et
    * **Divisibles par 3 (somme des chiffres multiple de 3) :**  
      - 144 (1+4+4=9)  
      - 510 (5+1+0=6)  
-     - 1 089 (1+0+8+9=18)  
+     - $1\,089$ (1+0+8+9=18)  
      - 720 (7+2+0=9)  
    * **Divisibles par 5 (terminent par 0 ou 5) :** 235 ; 510 ; 720.  
-   * **Divisibles par 9 (somme des chiffres multiple de 9) :** 144 ; 1 089 ; 720.  
+   * **Divisibles par 9 (somme des chiffres multiple de 9) :** 144 ; $1\,089$ ; 720.  
 2. **Nombres premiers :**  
    * **13** (diviseurs : 1 et 13)  
    * **29** (diviseurs : 1 et 29)  
@@ -218,35 +218,35 @@ Chaque panier doit contenir exactement le même nombre de régimes de bananes et
 4. Diviseurs de 50 : **1 ; 2 ; 5 ; 10 ; 25 ; 50**  
 
 ### Corrigé Exercice 3
-1. 72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = 2 × 2 × 2 × 3 × 3 = **2³ × 3²**  
-2. 120 = 120 ÷ 2 = 60 ÷ 2 = 30 ÷ 2 = 15 ÷ 3 = 5 ÷ 5 = 1 → **120 = 2³ × 3 × 5**  
-3. 180 = 180 ÷ 2 = 90 ÷ 2 = 45 ÷ 3 = 15 ÷ 3 = 5 ÷ 5 = 1 → **180 = 2² × 3² × 5**  
-4. 225 = 225 ÷ 3 = 75 ÷ 3 = 25 ÷ 5 = 5 ÷ 5 = 1 → **225 = 3² × 5²**  
-5. 300 = 300 ÷ 2 = 150 ÷ 2 = 75 ÷ 3 = 25 ÷ 5 = 5 ÷ 5 = 1 → **300 = 2² × 3 × 5²**  
+1. 72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = 2 × 2 × 2 × 3 × 3 = **$2^{3}$ × $3^{2}$**  
+2. 120 = 120 ÷ 2 = 60 ÷ 2 = 30 ÷ 2 = 15 ÷ 3 = 5 ÷ 5 = 1 → **120 = $2^{3}$ × 3 × 5**  
+3. 180 = 180 ÷ 2 = 90 ÷ 2 = 45 ÷ 3 = 15 ÷ 3 = 5 ÷ 5 = 1 → **180 = $2^{2}$ × $3^{2}$ × 5**  
+4. 225 = 225 ÷ 3 = 75 ÷ 3 = 25 ÷ 5 = 5 ÷ 5 = 1 → **225 = $3^{2}$ × $5^{2}$**  
+5. 300 = 300 ÷ 2 = 150 ÷ 2 = 75 ÷ 3 = 25 ÷ 5 = 5 ÷ 5 = 1 → **300 = $2^{2}$ × 3 × $5^{2}$**  
 
 ### Corrigé Exercice 4
 1. **Valeurs numériques :**  
-   * A = 2³ × 3² × 5 = 8 × 9 × 5 = 72 × 5 = **360**  
-   * B = 2² × 3 × 7 = 4 × 3 × 7 = 12 × 7 = **84**  
+   * A = $2^{3}$ × $3^{2}$ × 5 = 8 × 9 × 5 = 72 × 5 = **360**  
+   * B = $2^{2}$ × 3 × 7 = 4 × 3 × 7 = 12 × 7 = **84**  
 2. **Divisibilité de A par 10 :**  
    10 = 2 × 5. Dans la décomposition de A, on a à la fois le facteur 2 et le facteur 5 (2 × 5 = 10). Donc A est obligatoirement **divisible par 10**.  
 3. **Multiplicité de B par 4 :**  
-   B contient le facteur 2² = 4. B s'écrit donc 4 × (3 × 7) = 4 × 21. B est donc bien un **multiple de 4**.
+   B contient le facteur $2^{2}$ = 4. B s'écrit donc 4 × (3 × 7) = 4 × 21. B est donc bien un **multiple de 4**.
 
 ### Corrigé Exercice 5 (Situation gabonaise)
 1. **Décompositions :**  
-   * 180 = **2² × 3² × 5**  
-   * 120 = **2³ × 3 × 5**  
+   * 180 = **$2^{2}$ × $3^{2}$ × 5**  
+   * 120 = **$2^{3}$ × 3 × 5**  
 2. **15 paniers :**  
    15 = 3 × 5. Le produit 3 × 5 divise à la fois 180 et 120.  
    * Bananes par panier : 180 ÷ 15 = **12 régimes**.  
    * Sacs de manioc par panier : 120 ÷ 15 = **8 sacs**.  
    C'est donc parfaitement **possible**.  
 3. **25 paniers :**  
-   25 = 5 × 5 = 5². Or, dans la décomposition de 120 et de 180, le facteur 5 n'apparaît qu'une seule fois (5¹). Ni 180 ni 120 ne sont divisibles par 25. C'est donc **impossible**.  
+   25 = 5 × 5 = $5^{2}$. Or, dans la décomposition de 120 et de 180, le facteur 5 n'apparaît qu'une seule fois (5¹). Ni 180 ni 120 ne sont divisibles par 25. C'est donc **impossible**.  
 4. **Plus grand nombre de paniers (PGCD) :**  
    Pour trouver le plus grand diviseur commun, on prend les facteurs premiers communs avec leur plus petit exposant :  
-   Facteurs communs : 2² × 3¹ × 5¹ = 4 × 3 × 5 = **60**.  
+   Facteurs communs : $2^{2}$ × 3¹ × 5¹ = 4 × 3 × 5 = **60**.  
    La coopérative peut donc constituer au maximum **60 paniers identiques**.  
    * Composition de chaque panier :  
      - Bananes : 180 ÷ 60 = **3 régimes de bananes plantain**.  
@@ -296,11 +296,11 @@ Lequel de ces nombres est un nombre premier ?
 ### Question 4
 Quelle est la décomposition en produit de facteurs premiers de 36 ?  
 - A) 4 × 9  
-- B) 2² × 3²  
-- C) 6²  
+- B) $2^{2}$ × $3^{2}$  
+- C) $6^{2}$  
 - D) 2 × 18  
 > **Réponse : B**
-> *Explication :* 4 et 9 ne sont pas premiers. La décomposition en facteurs premiers exige des nombres premiers : 2² × 3² (car 2 et 3 sont premiers).
+> *Explication :* 4 et 9 ne sont pas premiers. La décomposition en facteurs premiers exige des nombres premiers : $2^{2}$ × $3^{2}$ (car 2 et 3 sont premiers).
 
 ### Question 5
 Un nombre est divisible par 9 si :  
@@ -324,10 +324,10 @@ Combien de diviseurs possède le nombre premier 19 ?
 Quelle est la décomposition de 50 en produit de facteurs premiers ?  
 - A) 5 × 10  
 - B) 2 × 25  
-- C) 2 × 5²  
-- D) 2² × 5  
+- C) 2 × $5^{2}$  
+- D) $2^{2}$ × 5  
 > **Réponse : C**
-> *Explication :* 50 = 2 × 25 = 2 × 5 × 5 = 2 × 5².
+> *Explication :* 50 = 2 × 25 = 2 × 5 × 5 = 2 × $5^{2}$.
 
 ### Question 8
 Si un nombre entier se termine par 0, il est obligatoirement divisible par :  

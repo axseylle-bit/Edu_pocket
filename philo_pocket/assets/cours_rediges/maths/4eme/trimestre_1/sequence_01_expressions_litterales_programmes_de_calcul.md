@@ -45,7 +45,7 @@
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 À Libreville, un opérateur de téléphonie mobile propose un forfait prépayé pour les étudiants :
-- Un abonnement mensuel fixe de base de **1 500 FCFA**.
+- Un abonnement mensuel fixe de base de **$1\,500$ FCFA**.
 - Un tarif de communication de **50 FCFA par minute** d'appel vers tous les réseaux nationaux.
 
 1. Si un élève téléphone pendant 20 minutes dans le mois, combien paiera-t-il ?  
@@ -62,9 +62,9 @@
 > Ces lettres représentent des nombres variables ou inconnus.
 
 *Exemples concrets :*  
-- Facture de téléphone : **F = 1 500 + 50 × x**  
+- Facture de téléphone : **F = $1\,500$ + 50 × x**  
 - Périmètre d'un rectangle de côtés x et 5 : **P = 2 × (x + 5)**  
-- Aire d'un disque de rayon r : **A = π × r²**
+- Aire d'un disque de rayon r : **A = π × $r^{2}$**
 
 #### B. Conventions de simplification d'écriture (Obligatoires en 4ème)
 Pour alléger et accélérer les calculs, les mathématiciens appliquent les conventions suivantes :
@@ -74,8 +74,8 @@ Pour alléger et accélérer les calculs, les mathématiciens appliquent les con
    - Devant une parenthèse : 3 × (x + 4) s'écrit **3(x + 4)**.  
    - Entre deux parenthèses : (x + 1) × (x - 2) s'écrit **(x + 1)(x - 2)**.
 2. Écriture des puissances :  
-   - x × x s'écrit **x²** (se lit « x au carré »).  
-   - x × x × x s'écrit **x³** (se lit « x au cube »).
+   - x × x s'écrit **$x^{2}$** (se lit « x au carré »).  
+   - x × x × x s'écrit **$x^{3}$** (se lit « x au cube »).
 3. Le nombre 1 :  
    - 1 × x s'écrit simplement **x**.  
    - (-1) × x s'écrit **-x**.
@@ -87,9 +87,9 @@ Calculer la valeur numérique d'une expression littérale, c'est **remplacer la 
 3. Puis les multiplications et divisions.
 4. Enfin les additions et soustractions de gauche à droite.
 
-*Exemple guidé : Soit l'expression A = 3x² - 5x + 7.*  
+*Exemple guidé : Soit l'expression A = $3x^{2}$ - 5x + 7.*  
 - **Pour x = 2 :**  
-  A = 3 × 2² - 5 × 2 + 7  
+  A = 3 × $2^{2}$ - 5 × 2 + 7  
   A = 3 × 4 - 10 + 7  
   A = 12 - 10 + 7 = **9**.  
 - **Pour x = -3 (Attention aux nombres négatifs !) :**  
@@ -103,11 +103,11 @@ Calculer la valeur numérique d'une expression littérale, c'est **remplacer la 
 
 > 💡 **L'Astuce PhiloPocket : Rétablis les signes × cachés avant de remplacer !**  
 > Quand tu dois évaluer une expression pour une valeur négative, remets mentalement les signes de multiplication invisibles et place des parenthèses autour du nombre négatif :  
-> 4x² devient 4 × (x)²  =>  si x = -5 : 4 × (-5)² = 4 × 25 = 100 !
+> $4x^{2}$ devient 4 × (x)²  =>  si x = -5 : 4 × (-5)² = 4 × 25 = 100 !
 
-> ⚠️ **Le Piège Fréquent : Ne confonds jamais (-x)² et -x² !**  
+> ⚠️ **Le Piège Fréquent : Ne confonds jamais (-x)² et -$x^{2}$ !**  
 > - (-3)² = (-3) × (-3) = **+9** (le carré d'un nombre négatif est toujours positif).  
-> - -3² = -(3 × 3) = **-9** (le signe moins n'est pas sous la puissance).
+> - -$3^{2}$ = -(3 × 3) = **-9** (le signe moins n'est pas sous la puissance).
 
 ---
 
@@ -197,7 +197,7 @@ On considère un rectangle de largeur x et dont la longueur mesure 3 cm de plus 
 4. Calculer le périmètre et l'aire si x = 4 cm.  
 
 **Exercice $2{,}2$ : Évaluation avec des puissances et relatifs**  
-Soit l'expression F = 2x² - 3x + 5.  
+Soit l'expression F = $2x^{2}$ - 3x + 5.  
 1. Calculer F pour x = 3.  
 2. Calculer F pour x = -4. Détailler toutes les étapes de calcul.  
 3. Calculer F pour x = $\dfrac{1}{2}$.  
@@ -216,7 +216,7 @@ Soit l'expression F = 2x² - 3x + 5.
 À Port-Gentil, une jeune entreprise de logistique et de livraison express par tricycle motorisé propose deux formules de tarification pour les commerçants du grand marché :  
 
 - **Formule Express :** Pas d'abonnement fixe mensuel, mais un coût de **800 FCFA par course** effectuée.  
-- **Formule Sérénité :** Un abonnement mensuel fixe de **6 000 FCFA**, et chaque course est alors facturée à un tarif préférentiel de **500 FCFA**.  
+- **Formule Sérénité :** Un abonnement mensuel fixe de **$6\,000$ FCFA**, et chaque course est alors facturée à un tarif préférentiel de **500 FCFA**.  
 
 On désigne par **n** le nombre de courses effectuées par un commerçant au cours d'un mois.  
 
@@ -228,7 +228,7 @@ On désigne par **n** le nombre de courses effectuées par un commerçant au cou
    a) Maman Charlotte effectue 10 courses dans le mois. Calculer le coût pour chaque formule. Quelle formule est la plus avantageuse pour elle ?  
    b) Monsieur Ndong effectue 25 courses dans le mois. Calculer le coût pour chaque formule. Quelle formule doit-il choisir ?  
    c) Pour quel nombre exact de courses n les deux formules coûtent-elles exactement le même prix ?  
-      *(Résoudre l'équation 800n = 6 000 + 500n).*  
+      *(Résoudre l'équation 800n = $6\,000$ + 500n).*  
    d) À partir de combien de courses par mois la Formule Sérénité devient-elle plus économique ?  
 
 ---
@@ -241,7 +241,7 @@ On désigne par **n** le nombre de courses effectuées par un commerçant au cou
   - A = **7x**. (0,5 pt)  
   - B = **4ab**. (0,5 pt)  
   - C = **2(x + 3)**. (0,5 pt)  
-  - D = **y² + 5y**. (0,5 pt)  
+  - D = **$y^{2}$ + 5y**. (0,5 pt)  
   - E = **t - 8**. (0,5 pt)  
 
 - **Exercice $1{,}2$ :**  
@@ -261,11 +261,11 @@ On désigne par **n** le nombre de courses effectuées par un commerçant au cou
 - **Exercice $2{,}1$ :**  
   1. Longueur : L = **x + 3**. (0,5 pt)  
   2. Périmètre : P = 2 × (L + l) = 2(x + 3 + x) = 2(2x + 3) = **4x + 6**. (1 pt)  
-  3. Aire : A = l × L = **x(x + 3)** ou **x² + 3x**. (1 pt)  
-  4. Pour x = 4 cm : P = 4 × 4 + 6 = 16 + 6 = **22 cm** ; A = 4² + 3 × 4 = 16 + 12 = **28 cm²**. (1 pt)  
+  3. Aire : A = l × L = **x(x + 3)** ou **$x^{2}$ + 3x**. (1 pt)  
+  4. Pour x = 4 cm : P = 4 × 4 + 6 = 16 + 6 = **22 cm** ; A = $4^{2}$ + 3 × 4 = 16 + 12 = **28 cm²**. (1 pt)  
 
 - **Exercice $2{,}2$ :**  
-  1. Pour x = 3 : F = 2 × 3² - 3 × 3 + 5 = 2 × 9 - 9 + 5 = 18 - 9 + 5 = **14**. (1 pt)  
+  1. Pour x = 3 : F = 2 × $3^{2}$ - 3 × 3 + 5 = 2 × 9 - 9 + 5 = 18 - 9 + 5 = **14**. (1 pt)  
   2. Pour x = -4 : F = 2 × (-4)² - 3 × (-4) + 5 = 2 × 16 + 12 + 5 = 32 + 12 + 5 = **49**. (1,5 pt)  
   3. Pour x = $\dfrac{1}{2}$ : F = 2 × ($\dfrac{1}{4}$) - $\dfrac{3}{2}$ + 5 = $\dfrac{1}{2}$ - $\dfrac{3}{2}$ + 5 = -$\dfrac{2}{2}$ + 5 = -1 + 5 = **4**. (1 pt)  
 
@@ -280,23 +280,23 @@ On désigne par **n** le nombre de courses effectuées par un commerçant au cou
 ### Corrigé Niveau 3 (Livraisons à Port-Gentil)
 1. **Partie A : Formalisation**  
    a) Formule Express : **E(n) = 800n**. (1 pt)  
-   b) Formule Sérénité : **S(n) = 6 000 + 500n**. (1 pt)  
+   b) Formule Sérénité : **S(n) = $6\,000$ + 500n**. (1 pt)  
 
 2. **Partie B : Comparaison**  
    a) Pour n = 10 courses :  
-      - E(10) = 800 × 10 = **8 000 FCFA**.  
-      - S(10) = 6 000 + 500 × 10 = 6 000 + 5 000 = **11 000 FCFA**.  
-      La **Formule Express** est plus avantageuse pour Maman Charlotte (économie de 3 000 FCFA). (1,5 pt)  
+      - E(10) = 800 × 10 = **$8\,000$ FCFA**.  
+      - S(10) = $6\,000$ + 500 × 10 = $6\,000$ + $5\,000$ = **$11\,000$ FCFA**.  
+      La **Formule Express** est plus avantageuse pour Maman Charlotte (économie de $3\,000$ FCFA). (1,5 pt)  
    b) Pour n = 25 courses :  
-      - E(25) = 800 × 25 = **20 000 FCFA**.  
-      - S(25) = 6 000 + 500 × 25 = 6 000 + 12 500 = **18 500 FCFA**.  
-      La **Formule Sérénité** est plus avantageuse pour Monsieur Ndong (économie de 1 500 FCFA). (1,5 pt)  
+      - E(25) = 800 × 25 = **$20\,000$ FCFA**.  
+      - S(25) = $6\,000$ + 500 × 25 = $6\,000$ + $12\,500$ = **$18\,500$ FCFA**.  
+      La **Formule Sérénité** est plus avantageuse pour Monsieur Ndong (économie de $1\,500$ FCFA). (1,5 pt)  
    c) Égalité des prix :  
-      800n = 6 000 + 500n  
-      800n - 500n = 6 000  
-      300n = 6 000  
-      n = 6 000 ÷ 300 = **20 courses**.  
-      Pour exactement 20 courses, les deux formules coûtent le même prix (16 000 FCFA). (2 pts)  
+      800n = $6\,000$ + 500n  
+      800n - 500n = $6\,000$  
+      300n = $6\,000$  
+      n = $6\,000$ ÷ 300 = **20 courses**.  
+      Pour exactement 20 courses, les deux formules coûtent le même prix ($16\,000$ FCFA). (2 pts)  
    d) Dès que le commerçant effectue **21 courses ou plus** par mois, la Formule Sérénité devient la plus économique. (1 pt)  
 
 ---
@@ -320,7 +320,7 @@ Comment s'écrit de façon simplifiée l'expression : 4 × x × y ?
 ---
 
 ### Question 2
-Que vaut l'expression 3x² pour x = -2 ?  
+Que vaut l'expression $3x^{2}$ pour x = -2 ?  
 - A) -12  
 - B) 12  
 - C) -36  
@@ -365,7 +365,7 @@ Que donne l'expression 2(x + 5) après développement ?
 
 ### Question 6
 Quelle expression correspond au périmètre d'un carré de côté c ?  
-- A) c²  
+- A) $c^{2}$  
 - B) 4 + c  
 - C) 4c  
 - D) 2c  
@@ -375,7 +375,7 @@ Quelle expression correspond au périmètre d'un carré de côté c ?
 ---
 
 ### Question 7
-Pour x = -1, que vaut l'expression x² - x + 1 ?  
+Pour x = -1, que vaut l'expression $x^{2}$ - x + 1 ?  
 - A) 1  
 - B) -1  
 - C) 3  
@@ -386,13 +386,13 @@ Pour x = -1, que vaut l'expression x² - x + 1 ?
 ---
 
 ### Question 8
-Si un taxi à Libreville demande 1 000 FCFA de prise en charge plus 200 FCFA par km parcouru (x), la formule du prix de la course est :  
-- A) 1 000x + 200  
-- B) 1 200x  
-- C) 1 000 + 200x  
-- D) 200 + 1 000  
+Si un taxi à Libreville demande $1\,000$ FCFA de prise en charge plus 200 FCFA par km parcouru (x), la formule du prix de la course est :  
+- A) $1\,000$x + 200  
+- B) $1\,200$x  
+- C) $1\,000$ + 200x  
+- D) 200 + $1\,000$  
 > **Réponse : C**  
-> *Explication :* Prix fixe (1 000) + prix par kilomètre (200 × x) = 1 000 + 200x.
+> *Explication :* Prix fixe ($1\,000$) + prix par kilomètre (200 × x) = $1\,000$ + 200x.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

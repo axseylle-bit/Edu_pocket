@@ -109,22 +109,22 @@ Le géomètre souhaite connaître la longueur exacte des côtés de chaque parce
 * **Remarque fondamentale :** Un nombre strictement négatif **n'a pas de racine carrée** dans l'ensemble des réels (par exemple, $\sqrt{-9}$ n'existe pas car un carré réel est toujours positif ou nul).
 
 #### B. Table des carrés parfaits usuels (de 0 à 15)
-- 0² = 0  =>  $\sqrt{0}$ = 0
-- 1² = 1  =>  $\sqrt{1}$ = 1
-- 2² = 4  =>  $\sqrt{4}$ = 2
-- 3² = 9  =>  $\sqrt{9}$ = 3
-- 4² = 16 =>  $\sqrt{16}$ = 4
-- 5² = 25 =>  $\sqrt{25}$ = 5
-- 6² = 36 =>  $\sqrt{36}$ = 6
-- 7² = 49 =>  $\sqrt{49}$ = 7
-- 8² = 64 =>  $\sqrt{64}$ = 8
-- 9² = 81 =>  $\sqrt{81}$ = 9
-- 10² = 100 => $\sqrt{100}$ = 10
-- 11² = 121 => $\sqrt{121}$ = 11
-- 12² = 144 => $\sqrt{144}$ = 12
-- 13² = 169 => $\sqrt{169}$ = 13
-- 14² = 196 => $\sqrt{196}$ = 14
-- 15² = 225 => $\sqrt{225}$ = 15
+- $0^{2}$ = 0  =>  $\sqrt{0}$ = 0
+- $1^{2}$ = 1  =>  $\sqrt{1}$ = 1
+- $2^{2}$ = 4  =>  $\sqrt{4}$ = 2
+- $3^{2}$ = 9  =>  $\sqrt{9}$ = 3
+- $4^{2}$ = 16 =>  $\sqrt{16}$ = 4
+- $5^{2}$ = 25 =>  $\sqrt{25}$ = 5
+- $6^{2}$ = 36 =>  $\sqrt{36}$ = 6
+- $7^{2}$ = 49 =>  $\sqrt{49}$ = 7
+- $8^{2}$ = 64 =>  $\sqrt{64}$ = 8
+- $9^{2}$ = 81 =>  $\sqrt{81}$ = 9
+- $10^{2}$ = 100 => $\sqrt{100}$ = 10
+- $11^{2}$ = 121 => $\sqrt{121}$ = 11
+- $12^{2}$ = 144 => $\sqrt{144}$ = 12
+- $13^{2}$ = 169 => $\sqrt{169}$ = 13
+- $14^{2}$ = 196 => $\sqrt{196}$ = 14
+- $15^{2}$ = 225 => $\sqrt{225}$ = 15
 
 #### C. Propriétés opératoires des radicaux
 Pour tous nombres réels positifs a et b (avec b > 0 pour le quotient) :
@@ -190,7 +190,7 @@ De plus, la longueur d'une poutre de soutien oblique est donnée par la formule 
 2. 
    - A = 3$\sqrt{4 × 3}$ + 2$\sqrt{9 × 3}$ - $\sqrt{25 × 3}$ = 3(2$\sqrt{3}$) + 2(3$\sqrt{3}$) - 5$\sqrt{3}$ = 6$\sqrt{3}$ + 6$\sqrt{3}$ - 5$\sqrt{3}$ = 7$\sqrt{3}$.
    - B = $\sqrt{20 × 5}$ - $\sqrt{\dfrac{32}{2}}$ = $\sqrt{100}$ - $\sqrt{16}$ = 10 - 4 = 6.
-   - C = 2² × ($\sqrt{3}$)² - 3² × ($\sqrt{2}$)² = 4 × 3 - 9 × 2 = 12 - 18 = -6.
+   - C = $2^{2}$ × ($\sqrt{3}$)² - $3^{2}$ × ($\sqrt{2}$)² = 4 × 3 - 9 × 2 = 12 - 18 = -6.
 
 ### Niveau 3
 1. L'angle inscrit AMB intercepte le même arc AB que l'angle au centre $\widehat{AOB}$.

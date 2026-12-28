@@ -51,7 +51,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 - Le forage d'eau principal (point F) doit être installé à **égale distance** des deux hangars (FA = FB) pour des raisons d'équité de transport.
 - De plus, le forage doit se trouver sur le chemin rectiligne pavé (L) qui traverse la plantation.
 - Autour du forage, les maraîchers installent un canon d'arrosage automatique rotatif qui asperge un champ circulaire parfait de centre F et de **rayon R = 15 mètres**.
-- Une clôture circulaire en fil de fer barbelé doit être posée tout autour de cette zone arrosée pour empêcher les animaux errants de piétiner les cultures. Le grillage coûte **1 850 FCFA** le mètre linéaire.
+- Une clôture circulaire en fil de fer barbelé doit être posée tout autour de cette zone arrosée pour empêcher les animaux errants de piétiner les cultures. Le grillage coûte **$1\,850$ FCFA** le mètre linéaire.
 
 #### Chantier 2 : Le hangar solaire et la charpente
 - Monsieur Obame fait construire un nouveau hangar couvert de panneaux solaires.
@@ -62,7 +62,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 - Lors de la récolte de la semaine, la famille a produit :   - **360 kg** de manioc doux.   - **144 régimes** de bananes plantains.
 - Madame Obame souhaite charger ces produits dans un camionnette en confectionnant des lots identiques comprenant chacun le même nombre de kilogrammes de manioc et le même nombre de régimes de bananes, sans qu'il ne reste aucun produit à quai.
 - Elle hésite entre préparer **5 lots**, **9 lots** ou **12 lots**.
-- Pour la vente :   - Le kilogramme de manioc est vendu **450 FCFA**.   - Chaque régime de bananes est vendu **3 250 FCFA**.   - Les frais de transport en carburant s'élèvent à **18 500 FCFA**.
+- Pour la vente :   - Le kilogramme de manioc est vendu **450 FCFA**.   - Chaque régime de bananes est vendu **$3\,250$ FCFA**.   - Les frais de transport en carburant s'élèvent à **$18\,500$ FCFA**.
 
 ---
 
@@ -70,7 +70,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 1. **Tâche 1 (Géométrie - Médiatrice & Équidistance) :**   - Sur quel ensemble géométrique de points le forage F doit-il obligatoirement se trouver pour satisfaire la condition FA = FB ?   - Sur une feuille à l'échelle (1 cm pour 4 m), tracer le segment [AB] et construire sa médiatrice au compas.   - Expliquer comment déterminer géométriquement la position exacte du forage F.
 
-2. **Tâche 2 (Géométrie - Cercle & Périmètre) :**   - Calculer le périmètre de la zone circulaire d'arrosage (en prenant π \approx 3,14).   - Calculer la dépense totale en FCFA pour l'achat de la clôture en fil de fer barbelé.
+2. **Tâche 2 (Géométrie - Cercle & Périmètre) :**   - Calculer le périmètre de la zone circulaire d'arrosage (en prenant π ≈ 3,14).   - Calculer la dépense totale en FCFA pour l'achat de la clôture en fil de fer barbelé.
 
 3. **Tâche 3 (Géométrie - Angles & Mesures) :**   - L'angle de pente angle [BAC] = 32° est-il conforme aux préconisations de l'agronome ?   - Calculer la mesure de l'angle au sommet du toit angle [ABC].   - Préciser la nature de cet angle (aigu, droit, obtus ou plat).
 
@@ -86,14 +86,14 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 ### Résolution de la Tâche 1 : Forage et Médiatrice
 1. Pour que le forage F soit à égale distance des hangars A et B (FA = FB), le point F doit obligatoirement être situé sur la **médiatrice du segment [AB]**.   *(Propriété : Tout point équidistant des extrémités d'un segment appartient à sa médiatrice).*
-2. Échelle : 1 cm \leftrightarrow 4 m.   Distance réelle AB = 24 m. Longueur sur le dessin : 24 ÷ 4 = **6 cm**.   Tracé du segment [AB] = 6 cm et construction soignée de sa médiatrice (d) au compas.
+2. Échelle : 1 cm \leftrightarrow 4 m.   Distance réelle AB = 24 m. Longueur sur le dessin : 24 ÷ 4 = **6 cm**.   Tracé du segment $[AB]$ = 6 cm et construction soignée de sa médiatrice (d) au compas.
 3. Le forage F doit également se trouver sur le chemin (L). L'emplacement exact du forage est donc le **point d'intersection de la médiatrice (d) et de la droite (L)** : F = (d) \cap (L).
 
 ---
 
 ### Résolution de la Tâche 2 : Clôture circulaire
-1. **Périmètre de la zone circulaire :**   Le rayon est R = 15 m.   P = 2 × π × R   P \approx 2 × 3,14 × 15 = (2 × 15) × 3,14 = 30 × 3,14 = **94,2 mètres**   La zone d'arrosage mesure **94,2 mètres** de circonférence.
-2. **Coût de la clôture :**   Prix du mètre linéaire = 1 850 FCFA.   Coût total = 94,2 × 1 850   Calcul posé :   94,2 × 1 850 = 942 × 185 = **174 270 FCFA**.   La clôture coûtera **174 270 FCFA**.
+1. **Périmètre de la zone circulaire :**   Le rayon est R = 15 m.   P = 2 × π × R   P ≈ 2 × 3,14 × 15 = (2 × 15) × 3,14 = 30 × 3,14 = **94,2 mètres**   La zone d'arrosage mesure **94,2 mètres** de circonférence.
+2. **Coût de la clôture :**   Prix du mètre linéaire = $1\,850$ FCFA.   Coût total = 94,2 × $1\,850$   Calcul posé :   94,2 × $1\,850$ = 942 × 185 = **$174\,270$ FCFA**.   La clôture coûtera **$174\,270$ FCFA**.
 
 ---
 
@@ -112,10 +112,10 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 ---
 
 ### Résolution de la Tâche 5 : Bilan financier de la récolte
-1. **Recette du manioc :**   360 kg × 450 FCFA = **162 000 FCFA**.
-2. **Recette des bananes :**   144 régimes × 3 250 FCFA = **468 000 FCFA**.
-3. **Recette brute totale :**   162 000 + 468 000 = **630 000 FCFA**.
-4. **Bénéfice net après déduction du carburant (18 500 FCFA) :**   Bénéfice net = 630 000 - 18 500 = **611 500 FCFA**   Le bénéfice net réalisé s'élève à **611 500 FCFA**.
+1. **Recette du manioc :**   360 kg × 450 FCFA = **$162\,000$ FCFA**.
+2. **Recette des bananes :**   144 régimes × $3\,250$ FCFA = **$468\,000$ FCFA**.
+3. **Recette brute totale :**   $162\,000$ + $468\,000$ = **$630\,000$ FCFA**.
+4. **Bénéfice net après déduction du carburant ($18\,500$ FCFA) :**   Bénéfice net = $630\,000$ - $18\,500$ = **$611\,500$ FCFA**   Le bénéfice net réalisé s'élève à **$611\,500$ FCFA**.
 
 ---
 
@@ -125,9 +125,9 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 | :--- | :--- | :---: |
 | **Critère 1 : Pertinence de la production (C1)** | - Traduction géométrique correcte des consignes (équidistance \rightarrow médiatrice, clôture \rightarrow périmètre, toit \rightarrow somme des angles).<br>- Utilisation adéquate des critères de divisibilité et des opérations de commerce. | **2,0 pts** |
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Formule du périmètre P = 2π R appliquée avec π = 3,14.<br>- Calcul rigoureux de l'angle inconnu : 180° - 64° = 116°.<br>- Divisions et multiplications décimales posées sans faute d'alignement ou de retenue. | **2,0 pts** |
-| **Critère 3 : Cohérence de la réponse (C3)** | - Tous les résultats numériques sont exacts (94,2 m ; 174 270 F ; 116° ; composition des lots ; 611 500 F).<br>- Conclusion argumentée et logique à chaque étape. | **2,0 pts** |
+| **Critère 3 : Cohérence de la réponse (C3)** | - Tous les résultats numériques sont exacts (94,2 m ; $174\,270$ F ; 116° ; composition des lots ; $611\,500$ F).<br>- Conclusion argumentée et logique à chaque étape. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable des unités de mesure (m, ^°, kg, FCFA).<br>- Propreté des tracés au compas et rigueur de la mise en page. | **1,0 pt** |
-| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,$\dfrac{0}{7}$** |
+| **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
 
 ---
 
@@ -155,7 +155,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 ### 🛠️ ATELIER DE REMÉDIATION 4 : LES DEUX CONDITIONS SACRÉES DE LA MÉDIATRICE
 * **Diagnostic de l'erreur :** L'élève trace une droite perpendiculaire n'importe où sur le segment et l'appelle médiatrice, ou trace une droite oblique passant par le milieu.
-* **Remède Didactique :**   - Répéter le slogan : **« Pas de médiatrice sans Milieu, Pas de médiatrice sans Angle Droit ! »**   - Toujours vérifier le double codage : symbole ⊥ et marques d'égalité IA = IB.
+* **Remède Didactique :**   - Répéter le slogan : **« Pas de médiatrice sans Milieu, Pas de médiatrice sans Angle Droit ! »**   - Toujours vérifier le double codage : symbole $\perp$ et marques d'égalité IA = IB.
 
 
 ---

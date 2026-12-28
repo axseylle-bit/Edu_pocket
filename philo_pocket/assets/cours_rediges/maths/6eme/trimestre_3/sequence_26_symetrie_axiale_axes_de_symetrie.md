@@ -62,7 +62,7 @@
 | **1. Motivation / Situation de départ** *(15 min)* | • Dépose une goutte d'encre sur une feuille blanche, plie la feuille en deux le long d'une droite (d) et presse fort. Déplie la feuille devant la classe.<br>• Demande : « Que constate-t-on sur les deux taches d'encre obtenues ? Que représente la pliure droite ? » | • Observent le motif papillon parfaitement symétrique.<br>• Comprennent que chaque point de la première tache a son jumeau en face.<br>• Nomment la pliure : **axe de symétrie**. | **Problématique 1 :**<br>Qu'est-ce que la symétrie axiale par rapport à une droite (d) ? Quel est le lien géométrique avec la médiatrice ? Comment construire le symétrique d'un point à la règle et à l'équerre ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait marquer un point A sur la feuille pliée. Repère le point A' qui coïncide avec A par transparence.<br>• Fait tracer le segment [AA'] et observer comment la pliure (d) coupe ce segment.<br>• Fait mesurer l'angle entre (d) et (AA') et les distances de part et d'autre. | • Constatent avec l'équerre que la droite (d) est **perpendiculaire (90°)** au segment [AA'].<br>• Constatent avec la règle que (d) passe **exactement au milieu** de [AA'].<br>• Concluent : **La droite (d) est la médiatrice du segment [AA']** ! | **Découverte fondamentale 1 :**<br>• Dire que A' est le symétrique de A par rapport à (d) signifie que :<br>  **La droite (d) est la médiatrice du segment [AA']**.<br>• Méthode règle et équerre :<br>  1. Tracer la perpendiculaire à (d) passant par A.<br>  2. Reporter la même distance de l'autre côté. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Formalise la définition mathématique officielle basée sur la médiatrice.<br>• Détaille la méthode de tracé à la règle et à l'équerre, puis la méthode au compas seul.<br>• Montre que le symétrique d'un segment [AB] est un segment [A'B'] de même longueur. | • Copient les définitions, les fiches méthodes illustrées et les schémas codés.<br>• S'entraînent à construire le symétrique d'un point A situé à 3 cm d'une droite oblique. | **Trace écrite Séance 1 :**<br>• Définition de la symétrie axiale.<br>• La droite (d) = médiatrice de [AA'].<br>• Fiche de construction pas à pas.<br>• Symétrique d'un segment. |
-| **4. Évaluation Formative 1** *(25 min)* | • Exercice sur feuille :<br>  Tracer une droite verticale (d) et un segment oblique [AB] de 5 cm ne coupant pas (d).<br>  Construire le symétrique [A'B'] de [AB] par rapport à (d).<br>  Mesurer A'B' et justifier. | • Réalisent la construction géométrique.<br>• Mesurent A'B' = 5 cm.<br>• Justifient : la symétrie axiale conserve les longueurs des segments. | **Validation & Remédiation :**<br>Vérifier que les traits de construction perpendiculaires sont codés par des angles droits (⊥). |
+| **4. Évaluation Formative 1** *(25 min)* | • Exercice sur feuille :<br>  Tracer une droite verticale (d) et un segment oblique [AB] de 5 cm ne coupant pas (d).<br>  Construire le symétrique [A'B'] de [AB] par rapport à (d).<br>  Mesurer A'B' et justifier. | • Réalisent la construction géométrique.<br>• Mesurent A'B' = 5 cm.<br>• Justifient : la symétrie axiale conserve les longueurs des segments. | **Validation & Remédiation :**<br>Vérifier que les traits de construction perpendiculaires sont codés par des angles droits ($\perp$). |
 
 ---
 
@@ -108,7 +108,7 @@
 > **La droite (d) est la médiatrice du segment [AA'].**
 
 Cela implique deux conditions géométriques simultanées :
-1. La droite (d) est **perpendiculaire** au segment [AA'] : **(d) ⊥ (AA')**.
+1. La droite (d) est **perpendiculaire** au segment [AA'] : **(d) $\perp$ (AA')**.
 2. La droite (d) coupe le segment [AA'] en son **milieu** : si H est le point d'intersection, alors **AH = HA'**.
 
 ```text
@@ -130,7 +130,7 @@ Cela implique deux conditions géométriques simultanées :
 
 #### Méthode 1 : À la règle graduée et à l'équerre
 1. Poser un bord de l'angle droit de l'équerre sur la droite (d) et faire glisser l'équerre jusqu'au point A.
-2. Tracer en pointillés la droite perpendiculaire à (d) passant par A. Marquer le point d'intersection H et coder l'angle droit (⊥).
+2. Tracer en pointillés la droite perpendiculaire à (d) passant par A. Marquer le point d'intersection H et coder l'angle droit ($\perp$).
 3. À la règle graduée, mesurer la distance AH.
 4. Reporter exactement la même distance de l'autre côté de la droite (d) sur la perpendiculaire pour placer le point **A'** tel que HA' = AH.
 
@@ -220,7 +220,7 @@ La symétrie axiale est une transformation qui conserve les dimensions. Elle con
    Le carré est à la fois un rectangle et un losange. Il cumule donc les 2 axes du rectangle (les médiatrices) et les 2 axes du losange (les diagonales), ce qui lui donne **2 + 2 = 4 axes de symétrie** !
 4. **Vérifie toujours le double codage :**  
    Dans toute construction de symétrie axiale, trace le segment joignant le point et son symétrique, puis mets immédiatement :  
-   - Le carré d'**angle droit (⊥)** sur l'axe.  
+   - Le carré d'**angle droit ($\perp$)** sur l'axe.  
    - Les deux petits traits d'**égalité de longueur** de part et d'autre de l'axe.
 
 ---

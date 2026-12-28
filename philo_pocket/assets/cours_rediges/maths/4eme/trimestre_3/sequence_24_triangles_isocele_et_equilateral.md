@@ -190,17 +190,17 @@ a) Dans un triangle isocèle en A, la hauteur issue de A est aussi la médiane i
    BH = $\dfrac{BC}{2}$ = $\dfrac{12}{2}$ = **6 cm**. (1 pt)  
 b) Par définition d'une hauteur, (AH) est perpendiculaire à (BC), donc ABH est **rectangle en H**. (1 pt)  
 c) D'après Pythagore dans ABH rectangle en H :  
-   AB² = AH² + BH² => 10² = AH² + 6²  
-   100 = AH² + 36 => AH² = 100 - 36 = 64  
+   $AB^{2}$ = $AH^{2}$ + $BH^{2}$ => $10^{2}$ = $AH^{2}$ + $6^{2}$  
+   100 = $AH^{2}$ + 36 => $AH^{2}$ = 100 - 36 = 64  
    AH = $\sqrt{64}$ = **8 cm**. (1 pt)  
 d) Aire = (base × hauteur) / 2 = (BC × AH) / 2 = (12 × 8) / 2 = $\dfrac{96}{2}$ = **48 cm²**. (1 pt)
 
 ### Exercice 7 (4 points)
 a) ABC étant isocèle en A, la hauteur issue du sommet principal A est confondue avec la médiatrice et la médiane de [BC]. Donc [AH] est perpendiculaire à [BC] en son milieu H. (1 pt)  
-b) BH = $\dfrac{BC}{2}$ = 5,$\dfrac{20}{2}$ = **2,60 mètres**. (1 pt)  
+b) BH = $\dfrac{BC}{2}$ = $\dfrac{5{,}20}{2}$ = **2,60 mètres**. (1 pt)  
 c) Dans ABH rectangle en H, d'après Pythagore :  
-   AB² = AH² + BH² => 6,50² = AH² + 2,60²  
-   42,25 = AH² + 6,76 => AH² = 42,25 - 6,76 = 35,49  
+   $AB^{2}$ = $AH^{2}$ + $BH^{2}$ => 6,$50^{2}$ = $AH^{2}$ + 2,$60^{2}$  
+   42,25 = $AH^{2}$ + 6,76 => $AH^{2}$ = 42,25 - 6,76 = 35,49  
    AH = $\sqrt{35{,}49}$ ≈ **5,96 mètres** (ou 5,957 m). (1 pt)  
 d) Par symétrie axiale d'axe (AH), le point M milieu de [AB] a pour symétrique le point N milieu de [AC]. Le point H étant sur l'axe de symétrie, la distance HM est égale à la distance HN : HM = HN.  
    Le triangle HMN a deux côtés de même longueur, il est donc **isocèle en H**. (1 pt)
@@ -268,7 +268,7 @@ B. 3 cm
 C. 5 cm  
 D. 6 cm  
 *Réponse correcte :* B  
-*Explication :* La hauteur coupe la base en son milieu (4 cm). Dans le demi-triangle rectangle, d'après Pythagore : h² + 4² = 5² => h² = 25 - 16 = 9, donc h = 3 cm.
+*Explication :* La hauteur coupe la base en son milieu (4 cm). Dans le demi-triangle rectangle, d'après Pythagore : $h^{2}$ + $4^{2}$ = $5^{2}$ => $h^{2}$ = 25 - 16 = 9, donc h = 3 cm.
 
 **Question 8 :** Pourquoi le centre de gravité et le centre du cercle circonscrit sont-ils confondus dans un triangle équilatéral ?  
 A. Parce que les côtés mesurent 10 cm  

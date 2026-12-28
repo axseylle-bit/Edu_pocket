@@ -66,7 +66,7 @@ Au terme du Palier 5, l'élève de 5ème doit être capable d'intégrer de mani�
 
 #### Pilier 5 : Losange et Carré
 - **Losange :** 4 côtés égaux, diagonales perpendiculaires se coupant au milieu, 2 axes de symétrie (diagonales), Aire = (D × d) / 2.
-- **Carré :** Rectangle + Losange, 4 angles droits, 4 côtés égaux, diagonales égales et perpendiculaires, 4 axes de symétrie, Aire = c².
+- **Carré :** Rectangle + Losange, 4 angles droits, 4 côtés égaux, diagonales égales et perpendiculaires, 4 axes de symétrie, Aire = $c^{2}$.
 
 ---
 
@@ -113,7 +113,7 @@ Deux motopompes solaires alimentent les bassins en eau fraîche :
    - Donner le nombre de tilapias et de silures dans chaque bac.  
 
 #### Étape 4 : Gestion des Ventes et Budget (Fractions & Pourcentages)
-La vente de la première récolte de poisson génère un revenu de **3 600 000 FCFA**.  
+La vente de la première récolte de poisson génère un revenu de **$3\,600\,000$ FCFA**.  
 1. Les jeunes associés décident de répartir cette recette :  
    - **$\dfrac{1}{3}$** est réinvesti dans l'achat d'aliments pour alevins.  
    - **$\dfrac{2}{5}$** est consacré au remboursement de l'emprunt bancaire.  
@@ -121,7 +121,7 @@ La vente de la première récolte de poisson génère un revenu de **3 600 000 F
    a) Calculer la fraction de la recette totale consommée par l'aliment et l'emprunt ($\dfrac{1}{3}$ + $\dfrac{2}{5}$).  
    b) En déduire la fraction restante pour les salaires des 4 associés.  
    c) Calculer le montant en FCFA revenant à chacun des 4 membres.  
-2. La coopérative négocie une remise de **15 %** sur un achat de matériel affiché à 800 000 FCFA. Combien paiera-t-elle finalement ?  
+2. La coopérative négocie une remise de **15 %** sur un achat de matériel affiché à $800\,000$ FCFA. Combien paiera-t-elle finalement ?  
 
 ---
 
@@ -164,25 +164,25 @@ D = 3 × ($\dfrac{4}{9}$)
    c) Le point B étant sur le cercle, la distance OB est un rayon du cercle : OB = R = **50 mètres** (médiane de l'hypoténuse). (2 pts)  
 
 #### Étape 2 : Aire de Séchage (5 points)
-1. Périmètre = 4 × 40 = **160 mètres** ; Aire = 40 × 40 = **1 600 m²**. (1,5 pt)  
+1. Périmètre = 4 × 40 = **160 mètres** ; Aire = 40 × 40 = **$1\,600$ m²**. (1,5 pt)  
 2. Aire du losange : (D × d) / 2 = (40 × 40) / 2 = 1 $\dfrac{600}{2}$ = **800 m²**. (1,5 pt)  
    Fraction de l'aire totale : $\dfrac{800}{1}$ 600 = **$\dfrac{1}{2}$**. Le losange occupe exactement la moitié de l'enclos carré. (2 pts)  
 
 #### Étape 3 : Pompage et Énergie Solaire (5 points)
-1. 24 = 2³ × 3 ; 36 = 2² × 3².  
-   PPCM(24, 36) = 2³ × 3² = 8 × 9 = **72 minutes** (soit 1h12min).  
+1. 24 = $2^{3}$ × 3 ; 36 = $2^{2}$ × $3^{2}$.  
+   PPCM(24, 36) = $2^{3}$ × $3^{2}$ = 8 × 9 = **72 minutes** (soit 1h12min).  
    Elles démarreront ensemble à nouveau à 08h00 + 1h12 = **09h12**. (2,5 pts)  
-2. 420 = 2² × 3 × 5 × 7 ; 300 = 2² × 3 × 5².  
-   PGCD(420, 300) = 2² × 3 × 5 = **60 bacs**.  
+2. 420 = $2^{2}$ × 3 × 5 × 7 ; 300 = $2^{2}$ × 3 × $5^{2}$.  
+   PGCD(420, 300) = $2^{2}$ × 3 × 5 = **60 bacs**.  
    Composition : 420 ÷ 60 = **7 tilapias** et 300 ÷ 60 = **5 silures** par bac. (2,5 pts)  
 
 #### Étape 4 : Gestion des Ventes et Budget (5 points)
 1. a) $\dfrac{1}{3}$ + $\dfrac{2}{5}$ = $\dfrac{5}{15}$ + $\dfrac{6}{15}$ = **$\dfrac{11}{15}$** de la recette. (1 pt)  
    b) Fraction restante : 1 - $\dfrac{11}{15}$ = $\dfrac{15}{15}$ - $\dfrac{11}{15}$ = **$\dfrac{4}{15}$** de la recette. (1 pt)  
-   c) Montant restant : 3 600 000 × $\dfrac{4}{15}$ = (3 600 000 ÷ 15) × 4 = 240 000 × 4 = 960 000 FCFA.  
-      Part par associé : 960 000 ÷ 4 = **240 000 FCFA** par personne. (1,5 pt)  
-2. Remise : 800 000 × $\dfrac{15}{100}$ = 120 000 FCFA.  
-   Prix payé : 800 000 - 120 000 = **680 000 FCFA**. (1,5 pt)  
+   c) Montant restant : $3\,600\,000$ × $\dfrac{4}{15}$ = ($3\,600\,000$ ÷ 15) × 4 = $240\,000$ × 4 = $960\,000$ FCFA.  
+      Part par associé : $960\,000$ ÷ 4 = **$240\,000$ FCFA** par personne. (1,5 pt)  
+2. Remise : $800\,000$ × $\dfrac{15}{100}$ = $120\,000$ FCFA.  
+   Prix payé : $800\,000$ - $120\,000$ = **$680\,000$ FCFA**. (1,5 pt)  
 
 ---
 
@@ -200,7 +200,7 @@ Quel est le PGCD de 45 et 60 ?
 - C) 30  
 - D) 180  
 > **Réponse : B**  
-> *Explication :* 45 = 3² × 5 et 60 = 2² × 3 × 5. PGCD = 3 × 5 = 15.
+> *Explication :* 45 = $3^{2}$ × 5 et 60 = $2^{2}$ × 3 × 5. PGCD = 3 × 5 = 15.
 
 ---
 
@@ -271,13 +271,13 @@ Si deux coureurs partent ensemble, l'un faisant un tour en 6 min et l'autre en 9
 ---
 
 ### Question 8
-Que représente 30 % d'une somme de 50 000 FCFA ?  
-- A) 15 000 FCFA  
-- B) 30 000 FCFA  
-- C) 5 000 FCFA  
-- D) 20 000 FCFA  
+Que représente 30 % d'une somme de $50\,000$ FCFA ?  
+- A) $15\,000$ FCFA  
+- B) $30\,000$ FCFA  
+- C) $5\,000$ FCFA  
+- D) $20\,000$ FCFA  
 > **Réponse : A**  
-> *Explication :* 50 000 × $\dfrac{30}{100}$ = 500 × 30 = 15 000 FCFA.
+> *Explication :* $50\,000$ × $\dfrac{30}{100}$ = 500 × 30 = $15\,000$ FCFA.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

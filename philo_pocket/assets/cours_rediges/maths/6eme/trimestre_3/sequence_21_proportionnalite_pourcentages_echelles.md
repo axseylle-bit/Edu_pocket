@@ -56,10 +56,10 @@
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
-| **1. Motivation / Situation de départ** *(15 min)* | • Pose la situation concrète du marché : « Au marché d'Akébé à Libreville, 1 kg de poisson capitaine coûte 3 000 FCFA. Combien coûtent 2 kg ? 5 kg ? 10 kg ? Que se passe-t-il si j'achète 0 kg ? » | • Répondent : 2 kg coûtent 6 000 FCFA, 5 kg coûtent 15 000 FCFA, 10 kg coûtent 30 000 FCFA, 0 kg coûte 0 FCFA.<br>• Remarquent : pour trouver le prix, on multiplie toujours la masse en kg par le même nombre 3 000. | **Problématique 1 :**<br>Qu'est-ce qu'une situation de proportionnalité ? Comment reconnaître et compléter un tableau de proportionnalité ? Qu'est-ce que le coefficient de proportionnalité ? |
-| **2. Recherche & Découverte** *(35 min)* | • Propose un contre-exemple : « L'âge et la taille d'un enfant : à 10 ans il mesure 1,30 m ; à 20 ans mesurera-t-il 2,60 m ? Est-ce proportionnel ? »<br>• Présente un tableau avec deux grandeurs (Nombre de cahiers et Prix en FCFA) : 3 cahiers pour 1 500 FCFA, 6 pour 3 000 FCFA, 10 pour 5 000 FCFA.<br>• Fait calculer les quotients : 1 500 ÷ 3, 3 000 ÷ 6, 5 000 ÷ 10. | • Réalisent que la taille n'est pas proportionnelle à l'âge.<br>• Constatent que tous les quotients sont égaux à 500 (prix d'un cahier : passage à l'unité).<br>• Identifient le nombre 500 comme le **coefficient de proportionnalité**. | **Découverte fondamentale 1 :**<br>• Deux grandeurs sont proportionnelles si tous les rapports sont égaux.<br>• Le multiplicateur constant s'appelle le **coefficient de proportionnalité**.<br>• Méthodes pour compléter un tableau :<br>  1. Multiplier par le coefficient.<br>  2. Multiplier une colonne par un nombre.<br>  3. Additionner deux colonnes. |
+| **1. Motivation / Situation de départ** *(15 min)* | • Pose la situation concrète du marché : « Au marché d'Akébé à Libreville, 1 kg de poisson capitaine coûte $3\,000$ FCFA. Combien coûtent 2 kg ? 5 kg ? 10 kg ? Que se passe-t-il si j'achète 0 kg ? » | • Répondent : 2 kg coûtent $6\,000$ FCFA, 5 kg coûtent $15\,000$ FCFA, 10 kg coûtent $30\,000$ FCFA, 0 kg coûte 0 FCFA.<br>• Remarquent : pour trouver le prix, on multiplie toujours la masse en kg par le même nombre 3 000. | **Problématique 1 :**<br>Qu'est-ce qu'une situation de proportionnalité ? Comment reconnaître et compléter un tableau de proportionnalité ? Qu'est-ce que le coefficient de proportionnalité ? |
+| **2. Recherche & Découverte** *(35 min)* | • Propose un contre-exemple : « L'âge et la taille d'un enfant : à 10 ans il mesure 1,30 m ; à 20 ans mesurera-t-il 2,60 m ? Est-ce proportionnel ? »<br>• Présente un tableau avec deux grandeurs (Nombre de cahiers et Prix en FCFA) : 3 cahiers pour $1\,500$ FCFA, 6 pour $3\,000$ FCFA, 10 pour $5\,000$ FCFA.<br>• Fait calculer les quotients : $1\,500$ ÷ 3, $3\,000$ ÷ 6, $5\,000$ ÷ 10. | • Réalisent que la taille n'est pas proportionnelle à l'âge.<br>• Constatent que tous les quotients sont égaux à 500 (prix d'un cahier : passage à l'unité).<br>• Identifient le nombre 500 comme le **coefficient de proportionnalité**. | **Découverte fondamentale 1 :**<br>• Deux grandeurs sont proportionnelles si tous les rapports sont égaux.<br>• Le multiplicateur constant s'appelle le **coefficient de proportionnalité**.<br>• Méthodes pour compléter un tableau :<br>  1. Multiplier par le coefficient.<br>  2. Multiplier une colonne par un nombre.<br>  3. Additionner deux colonnes. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Énonce la définition formelle de la proportionnalité.<br>• Définit le tableau de proportionnalité et le coefficient.<br>• Présente les 3 techniques opératoires de complétion d'un tableau avec des exemples résolus au tableau. | • Copient les définitions et les tableaux fléchés en couleur.<br>• Notent la méthode du retour à l'unité. | **Trace écrite Séance 1 :**<br>• Définition et exemples.<br>• Reconnaissance d'un tableau.<br>• Fiche méthode des 3 techniques de calcul. |
-| **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  Un tissu wax africain est vendu 2 400 FCFA les 2 mètres.<br>  1. Quel est le prix d'un mètre ?<br>  2. Combien coûtent 6 mètres ?<br>  3. Combien de mètres peut-on acheter avec 12 000 FCFA ? | • Calculent :<br>  1. 2 400 ÷ 2 = 1 200 FCFA/m.<br>  2. 6 × 1 200 = 7 200 FCFA (ou 2 400 × 3 = 7 200 FCFA).<br>  3. 12 000 ÷ 1 200 = 10 mètres. | **Validation & Remédiation :**<br>Vérifier que pour passer de la 2ème ligne à la 1ère, on divise par le coefficient. |
+| **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  Un tissu wax africain est vendu $2\,400$ FCFA les 2 mètres.<br>  1. Quel est le prix d'un mètre ?<br>  2. Combien coûtent 6 mètres ?<br>  3. Combien de mètres peut-on acheter avec $12\,000$ FCFA ? | • Calculent :<br>  1. $2\,400$ ÷ 2 = $1\,200$ FCFA/m.<br>  2. 6 × $1\,200$ = $7\,200$ FCFA (ou $2\,400$ × 3 = $7\,200$ FCFA).<br>  3. $12\,000$ ÷ $1\,200$ = 10 mètres. | **Validation & Remédiation :**<br>Vérifier que pour passer de la 2ème ligne à la 1ère, on divise par le coefficient. |
 
 ---
 
@@ -69,9 +69,9 @@
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Montre une affiche publicitaire d'un magasin de Mbolo à Libreville : « Grande Braderie : -20 % sur tous les téléviseurs ! » et une carte du Gabon portant l'indication : « Échelle : $\dfrac{1}{5}$ 000 000 ».<br>• Demande : « Que signifie concrètement 20 % ? Que signifie l'échelle $\dfrac{1}{5}$ 000 000 ? » | • Expliquent : 20 % signifie 20 FCFA de réduction pour chaque tranche de 100 FCFA dépensée.<br>• Comprennent que l'échelle est une réduction proportionnelle de la réalité sur le papier. | **Problématique 2 :**<br>Comment calculer un pourcentage d'une grandeur ? Comment calculer un prix soldé ? Comment utiliser une échelle pour mesurer la distance entre deux villes gabonaises ? |
-| **2. Recherche & Découverte** *(35 min)* | • Propose de calculer 20 % de remise sur un article de 50 000 FCFA.<br>  Fait écrire 20 % = $\dfrac{20}{100}$.<br>  Fait calculer : (50 000 × 20) ÷ 100 ou 50 000 × 0,20 = 10 000 FCFA.<br>  Puis le nouveau prix : 50 000 - 10 000 = 40 000 FCFA.<br>• Propose une carte à l'échelle $\dfrac{1}{100}$ 000 (1 cm sur la carte représente 100 000 cm = 1 km en réalité). Si la distance Libreville-Ntoum mesure 38 cm sur cette carte, quelle est la distance réelle ? | • Découvrent la formule du pourcentage : (Montant × t) ÷ 100.<br>• Constatent qu'une réduction se soustrait et qu'une taxe s'ajoute.<br>• Calculent la distance réelle : 38 × 1 km = 38 km.<br>• Comprennent que l'échelle est un coefficient de proportionnalité avec des unités identiques. | **Découverte fondamentale 2 :**<br>• **t % = $\dfrac{t}{100}$**.<br>• Pourcentage d'une quantité = (Quantité × t) ÷ 100.<br>• **Nouveau prix soldé = Prix initial - Réduction**.<br>• **Échelle = Distance carte ÷ Distance réelle** (dans la même unité). |
+| **2. Recherche & Découverte** *(35 min)* | • Propose de calculer 20 % de remise sur un article de $50\,000$ FCFA.<br>  Fait écrire 20 % = $\dfrac{20}{100}$.<br>  Fait calculer : ($50\,000$ × 20) ÷ 100 ou $50\,000$ × 0,20 = $10\,000$ FCFA.<br>  Puis le nouveau prix : $50\,000$ - $10\,000$ = $40\,000$ FCFA.<br>• Propose une carte à l'échelle $\dfrac{1}{100}$ 000 (1 cm sur la carte représente $100\,000$ cm = 1 km en réalité). Si la distance Libreville-Ntoum mesure 38 cm sur cette carte, quelle est la distance réelle ? | • Découvrent la formule du pourcentage : (Montant × t) ÷ 100.<br>• Constatent qu'une réduction se soustrait et qu'une taxe s'ajoute.<br>• Calculent la distance réelle : 38 × 1 km = 38 km.<br>• Comprennent que l'échelle est un coefficient de proportionnalité avec des unités identiques. | **Découverte fondamentale 2 :**<br>• **t % = $\dfrac{t}{100}$**.<br>• Pourcentage d'une quantité = (Quantité × t) ÷ 100.<br>• **Nouveau prix soldé = Prix initial - Réduction**.<br>• **Échelle = Distance carte ÷ Distance réelle** (dans la même unité). |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement le pourcentage et la formule de calcul.<br>• Traite les cas classiques : 50 % (la moitié), 25 % (le quart), 75 % (les trois quarts), 10 % (diviser par 10).<br>• Formalise la règle des échelles avec tableau de conversions de longueurs (cm, m, km). | • Notent les règles, les pourcentages remarquables et les exemples de cartes.<br>• Encadrent les formules. | **Trace écrite Séance 2 :**<br>• Définition et calcul des pourcentages.<br>• Réductions et augmentations.<br>• Définition et utilisation des échelles.<br>• Tableau de conversion cm en km. |
-| **4. Évaluation Formative 2** *(25 min)* | • Deux applications rapides :<br>  1. Calculer 15 % de 80 000 FCFA.<br>  2. Sur une carte à l'échelle $\dfrac{1}{2}$ 000 000, deux villes sont distantes de 6 cm. Quelle est la distance réelle en kilomètres ? | • Calculent :<br>  1. (80 000 × 15) ÷ 100 = 800 × 15 = 12 000 FCFA.<br>  2. Distance réelle = 6 × 2 000 000 cm = 12 000 000 cm = 120 km. | **Validation & Remédiation :**<br>Insister sur la conversion finale des centimètres en kilomètres (enlever 5 zéros : 1 km = 100 000 cm). |
+| **4. Évaluation Formative 2** *(25 min)* | • Deux applications rapides :<br>  1. Calculer 15 % de $80\,000$ FCFA.<br>  2. Sur une carte à l'échelle $\dfrac{1}{2}$ 000 000, deux villes sont distantes de 6 cm. Quelle est la distance réelle en kilomètres ? | • Calculent :<br>  1. ($80\,000$ × 15) ÷ 100 = 800 × 15 = $12\,000$ FCFA.<br>  2. Distance réelle = 6 × $2\,000\,000$ cm = $12\,000\,000$ cm = 120 km. | **Validation & Remédiation :**<br>Insister sur la conversion finale des centimètres en kilomètres (enlever 5 zéros : 1 km = $100\,000$ cm). |
 
 ---
 
@@ -92,7 +92,7 @@
   Deux grandeurs sont dites **proportionnelles** si l'on peut passer des valeurs de la première grandeur aux valeurs correspondantes de la deuxième grandeur en **multipliant toujours par un même nombre constant (non nul)**.  
   Ce nombre multiplicateur s'appelle le **coefficient de proportionnalité**.
 * **Exemples du quotidien :**
-  * *Situation proportionnelle :* Le prix de l'essence à la pompe (si 1 litre coûte 605 FCFA, 10 litres coûtent exactement 10 × 605 = 6 050 FCFA).
+  * *Situation proportionnelle :* Le prix de l'essence à la pompe (si 1 litre coûte 605 FCFA, 10 litres coûtent exactement 10 × 605 = $6\,050$ FCFA).
   * *Situation non proportionnelle :* La taille d'une personne en fonction de son âge (à 12 ans un collégien mesure 1,45 m, mais à 24 ans il ne mesurera pas 2,90 m !).
 
 ---
@@ -104,13 +104,13 @@ Un tableau de nombres à deux lignes est un **tableau de proportionnalité** si 
 #### Exemple : Achat de manioc au marché de Mont-Bouët
 | Masse de manioc (en kg) | 2 | 5 | 8 | 12 |
 | :--- | :---: | :---: | :---: | :---: |
-| **Prix à payer (en FCFA)** | 1 000 | 2 500 | 4 000 | 6 000 |
+| **Prix à payer (en FCFA)** | $1\,000$ | $2\,500$ | $4\,000$ | $6\,000$ |
 
 * Vérifions les quotients :  
-  1 000 ÷ 2 = 500  
-  2 500 ÷ 5 = 500  
-  4 000 ÷ 8 = 500  
-  6 000 ÷ 12 = 500  
+  $1\,000$ ÷ 2 = 500  
+  $2\,500$ ÷ 5 = 500  
+  $4\,000$ ÷ 8 = 500  
+  $6\,000$ ÷ 12 = 500  
   Tous les quotients sont égaux à **500**. C'est bien un tableau de proportionnalité, et le **coefficient de proportionnalité est 500** (c'est le prix d'un seul kilogramme : 500 FCFA/kg).
 
 ---
@@ -123,9 +123,9 @@ Pour trouver une valeur manquante dans un tableau de proportionnalité, l'élèv
   - Pour descendre (de la ligne 1 à la ligne 2), on **multiplie** par le coefficient.  
   - Pour remonter (de la ligne 2 à la ligne 1), on **divise** par le coefficient.
 * **Méthode 2 : Multiplier ou diviser une colonne par un nombre (Linéarité multiplicative)**  
-  Si 2 kg coûtent 1 000 FCFA, alors 6 kg (qui font 3 fois plus : 2 × 3 = 6) coûteront 3 fois plus : 1 000 × 3 = 3 000 FCFA.
+  Si 2 kg coûtent $1\,000$ FCFA, alors 6 kg (qui font 3 fois plus : 2 × 3 = 6) coûteront 3 fois plus : $1\,000$ × 3 = $3\,000$ FCFA.
 * **Méthode 3 : Additionner deux colonnes (Linéarité additive)**  
-  Puisque 2 kg coûtent 1 000 FCFA et 5 kg coûtent 2 500 FCFA, alors 7 kg (qui font 2 + 5) coûteront la somme des prix : 1 000 + 2 500 = 3 500 FCFA.
+  Puisque 2 kg coûtent $1\,000$ FCFA et 5 kg coûtent $2\,500$ FCFA, alors 7 kg (qui font 2 + 5) coûteront la somme des prix : $1\,000$ + $2\,500$ = $3\,500$ FCFA.
 
 ---
 
@@ -160,15 +160,15 @@ Pour trouver une valeur manquante dans un tableau de proportionnalité, l'élèv
 * **Exemple 1 (Calcul direct) :**  
   Dans un groupe de 40 élèves de 6ème à Port-Gentil, 60 % des élèves sont des filles.  
   Combien y a-t-il de filles dans la classe ?  
-  Nombre de filles = (40 × 60) ÷ 100 = 2 400 ÷ 100 = **24 filles**.
+  Nombre de filles = (40 × 60) ÷ 100 = $2\,400$ ÷ 100 = **24 filles**.
 * **Exemple 2 (Réduction commerciale / Soldes) :**  
-  Une paire de chaussures coûte 30 000 FCFA. Le magasin accorde une remise de 20 %.  
-  1. Montant de la réduction = (30 000 × 20) ÷ 100 = 600 000 ÷ 100 = **6 000 FCFA**.  
-  2. Nouveau prix à payer = 30 000 - 6 000 = **24 000 FCFA**.
+  Une paire de chaussures coûte $30\,000$ FCFA. Le magasin accorde une remise de 20 %.  
+  1. Montant de la réduction = ($30\,000$ × 20) ÷ 100 = $600\,000$ ÷ 100 = **$6\,000$ FCFA**.  
+  2. Nouveau prix à payer = $30\,000$ - $6\,000$ = **$24\,000$ FCFA**.
 * **Exemple 3 (Augmentation de prix) :**  
-  Un loyer de 80 000 FCFA augmente de 5 %.  
-  1. Montant de l'augmentation = (80 000 × 5) ÷ 100 = **4 000 FCFA**.  
-  2. Nouveau loyer = 80 000 + 4 000 = **84 000 FCFA**.
+  Un loyer de $80\,000$ FCFA augmente de 5 %.  
+  1. Montant de l'augmentation = ($80\,000$ × 5) ÷ 100 = **$4\,000$ FCFA**.  
+  2. Nouveau loyer = $80\,000$ + $4\,000$ = **$84\,000$ FCFA**.
 
 ---
 
@@ -183,14 +183,14 @@ Sur une carte géographique ou le plan d'une maison, les distances représentée
 > Elle s'écrit généralement sous la forme d'une fraction dont le numérateur est 1 : **$\dfrac{1}{N}$**.
 
 * **Que signifie une échelle de $\dfrac{1}{50}$ 000 ?**  
-  Cela signifie que **1 cm sur la carte représente 50 000 cm en réalité** (soit 500 m, ou 0,5 km sur le terrain). Toutes les dimensions réelles ont été réduites 50 000 fois.
+  Cela signifie que **1 cm sur la carte représente $50\,000$ cm en réalité** (soit 500 m, ou 0,5 km sur le terrain). Toutes les dimensions réelles ont été réduites $50\,000$ fois.
 
 #### Tableau de rappel des conversions utiles :
 | Kilomètres (km) | Hectomètres (hm) | Décamètres (dam) | Mètres (m) | Décimètres (dm) | Centimètres (cm) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | 0 | 0 | **1 000** | 0 | **100 000** |
+| **1** | 0 | 0 | **$1\,000$** | 0 | **$100\,000$** |
 
-*Règle d'or :* **1 km = 1 000 m = 100 000 cm** (on ajoute 5 zéros pour passer des kilomètres aux centimètres).
+*Règle d'or :* **1 km = $1\,000$ m = $100\,000$ cm** (on ajoute 5 zéros pour passer des kilomètres aux centimètres).
 
 ---
 
@@ -198,8 +198,8 @@ Sur une carte géographique ou le plan d'une maison, les distances représentée
 
 1. **L'astuce magique des pourcentages : "Multiplie puis barre deux zéros !" :**  
    Pour calculer rapidement un pourcentage d'un nombre rond :  
-   Exemple : 30 % de 4 000 FCFA.  
-   Multiplie les chiffres non nuls : 3 × 4 = 12. Puis compte les zéros : tu as 4 zéros au total, enlève 2 zéros (division par 100) : il reste 2 zéros ! Résultat immédiat : **1 200 FCFA** !
+   Exemple : 30 % de $4\,000$ FCFA.  
+   Multiplie les chiffres non nuls : 3 × 4 = 12. Puis compte les zéros : tu as 4 zéros au total, enlève 2 zéros (division par 100) : il reste 2 zéros ! Résultat immédiat : **$1\,200$ FCFA** !
 2. **Ne confonds jamais remise et prix final :**  
    Si on te demande « Quel est le nouveau prix soldé ? », ton travail n'est pas fini quand tu as calculé le pourcentage ! N'oublie pas de **soustraire** la remise du prix initial : Nouveau prix = Prix initial - Remise.
 3. **L'astuce de l'échelle : toujours la même unité !**  
@@ -221,7 +221,7 @@ Les tableaux suivants représentent-ils des situations de proportionnalité ? Ju
 * **Tableau 1 :**
 | Nombre de stylos | 2 | 5 | 7 |
 | :--- | :---: | :---: | :---: |
-| Prix (en FCFA) | 300 | 750 | 1 050 |
+| Prix (en FCFA) | 300 | 750 | $1\,050$ |
 
 * **Tableau 2 :**
 | Âge d'Ali (en années) | 5 | 10 | 15 |
@@ -230,7 +230,7 @@ Les tableaux suivants représentent-ils des situations de proportionnalité ? Ju
 
 #### Exercice 2 : Calcul direct de pourcentages
 Calculer mentalement ou par écrit :
-1. 50 % d'une somme de 18 000 FCFA.
+1. 50 % d'une somme de $18\,000$ FCFA.
 2. 25 % d'un paquet de 60 bonbons.
 3. 10 % d'un sac de riz de 50 kg.
 4. 20 % d'un effectif de 45 élèves.
@@ -251,7 +251,7 @@ Une voiture roule à vitesse constante sur la route nationale RN1 entre Librevil
 3. Combien de kilomètres la voiture peut-elle parcourir avec un plein de 42 litres ?
 
 #### Exercice 4 : Utilisation d'une carte à l'échelle
-Sur une carte touristique du Gabon à l'échelle **$\dfrac{1}{2}$ 500 000** :
+Sur une carte touristique du Gabon à l'échelle **$\dfrac{1}{2\,500\,000}$** :
 1. Que signifie concrètement cette échelle ?
 2. La distance mesurée à la règle entre Libreville et Oyem sur cette carte est de **12 cm**. Quelle est la distance réelle sur le terrain en centimètres, puis en kilomètres ?
 3. La distance réelle entre Libreville et Lambaréné est d'environ **240 km**. Quelle sera la longueur en centimètres du segment représentant ce trajet sur la carte ?
@@ -297,10 +297,10 @@ Madame la gestionnaire présente aux élèves les données suivantes :
 
 ### Corrigé Niveau 1
 * **Exercice 1 :**
-  * *Tableau 1 :* 300 ÷ 2 = 150 ; 750 ÷ 5 = 150 ; 1 050 ÷ 7 = 150. Tous les quotients sont égaux à 150 : **c'est un tableau de proportionnalité**.
+  * *Tableau 1 :* 300 ÷ 2 = 150 ; 750 ÷ 5 = 150 ; $1\,050$ ÷ 7 = 150. Tous les quotients sont égaux à 150 : **c'est un tableau de proportionnalité**.
   * *Tableau 2 :* 18 ÷ 5 = 3,6 ; 32 ÷ 10 = 3,2. Les quotients ne sont pas égaux (3,6 ≠ 3,2) : **ce n'est pas un tableau de proportionnalité**.
 * **Exercice 2 :**
-  1. 50 % de 18 000 = 18 000 ÷ 2 = **9 000 FCFA**.
+  1. 50 % de $18\,000$ = $18\,000$ ÷ 2 = **$9\,000$ FCFA**.
   2. 25 % de 60 = 60 ÷ 4 = **15 bonbons**.
   3. 10 % de 50 kg = 50 ÷ 10 = **5 kg**.
   4. 20 % de 45 = (45 × 20) ÷ 100 = 900 ÷ 100 = **9 élèves**.
@@ -316,23 +316,23 @@ Madame la gestionnaire présente aux élèves les données suivantes :
   2. Le coefficient pour passer de la distance au carburant est : 7 ÷ 100 = **0,07 $\dfrac{L}{km}$**.
   3. Avec 42 litres, la voiture parcourt **600 kilomètres**.
 * **Exercice 4 :**
-  1. L'échelle $\dfrac{1}{2}$ 500 000 signifie que 1 cm sur la carte représente 2 500 000 cm dans la réalité (soit 25 km).
-  2. Distance réelle = 12 cm × 2 500 000 = 30 000 000 cm.  
-     Or 100 000 cm = 1 km, donc 30 000 000 cm = **300 km**.
-  3. 240 km = 24 000 000 cm.  
-     Distance sur la carte = 24 000 000 ÷ 2 500 000 = **9,6 cm**.
+  1. L'échelle $\dfrac{1}{2\,500\,000}$ signifie que 1 cm sur la carte représente $2\,500\,000$ cm dans la réalité (soit 25 km).
+  2. Distance réelle = 12 cm × $2\,500\,000$ = $30\,000\,000$ cm.  
+     Or $100\,000$ cm = 1 km, donc $30\,000\,000$ cm = **300 km**.
+  3. 240 km = $24\,000\,000$ cm.  
+     Distance sur la carte = $24\,000\,000$ ÷ $2\,500\,000$ = **9,6 cm**.
 
 ### Corrigé Niveau 3 (Situation Port-Gentil)
 1. **Facture d'achat auprès du grossiste :**
-   * Montant brut = 800 cahiers × 600 FCFA = **480 000 FCFA**.
-   * Montant de la remise (15 %) = (480 000 × 15) ÷ 100 = 4 800 × 15 = **72 000 FCFA**.
-   * Somme nette finale payée = 480 000 - 72 000 = **408 000 FCFA**.
-   * Prix d'achat unitaire net d'un cahier = 408 000 ÷ 800 = **510 FCFA** *(ou 600 - 15 % de 600 = 600 - 90 = 510 FCFA)*.
+   * Montant brut = 800 cahiers × 600 FCFA = **$480\,000$ FCFA**.
+   * Montant de la remise (15 %) = ($480\,000$ × 15) ÷ 100 = $4\,800$ × 15 = **$72\,000$ FCFA**.
+   * Somme nette finale payée = $480\,000$ - $72\,000$ = **$408\,000$ FCFA**.
+   * Prix d'achat unitaire net d'un cahier = $408\,000$ ÷ 800 = **510 FCFA** *(ou 600 - 15 % de 600 = 600 - 90 = 510 FCFA)*.
 2. **Prix de vente aux élèves et bénéfice :**
    * Marge bénéficiaire de 10 % sur un cahier = (510 × 10) ÷ 100 = **51 FCFA**.
    * Prix de vente unitaire aux élèves = 510 + 51 = **561 FCFA**.
-   * Bénéfice total = 800 cahiers × 51 FCFA = **40 800 FCFA**  
-     *(ou recette totale = 800 × 561 = 448 800 FCFA, d'où bénéfice = 448 800 - 408 000 = 40 800 FCFA)*.
+   * Bénéfice total = 800 cahiers × 51 FCFA = **$40\,800$ FCFA**  
+     *(ou recette totale = 800 × 561 = $448\,800$ FCFA, d'où bénéfice = $448\,800$ - $408\,000$ = $40\,800$ FCFA)*.
 3. **Dimensions et aire réelles du local (échelle $\dfrac{1}{50}$) :**
    * Échelle $\dfrac{1}{50}$ signifie que les dimensions réelles sont 50 fois plus grandes que sur le plan.
    * Longueur réelle = 16 cm × 50 = 800 cm = **8 mètres**.
@@ -359,13 +359,13 @@ Deux grandeurs sont proportionnelles lorsque :
 ---
 
 #### Question 2
-Si 3 ananas coûtent 1 500 FCFA, combien coûtent 7 ananas au même tarif unitaire ?
-- [ ] A) 4 500 FCFA
-- [x] B) 3 500 FCFA
-- [ ] C) 3 000 FCFA
-- [ ] D) 2 100 FCFA
+Si 3 ananas coûtent $1\,500$ FCFA, combien coûtent 7 ananas au même tarif unitaire ?
+- [ ] A) $4\,500$ FCFA
+- [x] B) $3\,500$ FCFA
+- [ ] C) $3\,000$ FCFA
+- [ ] D) $2\,100$ FCFA
 > **Explication didactique :**  
-> *Bonne réponse : B.* Prix d'un ananas = 1 500 ÷ 3 = 500 FCFA. Donc 7 ananas coûtent 7 × 500 = 3 500 FCFA.
+> *Bonne réponse : B.* Prix d'un ananas = $1\,500$ ÷ 3 = 500 FCFA. Donc 7 ananas coûtent 7 × 500 = $3\,500$ FCFA.
 
 ---
 
@@ -381,24 +381,24 @@ Quelle fraction représente le pourcentage 25 % ?
 ---
 
 #### Question 4
-Que vaut 10 % d'une somme de 65 000 FCFA ?
+Que vaut 10 % d'une somme de $65\,000$ FCFA ?
 - [ ] A) 650 FCFA
-- [ ] B) 13 000 FCFA
-- [x] C) 6 500 FCFA
-- [ ] D) 58 500 FCFA
+- [ ] B) $13\,000$ FCFA
+- [x] C) $6\,500$ FCFA
+- [ ] D) $58\,500$ FCFA
 > **Explication didactique :**  
-> *Bonne réponse : C.* Prendre 10 % d'un nombre revient à le diviser par 10 : 65 000 ÷ 10 = 6 500 FCFA.
+> *Bonne réponse : C.* Prendre 10 % d'un nombre revient à le diviser par 10 : $65\,000$ ÷ 10 = $6\,500$ FCFA.
 
 ---
 
 #### Question 5
-Un pantalon coûte 20 000 FCFA. Pendant les soldes, il bénéficie d'une réduction de 30 %. Quel est son nouveau prix ?
-- [ ] A) 6 000 FCFA
-- [x] B) 14 000 FCFA
-- [ ] C) 17 000 FCFA
-- [ ] D) 10 000 FCFA
+Un pantalon coûte $20\,000$ FCFA. Pendant les soldes, il bénéficie d'une réduction de 30 %. Quel est son nouveau prix ?
+- [ ] A) $6\,000$ FCFA
+- [x] B) $14\,000$ FCFA
+- [ ] C) $17\,000$ FCFA
+- [ ] D) $10\,000$ FCFA
 > **Explication didactique :**  
-> *Bonne réponse : B.* Montant de la réduction = (20 000 × 30) ÷ 100 = 6 000 FCFA. Le nouveau prix est donc de 20 000 - 6 000 = 14 000 FCFA.
+> *Bonne réponse : B.* Montant de la réduction = ($20\,000$ × 30) ÷ 100 = $6\,000$ FCFA. Le nouveau prix est donc de $20\,000$ - $6\,000$ = $14\,000$ FCFA.
 
 ---
 
@@ -409,7 +409,7 @@ Sur une carte à l'échelle $\dfrac{1}{100}$ 000, que représente 1 cm mesuré s
 - [ ] C) 10 kilomètres
 - [ ] D) 100 kilomètres
 > **Explication didactique :**  
-> *Bonne réponse : B.* 1 cm représente 100 000 cm dans la réalité. Or 100 000 cm = 1 000 m = 1 km.
+> *Bonne réponse : B.* 1 cm représente $100\,000$ cm dans la réalité. Or $100\,000$ cm = $1\,000$ m = 1 km.
 
 ---
 
@@ -420,8 +420,8 @@ Deux villes distantes de 80 km dans la réalité sont représentées sur une car
 - [x] C) $\dfrac{1}{2}$ 000 000
 - [ ] D) $\dfrac{1}{80}$ 000
 > **Explication didactique :**  
-> *Bonne réponse : C.* Convertissons la distance réelle en centimètres : 80 km = 8 000 000 cm.  
-> L'échelle est le rapport : $\dfrac{4}{8}$ 000 000 = (4 ÷ 4) / (8 000 000 ÷ 4) = $\dfrac{1}{2}$ 000 000.
+> *Bonne réponse : C.* Convertissons la distance réelle en centimètres : 80 km = $8\,000\,000$ cm.  
+> L'échelle est le rapport : $\dfrac{4}{8}$ 000 000 = (4 ÷ 4) / ($8\,000\,000$ ÷ 4) = $\dfrac{1}{2}$ 000 000.
 
 ---
 

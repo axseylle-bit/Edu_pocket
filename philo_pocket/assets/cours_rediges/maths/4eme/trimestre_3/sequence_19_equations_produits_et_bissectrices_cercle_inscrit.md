@@ -48,7 +48,7 @@
 Le bénéfice net journalier B(x) (en milliers de FCFA) en fonction du prix de vente unitaire x (en milliers de FCFA) est donné par la formule :
 **B(x) = (2x - 6)(5 - x)**
 Le comptable de la coopérative souhaite connaître les prix de vente x pour lesquels l'activité ne génère ni perte ni bénéfice (bénéfice nul : **B(x) = 0**).
-Comment résoudre cette équation sans développer pour éviter un terme en x² difficile à traiter en 4ème ?
+Comment résoudre cette équation sans développer pour éviter un terme en $x^{2}$ difficile à traiter en 4ème ?
 
 ---
 
@@ -70,7 +70,7 @@ Pour résoudre l'équation : **(2x - 6)(5 - x) = 0**
    - Seconde équation : -x = -5 => x = **5**.
 3. **Conclusion :**  
    L'équation admet **deux solutions** : **3** et **5**.  
-   Pour la coopérative de Lambaréné, le bénéfice est nul si le panier est vendu à 3 000 FCFA ou à 5 000 FCFA.
+   Pour la coopérative de Lambaréné, le bénéfice est nul si le panier est vendu à $3\,000$ FCFA ou à $5\,000$ FCFA.
 
 #### C. Équations nécessitant une factorisation préalable
 Certaines équations ne sont pas immédiatement sous la forme d'un produit nul. Il faut d'abord factoriser par un facteur commun :
@@ -114,11 +114,11 @@ Dans un triangle quelconque, les **trois bissectrices intérieures** des angles 
 
 *Démonstration rigoureuse :*  
 Soit ABC un triangle.  
-Soit I le point d'intersection de la bissectrice de l'angle A et de la bissectrice de l'angle B.  
-1. Comme I appartient à la bissectrice de l'angle A, la distance de I à (AB) est égale à la distance de I à (AC).  
-2. Comme I appartient à la bissectrice de l'angle B, la distance de I à (AB) est égale à la distance de I à (BC).  
+Soit I le point d'intersection de la bissectrice de l'angle $\widehat{A}$ et de la bissectrice de l'angle $\widehat{B}$.  
+1. Comme I appartient à la bissectrice de l'angle $\widehat{A}$, la distance de I à (AB) est égale à la distance de I à (AC).  
+2. Comme I appartient à la bissectrice de l'angle $\widehat{B}$, la distance de I à (AB) est égale à la distance de I à (BC).  
 3. Par conséquent, la distance de I à (AC) est égale à la distance de I à (BC).  
-4. Le point I est donc équidistant des droites (AC) et (BC) : il appartient donc nécessairement à la bissectrice de l'angle C.  
+4. Le point I est donc équidistant des droites (AC) et (BC) : il appartient donc nécessairement à la bissectrice de l'angle $\widehat{C}$.  
 Les trois bissectrices se coupent donc bien en un même point **I**.
 
 #### C. Le Cercle Inscrit
@@ -164,7 +164,7 @@ Le point I étant à la même distance r des trois côtés [AB], [BC] et [CA] :
    c) On rappelle que dans tout triangle, l'aire A est liée au demi-périmètre p et au rayon r du cercle inscrit par la formule :  
       **Aire = p × r**, où p = (AB + BC + CA) / 2.  
       Calculer le demi-périmètre p, puis en déduire la valeur exacte du rayon r du cercle inscrit.  
-5. Résoudre l'équation : (2x + 3)² - (x - 5)² = 0 à l'aide de l'identité remarquable a² - b² = (a - b)(a + b).
+5. Résoudre l'équation : (2x + 3)² - (x - 5)² = 0 à l'aide de l'identité remarquable $a^{2}$ - $b^{2}$ = (a - b)(a + b).
 
 ### Niveau 3 : Approfondissement & Contextualisation gabonaise
 6. **Problème : Rond-point floral de Libreville**  
@@ -200,7 +200,7 @@ b) (2x - 4)[(x + 1) - (3x - 7)] = (2x - 4)(x + 1 - 3x + 7) = (2x - 4)(-2x + 8) =
 Tracé géométrique soigné : triangle ABC aux dimensions exactes (1 pt), tracé au compas des deux bissectrices avec arcs visibles (1 pt), tracé de la perpendiculaire au côté pour le rayon et tracé du cercle inscrit tangent (1 pt).
 
 ### Exercice 4 (4 points)
-a) Triangle rectangle en A : BC² = AB² + AC² = 6² + 8² = 36 + 64 = 100 => BC = $\sqrt{100}$ = **10 cm**. (1 pt)  
+a) Triangle rectangle en A : $BC^{2}$ = $AB^{2}$ + $AC^{2}$ = $6^{2}$ + $8^{2}$ = 36 + 64 = 100 => BC = $\sqrt{100}$ = **10 cm**. (1 pt)  
 b) Aire = (AB × AC) / 2 = (6 × 8) / 2 = $\dfrac{48}{2}$ = **24 cm²**. (1 pt)  
 c) Demi-périmètre : p = (6 + 8 + 10) / 2 = $\dfrac{24}{2}$ = **12 cm**. (1 pt)  
    Aire = p × r => 24 = 12 × r => r = $\dfrac{24}{12}$ = **2 cm**. (1 pt)
@@ -211,13 +211,13 @@ c) Demi-périmètre : p = (6 + 8 + 10) / 2 = $\dfrac{24}{2}$ = **12 cm**. (1 pt)
 Solutions : x + 8 = 0 => **x = -8** ou 3x - 2 = 0 => **x = $\dfrac{2}{3}$**. (2 pts)
 
 ### Exercice 6 (4 points)
-a) AC² = 50² = 2 500.  
-   AB² + BC² = 30² + 40² = 900 + 1 600 = 2 500.  
-   Comme AC² = AB² + BC², d'après la réciproque de Pythagore, la place ABC est un **triangle rectangle en B**. (1 pt)  
+a) $AC^{2}$ = $50^{2}$ = 2 500.  
+   $AB^{2}$ + $BC^{2}$ = $30^{2}$ + $40^{2}$ = 900 + $1\,600$ = 2 500.  
+   Comme $AC^{2}$ = $AB^{2}$ + $BC^{2}$, d'après la réciproque de Pythagore, la place ABC est un **triangle rectangle en B**. (1 pt)  
 b) - Ce bassin est le **cercle inscrit** dans le triangle ABC. (0,5 pt)  
    - L'équipe doit construire les bissectrices des angles de la place ; leur point d'intersection donne le centre I. (0,5 pt)  
    - Rayon : r = (30 + 40 - 50) / 2 = $\dfrac{20}{2}$ = **10 mètres**. (1 pt)  
-   - Surface : S = π × r² = π × 10² = 100π ≈ **314 m²**. (1 pt)
+   - Surface : S = π × $r^{2}$ = π × $10^{2}$ = 100π ≈ **314 m²**. (1 pt)
 
 ---
 

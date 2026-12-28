@@ -20,9 +20,9 @@
   - Matériel de tableau : solides en bois ou plastique (cylindre, pavé, cube), compas de tableau, règle graduée.
   - Matériel individuel élève : objets cylindriques usuels apportés en classe (boîte de conserve de sardines ou de lait concentré, tube de colle, pile ronde, rouleau de carton), compas, règle, ciseaux, papier cartonné.
 * **Prérequis exigés :**
-  - Le cercle et le disque : rayon, diamètre, périmètre P = 2 × π × R et aire π × R² (Semaine $\dfrac{8}{S}$équence 7).
+  - Le cercle et le disque : rayon, diamètre, périmètre P = 2 × π × R et aire π × $R^{2}$ (Semaine $\dfrac{8}{S}$équence 7).
   - Le pavé droit et le cube : faces, patrons, notion de volume V = Aire de base × Hauteur (Semaines 13 et 15).
-  - Équivalence de contenance : 1 dm³ = 1 litre = 1 000 cm³ (Semaine 13).
+  - Équivalence de contenance : 1 dm³ = 1 litre = $1\,000$ cm³ (Semaine 13).
 
 ---
 
@@ -36,10 +36,10 @@
    - Décrire le **patron d'un cylindre droit** : formé d'un rectangle (surface latérale dépliée) dont la longueur est égale au **périmètre du disque de base** (L = 2 × π × R) et dont la largeur est égale à la hauteur h, ainsi que de deux disques de rayon R.
    - Énoncer les formules métriques officielles (avec π ≈ 3,14) :
      - **Périmètre de la base :** P = 2 × π × R
-     - **Aire d'une base :** Aire base = π × R² = π × R × R
+     - **Aire d'une base :** Aire base = π × $R^{2}$ = π × R × R
      - **Aire latérale :** Aire latérale = Périmètre base × Hauteur = 2 × π × R × h
      - **Aire totale :** Aire totale = Aire latérale + 2 × Aire base
-     - **Volume du cylindre :** **Volume = Aire de la base × Hauteur = π × R² × h**
+     - **Volume du cylindre :** **Volume = Aire de la base × Hauteur = π × $R^{2}$ × h**
 
 2. **Savoir-faire (Habiletés opératoires) :**
    - Représenter un cylindre droit en perspective cavalière (bases dessinées sous forme d'ellipses aplaties, génératrices verticales).
@@ -73,9 +73,9 @@
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Montre l'image d'un fût métallique de pétrole brut standard de 200 litres de Port-Gentil (hauteur 90 cm, diamètre 60 cm).<br>• Demande : « Quelle quantité de tôle d'acier a-t-il fallu pour fabriquer ce fût ? Quel volume d'hydrocarbure peut-il contenir ? » | • Comprennent qu'il faut calculer :<br>  1. La surface de tôle (l'aire latérale + les deux couvercles : aire totale).<br>  2. L'espace intérieur (le volume en cm³ et litres). | **Problématique 2 :**<br>Comment calculer l'aire latérale et l'aire totale d'un cylindre droit ? Comment calculer son volume et le convertir en litres ? |
-| **2. Recherche & Découverte** *(35 min)* | • Rappelle la formule générale du volume d'un prisme ou pavé : Volume = Aire de la base × Hauteur.<br>• Demande : « Quelle est l'aire de la base du cylindre ? Quelle sera donc la formule de son volume ? »<br>• Fait calculer pour un cylindre de rayon R = 4 cm et de hauteur h = 10 cm :<br>  - Périmètre base : 2 × 3,14 × 4 = 25,12 cm.<br>  - Aire latérale : 25,12 × 10 = 251,2 cm².<br>  - Aire base : 3,14 × 4 × 4 = 50,24 cm².<br>  - Volume : 50,24 × 10 = 502,4 cm³. | • Retrouvent la formule du disque : Aire base = π × R².<br>• En déduisent naturellement la formule du volume : **Volume = π × R² × h**.<br>• Convertissent 502,4 cm³ en litres : 502,4 cm³ = 0,5024 dm³ ≈ 0,5 L (soit un demi-litre). | **Découverte fondamentale 2 :**<br>• **Aire latérale = 2 × π × R × h**.<br>• **Aire totale = Aire latérale + (2 × π × R²)**.<br>• **Volume = Aire base × h = π × R² × h**.<br>• Rappel : **1 dm³ = 1 L** et **1 000 cm³ = 1 L**. |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Formalise et encadre en rouge les formules de l'aire latérale, de l'aire totale et du volume.<br>• Présente un exemple complet d'application numérique pas à pas rédigé au propre.<br>• Rappelle le tableau de conversion cm³ / dm³ / litres. | • Recopient les formules et l'exercice type résolu.<br>• Encadrent les équivalences : 1 L = 1 000 cm³ = 1 dm³. | **Trace écrite Séance 2 :**<br>• Formules complètes d'aires et de volume.<br>• Tableau de conversion métrique/litres.<br>• Fiche méthode de calcul avec π ≈ 3,14. |
-| **4. Évaluation Formative 2** *(25 min)* | • Problème d'évaluation flash :<br>  Un bidon cylindrique a un rayon de base de 10 cm et une hauteur de 30 cm.<br>  1. Calculer l'aire de sa base.<br>  2. Calculer son volume en cm³.<br>  3. Peut-il contenir 9 litres d'eau ? | • Résolvent :<br>  1. Aire base = 3,14 × 10 × 10 = 314 cm².<br>  2. Volume = 314 × 30 = 9 420 cm³.<br>  3. 9 420 cm³ = 9,42 dm³ = 9,42 L. Comme 9,42 L > 9 L, **oui**, il peut contenir 9 litres. | **Validation & Remédiation :**<br>Vérifier la conversion cm³ vers dm³ (on divise par 1 000 car il y a 3 rangs par unité de volume). |
+| **2. Recherche & Découverte** *(35 min)* | • Rappelle la formule générale du volume d'un prisme ou pavé : Volume = Aire de la base × Hauteur.<br>• Demande : « Quelle est l'aire de la base du cylindre ? Quelle sera donc la formule de son volume ? »<br>• Fait calculer pour un cylindre de rayon R = 4 cm et de hauteur h = 10 cm :<br>  - Périmètre base : 2 × 3,14 × 4 = 25,12 cm.<br>  - Aire latérale : 25,12 × 10 = 251,2 cm².<br>  - Aire base : 3,14 × 4 × 4 = 50,24 cm².<br>  - Volume : 50,24 × 10 = 502,4 cm³. | • Retrouvent la formule du disque : Aire base = π × $R^{2}$.<br>• En déduisent naturellement la formule du volume : **Volume = π × $R^{2}$ × h**.<br>• Convertissent 502,4 cm³ en litres : 502,4 cm³ = 0,5024 dm³ ≈ 0,5 L (soit un demi-litre). | **Découverte fondamentale 2 :**<br>• **Aire latérale = 2 × π × R × h**.<br>• **Aire totale = Aire latérale + (2 × π × $R^{2}$)**.<br>• **Volume = Aire base × h = π × $R^{2}$ × h**.<br>• Rappel : **1 dm³ = 1 L** et **$1\,000$ cm³ = 1 L**. |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Formalise et encadre en rouge les formules de l'aire latérale, de l'aire totale et du volume.<br>• Présente un exemple complet d'application numérique pas à pas rédigé au propre.<br>• Rappelle le tableau de conversion cm³ / dm³ / litres. | • Recopient les formules et l'exercice type résolu.<br>• Encadrent les équivalences : 1 L = $1\,000$ cm³ = 1 dm³. | **Trace écrite Séance 2 :**<br>• Formules complètes d'aires et de volume.<br>• Tableau de conversion métrique/litres.<br>• Fiche méthode de calcul avec π ≈ 3,14. |
+| **4. Évaluation Formative 2** *(25 min)* | • Problème d'évaluation flash :<br>  Un bidon cylindrique a un rayon de base de 10 cm et une hauteur de 30 cm.<br>  1. Calculer l'aire de sa base.<br>  2. Calculer son volume en cm³.<br>  3. Peut-il contenir 9 litres d'eau ? | • Résolvent :<br>  1. Aire base = 3,14 × 10 × 10 = 314 cm².<br>  2. Volume = 314 × 30 = $9\,420$ cm³.<br>  3. $9\,420$ cm³ = 9,42 dm³ = 9,42 L. Comme 9,42 L > 9 L, **oui**, il peut contenir 9 litres. | **Validation & Remédiation :**<br>Vérifier la conversion cm³ vers dm³ (on divise par $1\,000$ car il y a 3 rangs par unité de volume). |
 
 ---
 
@@ -167,10 +167,10 @@ Dans tous les calculs pratiques de 6ème, on utilise la valeur approchée : **π
 * **Aire latérale (aire du rectangle déplié) :**  
   > **Aire latérale = Périmètre de base × Hauteur = 2 × π × R × h**
 * **Aire d'une base (aire du disque) :**  
-  > **Aire de la base = π × R² = π × R × R**
+  > **Aire de la base = π × $R^{2}$ = π × R × R**
 * **Aire totale du solide (toute la surface extérieure) :**  
   > **Aire totale = Aire latérale + (2 × Aire d'une base)**  
-  > **Aire totale = (2 × π × R × h) + (2 × π × R²)**
+  > **Aire totale = (2 × π × R × h) + (2 × π × $R^{2}$)**
 
 #### Exemple pas à pas :
 Soit une boîte cylindrique de rayon R = 5 cm et de hauteur h = 12 cm :
@@ -188,7 +188,7 @@ Soit une boîte cylindrique de rayon R = 5 cm et de hauteur h = 12 cm :
 > **Formule générale du volume :**  
 > Le volume d'un cylindre droit est égal au produit de l'aire de sa base par sa hauteur :  
 > **Volume = Aire de la base × Hauteur**  
-> **Volume = π × R² × h = π × R × R × h**
+> **Volume = π × $R^{2}$ × h = π × R × R × h**
 
 #### Exemple guidé :
 Pour la même boîte (R = 5 cm et h = 12 cm) :  
@@ -201,12 +201,12 @@ Volume = Aire base × h = 78,5 cm² × 12 cm = **942 cm³**.
 Pour convertir un volume géométrique en volume de liquide (eau, jus, huile de palme, carburant), on utilise l'équivalence universelle :
 
 > **1 dm³ = 1 Litre (L)**  
-> **1 000 cm³ = 1 Litre (L) = 1 dm³**  
+> **$1\,000$ cm³ = 1 Litre (L) = 1 dm³**  
 > **1 cm³ = 1 millilitre (mL) = 0,001 L**
 
 *Exemple pratique :*  
-Un fût de volume 157 000 cm³ a une capacité en litres de :  
-157 000 ÷ 1 000 = **157 litres**.
+Un fût de volume $157\,000$ cm³ a une capacité en litres de :  
+$157\,000$ ÷ $1\,000$ = **157 litres**.
 
 ---
 
@@ -214,16 +214,16 @@ Un fût de volume 157 000 cm³ a une capacité en litres de :
 
 1. **L'astuce de la boîte et de l'étiquette :**  
    Pour te souvenir de la longueur du patron d'un cylindre, imagine que tu décolles l'étiquette d'une boîte de conserve. Pour pouvoir faire exactement le tour complet de la boîte sans laisser de trou ni se chevaucher, l'étiquette doit mesurer pile la longueur du tour du cercle, soit **2 × π × R** !
-2. **Ne confonds pas R² et 2 × R :**  
+2. **Ne confonds pas $R^{2}$ et 2 × R :**  
    C'est le piège numéro un !  
    - **2 × R**, c'est le **diamètre** (pour le périmètre : 2 × π × R).  
-   - **R² = R × R**, c'est le **rayon multiplié par lui-même** (pour l'aire : π × R × R).  
-   *Si R = 3 cm : 2 × R = 6 cm, mais R² = 3 × 3 = 9 cm² !*
+   - **$R^{2}$ = R × R**, c'est le **rayon multiplié par lui-même** (pour l'aire : π × R × R).  
+   *Si R = 3 cm : 2 × R = 6 cm, mais $R^{2}$ = 3 × 3 = 9 cm² !*
 3. **L'astuce de la formule universelle des volumes droits :**  
    Que ce soit pour un pavé droit, un cube ou un cylindre, le volume se calcule TOUJOURS de la même façon :  
    **Volume = (Aire de la surface au sol) × Hauteur**.  
    - Si le sol est un rectangle : Volume = (L × l) × h.  
-   - Si le sol est un disque : Volume = (π × R²) × h.
+   - Si le sol est un disque : Volume = (π × $R^{2}$) × h.
 4. **Vérifie si on te donne le diamètre ou le rayon :**  
    Dans les exercices, l'énoncé donne très souvent le **diamètre**. Pense toujours à le **diviser par 2** pour obtenir le rayon avant de calculer l'aire ou le volume !
 
@@ -286,9 +286,9 @@ Pour conditionner et expédier son huile vers les marchés de Libreville, il uti
 *Données économiques et de production :*
 1. **Peinture antirouille extérieure :**  
    Pour éviter la corrosion due à l'humidité du fleuve, Monsieur Boukandou fait repeindre la **surface latérale extérieure** de 20 fûts neufs.  
-   Un pot de peinture spéciale métal permet de peindre une surface de **5 m²** et coûte **12 500 FCFA**.
+   Un pot de peinture spéciale métal permet de peindre une surface de **5 m²** et coûte **$12\,500$ FCFA**.
 2. **Capacité et remplissage :**  
-   Lors de la dernière récolte, l'atelier a extrait au total **4 000 litres d'huile de palme rouge**.  
+   Lors de la dernière récolte, l'atelier a extrait au total **$4\,000$ litres d'huile de palme rouge**.  
    Monsieur Boukandou verse l'huile dans les fûts en laissant un espace de sécurité de 10 cm en haut du fût (l'huile ne monte donc qu'à une hauteur utile de **70 cm**).
 
 **Consignes pour l'élève de 6ème :**
@@ -302,7 +302,7 @@ Pour conditionner et expédier son huile vers les marchés de Libreville, il uti
 3. **Gestion du conditionnement de l'huile :**
    * Calculer le volume utile d'huile (en cm³) contenu dans un fût lorsque l'huile atteint 70 cm de hauteur.
    * En déduire la contenance utile d'un fût en **litres**.
-   * Combien de fûts remplis à 70 cm faut-il préparer pour stocker la totalité des 4 000 litres d'huile de palme ? Combien de litres restera-t-il dans le dernier fût incomplet ?
+   * Combien de fûts remplis à 70 cm faut-il préparer pour stocker la totalité des $4\,000$ litres d'huile de palme ? Combien de litres restera-t-il dans le dernier fût incomplet ?
 
 ---
 
@@ -334,27 +334,27 @@ Pour conditionner et expédier son huile vers les marchés de Libreville, il uti
 * **Exercice 4 :**
   1. R = 5 dm et h = 14 dm.  
      Aire base = 3,14 × 5 × 5 = 78,5 dm².  
-     Volume = 78,5 × 14 = **1 099 dm³** = **1,099 m³**.
-  2. Comme 1 dm³ = 1 L, la cuve peut stocker au maximum **1 099 litres d'eau**.
+     Volume = 78,5 × 14 = **$1\,099$ dm³** = **1,099 m³**.
+  2. Comme 1 dm³ = 1 L, la cuve peut stocker au maximum **$1\,099$ litres d'eau**.
 
 ### Corrigé Niveau 3 (Situation Lambaréné)
 1. **Étude géométrique d'un fût (R = 30 cm, h = 80 cm) :**
-   * Aire de la base = 3,14 × 30 × 30 = 3,14 × 900 = **2 826 cm²** = **0,2826 m²**.
+   * Aire de la base = 3,14 × 30 × 30 = 3,14 × 900 = **$2\,826$ cm²** = **0,2826 m²**.
    * Périmètre de base = 2 × 3,14 × 30 = 188,4 cm.  
-     Aire latérale = 188,4 × 80 = **15 072 cm²** = **1,5072 m²**.
+     Aire latérale = 188,4 × 80 = **$15\,072$ cm²** = **1,5072 m²**.
 2. **Budget peinture des 20 fûts :**
    * Surface latérale totale à peindre = 20 × 1,5072 m² = **30,144 m²**.
    * Nombre de pots de peinture (5 m² par pot) :  
      30,144 ÷ 5 = 6,0288 pots.  
      6 pots ne couvriraient que 30 m² (il manquerait 0,144 m²). Il faut donc acheter **7 pots entiers**.
-   * Coût total de la peinture = 7 × 12 500 FCFA = **87 500 FCFA**.
+   * Coût total de la peinture = 7 × $12\,500$ FCFA = **$87\,500$ FCFA**.
 3. **Conditionnement de l'huile (hauteur utile = 70 cm) :**
-   * Volume utile d'un fût = Aire base × 70 cm = 2 826 cm² × 70 cm = **197 820 cm³**.
-   * En litres : 197 820 cm³ = 197,82 dm³ = **197,82 litres par fût**.
-   * Nombre de fûts nécessaires pour 4 000 litres :  
-     4 000 ÷ 197,82 ≈ 20,22 fûts.  
+   * Volume utile d'un fût = Aire base × 70 cm = $2\,826$ cm² × 70 cm = **$197\,820$ cm³**.
+   * En litres : $197\,820$ cm³ = 197,82 dm³ = **197,82 litres par fût**.
+   * Nombre de fûts nécessaires pour $4\,000$ litres :  
+     $4\,000$ ÷ 197,82 ≈ 20,22 fûts.  
      Il y aura donc **20 fûts remplis à ras bord utile** (contenant 20 × 197,82 = 3 956,4 litres).  
-     Il faudra un **21ème fût** qui contiendra le reste : 4 000 - 3 956,4 = **43,6 litres d'huile**.
+     Il faudra un **21ème fût** qui contiendra le reste : $4\,000$ - 3 956,4 = **43,6 litres d'huile**.
 
 ---
 
@@ -400,11 +400,11 @@ Si le rayon de la base d'un cylindre est R = 5 cm, quelle est la longueur du rec
 #### Question 4
 Quelle est la formule du volume d'un cylindre droit de rayon R et de hauteur h ?
 - [ ] A) Volume = 2 × π × R × h
-- [x] B) Volume = π × R² × h
+- [x] B) Volume = π × $R^{2}$ × h
 - [ ] C) Volume = π × R × h
-- [ ] D) Volume = (π × R² × h) ÷ 3
+- [ ] D) Volume = (π × $R^{2}$ × h) ÷ 3
 > **Explication didactique :**  
-> *Bonne réponse : B.* Le volume d'un cylindre est égal à l'aire de la base circulaire (π × R²) multipliée par la hauteur h, soit : Volume = π × R² × h.
+> *Bonne réponse : B.* Le volume d'un cylindre est égal à l'aire de la base circulaire (π × $R^{2}$) multipliée par la hauteur h, soit : Volume = π × $R^{2}$ × h.
 
 ---
 
@@ -420,13 +420,13 @@ Un cylindre a un rayon de base de 2 cm et une hauteur de 10 cm. Quel est son vol
 ---
 
 #### Question 6
-À combien de litres d'eau correspond exactement un volume de 5 000 cm³ ?
+À combien de litres d'eau correspond exactement un volume de $5\,000$ cm³ ?
 - [ ] A) 50 litres
 - [x] B) 5 litres
 - [ ] C) 0,5 litre
 - [ ] D) 500 litres
 > **Explication didactique :**  
-> *Bonne réponse : B.* Sachant que 1 litre = 1 000 cm³, on a : 5 000 cm³ = 5 000 ÷ 1 000 = 5 litres.
+> *Bonne réponse : B.* Sachant que 1 litre = $1\,000$ cm³, on a : $5\,000$ cm³ = $5\,000$ ÷ $1\,000$ = 5 litres.
 
 ---
 
@@ -446,7 +446,7 @@ Quelle est l'aire latérale d'un cylindre de rayon R = 10 cm et de hauteur h = 5
 - [ ] A) 157 cm²
 - [x] B) 314 cm²
 - [ ] C) 628 cm²
-- [ ] D) 1 570 cm²
+- [ ] D) $1\,570$ cm²
 > **Explication didactique :**  
 > *Bonne réponse : B.* Aire latérale = 2 × π × R × h = 2 × 3,14 × 10 × 5 = 314 cm².
 

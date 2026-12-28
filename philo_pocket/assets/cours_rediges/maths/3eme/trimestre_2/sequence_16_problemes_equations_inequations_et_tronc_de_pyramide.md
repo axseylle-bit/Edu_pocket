@@ -50,8 +50,8 @@
 ### 1. Situation-problème introductive (Contexte gabonais)
 À **Lambaréné**, un planteur d'agrumes vend sa récolte d'oranges au marché municipal :
 Le commerçant dispose de trois fois plus de caisses de mandarines que de caisses d'oranges.
-Chaque caisse d'oranges rapporte 12 000 FCFA et chaque caisse de mandarines rapporte 8 000 FCFA.
-La vente totale lui a rapporté **180 000 FCFA**.
+Chaque caisse d'oranges rapporte $12\,000$ FCFA et chaque caisse de mandarines rapporte $8\,000$ FCFA.
+La vente totale lui a rapporté **$180\,000$ FCFA**.
 1. Quelle grandeur inconnue choisit-on de désigner par x ?
 2. Exprimer le nombre de caisses de mandarines en fonction de x.
 3. Écrire une équation traduisant la recette totale et la résoudre pour trouver le nombre de caisses de chaque catégorie.
@@ -67,16 +67,16 @@ La vente totale lui a rapporté **180 000 FCFA**.
 2. **Étape 2 : Mise en équation du problème**  
    Traduire les phrases de l'énoncé en relations mathématiques :  
    - Nombre de caisses de mandarines : 3x.  
-   - Recette des oranges : 12 000 × x.  
-   - Recette des mandarines : 8 000 × 3x = 24 000x.  
-   - Équation totale : **12 000x + 24 000x = 180 000**.
+   - Recette des oranges : $12\,000$ × x.  
+   - Recette des mandarines : $8\,000$ × 3x = $24\,000$x.  
+   - Équation totale : **$12\,000$x + $24\,000$x = $180\,000$**.
 3. **Étape 3 : Résolution de l'équation**  
-   36 000x = 180 000  
+   $36\,000$x = $180\,000$  
    x = 180 $\dfrac{000}{36}$ 000 = **5**.
 4. **Étape 4 : Vérification et conclusion**  
-   - Vérification : 5 caisses d'oranges donnent 5 × 12 000 = 60 000 FCFA.  
-     15 caisses de mandarines donnent 15 × 8 000 = 120 000 FCFA.  
-     Total : 60 000 + 120 000 = 180 000 FCFA. L'égalité est vérifiée.  
+   - Vérification : 5 caisses d'oranges donnent 5 × $12\,000$ = $60\,000$ FCFA.  
+     15 caisses de mandarines donnent 15 × $8\,000$ = $120\,000$ FCFA.  
+     Total : $60\,000$ + $120\,000$ = $180\,000$ FCFA. L'égalité est vérifiée.  
    - **Conclusion rédigée :** Le planteur a vendu **5 caisses d'oranges** et **15 caisses de mandarines**.
 
 ---
@@ -105,17 +105,17 @@ Un **tronc de pyramide** à bases parallèles est la partie d'une pyramide compr
 Soit V_total le volume de la grande pyramide complète de hauteur H, et V_sommet le volume de la petite pyramide coupée de hauteur h_s :
 **V_tronc = V_total - V_sommet**.
 Si k est le coefficient de réduction (k = côté petite base / côté grande base = h_s / H) :
-On sait que : **V_sommet = k³ × V_total**.
+On sait que : **V_sommet = $k^{3}$ × V_total**.
 Par conséquent :
-**V_tronc = V_total × (1 - k³)**.
+**V_tronc = V_total × (1 - $k^{3}$)**.
 
 *Application numérique au bac de Moanda :*
 - Rapport k = $\dfrac{c}{C}$ = $\dfrac{4}{8}$ = **$\dfrac{1}{2}$ = 0,5**.
 - Comme k = h_s / H = 0,5, la hauteur du sommet coupé est égale à la hauteur du tronc : h_s = 6 m, et la hauteur totale est H = 6 + 6 = 12 m.
-- Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × 8² × 12 = ($\dfrac{1}{3}$) × 64 × 12 = 64 × 4 = **256 m³**.
-- Volume petite pyramide coupée : V_sommet = k³ × V_total = ($\dfrac{1}{2}$)³ × 256 = ($\dfrac{1}{8}$) × 256 = **32 m³**.
+- Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × $8^{2}$ × 12 = ($\dfrac{1}{3}$) × 64 × 12 = 64 × 4 = **256 m³**.
+- Volume petite pyramide coupée : V_sommet = $k^{3}$ × V_total = ($\dfrac{1}{2}$)³ × 256 = ($\dfrac{1}{8}$) × 256 = **32 m³**.
 - **Volume du tronc : V_tronc = 256 - 32 = 224 m³**.  
-  En litres : 224 × 1 000 = **224 000 litres**.
+  En litres : 224 × $1\,000$ = **$224\,000$ litres**.
 
 ---
 
@@ -128,7 +128,7 @@ Par conséquent :
 
 ### Niveau 1 : Équations de problèmes simples et solides
 1. Résoudre les problèmes suivants en rédigeant les 4 étapes :
-   a. Trois frères se partagent la somme de 45 000 FCFA. L'aîné reçoit le double du benjamin, et le cadet reçoit 5 000 FCFA de plus que le benjamin. Déterminer la part de chacun.
+   a. Trois frères se partagent la somme de $45\,000$ FCFA. L'aîné reçoit le double du benjamin, et le cadet reçoit $5\,000$ FCFA de plus que le benjamin. Déterminer la part de chacun.
    b. Un rectangle a une longueur qui mesure 6 cm de plus que sa largeur. Son périmètre est de 52 cm. Quelles sont ses dimensions ?
 2. Une pyramide de base carrée de côté 6 cm et de hauteur 9 cm est coupée à mi-hauteur par un plan parallèle à sa base.
    a. Quel est le coefficient de réduction k ?
@@ -137,8 +137,8 @@ Par conséquent :
 
 ### Niveau 2 : Inéquations de comparaison de tarifs et troncs complexes
 1. Pour transporter des marchandises entre Libreville et Bitam, deux transporteurs proposent :
-   - Tarif A : Forfait fixe de 40 000 FCFA + 1 500 FCFA par carton.
-   - Tarif B : Forfait fixe de 25 000 FCFA + 2 000 FCFA par carton.
+   - Tarif A : Forfait fixe de $40\,000$ FCFA + $1\,500$ FCFA par carton.
+   - Tarif B : Forfait fixe de $25\,000$ FCFA + $2\,000$ FCFA par carton.
    À partir de quel nombre de cartons le Tarif A devient-il plus avantageux que le Tarif B ?
 2. Un seau en plastique a la forme d'un tronc de pyramide régulière à base carrée.
    La base du fond mesure 10 cm de côté et l'ouverture supérieure mesure 20 cm de côté.
@@ -147,8 +147,8 @@ Par conséquent :
 
 ### Niveau 3 : Problème d'investissement agricole et stockage
 Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options d'investissement pour ses cuves de stockage :
-- Option 1 : Achat d'une cuve métallique pour 1 200 000 FCFA avec un coût d'entretien mensuel de 15 000 FCFA.
-- Option 2 : Location de cuve pour 45 000 FCFA par mois sans frais d'achat initial.
+- Option 1 : Achat d'une cuve métallique pour $1\,200\,000$ FCFA avec un coût d'entretien mensuel de $15\,000$ FCFA.
+- Option 2 : Location de cuve pour $45\,000$ FCFA par mois sans frais d'achat initial.
 1. Écrire une inéquation permettant de déterminer au bout de combien de mois l'achat devient plus rentable que la location.
 2. La cuve métallique a la forme d'un tronc de pyramide régulière à base carrée de hauteur h_t = 3 m, avec une grande base de 3 m de côté et une petite base de 1,5 m de côté.
    Calculer la capacité de stockage en m³ et en litres.
@@ -163,45 +163,45 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
    a. Soit x la part du benjamin.
       - Part du cadet : x + 5 000.
       - Part de l'aîné : 2x.
-      - Équation : x + (x + 5 000) + 2x = 45 000  
-        4x + 5 000 = 45 000 => 4x = 40 000 => x = 10 000 FCFA.
-      - Conclusion : Le benjamin reçoit 10 000 FCFA, le cadet 15 000 FCFA, et l'aîné 20 000 FCFA (total : 10 000 + 15 000 + 20 000 = 45 000 FCFA).
+      - Équation : x + (x + $5\,000$) + 2x = $45\,000$  
+        4x + $5\,000$ = $45\,000$ => 4x = $40\,000$ => x = $10\,000$ FCFA.
+      - Conclusion : Le benjamin reçoit $10\,000$ FCFA, le cadet $15\,000$ FCFA, et l'aîné $20\,000$ FCFA (total : $10\,000$ + $15\,000$ + $20\,000$ = $45\,000$ FCFA).
    b. Soit x la largeur du rectangle. Longueur = x + 6.
       Périmètre = 2 × (Longueur + largeur) = 2(x + 6 + x) = 2(2x + 6) = 4x + 12.
       4x + 12 = 52 => 4x = 40 => x = 10 cm.
       Conclusion : Largeur = **10 cm** et Longueur = **16 cm**.
 2. 
    a. k = $\dfrac{1}{2}$ = 0,5.  
-   b. V_total = ($\dfrac{1}{3}$) × 6² × 9 = ($\dfrac{1}{3}$) × 36 × 9 = 36 × 3 = **108 cm³**.  
+   b. V_total = ($\dfrac{1}{3}$) × $6^{2}$ × 9 = ($\dfrac{1}{3}$) × 36 × 9 = 36 × 3 = **108 cm³**.  
    c. V_sommet = ($\dfrac{1}{2}$)³ × 108 = ($\dfrac{1}{8}$) × 108 = 13,5 cm³.  
       V_tronc = 108 - 13,5 = **94,5 cm³**.
 
 ### Niveau 2
 1. Soit x le nombre de cartons.
-   - Coût A : 40 000 + 1 500x.
-   - Coût B : 25 000 + 2 000x.
+   - Coût A : $40\,000$ + $1\,500$x.
+   - Coût B : $25\,000$ + $2\,000$x.
    Tarif A plus avantageux que Tarif B équivaut à :  
    Coût A < Coût B  
-   40 000 + 1 500x < 25 000 + 2 000x  
-   40 000 - 25 000 < 2 000x - 1 500x  
-   15 000 < 500x => x > 15 $\dfrac{000}{500}$ = **30**.  
+   $40\,000$ + $1\,500$x < $25\,000$ + $2\,000$x  
+   $40\,000$ - $25\,000$ < $2\,000$x - $1\,500$x  
+   $15\,000$ < 500x => x > 15 $\dfrac{000}{500}$ = **30**.  
    Le Tarif A est strictement plus avantageux dès **31 cartons transportés**.
 2. k = $\dfrac{c}{C}$ = $\dfrac{10}{20}$ = $\dfrac{1}{2}$.
    Hauteur sommet coupé h_s = 24 cm, hauteur totale H = 48 cm.
-   V_total = ($\dfrac{1}{3}$) × 20² × 48 = ($\dfrac{1}{3}$) × 400 × 48 = 400 × 16 = 6 400 cm³.
-   V_tronc = V_total × (1 - ($\dfrac{1}{2}$)³) = 6 400 × ($\dfrac{7}{8}$) = 800 × 7 = **5 600 cm³** = **5,6 litres**.
+   V_total = ($\dfrac{1}{3}$) × $20^{2}$ × 48 = ($\dfrac{1}{3}$) × 400 × 48 = 400 × 16 = $6\,400$ cm³.
+   V_tronc = V_total × (1 - ($\dfrac{1}{2}$)³) = $6\,400$ × ($\dfrac{7}{8}$) = 800 × 7 = **$5\,600$ cm³** = **5,6 litres**.
 
 ### Niveau 3
 1. Soit m le nombre de mois.
    Achat plus rentable que location équivaut à :  
-   1 200 000 + 15 000m < 45 000m  
-   1 200 000 < 30 000m => m > 1 200 $\dfrac{000}{30}$ 000 = **40 mois**.  
+   $1\,200\,000$ + $15\,000$m < $45\,000$m  
+   $1\,200\,000$ < $30\,000$m => m > $\dfrac{1\,200\,000}{30\,000}$ = **40 mois**.  
    L'achat devient rentable à partir du 41ème mois (environ 3 ans et demi).
-2. k = 1,$\dfrac{5}{3}$ = 0,5 = $\dfrac{1}{2}$.
+2. k = $\dfrac{1{,}5}{3}$ = 0,5 = $\dfrac{1}{2}$.
    Hauteur totale H = 6 m.
-   V_total = ($\dfrac{1}{3}$) × 3² × 6 = ($\dfrac{1}{3}$) × 9 × 6 = 18 m³.
+   V_total = ($\dfrac{1}{3}$) × $3^{2}$ × 6 = ($\dfrac{1}{3}$) × 9 × 6 = 18 m³.
    V_tronc = 18 × (1 - $\dfrac{1}{8}$) = 18 × $\dfrac{7}{8}$ = $\dfrac{126}{8}$ = **15,75 m³**.  
-   En litres : 15,75 × 1 000 = **15 750 litres**.
+   En litres : 15,75 × $1\,000$ = **$15\,750$ litres**.
 
 ---
 
@@ -221,7 +221,7 @@ D. Faire une division
 *Explication :* Définir précisément ce que représente l'inconnue x est la première étape obligatoire.
 
 **Question 2 :** Quelle est la formule du volume d'un tronc de pyramide V_tronc ?  
-A. V_total × k³  
+A. V_total × $k^{3}$  
 B. V_total - V_sommet  
 C. V_total + V_sommet  
 D. V_total / 2  
@@ -240,7 +240,7 @@ D. Des carrés
 A. n + n + n = 48  
 B. n + (n + 1) + (n + 2) = 48  
 C. 3n + 1 = 48  
-D. n³ = 48  
+D. $n^{3}$ = 48  
 *Réponse correcte :* B  
 *Explication :* Trois entiers consécutifs s'écrivent n, n+1 et n+2, leur somme est n + (n+1) + (n+2) = 48 (soit 3n + 3 = 48, n = 15).
 
@@ -250,7 +250,7 @@ B. ($\dfrac{1}{4}$) V_total
 C. ($\dfrac{1}{8}$) V_total  
 D. ($\dfrac{1}{16}$) V_total  
 *Réponse correcte :* C  
-*Explication :* Le volume du sommet coupé est multiplié par k³ = ($\dfrac{1}{2}$)³ = $\dfrac{1}{8}$ du volume total.
+*Explication :* Le volume du sommet coupé est multiplié par $k^{3}$ = ($\dfrac{1}{2}$)³ = $\dfrac{1}{8}$ du volume total.
 
 **Question 6 :** Quel est le nombre dont le triple augmenté de 5 est égal à 26 ?  
 A. 5  

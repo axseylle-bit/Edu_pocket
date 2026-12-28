@@ -78,7 +78,7 @@ Il existe un nombre réel k tel que :
 - **AM = k × AB**
 - **AN = k × AC**
 - **MN = k × BC**
-Le coefficient k est le rapport d'homothétie/réduction qui lie les deux triangles.
+Le coefficient $k$ est le rapport d'agrandissement ou de réduction qui lie les deux triangles.
 
 ---
 
@@ -100,7 +100,7 @@ Soit ABC un triangle équilatéral de côté 2. La hauteur [AH] est aussi média
 Dans le triangle ABH rectangle en H :
 - L'angle $\widehat{ABH}$ mesure 60° et l'angle $\widehat{BAH}$ mesure 30°.
 - Hypoténuse AB = 2, côté opposé à 30° = BH = 1.
-- D'après Pythagore : AH² = AB² - BH² = 2² - 1² = 4 - 1 = 3 => **AH = $\sqrt{3}$**.
+- D'après Pythagore : $AH^{2}$ = $AB^{2}$ - $BH^{2}$ = $2^{2}$ - $1^{2}$ = 4 - 1 = 3 => **AH = $\sqrt{3}$**.
 Rapports pour 30° :
 - **sin(30°)** = Côté opposé / Hypoténuse = $\dfrac{BH}{AB}$ = **$\dfrac{1}{2}$ = 0,5**.
 - **cos(30°)** = Côté adjacent / Hypoténuse = $\dfrac{AH}{AB}$ = **$\sqrt{3}$ / 2**.
@@ -141,9 +141,9 @@ $\sqrt{0}$/2 = 0 ; $\sqrt{1}$/2 = $\dfrac{1}{2}$ ; $\sqrt{2}$/2 ; $\sqrt{3}$/2 ;
 ### Niveau 1 : Calculs directs et valeurs exactes
 1. Sans utiliser la calculatrice, calculer les valeurs exactes des expressions suivantes :
    A = 2 sin(30°) + 4 cos(60°)  
-   B = cos²(45°) + sin²(45°)  
+   B = $\cos^{2}$(45°) + $\sin^{2}$(45°)  
    C = tan(45°) × cos(30°) - sin(60°)
-2. Soit un triangle ABC rectangle en A tel que AB = 6 cm et l'angle B mesure 30°.
+2. Soit un triangle ABC rectangle en A tel que AB = 6 cm et l'angle $\widehat{B}$ mesure 30°.
    Calculer les longueurs exactes de BC et AC.
 3. Soient deux vecteurs $\vec{u}$ et $\vec{v}$ tels que v = -3 u.
    Les vecteurs $\vec{u}$ et $\vec{v}$ sont-ils colinéaires ? Ont-ils le même sens ?
@@ -174,7 +174,7 @@ Une grue de manutention au terminal portuaire d'**Owendo** possède une flèche 
 ### Niveau 1
 1. 
    - A = 2 × ($\dfrac{1}{2}$) + 4 × ($\dfrac{1}{2}$) = 1 + 2 = **3**.
-   - B = ($\sqrt{2}$ / 2)² + ($\sqrt{2}$ / 2)² = $\dfrac{2}{4}$ + $\dfrac{2}{4}$ = $\dfrac{4}{4}$ = **1** (on retrouve la formule cos² + sin² = 1).
+   - B = ($\sqrt{2}$ / 2)² + ($\sqrt{2}$ / 2)² = $\dfrac{2}{4}$ + $\dfrac{2}{4}$ = $\dfrac{4}{4}$ = **1** (on retrouve la formule $\cos^{2}$ + $\sin^{2}$ = 1).
    - C = 1 × ($\sqrt{3}$ / 2) - ($\sqrt{3}$ / 2) = **0**.
 2. Dans le triangle ABC rectangle en A :
    - cos(30°) = $\dfrac{AB}{BC}$ => BC = AB / cos(30°) = 6 / ($\sqrt{3}$ / 2) = 12 / $\sqrt{3}$ = 12$\sqrt{3}$ / 3 = **4$\sqrt{3}$ cm**.
@@ -260,12 +260,12 @@ D. 2
 *Explication :* tan(60°) = sin(60°) / cos(60°) = ($\sqrt{3}$/2) / ($\dfrac{1}{2}$) = $\sqrt{3}$.
 
 **Question 7 :** Quelle égalité trigonométrique est toujours vérifiée pour tout angle α ?  
-A. cos²(α) + sin²(α) = 1  
+A. $\cos^{2}$(α) + $\sin^{2}$(α) = 1  
 B. cos(α) + sin(α) = 1  
 C. tan(α) = cos(α) / sin(α)  
 D. sin(2α) = 2 sin(α)  
 *Réponse correcte :* A  
-*Explication :* cos²(α) + sin²(α) = 1 est la relation fondamentale de Pythagore en trigonométrie.
+*Explication :* $\cos^{2}$(α) + $\sin^{2}$(α) = 1 est la relation fondamentale de Pythagore en trigonométrie.
 
 **Question 8 :** Si sin(30°) = $\dfrac{1}{2}$, que vaut cos(30°) ?  
 A. $\dfrac{1}{2}$  

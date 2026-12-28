@@ -42,7 +42,7 @@
 
 2. **Savoir-faire (Habiletés opératoires) :**
    - Construire avec soin à la règle, à l'équerre et au compas un triangle rectangle, isocèle ou équilatéral à partir de données métriques.
-   - Tracer avec précision à l'équerre la hauteur issue d'un sommet et la coder par un angle droit (⊥).
+   - Tracer avec précision à l'équerre la hauteur issue d'un sommet et la coder par un angle droit ($\perp$).
    - Calculer le périmètre d'un triangle en additionnant la longueur de ses trois côtés.
    - Calculer l'aire d'un triangle en appliquant la formule : Aire = (B × h) / 2.
 
@@ -62,7 +62,7 @@
 | **1. Motivation / Situation de départ** *(15 min)* | • Présente 3 panneaux de signalisation routière gabonais : un panneau triangulaire de danger (équilatéral), une équerre d'écolier (rectangle) et la façade d'une case traditionnelle à toit pointu (isocèle).<br>• Demande : « Quelles particularités géométriques distinguent ces 3 formes triangulaires ? » | • Observent les figures.<br>• Identifient : un angle droit (équerre), deux côtés égaux (toit de case), trois côtés égaux (panneau routier). | **Problématique 1 :**<br>Quelles sont les propriétés caractéristiques des triangles rectangle, isocèle et équilatéral ? Comment les construire rigoureusement au compas et à la règle ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait tracer au compas :<br>  1. Un triangle ABC avec AB = AC = 6 cm et BC = 4 cm. Fait mesurer les angles B et C au rapporteur.<br>  2. Un triangle DEF avec DE = EF = FD = 5 cm. Fait mesurer les trois angles.<br>  3. Un triangle rectangle en K avec KJ = 3 cm et KL = 4 cm. Fait mesurer le côté [JL]. | • Constatent que :<br>  - Dans le triangle isocèle, les angles à la base sont parfaitement égaux.<br>  - Dans le triangle équilatéral, les 3 angles mesurent chacun 60° (car 60° + 60° + 60° = 180°).<br>  - Dans le triangle rectangle, le côté en face de l'angle droit mesure 5 cm (l'hypoténuse). | **Découverte fondamentale 1 :**<br>• **Triangle rectangle :** 1 angle droit (90°), côté opposé = hypoténuse.<br>• **Triangle isocèle :** 2 côtés égaux, 2 angles égaux à la base.<br>• **Triangle équilatéral :** 3 côtés égaux, 3 angles égaux à 60°. |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Formalise les définitions et le vocabulaire spécifique (sommet principal, base, hypoténuse, angles à la base).<br>• Enseigne la méthode de construction au compas pour chaque type de triangle.<br>• Fait coder les figures (traits simples, doubles traits, carrés d'angle droit). | • Recopient les définitions, les tableaux synthétiques et les schémas codés en couleur.<br>• S'entraînent à la construction au compas. | **Trace écrite Séance 1 :**<br>• Définitions des 3 triangles particuliers.<br>• Fiche méthode de construction au compas.<br>• Propriétés des angles et axes de symétrie. |
-| **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  « Soit un triangle MNP isocèle en M tel que MN = 7 cm et NP = 4 cm.<br>  1. Quelle est la longueur de [MP] ?<br>  2. Si l'angle N mesure 50°, que mesure l'angle P ?<br>  3. Quel est le périmètre du triangle ? » | • Répondent sur ardoise :<br>  1. MP = 7 cm (isocèle en M).<br>  2. Angle P = 50° (angles à la base).<br>  3. Périmètre = 7 + 7 + 4 = 18 cm. | **Validation & Remédiation :**<br>Insister sur le rôle du sommet principal pour repérer les deux côtés égaux. |
+| **4. Évaluation Formative 1** *(25 min)* | • Exercice flash sur ardoise :<br>  « Soit un triangle MNP isocèle en M tel que MN = 7 cm et NP = 4 cm.<br>  1. Quelle est la longueur de [MP] ?<br>  2. Si l'angle $\widehat{N}$ mesure 50°, que mesure l'angle $\widehat{P}$ ?<br>  3. Quel est le périmètre du triangle ? » | • Répondent sur ardoise :<br>  1. MP = 7 cm (isocèle en M).<br>  2. Angle P = 50° (angles à la base).<br>  3. Périmètre = 7 + 7 + 4 = 18 cm. | **Validation & Remédiation :**<br>Insister sur le rôle du sommet principal pour repérer les deux côtés égaux. |
 
 ---
 
@@ -177,7 +177,7 @@
   1. Poser l'un des bords de l'angle droit de l'équerre parfaitement aligné sur la base choisie.
   2. Faire glisser l'équerre le long de cette base jusqu'à ce que l'autre bord de l'angle droit atteigne le sommet opposé.
   3. Tracer le trait au crayon bien taillé reliant le sommet à la base.
-  4. Coder immédiatement l'angle droit avec un petit carré (⊥).
+  4. Coder immédiatement l'angle droit avec un petit carré ($\perp$).
 
 ```text
                  A (Sommet)
@@ -293,8 +293,8 @@ Le pignon avant de la maison (la façade sous le toit) a la forme d'un **triangl
 Pour protéger ce pignon des pluies équatoriales battantes, Monsieur Moussounda doit recouvrir toute la surface triangulaire ABC de lambris en bois de padouk imputrescible, puis entourer les deux pentes du toit [AB] et [AC] d'une gouttière en zinc protectrice.
 
 *Données économiques :*
-* Le bois de padouk est vendu en paquets couvrant chacun **3 m²** de surface. Chaque paquet coûte **14 000 FCFA**. Le commerçant ne vend que des paquets entiers.
-* La gouttière en zinc coûte **4 500 FCFA le mètre linéaire** (on achète la longueur exacte nécessaire).
+* Le bois de padouk est vendu en paquets couvrant chacun **3 m²** de surface. Chaque paquet coûte **$14\,000$ FCFA**. Le commerçant ne vend que des paquets entiers.
+* La gouttière en zinc coûte **$4\,500$ FCFA le mètre linéaire** (on achète la longueur exacte nécessaire).
 * De plus, la façade comporte une petite fenêtre triangulaire d'aération en forme de **triangle rectangle** dont les côtés de l'angle droit mesurent 0,80 m et 0,60 m. Cette surface vitrée ne reçoit pas de lambris en bois.
 
 **Consignes pour l'élève de 6ème :**
@@ -351,12 +351,12 @@ Pour protéger ce pignon des pluies équatoriales battantes, Monsieur Moussounda
    * Nombre de paquets de 3 m² nécessaires :  
      13,76 ÷ 3 = 4,586... paquets.  
      4 paquets ne couvriraient que 12 m² (insuffisant). Il faut donc acheter **5 paquets entiers**.
-   * Coût des lambris = 5 × 14 000 FCFA = **70 000 FCFA**.
+   * Coût des lambris = 5 × $14\,000$ FCFA = **$70\,000$ FCFA**.
 3. **Budget gouttières :**
    * Longueur totale à garnir = AB + AC = 5,3 m + 5,3 m = **10,6 mètres**.
-   * Coût des gouttières = 10,6 m × 4 500 FCFA/m = **47 700 FCFA**.
+   * Coût des gouttières = 10,6 m × $4\,500$ FCFA/m = **$47\,700$ FCFA**.
 4. **Dépense globale totale :**
-   * Dépense totale = 70 000 FCFA (lambris) + 47 700 FCFA (gouttières) = **117 700 FCFA**.
+   * Dépense totale = $70\,000$ FCFA (lambris) + $47\,700$ FCFA (gouttières) = **$117\,700$ FCFA**.
 
 ---
 

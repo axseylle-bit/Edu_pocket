@@ -18,7 +18,7 @@ Un artisan sculpteur et vannier du marché de Mont-Bouët à Libreville fabrique
    - La longueur de la génératrice g = SA du cône.
    - L'angle d'ouverture α (en degrés) du secteur circulaire formant le développement latéral.
 3. Par ailleurs, pour rentabiliser la fabrication, l'artisan compare deux fournisseurs de raphia :
-   - Fournisseur A : forfait de transport fixe de 3 000 FCFA plus 500 FCFA par mètre de ruban de raphia (y = 500x + 3000).
+   - Fournisseur A : forfait de transport fixe de $3\,000$ FCFA plus 500 FCFA par mètre de ruban de raphia (y = 500x + 3000).
    - Fournisseur B : aucun forfait fixe, mais 800 FCFA par mètre de raphia (y = 800x).
 
 **Défis posés aux élèves de 3ème :**
@@ -40,12 +40,12 @@ Un **cône de révolution** est un solide engendré par la rotation d'un triangl
 
 #### 2. Relation fondamentale de la génératrice (Théorème de Pythagore)
 Dans le cône de révolution, le triangle SOA est rectangle en O. D'après le théorème de Pythagore :
-**SA² = SO² + OA²**  c'est-à-dire :
-**g² = h² + r²**  d'où  **g = $\sqrt{h^{2} + r^{2}}$**
+**$SA^{2}$ = $SO^{2}$ + $OA^{2}$**  c'est-à-dire :
+**$g^{2}$ = $h^{2}$ + $r^{2}$**  d'où  **g = $\sqrt{h^{2} + r^{2}}$**
 
 *Exemple de l'artisan de Mont-Bouët :*
 r = 12 cm et h = 16 cm.
-g² = 16² + 12² = 256 + 144 = 400.
+$g^{2}$ = $16^{2}$ + $12^{2}$ = 256 + 144 = 400.
 g = $\sqrt{400}$ = 20 cm.
 La génératrice mesure exactement 20 cm.
 
@@ -96,8 +96,8 @@ Chaque équation peut être transformée en une équation réduite de droite du 
 - (D2) : y = 800x
 Pour trouver le point d'intersection :
 800x = 500x + 3000  =>  300x = 3000  =>  x = 10 mètres.
-y = 800 × 10 = 8 000 FCFA.
-Les deux droites se coupent au point I(10 ; 8000). Pour 10 mètres de raphia, les deux fournisseurs coûtent exactement 8 000 FCFA.
+y = 800 × 10 = $8\,000$ FCFA.
+Les deux droites se coupent au point I(10 ; 8000). Pour 10 mètres de raphia, les deux fournisseurs coûtent exactement $8\,000$ FCFA.
 
 ---
 
@@ -145,7 +145,7 @@ Pour abriter les visiteurs du parc de la Mondah (nord de Libreville), l'Agence N
 1. Calculer la longueur de la génératrice g du toit au centimètre près.
 2. Calculer l'angle α du patron du toit au degré près.
 3. Calculer l'aire latérale du toit en utilisant la formule A_lat = π × r × g (prendre π ≈ 3,1416).
-4. Chaque mètre carré de toiture nécessite 45 bardeaux de bois vendus par paquets de 50 unités à 18 500 FCFA le paquet.
+4. Chaque mètre carré de toiture nécessite 45 bardeaux de bois vendus par paquets de 50 unités à $18\,500$ FCFA le paquet.
    a) Combien de bardeaux faut-il commander au total en prévoyant 10% de marge de découpe ?
    b) Combien de paquets complets faut-il acheter et quel est le coût total de la toiture ?
 
@@ -155,7 +155,7 @@ Pour abriter les visiteurs du parc de la Mondah (nord de Libreville), l'Agence N
 
 ### Solution 1.1
 1. Dans le triangle rectangle formé par la hauteur, le rayon et la génératrice :
-   g² = r² + h² = 3² + 4² = 9 + 16 = 25.
+   $g^{2}$ = $r^{2}$ + $h^{2}$ = $3^{2}$ + $4^{2}$ = 9 + 16 = 25.
    **g = $\sqrt{25}$ = 5 cm**.
 2. α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{5}$) × 360° = 0,6 × 360° = **216°**.
 
@@ -172,8 +172,8 @@ Le point d'intersection est **I(2 ; 3)**.
    180° = ($\dfrac{r}{15}$) × 360°
    $\dfrac{180}{360}$ = $\dfrac{r}{15}$  =>  $\dfrac{1}{2}$ = $\dfrac{r}{15}$  =>  **r = $\dfrac{15}{2}$ = 7,5 cm**.
 2. D'après le théorème de Pythagore dans le cône :
-   g² = h² + r²  =>  h² = g² - r²
-   h² = 15² - (7,5)² = 225 - 56,25 = 168,75 = $\dfrac{675}{4}$.
+   $g^{2}$ = $h^{2}$ + $r^{2}$  =>  $h^{2}$ = $g^{2}$ - $r^{2}$
+   $h^{2}$ = $15^{2}$ - (7,5)² = 225 - 56,25 = 168,75 = $\dfrac{675}{4}$.
    h = $\sqrt{675}$ / 2 = $\sqrt{225 × 3}$ / 2 = **(15$\sqrt{3}$) / 2 cm**.
 3. Comme $\sqrt{3}$ ≈ 1,732 :
    h ≈ (15 × 1,732) / 2 ≈ 12,99 cm ≈ **13,0 cm** (soit 130 mm).
@@ -194,7 +194,7 @@ Le point d'intersection est **I(2 ; 3)**.
 
 ### Solution 3.1
 1. r = 3 m et h = 2,25 m.
-   g² = r² + h² = 3² + (2,25)² = 9 + 5,0625 = 14,0625.
+   $g^{2}$ = $r^{2}$ + $h^{2}$ = $3^{2}$ + (2,25)² = 9 + 5,0625 = 14,0625.
    **g = $\sqrt{14{,}0625}$ = 3,75 mètres** (exactement 3 m et 75 cm).
 2. α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{3}$,75) × 360° = 0,8 × 360° = **288°**.
 3. Aire latérale :
@@ -202,11 +202,11 @@ Le point d'intersection est **I(2 ; 3)**.
 4. a) Nombre de bardeaux de base :
       35,343 × 45 ≈ 1 590,4 bardeaux.
       Avec 10% de marge de découpe supplémentaire :
-      1 590,4 × 1,10 = 1 749,4 bardeaux, soit **1 750 bardeaux**.
+      1 590,4 × 1,10 = 1 749,4 bardeaux, soit **$1\,750$ bardeaux**.
    b) Nombre de paquets de 50 :
-      1 750 ÷ 50 = **35 paquets**.
+      $1\,750$ ÷ 50 = **35 paquets**.
       Coût total de la toiture :
-      35 × 18 500 FCFA = **647 500 FCFA**.
+      35 × $18\,500$ FCFA = **$647\,500$ FCFA**.
 
 ---
 
@@ -215,11 +215,11 @@ Le point d'intersection est **I(2 ; 3)**.
 **Question 1 :**  
 Dans un cône de révolution de rayon r, de hauteur h et de génératrice g, quelle relation métrique lie toujours ces trois longueurs ?  
 - A) g = r + h  
-- B) g² = r² + h²  
-- C) h² = g² + r²  
-- D) g² = r² - h²  
+- B) $g^{2}$ = $r^{2}$ + $h^{2}$  
+- C) $h^{2}$ = $g^{2}$ + $r^{2}$  
+- D) $g^{2}$ = $r^{2}$ - $h^{2}$  
 *Réponse correcte :* B  
-*Explication :* La hauteur [SO] est perpendiculaire au plan de la base en son centre O. Le triangle SOA est donc rectangle en O, ce qui donne par le théorème de Pythagore SA² = SO² + OA², soit g² = h² + r².
+*Explication :* La hauteur [SO] est perpendiculaire au plan de la base en son centre O. Le triangle SOA est donc rectangle en O, ce qui donne par le théorème de Pythagore $SA^{2}$ = $SO^{2}$ + $OA^{2}$, soit $g^{2}$ = $h^{2}$ + $r^{2}$.
 
 **Question 2 :**  
 Quelle est la formule donnant l'angle α (en degrés) du secteur de disque formant le patron de la surface latérale d'un cône ?  
@@ -264,16 +264,16 @@ Un cône de révolution a pour rayon r = 8 cm et pour génératrice g = 17 cm. Q
 - C) 25 cm  
 - D) $\sqrt{353}$ cm  
 *Réponse correcte :* B  
-*Explication :* h² = g² - r² = 17² - 8² = 289 - 64 = 225. Donc h = $\sqrt{225}$ = 15 cm.
+*Explication :* $h^{2}$ = $g^{2}$ - $r^{2}$ = $17^{2}$ - $8^{2}$ = 289 - 64 = 225. Donc h = $\sqrt{225}$ = 15 cm.
 
 **Question 7 :**  
 L'aire latérale d'un cône de révolution de rayon de base r et de génératrice g est donnée par la formule :  
 - A) A = 2 × π × r × h  
-- B) A = π × r² × h  
+- B) A = π × $r^{2}$ × h  
 - C) A = π × r × g  
-- D) A = ($\dfrac{1}{3}$) × π × r²  
+- D) A = ($\dfrac{1}{3}$) × π × $r^{2}$  
 *Réponse correcte :* C  
-*Explication :* L'aire latérale d'un cône vaut l'aire du secteur circulaire de rayon g et d'angle α, soit (α/360°) × π × g². Comme α/360° = $\dfrac{r}{g}$, on a A = ($\dfrac{r}{g}$) × π × g² = π × r × g.
+*Explication :* L'aire latérale d'un cône vaut l'aire du secteur circulaire de rayon g et d'angle α, soit (α/360°) × π × $g^{2}$. Comme α/360° = $\dfrac{r}{g}$, on a A = ($\dfrac{r}{g}$) × π × $g^{2}$ = π × r × g.
 
 **Question 8 :**  
 Les droites (D1) : y = 3x - 4 et (D2) : y = -2x + 6 se coupent au point de coordonnées :  

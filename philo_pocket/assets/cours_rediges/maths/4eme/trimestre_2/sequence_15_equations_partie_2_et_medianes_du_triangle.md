@@ -43,10 +43,10 @@
 ### 🟢 SÉANCE 1 (50 MIN — COURS STRUCTURÉ) : ÉQUATIONS ET RÉSOLUTION DE PROBLÈMES CONCRETS
 
 ### 1. Situation-problème introductive (Contexte gabonais)
-À **Bitam** (Woleu-Ntem), trois frères héritent d'une somme de **1 200 000 FCFA** issue de la vente de cacao familial.
+À **Bitam** (Woleu-Ntem), trois frères héritent d'une somme de **$1\,200\,000$ FCFA** issue de la vente de cacao familial.
 Le testament précise les conditions suivantes :
-- Le frère aîné doit recevoir 150 000 FCFA de plus que le frère cadet.
-- Le cadet doit recevoir 100 000 FCFA de plus que le benjamin.
+- Le frère aîné doit recevoir $150\,000$ FCFA de plus que le frère cadet.
+- Le cadet doit recevoir $100\,000$ FCFA de plus que le benjamin.
 Comment déterminer la part exacte de chacun sans tâtonner au hasard ?
 
 ---
@@ -61,25 +61,25 @@ On désigne par une lettre (généralement **x**) la quantité inconnue que l'on
 
 #### Étape 2 : Mise en équation du problème
 On exprime toutes les autres grandeurs du texte en fonction de x, puis on traduit l'énoncé par une égalité mathématique.  
-- Part du cadet : **x + 100 000**  
-- Part de l'aîné : (x + 100 000) + 150 000 = **x + 250 000**  
-- La somme totale des trois parts vaut 1 200 000 FCFA :  
-  **x + (x + 100 000) + (x + 250 000) = 1 200 000**
+- Part du cadet : **x + $100\,000$**  
+- Part de l'aîné : (x + $100\,000$) + $150\,000$ = **x + $250\,000$**  
+- La somme totale des trois parts vaut $1\,200\,000$ FCFA :  
+  **x + (x + $100\,000$) + (x + $250\,000$) = $1\,200\,000$**
 
 #### Étape 3 : Résolution de l'équation
 On applique les règles de calcul pour isoler l'inconnue x :  
-- 3x + 350 000 = 1 200 000  
-- 3x = 1 200 000 - 350 000  
-- 3x = 850 000 ... *ajustons l'exemple avec 1 250 000 FCFA pour obtenir un nombre rond :*  
-  3x = 900 000  
-  x = 900 $\dfrac{000}{3}$ = **300 000 FCFA**.
+- 3x + $350\,000$ = $1\,200\,000$  
+- 3x = $1\,200\,000$ - $350\,000$  
+- 3x = $850\,000$ ... *ajustons l'exemple avec $1\,250\,000$ FCFA pour obtenir un nombre rond :*  
+  3x = $900\,000$  
+  x = 900 $\dfrac{000}{3}$ = **$300\,000$ FCFA**.
 
 #### Étape 4 : Conclusion et vérification
 On répond clairement à la question posée avec les unités et on vérifie la cohérence :  
-- Part du benjamin : **300 000 FCFA**.  
-- Part du cadet : 300 000 + 100 000 = **400 000 FCFA**.  
-- Part de l'aîné : 400 000 + 150 000 = **550 000 FCFA**.  
-- *Vérification :* 300 000 + 400 000 + 550 000 = 1 250 000 FCFA (Exact !).
+- Part du benjamin : **$300\,000$ FCFA**.  
+- Part du cadet : $300\,000$ + $100\,000$ = **$400\,000$ FCFA**.  
+- Part de l'aîné : $400\,000$ + $150\,000$ = **$550\,000$ FCFA**.  
+- *Vérification :* $300\,000$ + $400\,000$ + $550\,000$ = $1\,250\,000$ FCFA (Exact !).
 
 ---
 
@@ -211,9 +211,9 @@ Une agence de communication à Libreville conçoit une enseigne suspendue en for
 ---
 
 ### Corrigé Niveau 3 (Panneau suspendu de Libreville) (3 pts)
-1. AC² = 150² = 22 500.  
-   AB² + BC² = 120² + 90² = 14 400 + 8 100 = 22 500.  
-   Comme AC² = AB² + BC², d'après la réciproque du théorème de Pythagore, le triangle ABC est **rectangle en B**. (1 pt)
+1. $AC^{2}$ = $150^{2}$ = 22 500.  
+   $AB^{2}$ + $BC^{2}$ = $120^{2}$ + $90^{2}$ = $14\,400$ + $8\,100$ = 22 500.  
+   Comme $AC^{2}$ = $AB^{2}$ + $BC^{2}$, d'après la réciproque du théorème de Pythagore, le triangle ABC est **rectangle en B**. (1 pt)
 2. a) Pour placer G, on trace au moins deux médianes du triangle (par exemple [BB'] et [AA']) ; leur point d'intersection est le centre de gravité G. (0,5 pt)  
    b) B' étant le milieu de l'hypoténuse [AC] :  
    BB' = $\dfrac{AC}{2}$ = $\dfrac{150}{2}$ = **75 cm**. (0,75 pt)  

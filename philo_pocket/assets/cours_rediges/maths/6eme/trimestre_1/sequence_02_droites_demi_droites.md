@@ -182,7 +182,7 @@ Soient A, B et C trois points alignés sur une même droite (d), de telle façon
 | Objet Géométrique | Schéma Mental | Notation Officielle | A-t-il une origine ? | Peut-on le mesurer ? |
 | :--- | :---: | :---: | :---: | :---: |
 | **Droite** | Illimitée des deux côtés \longleftrightarrow | **(AB)** ou **(d)** | **Non** (aucun bout) | **Non** (infinie) |
-| **Demi-droite** | Un point d'arrêt d'un côté, infinie de l'autre [longrightarrow | **[AB)** | **Oui** (le point A) | **Non** (infinie d'un côté) |
+| **Demi-droite** | Un point d'arrêt d'un côté, infinie de l'autre [→ | **[AB)** | **Oui** (le point A) | **Non** (infinie d'un côté) |
 
 ---
 
@@ -327,7 +327,7 @@ On place sur une feuille **4 points distincts** A, B, C et D. On suppose qu'aucu
 | **C2 : Utilisation des outils géométriques** | • Écriture exacte des notations avec crochet et parenthèse : [TD) et [TE).<br>• Énoncé précis et exact des 3 critères caractérisant les demi-droites opposées.<br>• Justification rigoureuse de l'alignement des balises (B_1, T, B_2 ∈ (d)). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement déductif fluide sans contradiction.<br>• Phrases de conclusion claires validant ou infirmant chaque propos.<br>• Vocabulaire géométrique employé avec exactitude (origine, sens, support, intersection). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Clarté de la rédaction, soin apporté aux notations, mise en valeur des justifications. | **1,0 pt** |
-| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,$\dfrac{0}{7}$,0 pts** |
+| **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |
 
 ---
 

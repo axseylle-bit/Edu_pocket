@@ -33,8 +33,8 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le contrôle du parallélisme des rails du chemin de fer à Ndjolé et le calcul d'un quotient avec racine carrée au dénominateur (ex: 2 / $\sqrt{3}$). | Compare les rapports de visée sur les traverses. Constate la difficulté de diviser à la main par un nombre irrationnel infini. | Schéma de voie ferrée, ardoise, calculatrice. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la réciproque de Thalès et insiste sur la rédaction officielle en 3 points (calculs séparés, égalité, même ordre). Démontre la méthode du conjugué via (u - v)(u + v) = u² - v². | Applique la structure de rédaction type BEPC. Multiplie numérateur et dénominateur par l'expression conjuguée pour faire disparaître le radical en bas. | Cahier de cours : théorèmes encadrés, formules d'élimination de radicaux. |
-| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices de parallélisme (triangles emboîtés et sabliers) et de rationalisation d'écritures (ex: 5 / (2 + $\sqrt{3}$)). | Rédige les justifications de parallélisme. Simplifie les quotients en exploitant l'identité remarquable (a - b)(a + b) = a² - b². | Fiche de TD niveaux 1 et 2. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Énonce la réciproque de Thalès et insiste sur la rédaction officielle en 3 points (calculs séparés, égalité, même ordre). Démontre la méthode du conjugué via (u - v)(u + v) = $u^{2}$ - $v^{2}$. | Applique la structure de rédaction type BEPC. Multiplie numérateur et dénominateur par l'expression conjuguée pour faire disparaître le radical en bas. | Cahier de cours : théorèmes encadrés, formules d'élimination de radicaux. |
+| **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose une série d'exercices de parallélisme (triangles emboîtés et sabliers) et de rationalisation d'écritures (ex: 5 / (2 + $\sqrt{3}$)). | Rédige les justifications de parallélisme. Simplifie les quotients en exploitant l'identité remarquable (a - b)(a + b) = $a^{2}$ - $b^{2}$. | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de contrôle d'un pylône de téléphérique à Moanda et le mini-quiz PhiloPocket. | Mobilise réciproque de Thalès et calculs de radicaux pour valider la stabilité du câble. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
 ---
@@ -101,13 +101,13 @@ On utilise la notion d'**expression conjuguée** :
 - Le conjugué de (u + v) est **(u - v)**.
 - Le conjugué de (u - v) est **(u + v)**.
 En utilisant la troisième identité remarquable :
-**(u - v)(u + v) = u² - v²**.
-Comme u² et v² éliminent les racines carrées, le dénominateur devient un nombre **rationnel entier** !
+**(u - v)(u + v) = $u^{2}$ - $v^{2}$**.
+Comme $u^{2}$ et $v^{2}$ éliminent les racines carrées, le dénominateur devient un nombre **rationnel entier** !
 
 *Exemples fondamentaux :*
 1. **Fraction avec ($\sqrt{a}$ - b) :**
    A = 6 / ($\sqrt{5}$ - 1) = [6 × ($\sqrt{5}$ + 1)] / [($\sqrt{5}$ - 1)($\sqrt{5}$ + 1)]  
-   A = [6($\sqrt{5}$ + 1)] / [($\sqrt{5}$)² - 1²] = [6($\sqrt{5}$ + 1)] / [5 - 1] = [6($\sqrt{5}$ + 1)] / 4 = **(3$\sqrt{5}$ + 3) / 2**.
+   A = [6($\sqrt{5}$ + 1)] / [($\sqrt{5}$)² - $1^{2}$] = [6($\sqrt{5}$ + 1)] / [5 - 1] = [6($\sqrt{5}$ + 1)] / 4 = **(3$\sqrt{5}$ + 3) / 2**.
 2. **Fraction avec ($\sqrt{a}$ + $\sqrt{b}$) :**
    B = 4 / ($\sqrt{7}$ + $\sqrt{3}$) = [4($\sqrt{7}$ - $\sqrt{3}$)] / [($\sqrt{7}$ + $\sqrt{3}$)($\sqrt{7}$ - $\sqrt{3}$)]  
    B = [4($\sqrt{7}$ - $\sqrt{3}$)] / [7 - 3] = [4($\sqrt{7}$ - $\sqrt{3}$)] / 4 = **$\sqrt{7}$ - $\sqrt{3}$**.
@@ -174,14 +174,14 @@ Comme u² et v² éliminent les racines carrées, le dénominateur devient un no
 
 ### Niveau 2
 1. 
-   - D'une part : $\dfrac{OA}{OB}$ = 4,$\dfrac{2}{7}$ = 0,6.
-   - D'autre part : $\dfrac{OC}{OD}$ = 3,$\dfrac{6}{6}$ = 0,6.
+   - D'une part : $\dfrac{OA}{OB}$ = 4,2 / 7 = 0,6.
+   - D'autre part : $\dfrac{OC}{OD}$ = $\dfrac{3{,}6}{6}$ = 0,6.
    On constate que $\dfrac{OA}{OB}$ = $\dfrac{OC}{OD}$.
    Les points A, O, B et C, O, D sont alignés dans le même ordre (configuration croisée).
    D'après la réciproque du théorème de Thalès, les droites (AC) et (BD) sont parallèles.
 2. 
    - X = [($\sqrt{3}$ - 1)($\sqrt{3}$ - 1)] / [($\sqrt{3}$ + 1)($\sqrt{3}$ - 1)] = [($\sqrt{3}$)² - 2$\sqrt{3}$ + 1] / [3 - 1] = (3 - 2$\sqrt{3}$ + 1) / 2 = (4 - 2$\sqrt{3}$) / 2 = **2 - $\sqrt{3}$**.
-   - Y = [6(3 + $\sqrt{3}$)] / [3² - ($\sqrt{3}$)²] = [6(3 + $\sqrt{3}$)] / (9 - 3) = [6(3 + $\sqrt{3}$)] / 6 = **3 + $\sqrt{3}$**.
+   - Y = [6(3 + $\sqrt{3}$)] / [$3^{2}$ - ($\sqrt{3}$)²] = [6(3 + $\sqrt{3}$)] / (9 - 3) = [6(3 + $\sqrt{3}$)] / 6 = **3 + $\sqrt{3}$**.
    - Z = [2$\sqrt{2}$($\sqrt{5}$ + $\sqrt{3}$)] / [($\sqrt{5}$)² - ($\sqrt{3}$)²] = [2$\sqrt{10}$ + 2$\sqrt{6}$] / (5 - 3) = [2($\sqrt{10}$ + $\sqrt{6}$)] / 2 = **$\sqrt{10}$ + $\sqrt{6}$**.
 
 ### Niveau 3
@@ -243,7 +243,7 @@ B. 9
 C. $\sqrt{5}$  
 D. 3  
 *Réponse correcte :* A  
-*Explication :* Identité remarquable (a - b)(a + b) = a² - b² = ($\sqrt{5}$)² - 2² = 5 - 4 = 1.
+*Explication :* Identité remarquable (a - b)(a + b) = $a^{2}$ - $b^{2}$ = ($\sqrt{5}$)² - $2^{2}$ = 5 - 4 = 1.
 
 **Question 6 :** Que vaut l'écriture simplifiée de 1 / ($\sqrt{3}$ + $\sqrt{2}$) ?  
 A. $\sqrt{3}$ + $\sqrt{2}$  
