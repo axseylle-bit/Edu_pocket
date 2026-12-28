@@ -296,9 +296,9 @@ String _tokenizeSubscripts(String input) {
     (m) => '${_kOpenToken}sub:${m.group(1)!}${_kPairSep}vec:${m.group(2)!}$_kCloseToken',
   );
 
-  // b) Symétries et indices avec underscore : S_O, S_(d), S_I, x_A, y_B, C_1, u_n
+  // b) Symétries et indices avec underscore : S_O, S_(d), S_I, x_A, y_B, C_1, u_n, V_total
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9_⟦])([A-Za-z])_(\([A-Za-zΔ0-9\x27]+\)|[A-Za-z0-9\x27]{1,3})(?![A-Za-z0-9_⟧])'),
+    RegExp(r'(?<![A-Za-z0-9_⟦])([A-Za-z])_(\([A-Za-zΔ0-9\x27]+\)|[A-Za-z0-9\x27]{1,12})(?![A-Za-z0-9_⟧])'),
     (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
   );
 

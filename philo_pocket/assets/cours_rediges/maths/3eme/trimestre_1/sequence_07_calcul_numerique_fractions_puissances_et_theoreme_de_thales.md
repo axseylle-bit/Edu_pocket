@@ -18,7 +18,7 @@
 À l'issue de cette séquence, l'élève de 3ème sera capable de :
 1. **Calculer le PGCD (Plus Grand Commun Diviseur)** de deux entiers naturels par l'algorithme des soustractions successives ou l'algorithme d'Euclide (divisions euclidiennes successives).
 2. **Rendre une fraction irréductible** en divisant le numérateur et le dénominateur par leur PGCD.
-3. **Maîtriser les règles de calcul sur les puissances entières relatives** : $a^{n}$ × $a^{p}$ = $a^{n+p}$, $a^{n}$ / $a^{p}$ = $a^{n-p}$, ($a^{n}$$)^{p}$ = $a^{n×p}$, et donner l'**écriture scientifique** d'un nombre (a × 10^p avec 1 ≤ a < 10).
+3. **Maîtriser les règles de calcul sur les puissances entières relatives** : $a^{n}$ × $a^{p}$ = $a^{n+p}$, $a^{n}$ / $a^{p}$ = $a^{n-p}$, $(a^{n})^{p}$ = $a^{n×p}$, et donner l'**écriture scientifique** d'un nombre (a × $10^{p}$ avec 1 ≤ a < 10).
 4. **Énoncer et appliquer le théorème direct de Thalès** dans un triangle pour calculer des longueurs inconnues lorsque deux droites sont parallèles.
 5. **Utiliser la configuration de Thalès dite « papillon »** (droites sécantes en un sommet commun) en respectant l'ordre des rapports de proportionnalité.
 6. **Résoudre des problèmes d'arpentage et de topographie forestière** au Gabon (largeur infranchissable du fleuve Ogooué à Booué, calcul de la hauteur d'un château d'eau à Franceville).
@@ -80,8 +80,8 @@ Pour tout nombre relatif a non nul et tous entiers relatifs m et n :
 2. **$a^{m}$ / $a^{n}$ = $a^{m - n}$**
 3. **($a^{m}$$)^{n}$ = $a^{m × n}$**
 4. **$a^{-n}$ = 1 / $a^{n}$** (avec $a^{0}$ = 1).
-- **Écriture scientifique :** C'est l'écriture d'un nombre sous la forme **a × 10^p** où a est un nombre décimal ayant un seul chiffre non nul avant la virgule (1 ≤ a < 10 ou -10 < a ≤ -1) et p est un entier relatif.
-  *Exemples :* $45\,600\,000$ = **4,56 × 10^7** ; 0,000 38 = **3,8 × 10^(-4)**.
+- **Écriture scientifique :** C'est l'écriture d'un nombre sous la forme **a × $10^{p}$** où a est un nombre décimal ayant un seul chiffre non nul avant la virgule (1 ≤ a < 10 ou -10 < a ≤ -1) et p est un entier relatif.
+  *Exemples :* $45\,600\,000$ = **4,56 × $10^{7}$** ; 0,000 38 = **3,8 × $10^{-4}$**.
 
 ---
 
