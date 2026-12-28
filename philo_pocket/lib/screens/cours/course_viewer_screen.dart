@@ -804,10 +804,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                         _buildPhiloHeaderBadge(userTier: userTier),
                         const SizedBox(height: 16),
                       ] else if (isConfort) ...[
-                        _buildConfortHeaderBadge(),
+                        _buildConfortHeaderBadge(discipline),
                         const SizedBox(height: 16),
                       ] else if (isEssentiel) ...[
-                        _buildEssentielHeaderBadge(),
+                        _buildEssentielHeaderBadge(discipline),
                         const SizedBox(height: 16),
                       ] else ...[
                         _buildGratuitHeaderBadge(hasSection1: hasSection1),
@@ -960,11 +960,12 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                                         'Les fiches de Travaux Dirigés résolus (Dissertation et Explication de texte) avec corrigés méthodologiques pas-à-pas selon les normes IPN sont accessibles dès le Palier Platon (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois) ou Aristote (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois).',
                                   );
                                 } else if (!isPhilo && isGratuit) {
+                                  final essLabel = _essentielTierLabel(discipline);
                                   _showUpgradeDialog(
                                     context: context,
                                     title: 'Travaux Dirigés (TD) Résolus',
                                     description:
-                                        'Les fiches de Travaux Dirigés résolus pas-à-pas et exercices d\'entraînement méthodologiques sont accessibles à partir du Palier Essentiel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois).',
+                                        'Les fiches de Travaux Dirigés résolus pas-à-pas et exercices d\'entraînement méthodologiques sont accessibles à partir de $essLabel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)} / mois).',
                                   );
                                 } else {
                                   context.push(Uri(
@@ -2044,7 +2045,32 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     );
   }
 
-    Widget _buildConfortHeaderBadge() {
+  String _essentielTierLabel(String discipline) {
+    final pole = SubscriptionPole.fromDiscipline(discipline);
+    if (pole == SubscriptionPole.sciences) return 'Darwin (Essentiel)';
+    return 'Palier Essentiel';
+  }
+
+  String _confortTierLabel(String discipline) {
+    final pole = SubscriptionPole.fromDiscipline(discipline);
+    if (pole == SubscriptionPole.sciences) return 'Newton (Confort)';
+    return 'Palier Confort';
+  }
+
+  String _essentielTierKey(String discipline) {
+    final pole = SubscriptionPole.fromDiscipline(discipline);
+    if (pole == SubscriptionPole.sciences) return 'darwin';
+    return 'essentiel';
+  }
+
+  String _confortTierKey(String discipline) {
+    final pole = SubscriptionPole.fromDiscipline(discipline);
+    if (pole == SubscriptionPole.sciences) return 'newton';
+    return 'confort';
+  }
+
+  Widget _buildConfortHeaderBadge([String discipline = '']) {
+    final label = _confortTierLabel(discipline);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
@@ -2060,24 +2086,24 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
           ),
         ],
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.workspace_premium, color: Colors.amber, size: 24),
-          SizedBox(width: 12),
+          const Icon(Icons.workspace_premium, color: Colors.amber, size: 24),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Palier Confort • Accès Intégral Débloqué',
-                  style: TextStyle(
+                  '$label • Accès Intégral Débloqué',
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
                   ),
                 ),
-                SizedBox(height: 2),
-                Text(
+                const SizedBox(height: 2),
+                const Text(
                   'Fiche didactique enseignant, Cours complet & Situations d\'évaluation C1-C4.',
                   style: TextStyle(
                     color: Colors.white70,
@@ -2092,7 +2118,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     );
   }
 
-  Widget _buildEssentielHeaderBadge() {
+  Widget _buildEssentielHeaderBadge([String discipline = '']) {
+    final label = _essentielTierLabel(discipline);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
@@ -2106,7 +2133,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              '⭐ Palier Essentiel Actif • Cours complet, Travaux Dirigés (TD) & Corrigés pas-à-pas débloqués (40 req IA/j).',
+              '⭐ $label Actif • Cours complet, Travaux Dirigés (TD) & Corrigés pas-à-pas débloqués (40 req IA/j).',
               style: TextStyle(
                 color: Colors.amber.shade900,
                 fontWeight: FontWeight.w600,
@@ -2244,6 +2271,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
   }) {
     final discipline = _resolvedDiscipline();
     final disciplineLabel = _disciplineDisplayName(discipline);
+    final essLabel = _essentielTierLabel(discipline);
+    final confLabel = _confortTierLabel(discipline);
+    final essKey = _essentielTierKey(discipline);
+    final confKey = _confortTierKey(discipline);
 
     if (userTier == SubscriptionTier.essentiel) {
       // Déjà Essentiel : propose uniquement le surclassement Confort pour la Section III
@@ -2291,9 +2322,9 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            const Text(
-              '⭐ Vous bénéficiez déjà du Palier Essentiel (Cours complet, Travaux Dirigés résolus pas-à-pas & 40 requêtes IA/jour).\n\nPour débloquer la Section IV (Situation d\'Évaluation Sommative notée sur 20 points, grille critériée IPN C1-C4, corrigé-type officiel, mode 100% hors-ligne et 150 requêtes IA/jour), passez au Palier Confort :',
-              style: TextStyle(fontSize: 13.5, color: AppColors.textDark, height: 1.45),
+            Text(
+              '⭐ Vous bénéficiez déjà de $essLabel (Cours complet, Travaux Dirigés résolus pas-à-pas & 40 requêtes IA/jour).\n\nPour débloquer la Section IV (Situation d\'Évaluation Sommative notée sur 20 points, grille critériée IPN C1-C4, corrigé-type officiel, mode 100% hors-ligne et 150 requêtes IA/jour), passez à $confLabel :',
+              style: const TextStyle(fontSize: 13.5, color: AppColors.textDark, height: 1.45),
             ),
             const SizedBox(height: 16),
             SizedBox(
@@ -2302,8 +2333,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 onPressed: () {
                   MobileMoneyPaymentModal.show(
                     context,
-                    tierTitle: 'Palier Confort ($disciplineLabel)',
-                    tierKey: 'confort',
+                    tierTitle: '$confLabel ($disciplineLabel)',
+                    tierKey: confKey,
                     amountFcfa: PaymentSettingsService()
                         .currentConfig
                         .aristotePriceFcfa,
@@ -2318,7 +2349,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 ),
                 icon: const Icon(Icons.bolt, size: 20),
                 label: Text(
-                  'Passer au Palier Confort (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois)',
+                  'Passer à $confLabel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.aristotePriceFcfa)} / mois)',
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -2395,13 +2426,13 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.stars, color: Colors.blue, size: 20),
-                        SizedBox(width: 6),
+                        const Icon(Icons.stars, color: Colors.blue, size: 20),
+                        const SizedBox(width: 6),
                         Text(
-                          'Palier Essentiel',
-                          style: TextStyle(
+                          essLabel,
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
@@ -2444,8 +2475,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     onPressed: () {
                       MobileMoneyPaymentModal.show(
                         context,
-                        tierTitle: 'Palier Essentiel ($disciplineLabel)',
-                        tierKey: 'essentiel',
+                        tierTitle: '$essLabel ($disciplineLabel)',
+                        tierKey: essKey,
                         amountFcfa: PaymentSettingsService()
                             .currentConfig
                             .platonPriceFcfa,
@@ -2460,7 +2491,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     ),
                     icon: const Icon(Icons.check_circle_outline, size: 18),
                     label: Text(
-                      'Débloquer l\'Essentiel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)})',
+                      'Débloquer $essLabel (${MobileMoneyPaymentConfig.formatFcfa(PaymentSettingsService().currentConfig.platonPriceFcfa)})',
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -2490,13 +2521,13 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.workspace_premium, color: Color(0xFF6A4C93), size: 20),
-                        SizedBox(width: 6),
+                        const Icon(Icons.workspace_premium, color: Color(0xFF6A4C93), size: 20),
+                        const SizedBox(width: 6),
                         Text(
-                          'Palier Confort',
-                          style: TextStyle(
+                          confLabel,
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF6A4C93),
@@ -2539,8 +2570,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                     onPressed: () {
                       MobileMoneyPaymentModal.show(
                         context,
-                        tierTitle: 'Palier Confort ($disciplineLabel)',
-                        tierKey: 'confort',
+                        tierTitle: '$confLabel ($disciplineLabel)',
+                        tierKey: confKey,
                         amountFcfa: PaymentSettingsService()
                             .currentConfig
                             .aristotePriceFcfa,
@@ -2594,6 +2625,10 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     if (ref.read(studentProvider).hasFullAccess) return;
     final discipline = _resolvedDiscipline();
     final disciplineLabel = _disciplineDisplayName(discipline);
+    final essLabel = _essentielTierLabel(discipline);
+    final confLabel = _confortTierLabel(discipline);
+    final essKey = _essentielTierKey(discipline);
+    final confKey = _confortTierKey(discipline);
 
     showModalBottomSheet(
       context: context,
@@ -2667,12 +2702,12 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 children: [
                   const Icon(Icons.stars, color: Colors.blue, size: 24),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Palier Essentiel', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.blue)),
-                        Text('TD complets + corrigés pas-à-pas + IA ALECKSE (40 req/j)', style: TextStyle(fontSize: 11.5, color: Colors.black87)),
+                        Text(essLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.blue)),
+                        const Text('TD complets + corrigés pas-à-pas + IA ALECKSE (40 req/j)', style: TextStyle(fontSize: 11.5, color: Colors.black87)),
                       ],
                     ),
                   ),
@@ -2681,8 +2716,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       Navigator.pop(sheetCtx);
                       MobileMoneyPaymentModal.show(
                         context,
-                        tierTitle: 'Palier Essentiel ($disciplineLabel)',
-                        tierKey: 'essentiel',
+                        tierTitle: '$essLabel ($disciplineLabel)',
+                        tierKey: essKey,
                         amountFcfa: PaymentSettingsService()
                             .currentConfig
                             .platonPriceFcfa,
@@ -2718,12 +2753,12 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 children: [
                   const Icon(Icons.workspace_premium, color: Color(0xFF6A4C93), size: 24),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Palier Confort', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF6A4C93))),
-                        Text('Section III (sur 20) + Grille C1-C4 + Annales + IA ALECKSE (150 req/j)', style: TextStyle(fontSize: 11.5, color: Colors.black87)),
+                        Text(confLabel, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF6A4C93))),
+                        const Text('Section III (sur 20) + Grille C1-C4 + Annales + IA ALECKSE (150 req/j)', style: TextStyle(fontSize: 11.5, color: Colors.black87)),
                       ],
                     ),
                   ),
@@ -2732,8 +2767,8 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                       Navigator.pop(sheetCtx);
                       MobileMoneyPaymentModal.show(
                         context,
-                        tierTitle: 'Palier Confort ($disciplineLabel)',
-                        tierKey: 'confort',
+                        tierTitle: '$confLabel ($disciplineLabel)',
+                        tierKey: confKey,
                         amountFcfa: PaymentSettingsService()
                             .currentConfig
                             .aristotePriceFcfa,
