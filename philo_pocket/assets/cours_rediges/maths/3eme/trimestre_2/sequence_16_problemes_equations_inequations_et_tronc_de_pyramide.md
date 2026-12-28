@@ -72,7 +72,7 @@ La vente totale lui a rapporté **$180\,000$ FCFA**.
    - Équation totale : **$12\,000$x + $24\,000$x = $180\,000$**.
 3. **Étape 3 : Résolution de l'équation**  
    $36\,000$x = $180\,000$  
-   x = 180 $\dfrac{000}{36}$ 000 = **5**.
+   x = $\dfrac{180\,000}{36\,000}$ = **5**.
 4. **Étape 4 : Vérification et conclusion**  
    - Vérification : 5 caisses d'oranges donnent 5 × $12\,000$ = $60\,000$ FCFA.  
      15 caisses de mandarines donnent 15 × $8\,000$ = $120\,000$ FCFA.  
@@ -184,7 +184,7 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
    Coût A < Coût B  
    $40\,000$ + $1\,500$x < $25\,000$ + $2\,000$x  
    $40\,000$ - $25\,000$ < $2\,000$x - $1\,500$x  
-   $15\,000$ < 500x => x > 15 $\dfrac{000}{500}$ = **30**.  
+   $15\,000$ < 500x => x > $\dfrac{15\,000}{500}$ = **30**.  
    Le Tarif A est strictement plus avantageux dès **31 cartons transportés**.
 2. k = $\dfrac{c}{C}$ = $\dfrac{10}{20}$ = $\dfrac{1}{2}$.
    Hauteur sommet coupé h_s = 24 cm, hauteur totale H = 48 cm.

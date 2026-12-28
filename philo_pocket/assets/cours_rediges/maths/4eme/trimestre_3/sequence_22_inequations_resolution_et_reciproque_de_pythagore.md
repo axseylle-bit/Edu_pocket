@@ -63,7 +63,7 @@ Pour résoudre l'inéquation du forfait : **$2\,500$ + 50x ≤ $7\,000$**
    50x ≤ $4\,500$
 2. **Isoler x :**  
    On divise les deux membres par 50. Comme 50 > 0, **le sens est conservé** :  
-   x ≤ 4 $\dfrac{500}{50}$  
+   x ≤ $\dfrac{4\,500}{50}$  
    **x ≤ 90**
 3. **Conclusion :**  
    L'élève peut consommer au maximum **90 Mo** de dépassement.
@@ -218,7 +218,7 @@ a) Plus grand côté BC : $BC^{2}$ = 8,$00^{2}$ = 64.
 b) Aire = (AB × AC) / 2 = (4,80 × 6,40) / 2 = $\dfrac{30{,}72}{2}$ = **15,36 m²**. (1 pt)  
 c) Inéquation : $30\,000$ + $4\,000$S ≤ $150\,000$  
    $4\,000$S ≤ $120\,000$  
-   S ≤ 120 $\dfrac{000}{4}$ 000  
+   S ≤ $\dfrac{120\,000}{4\,000}$  
    **S ≤ 30 m²**.  
    Le planteur peut bâcher au maximum **30 m²** de toiture. (1,5 pt)
 

@@ -71,7 +71,7 @@ Pour tout entier naturel n ≥ 1 :
 - **10⁻ⁿ = $\dfrac{1}{10}$ⁿ = 0,0...01 (avec n zéros au total, en comptant le zéro avant la virgule)**.
   - 10⁻¹ = $\dfrac{1}{10}$ = 0,1 (un zéro, préfixe *déci*)
   - 10⁻² = $\dfrac{1}{100}$ = 0,01 (deux zéros, préfixe *centi*)
-  - 10⁻³ = $\dfrac{1}{1}$ 000 = 0,001 (trois zéros, préfixe *milli*)
+  - 10⁻³ = $\dfrac{1}{1\,000}$ = 0,001 (trois zéros, préfixe *milli*)
   - 10⁻⁶ = 0,000 001 (six zéros, préfixe *micro*, noté μ)
   - 10⁻⁹ = 0,000 000 001 (neuf zéros, préfixe *nano*)
 

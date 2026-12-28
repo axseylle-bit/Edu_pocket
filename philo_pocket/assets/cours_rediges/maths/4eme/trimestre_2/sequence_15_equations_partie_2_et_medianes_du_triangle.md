@@ -72,7 +72,7 @@ On applique les règles de calcul pour isoler l'inconnue x :
 - 3x = $1\,200\,000$ - $350\,000$  
 - 3x = $850\,000$ ... *ajustons l'exemple avec $1\,250\,000$ FCFA pour obtenir un nombre rond :*  
   3x = $900\,000$  
-  x = 900 $\dfrac{000}{3}$ = **$300\,000$ FCFA**.
+  x = $\dfrac{900\,000}{3}$ = **$300\,000$ FCFA**.
 
 #### Étape 4 : Conclusion et vérification
 On répond clairement à la question posée avec les unités et on vérifie la cohérence :  

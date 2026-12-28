@@ -72,8 +72,8 @@ Lors d'un agrandissement ou d'une réduction de rapport **k** (avec k > 0) :
 
 #### Application à la maquette de Port-Gentil (k = $\dfrac{1}{50}$) :
 - Hauteur maquette = 15 m × ($\dfrac{1}{50}$) = 0,3 m = **30 cm**.
-- Aire du toit maquette = 600 m² × ($\dfrac{1}{50}$)² = $\dfrac{600}{2}$ 500 = **0,24 m²** = **$2\,400$ cm²** (et non $\dfrac{600}{50}$ = 12 m² !).
-- Volume maquette = $9\,000$ m³ × ($\dfrac{1}{50}$)³ = 9 $\dfrac{000}{125}$ 000 = **0,072 m³** = **72 litres**.
+- Aire du toit maquette = 600 m² × ($\dfrac{1}{50}$)² = $\dfrac{600}{2\,500}$ = **0,24 m²** = **$2\,400$ cm²** (et non $\dfrac{600}{50}$ = 12 m² !).
+- Volume maquette = $9\,000$ m³ × ($\dfrac{1}{50}$)³ = $\dfrac{9\,000}{125\,000}$ = **0,072 m³** = **72 litres**.
 
 ---
 
@@ -226,7 +226,7 @@ Pour alimenter un internat scolaire à Makokou, la mairie installe une grande cu
 2. Volume = π × $R^{2}$ × h = π × $1^{2}$ × 3,5 = **3,5π m³**.  
    En m³ approché : 3,5 × 3,14159... ≈ **11,0 m³** (10,995 m³).  
    En litres : 10,995 × $1\,000$ ≈ **$11\,000$ litres**. (1 pt)
-3. Nombre de jours d'autonomie = 11 $\dfrac{000}{1}$ 500 ≈ 7,33 jours.  
+3. Nombre de jours d'autonomie = $\dfrac{11\,000}{1\,500}$ ≈ 7,33 jours.  
    La cuve assure **7 jours complets** d'autonomie d'eau potable. (1 pt)
 
 ---

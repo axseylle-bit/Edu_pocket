@@ -16,7 +16,7 @@
 * **Volume horaire officiel :** 4 heures (réparties en 4 séances de 50 min)
 * **Manuel de référence préconisé :** Collection *Le Nouveau Calcul Quotidien / IPN Gabon 6ème* & Référentiel Officiel des Compétences IPN 2026-2027
 * **Matériel didactique :** Règle graduée, compas d'écolier, rapporteur, équerre, calculette simple (pour auto-contrôle de remédiation), fiches d'auto-évaluation critériée APC.
-* **Prérequis mobilisés (Ressources du Palier 2) :**   - **Séquence 6 :** Diviseurs d'un entier naturel et critères de divisibilité par 2, 3, 5, 9, 10.   - **Séquence 7 :** Le cercle, vocabulaire (centre, rayon, diamètre, corde), formules du périmètre (P = π × D = 2 × π × R).   - **Séquence 8 :** Les angles, notation angle [AOB], types d'angles (aigu, droit, obtus, plat), mesure et construction au rapporteur.   - **Séquence 9 :** Opérations sur les nombres décimaux (addition, soustraction avec zéros ajoutés, multiplication, ordres de grandeur, problèmes en FCFA).   - **Séquence 10 :** Médiatrice d'un segment, propriété d'équidistance (MA = MB) et constructions géométriques.
+* **Prérequis mobilisés (Ressources du Palier 2) :**   - **Séquence 6 :** Diviseurs d'un entier naturel et critères de divisibilité par 2, 3, 5, 9, 10.   - **Séquence 7 :** Le cercle, vocabulaire (centre, rayon, diamètre, corde), formules du périmètre (P = π × D = 2 × π × R).   - **Séquence 8 :** Les angles, notation angle $\widehat{AOB}$, types d'angles (aigu, droit, obtus, plat), mesure et construction au rapporteur.   - **Séquence 9 :** Opérations sur les nombres décimaux (addition, soustraction avec zéros ajoutés, multiplication, ordres de grandeur, problèmes en FCFA).   - **Séquence 10 :** Médiatrice d'un segment, propriété d'équidistance (MA = MB) et constructions géométriques.
 
 ---
 
@@ -55,8 +55,8 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 #### Chantier 2 : Le hangar solaire et la charpente
 - Monsieur Obame fait construire un nouveau hangar couvert de panneaux solaires.
-- Pour capter un maximum de lumière sans que les feuilles mortes ne s'accumulent, l'ingénieur agronome indique que l'angle de pente du toit angle [BAC] doit être un **angle aigu mesurant entre 25° et 40°**.
-- Sur le plan de construction, on a un triangle ABC où :   - L'angle de pente du pan gauche mesure angle [BAC] = 32°.   - L'angle de pente du pan droit mesure angle [BCA] = 32°.   - La somme des trois angles d'un triangle vaut 180°.
+- Pour capter un maximum de lumière sans que les feuilles mortes ne s'accumulent, l'ingénieur agronome indique que l'angle de pente du toit angle $\widehat{BAC}$ doit être un **angle aigu mesurant entre 25° et 40°**.
+- Sur le plan de construction, on a un triangle ABC où :   - L'angle de pente du pan gauche mesure angle $\widehat{BAC}$ = 32°.   - L'angle de pente du pan droit mesure angle $\widehat{BCA}$ = 32°.   - La somme des trois angles d'un triangle vaut 180°.
 
 #### Chantier 3 : La récolte, le conditionnement et la vente au marché
 - Lors de la récolte de la semaine, la famille a produit :   - **360 kg** de manioc doux.   - **144 régimes** de bananes plantains.
@@ -72,7 +72,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 2. **Tâche 2 (Géométrie - Cercle & Périmètre) :**   - Calculer le périmètre de la zone circulaire d'arrosage (en prenant π ≈ 3,14).   - Calculer la dépense totale en FCFA pour l'achat de la clôture en fil de fer barbelé.
 
-3. **Tâche 3 (Géométrie - Angles & Mesures) :**   - L'angle de pente angle [BAC] = 32° est-il conforme aux préconisations de l'agronome ?   - Calculer la mesure de l'angle au sommet du toit angle [ABC].   - Préciser la nature de cet angle (aigu, droit, obtus ou plat).
+3. **Tâche 3 (Géométrie - Angles & Mesures) :**   - L'angle de pente angle $\widehat{BAC}$ = 32° est-il conforme aux préconisations de l'agronome ?   - Calculer la mesure de l'angle au sommet du toit angle $\widehat{ABC}$.   - Préciser la nature de cet angle (aigu, droit, obtus ou plat).
 
 4. **Tâche 4 (Arithmétique - Diviseurs & Critères) :**   - À l'aide des critères de divisibilité, déterminer si Madame Obame peut confectionner 5 lots identiques sans reste.   - Peut-elle confectionner 9 lots ? Justifier.   - Vérifier si elle peut préparer 12 lots, et donner dans ce cas la composition de chaque lot (kg de manioc et régimes de bananes).
 
@@ -98,9 +98,9 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 ---
 
 ### Résolution de la Tâche 3 : Charpente et Angles
-1. L'agronome recommande un angle compris entre 25° et 40°.   Or 25° ≤slant 32° ≤slant 40°.   L'angle de pente angle [BAC] = 32° est donc **parfaitement conforme**.
-2. **Calcul de l'angle au faîte angle [ABC] :**   Dans le triangle ABC :   angle [ABC] = 180° - (angle [BAC] + angle [BCA])   angle [ABC] = 180° - (32° + 32°) = 180° - 64° = **116°**
-3. Puisque 90° < 116° < 180°, l'angle angle [ABC] est un **angle obtus**.
+1. L'agronome recommande un angle compris entre 25° et 40°.   Or 25° ≤slant 32° ≤slant 40°.   L'angle de pente angle $\widehat{BAC}$ = 32° est donc **parfaitement conforme**.
+2. **Calcul de l'angle au faîte angle $\widehat{ABC}$ :**   Dans le triangle ABC :   angle $\widehat{ABC}$ = 180° - (angle $\widehat{BAC}$ + angle $\widehat{BCA}$)   angle $\widehat{ABC}$ = 180° - (32° + 32°) = 180° - 64° = **116°**
+3. Puisque 90° < 116° < 180°, l'angle angle $\widehat{ABC}$ est un **angle obtus**.
 
 ---
 

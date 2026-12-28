@@ -132,7 +132,7 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
    - On constate que **$BC^{2}$ = $AB^{2}$ + $AC^{2}$**.  
      D'après la **réciproque du théorème de Pythagore**, le triangle ABC est **rectangle en A**. (1 pt)  
 2. **Aire de la parcelle :**  
-   Aire = (AB × AC) / 2 = (75 × 100) / 2 = 7 $\dfrac{500}{2}$ = **$3\,750$ m²**. (2 pts)
+   Aire = (AB × AC) / 2 = (75 × 100) / 2 = $\dfrac{7\,500}{2}$ = **$3\,750$ m²**. (2 pts)
 
 ### Partie B : Cercle inscrit & Bissectrices (5 points)
 1. Le centre I du bassin est le **centre du cercle inscrit**, qui est le **point de concours des trois bissectrices intérieures** du triangle ABC. (2 pts)  
@@ -147,7 +147,7 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
 3. Condition de bénéfice strictement positif :  
    B(x) > 0 <=> $1\,200$x - $120\,000$ > 0  
    $1\,200$x > $120\,000$  
-   x > 120 $\dfrac{000}{1}$ 200  (comme $1\,200$ > 0, le sens est conservé)  
+   x > $\dfrac{120\,000}{1\,200}$  (comme $1\,200$ > 0, le sens est conservé)  
    **x > 100**. (2 pts)  
    L'agronome doit vendre au minimum **101 paniers** pour dégager un bénéfice net. (1 pt)
 

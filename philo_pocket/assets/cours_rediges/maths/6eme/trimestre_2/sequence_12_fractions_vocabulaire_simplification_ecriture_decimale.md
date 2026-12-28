@@ -388,7 +388,7 @@ Il organise la répartition de sa récolte de la manière suivante :
 2. Montant encaissé : 720 × $1\,500$ = **$1\,080\,000$ FCFA**.
 3. Chocolaterie : $1\,200$ ÷ 4 = **300 kg**.
 4. * Reste pour la famille : $1\,200$ − (720 + 300) = $1\,200$ − $1\,020$ = **180 kg**.
-   * Fraction de la récolte : $\dfrac{180}{1}$ 200 = $\dfrac{18}{120}$ = (18 ÷ 6) / (120 ÷ 6) = **$\dfrac{3}{20}$**.
+   * Fraction de la récolte : $\dfrac{180}{1\,200}$ = $\dfrac{18}{120}$ = (18 ÷ 6) / (120 ÷ 6) = **$\dfrac{3}{20}$**.
 
 ---
 

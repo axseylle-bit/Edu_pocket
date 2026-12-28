@@ -132,7 +132,7 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
 2. Volume d'une cuve = π × $R^{2}$ × h = π × $2^{2}$ × 5 = π × 4 × 5 = **20π m³** (valeur exacte). *(1 pt)*  
    Valeur approchée : 20 × 3,14159... ≈ 62,83 m³ = **$62\,830$ litres** (soit $63\,000$ L au millier près). *(1 pt)*
 3. Capacité totale des 2 cuves = 2 × $62\,830$ = $125\,660$ litres.  
-   Autonomie = 125 $\dfrac{660}{4}$ 000 ≈ 31,4 jours.  
+   Autonomie = $\dfrac{125\,660}{4\,000}$ ≈ 31,4 jours.  
    Les cuves assurent **31 jours complets** de production. *(1,5 pt)*
 
 #### Partie B : Transport et vitesse (5 points)
@@ -165,7 +165,7 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
    $12\,000$x + $80\,000$ = $200\,000$  
    $12\,000$x = $200\,000$ - $80\,000$  
    $12\,000$x = $120\,000$  
-   x = 120 $\dfrac{000}{12}$ 000 = **10 heures**.  
+   x = $\dfrac{120\,000}{12\,000}$ = **10 heures**.  
    L'artisan a travaillé pendant exactement **10 heures**. (2,5 pts)
 
 ---

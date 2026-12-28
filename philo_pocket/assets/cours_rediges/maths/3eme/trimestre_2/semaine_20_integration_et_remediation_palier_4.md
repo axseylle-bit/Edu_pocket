@@ -150,7 +150,7 @@ Au terminal de fret de Franceville, un convoyeur à bande transporteuse charge d
 
 ### PARTIE B : Activités géométriques et spatiales
 1. 
-   a. AB(4 - 1 ; 6 - 2) = **AB(3 ; 4)**. AC(-2 - 1 ; 10 - 2) = **AC(-3 ; 8)**.  
+   a. $\overrightarrow{AB}$(4 - 1 ; 6 - 2) = **$\overrightarrow{AB}$(3 ; 4)**. $\overrightarrow{AC}$(-2 - 1 ; 10 - 2) = **$\overrightarrow{AC}$(-3 ; 8)**.  
    b. AB = $\sqrt{3^{2} + 4^{2}}$ = $\sqrt{9 + 16}$ = $\sqrt{25}$ = **5 unités**.  
    c. cos(α) = $\sqrt{3}$ / 2 correspond à l'angle remarquable **α = 30°**.  
       sin(30°) = **$\dfrac{1}{2}$ = 0,5**.

@@ -49,7 +49,7 @@ Elle dispose de **840 kg** d'arachides et de **$1\,176$ kg** de maïs.
 Le gérant veut préparer le plus grand nombre possible de cartons identiques contenant chacun le même nombre entier de kilos d'arachides et de maïs, sans qu'il ne reste rien.
 1. Que représente le nombre maximal de cartons pour les nombres 840 et $1\,176$ ?
 2. Utiliser l'algorithme d'Euclide pour calculer le PGCD de 840 et 1 176.
-3. Déterminer la composition exacte de chaque carton et rendre la fraction $\dfrac{840}{1}$ 176 irréductible.
+3. Déterminer la composition exacte de chaque carton et rendre la fraction $\dfrac{840}{1\,176}$ irréductible.
 
 ---
 
@@ -72,7 +72,7 @@ Le dernier reste non nul est 168, donc **PGCD($1\,176$ ; 840) = 168**.
 #### B. Fractions irréductibles
 Une fraction $\dfrac{a}{b}$ est dite **irréductible** lorsque son numérateur et son dénominateur sont premiers entre eux.
 Pour simplifier une fraction au maximum en une seule étape, on divise le numérateur et le dénominateur par leur PGCD :
-$\dfrac{840}{1}$ 176 = (840 ÷ 168) / ($1\,176$ ÷ 168) = **$\dfrac{5}{7}$**.
+$\dfrac{840}{1\,176}$ = (840 ÷ 168) / ($1\,176$ ÷ 168) = **$\dfrac{5}{7}$**.
 
 #### C. Puissances et écriture scientifique
 Pour tout nombre relatif a non nul et tous entiers relatifs m et n :

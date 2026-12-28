@@ -81,7 +81,7 @@ La direction générale de l'ANPN sollicite les élèves de 6ème pour valider l
 
 ```text
 Plan et infrastructures du Centre de Booué :
-1. Confluent rocheux : Deux berges rectilignes formant un angle [xOy] de 72°
+1. Confluent rocheux : Deux berges rectilignes formant un angle $\widehat{xOy}$ de 72°
    - Un phare de signalisation est implanté sur la bissectrice de cet angle à 50 m du sommet O
 2. Relevés altimétriques et bathymétriques le long du fleuve (niveau d'eau = 0 m) :
    - Plateau d'accueil des touristes : +15 mètres
@@ -95,7 +95,7 @@ Plan et infrastructures du Centre de Booué :
 *Dossier technique et financier :*
 
 1. **Balisage nautique au confluent rocheux :**  
-   * Pour assurer un guidage équitable des embarcations venant des deux rives, la tour d'observation et de balisage P est construite sur la **bissectrice de l'angle [xOy] de 72°**.  
+   * Pour assurer un guidage équitable des embarcations venant des deux rives, la tour d'observation et de balisage P est construite sur la **bissectrice de l'angle $\widehat{xOy}$ de 72°**.  
    * Quelle est la mesure exacte des deux angles formés par la bissectrice avec chaque rive ?  
    * Si la tour P se trouve à 28 mètres de distance perpendiculaire de la rive Nord [Ox), à quelle distance exacte se trouve-t-elle de la rive Sud [Oy) ? Justifier rigoureusement par une propriété géométrique.
 
@@ -181,12 +181,12 @@ Plan et infrastructures du Centre de Booué :
 
 ### Tâche 1 : Balisage au confluent rocheux (Angle de 72°)
 1. **Mesure des deux demi-angles :**  
-   La tour P est sur la bissectrice de l'angle [xOy].  
+   La tour P est sur la bissectrice de l'angle $\widehat{xOy}$.  
    Elle partage donc l'angle de 72° en deux angles adjacents de même mesure :  
    Mesure = 72° ÷ 2 = **36°** pour chacun des deux angles.
 2. **Distance de la tour P à la rive Sud [Oy) :**  
    * **Distance = 28 mètres.**  
-   * *Justification géométrique :* D'après le théorème fondamental du cours, tout point appartenant à la bissectrice d'un angle est situé à égale distance des deux côtés de cet angle. Comme la tour P appartient à la bissectrice de l'angle [xOy] et qu'elle est située à 28 mètres de la rive Nord [Ox), elle est obligatoirement située à la même distance de 28 mètres de la rive Sud [Oy).
+   * *Justification géométrique :* D'après le théorème fondamental du cours, tout point appartenant à la bissectrice d'un angle est situé à égale distance des deux côtés de cet angle. Comme la tour P appartient à la bissectrice de l'angle $\widehat{xOy}$ et qu'elle est située à 28 mètres de la rive Nord [Ox), elle est obligatoirement située à la même distance de 28 mètres de la rive Sud [Oy).
 
 ---
 

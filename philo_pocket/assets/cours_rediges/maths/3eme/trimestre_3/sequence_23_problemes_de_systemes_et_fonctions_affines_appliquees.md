@@ -80,7 +80,7 @@ Le seuil de rentabilité est la valeur de x pour laquelle deux offres ont exacte
 **f(x) = g(x)**  c'est-à-dire :
 250x = 100x + $4\,500$
 250x - 100x = $4\,500$
-150x = $4\,500$  =>  **x = 4 $\dfrac{500}{150}$ = 30 Go**.
+150x = $4\,500$  =>  **x = $\dfrac{4\,500}{150}$ = 30 Go**.
 
 #### 3. Interprétation graphique et prise de décision
 - Pour une consommation **inférieure à 30 Go** : la droite de la Formule A est en dessous de celle de la Formule B, donc la Formule A est la moins chère.
@@ -206,7 +206,7 @@ Un jus de bissap coûte **350 FCFA** et un beignet coûte **200 FCFA**.
       Donc **C2(t) = $5\,400$t + $18\,000$**.
    b) Seuil de rentabilité :
       $9\,000$t = $5\,400$t + $18\,000$
-      $3\,600$t = $18\,000$  =>  **t = 18 $\dfrac{000}{3}$ 600 = 5 heures**.
+      $3\,600$t = $18\,000$  =>  **t = $\dfrac{18\,000}{3\,600}$ = 5 heures**.
       À partir de **5 heures de navigation**, le moteur Éco-Performant devient plus rentable.
 
 ---
@@ -254,7 +254,7 @@ Si le coût fixe d'une salle des fêtes à Moanda est de $50\,000$ FCFA et le tr
 - A) C(n) = $53\,500$n  
 - B) C(n) = $3\,500$n + $50\,000$  
 - C) C(n) = $50\,000$n + $3\,500$  
-- D) C(n) = $\dfrac{n}{3}$ 500 + $50\,000$  
+- D) C(n) = $\dfrac{n}{3\,500}$ + $50\,000$  
 *Réponse correcte :* B  
 *Explication :* La dépense totale est la somme de la part variable proportionnelle aux invités ($3\,500$n) et de la part fixe ($50\,000$).
 

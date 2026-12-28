@@ -103,8 +103,8 @@ La hauteur verticale de la cuve est SO = 4 mètres.
 
 ### Solution Partie A
 1. a) Coordonnées des vecteurs :
-      AB(5 - 1 ; 1 - 4) = **AB(4 ; -3)**.
-      AC(5 - 1 ; 7 - 4) = **AC(4 ; 3)**.
+      $\overrightarrow{AB}$(5 - 1 ; 1 - 4) = **$\overrightarrow{AB}$(4 ; -3)**.
+      $\overrightarrow{AC}$(5 - 1 ; 7 - 4) = **$\overrightarrow{AC}$(4 ; 3)**.
    b) Longueurs sur le plan :
       $AB^{2}$ = $4^{2}$ + (-3)² = 16 + 9 = 25  =>  AB = 5 unités.
       $AC^{2}$ = $4^{2}$ + $3^{2}$ = 16 + 9 = 25  =>  AC = 5 unités.
@@ -147,7 +147,7 @@ La hauteur verticale de la cuve est SO = 4 mètres.
    $30\,000$x = $25\,000$x + $40\,000$
    $30\,000$x - $25\,000$x = $40\,000$
    $5\,000$x = $40\,000$
-   x = 40 $\dfrac{000}{5}$ 000 = **8 tonnes**.
+   x = $\dfrac{40\,000}{5\,000}$ = **8 tonnes**.
    Coût correspondant : y = $30\,000$ × 8 = **$240\,000$ FCFA**.
 4. Interprétation :
    - Pour moins de 8 tonnes de bois, l'Offre 2 est plus économique.

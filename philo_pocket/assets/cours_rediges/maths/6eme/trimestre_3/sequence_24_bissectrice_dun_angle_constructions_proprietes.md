@@ -57,7 +57,7 @@
 | **1. Motivation / Situation de départ** *(15 min)* | • Dessine un angle aigu au tableau sur une feuille de papier découpée.<br>• Plie la feuille en deux de sorte que les deux côtés de l'angle se superposent exactement.<br>• Déplie la feuille et repasse la pliure au feutre rouge.<br>• Demande : « Que fait cette ligne rouge pour notre angle ? Comment l'appelle-t-on ? » | • Observent le pliage.<br>• Constatent que l'angle est séparé en deux angles parfaitement identiques.<br>• Nomment la demi-droite : la **bissectrice**. | **Problématique 1 :**<br>Qu'est-ce que la bissectrice d'un angle ? Comment la construire avec un rapporteur ? Comment la construire sans mesurer d'angle, uniquement avec la règle et le compas ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait tracer un angle de 70° au rapporteur.<br>  Demande : « Où doit passer la bissectrice ? Quelle sera la mesure des deux nouveaux angles ? » (70° ÷ 2 = 35°).<br>• Enseigne ensuite la méthode du compas :<br>  1. Piquer au sommet O et tracer un arc coupant les deux côtés en A et B.<br>  2. Piquer en A puis en B avec le même écartement pour former un croisement I à l'intérieur de l'angle.<br>  3. Tracer la demi-droite [OI). | • Mesurent et vérifient au rapporteur que les deux angles font exactement 35°.<br>• Expérimentent la méthode du compas et découvrent qu'elle fonctionne sans aucun calcul numérique !<br>• Constatent que la demi-droite [OI) partage l'angle en deux angles égaux. | **Découverte fondamentale 1 :**<br>• La bissectrice est une **demi-droite** qui part du sommet.<br>• Elle partage l'angle en **deux angles de même mesure**.<br>• Deux méthodes de construction :<br>  1. Au rapporteur : diviser la mesure en degrés par 2.<br>  2. Au compas : méthode des 3 arcs de cercle (très précise). |
 | **3. Institutionnalisation & Cours** *(45 min)* | • Rédige la définition officielle et les notations.<br>• Détaille pas à pas la fiche méthode de construction au compas avec illustrations cotées.<br>• Insiste sur le codage obligatoire des deux demi-angles. | • Recopient le cours, les schémas et la méthode de tracé au compas.<br>• S'exercent sur leur cahier à tracer les bissectrices d'un angle aigu (50°), d'un angle droit (90° -> 45°) et d'un angle obtus (120° -> 60°). | **Trace écrite Séance 1 :**<br>• Définition de la bissectrice.<br>• Méthode rapporteur vs Méthode compas.<br>• Codage des angles de même mesure. |
-| **4. Évaluation Formative 1** *(25 min)* | • Exercice d'application rapide :<br>  « Soit un angle [xOy] mesurant 84°. On trace sa bissectrice [Oz).<br>  1. Faire une figure soignée.<br>  2. Quelle est la mesure exacte des angles [xOz] et [zOy] ? » | • Réalisent la figure.<br>• Calculent : 84° ÷ 2 = 42°.<br>• Codent les angles [xOz] et [zOy] avec un arc double. | **Validation & Remédiation :**<br>Veiller à ce que la bissectrice soit bien tracée sous forme de demi-droite (qui part du sommet O et continue). |
+| **4. Évaluation Formative 1** *(25 min)* | • Exercice d'application rapide :<br>  « Soit un angle $\widehat{xOy}$ mesurant 84°. On trace sa bissectrice [Oz).<br>  1. Faire une figure soignée.<br>  2. Quelle est la mesure exacte des angles $\widehat{xOz}$ et [zOy] ? » | • Réalisent la figure.<br>• Calculent : 84° ÷ 2 = 42°.<br>• Codent les angles $\widehat{xOz}$ et [zOy] avec un arc double. | **Validation & Remédiation :**<br>Veiller à ce que la bissectrice soit bien tracée sous forme de demi-droite (qui part du sommet O et continue). |
 
 ---
 
@@ -91,8 +91,8 @@
 > La **bissectrice d'un angle** est la **demi-droite** qui part du sommet de l'angle et qui le partage en **deux angles adjacents de même mesure**.
 
 * **Notation :**  
-  Dans un angle noté **angle [xOy]** de sommet O, si la demi-droite **[Oz)** est sa bissectrice, alors :  
-  **mesure(angle [xOz]) = mesure(angle [zOy]) = mesure(angle [xOy]) ÷ 2**
+  Dans un angle noté **angle $\widehat{xOy}$** de sommet O, si la demi-droite **[Oz)** est sa bissectrice, alors :  
+  **mesure(angle $\widehat{xOz}$) = mesure(angle $\widehat{zOy}$) = mesure(angle $\widehat{xOy}$) ÷ 2**
 
 ```text
                   x
@@ -106,7 +106,7 @@
                 \
                  \
                   y
-         mesure(angle [xOz]) = mesure(angle [zOy])
+         mesure(angle $\widehat{xOz}$) = mesure(angle $\widehat{zOy}$)
 ```
 
 ---
@@ -114,7 +114,7 @@
 ### 2. Première Méthode de Construction : À l'Aide du Rapporteur
 
 Cette méthode repose sur la mesure numérique de l'angle en degrés :
-1. On mesure l'angle [xOy] avec le rapporteur (par exemple 68°).
+1. On mesure l'angle $\widehat{xOy}$ avec le rapporteur (par exemple 68°).
 2. On divise cette mesure par 2 : 68° ÷ 2 = **34°**.
 3. En laissant le centre du rapporteur sur le sommet O et la ligne du zéro sur le côté [Ox), on place une petite marque au crayon face à la graduation 34°.
 4. On trace à la règle la demi-droite [Oz) partant de O et passant par la marque.
@@ -168,7 +168,7 @@ Cette méthode est la plus précise en géométrie car elle ne dépend d'aucune 
 
 * **Rappel : Qu'est-ce que la distance d'un point à une droite ?**  
   C'est la longueur du segment perpendiculaire mené de ce point à la droite.
-* Si M est sur la bissectrice de l'angle [xOy], en traçant [MH] perpendiculaire à [Ox) et [MK] perpendiculaire à [Oy), on a toujours :  
+* Si M est sur la bissectrice de l'angle $\widehat{xOy}$, en traçant [MH] perpendiculaire à [Ox) et [MK] perpendiculaire à [Oy), on a toujours :  
   **MH = MK**.
 
 ```text
@@ -218,8 +218,8 @@ Dans n'importe quel triangle ABC, il existe trois angles intérieurs (en A, en B
 ### NIVEAU 1 : RECONNAISSANCE ET CONSTRUCTIONS DIRECTES (APPLICATION DU COURS)
 
 #### Exercice 1 : Calcul de mesures d'angles
-1. Un angle [AOB] mesure 76°. La demi-droite [Oz) est sa bissectrice. Quelles sont les mesures des angles [AOz] et [zOB] ?
-2. Soit un angle [xOy] partagé par une demi-droite [Ot) en deux angles adjacents [xOt] et [tOy]. L'angle [xOt] mesure 28° et l'angle [tOy] mesure 28°. La demi-droite [Ot) est-elle la bissectrice de l'angle [xOy] ? Quelle est la mesure totale de l'angle [xOy] ?
+1. Un angle $\widehat{AOB}$ mesure 76°. La demi-droite [Oz) est sa bissectrice. Quelles sont les mesures des angles $\widehat{AOz}$ et [zOB] ?
+2. Soit un angle $\widehat{xOy}$ partagé par une demi-droite [Ot) en deux angles adjacents [xOt] et [tOy]. L'angle $\widehat{xOt}$ mesure 28° et l'angle $\widehat{tOy}$ mesure 28°. La demi-droite [Ot) est-elle la bissectrice de l'angle $\widehat{xOy}$ ? Quelle est la mesure totale de l'angle $\widehat{xOy}$ ?
 3. Un angle droit est partagé en deux par sa bissectrice. Quelle est la mesure de chacun des deux angles obtenus ?
 
 #### Exercice 2 : Constructions au compas
@@ -233,7 +233,7 @@ Dans n'importe quel triangle ABC, il existe trois angles intérieurs (en A, en B
 ### NIVEAU 2 : PROPRIÉTÉ D'ÉQUIDISTANCE ET TRIANGLES (MAÎTRISE MÉTHODOLOGIQUE)
 
 #### Exercice 3 : Application du théorème d'équidistance
-Soit un angle [xOy] mesurant 50° et [Oz) sa bissectrice.
+Soit un angle $\widehat{xOy}$ mesurant 50° et [Oz) sa bissectrice.
 1. Placer un point M sur [Oz) tel que OM = 6 cm.
 2. Tracer à l'équerre le segment [MP] perpendiculaire au côté [Ox) (avec P sur [Ox)), et le segment [MQ] perpendiculaire au côté [Oy) (avec Q sur [Oy)).
 3. En mesurant avec précision, on trouve que MP = 2,5 cm.  
@@ -297,9 +297,9 @@ Pour éclairer équitablement les deux voies navigables pendant les nuits de bru
 ### Corrigé Niveau 1
 * **Exercice 1 :**
   1. La bissectrice [Oz) partage l'angle de 76° en deux angles égaux :  
-     mesure(angle [AOz]) = mesure(angle [zOB]) = 76° ÷ 2 = **38°**.
-  2. Puisque [Ot) partage l'angle [xOy] en deux angles adjacents égaux de 28°, **la demi-droite [Ot) est bien la bissectrice** de l'angle [xOy].  
-     mesure(angle [xOy]) = 28° + 28° = **56°**.
+     mesure(angle $\widehat{AOz}$) = mesure(angle $\widehat{zOB}$) = 76° ÷ 2 = **38°**.
+  2. Puisque [Ot) partage l'angle $\widehat{xOy}$ en deux angles adjacents égaux de 28°, **la demi-droite [Ot) est bien la bissectrice** de l'angle $\widehat{xOy}$.  
+     mesure(angle $\widehat{xOy}$) = 28° + 28° = **56°**.
   3. Un angle droit mesure 90°. Sa bissectrice forme deux angles de 90° ÷ 2 = **45°**.
 * **Exercice 2 :**
   - Tracé au compas : arc de cercle centré en S coupant les côtés en A et B, puis arcs de même rayon depuis A et B se coupant en I. La demi-droite [SI) est la bissectrice.
@@ -316,7 +316,7 @@ Pour éclairer équitablement les deux voies navigables pendant les nuits de bru
 
 ### Corrigé Niveau 3 (Situation Ndjolé)
 1. **Localisation géométrique du phare :**
-   * Pour être situé à égale distance des deux rives [Ox) et [Oy), le phare P doit obligatoirement être situé sur la **bissectrice de l'angle [xOy]**.  
+   * Pour être situé à égale distance des deux rives [Ox) et [Oy), le phare P doit obligatoirement être situé sur la **bissectrice de l'angle $\widehat{xOy}$**.  
      *Propriété :* L'ensemble des points équidistants des deux côtés d'un angle est la bissectrice de cet angle.
    * Mesure des angles : L'angle initial mesure 80°. La bissectrice forme deux angles de 80° ÷ 2 = **40°**.
 2. **Plan à l'échelle $\dfrac{1}{500}$ :**
@@ -414,7 +414,7 @@ Que peut-on dire des trois bissectrices intérieures d'un triangle ?
 ---
 
 #### Question 8
-Si une demi-droite [Oz) partage un angle [xOy] en deux angles de 35° et 45°, s'agit-il de la bissectrice ?
+Si une demi-droite [Oz) partage un angle $\widehat{xOy}$ en deux angles de 35° et 45°, s'agit-il de la bissectrice ?
 - [ ] A) Oui, car elle est à l'intérieur
 - [x] B) Non, car les deux angles formés ne sont pas égaux (35° ≠ 45°)
 - [ ] C) Oui, car leur somme fait 80°

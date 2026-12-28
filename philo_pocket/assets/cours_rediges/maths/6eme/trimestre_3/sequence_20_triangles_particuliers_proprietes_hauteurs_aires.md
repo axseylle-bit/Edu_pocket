@@ -121,7 +121,7 @@
   * Les deux angles touchant la base s'appellent les **angles à la base**.
 * **Propriétés fondamentales :**
   1. Les deux **angles à la base ont rigoureusement la même mesure** :  
-     mesure(angle [ABC]) = mesure(angle [ACB]).
+     mesure(angle $\widehat{ABC}$) = mesure(angle $\widehat{ACB}$).
   2. Le triangle isocèle possède **un axe de symétrie** : c'est la médiatrice de sa base (qui passe par le sommet principal).
 
 ```text

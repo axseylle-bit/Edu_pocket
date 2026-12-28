@@ -255,7 +255,7 @@ Soit un cercle (C) de centre O et de rayon R = 3 cm. Soit (d) une droite située
 1. Construire le point O', symétrique de O par rapport à (d).
 2. Tracer le cercle (C'), symétrique du cercle (C) par rapport à (d).
 3. Quel est le rayon du cercle (C') ? Justifier par une propriété du cours.
-4. Soit un angle [xOy] de 55° tracé au centre du premier cercle. Quelle est la mesure de son symétrique par rapport à (d) ?
+4. Soit un angle $\widehat{xOy}$ de 55° tracé au centre du premier cercle. Quelle est la mesure de son symétrique par rapport à (d) ?
 
 #### Exercice 4 : Recherche et tracé d'axes de symétrie
 1. Tracer un carré ABCD de côté 6 cm.
@@ -289,7 +289,7 @@ Le motif central est délimité par une figure géométrique fermée construite 
 * Le point A est situé à 4 cm de l'axe (d).
 * Le point B est situé à 7 cm de l'axe (d).
 * Le segment [AB] mesure **5 cm**.
-* L'angle en B (angle [ABC]) mesure **65°**.
+* L'angle en B (angle $\widehat{ABC}$) mesure **65°**.
 * L'aire totale de la moitié gauche du motif (polygone ABCD) est exactement de **28 cm²**.
 * Le périmètre de cette moitié gauche est de **24 cm**.
 
@@ -301,7 +301,7 @@ Pour compléter le motif, Madame Mougoula doit construire le demi-motif droit (A
    * À quelle distance exacte de l'axe (d) le point B' doit-il se trouver ?
 2. **Propriétés de conservation :**
    * Sans mesurer, donner la longueur exacte du segment [A'B']. Justifier par une propriété du cours.
-   * Donner la mesure exacte de l'angle [A'B'C']. Justifier par une propriété du cours.
+   * Donner la mesure exacte de l'angle $\widehat{A'B'C'}$. Justifier par une propriété du cours.
 3. **Consommation de fil à broder et de tissu :**
    * Quelle sera l'aire totale en cm² du motif complet réuni (les deux moitiés assemblées) ?
    * Pour broder les contours des deux moitiés, quelle longueur totale de fil doré Madame Mougoula doit-elle prévoir ?
@@ -345,7 +345,7 @@ Pour compléter le motif, Madame Mougoula doit construire le demi-motif droit (A
    * Le point B' se trouve à exactement **7 cm** de l'axe (d).
 2. **Propriétés de conservation :**
    * **A'B' = 5 cm**. *Justification :* La symétrie axiale conserve les longueurs des segments.
-   * **mesure(angle [A'B'C']) = 65°**. *Justification :* La symétrie axiale conserve la mesure des angles.
+   * **mesure(angle $\widehat{A'B'C'}$) = 65°**. *Justification :* La symétrie axiale conserve la mesure des angles.
 3. **Consommation de tissu et de fil :**
    * Aire totale du motif :  
      D'après la propriété de conservation des aires, Aire(A'B'C'D') = Aire(ABCD) = 28 cm².  

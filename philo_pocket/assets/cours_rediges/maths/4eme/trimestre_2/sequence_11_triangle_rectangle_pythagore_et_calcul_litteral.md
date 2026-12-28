@@ -17,7 +17,7 @@
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'apprenant de 4ème sera capable de :
 1. **Énoncer et appliquer le théorème de Pythagore** pour calculer la longueur de l'hypoténuse dans un triangle rectangle.
-2. **Calculer la longueur d'un côté de l'angle droit** à l'aide de l'égalité de Pythagore et de la racine carrée (√).
+2. **Calculer la longueur d'un côté de l'angle droit** à l'aide de l'égalité de Pythagore et de la racine carrée ($\sqrt{a}$).
 3. **Développer et réduire un produit de deux facteurs** à l'aide de la double distributivité : (a + b)(c + d) = ac + ad + bc + bd.
 4. **Factoriser une expression simple** en identifiant un facteur commun évident : ka + kb = k(a + b).
 5. **Résoudre des problèmes concrets de charpente, de navigation et d'aménagement** en contexte gabonais (pente d'une toiture à Lambaréné, câble d'amarrage au port môle de Libreville).
@@ -29,7 +29,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un problème de charpentier gabonais : dimensionner la poutre diagonale d'un pan de toit incliné de 3 m de hauteur et 4 m de portée horizontale. | Recherche par le quadrillage ou puzzle d'aires carrées ($3^{2}$ + $4^{2}$ = 9 + 16 = 25 = $5^{2}$). Constate la relation des carrés. | Puzzle géométrique de Pythagore, équerre, calculatrice. |
-| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce le théorème direct de Pythagore, formalise la méthode de rédaction IPN, introduit la touche racine carrée √, puis enseigne la double distributivité en calcul littéral. | Note les définitions, apprend le modèle de rédaction obligatoire en 3 étapes (Données / Égalité de Pythagore / Calcul), s'exerce sur le développement double. | Cahier de cours : théorème encadré, modèle de rédaction type, formule de double distributivité. |
+| **2. Apprentissage systématique** | 1 séance de 50 min | Énonce le théorème direct de Pythagore, formalise la méthode de rédaction IPN, introduit la touche racine carrée $\sqrt{x}$, puis enseigne la double distributivité en calcul littéral. | Note les définitions, apprend le modèle de rédaction obligatoire en 3 étapes (Données / Égalité de Pythagore / Calcul), s'exerce sur le développement double. | Cahier de cours : théorème encadré, modèle de rédaction type, formule de double distributivité. |
 | **3. Entraînement / Réinvestissement** | 1 séance de 50 min | Propose des exercices d'entraînement gradués : calculs d'hypoténuse, calculs d'un côté de l'angle droit, développements doubles et factorisations simples. | Travaille individuellement puis confronte ses résultats en binôme ; vérifie la cohérence géométrique (hypoténuse = plus grand côté). | Fiche de TD niveaux 1 et 2. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Propose une situation d'aménagement d'un ponton d'accostage à Lambaréné et un mini-quiz d'auto-évaluation. | Mobilise le théorème de Pythagore et la double distributivité pour calculer des longueurs et exprimer une aire totale. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 

@@ -18,7 +18,7 @@
 À l'issue de cette séquence, l'élève de 5ème sera capable de :
 1. Résoudre des problèmes complexes articulant volume d'un prisme droit, débit de remplissage et masse volumique (m = ρ × V).
 2. Définir et utiliser l'échelle d'une carte ou d'un plan (E = distance sur le plan / distance réelle dans la même unité).
-3. Calculer une distance réelle à partir d'une carte à l'échelle (ex: $\dfrac{1}{200}$ 000 ou $\dfrac{1}{1}$ 000 000) et déterminer les dimensions réduites sur un plan.
+3. Calculer une distance réelle à partir d'une carte à l'échelle (ex: $\dfrac{1}{200\,000}$ ou $\dfrac{1}{1\,000}$ 000) et déterminer les dimensions réduites sur un plan.
 4. Calculer une vitesse moyenne, une distance parcourue ou une durée de trajet à l'aide de la relation fondamentale : v = $\dfrac{d}{t}$.
 5. Convertir des durées d'heures décimales en heures-minutes et inversement (ex: 1,4 h = 1 h 24 min).
 6. Exploiter les données de transport terrestre (SETRAG, axes routiers gabonais) et les ressources forestières (grumes d'okoumé).
@@ -89,8 +89,8 @@ Deux ouvriers ne peuvent pas la soulever seuls sans risque (charge maximale reco
 - **Distance réelle = Distance sur le plan / Échelle = Distance sur le plan × (Dénominateur de l'échelle)**  
 - **Distance sur le plan = Distance réelle × Échelle**
 
-*Exemple avec la carte routière du Gabon à l'échelle $\dfrac{1}{1}$ 000 000 :*  
-- L'échelle $\dfrac{1}{1}$ 000 000 signifie que **1 cm sur la carte représente $1\,000\,000$ cm dans la réalité**.  
+*Exemple avec la carte routière du Gabon à l'échelle $\dfrac{1}{1\,000}$ 000 :*  
+- L'échelle $\dfrac{1}{1\,000}$ 000 signifie que **1 cm sur la carte représente $1\,000\,000$ cm dans la réalité**.  
 - Convertissons $1\,000\,000$ cm en kilomètres :  
   $1\,000\,000$ cm = $10\,000$ m = **10 km**.  
   *1 cm sur la carte représente donc 10 km réels sur le terrain !*  
@@ -134,7 +134,7 @@ Deux ouvriers ne peuvent pas la soulever seuls sans risque (charge maximale reco
 ### Niveau 1 : Application directe et automatismes (Socle fondamental)
 
 **Exercice $1{,}1$ : Calculs d'échelles**  
-Sur une carte à l'échelle $\dfrac{1}{200}$ 000 :  
+Sur une carte à l'échelle $\dfrac{1}{200\,000}$ :  
 1. Que représente 1 cm sur la carte dans la réalité (en kilomètres) ?  
 2. Quelle est la distance réelle correspondant à 5 cm mesurés sur la carte ?  
 3. Une route mesure en réalité 40 km. Quelle sera sa longueur sur la carte en cm ?  
@@ -185,8 +185,8 @@ Le train Express de la SETRAG assure la liaison ferroviaire reliant la gare d'Ow
 ```
 
 1. **Partie A : Étude cartographique à l'échelle**  
-   L'ingénieur de voie utilise une carte géographique officielle de la ligne ferroviaire établie à l'échelle **$\dfrac{1}{500}$ 000**.  
-   a) Expliquer avec précision ce que signifie l'échelle $\dfrac{1}{500}$ 000.  
+   L'ingénieur de voie utilise une carte géographique officielle de la ligne ferroviaire établie à l'échelle **$\dfrac{1}{500\,000}$**.  
+   a) Expliquer avec précision ce que signifie l'échelle $\dfrac{1}{500\,000}$.  
    b) Déterminer la distance en centimètres qui sépare la gare d'Owendo et la gare de Franceville sur cette carte.  
    c) Entre Owendo et Booué, la distance mesurée sur la carte est de 70 cm. Calculer la distance réelle en kilomètres.  
 
@@ -235,10 +235,10 @@ Le train Express de la SETRAG assure la liaison ferroviaire reliant la gare d'Ow
 
 ### Corrigé Niveau 3 (Transgabonais)
 1. **Partie A : Étude cartographique**  
-   a) L'échelle $\dfrac{1}{500}$ 000 signifie que 1 cm sur la carte représente $500\,000$ cm réels sur le terrain, soit **5 km**. (1 pt)  
+   a) L'échelle $\dfrac{1}{500\,000}$ signifie que 1 cm sur la carte représente $500\,000$ cm réels sur le terrain, soit **5 km**. (1 pt)  
    b) 650 km = $65\,000\,000$ cm.  
       Distance sur carte = $65\,000\,000$ ÷ $500\,000$ = 650 ÷ 5 = **130 cm** (soit 1,30 m). (1,5 pt)  
-   c) Distance réelle Owendo–Booué : 70 cm × 5 $\dfrac{km}{cm}$ = **350 km**. (1,5 pt)  
+   c) Distance réelle Owendo–Booué : 70 cm × 5 km/cm = **350 km**. (1,5 pt)  
 
 2. **Partie B : Vitesses et Horaires**  
    a) De 19h00 à minuit : 5h. De minuit à 05h30 : 5h30.  
@@ -258,7 +258,7 @@ Le train Express de la SETRAG assure la liaison ferroviaire reliant la gare d'Ow
 ### ❓ Mini-Quiz PhiloPocket (8 questions interactives QCM)
 
 ### Question 1
-Que représente 1 cm sur une carte à l'échelle $\dfrac{1}{100}$ 000 ?  
+Que représente 1 cm sur une carte à l'échelle $\dfrac{1}{100\,000}$ ?  
 - A) 100 m  
 - B) 1 km  
 - C) 10 km  

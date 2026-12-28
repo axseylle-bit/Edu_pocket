@@ -128,7 +128,7 @@ Pour tous entiers naturels m et p :
 
 2. **Règle du Quotient (avec m ≥ p) :**  
    **10ᵐ / 10ᵖ = 10ᵐ⁻ᵖ**  
-   *Preuve :* 10⁵ / $10^{2}$ = 100 $\dfrac{000}{100}$ = $1\,000$ = $10^{3}$ (5 - 2 = 3).
+   *Preuve :* 10⁵ / $10^{2}$ = $\dfrac{100\,000}{100}$ = $1\,000$ = $10^{3}$ (5 - 2 = 3).
 
 3. **Règle de la Puissance de puissance :**  
    **(10ᵐ)ᵖ = 10ᵐˣᵖ**  

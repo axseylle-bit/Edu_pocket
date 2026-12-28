@@ -103,7 +103,7 @@ Dans un diagramme circulaire (camembert), la mesure de l'angle de chaque secteur
 ### 2. Échelles de cartes et plans
 L'**échelle (E)** d'un plan ou d'une carte est le coefficient de proportionnalité qui permet de passer des dimensions réelles aux dimensions représentées, **exprimées dans la même unité** :
 **Échelle = Distance sur le plan / Distance réelle**
-- *Exemple :* Une carte est à l'échelle **$\dfrac{1}{1}$ 000 000** (un millionième).
+- *Exemple :* Une carte est à l'échelle **$\dfrac{1}{1\,000}$ 000** (un millionième).
   Cela signifie que 1 cm sur la carte représente $1\,000\,000$ cm dans la réalité, soit **10 kilomètres** (car 1 km = $100\,000$ cm = 10⁵ cm).
   Si la distance Libreville – Lambaréné mesure 24 cm sur cette carte, la distance réelle vaut :  
   Distance réelle = 24 × 10 km = **240 km**.
@@ -164,7 +164,7 @@ Une classe de 4ème compte 30 élèves. Le professeur de mathématiques relève 
 1. Un train minier parcourt 180 km en 2 heures et 30 minutes.
    a) Convertir 2h 30 min en heures décimales.
    b) Calculer la vitesse moyenne du train en km/h.
-2. Sur une carte au $\dfrac{1}{50}$ 000, la distance entre deux carrefours de Libreville est de 8 cm.
+2. Sur une carte au $\dfrac{1}{50\,000}$, la distance entre deux carrefours de Libreville est de 8 cm.
    Quelle est la distance réelle sur le terrain en mètres puis en kilomètres ?
 
 ---
@@ -228,7 +228,7 @@ Un camion gros porteur transportant des denrées alimentaires effectue le trajet
 1. Remise = $320\,000$ × 0,15 = $48\,000$ FCFA.  
    Nouveau prix = $320\,000$ - $48\,000$ = **$272\,000$ FCFA**. (1 pt)
 2. a) Réduction = $80\,000$ - $68\,000$ = **$12\,000$ FCFA**. (0,5 pt)  
-   b) Taux = (12 $\dfrac{000}{80}$ 000) × 100 = 0,15 × 100 = **15 %**. (1 pt)
+   b) Taux = ($\dfrac{12\,000}{80\,000}$) × 100 = 0,15 × 100 = **15 %**. (1 pt)
 
 **Exercice 4 :** (2,5 pts)
 1. t = $\dfrac{d}{v}$ = $\dfrac{150}{50}$ = **3 heures**. (0,75 pt)
@@ -243,8 +243,8 @@ Un camion gros porteur transportant des denrées alimentaires effectue le trajet
    c) En heures décimales : 11h 40 min = 11 + $\dfrac{40}{60}$ = 11 + $\dfrac{2}{3}$ ≈ 11,667 heures.  
    Vitesse moyenne globale = $\dfrac{700}{11}$,667 ≈ **60 km/h**. (0,75 pt)
 2. Distance réelle = 700 km = $700\,000$ m = $70\,000\,000$ cm.  
-   Échelle = $\dfrac{35}{70}$ 000 000 = (35 ÷ 35) / ($70\,000\,000$ ÷ 35) = **$\dfrac{1}{2}$ 000 000**.  
-   L'échelle de la carte est de **$\dfrac{1}{2}$ 000 000** (1 cm représente 20 km). (1 pt)
+   Échelle = $\dfrac{35}{70\,000}$ 000 = (35 ÷ 35) / ($70\,000\,000$ ÷ 35) = **$\dfrac{1}{2\,000}$ 000**.  
+   L'échelle de la carte est de **$\dfrac{1}{2\,000}$ 000** (1 cm représente 20 km). (1 pt)
 
 ---
 
@@ -292,7 +292,7 @@ Une voiture roule à 90 km/h. Quelle est sa vitesse en mètres par seconde (m/s)
 *Explication :* Pour convertir des km/h en m/s, on divise par 3,6 : $\dfrac{90}{3}$,6 = 25 m/s.
 
 ### Question 5
-Sur une carte à l'échelle $\dfrac{1}{100}$ 000, quelle distance réelle représente un segment de 5 cm ?
+Sur une carte à l'échelle $\dfrac{1}{100\,000}$, quelle distance réelle représente un segment de 5 cm ?
 - A) 500 m
 - B) 5 km
 - C) 50 km

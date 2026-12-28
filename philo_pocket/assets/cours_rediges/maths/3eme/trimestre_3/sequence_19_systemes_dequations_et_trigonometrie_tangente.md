@@ -193,8 +193,7 @@ Solution : **S = {(2 ; -1)}**.
 
 ### Solution 2.2
 1. On sait que $\cos^{2}$(β) + $\sin^{2}$(β) = 1.
-   ($\dfrac{4}{5}$)² + $\sin^{2}$(β) = 1
-   $\dfrac{16}{25}$ + $\sin^{2}$(β) = 1
+   ($\dfrac{4}{5}$)² + $\sin^{2}$(β) = $\dfrac{1\,16}{25}$ + $\sin^{2}$(β) = 1
    $\sin^{2}$(β) = 1 - $\dfrac{16}{25}$ = $\dfrac{9}{25}$.
    Comme β est un angle aigu, sin(β) > 0, donc **sin(β) = $\sqrt{\dfrac{9}{25}}$ = $\dfrac{3}{5}$**.
 2. tan(β) = sin(β) / cos(β) = ($\dfrac{3}{5}$) / ($\dfrac{4}{5}$) = ($\dfrac{3}{5}$) × ($\dfrac{5}{4}$) = **$\dfrac{3}{4}$ = 0,75**.

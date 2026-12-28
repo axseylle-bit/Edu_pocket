@@ -116,7 +116,7 @@ Les peintres devront recouvrir environ 452,4 mètres carrés de métal.
 *Exemple de calcul : Volume d'un ballon de basketball de rayon R = 12 cm.*  
 - V = ($\dfrac{4}{3}$) × π × $12^{3}$  
 - $12^{3}$ = 12 × 12 × 12 = $1\,728$  
-- V = ($\dfrac{4}{3}$) × π × $1\,728$ = (4 × 1 $\dfrac{728}{3}$) × π = **$2\,304$π cm³**.  
+- V = ($\dfrac{4}{3}$) × π × $1\,728$ = (4 × $\dfrac{1\,728}{3}$) × π = **$2\,304$π cm³**.  
 - En valeur décimale approchée : V ≈ $2\,304$ × 3,1416 ≈ **$7\,238$ cm³** (soit environ 7,24 Litres d'air).
 
 ---
@@ -276,7 +276,7 @@ Un récipient hémisphérique (demi-boule) a un rayon intérieur R = 15 cm.
    a) R = $\dfrac{22}{2}$ = 11 cm.  
       - Aire exacte : A = 4 × π × $11^{2}$ = 4 × π × 121 = **484π cm²**. (1 pt)  
       - Aire arrondie : A ≈ 484 × 3,1416 ≈ **$1\,521$ cm²**. (1 pt)  
-   b) Volume d'air : V = ($\dfrac{4}{3}$) × π × $11^{3}$ = ($\dfrac{4}{3}$) × π × $1\,331$ = (5 $\dfrac{324}{3}$)π cm³ ≈ **$5\,575$ cm³**.  
+   b) Volume d'air : V = ($\dfrac{4}{3}$) × π × $11^{3}$ = ($\dfrac{4}{3}$) × π × $1\,331$ = ($\dfrac{5\,324}{3}$)π cm³ ≈ **$5\,575$ cm³**.  
       En Litres : $5\,575$ cm³ = **5,58 Litres** (ou 5,575 L). (1,5 pt)  
 
 2. **Partie B : Monument de Ndjolé**  

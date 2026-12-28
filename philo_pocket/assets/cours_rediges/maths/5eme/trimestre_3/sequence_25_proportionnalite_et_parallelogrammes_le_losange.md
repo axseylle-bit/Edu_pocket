@@ -243,7 +243,7 @@ Un sac de ciment coûte habituellement $5\,500$ FCFA. Pendant une promotion de r
 ### Corrigé Niveau 1
 - **Exercice $1{,}1$ :**  
   a) x = (7 × $6\,000$) ÷ 4 = $42\,000$ ÷ 4 = **$10\,500$ FCFA**. (1 pt)  
-  b) Coefficient = 120 ÷ 8 = 15 $\dfrac{km}{L}$. y = 14 × 15 = **210 km** (ou (120 × 14) / 8 = 210 km). (1 pt)  
+  b) Coefficient = 120 ÷ 8 = 15 km/L. y = 14 × 15 = **210 km** (ou (120 × 14) / 8 = 210 km). (1 pt)  
 
 - **Exercice $1{,}2$ :**  
   a) 10 % de $45\,000$ = $45\,000$ ÷ 10 = **$4\,500$ FCFA**. (0,5 pt)  
@@ -278,7 +278,7 @@ Un sac de ciment coûte habituellement $5\,500$ FCFA. Pendant une promotion de r
    b) Les diagonales se coupent en leur milieu :  
       OA = $\dfrac{AC}{2}$ = $\dfrac{72}{2}$ = **36 cm** ; OB = $\dfrac{BD}{2}$ = $\dfrac{96}{2}$ = **48 cm**. (1 pt)  
    c) Périmètre du losange : P = 4 × AB = 4 × 60 = **240 cm** (soit 2,40 m). (1 pt)  
-   d) Aire du losange : A = (D × d) / 2 = (96 × 72) / 2 = 6 $\dfrac{912}{2}$ = **$3\,456$ cm²**. (1,5 pt)  
+   d) Aire du losange : A = (D × d) / 2 = (96 × 72) / 2 = $\dfrac{6\,912}{2}$ = **$3\,456$ cm²**. (1,5 pt)  
 
 2. **Partie Proportionnalité & Budget :**  
    a) Masse de perles : La masse est proportionnelle à la surface.  

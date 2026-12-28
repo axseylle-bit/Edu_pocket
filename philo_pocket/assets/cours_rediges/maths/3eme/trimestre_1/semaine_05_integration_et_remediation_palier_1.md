@@ -123,7 +123,7 @@ Deux câbles de haubanage ont des longueurs respectives :
 
 #### Atelier 2 : Consolidation de la géométrie du triangle rectangle et du cercle
 1. Soit un triangle MNP rectangle en N avec MN = 9 cm et MP = 15 cm.
-   Calculer NP, cos(NMP) et mes(NMP) à 1° près.
+   Calculer NP, cos($\widehat{NMP}$) et mes($\widehat{NMP}$) à 1° près.
 2. Soit un cercle de centre O. L'angle au centre $\widehat{BOC}$ mesure 130°.
    Calculer la mesure de l'angle inscrit $\widehat{BAC}$ interceptant le même arc BC.
 

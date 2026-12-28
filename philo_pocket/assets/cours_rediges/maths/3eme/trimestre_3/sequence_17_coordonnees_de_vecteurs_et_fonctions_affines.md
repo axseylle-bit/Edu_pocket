@@ -192,7 +192,7 @@ Soit x le nombre de minutes de communication dans le mois.
    - Pour 30 min : fA(30) = 60 × 30 = $1\,800$ FCFA. fB(30) = 30(30) + $1\,800$ = 900 + $1\,800$ = $2\,700$ FCFA. (Formule A plus avantageuse).
    - Pour 90 min : fA(90) = 60 × 90 = $5\,400$ FCFA. fB(90) = 30(90) + $1\,800$ = $2\,700$ + $1\,800$ = $4\,500$ FCFA. (Formule B plus avantageuse).
 4. Tracé des droites : (dA) passe par (0 ; 0) et (30 ; 1800). (dB) passe par (0 ; 1800) et (60 ; 3600).
-5. Égalité : 60x = 30x + $1\,800$ => 30x = $1\,800$ => x = 1 $\dfrac{800}{30}$ = **60 minutes**.  
+5. Égalité : 60x = 30x + $1\,800$ => 30x = $1\,800$ => x = $\dfrac{1\,800}{30}$ = **60 minutes**.  
    - Pour moins de 60 minutes : la formule A est la plus économique.  
    - Pour plus de 60 minutes : la formule B est la plus économique.  
    Pour un utilisateur consommant 80 minutes par mois, il faut lui conseiller la **Formule B** (coût B = 30×80 + $1\,800$ = $4\,200$ FCFA vs coût A = 60×80 = $4\,800$ FCFA, soit une économie de 600 FCFA).

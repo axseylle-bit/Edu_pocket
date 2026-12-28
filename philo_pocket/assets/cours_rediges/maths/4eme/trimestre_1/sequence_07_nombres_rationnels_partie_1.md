@@ -118,7 +118,7 @@ Les nombres rationnels **$\dfrac{a}{b}$** et **$\dfrac{c}{d}$** sont égaux si e
 
 #### Méthode 1 : Signes contraires (Règle immédiate)
 - **Tout nombre rationnel négatif est strictement inférieur à tout nombre rationnel positif.**
-- Exemple : (-7) / 4 < $\dfrac{1}{1}$ 000 car (-7) / 4 < 0 et $\dfrac{1}{1}$ 000 > 0.
+- Exemple : (-7) / 4 < $\dfrac{1}{1\,000}$ car (-7) / 4 < 0 et $\dfrac{1}{1\,000}$ > 0.
 
 #### Méthode 2 : Même dénominateur positif
 - Si deux nombres rationnels ont le **même dénominateur positif**, le plus grand est celui qui a le **plus grand numérateur**.

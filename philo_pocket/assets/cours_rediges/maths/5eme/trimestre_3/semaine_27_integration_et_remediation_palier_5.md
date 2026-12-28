@@ -165,8 +165,8 @@ D = 3 × ($\dfrac{4}{9}$)
 
 #### Étape 2 : Aire de Séchage (5 points)
 1. Périmètre = 4 × 40 = **160 mètres** ; Aire = 40 × 40 = **$1\,600$ m²**. (1,5 pt)  
-2. Aire du losange : (D × d) / 2 = (40 × 40) / 2 = 1 $\dfrac{600}{2}$ = **800 m²**. (1,5 pt)  
-   Fraction de l'aire totale : $\dfrac{800}{1}$ 600 = **$\dfrac{1}{2}$**. Le losange occupe exactement la moitié de l'enclos carré. (2 pts)  
+2. Aire du losange : (D × d) / 2 = (40 × 40) / 2 = $\dfrac{1\,600}{2}$ = **800 m²**. (1,5 pt)  
+   Fraction de l'aire totale : $\dfrac{800}{1\,600}$ = **$\dfrac{1}{2}$**. Le losange occupe exactement la moitié de l'enclos carré. (2 pts)  
 
 #### Étape 3 : Pompage et Énergie Solaire (5 points)
 1. 24 = $2^{3}$ × 3 ; 36 = $2^{2}$ × $3^{2}$.  

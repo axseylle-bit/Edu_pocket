@@ -170,8 +170,8 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
 
 #### Exercice 4
 1. Coordonnées des vecteurs :
-   - EF(6 - 2 ; 1 - 3) = **EF(4 ; -2)**.
-   - EG(4 - 2 ; 7 - 3) = **EG(2 ; 4)**.
+   - $\overrightarrow{EF}$(6 - 2 ; 1 - 3) = **$\overrightarrow{EF}$(4 ; -2)**.
+   - $\overrightarrow{EG}$(4 - 2 ; 7 - 3) = **$\overrightarrow{EG}$(2 ; 4)**.
 2. Distances :
    - $EF^{2}$ = $4^{2}$ + (-2)² = 16 + 4 = 20  =>  **EF = $\sqrt{20}$ = 2$\sqrt{5}$ cm**.
    - $EG^{2}$ = $2^{2}$ + $4^{2}$ = 4 + 16 = 20  =>  **EG = $\sqrt{20}$ = 2$\sqrt{5}$ cm**.
@@ -197,7 +197,7 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
 2. Les deux fonctions sont affines représentées par des droites sécantes.
 3. Seuil de rentabilité :
    $35\,000$x = $20\,000$x + $60\,000$
-   $15\,000$x = $60\,000$  =>  **x = 60 $\dfrac{000}{15}$ 000 = 4 traversées**.
+   $15\,000$x = $60\,000$  =>  **x = $\dfrac{60\,000}{15\,000}$ = 4 traversées**.
    Pour 4 traversées, les deux tarifs coûtent $140\,000$ FCFA.
 4. Pour 12 traversées (6 allers-retours) :
    - Tarif 1 : $35\,000$ × 12 = $420\,000$ FCFA.
@@ -214,7 +214,7 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
    - [60 ; 75[ : Centre = 67,5 | Effectif = 8 | ECC = 120 | ni × ci = 540
    - Total : Effectif = 120 | Somme ni × ci = 3 810.
 2. Âge moyen :
-   Moyenne = 3 $\dfrac{810}{120}$ = **31,75 ans** (soit environ 31 ans et 9 mois).
+   Moyenne = $\dfrac{3\,810}{120}$ = **31,75 ans** (soit environ 31 ans et 9 mois).
 3. Classe médiane :
    N = 120, donc $\dfrac{N}{2}$ = 60.
    L'effectif cumulé de la classe [15 ; 30[ atteint exactement 60.
@@ -255,7 +255,7 @@ Un cône a un rayon de 7 m et une hauteur de 24 m. Sa génératrice mesure :
 *Explication :* g = $\sqrt{24^{2} + 7^{2}}$ = $\sqrt{576 + 49}$ = $\sqrt{625}$ = 25 m.
 
 **Question 4 :**  
-Si deux vecteurs ont pour coordonnées u(4 ; -2) et v(2 ; 4), que peut-on dire de leurs directions ?  
+Si deux vecteurs ont pour coordonnées $\vec{u}$(4 ; -2) et $\vec{v}$(2 ; 4), que peut-on dire de leurs directions ?  
 - A) Ils sont colinéaires.  
 - B) Ils sont orthogonaux (perpendiculaires).  
 - C) Ils sont opposés.  
@@ -288,7 +288,7 @@ L'âge moyen d'une série où les produits effectifs × centres totalisent $3\,8
 - C) 34,2 ans  
 - D) 37,5 ans  
 *Réponse correcte :* B  
-*Explication :* Moyenne = 3 $\dfrac{810}{120}$ = 31,75 ans.
+*Explication :* Moyenne = $\dfrac{3\,810}{120}$ = 31,75 ans.
 
 **Question 8 :**  
 Un parallélogramme ayant un angle droit et deux côtés consécutifs de même longueur est :  

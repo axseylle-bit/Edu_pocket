@@ -147,14 +147,14 @@ Pour tous nombres réels positifs a et b (avec b > 0 pour le quotient) :
 ### 📝 Fiche de travaux dirigés (TD)
 
 ### Niveau 1 : Restitution et automatismes
-1. Un angle au centre $\widehat{AOB}$ mesure 76°. Quelle est la mesure de l'angle inscrit AMB interceptant le même arc ?
+1. Un angle au centre $\widehat{AOB}$ mesure 76°. Quelle est la mesure de l'angle inscrit $\widehat{AMB}$ interceptant le même arc ?
 2. Calculer mentalement : $\sqrt{81}$ ; $\sqrt{121}$ ; $\sqrt{169}$ ; $\sqrt{\dfrac{100}{25}}$ ; ($\sqrt{17}$)².
 3. Simplifier sous la forme a$\sqrt{b}$ où a et b sont des entiers et b le plus petit possible : $\sqrt{18}$ ; $\sqrt{50}$ ; $\sqrt{48}$ ; $\sqrt{98}$.
 
 ### Niveau 2 : Application et déductions
 1. Dans un cercle de centre O, les points A, B, C et D sont placés dans cet ordre. On sait que mes($\widehat{BAC}$) = 35° et mes($\widehat{COD}$) = 80°.
    a. Calculer la mesure de l'angle $\widehat{BDC}$.
-   b. Calculer la mesure de l'angle inscrit CAD.
+   b. Calculer la mesure de l'angle inscrit $\widehat{CAD}$.
 2. Écrire les expressions suivantes sous la forme a$\sqrt{b}$ avec b entier positif minimal :
    A = 3$\sqrt{12}$ + 2$\sqrt{27}$ - $\sqrt{75}$
    B = $\sqrt{20}$ × $\sqrt{5}$ - $\sqrt{32}$ / $\sqrt{2}$
@@ -175,7 +175,7 @@ De plus, la longueur d'une poutre de soutien oblique est donnée par la formule 
 ## Solutions détaillées des Travaux Dirigés
 
 ### Niveau 1
-1. mes(AMB) = mes($\widehat{AOB}$) / 2 = 76° / 2 = 38°.
+1. mes($\widehat{AMB}$) = mes($\widehat{AOB}$) / 2 = 76° / 2 = 38°.
 2. $\sqrt{81}$ = 9 ; $\sqrt{121}$ = 11 ; $\sqrt{169}$ = 13 ; $\sqrt{\dfrac{100}{25}}$ = $\sqrt{100}$ / $\sqrt{25}$ = $\dfrac{10}{5}$ = 2 ; ($\sqrt{17}$)² = 17.
 3. 
    - $\sqrt{18}$ = $\sqrt{9 × 2}$ = 3$\sqrt{2}$.
@@ -185,21 +185,21 @@ De plus, la longueur d'une poutre de soutien oblique est donnée par la formule 
 
 ### Niveau 2
 1. 
-   a. Les angles $\widehat{BAC}$ et BDC sont deux angles inscrits interceptant le même arc BC. Donc mes(BDC) = mes($\widehat{BAC}$) = 35°.
-   b. L'angle $\widehat{COD}$ est l'angle au centre qui intercepte l'arc CD. L'angle inscrit CAD intercepte aussi l'arc CD. Donc mes(CAD) = mes($\widehat{COD}$) / 2 = 80° / 2 = 40°.
+   a. Les angles $\widehat{BAC}$ et $\widehat{BDC}$ sont deux angles inscrits interceptant le même arc BC. Donc mes($\widehat{BDC}$) = mes($\widehat{BAC}$) = 35°.
+   b. L'angle $\widehat{COD}$ est l'angle au centre qui intercepte l'arc CD. L'angle inscrit $\widehat{CAD}$ intercepte aussi l'arc CD. Donc mes($\widehat{CAD}$) = mes($\widehat{COD}$) / 2 = 80° / 2 = 40°.
 2. 
    - A = 3$\sqrt{4 × 3}$ + 2$\sqrt{9 × 3}$ - $\sqrt{25 × 3}$ = 3(2$\sqrt{3}$) + 2(3$\sqrt{3}$) - 5$\sqrt{3}$ = 6$\sqrt{3}$ + 6$\sqrt{3}$ - 5$\sqrt{3}$ = 7$\sqrt{3}$.
    - B = $\sqrt{20 × 5}$ - $\sqrt{\dfrac{32}{2}}$ = $\sqrt{100}$ - $\sqrt{16}$ = 10 - 4 = 6.
    - C = $2^{2}$ × ($\sqrt{3}$)² - $3^{2}$ × ($\sqrt{2}$)² = 4 × 3 - 9 × 2 = 12 - 18 = -6.
 
 ### Niveau 3
-1. L'angle inscrit AMB intercepte le même arc AB que l'angle au centre $\widehat{AOB}$.
-   Donc mes(AMB) = ($\dfrac{1}{2}$) × mes($\widehat{AOB}$) = 120° / 2 = 60°.
+1. L'angle inscrit $\widehat{AMB}$ intercepte le même arc AB que l'angle au centre $\widehat{AOB}$.
+   Donc mes($\widehat{AMB}$) = ($\dfrac{1}{2}$) × mes($\widehat{AOB}$) = 120° / 2 = 60°.
 2. L = $\sqrt{8^{2} + 6^{2}}$ = $\sqrt{64 + 36}$ = $\sqrt{100}$ = 10 m.
    Oui, L = 10 m est un nombre entier car 100 est le carré parfait de 10.
 3. Comme [AC] est un diamètre du cercle circonscrit au triangle ABC, le triangle ABC est **rectangle en B**.
    L'angle au centre interceptant l'arc BC mesure 60°. L'angle inscrit $\widehat{BAC}$ interceptant l'arc BC mesure 60° / 2 = 30°.
-   Dans le triangle ABC rectangle en B, la somme des angles aigus vaut 90°, donc mes(ACB) = 90° - 30° = 60°.
+   Dans le triangle ABC rectangle en B, la somme des angles aigus vaut 90°, donc mes($\widehat{ACB}$) = 90° - 30° = 60°.
 
 ---
 

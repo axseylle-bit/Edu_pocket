@@ -176,12 +176,12 @@ c) Résoudre cette inéquation et en déduire le nombre minimal de repas à serv
 ### Exercice 4 : Statistiques et Inéquations (6 points)
 1. a) 6 + 12 + 8 + 4 = **30 jours**. (0,5 pt)  
    b) Total touristes = (20×6) + (35×12) + (50×8) + (60×4) = 120 + 420 + 400 + 240 = **$1\,180$ touristes**. (1 pt)  
-   c) Moyenne journalière = 1 $\dfrac{180}{30}$ ≈ **39,33 touristes par jour**. (1 pt)  
+   c) Moyenne journalière = $\dfrac{1\,180}{30}$ ≈ **39,33 touristes par jour**. (1 pt)  
 2. a) C(n) = $2\,500$n + $90\,000$ et R(n) = $6\,000$n. (1 pt)  
    b) R(n) > C(n) <=> $6\,000$n > $2\,500$n + 90 000. (0,5 pt)  
    c) $6\,000$n - $2\,500$n > $90\,000$  
       $3\,500$n > $90\,000$  
-      n > 90 $\dfrac{000}{3}$ 500  ($3\,500$ > 0, le sens est conservé)  
+      n > $\dfrac{90\,000}{3\,500}$  ($3\,500$ > 0, le sens est conservé)  
       n > 25,71... (1,5 pt)  
       Le restaurant doit servir au minimum **26 repas** par jour pour faire un bénéfice net. (0,5 pt)
 

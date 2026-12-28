@@ -142,7 +142,7 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 ---
 
 ### Corrigé Tâche 4 : Nombres Décimaux et Pesées (5 points)
-1. Pour la Caisse n°2 (12,375 kg) :   a. Chiffre des dixièmes : **3** ; Chiffre des millièmes : **5**.   b. Fraction décimale : **12 $\dfrac{375}{1}$ 000**. *(1,5 pt)*
+1. Pour la Caisse n°2 (12,375 kg) :   a. Chiffre des dixièmes : **3** ; Chiffre des millièmes : **5**.   b. Fraction décimale : **$\dfrac{12\,375}{1\,000}$**. *(1,5 pt)*
 2. **Ordre croissant des masses :**   En équilibrant avec des zéros : 12,090 < 12,375 < 12,400 < 12,850.   D'où : ****12,09 kg** < 12,375 kg < 12,4 kg < 12,85 kg**   *(Caisse 4 < Caisse 2 < Caisse 1 < Caisse 3)*. *(1,5 pt)*
 3. **Écart de masse :**   Écart = 12,85 - 12,09 = 12,850 - 12,090 = **0,76 kg**   (soit  760 grammes) *(1,0 pt)*
 4. **Encadrement à l'unité de 12,85 :**   **12 < 12,85 < 13**   Le point se situe entre les graduations entières 12 et 13. *(1,0 pt)*

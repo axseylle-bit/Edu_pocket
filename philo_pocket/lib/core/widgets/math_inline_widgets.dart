@@ -125,11 +125,20 @@ String _tokenizeAngles(String input) {
         '${m.group(1)}${_kOpenToken}angle:${_stripCircumflex(m.group(2)!)}$_kCloseToken${m.group(3)}${_kOpenToken}angle:${_stripCircumflex(m.group(4)!)}$_kCloseToken',
   );
 
-  // b) "mes ABC", "mes(ABC)", "mes A'B'C'", "mes BÂC", "mes MÔM'", "angle ABC", "angle A'B'C'"
+  // b) "mes ABC", "mes(ABC)", "mes A'B'C'", "mes BÂC", "mes MÔM'", "angle ABC", "angle [ABC]", "angle inscrit ABC"
   s = s.replaceAllMapped(
-    RegExp(r"\b(mes\s*\(\s*|mes\s+|l'angle\s+|angle\s+)([A-Z]\x27?[A-ZÂÊÎÔÛ]\u0302?\x27?[A-Z]\x27?)(?![A-Za-z])"),
-    (m) =>
-        '${m.group(1)}${_kOpenToken}angle:${_stripCircumflex(m.group(2)!)}$_kCloseToken',
+    RegExp(r"\b(mes\s*\(\s*|mes\s+|l'angle\s+|angle\s+(?:inscrit\s+|au\s+centre\s+)?)\[?([A-Za-z]\x27?[A-ZÂÊÎÔÛa-z]\u0302?\x27?[A-Za-z]\x27?)\]?(?![A-Za-z])"),
+    (m) {
+      final raw = _stripCircumflex(m.group(2)!);
+      // Éviter de matcher des mots français de 3 lettres après "angle" (ex. "angle est", "angle qui")
+      final lettersOnly = raw.replaceAll("'", '');
+      if (lettersOnly.length != 3 ||
+          (!RegExp(r'[A-Z]').hasMatch(lettersOnly[0]) &&
+              !RegExp(r'^[xyz][A-Z][xyz]$').hasMatch(lettersOnly))) {
+        return m.group(0)!;
+      }
+      return '${m.group(1)}${_kOpenToken}angle:$raw$_kCloseToken';
+    },
   );
 
   // c) "mes P^", "mes P̂", "mes B = 60°", "angle Â"

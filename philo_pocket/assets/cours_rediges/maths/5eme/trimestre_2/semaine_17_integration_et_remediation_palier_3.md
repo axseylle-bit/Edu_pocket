@@ -191,7 +191,7 @@ d) Longueurs : 12 cm, 5 cm, 7 cm.
 4. **Volume restant et fraction irréductible :**  
    - Volume total consommé : 400 + 500 + 300 = $1\,200$ litres.  
    - Volume restant : $1\,800$ - $1\,200$ = **600 litres**. (0,5 pt)  
-   - Fraction restante : $\dfrac{600}{1}$ 800 = (600 ÷ 600) / ($1\,800$ ÷ 600) = **$\dfrac{1}{3}$**.  
+   - Fraction restante : $\dfrac{600}{1\,800}$ = (600 ÷ 600) / ($1\,800$ ÷ 600) = **$\dfrac{1}{3}$**.  
    Il reste exactement $\dfrac{1}{3}$ de la citerne. (0,5 pt)  
 
 ---

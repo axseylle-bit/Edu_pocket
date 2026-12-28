@@ -179,8 +179,8 @@ Pour construire le symétrique d'un point A par rapport à un point O :
 ### 1. Symétrique d'un Angle et d'un Triangle
 
 * **Symétrique d'un angle :**  
-  Le symétrique d'un angle **angle [ABC]** par rapport à un point O est un angle **angle [A'B'C']** de **même mesure** :  
-  **mesure(angle [A'B'C']) = mesure(angle [ABC])**.
+  Le symétrique d'un angle **angle $\widehat{ABC}$** par rapport à un point O est un angle **angle $\widehat{A'B'C'}$** de **même mesure** :  
+  **mesure(angle $\widehat{A'B'C'}$) = mesure(angle $\widehat{ABC}$)**.
   * Si l'angle initial est un angle droit (90°), son symétrique est également un angle droit (90°).
 
 * **Symétrique d'un triangle :**  
@@ -306,12 +306,12 @@ Soit un cercle (C) de centre I et de rayon R = 3,5 cm. Soit O un point situé à
 #### Exercice 4 : Propriétés de conservation dans un triangle
 Soit un triangle EFG tel que :
 * EF = 5 cm, FG = 7 cm, GE = 6 cm.
-* L'angle en E (angle [FEG]) mesure 78°.
+* L'angle en E (angle $\widehat{FEG}$) mesure 78°.
 * L'aire du triangle EFG est de 14,7 cm².
 On construit le triangle E'F'G', symétrique de EFG par rapport à un point O quelconque.
 Sans faire de nouvelle mesure, déterminer en citant avec précision la propriété du cours :
 1. La longueur du côté [E'F'].
-2. La mesure de l'angle [F'E'G'].
+2. La mesure de l'angle $\widehat{F'E'G'}$.
 3. La position relative des droites (FG) et (F'G').
 4. Le périmètre et l'aire du triangle E'F'G'.
 
@@ -362,7 +362,7 @@ Pour équilibrer harmonieusement son plateau, Monsieur Mba décide de reproduire
   4. Le symétrique d'un diamètre [AB] est un diamètre [A'B'] du cercle (C'). Sa longueur est égale au double du rayon : **A'B' = 2 × 3,5 = 7 cm**.
 * **Exercice 4 :**
   1. **E'F' = 5 cm**, car la symétrie centrale conserve les longueurs des segments.
-  2. **mesure(angle [F'E'G']) = 78°**, car la symétrie centrale conserve la mesure des angles.
+  2. **mesure(angle $\widehat{F'E'G'}$) = 78°**, car la symétrie centrale conserve la mesure des angles.
   3. Les droites **(FG) et (F'G') sont parallèles**, car le symétrique d'une droite par symétrie centrale est une droite qui lui est parallèle.
   4. Périmètre de E'F'G' = EF + FG + GE = 5 + 7 + 6 = **18 cm** (conservation du périmètre).  
      Aire de E'F'G' = **14,7 cm²** (conservation des aires).

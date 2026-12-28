@@ -25,7 +25,7 @@
 
 À l'issue de cette séquence d'apprentissage de 4 heures, l'élève de 6ème doit être capable de :
 
-1. **Savoirs (Connaissances théoriques) :**   - Définir un angle comme la figure géométrique formée par deux demi-droites de même origine.   - Identifier et nommer avec précision le **sommet** et les **côtés** d'un angle.   - Utiliser la notation mathématique universelle avec le chapeau : angle [AOB] ou angle [xOy], en plaçant obligatoirement la lettre du sommet au milieu.   - Définir et classifier les angles selon leur mesure : angle nul (0°), angle aigu (entre 0° et 90°), angle droit (90°), angle obtus (entre 90° et 180°), angle plat (180°).   - Connaître l'unité usuelle de mesure des angles : le **degré** (symbole ^°).
+1. **Savoirs (Connaissances théoriques) :**   - Définir un angle comme la figure géométrique formée par deux demi-droites de même origine.   - Identifier et nommer avec précision le **sommet** et les **côtés** d'un angle.   - Utiliser la notation mathématique universelle avec le chapeau : angle $\widehat{AOB}$ ou angle $\widehat{xOy}$, en plaçant obligatoirement la lettre du sommet au milieu.   - Définir et classifier les angles selon leur mesure : angle nul (0°), angle aigu (entre 0° et 90°), angle droit (90°), angle obtus (entre 90° et 180°), angle plat (180°).   - Connaître l'unité usuelle de mesure des angles : le **degré** (symbole ^°).
 
 2. **Savoir-faire (Habiletés opératoires) :**   - Utiliser le rapporteur pour mesurer avec exactitude un angle déjà tracé (au degré près).   - Utiliser la règle et le rapporteur pour construire un angle de mesure donnée en degrés.   - Éviter l'erreur de double graduation en estimant au préalable si l'angle est aigu ou obtus.   - Calculer la mesure d'un angle formé par la juxtaposition de deux angles adjacents.
 
@@ -37,7 +37,7 @@
 
 | Séances | Volume | Intitulé de la Séance | Objectif Spécifique |
 | :--- | :--- | :--- | :--- |
-| **Séance 1** | **2 heures** | **Notion d'angle, vocabulaire, notation et classification** | Comprendre l'écartement de deux demi-droites, maîtriser la notation angle [AOB], classer les angles (nul, aigu, droit, obtus, plat). |
+| **Séance 1** | **2 heures** | **Notion d'angle, vocabulaire, notation et classification** | Comprendre l'écartement de deux demi-droites, maîtriser la notation angle $\widehat{AOB}$, classer les angles (nul, aigu, droit, obtus, plat). |
 | **Séance 2** | **2 heures** | **Le rapporteur : mesure et construction d'angles** | Maîtriser le degré (^°), positionner le centre et le zéro du rapporteur, mesurer et tracer des angles avec précision. |
 
 ---
@@ -58,14 +58,14 @@
 * Recopie ordonnée dans le cahier de cours : définitions, schéma légendé, tableau récapitulatif des 5 familles d'angles.
 
 ### Phase 4 : Évaluation formative & Exercices flash (10 minutes)
-* Sur ardoise : nommer le sommet et les côtés de l'angle angle [EFG], puis dire si un angle de ciseaux peu ouvert est aigu ou obtus.
+* Sur ardoise : nommer le sommet et les côtés de l'angle angle $\widehat{EFG}$, puis dire si un angle de ciseaux peu ouvert est aigu ou obtus.
 
 ---
 
 ### FICHE DE DÉROULEMENT DE LA SÉANCE 2 (50 MIN — NORME APC)
 
 ### Phase 1 : Contrôle des acquis de la Séance 1 (15 minutes)
-* Interrogation rapide : « Quelle lettre représente le sommet dans l'angle angle [MPK] ? Quels sont ses côtés ? » (Réponse : sommet P, côtés [PM) et [PK)).
+* Interrogation rapide : « Quelle lettre représente le sommet dans l'angle angle $\widehat{MPK}$ ? Quels sont ses côtés ? » (Réponse : sommet P, côtés [PM) et [PK)).
 
 ### Phase 2 : Découverte du rapporteur et de l'unité degré (45 minutes)
 * **Présentation de l'instrument :**   - Observation du rapporteur d'écolier : forme en demi-cercle, graduations régulières de 0 à 180.   - L'unité est le **degré** (noté ^°).   - Un angle plat vaut 180°. Un angle droit vaut exactement la moitié d'un angle plat : 90° !
@@ -73,7 +73,7 @@
 * **Le piège de la double graduation :**   - Pourquoi y a-t-il deux séries de nombres (0 \rightarrow 180 de gauche à droite, et 0 \rightarrow 180 de droite à gauche) ?   - Règle de sécurité PhiloPocket : estimer d'abord si l'angle est aigu (< 90°) ou obtus (> 90°) avant d'écrire le résultat !
 
 ### Phase 3 : Construction d'angles au rapporteur (30 minutes)
-* Exercice dirigé au tableau puis sur cahier :   - Tracer un angle angle [AOB] = 50° (angle aigu).   - Tracer un angle angle [COD] = 130° (angle obtus).
+* Exercice dirigé au tableau puis sur cahier :   - Tracer un angle angle $\widehat{AOB}$ = 50° (angle aigu).   - Tracer un angle angle $\widehat{COD}$ = 130° (angle obtus).
 
 ### Phase 4 : Synthèse & Institutionnalisation (30 minutes)
 * Fiche méthodologique de construction et entraînement individuel.
@@ -97,11 +97,11 @@ Un **angle** est une figure géométrique délimitée par deux demi-droites qui 
 
 ### B. Notation mathématique normalisée
 On note un angle à l'aide de trois lettres surmontées d'un **chapeau** :
-angle [AOB]   ou   angle [BOA]
+angle $\widehat{AOB}$   ou   angle $\widehat{BOA}$
 
 > **RÈGLE FONDAMENTALE :**
 > La lettre qui désigne le **sommet** de l'angle doit **TOUJOURS** être écrite au **MILIEU** sous le chapeau !
-> * Dans angle [AOB], le sommet est le point O.
+> * Dans angle $\widehat{AOB}$, le sommet est le point O.
 > * Les côtés sont les demi-droites [OA) et [OB).
 
 ---
@@ -139,13 +139,13 @@ Un rapporteur classique de collège est composé de :
 2. **Une ligne de foi :** la ligne droite horizontale reliant le centre aux graduations 0° et 180°.
 3. **Une double graduation :**   - Une échelle extérieure (qui part de 0° à gauche et va jusqu'à 180° à droite).   - Une échelle intérieure (qui part de 0° à droite et va jusqu'à 180° à gauche).
 
-### B. Comment mesurer un angle angle [AOB] tracé sur la feuille ?
+### B. Comment mesurer un angle angle $\widehat{AOB}$ tracé sur la feuille ?
 1. **Étape 1 :** Poser le **centre du rapporteur** exactement sur le sommet O de l'angle.
 2. **Étape 2 :** Faire pivoter délicatement le rapporteur pour aligner la ligne du zéro sur le premier côté [OA).
 3. **Étape 3 :** Repérer sur quelle échelle (intérieure ou extérieure) se trouve le zéro qui touche le côté [OA).
 4. **Étape 4 :** Suivre cette graduation jusqu'à l'endroit où le second côté [OB) coupe le rapporteur. Lire la valeur en degrés.   *(Si le côté [OB) est trop court, on a le droit de le prolonger au crayon et à la règle !)*
 
-### C. Comment construire un angle de mesure donnée (ex. angle [xOy] = 65°) ?
+### C. Comment construire un angle de mesure donnée (ex. angle $\widehat{xOy}$ = 65°) ?
 1. Tracer à la règle le premier côté : la demi-droite [Ox).
 2. Placer le centre du rapporteur sur le sommet O, et la ligne de foi sur [Ox).
 3. Partir du zéro aligné sur [Ox), compter 65° le long des graduations et faire une petite marque au crayon à papier bien pointu.
@@ -162,8 +162,8 @@ Deux angles sont dits **adjacents** lorsqu'ils :
 3. Sont situés de part et d'autre de ce côté commun (côte à côte sans se chevaucher).
 
 *Propriété d'addition :*
-Si deux angles angle [AOB] et angle [BOC] sont adjacents, la mesure du grand angle formé par leur réunion est égale à la somme des deux mesures :
-angle [AOC] = angle [AOB] + angle [BOC]
+Si deux angles angle $\widehat{AOB}$ et angle $\widehat{BOC}$ sont adjacents, la mesure du grand angle formé par leur réunion est égale à la somme des deux mesures :
+angle $\widehat{AOC}$ = angle $\widehat{AOB}$ + angle $\widehat{BOC}$
 
 ---
 
@@ -183,8 +183,8 @@ Si le côté de l'angle dessiné dans ton livre est trop court et n'atteint pas 
 💡 ASTUCE 3 : « Le mnémotechnique du sommet au milieu »
 Dans le nom d'un angle comme le Président de la République au milieu de ses ministres :
 Le Sommet est toujours au MILIEU !
-Dans l'angle BAC, le sommet est A.
-Dans l'angle XYZ, le sommet est Y.
+Dans l'angle $\widehat{BAC}$, le sommet est A.
+Dans l'angle $\widehat{XYZ}$, le sommet est Y.
 ```
 
 ---
@@ -212,9 +212,9 @@ Pour chacun des angles suivants, indiquer :
 - Le nom de son sommet ;
 - Les deux demi-droites qui forment ses côtés.
 
-1. L'angle angle [RST]
-2. L'angle angle [KMP]
-3. L'angle angle [yOz]
+1. L'angle angle $\widehat{RST}$
+2. L'angle angle $\widehat{KMP}$
+3. L'angle angle $\widehat{yOz}$
 
 ### Exercice 1.2 : Classification immédiate par la mesure (2 points)
 Pour chacune des mesures d'angles suivantes, préciser la nature de l'angle (*angle nul*, *angle aigu*, *angle droit*, *angle obtus*, *angle plat*) :
@@ -237,19 +237,19 @@ Un élève mesure un angle aigu bien fermé. Sur son rapporteur, le côté passe
 ### Exercice 2.1 : Constructions précises à la règle et au rapporteur (3 points)
 Sur une feuille blanche :
 1. Tracer une demi-droite [Ox).
-2. Construire un angle aigu angle [xOy] de mesure 45°.
-3. Construire un angle obtus angle [xOz] de mesure 120°, situé du même côté que [Oy).
-4. Vérifier à l'aide du rapporteur la mesure de l'angle angle [yOz]. Quelle valeur trouve-t-on ?
-5. Démontrer par un calcul simple pourquoi angle [yOz] = 120° - 45° = 75°.
+2. Construire un angle aigu angle $\widehat{xOy}$ de mesure 45°.
+3. Construire un angle obtus angle $\widehat{xOz}$ de mesure 120°, situé du même côté que [Oy).
+4. Vérifier à l'aide du rapporteur la mesure de l'angle angle $\widehat{yOz}$. Quelle valeur trouve-t-on ?
+5. Démontrer par un calcul simple pourquoi angle $\widehat{yOz}$ = 120° - 45° = 75°.
 
 ### Exercice 2.2 : Angles dans un triangle (2 points)
 Dans un triangle ABC, on a mesuré deux angles à l'aide d'un rapporteur :
-- angle [ABC] = 65°
-- angle [ACB] = 45°
+- angle $\widehat{ABC}$ = 65°
+- angle $\widehat{ACB}$ = 45°
 
 1. Quelle est la nature de chacun de ces deux angles (aigu ou obtus) ?
-2. On sait que la somme des trois angles dans un triangle est toujours égale à 180° (un angle plat). Calculer la mesure du troisième angle angle [BAC].
-3. Quelle est la nature de l'angle angle [BAC] ?
+2. On sait que la somme des trois angles dans un triangle est toujours égale à 180° (un angle plat). Calculer la mesure du troisième angle angle $\widehat{BAC}$.
+3. Quelle est la nature de l'angle angle $\widehat{BAC}$ ?
 
 ### Exercice 2.3 : Les aiguilles de l'horloge (2 points)
 Sur le cadran circulaire d'une horloge :
@@ -265,22 +265,22 @@ Sur le cadran circulaire d'une horloge :
 *Contexte :*
 Au village d'Adanhoué, près du fleuve Ogooué à Lambaréné, Papa Jean-Marc est un maître-charpentier réputé pour la construction de cases en bois solides capables de résister aux fortes tornades et pluies équatoriales gabonaises.
 Pour que l'eau de pluie s'écoule rapidement sans s'infiltrer sous les tôles ondulées, les normes artisanales gabonaises imposent que :
-- L'angle d'inclinaison de chaque pan du toit par rapport à la poutre horizontale du plafond (angle de pente angle [BAC]) doit être un **angle aigu compris entre 30° et 45°**.
-- L'angle au faîte du toit (sommet supérieur angle [ABC]) doit être strictement supérieur à 90° (angle obtus), mais ne doit pas dépasser 120° pour éviter que le vent n'arrache le toit.
+- L'angle d'inclinaison de chaque pan du toit par rapport à la poutre horizontale du plafond (angle de pente angle $\widehat{BAC}$) doit être un **angle aigu compris entre 30° et 45°**.
+- L'angle au faîte du toit (sommet supérieur angle $\widehat{ABC}$) doit être strictement supérieur à 90° (angle obtus), mais ne doit pas dépasser 120° pour éviter que le vent n'arrache le toit.
 
 Papa Jean-Marc a dessiné les plans de la ferme de charpente ci-dessous :
 - La poutre horizontale [AC] mesure 8 mètres.
 - Les deux pans du toit [AB] et [BC] sont de même longueur (toiture symétrique).
-- L'angle de pente du pan gauche a été tracé et mesure : angle [BAC] = 35°.
-- L'angle de pente du pan droit mesure également : angle [BCA] = 35°.
+- L'angle de pente du pan gauche a été tracé et mesure : angle $\widehat{BAC}$ = 35°.
+- L'angle de pente du pan droit mesure également : angle $\widehat{BCA}$ = 35°.
 
 ```text   B (Faîte du toit)   / \   /   \   /   \   (Plafond)  A-------C
 ```
 
 *Tâches demandées :*
-1. **Étape 1 :** L'angle de pente angle [BAC] = 35° respecte-t-il la norme imposée pour l'écoulement des pluies tropicales ? Justifier.
-2. **Étape 2 :** Dans le triangle ABC formé par la toiture, la somme des trois angles vaut 180°. Calculer la mesure exacte de l'angle au sommet du faîte angle [ABC].
-3. **Étape 3 :** Préciser la nature géométrique de l'angle angle [ABC] (aigu, droit, obtus ou plat).
+1. **Étape 1 :** L'angle de pente angle $\widehat{BAC}$ = 35° respecte-t-il la norme imposée pour l'écoulement des pluies tropicales ? Justifier.
+2. **Étape 2 :** Dans le triangle ABC formé par la toiture, la somme des trois angles vaut 180°. Calculer la mesure exacte de l'angle au sommet du faîte angle $\widehat{ABC}$.
+3. **Étape 3 :** Préciser la nature géométrique de l'angle angle $\widehat{ABC}$ (aigu, droit, obtus ou plat).
 4. **Étape 4 :** Cet angle au sommet respecte-t-il la norme de sécurité contre les tempêtes (strictement supérieur à 90° et inférieur ou égal à 120°) ? Conclure si Papa Jean-Marc peut valider la charpente pour la sécurité de la maison.
 
 ---
@@ -291,12 +291,12 @@ Papa Jean-Marc a dessiné les plans de la ferme de charpente ci-dessous :
 
 ### Question 1 (Notation)
 Sur une figure, deux demi-droites [MA) et [MB) ont pour origine le point M. Comment se note l'angle formé ?
-* A) angle [MAB]
-* B) angle [ABM]
-* C) angle [AMB]
+* A) angle $\widehat{MAB}$
+* B) angle $\widehat{ABM}$
+* C) angle $\widehat{AMB}$
 * D) [AMB]
 * **Bonne réponse : C**
-* *Justification didactique :* Le sommet commun est M, il doit donc obligatoirement être placé au centre sous le chapeau : angle [AMB] ou angle [BMA].
+* *Justification didactique :* Le sommet commun est M, il doit donc obligatoirement être placé au centre sous le chapeau : angle $\widehat{AMB}$ ou angle $\widehat{BMA}$.
 
 ---
 
@@ -384,9 +384,9 @@ Si l'on prolonge de 5 cm les côtés d'un angle aigu de 40° avec une règle, qu
 ### 1. CORRIGÉ DU NIVEAU 1 (AUTOMATISATION)
 
 ### Exercice 1.1
-1. Angle angle [RST] :   - Sommet : **le point S**.   - Côtés : les demi-droites **[SR) et [ST)**.
-2. Angle angle [KMP] :   - Sommet : **le point M**.   - Côtés : les demi-droites **[MK) et [MP)**.
-3. Angle angle [yOz] :   - Sommet : **le point O**.   - Côtés : les demi-droites **[Oy) et [Oz)**.
+1. Angle angle $\widehat{RST}$ :   - Sommet : **le point S**.   - Côtés : les demi-droites **[SR) et [ST)**.
+2. Angle angle $\widehat{KMP}$ :   - Sommet : **le point M**.   - Côtés : les demi-droites **[MK) et [MP)**.
+3. Angle angle $\widehat{yOz}$ :   - Sommet : **le point O**.   - Côtés : les demi-droites **[Oy) et [Oz)**.
 
 ### Exercice 1.2 : Classification des angles
 1. angle [A] = 35° : **Angle aigu** (car 0° < 35° < 90°).
@@ -406,13 +406,13 @@ Si l'on prolonge de 5 cm les côtés d'un angle aigu de 40° avec une règle, qu
 
 ### Exercice 2.1
 1., 2. et 3. Tracé précis de [Ox), puis de [Oy) à 45°, puis de [Oz) à 120° par rapport à [Ox).
-4. En mesurant l'angle angle [yOz] avec le rapporteur, on lit **75°**.
-5. **Démonstration par le calcul :**   Puisque la demi-droite [Oy) est située à l'intérieur de l'angle angle [xOz], les angles angle [xOy] et angle [yOz] sont adjacents :   angle [xOz] = angle [xOy] + angle [yOz]   120° = 45° + angle [yOz]   angle [yOz] = 120° - 45° = **75°**
+4. En mesurant l'angle angle $\widehat{yOz}$ avec le rapporteur, on lit **75°**.
+5. **Démonstration par le calcul :**   Puisque la demi-droite [Oy) est située à l'intérieur de l'angle angle $\widehat{xOz}$, les angles angle $\widehat{xOy}$ et angle $\widehat{yOz}$ sont adjacents :   angle $\widehat{xOz}$ = angle $\widehat{xOy}$ + angle $\widehat{yOz}$   120° = 45° + angle $\widehat{yOz}$   angle $\widehat{yOz}$ = 120° - 45° = **75°**
 
 ### Exercice 2.2
-1. angle [ABC] = 65° < 90° : c'est un **angle aigu**.   angle [ACB] = 45° < 90° : c'est un **angle aigu**.
-2. **Calcul de angle [BAC] :**   La somme des trois angles vaut 180° :   angle [BAC] = 180° - (65° + 45°) = 180° - 110° = **70°**
-3. Puisque 70° < 90°, l'angle angle [BAC] est également un **angle aigu**.
+1. angle $\widehat{ABC}$ = 65° < 90° : c'est un **angle aigu**.   angle $\widehat{ACB}$ = 45° < 90° : c'est un **angle aigu**.
+2. **Calcul de angle $\widehat{BAC}$ :**   La somme des trois angles vaut 180° :   angle $\widehat{BAC}$ = 180° - (65° + 45°) = 180° - 110° = **70°**
+3. Puisque 70° < 90°, l'angle angle $\widehat{BAC}$ est également un **angle aigu**.
 
 ### Exercice 2.3
 1. À 3 heures pile, les aiguilles forment un **angle droit** de **90°**.
@@ -425,24 +425,24 @@ Si l'on prolonge de 5 cm les côtés d'un angle aigu de 40° avec une règle, qu
 
 ### Étape 1 : Respect de la norme de pente
 - La norme artisanale gabonaise exige un angle aigu compris entre 30° et 45°.
-- L'angle de pente prévu par Papa Jean-Marc est angle [BAC] = 35°.
+- L'angle de pente prévu par Papa Jean-Marc est angle $\widehat{BAC}$ = 35°.
 - Or : 30° ≤slant 35° ≤slant 45°.
 - **Conclusion :** Oui, l'angle de pente respecte parfaitement la norme prescrite pour l'écoulement des eaux pluviales.
 
-### Étape 2 : Calcul de l'angle au faîte du toit angle [ABC]
+### Étape 2 : Calcul de l'angle au faîte du toit angle $\widehat{ABC}$
 Dans le triangle ABC formé par la toiture :
-Somme des angles = angle [BAC] + angle [BCA] + angle [ABC] = 180°
-35° + 35° + angle [ABC] = 180°
-70° + angle [ABC] = 180°
-angle [ABC] = 180° - 70° = **110°**
+Somme des angles = angle $\widehat{BAC}$ + angle $\widehat{BCA}$ + angle $\widehat{ABC}$ = 180°
+35° + 35° + angle $\widehat{ABC}$ = 180°
+70° + angle $\widehat{ABC}$ = 180°
+angle $\widehat{ABC}$ = 180° - 70° = **110°**
 L'angle au sommet du toit mesure exactement **110°**.
 
-### Étape 3 : Nature géométrique de l'angle angle [ABC]
-Puisque 90° < 110° < 180°, l'angle angle [ABC] est un **angle obtus**.
+### Étape 3 : Nature géométrique de l'angle angle $\widehat{ABC}$
+Puisque 90° < 110° < 180°, l'angle angle $\widehat{ABC}$ est un **angle obtus**.
 
 ### Étape 4 : Validation de la sécurité de la toiture
 - La norme de sécurité contre les tempêtes impose :   1. Que l'angle soit strictement supérieur à 90° (obtus) : 110° > 90° (Vérifié !).   2. Que l'angle ne dépasse pas 120° : 110° ≤slant 120° (Vérifié !).
-- **Conclusion générale :**   L'angle angle [ABC] = 110° respecte rigoureusement l'ensemble des critères techniques et de sécurité. Papa Jean-Marc peut valider sans réserve le plan de charpente pour la maison de Lambaréné.
+- **Conclusion générale :**   L'angle angle $\widehat{ABC}$ = 110° respecte rigoureusement l'ensemble des critères techniques et de sécurité. Papa Jean-Marc peut valider sans réserve le plan de charpente pour la maison de Lambaréné.
 
 ---
 

@@ -116,7 +116,7 @@ Dans un parallélogramme, les côtés opposés ont la **même longueur deux à d
 
 #### B. Propriété des angles opposés
 Dans un parallélogramme, les angles opposés ont la **même mesure deux à deux** :
-**angle [DAB] = angle [BCD]  et  angle [ABC] = angle [CDA]**
+**angle $\widehat{DAB}$ = angle $\widehat{BCD}$  et  angle $\widehat{ABC}$ = angle $\widehat{CDA}$**
 
 #### C. Propriété fondamentale des diagonales
 Dans un parallélogramme, **les diagonales se coupent en leur milieu commun**.  
@@ -385,7 +385,7 @@ Un parallélogramme a pour base 8 cm et pour hauteur relative 4 cm. Son aire est
 ---
 
 ### Question 6 (Angles opposés)
-Dans un parallélogramme ABCD, si l'angle [DAB] mesure 70°, alors l'angle opposé [BCD] mesure :
+Dans un parallélogramme ABCD, si l'angle $\widehat{DAB}$ mesure 70°, alors l'angle opposé [BCD] mesure :
 * A) 110°
 * B) 70°
 * C) 90°
