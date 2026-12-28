@@ -125,9 +125,9 @@ String _tokenizeAngles(String input) {
         '${m.group(1)}${_kOpenToken}angle:${_stripCircumflex(m.group(2)!)}$_kCloseToken${m.group(3)}${_kOpenToken}angle:${_stripCircumflex(m.group(4)!)}$_kCloseToken',
   );
 
-  // b) "mes ABC", "mes A'B'C'", "mes BÂC", "mes MÔM'", "angle ABC", "angle A'B'C'"
+  // b) "mes ABC", "mes(ABC)", "mes A'B'C'", "mes BÂC", "mes MÔM'", "angle ABC", "angle A'B'C'"
   s = s.replaceAllMapped(
-    RegExp(r"\b(mes\s+|l'angle\s+|angle\s+)([A-Z]\x27?[A-ZÂÊÎÔÛ]\u0302?\x27?[A-Z]\x27?)(?![A-Za-z])"),
+    RegExp(r"\b(mes\s*\(\s*|mes\s+|l'angle\s+|angle\s+)([A-Z]\x27?[A-ZÂÊÎÔÛ]\u0302?\x27?[A-Z]\x27?)(?![A-Za-z])"),
     (m) =>
         '${m.group(1)}${_kOpenToken}angle:${_stripCircumflex(m.group(2)!)}$_kCloseToken',
   );
@@ -557,36 +557,61 @@ class _MathNotationElementBuilder extends MarkdownElementBuilder {
         const TextStyle(fontSize: 15, color: Color(0xFF1F2937));
 
     final payload = element.textContent;
+    final Widget? mathWidget;
+    var alignment = PlaceholderAlignment.baseline;
+
     switch (element.tag) {
       case 'math_angle':
-        return MathAngleWidget(letters: payload, style: style);
+        mathWidget = MathAngleWidget(letters: payload, style: style);
+        break;
       case 'math_sqrt':
-        return MathSqrtWidget(radicand: payload, style: style);
+        mathWidget = MathSqrtWidget(radicand: payload, style: style);
+        break;
       case 'math_vec':
-        return MathVectorWidget(label: payload, style: style);
+        mathWidget = MathVectorWidget(label: payload, style: style);
+        break;
       case 'math_frac':
+        alignment = PlaceholderAlignment.middle;
         final parts = payload.split(_kPairSep);
         if (parts.length == 2) {
-          return MathFractionWidget(
+          mathWidget = MathFractionWidget(
             numerator: parts[0],
             denominator: parts[1],
             style: style,
           );
+        } else {
+          return Text(payload, style: style);
         }
-        return Text(payload, style: style);
+        break;
       case 'math_sub':
         final parts = payload.split(_kPairSep);
         if (parts.length == 2) {
-          return MathSubscriptWidget(
+          mathWidget = MathSubscriptWidget(
             base: parts[0],
             subscript: parts[1],
             style: style,
           );
+        } else {
+          return Text(payload, style: style);
         }
-        return Text(payload, style: style);
+        break;
       default:
         return null;
     }
+
+    // Envelopper dans Text.rich(WidgetSpan) pour que flutter_markdown_plus
+    // fusionne le widget dans le RichText du paragraphe sans retour à la ligne.
+    return Text.rich(
+      TextSpan(
+        children: [
+          WidgetSpan(
+            alignment: alignment,
+            baseline: TextBaseline.alphabetic,
+            child: mathWidget,
+          ),
+        ],
+      ),
+    );
   }
 }
 

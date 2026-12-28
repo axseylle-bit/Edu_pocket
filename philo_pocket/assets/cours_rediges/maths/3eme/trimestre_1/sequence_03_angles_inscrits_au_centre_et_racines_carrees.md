@@ -17,7 +17,7 @@
 ### 🎯 Compétences visées de la séquence
 À l'issue de cette séquence, l'élève de 3ème sera capable de :
 1. **Identifier et distinguer angle inscrit et angle au centre** interceptant le même arc de cercle.
-2. **Appliquer le théorème fondamental de l'angle au centre** : la mesure de l'angle au centre est égale au double de celle de l'angle inscrit qui intercepte le même arc (mes($\widehat{AOB}$) = 2 × mes(AMB)).
+2. **Appliquer le théorème fondamental de l'angle au centre** : la mesure de l'angle au centre est égale au double de celle de l'angle inscrit qui intercepte le même arc (mes($\widehat{AOB}$) = 2 × mes($\widehat{AMB}$)).
 3. **Appliquer la propriété des angles inscrits** : deux angles inscrits qui interceptent le même arc de cercle ont la même mesure.
 4. **Définir la racine carrée d'un nombre réel positif a** : le nombre réel positif noté $\sqrt{a}$ dont le carré vaut a (c'est-à-dire ($\sqrt{a}$)² = a).
 5. **Connaître par cœur les carrés parfaits de 0 à 15** (0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225) et extraire leurs racines carrées.
@@ -69,23 +69,23 @@ Sur une carte marine circulaire centrée en O, trois bouées d'amarrage A, B et 
 #### B. Théorèmes fondamentaux
 * **Théorème 1 (Relation angle au centre et angle inscrit) :**
   Dans un cercle, la mesure d'un angle au centre est égale au **double** de la mesure de tout angle inscrit qui intercepte le **même arc** :
-  **mes($\widehat{AOB}$) = 2 × mes(AMB)**  ou  **mes(AMB) = ($\dfrac{1}{2}$) × mes($\widehat{AOB}$)**.
+  **mes($\widehat{AOB}$) = 2 × mes($\widehat{AMB}$)**  ou  **mes($\widehat{AMB}$) = ($\dfrac{1}{2}$) × mes($\widehat{AOB}$)**.
 
 * **Théorème 2 (Angles inscrits interceptant le même arc) :**
   Deux angles inscrits dans un même cercle qui interceptent le **même arc** ont la **même mesure** :
   Si M et N sont deux points du cercle situés du même côté de la corde [AB], alors :
-  **mes(AMB) = mes(ANB)**.
+  **mes($\widehat{AMB}$) = mes($\widehat{ANB}$)**.
 
 * **Cas particulier du triangle rectangle inscrit :**
   Si l'arc intercepté est un demi-cercle (le segment [AB] est alors un diamètre du cercle), l'angle au centre $\widehat{AOB}$ est un angle plat (180°).
-  Tout angle inscrit AMB interceptant ce diamètre mesure donc 180° / 2 = 90°.
+  Tout angle inscrit $\widehat{AMB}$ interceptant ce diamètre mesure donc 180° / 2 = 90°.
   *Propriété :* Si un triangle est inscrit dans un cercle ayant pour diamètre l'un de ses côtés, alors ce triangle est rectangle.
 
 ---
 
 ### 3. Exemples d'application guidés
-* **Exemple 1 :** Soit un cercle de centre O. On donne un angle inscrit mes(AMB) = 43°. L'angle au centre associé est mes($\widehat{AOB}$) = 2 × 43° = 86°.
-* **Exemple 2 :** Dans le même cercle, si un autre angle au centre mesure mes($\widehat{COD}$) = 110°, tout angle inscrit CPD interceptant le même arc CD mesure 110° / 2 = 55°.
+* **Exemple 1 :** Soit un cercle de centre O. On donne un angle inscrit mes($\widehat{AMB}$) = 43°. L'angle au centre associé est mes($\widehat{AOB}$) = 2 × 43° = 86°.
+* **Exemple 2 :** Dans le même cercle, si un autre angle au centre mesure mes($\widehat{COD}$) = 110°, tout angle inscrit $\widehat{CPD}$ interceptant le même arc CD mesure 110° / 2 = 55°.
 
 ---
 

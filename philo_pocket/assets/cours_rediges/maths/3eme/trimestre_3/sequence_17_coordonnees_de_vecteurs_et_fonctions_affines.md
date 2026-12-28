@@ -22,7 +22,7 @@
 4. **Représenter graphiquement une fonction linéaire et une fonction affine** dans un repère orthonormé :
    - La représentation d'une fonction linéaire est une droite passant par l'origine O(0 ; 0).
    - La représentation d'une fonction affine est une droite passant par le point (0 ; b).
-5. **Manipuler les coordonnées de vecteurs** : calculer les coordonnées de la somme u + v, du produit k × u, et vérifier la colinéarité par le produit en croix nul (x y' - x' y = 0).
+5. **Manipuler les coordonnées de vecteurs** : calculer les coordonnées de la somme $\vec{u} + \vec{v}$, du produit $k \times \vec{u}$, et vérifier la colinéarité par le produit en croix nul ($x y' - x' y = 0$).
 6. **Résoudre des problèmes concrets de tarification et de facturation** au Gabon (forfaits de transport urbain en taxi-clando à Libreville, forfaits internet Mobile Money).
 
 ---
@@ -86,32 +86,32 @@ Dans un repère orthonormé (O, I, J) :
 
 ### 1. Situation-problème introductive (Contexte gabonais)
 Dans la zone portuaire d'**Owendo**, un chariot automatisé suit une trajectoire modélisée par le vecteur $\vec{u}$(3 ; 4) en 1 minute.
-Un second chariot effectue successivement le trajet u suivi du trajet v(-1 ; 2).
+Un second chariot effectue successivement le trajet $\vec{u}$ suivi du trajet $\vec{v}$(-1 ; 2).
 1. Quel est le déplacement total résultant de la combinaison des deux trajets ?
-2. Si un chariot effectue 3 fois d'affilée le trajet u, quelles sont les coordonnées du vecteur déplacement total 3 u ?
-3. Quelle est la distance parcourue en ligne droite lors du trajet u ?
+2. Si un chariot effectue 3 fois d'affilée le trajet $\vec{u}$, quelles sont les coordonnées du vecteur déplacement total $3\vec{u}$ ?
+3. Quelle est la distance parcourue en ligne droite lors du trajet $\vec{u}$ ?
 
 ---
 
 ### 2. Cours magistral : Opérations analytiques sur les vecteurs
 
 #### A. Somme de deux vecteurs
-Soient deux vecteurs **u(x ; y)** et **v(x' ; y')** dans un repère orthonormé.
-Le vecteur somme **(u + v)** a pour coordonnées :
-**(u + v)(x + x' ; y + y')**.
-*Exemple :* u(3 ; 4) et v(-1 ; 2) => (u + v)(3 + (-1) ; 4 + 2) = **(u + v)(2 ; 6)**.
+Soient deux vecteurs **$\vec{u}$(x ; y)** et **$\vec{v}$(x' ; y')** dans un repère orthonormé.
+Le vecteur somme **($\vec{u} + \vec{v}$)** a pour coordonnées :
+**($\vec{u} + \vec{v}$)(x + x' ; y + y')**.
+*Exemple :* $\vec{u}$(3 ; 4) et $\vec{v}$(-1 ; 2) => ($\vec{u} + \vec{v}$)(3 + (-1) ; 4 + 2) = **($\vec{u} + \vec{v}$)(2 ; 6)**.
 
 #### B. Multiplication d'un vecteur par un nombre réel k
 Pour tout nombre réel k et tout vecteur $\vec{u}$(x ; y) :
-Le vecteur **(k × u)** a pour coordonnées :
-**(k × u)(k × x ; k × y)**.
-*Exemple :* Si u(3 ; 4) et k = 3, alors **(3 u)(9 ; 12)**.  
-Si k = -2, alors **(-2 u)(-6 ; -8)**.
+Le vecteur **(k × $\vec{u}$)** a pour coordonnées :
+**(k × $\vec{u}$)(k × x ; k × y)**.
+*Exemple :* Si $\vec{u}$(3 ; 4) et k = 3, alors **(3 $\vec{u}$)(9 ; 12)**.  
+Si k = -2, alors **(-2 $\vec{u}$)(-6 ; -8)**.
 
 #### C. Norme (longueur) d'un vecteur
-La norme d'un vecteur $\vec{u}$(x ; y), notée ||u||, correspond à la distance parcourue :
-**||u|| = $\sqrt{x^{2} + y^{2}}$**.
-*Exemple :* ||u|| = $\sqrt{3^{2} + 4^{2}}$ = $\sqrt{9 + 16}$ = $\sqrt{25}$ = **5 unités**.
+La norme d'un vecteur $\vec{u}$(x ; y), notée ||$\vec{u}$||, correspond à la distance parcourue :
+**||$\vec{u}$|| = $\sqrt{x^{2} + y^{2}}$**.
+*Exemple :* ||$\vec{u}$|| = $\sqrt{3^{2} + 4^{2}}$ = $\sqrt{9 + 16}$ = $\sqrt{25}$ = **5 unités**.
 
 ---
 
@@ -129,9 +129,9 @@ La norme d'un vecteur $\vec{u}$(x ; y), notée ||u||, correspond à la distance 
    c. Déterminer l'antécédent de -12 par f.
    d. Déterminer l'antécédent de 16 par g.
 2. Dans un repère (O, I, J), on donne les vecteurs $\vec{u}$(2 ; -5) et $\vec{v}$(-4 ; 3).
-   a. Calculer les coordonnées du vecteur $\vec{w}$ = u + v.
-   b. Calculer les coordonnées du vecteur t = 3 u - 2 v.
-   c. Calculer la norme ||u||.
+   a. Calculer les coordonnées du vecteur $\vec{w}$ = $\vec{u}$ + $\vec{v}$.
+   b. Calculer les coordonnées du vecteur $\vec{t}$ = 3 $\vec{u}$ - 2 $\vec{v}$.
+   c. Calculer la norme ||$\vec{u}$||.
 
 ### Niveau 2 : Tracés graphiques et équations
 1. Dans un repère orthonormé (unité : 1 cm sur chaque axe) :
@@ -141,7 +141,7 @@ La norme d'un vecteur $\vec{u}$(x ; y), notée ||u||, correspond à la distance 
    d. Retrouver les coordonnées de K par le calcul en résolvant f(x) = g(x).
 2. On donne A(-2 ; 1), B(4 ; 3) et C(1 ; -2).
    a. Déterminer les coordonnées des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
-   b. Calculer les coordonnées du point D tel que ABCD soit un parallélogramme (c'est-à-dire AB = DC).
+   b. Calculer les coordonnées du point D tel que ABCD soit un parallélogramme (c'est-à-dire $\overrightarrow{AB}$ = $\overrightarrow{DC}$).
 
 ### Niveau 3 : Problème d'optimisation d'un abonnement de téléphonie
 Une compagnie de télécommunications à **Libreville** propose deux formules d'appels :
@@ -166,9 +166,9 @@ Soit x le nombre de minutes de communication dans le mois.
    c. f(x) = -12 => -4x = -12 => x = -12 / (-4) = **3**.  
    d. g(x) = 16 => 3x - 5 = 16 => 3x = 21 => x = **7**.
 2. 
-   a. w = (2 + (-4) ; -5 + 3) = **w(-2 ; -2)**.  
-   b. 3 u(6 ; -15) et -2 v(8 ; -6) => t(6 + 8 ; -15 - 6) = **t(14 ; -21)**.  
-   c. ||u|| = $\sqrt{2^{2} + (-5)^{2}}$ = $\sqrt{4 + 25}$ = **$\sqrt{29}$ unités**.
+   a. $\vec{w}$ = (2 + (-4) ; -5 + 3) = **$\vec{w}$(-2 ; -2)**.  
+   b. 3 $\vec{u}$(6 ; -15) et -2 $\vec{v}$(8 ; -6) => $\vec{t}$(6 + 8 ; -15 - 6) = **$\vec{t}$(14 ; -21)**.  
+   c. ||$\vec{u}$|| = $\sqrt{2^{2} + (-5)^{2}}$ = $\sqrt{4 + 25}$ = **$\sqrt{29}$ unités**.
 
 ### Niveau 2
 1. 
@@ -178,8 +178,8 @@ Soit x le nombre de minutes de communication dans le mois.
    d. Calcul : 2x = -x + 3 => 3x = 3 => x = 1.  
       Puis y = 2(1) = 2. On retrouve bien K(1 ; 2).
 2. 
-   a. AB(4 - (-2) ; 3 - 1) = **AB(6 ; 2)**. AC(1 - (-2) ; -2 - 1) = **AC(3 ; -3)**.  
-   b. ABCD est un parallélogramme équivaut à AB = DC.  
+   a. $\overrightarrow{AB}$(4 - (-2) ; 3 - 1) = **$\overrightarrow{AB}$(6 ; 2)**. $\overrightarrow{AC}$(1 - (-2) ; -2 - 1) = **$\overrightarrow{AC}$(3 ; -3)**.  
+   b. ABCD est un parallélogramme équivaut à $\overrightarrow{AB}$ = $\overrightarrow{DC}$.  
       Soit D($x_D$ ; $y_D$). Le vecteur $\overrightarrow{DC}$ a pour coordonnées ($x_C$ - $x_D$ ; $y_C$ - $y_D$) = (1 - $x_D$ ; -2 - $y_D$).  
       1 - $x_D$ = 6 => $x_D$ = 1 - 6 = -5.  
       -2 - $y_D$ = 2 => $y_D$ = -2 - 2 = -4.  
@@ -238,13 +238,13 @@ D. La pente
 *Réponse correcte :* B  
 *Explication :* Dans f(x) = ax + b, b est l'ordonnée à l'origine (point d'intersection avec l'axe vertical).
 
-**Question 5 :** Si u(2 ; 3) et v(4 ; -1), quelles sont les coordonnées de u + v ?  
+**Question 5 :** Si $\vec{u}$(2 ; 3) et $\vec{v}$(4 ; -1), quelles sont les coordonnées de $\vec{u}$ + $\vec{v}$ ?  
 A. (6 ; 2)  
 B. (8 ; -3)  
 C. (2 ; 4)  
 D. (6 ; -2)  
 *Réponse correcte :* A  
-*Explication :* (u + v) = (2 + 4 ; 3 + (-1)) = (6 ; 2).
+*Explication :* ($\vec{u}$ + $\vec{v}$) = (2 + 4 ; 3 + (-1)) = (6 ; 2).
 
 **Question 6 :** Quelle est la norme du vecteur $\vec{u}$(6 ; 8) ?  
 A. 14  
@@ -252,7 +252,7 @@ B. 10
 C. 48  
 D. $\sqrt{28}$  
 *Réponse correcte :* B  
-*Explication :* ||u|| = $\sqrt{6^{2} + 8^{2}}$ = $\sqrt{36 + 64}$ = $\sqrt{100}$ = 10.
+*Explication :* ||$\vec{u}$|| = $\sqrt{6^{2} + 8^{2}}$ = $\sqrt{36 + 64}$ = $\sqrt{100}$ = 10.
 
 **Question 7 :** Quelle fonction modélise une situation de proportionnalité ?  
 A. f(x) = 3x + 2  
