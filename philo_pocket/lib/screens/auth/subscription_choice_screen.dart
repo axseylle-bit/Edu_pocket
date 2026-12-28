@@ -829,9 +829,9 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
         'Académie EVA : Statut Maître Technique & Badges d\'Excellence d\'atelier',
       ];
     } else if (widget.targetDiscipline == 'science') {
-      tier1Name = 'Thalès & Pythagore';
-      tier2Name = 'Archimède';
-      tier3Name = 'Isaac Newton';
+      tier1Name = 'Pythagore';
+      tier2Name = 'Darwin';
+      tier3Name = 'Newton';
       tier1Price = 'Gratuit';
       tier2Price =
           '${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)}/mois (Essentiel)';
@@ -1341,7 +1341,7 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
                         isTechnique
                             ? 'Filières Techniques & Professionnelles (LTNOB, Léconi, Bikélé, CET dès la 4e) : Paliers Héron (Gratuit), Léonard de Vinci (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)}/mois) et Gustave Eiffel (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techConfortPriceFcfa)}/mois). Minimum légal de ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.techEssentielPriceFcfa)} respecté pour les paliers payants.'
                             : (normalizedDiscipline == 'science'
-                                ? 'Pôle Sciences (Maths, Physique-Chimie & SVT) : choisis une formule pour ouvrir directement l’espace scientifique et vérifier son contenu (Thalès & Pythagore gratuit, Archimède ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}, Isaac Newton ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}).'
+                                ? 'Pôle Sciences 1er cycle (SVT, Maths & Physique-Chimie — pack indissociable de 3) : Pythagore (Gratuit), Darwin (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}), Newton (${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}).'
                                 : 'Philo Pocket est le vaisseau amiral 100% indépendant : la Philosophie ne se mélange à aucune autre matière et fonctionne en solo avec ses 3 paliers d\'excellence (Socrate gratuit, Platon ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.platonPriceFcfa)}, Aristote ${MobileMoneyPaymentConfig.formatFcfaShort(cfg.aristotePriceFcfa)}). Retrouvez les autres matières réunies par pôles dans l\'onglet Packages ci-contre.'),
                         style: const TextStyle(
                             fontSize: 11.5,
@@ -1471,9 +1471,9 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               // Palier Essentiel Sciences (2 500 FCFA / mois)
               _buildSubscriptionCard(
                 context,
-                title: 'Pôle Sciences · Palier Essentiel (Galilée & Newton)',
+                title: 'Pôle Sciences · Palier Essentiel (Darwin)',
                 subtitle:
-                    'Socle scientifique renforcé sur les 3 matières du pôle',
+                    'Pack Collège indissociable : SVT, Maths & Physique-Chimie',
                 price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)} / mois',
                 billingPeriod:
                     'Maths + Physique-Chimie + SVT réunies (${MobileMoneyPaymentConfig.formatFcfa(cfg.platonPriceFcfa)} / mois)',
@@ -1496,9 +1496,9 @@ class _SubscriptionChoiceScreenState extends State<SubscriptionChoiceScreen> {
               // Palier Confort Sciences (5 000 FCFA / mois)
               _buildSubscriptionCard(
                 context,
-                title: 'Pôle Sciences · Palier Confort (Albert Einstein)',
+                title: 'Pôle Sciences · Palier Confort (Newton)',
                 subtitle:
-                    'Préparation d\'excellence intégrale au Baccalauréat C & D',
+                    'Pack Collège d\'excellence : SVT, Maths & Physique-Chimie',
                 price: '${MobileMoneyPaymentConfig.formatFcfa(cfg.aristotePriceFcfa)} / mois',
                 billingPeriod:
                     'Toutes les matières scientifiques en formule d\'excellence',

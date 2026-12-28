@@ -61,6 +61,7 @@ enum SubscriptionTier {
         v.contains('aristote') ||
         v.contains('eiffel') ||
         v.contains('einstein') ||
+        v.contains('newton') ||
         v.contains('expert') ||
         v.contains('filiere');
     if (isExplicitConfort) {
@@ -69,6 +70,7 @@ enum SubscriptionTier {
 
     final isExplicitEssentiel = v.contains('essentiel') ||
         v.contains('platon') ||
+        v.contains('darwin') ||
         v.contains('archimede') ||
         v.contains('galilee') ||
         v.contains('vinci') ||
@@ -161,6 +163,8 @@ enum SubscriptionPole {
       return SubscriptionPole.technique;
     }
     if (v.contains('sciences') ||
+        v.contains('pythagore') ||
+        v.contains('darwin') ||
         v.contains('archimede') ||
         v.contains('galilee') ||
         v.contains('einstein') ||
