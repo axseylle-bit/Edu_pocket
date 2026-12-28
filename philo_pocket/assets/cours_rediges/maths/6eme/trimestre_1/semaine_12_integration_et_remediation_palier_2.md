@@ -86,8 +86,8 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 ### Résolution de la Tâche 1 : Forage et Médiatrice
 1. Pour que le forage F soit à égale distance des hangars A et B (FA = FB), le point F doit obligatoirement être situé sur la **médiatrice du segment [AB]**.   *(Propriété : Tout point équidistant des extrémités d'un segment appartient à sa médiatrice).*
-2. Échelle : 1 cm \leftrightarrow 4 m.   Distance réelle AB = 24 m. Longueur sur le dessin : 24 ÷ 4 = **6 cm**.   Tracé du segment $[AB]$ = 6 cm et construction soignée de sa médiatrice (d) au compas.
-3. Le forage F doit également se trouver sur le chemin (L). L'emplacement exact du forage est donc le **point d'intersection de la médiatrice (d) et de la droite (L)** : F = (d) \cap (L).
+2. Échelle : 1 cm $\leftrightarrow$ 4 m.   Distance réelle AB = 24 m. Longueur sur le dessin : 24 ÷ 4 = **6 cm**.   Tracé du segment $[AB]$ = 6 cm et construction soignée de sa médiatrice (d) au compas.
+3. Le forage F doit également se trouver sur le chemin (L). L'emplacement exact du forage est donc le **point d'intersection de la médiatrice (d) et de la droite (L)** : F = (d) $\cap$ (L).
 
 ---
 
@@ -123,7 +123,7 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 | Critères d'évaluation (Norme IPN Gabon) | Indicateurs observables de réussite | Barème |
 | :--- | :--- | :---: |
-| **Critère 1 : Pertinence de la production (C1)** | - Traduction géométrique correcte des consignes (équidistance \rightarrow médiatrice, clôture \rightarrow périmètre, toit \rightarrow somme des angles).<br>- Utilisation adéquate des critères de divisibilité et des opérations de commerce. | **2,0 pts** |
+| **Critère 1 : Pertinence de la production (C1)** | - Traduction géométrique correcte des consignes (équidistance $\rightarrow$ médiatrice, clôture $\rightarrow$ périmètre, toit $\rightarrow$ somme des angles).<br>- Utilisation adéquate des critères de divisibilité et des opérations de commerce. | **2,0 pts** |
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Formule du périmètre P = 2π R appliquée avec π = 3,14.<br>- Calcul rigoureux de l'angle inconnu : 180° - 64° = 116°.<br>- Divisions et multiplications décimales posées sans faute d'alignement ou de retenue. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Tous les résultats numériques sont exacts (94,2 m ; $174\,270$ F ; 116° ; composition des lots ; $611\,500$ F).<br>- Conclusion argumentée et logique à chaque étape. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable des unités de mesure (m, ^°, kg, FCFA).<br>- Propreté des tracés au compas et rigueur de la mise en page. | **1,0 pt** |
@@ -137,13 +137,13 @@ Monsieur et Madame Obame exploitent une parcelle agricole et maraîchère dans l
 
 ### 🛠️ ATELIER DE REMÉDIATION 1 : CRITÈRE DU 3 ET DU 9 VERSUS DERNIER CHIFFRE
 * **Diagnostic de l'erreur :** L'élève croit que 23 est divisible par 3 parce qu'il se termine par 3, ou croit que 111 n'est pas divisible par 3 parce qu'il se termine par 1.
-* **Remède Didactique :**   - Rappeler la frontière :   - Pour 2, 5, 10 : on regarde UNIQUEMENT le **dernier chiffre**.   - Pour 3 et 9 : on calcule OBLIGATOIREMENT la **somme de tous les chiffres**.   - Exercice flash : 123 \rightarrow 1+2+3 = 6 (oui par 3 !). 43 \rightarrow 4+3 = 7 (non !).
+* **Remède Didactique :**   - Rappeler la frontière :   - Pour 2, 5, 10 : on regarde UNIQUEMENT le **dernier chiffre**.   - Pour 3 et 9 : on calcule OBLIGATOIREMENT la **somme de tous les chiffres**.   - Exercice flash : 123 $\rightarrow$ 1+2+3 = 6 (oui par 3 !). 43 $\rightarrow$ 4+3 = 7 (non !).
 
 ---
 
 ### 🛠️ ATELIER DE REMÉDIATION 2 : LA LECTURE DU RAPPORTEUR SANS CONFUSION D'ÉCHELLE
 * **Diagnostic de l'erreur :** L'élève mesure un angle visiblement aigu et lit 135° au lieu de 45°.
-* **Remède Didactique :**   - La méthode de l'estimation visuelle : Avant même de regarder les chiffres du rapporteur, l'élève trace mentalement l'équerre (90°).   - Si l'angle est plus petit \rightarrow la mesure DOIT être < 90°.   - Si l'angle est plus grand \rightarrow la mesure DOIT être > 90°.   - Cela élimine instantanément 100\% des erreurs de graduation inversée !
+* **Remède Didactique :**   - La méthode de l'estimation visuelle : Avant même de regarder les chiffres du rapporteur, l'élève trace mentalement l'équerre (90°).   - Si l'angle est plus petit $\rightarrow$ la mesure DOIT être < 90°.   - Si l'angle est plus grand $\rightarrow$ la mesure DOIT être > 90°.   - Cela élimine instantanément 100 % des erreurs de graduation inversée !
 
 ---
 

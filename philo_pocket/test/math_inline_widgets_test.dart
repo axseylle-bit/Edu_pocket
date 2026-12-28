@@ -19,6 +19,12 @@ void main() {
       expect(result, contains('⟦angle:AOB⟧'));
       expect(result, contains('⟦angle:AMB⟧'));
     });
+
+    test('ne coupe pas les decimaux 4,2 / 7 ou notes 11,93 / 20 en fractions', () {
+      expect(prepareRichMathMarkdown('4,2 / 7'), '4,2 / 7');
+      expect(prepareRichMathMarkdown('11,93 / 20'), '11,93 / 20');
+      expect(prepareRichMathMarkdown('7,0 / 7'), '7,0 / 7');
+    });
   });
 
   group('MarkdownBody + buildMathMarkdownBuilders', () {
