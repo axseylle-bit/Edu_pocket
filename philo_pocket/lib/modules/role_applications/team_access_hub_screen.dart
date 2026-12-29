@@ -89,6 +89,20 @@ class TeamAccessHubScreen extends StatelessWidget {
                       'Pilote tout son pôle (et sa discipline dans les autres pôles). DPF Principal : matricule obligatoire (noyau dur) · DPF Adjoint : sans matricule.',
                 ),
                 const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  key: const Key('team_hub_organigramme_button'),
+                  onPressed: () => context.push('/organigramme'),
+                  icon: const Icon(Icons.account_tree_rounded, size: 18),
+                  label: const Text('Voir l\'organigramme d\'EduPocket'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF001B2A),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(

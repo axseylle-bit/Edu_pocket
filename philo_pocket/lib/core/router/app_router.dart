@@ -17,6 +17,7 @@ import '../../modules/contributors/contributors_home_screen.dart'
     deferred as contributors_lib;
 import '../../modules/role_applications/pending_approval_screen.dart';
 import '../../modules/role_applications/role_application_form_screen.dart';
+import '../../modules/role_applications/organigramme_screen.dart';
 import '../../modules/role_applications/team_access_hub_screen.dart';
 import '../../modules/ip_training/ip_training_entry.dart'
     deferred as ip_training_lib;
@@ -91,6 +92,7 @@ const Set<String> _publicRoutes = {
   '/auth',
   '/formation-ip',
   '/equipe-pedagogique',
+  '/organigramme',
 };
 
 const Set<String> _teacherOnlyRoutes = {
@@ -512,6 +514,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/equipe-pedagogique',
       builder: (context, state) => const TeamAccessHubScreen(),
+    ),
+    GoRoute(
+      path: '/organigramme',
+      builder: (context, state) => const OrganigrammeScreen(),
     ),
     GoRoute(
       path: '/demande-habilitation',
