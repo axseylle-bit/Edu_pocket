@@ -8,9 +8,15 @@
 
 ---
 
-## I. FICHE PÉDAGOGIQUE OFFICIELLE (Format APC / IPN Gabon)
+## I. FICHE PÉDAGOGIQUE OFFICIELLE (Format PPO / IPN Gabon — Lycée)
 
-| MOMENTS DIDACTIQUES | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
+**Objectifs spécifiques :**
+- Définir un référentiel et une trajectoire, et illustrer la relativité du mouvement.
+- Calculer une vitesse moyenne ($v_m = \dfrac{d}{\Delta t}$) et convertir entre $\text{m/s}$ et $\text{km/h}$.
+- Calculer la valeur d'une vitesse instantanée à partir d'un enregistrement chronophotographique ($v_i = \dfrac{M_{i-1}M_{i+1}}{2\tau}$).
+- Représenter un vecteur vitesse $\vec{v}_i$ à une échelle donnée et identifier la nature d'un mouvement.
+
+| ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
 | **1. Mobilisation des prérequis** *(15 min)* | • Rappelle la relativité du mouvement et la notion de trajectoire vues au collège.<br>• Pose la question : *« Un train du Transgabonais roule entre Owendo et Ndjolé. Sa vitesse affichée par le compteur est-elle toujours égale à sa vitesse moyenne sur tout le trajet ? »* | • Distingue un référentiel terrestre d'un référentiel lié au train.<br>• Constate que le train accélère, roule à vitesse constante puis freine. | **Introduction : Vitesse moyenne et vitesse instantanée**<br>• Le mouvement d'un corps dépend du **référentiel** choisi.<br>• Une vitesse instantanée mesure l'allure à un instant précis, contrairement à la vitesse moyenne calculée sur tout le trajet. |
 | **2. Recherche & Découverte** *(50 min)* | • **Activité 1 (Enregistrement chronophotographique) :** Présente les positions successives $M_0, M_1, M_2, M_3, M_4$ d'un mobile relevées toutes les $\tau = 0{,}1\,\text{s}$.<br>• **Activité 2 (Calcul de vitesse moyenne et instantanée) :** Fait calculer $v_m = \dfrac{d}{\Delta t}$, puis encadrer la vitesse instantanée en $M_i$ par $v_i = \dfrac{M_{i-1}M_{i+1}}{2\tau}$.<br>• **Activité 3 (Vecteur vitesse) :** Introduit les 4 caractéristiques du vecteur vitesse $\vec{v}_i$ : origine $M_i$, direction tangente à la trajectoire, sens du mouvement, valeur $v_i$ en $\text{m/s}$ (avec conversion $1\,\text{m/s} = 3{,}6\,\text{km/h}$). | • Mesurent les distances $M_{i-1}M_{i+1}$ à la règle graduée et tiennent compte de l'échelle.<br>• Calculent $v_i$ et comparent les valeurs successives pour identifier un mouvement uniforme, accéléré ou ralenti.<br>• Tracent les vecteurs vitesses $\vec{v}_i$ à l'échelle donnée. | **Formules essentielles :**<br>• Vitesse moyenne : $v_m = \dfrac{d}{\Delta t}$.<br>• Vitesse instantanée en $M_i$ : $v_i = \dfrac{M_{i-1}M_{i+1}}{2\tau}$.<br>• Conversion : $v\,(\text{km/h}) = 3{,}6 \times v\,(\text{m/s})$. |
@@ -133,24 +139,26 @@ $M_0M_1 = 10\,\text{m}$ ; $M_1M_2 = 25\,\text{m}$ ; $M_2M_3 = 40\,\text{m}$ ; $M
 
 ## IV. SITUATION D'ÉVALUATION SOMMATIVE & QCM — [Palier Confort]
 
-### Situation-problème (Contexte gabonais — Barème sur 20 points)
+### Problème de synthèse (Contexte gabonais — Barème analytique sur 20 points)
 Sur la lagune de **Port-Gentil**, une vedette de secours effectue une approche rectiligne vers un embarcadère. Un drone filme son mouvement et relève les positions successives de la proue toutes les $\tau = 2{,}0\,\text{s}$ :
 - $M_0M_1 = 24\,\text{m}$ ; $M_1M_2 = 20\,\text{m}$ ; $M_2M_3 = 16\,\text{m}$ ; $M_3M_4 = 12\,\text{m}$.
 
-**Consignes :**
-1. Préciser le référentiel adapté à cette étude.
-2. Calculer les vitesses instantanées $v_1$, $v_2$ et $v_3$ en $\text{m/s}$ puis en $\text{km/h}$.
-3. Caractériser la nature du mouvement de la vedette lors de cette phase d'approche.
-4. Représenter sur un schéma à l'échelle ($1\,\text{cm}$ pour $2\,\text{m/s}$) les vecteurs vitesses $\vec{v}_1$ et $\vec{v}_3$.
-5. Calculer la distance totale parcourue entre $t_0$ et $t_4$ ainsi que la vitesse moyenne de la vedette.
+**Questions :**
+1. Préciser le référentiel adapté à cette étude. *(2 pts)*
+2. Calculer les vitesses instantanées $v_1$, $v_2$ et $v_3$ en $\text{m/s}$ puis en $\text{km/h}$. *(6 pts)*
+3. Caractériser la nature du mouvement de la vedette lors de cette phase d'approche en justifiant. *(3 pts)*
+4. Représenter sur un schéma à l'échelle ($1\,\text{cm}$ pour $2\,\text{m/s}$) les vecteurs vitesses $\vec{v}_1$ et $\vec{v}_3$. *(5 pts)*
+5. Calculer la distance totale parcourue entre $t_0$ et $t_4$ ainsi que la vitesse moyenne de la vedette. *(4 pts)*
 
-#### Grille critériée officielle IPN (20 points)
-| Critère | Indicateurs attendus | Barème |
+#### Barème analytique et éléments de corrigé (20 points)
+| Question | Éléments de réponse attendus | Points |
 | :--- | :--- | :---: |
-| **C1 : Pertinence** | Choix du référentiel terrestre, formules $v_i = \dfrac{M_{i-1}M_{i+1}}{2\tau}$ et $v_m = \dfrac{d}{\Delta t}$ | **6 pts** |
-| **C2 : Utilisation correcte des outils** | Calculs exacts ($v_1 = 11\,\text{m/s}$, $v_2 = 9\,\text{m/s}$, $v_3 = 7\,\text{m/s}$), conversions ($\times 3{,}6$), tracés à l'échelle ($5{,}5\,\text{cm}$ et $3{,}5\,\text{cm}$) | **7 pts** |
-| **C3 : Cohérence** | Conclusion logique : mouvement **rectiligne ralenti (décéléré)**, vitesse moyenne cohérente ($v_m = \dfrac{72}{8} = 9\,\text{m/s}$) | **5 pts** |
-| **C4 : Perfectionnement** | Schéma soigné, vecteurs fléchés et nommés, unités exactes | **2 pts** |
+| **Q1** | Référentiel terrestre (lié au sol / embarcadère) | **2 pts** |
+| **Q2** | $v_1 = \dfrac{24+20}{4} = 11\,\text{m/s}$ ($39{,}6\,\text{km/h}$) ; $v_2 = \dfrac{20+16}{4} = 9\,\text{m/s}$ ($32{,}4\,\text{km/h}$) ; $v_3 = \dfrac{16+12}{4} = 7\,\text{m/s}$ ($25{,}2\,\text{km/h}$) | **6 pts** |
+| **Q3** | Trajectoire rectiligne et valeur de la vitesse décroissante ⇒ mouvement **rectiligne ralenti (décéléré)** | **3 pts** |
+| **Q4** | Flèches tangentes à la droite, dans le sens du mouvement, origines $M_1$ et $M_3$, longueurs **$5{,}5\,\text{cm}$** et **$3{,}5\,\text{cm}$** | **5 pts** |
+| **Q5** | Distance $d = 24 + 20 + 16 + 12 = 72\,\text{m}$ ; durée $\Delta t = 4 \times 2{,}0 = 8{,}0\,\text{s}$ ; $v_m = \dfrac{72}{8} = 9\,\text{m/s}$ | **4 pts** |
+| **TOTAL** | **Note sur 20 (unités exactes et rédaction soignée exigées)** | **20 pts** |
 
 ---
 

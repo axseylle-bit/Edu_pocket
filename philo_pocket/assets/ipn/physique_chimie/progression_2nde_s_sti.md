@@ -38,4 +38,4 @@
 - **Optique :**
   - Réflexion et réfraction de la lumière
   - Dispersion et diffraction de la lumière
-- **Bilan annuel :** Révisions, situations d'intégration et remédiation en vue des compositions finales
+- **Bilan annuel :** Révisions, problèmes de synthèse et remédiation en vue des compositions finales
