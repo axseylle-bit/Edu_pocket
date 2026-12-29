@@ -21,6 +21,7 @@ class AdminLayout extends StatelessWidget {
     {'icon': Icons.groups_rounded, 'label': 'Contributeurs & DPF', 'route': '/contributors'},
     {'icon': Icons.workspace_premium_rounded, 'label': 'Formation Continue (IP)', 'route': '/ip-training'},
     {'icon': Icons.menu_book_rounded, 'label': 'Cours & Modération', 'route': '/cours'},
+    {'icon': Icons.fact_check_rounded, 'label': 'Rapports Supervision IA', 'route': '/supervision-reports'},
     {'icon': Icons.folder_copy_rounded, 'label': 'Documents pédagogiques', 'route': '/documents'},
     {'icon': Icons.people_alt_rounded, 'label': 'Utilisateurs & Formules', 'route': '/users'},
     {'icon': Icons.assignment_turned_in_rounded, 'label': 'Bac Blanc', 'route': '/bac-blanc'},

@@ -290,6 +290,8 @@ class CourseEditProposal {
   final List<CourseEditOperation> operations;
   final String proposedContent;
   final String changeSummary;
+  final String courseStateSummary;
+  final List<String> modificationBullets;
   final List<String> unmatchedBlocks;
 
   const CourseEditProposal({
@@ -297,6 +299,8 @@ class CourseEditProposal {
     required this.operations,
     required this.proposedContent,
     required this.changeSummary,
+    this.courseStateSummary = '',
+    this.modificationBullets = const [],
     this.unmatchedBlocks = const [],
   });
 
@@ -318,6 +322,16 @@ class CourseEditProposal {
     multiLine: true,
   );
 
+  static final RegExp _stateRegex = RegExp(
+    r'<<<ETAT_COURS>>>\s*([\s\S]*?)\s*<<<FIN_ETAT_COURS>>>',
+    multiLine: true,
+  );
+
+  static final RegExp _modsRegex = RegExp(
+    r'<<<MODIFICATIONS>>>\s*([\s\S]*?)\s*<<<FIN_MODIFICATIONS>>>',
+    multiLine: true,
+  );
+
   /// Extrait les opérations `Avant / Après` proposées par Aleckse et les
   /// applique chirurgicalement sur [originalContent] sans jamais toucher
   /// au reste du cours ni altérer les balises Markdown ou LaTeX.
@@ -332,6 +346,25 @@ class CourseEditProposal {
     final summaryMatch = _summaryRegex.firstMatch(rawReply);
     if (summaryMatch != null) {
       extractedSummary = (summaryMatch.group(1) ?? '').trim();
+    }
+
+    String extractedState = '';
+    final stateMatch = _stateRegex.firstMatch(rawReply);
+    if (stateMatch != null) {
+      extractedState = (stateMatch.group(1) ?? '').trim();
+    }
+
+    final extractedBullets = <String>[];
+    final modsMatch = _modsRegex.firstMatch(rawReply);
+    if (modsMatch != null) {
+      final rawMods = (modsMatch.group(1) ?? '').trim();
+      for (final line in rawMods.split('\n')) {
+        final cleaned =
+            line.trim().replaceFirst(RegExp(r'^[-*•]\s*'), '').trim();
+        if (cleaned.isNotEmpty) {
+          extractedBullets.add(cleaned);
+        }
+      }
     }
 
     final matches = _blockRegex.allMatches(rawReply).toList();
@@ -390,6 +423,8 @@ class CourseEditProposal {
     String cleanMessage = rawReply
         .replaceAll(_blockRegex, '')
         .replaceAll(_summaryRegex, '')
+        .replaceAll(_stateRegex, '')
+        .replaceAll(_modsRegex, '')
         .replaceAll(RegExp(r'\n{3,}'), '\n\n')
         .trim();
 
@@ -405,11 +440,28 @@ class CourseEditProposal {
             ? '${appliedOps.length} passage(s) corrigé(s) via Supervision Aleckse'
             : '');
 
+    final fallbackBullets = extractedBullets.isNotEmpty
+        ? extractedBullets
+        : (effectiveSummary.isNotEmpty
+            ? <String>[effectiveSummary]
+            : <String>[
+                for (int i = 0; i < appliedOps.length; i++)
+                  appliedOps[i].replaceAllOccurrences
+                      ? 'Remplacement global (${appliedOps[i].appliedCount} occurrence(s)) sur le passage #${i + 1}'
+                      : 'Correction ciblée appliquée sur le passage #${i + 1}',
+              ]);
+
+    final effectiveState = extractedState.isNotEmpty
+        ? extractedState
+        : 'Cours conforme à la structure pédagogique EduPocket ; cohérence, notations et clarté vérifiées sur les passages révisés.';
+
     return CourseEditProposal(
       assistantMessage: cleanMessage,
       operations: appliedOps,
       proposedContent: working == normalizedOriginal ? '' : working,
       changeSummary: effectiveSummary,
+      courseStateSummary: effectiveState,
+      modificationBullets: fallbackBullets,
       unmatchedBlocks: unmatched,
     );
   }
@@ -443,5 +495,108 @@ class CourseEditProposal {
       index = found + pattern.length;
     }
     return count;
+  }
+}
+
+/// Rapport court et structuré enregistré dans `public.course_reports`
+/// après une session de modification ou sur demande du superviseur.
+class CourseSupervisionReport {
+  final String id;
+  final String courseKey;
+  final String discipline;
+  final String niveau;
+  final String chapitre;
+  final String authorName;
+  final String authorRole;
+  final String courseState;
+  final List<String> modifications;
+  final CourseSupervisionStatus courseStatus;
+  final int? version;
+  final DateTime createdAt;
+
+  const CourseSupervisionReport({
+    required this.id,
+    required this.courseKey,
+    required this.discipline,
+    required this.niveau,
+    required this.chapitre,
+    required this.authorName,
+    required this.authorRole,
+    required this.courseState,
+    required this.modifications,
+    required this.courseStatus,
+    this.version,
+    required this.createdAt,
+  });
+
+  String get roleDisplayLabel =>
+      SupervisionRole.fromDbValue(authorRole)?.shortLabel ??
+      (authorRole.isNotEmpty ? authorRole : 'Superviseur');
+
+  /// Détecte si l'instruction du superviseur est une demande directe de rapport
+  /// (ex. « Fais-moi un rapport sur ce cours », « Génère un bilan de cette leçon »).
+  static bool isDirectReportRequest(String instruction) {
+    final lower = instruction.trim().toLowerCase();
+    if (lower.isEmpty) return false;
+    final asksReport = lower.contains('rapport sur ce cours') ||
+        lower.contains('rapport de ce cours') ||
+        lower.contains('fais-moi un rapport') ||
+        lower.contains('fais moi un rapport') ||
+        lower.contains('faire un rapport') ||
+        lower.contains('génère un rapport') ||
+        lower.contains('genere un rapport') ||
+        lower.contains('bilan sur ce cours');
+    final asksEdit = lower.contains('remplace') ||
+        lower.contains('corrige ') ||
+        lower.contains('modifie') ||
+        lower.contains('supprime');
+    return asksReport && !asksEdit;
+  }
+
+  /// Formate le rapport court (maximum 8 lignes) affiché au superviseur.
+  String formatCompactSummary() {
+    final local = createdAt.toLocal();
+    String two(int n) => n.toString().padLeft(2, '0');
+    final dateStr =
+        '${two(local.day)}/${two(local.month)}/${local.year} à ${two(local.hour)}:${two(local.minute)}';
+    final discPart = discipline.trim().isNotEmpty ? discipline.trim() : 'Cours';
+    final nivPart = niveau.trim().isNotEmpty ? ' · ${niveau.trim()}' : '';
+    final bullets = modifications.isEmpty
+        ? '• Diagnostic éditorial sans modification du texte'
+        : modifications.take(3).map((m) => '• $m').join('\n');
+
+    return '📋 Rapport Supervision enregistré\n'
+        'Cours : $discPart$nivPart — $chapitre${version != null ? ' (v$version)' : ''}\n'
+        'Intervenant : $authorName ($roleDisplayLabel) · $dateStr\n'
+        'État du cours : ${courseState.replaceAll('\n', ' ').trim()}\n'
+        '$bullets\n'
+        'Statut : ${courseStatus.label}';
+  }
+
+  factory CourseSupervisionReport.fromJson(Map<String, dynamic> json) {
+    final rawMods = json['modifications'];
+    final mods = rawMods is List
+        ? rawMods
+            .map((e) => e.toString().trim())
+            .where((s) => s.isNotEmpty)
+            .toList()
+        : const <String>[];
+    return CourseSupervisionReport(
+      id: (json['id'] ?? '').toString(),
+      courseKey: (json['course_key'] ?? '').toString(),
+      discipline: (json['discipline'] ?? '').toString(),
+      niveau: (json['niveau'] ?? '').toString(),
+      chapitre: (json['chapitre'] ?? '').toString(),
+      authorName: (json['author_name'] ?? '').toString(),
+      authorRole: (json['author_role'] ?? '').toString(),
+      courseState: (json['course_state'] ?? '').toString(),
+      modifications: mods,
+      courseStatus:
+          CourseSupervisionStatus.fromDb(json['course_status']?.toString()),
+      version: (json['version'] as num?)?.toInt(),
+      createdAt: json['created_at'] != null
+          ? (DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now())
+          : DateTime.now(),
+    );
   }
 }

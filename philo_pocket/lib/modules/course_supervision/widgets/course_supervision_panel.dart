@@ -106,6 +106,7 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
   int? _currentVersion;
   CourseSupervisionStatus _currentStatus = CourseSupervisionStatus.valide;
   List<CourseVersionRecord> _versions = const [];
+  List<CourseSupervisionReport> _reports = const [];
 
   bool _loadingMeta = true;
   bool _sendingPrompt = false;
@@ -115,7 +116,7 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _workingContent = widget.initialContent;
     _turns.add(
       _SupervisionChatTurn(
@@ -156,6 +157,12 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
       if (record != null) {
         versions = await _service.fetchCourseVersions(widget.courseKey);
       }
+      List<CourseSupervisionReport> reports = const [];
+      try {
+        reports = await _service.fetchCourseReports(widget.courseKey);
+      } catch (_) {
+        reports = const [];
+      }
       if (!mounted) return;
       setState(() {
         if (record != null) {
@@ -167,6 +174,7 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
           _currentStatus = CourseSupervisionStatus.valide;
         }
         _versions = versions;
+        _reports = reports;
         _loadingMeta = false;
       });
     } catch (e) {
@@ -214,6 +222,38 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
     _scrollToBottom();
 
     try {
+      if (CourseSupervisionReport.isDirectReportRequest(instruction)) {
+        final report = await _service.generateAndSaveDiagnosticReport(
+          requestText: instruction,
+          userName: widget.userName,
+          userRole: widget.role,
+          courseKey: widget.courseKey,
+          courseTitle: widget.notionTitle,
+          discipline: widget.discipline,
+          niveau: widget.niveau,
+          currentCourseContent: _workingContent,
+          currentStatus: _currentStatus,
+          currentVersion: _currentVersion,
+        );
+        final updatedReports =
+            await _service.fetchCourseReports(widget.courseKey);
+        if (!mounted) return;
+        setState(() {
+          _sendingPrompt = false;
+          _reports = updatedReports.isNotEmpty
+              ? updatedReports
+              : [report, ..._reports];
+          _turns.add(
+            _SupervisionChatTurn(
+              isUser: false,
+              text: report.formatCompactSummary(),
+            ),
+          );
+        });
+        _scrollToBottom();
+        return;
+      }
+
       final proposal = await _service.sendSupervisionInstruction(
         instruction: instruction,
         history: history,
@@ -276,6 +316,32 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
       final updatedVersions =
           await _service.fetchCourseVersions(widget.courseKey);
 
+      CourseSupervisionReport? savedReport;
+      try {
+        savedReport = await _service.saveCourseReport(
+          courseKey: widget.courseKey,
+          discipline: widget.discipline,
+          niveau: widget.niveau,
+          chapitre: widget.notionTitle,
+          authorName: widget.userName,
+          authorRole: widget.role,
+          courseState: proposal.courseStateSummary,
+          modifications: proposal.modificationBullets,
+          courseStatus: result.status,
+          version: result.version,
+        );
+      } catch (reportErr) {
+        debugPrint('saveCourseReport warning: $reportErr');
+      }
+      List<CourseSupervisionReport> updatedReports = _reports;
+      try {
+        updatedReports = await _service.fetchCourseReports(widget.courseKey);
+      } catch (_) {
+        if (savedReport != null) {
+          updatedReports = [savedReport, ..._reports];
+        }
+      }
+
       if (!mounted) return;
       setState(() {
         _applyingEdit = false;
@@ -284,11 +350,13 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
         _currentVersion = result.version;
         _currentStatus = result.status;
         _versions = updatedVersions;
+        _reports = updatedReports;
         _turns.add(
           _SupervisionChatTurn(
             isUser: false,
-            text:
-                'Modification enregistrée en base (version v${result.version} · statut : ${result.status.label}). L\'affichage du cours a été mis à jour.',
+            text: savedReport != null
+                ? savedReport.formatCompactSummary()
+                : 'Modification enregistrée en base (version v${result.version} · statut : ${result.status.label}). L\'affichage du cours a été mis à jour.',
           ),
         );
       });
@@ -479,13 +547,19 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
                 tabs: [
                   const Tab(
                     icon: Icon(Icons.auto_fix_high_rounded, size: 18),
-                    text: 'Édition Aleckse',
+                    text: 'Édition',
                   ),
                   Tab(
                     icon: const Icon(Icons.history_rounded, size: 18),
                     text: _versions.isEmpty
                         ? 'Historique'
                         : 'Historique (${_versions.length})',
+                  ),
+                  Tab(
+                    icon: const Icon(Icons.fact_check_rounded, size: 18),
+                    text: _reports.isEmpty
+                        ? 'Rapports'
+                        : 'Rapports (${_reports.length})',
                   ),
                 ],
               ),
@@ -496,6 +570,7 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
                 children: [
                   _buildChatTab(),
                   _buildHistoryTab(),
+                  _buildReportsTab(),
                 ],
               ),
             ),
@@ -655,6 +730,8 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
           child: Row(
             children: [
+              _quickChip('Fais-moi un rapport sur ce cours'),
+              const SizedBox(width: 8),
               _quickChip(
                 'Harmoniser les notations de vecteurs / formules LaTeX dans toute la leçon',
               ),
@@ -890,5 +967,112 @@ class _CourseSupervisionPanelState extends State<CourseSupervisionPanel>
     final local = dt.toLocal();
     String two(int n) => n.toString().padLeft(2, '0');
     return '${two(local.day)}/${two(local.month)}/${local.year} à ${two(local.hour)}:${two(local.minute)}';
+  }
+
+  Widget _buildReportsTab() {
+    if (_loadingMeta) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_reports.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Aucun rapport enregistré sur ce cours pour le moment.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13.5, height: 1.45),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: (_sendingPrompt || _applyingEdit)
+                    ? null
+                    : () {
+                        _tabController.animateTo(0);
+                        _sendInstruction('Fais-moi un rapport sur ce cours');
+                      },
+                icon: const Icon(Icons.fact_check_rounded, size: 18),
+                label: const Text('Générer un rapport sur ce cours'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: _reports.length,
+      itemBuilder: (context, index) {
+        final r = _reports[index];
+        return Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: AppColors.border),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${r.authorName.isNotEmpty ? r.authorName : 'Superviseur'} (${r.roleDisplayLabel})${r.version != null ? ' · v${r.version}' : ''}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      r.courseStatus.label,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                        color: _emerald,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _formatDate(r.createdAt),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: AppColors.textDark.withValues(alpha: 0.65),
+                  ),
+                ),
+                if (r.courseState.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    r.courseState,
+                    style: const TextStyle(fontSize: 12.5, height: 1.4),
+                  ),
+                ],
+                if (r.modifications.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  for (final m in r.modifications)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: Text(
+                        '• $m',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

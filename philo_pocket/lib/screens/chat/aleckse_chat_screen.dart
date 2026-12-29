@@ -9,6 +9,7 @@ import '../../core/providers/student_provider.dart';
 import '../../core/services/ai_service.dart';
 import '../../core/services/tts_service.dart';
 import '../../modules/payments/progressive_upgrade_modal.dart';
+import '../../modules/course_supervision/course_supervision_models.dart';
 import '../../core/services/myth_narrator_service.dart';
 import '../../core/constants/notion_prompts.dart';
 import '../../core/models/quiz_model.dart';
@@ -233,12 +234,17 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
               explicitDiscipline: widget.subject,
             );
       final firstNameForAleckse = _resolveFirstNameForAleckse();
+      final supervisorCtx = _resolveSupervisorContextForAleckse();
       await _aiService.init(
         widget.methodologyId,
         extraContext,
         initialModelMessage: initialMessage,
         discipline: effectiveDiscipline,
         studentFirstName: firstNameForAleckse,
+        supervisorRoleLabel: supervisorCtx?.role.shortLabel,
+        supervisorName: supervisorCtx?.name,
+        courseId: widget.notion,
+        courseTitle: widget.notion ?? widget.subject,
       );
     } catch (e) {
       if (mounted) {
@@ -264,7 +270,49 @@ class _AleckseChatScreenState extends State<AleckseChatScreen> {
     }
   }
 
+  /// Retourne le rôle et le nom du superviseur lorsque l'utilisateur connecté
+  /// est un `IP`, `DPF principal` ou `DPFA` (hors modes d'entraînement élève).
+  ({SupervisionRole role, String name})? _resolveSupervisorContextForAleckse() {
+    if (widget.mode == 'td' ||
+        widget.mode == 'mythe' ||
+        widget.mode == 'projet' ||
+        widget.mode == 'bac_blanc') {
+      return null;
+    }
+    try {
+      final studentState =
+          ProviderScope.containerOf(context, listen: false).read(studentProvider);
+      final role = SupervisionRole.fromStudentState(studentState);
+      if (role == SupervisionRole.ip ||
+          role == SupervisionRole.dpfPrincipal ||
+          role == SupervisionRole.dpfa) {
+        return (
+          role: role!,
+          name: SupervisionRole.resolveUserName(studentState, role),
+        );
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   String _initChat() {
+    final supCtx = _resolveSupervisorContextForAleckse();
+    if (supCtx != null) {
+      final courseLabel = (widget.notion != null && widget.notion!.trim().isNotEmpty)
+          ? ' sur le cours « ${widget.notion} »'
+          : '';
+      final supGreeting =
+          'Bonjour ${supCtx.name} (${supCtx.role.shortLabel}). Je suis Aleckse, à votre disposition en Mode Supervision pédagogique$courseLabel.\n\n'
+          'Partagez vos observations ou ouvrez le panneau « Mode Supervision Aleckse » directement sur la page d\'un cours pour appliquer des corrections avec aperçu Avant / Après et rapport automatique.';
+      _messages.add({
+        'isMe': false,
+        'text': supGreeting,
+      });
+      return supGreeting;
+    }
+
     final firstName = _resolveFirstNameForAleckse();
     final greetingName = firstName != null ? ' $firstName' : '';
     String firstMessage;

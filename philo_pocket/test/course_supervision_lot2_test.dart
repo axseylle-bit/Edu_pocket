@@ -200,4 +200,74 @@ Nouvelle consigne clarifiée
       expect(cancelled, isTrue);
     });
   });
+
+  group('Lot 3 - Rapports structurés course_reports & prompt global Aleckse', () {
+    test('extrait État du cours et puces de modifications et formate un rapport court <= 8 lignes', () {
+      const original = 'Section II : Soit vecteur u non nul.';
+      const reply = '''
+Correction prête.
+<<<RESUME>>>
+Correction de la notation du vecteur u
+<<<FIN_RESUME>>>
+<<<ETAT_COURS>>>
+Leçon claire et conforme au programme IPN 3e ; notations vectorielles désormais homogènes.
+<<<FIN_ETAT_COURS>>>
+<<<MODIFICATIONS>>>
+- Correction de la notation du vecteur u dans la section II
+- Vérification de la cohérence des symboles
+<<<FIN_MODIFICATIONS>>>
+<<<REMPLACEMENT>>>
+<<<AVANT>>>
+vecteur u
+<<<APRES>>>
+\$\\vec{u}\$
+<<<FIN_REMPLACEMENT>>>
+''';
+
+      final proposal = CourseEditProposal.parseAndApply(
+        rawReply: reply,
+        originalContent: original,
+      );
+
+      expect(
+        proposal.courseStateSummary,
+        contains('notations vectorielles désormais homogènes'),
+      );
+      expect(proposal.modificationBullets.length, 2);
+
+      final report = CourseSupervisionReport(
+        id: 'rep-1',
+        courseKey: 'assets/cours_rediges/maths/3eme/vecteurs.md',
+        discipline: 'Mathématiques',
+        niveau: '3ème',
+        chapitre: 'Vecteurs et translations',
+        authorName: 'M. Obiang',
+        authorRole: 'ip',
+        courseState: proposal.courseStateSummary,
+        modifications: proposal.modificationBullets,
+        courseStatus: CourseSupervisionStatus.valide,
+        version: 2,
+        createdAt: DateTime(2026, 12, 30, 9, 15),
+      );
+
+      final summary = report.formatCompactSummary();
+      expect(summary.split('\n').length, lessThanOrEqualTo(8));
+      expect(summary, contains('Mathématiques · 3ème — Vecteurs et translations (v2)'));
+      expect(summary, contains('M. Obiang (IP)'));
+      expect(summary, contains('Statut : Validé'));
+    });
+
+    test('détecte une demande directe de rapport sans la confondre avec une édition', () {
+      expect(
+        CourseSupervisionReport.isDirectReportRequest('Fais-moi un rapport sur ce cours'),
+        isTrue,
+      );
+      expect(
+        CourseSupervisionReport.isDirectReportRequest(
+          'Remplace cette notation de vecteur et fais un rapport',
+        ),
+        isFalse,
+      );
+    });
+  });
 }

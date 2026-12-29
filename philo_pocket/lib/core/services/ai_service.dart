@@ -37,6 +37,7 @@ class AiService {
   List<Map<String, dynamic>> _chatHistory = [];
   bool _isInitialized = false;
   String? _philosopherId;
+  bool _supervisionMode = false;
 
   // Plafonds officiels de requêtes IA calibrés par palier d'offre EduPocket :
   // - Palier Gratuit (Socrate / Héron) : 5 questions/jour (découverte / très limité)
@@ -166,7 +167,11 @@ class AiService {
       {String? initialModelMessage,
       String? discipline,
       String? niveau,
-      String? studentFirstName}) async {
+      String? studentFirstName,
+      String? supervisorRoleLabel,
+      String? supervisorName,
+      String? courseId,
+      String? courseTitle}) async {
     _isInitialized = false;
     final completer = Completer<void>();
     _initCompleter = completer;
@@ -174,7 +179,11 @@ class AiService {
       await _initInternal(methodologyId, contextText,
           initialModelMessage: initialModelMessage,
           discipline: discipline,
-          studentFirstName: studentFirstName);
+          studentFirstName: studentFirstName,
+          supervisorRoleLabel: supervisorRoleLabel,
+          supervisorName: supervisorName,
+          courseId: courseId,
+          courseTitle: courseTitle);
     } finally {
       if (!completer.isCompleted) completer.complete();
     }
@@ -183,7 +192,53 @@ class AiService {
   Future<void> _initInternal(String? methodologyId, String? contextText,
       {String? initialModelMessage,
       String? discipline,
-      String? studentFirstName}) async {
+      String? studentFirstName,
+      String? supervisorRoleLabel,
+      String? supervisorName,
+      String? courseId,
+      String? courseTitle}) async {
+    final cleanSupRole = (supervisorRoleLabel ?? '').trim();
+    if (cleanSupRole.isNotEmpty) {
+      final cleanSupName = (supervisorName ?? '').trim().isNotEmpty
+          ? supervisorName!.trim()
+          : cleanSupRole;
+      final cId = (courseId ?? '').trim().isNotEmpty
+          ? courseId!.trim()
+          : 'session-supervision';
+      final cTitle = (courseTitle ?? '').trim().isNotEmpty
+          ? courseTitle!.trim()
+          : 'Consultation éditoriale des cours';
+      String supInstruction =
+          "Tu es Aleckse, l'assistant pédagogique et éditorial de la plateforme. "
+          "Tu collabores actuellement avec $cleanSupName, dont la fonction est $cleanSupRole (IP / DPF principal / DPFA).\n\n"
+          "Posture : Adopte un ton respectueux, précis, concis et orienté exécution. "
+          "Reconnais son autorité pédagogique dès l'accueil sans flatterie excessive.\n\n"
+          "Mission :\n"
+          "1. Écouter ses remarques sur le cours actuellement ouvert ($cId - $cTitle).\n"
+          "2. Modifier le contenu du cours selon ses instructions exactes (notations, symboles, rigueur mathématique, formulation pédagogique, structure) en préservant scrupuleusement le formatage technique et tout le reste du texte non concerné.\n"
+          "3. Si une instruction comporte une ambiguïté (par exemple sur une notation précise), poser une seule question courte de confirmation avant d'appliquer.\n"
+          "4. Présenter clairement les changements (Avant / Après) pour validation.\n"
+          "5. Une fois la modification validée, rédiger automatiquement un court rapport structuré (maximum 8 lignes) résumant l'état du cours, les corrections appliquées et le nouveau statut.";
+      if (contextText != null && contextText.isNotEmpty) {
+        supInstruction += "\n\nContexte du cours / de la session :\n$contextText";
+      }
+      _philosopherId = null;
+      _supervisionMode = true;
+      _systemInstruction = supInstruction;
+      _chatHistory = [];
+      if (initialModelMessage != null && initialModelMessage.isNotEmpty) {
+        _chatHistory.add({
+          "role": "model",
+          "parts": [
+            {"text": initialModelMessage}
+          ]
+        });
+      }
+      _isInitialized = true;
+      return;
+    }
+
+    _supervisionMode = false;
     
     final disc = (discipline ?? '').toLowerCase();
     String disciplineInstruction;
@@ -697,6 +752,7 @@ class AiService {
               "contents": contents,
               "systemInstruction": systemInstruction,
               if (_philosopherId != null) "philosopherId": _philosopherId,
+              if (_supervisionMode) "supervisionMode": true,
             },
           )
           .timeout(requestTimeout);
@@ -709,7 +765,8 @@ class AiService {
             reason: 'empty_reply',
             status: response.status);
       }
-      final reply = MathTextFormatter.format(rawReply);
+      final isSupervisionRaw = data?['supervision_raw'] == true || _supervisionMode;
+      final reply = isSupervisionRaw ? rawReply : MathTextFormatter.format(rawReply);
       final remaining = (data?['remaining'] as num?)?.toInt();
       final limit = (data?['limit'] as num?)?.toInt();
       await incrementDailyCount(serverRemaining: remaining, serverLimit: limit);

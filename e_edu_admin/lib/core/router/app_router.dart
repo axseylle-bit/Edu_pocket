@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../screens/auth/login_screen.dart';
 import '../../screens/bac_blanc/admin_bac_blanc_screen.dart';
+import '../../screens/courses/admin_course_reports_screen.dart';
 import '../../screens/courses/admin_courses_screen.dart';
 import '../../screens/courses/admin_documents_screen.dart';
 import '../../screens/dashboard/admin_dashboard_screen.dart';
@@ -142,6 +143,10 @@ final appRouter = GoRouter(
         GoRoute(
           path: '/cours',
           builder: (context, state) => const AdminCoursesScreen(),
+        ),
+        GoRoute(
+          path: '/supervision-reports',
+          builder: (context, state) => const AdminCourseReportsScreen(),
         ),
         GoRoute(
           path: '/documents',
