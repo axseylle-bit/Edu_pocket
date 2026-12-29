@@ -90,6 +90,32 @@ String prepareRichMathMarkdown(String input) {
   //    algébriques a/b, puissances 28/10², racines √3/2 et √12/√3)
   s = _tokenizeInlineFractions(s);
 
+  // 8) Lier les délimiteurs et coordonnées adjacents aux jetons inline (ex. (d_1),
+  //    \vec{v}(-4 ; 3)) par un Word Joiner (\u2060) afin d'éviter qu'une parenthèse
+  //    ou coordonnée ne se retrouve orpheline en fin/début de ligne.
+  s = _bindAdjacentDelimiters(s);
+
+  return s;
+}
+
+String _bindAdjacentDelimiters(String input) {
+  const wj = '\u2060';
+  var s = input;
+  // Parenthèses / crochets ouvrants juste avant un jeton mathématique
+  s = s.replaceAllMapped(
+    RegExp(r'([(\[‖])(⟦(?:angle|sqrt|vec|frac|sub):[^⟧]+⟧)'),
+    (m) => '${m.group(1)}$wj${m.group(2)}',
+  );
+  // Parenthèses / crochets / ponctuation fermants juste après un jeton mathématique
+  s = s.replaceAllMapped(
+    RegExp(r'(⟦(?:angle|sqrt|vec|frac|sub):[^⟧]+⟧)([)\],.;:!?‖])'),
+    (m) => '${m.group(1)}$wj${m.group(2)}',
+  );
+  // Coordonnées collées à un vecteur : ⟦vec:u⟧(3 ; 4)
+  s = s.replaceAllMapped(
+    RegExp(r'(⟦vec:[^⟧]+⟧)\s*(\()'),
+    (m) => '${m.group(1)}$wj${m.group(2)}',
+  );
   return s;
 }
 
@@ -791,7 +817,7 @@ class MathSqrtWidget extends StatelessWidget {
   final TextStyle style;
 
   static final RegExp _kInnerQuotientRegex = RegExp(
-    r'^([^/+−]+?)\s*/\s*([^/+−]+?)$',
+    r'^(.+?)\s*/\s*(.+?)$',
   );
 
   @override

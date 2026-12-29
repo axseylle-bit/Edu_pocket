@@ -352,16 +352,16 @@ Madame Obone voyage de nuit avec ses 5 enfants (soit un groupe de **6 personnes 
 ### Corrigé Niveau 3 (Situation Gare Routière Sogatra)
 1. **Modélisation de la régie publique (Sogatra) :**
    * Prix de jour pour x passagers (x ≥ 4) :  
-     **P_jour = 500x - 300**
+     **$P_{jour}$ = 500x - 300**
    * Prix de nuit (avec la taxe de 200 FCFA) :  
-     P_nuit = 500x - 300 + 200 = **500x - 100**.
+     $P_{nuit}$ = 500x - 300 + 200 = **500x - 100**.
    * Montant payé par Madame Obone (groupe de x = 6 personnes) de nuit :  
-     P_nuit = 500 × 6 - 100 = $3\,000$ - 100 = **$2\,900$ FCFA**.
+     $P_{nuit}$ = 500 × 6 - 100 = $3\,000$ - 100 = **$2\,900$ FCFA**.
 2. **Modélisation de la formule des clandestins :**
    * Expression littérale :  
-     **P_clando = 450x + 400**
+     **$P_{clando}$ = 450x + 400**
    * Montant pour x = 6 personnes :  
-     P_clando = 450 × 6 + 400 = $2\,700$ + 400 = **$3\,100$ FCFA**.
+     $P_{clando}$ = 450 × 6 + 400 = $2\,700$ + 400 = **$3\,100$ FCFA**.
 3. **Comparaison et décision citoyenne :**
    * Comparaison : $2\,900$ FCFA (Sogatra) < $3\,100$ FCFA (clandos).  
      La régie publique est la plus avantageuse : Madame Obone économise **$3\,100$ - $2\,900$ = 200 FCFA**.

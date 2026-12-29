@@ -408,13 +408,13 @@ Si A et B sont deux points situés sur un cercle de centre O, alors :
 
 ### Étape 2 : Réalisation du schéma à l'échelle
 - Distance réelle = 16 km.
-- Échelle : 1 cm \leftrightarrow 2 km.
+- Échelle : 1 cm $\leftrightarrow$ 2 km.
 - Longueur sur le dessin : 16 ÷ 2 = **8 cm**.
 - On trace le segment $[AB]$ = 8 cm, puis on construit sa médiatrice (d) au compas.
 
 ### Étape 3 : Emplacement exact sur le terrain
 - L'antenne R doit être à la fois sur la médiatrice (d) (pour l'équidistance) et sur la ligne haute tension (L) (pour l'électricité).
-- Par conséquent, l'antenne R doit être implantée exactement au **point d'intersection de la droite (d) et de la droite (L)** :   R = (d) \cap (L)
+- Par conséquent, l'antenne R doit être implantée exactement au **point d'intersection de la droite (d) et de la droite (L)** :   R = (d) $\cap$ (L)
 
 ### Étape 4 : Distance à Sindara et nature du triangle
 - Puisque R est sur la médiatrice de [AB], on a RB = RA.   Comme RA = 10 km, on a immédiatement : **RB = 10 km**. L'antenne est donc également à 10 km de Sindara.
@@ -426,8 +426,8 @@ Si A et B sont deux points situés sur un cercle de centre O, alors :
 
 | Critères d'évaluation (Norme IPN Gabon) | Indicateurs observables de réussite | Barème |
 | :--- | :--- | :---: |
-| **Critère 1 : Pertinence de la production (C1)** | - L'élève associe immédiatement la condition d'équidistance RA = RB à la médiatrice du segment.<br>- Choix judicieux du point d'intersection (d) \cap (L) pour la localisation. | **2,0 pts** |
-| **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Conversion correcte de l'échelle (16 km \rightarrow 8 cm).<br>- Tracé soigné de la médiatrice au compas.<br>- Application rigoureuse de la propriété : R ∈ Médiatrice ⇒ RA = RB. | **2,0 pts** |
+| **Critère 1 : Pertinence de la production (C1)** | - L'élève associe immédiatement la condition d'équidistance RA = RB à la médiatrice du segment.<br>- Choix judicieux du point d'intersection (d) $\cap$ (L) pour la localisation. | **2,0 pts** |
+| **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Conversion correcte de l'échelle (16 km $\rightarrow$ 8 cm).<br>- Tracé soigné de la médiatrice au compas.<br>- Application rigoureuse de la propriété : R ∈ Médiatrice ⇒ RA = RB. | **2,0 pts** |
 | **Critère 3 : Cohérence de la réponse (C3)** | - Déduction exacte de la distance RB = 10 km.<br>- Identification juste de la nature du triangle : triangle isocèle en R. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Soin des tracés géométriques et traits de compas visibles.<br>- Clarté de la rédaction et présence des unités de mesure (km, cm). | **1,0 pt** |
 | **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |

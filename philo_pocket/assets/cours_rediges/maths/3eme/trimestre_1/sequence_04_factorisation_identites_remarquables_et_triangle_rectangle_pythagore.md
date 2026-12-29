@@ -200,7 +200,7 @@ La hauteur issue de A coupe la base [BC] perpendiculairement en son milieu H.
       Pour x = 3 : E = (2(3) - 6)(4(3) + 2) = (6 - 6)(14) = 0 × 14 = 0.
 2. 
    a. Dans le triangle rectangle formé par l'avion, le sol et la piste :  
-      sin(α) = Hauteur / Distance oblique = $\dfrac{1\,200}{4\,000}$ = 12 / 40 = 3/10 = 0,3.
+      sin(α) = Hauteur / Distance oblique = $\dfrac{1\,200}{4\,000}$ = $\dfrac{12}{40}$ = $\dfrac{3}{10}$ = 0,3.
    b. Avec la calculatrice, arcsin(0,3) ≈ 17,45°, soit environ 17° d'angle de descente.
 
 ### Niveau 3

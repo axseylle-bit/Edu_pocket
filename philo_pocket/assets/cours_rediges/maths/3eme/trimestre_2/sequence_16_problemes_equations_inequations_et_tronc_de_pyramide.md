@@ -22,9 +22,9 @@
    - Étape 3 : Résolution algébrique rigoureuse de l'équation.
    - Étape 4 : Vérification du résultat dans le contexte réel et formulation de la conclusion.
 2. **Résoudre des problèmes d'optimisation se ramenant à des inéquations** (comparaison de forfaits, tarifs dégressifs).
-3. **Identifier et décrire un tronc de pyramide régulière à bases parallèles** : grande base polygonale B, petite base polygonale B', hauteur du tronc h_t, faces latérales trapézoïdales isocèles.
+3. **Identifier et décrire un tronc de pyramide régulière à bases parallèles** : grande base polygonale B, petite base polygonale B', hauteur du tronc $h_t$, faces latérales trapézoïdales isocèles.
 4. **Construire le patron d'un tronc de pyramide** à base carrée.
-5. **Calculer le volume exact d'un tronc de pyramide** par soustraction des volumes : **V_tronc = V_grande - V_petite**.
+5. **Calculer le volume exact d'un tronc de pyramide** par soustraction des volumes : **$V_{tronc}$ = $V_{grande}$ - $V_{petite}$**.
 6. **Résoudre des situations professionnelles d'artisanat et de dosage agricole** au Gabon (fabrication de paniers traditionnels en tronc de pyramide à Lambaréné, comparaison de tarifs de fret routier entre Libreville et Oyem).
 
 ---
@@ -34,7 +34,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente un choix d'abonnement téléphonique au Gabon (Airtel vs Moov) et un pot de fleur en terre cuite de forme pyramidale tronquée. | Traduit les tarifs par des expressions affines. Modélise le pot par une pyramide dont on a coupé le sommet. | Prospectus tarifaires, solide découpé, ardoise. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la démarche en 4 étapes de résolution de problème. Démontre le calcul du volume du tronc par V_tronc = V_total - V_sommet. | Rédige les étapes de résolution de problème sans sauter la vérification. Calcule les volumes de troncs en appliquant le rapport k. | Cahier de cours : protocole de résolution en 4 étapes, formules. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la démarche en 4 étapes de résolution de problème. Démontre le calcul du volume du tronc par $V_{tronc}$ = $V_{total}$ - $V_{sommet}$. | Rédige les étapes de résolution de problème sans sauter la vérification. Calcule les volumes de troncs en appliquant le rapport k. | Cahier de cours : protocole de résolution en 4 étapes, formules. |
 | **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des problèmes d'âges, de partages d'héritage, de comparaison de devis et des calculs de contenance de seaux tronconiques. | Résout les équations en isolant l'inconnue. Calcule la capacité de réservoirs en litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un bac de décantation minier à Moanda et le mini-quiz PhiloPocket. | Mobilise mise en équation et volume de tronc pour optimiser le traitement du minerai. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
@@ -87,7 +87,7 @@ La vente totale lui a rapporté **$180\,000$ FCFA**.
 À **Moanda**, un bac de décantation industrielle des boues de manganèse a la forme d'un **tronc de pyramide régulière à base carrée** :
 - La grande base carrée supérieure a un côté C = 8 m.
 - La petite base carrée inférieure au fond a un côté c = 4 m.
-- La hauteur du tronc de pyramide est h_t = 6 m.
+- La hauteur du tronc de pyramide est $h_t$ = 6 m.
 1. Quel est le rapport de réduction k liant la petite base à la grande base ?
 2. Quelle était la hauteur totale H de la pyramide d'origine avant la découpe ?
 3. Calculer la contenance exacte de ce bac de décantation en mètres cubes et en litres.
@@ -102,19 +102,19 @@ Un **tronc de pyramide** à bases parallèles est la partie d'une pyramide compr
 - Ses faces latérales sont des **trapèzes isocèles** identiques si la pyramide est régulière.
 
 #### B. Calcul du volume du tronc par soustraction
-Soit V_total le volume de la grande pyramide complète de hauteur H, et V_sommet le volume de la petite pyramide coupée de hauteur h_s :
-**V_tronc = V_total - V_sommet**.
-Si k est le coefficient de réduction (k = côté petite base / côté grande base = h_s / H) :
-On sait que : **V_sommet = $k^{3}$ × V_total**.
+Soit $V_{total}$ le volume de la grande pyramide complète de hauteur H, et $V_{sommet}$ le volume de la petite pyramide coupée de hauteur $h_s$ :
+**$V_{tronc}$ = $V_{total}$ - $V_{sommet}$**.
+Si k est le coefficient de réduction (k = côté petite base / côté grande base = $h_s$ / H) :
+On sait que : **$V_{sommet}$ = $k^{3}$ × $V_{total}$**.
 Par conséquent :
-**V_tronc = V_total × (1 - $k^{3}$)**.
+**$V_{tronc}$ = $V_{total}$ × (1 - $k^{3}$)**.
 
 *Application numérique au bac de Moanda :*
 - Rapport k = $\dfrac{c}{C}$ = $\dfrac{4}{8}$ = **$\dfrac{1}{2}$ = 0,5**.
-- Comme k = h_s / H = 0,5, la hauteur du sommet coupé est égale à la hauteur du tronc : h_s = 6 m, et la hauteur totale est H = 6 + 6 = 12 m.
-- Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × $8^{2}$ × 12 = ($\dfrac{1}{3}$) × 64 × 12 = 64 × 4 = **256 m³**.
-- Volume petite pyramide coupée : V_sommet = $k^{3}$ × V_total = ($\dfrac{1}{2}$)³ × 256 = ($\dfrac{1}{8}$) × 256 = **32 m³**.
-- **Volume du tronc : V_tronc = 256 - 32 = 224 m³**.  
+- Comme k = $h_s$ / H = 0,5, la hauteur du sommet coupé est égale à la hauteur du tronc : $h_s$ = 6 m, et la hauteur totale est H = 6 + 6 = 12 m.
+- Volume grande pyramide : $V_{total}$ = ($\dfrac{1}{3}$) × $8^{2}$ × 12 = ($\dfrac{1}{3}$) × 64 × 12 = 64 × 4 = **256 m³**.
+- Volume petite pyramide coupée : $V_{sommet}$ = $k^{3}$ × $V_{total}$ = ($\dfrac{1}{2}$)³ × 256 = ($\dfrac{1}{8}$) × 256 = **32 m³**.
+- **Volume du tronc : $V_{tronc}$ = 256 - 32 = 224 m³**.  
   En litres : 224 × $1\,000$ = **$224\,000$ litres**.
 
 ---
@@ -150,7 +150,7 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
 - Option 1 : Achat d'une cuve métallique pour $1\,200\,000$ FCFA avec un coût d'entretien mensuel de $15\,000$ FCFA.
 - Option 2 : Location de cuve pour $45\,000$ FCFA par mois sans frais d'achat initial.
 1. Écrire une inéquation permettant de déterminer au bout de combien de mois l'achat devient plus rentable que la location.
-2. La cuve métallique a la forme d'un tronc de pyramide régulière à base carrée de hauteur h_t = 3 m, avec une grande base de 3 m de côté et une petite base de 1,5 m de côté.
+2. La cuve métallique a la forme d'un tronc de pyramide régulière à base carrée de hauteur $h_t$ = 3 m, avec une grande base de 3 m de côté et une petite base de 1,5 m de côté.
    Calculer la capacité de stockage en m³ et en litres.
 
 ---
@@ -172,9 +172,9 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
       Conclusion : Largeur = **10 cm** et Longueur = **16 cm**.
 2. 
    a. k = $\dfrac{1}{2}$ = 0,5.  
-   b. V_total = ($\dfrac{1}{3}$) × $6^{2}$ × 9 = ($\dfrac{1}{3}$) × 36 × 9 = 36 × 3 = **108 cm³**.  
-   c. V_sommet = ($\dfrac{1}{2}$)³ × 108 = ($\dfrac{1}{8}$) × 108 = 13,5 cm³.  
-      V_tronc = 108 - 13,5 = **94,5 cm³**.
+   b. $V_{total}$ = ($\dfrac{1}{3}$) × $6^{2}$ × 9 = ($\dfrac{1}{3}$) × 36 × 9 = 36 × 3 = **108 cm³**.  
+   c. $V_{sommet}$ = ($\dfrac{1}{2}$)³ × 108 = ($\dfrac{1}{8}$) × 108 = 13,5 cm³.  
+      $V_{tronc}$ = 108 - 13,5 = **94,5 cm³**.
 
 ### Niveau 2
 1. Soit x le nombre de cartons.
@@ -187,9 +187,9 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
    $15\,000$ < 500x => x > $\dfrac{15\,000}{500}$ = **30**.  
    Le Tarif A est strictement plus avantageux dès **31 cartons transportés**.
 2. k = $\dfrac{c}{C}$ = $\dfrac{10}{20}$ = $\dfrac{1}{2}$.
-   Hauteur sommet coupé h_s = 24 cm, hauteur totale H = 48 cm.
-   V_total = ($\dfrac{1}{3}$) × $20^{2}$ × 48 = ($\dfrac{1}{3}$) × 400 × 48 = 400 × 16 = $6\,400$ cm³.
-   V_tronc = V_total × (1 - ($\dfrac{1}{2}$)³) = $6\,400$ × ($\dfrac{7}{8}$) = 800 × 7 = **$5\,600$ cm³** = **5,6 litres**.
+   Hauteur sommet coupé $h_s$ = 24 cm, hauteur totale H = 48 cm.
+   $V_{total}$ = ($\dfrac{1}{3}$) × $20^{2}$ × 48 = ($\dfrac{1}{3}$) × 400 × 48 = 400 × 16 = $6\,400$ cm³.
+   $V_{tronc}$ = $V_{total}$ × (1 - ($\dfrac{1}{2}$)³) = $6\,400$ × ($\dfrac{7}{8}$) = 800 × 7 = **$5\,600$ cm³** = **5,6 litres**.
 
 ### Niveau 3
 1. Soit m le nombre de mois.
@@ -199,8 +199,8 @@ Une coopérative d'huile de palme à **Mouila** doit choisir entre deux options 
    L'achat devient rentable à partir du 41ème mois (environ 3 ans et demi).
 2. k = $\dfrac{1{,}5}{3}$ = 0,5 = $\dfrac{1}{2}$.
    Hauteur totale H = 6 m.
-   V_total = ($\dfrac{1}{3}$) × $3^{2}$ × 6 = ($\dfrac{1}{3}$) × 9 × 6 = 18 m³.
-   V_tronc = 18 × (1 - $\dfrac{1}{8}$) = 18 × $\dfrac{7}{8}$ = $\dfrac{126}{8}$ = **15,75 m³**.  
+   $V_{total}$ = ($\dfrac{1}{3}$) × $3^{2}$ × 6 = ($\dfrac{1}{3}$) × 9 × 6 = 18 m³.
+   $V_{tronc}$ = 18 × (1 - $\dfrac{1}{8}$) = 18 × $\dfrac{7}{8}$ = $\dfrac{126}{8}$ = **15,75 m³**.  
    En litres : 15,75 × $1\,000$ = **$15\,750$ litres**.
 
 ---
@@ -220,13 +220,13 @@ D. Faire une division
 *Réponse correcte :* B  
 *Explication :* Définir précisément ce que représente l'inconnue x est la première étape obligatoire.
 
-**Question 2 :** Quelle est la formule du volume d'un tronc de pyramide V_tronc ?  
-A. V_total × $k^{3}$  
-B. V_total - V_sommet  
-C. V_total + V_sommet  
-D. V_total / 2  
+**Question 2 :** Quelle est la formule du volume d'un tronc de pyramide $V_{tronc}$ ?  
+A. $V_{total}$ × $k^{3}$  
+B. $V_{total}$ - $V_{sommet}$  
+C. $V_{total}$ + $V_{sommet}$  
+D. $V_{total}$ / 2  
 *Réponse correcte :* B  
-*Explication :* Le tronc de pyramide est le solide restant après avoir retiré la petite pyramide du sommet : V_tronc = V_total - V_sommet.
+*Explication :* Le tronc de pyramide est le solide restant après avoir retiré la petite pyramide du sommet : $V_{tronc}$ = $V_{total}$ - $V_{sommet}$.
 
 **Question 3 :** Dans un tronc de pyramide régulière, quelle est la nature des faces latérales ?  
 A. Des rectangles  
@@ -244,11 +244,11 @@ D. $n^{3}$ = 48
 *Réponse correcte :* B  
 *Explication :* Trois entiers consécutifs s'écrivent n, n+1 et n+2, leur somme est n + (n+1) + (n+2) = 48 (soit 3n + 3 = 48, n = 15).
 
-**Question 5 :** Si le rapport de réduction entre la petite et la grande base d'une pyramide est k = $\dfrac{1}{2}$, que vaut le volume du sommet en fonction de V_total ?  
-A. ($\dfrac{1}{2}$) V_total  
-B. ($\dfrac{1}{4}$) V_total  
-C. ($\dfrac{1}{8}$) V_total  
-D. ($\dfrac{1}{16}$) V_total  
+**Question 5 :** Si le rapport de réduction entre la petite et la grande base d'une pyramide est k = $\dfrac{1}{2}$, que vaut le volume du sommet en fonction de $V_{total}$ ?  
+A. ($\dfrac{1}{2}$) $V_{total}$  
+B. ($\dfrac{1}{4}$) $V_{total}$  
+C. ($\dfrac{1}{8}$) $V_{total}$  
+D. ($\dfrac{1}{16}$) $V_{total}$  
 *Réponse correcte :* C  
 *Explication :* Le volume du sommet coupé est multiplié par $k^{3}$ = ($\dfrac{1}{2}$)³ = $\dfrac{1}{8}$ du volume total.
 
@@ -274,7 +274,7 @@ B. 700 cm³
 C. 400 cm³  
 D. 80 cm³  
 *Réponse correcte :* B  
-*Explication :* V_tronc = 800 - 100 = 700 cm³.
+*Explication :* $V_{tronc}$ = 800 - 100 = 700 cm³.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

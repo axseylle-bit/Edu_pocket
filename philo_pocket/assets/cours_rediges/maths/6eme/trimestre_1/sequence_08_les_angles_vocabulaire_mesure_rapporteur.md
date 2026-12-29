@@ -52,7 +52,7 @@
 ### Phase 2 : Situation d'apprentissage & Découverte (40 minutes)
 * **Situation concrète :**   > *Un élève ouvre une paire de ciseaux d'écolier. D'abord les lames sont complètement fermées l'une contre l'autre. Puis il les écarte un peu, puis beaucoup, jusqu'à ce que les deux branches soient en ligne droite.*   > *1. Que mesure-t-on entre les deux lames : une longueur en centimètres ou une ouverture ?*   > *2. Comment appelle-t-on géométriquement cette ouverture ?*
 * **Activité des Élèves :**   - Constat : deux demi-droites issues du même point d'articulation forment un angle.   - Plus on écarte les lames, plus l'angle est grand. Les longueurs des branches ne changent pas l'angle.
-* **Mise en commun & Formalisation (25 minutes) :**   - Le point d'attache est le **sommet**.   - Les deux demi-droites sont les **côtés**.   - Découverte des catégories d'angles par comparaison avec le gabarit de l'équerre :   - Plus fermé qu'un angle droit \rightarrow **angle aigu** (comme la pointe d'une flèche pointue).   - Plus ouvert qu'un angle droit \rightarrow **angle obtus** (ouvert, large).   - En ligne droite \rightarrow **angle plat**.
+* **Mise en commun & Formalisation (25 minutes) :**   - Le point d'attache est le **sommet**.   - Les deux demi-droites sont les **côtés**.   - Découverte des catégories d'angles par comparaison avec le gabarit de l'équerre :   - Plus fermé qu'un angle droit $\rightarrow$ **angle aigu** (comme la pointe d'une flèche pointue).   - Plus ouvert qu'un angle droit $\rightarrow$ **angle obtus** (ouvert, large).   - En ligne droite $\rightarrow$ **angle plat**.
 
 ### Phase 3 : Structuration & Trace écrite du cours (30 minutes)
 * Recopie ordonnée dans le cahier de cours : définitions, schéma légendé, tableau récapitulatif des 5 familles d'angles.
@@ -70,7 +70,7 @@
 ### Phase 2 : Découverte du rapporteur et de l'unité degré (45 minutes)
 * **Présentation de l'instrument :**   - Observation du rapporteur d'écolier : forme en demi-cercle, graduations régulières de 0 à 180.   - L'unité est le **degré** (noté ^°).   - Un angle plat vaut 180°. Un angle droit vaut exactement la moitié d'un angle plat : 90° !
 * **Technique de mesure pas-à-pas (manipulation guidée) :**   1. Placer le **centre du rapporteur** exactement sur le sommet de l'angle.   2. Aligner la ligne du zéro (la ligne de foi) sur l'un des côtés de l'angle.   3. Suivre la graduation en partant de CE zéro jusqu'à rencontrer le deuxième côté.
-* **Le piège de la double graduation :**   - Pourquoi y a-t-il deux séries de nombres (0 \rightarrow 180 de gauche à droite, et 0 \rightarrow 180 de droite à gauche) ?   - Règle de sécurité PhiloPocket : estimer d'abord si l'angle est aigu (< 90°) ou obtus (> 90°) avant d'écrire le résultat !
+* **Le piège de la double graduation :**   - Pourquoi y a-t-il deux séries de nombres (0 $\rightarrow$ 180 de gauche à droite, et 0 $\rightarrow$ 180 de droite à gauche) ?   - Règle de sécurité PhiloPocket : estimer d'abord si l'angle est aigu (< 90°) ou obtus (> 90°) avant d'écrire le résultat !
 
 ### Phase 3 : Construction d'angles au rapporteur (30 minutes)
 * Exercice dirigé au tableau puis sur cahier :   - Tracer un angle angle $\widehat{AOB}$ = 50° (angle aigu).   - Tracer un angle angle $\widehat{COD}$ = 130° (angle obtus).

@@ -97,9 +97,9 @@ Le terminal à conteneurs manipule d'importants volumes de fret minier et forest
 - La masse annuelle de bois débité et transformé exportée est de : **M₁ = 8,4 × 10⁸ kg**.
 - La masse annuelle de produits manufacturés importés est de : **M₂ = 5,6 × 10⁷ kg**.
 1. Écrire la masse M₂ sous la forme a × 10⁸ kg (avec la même puissance de 10 que M₁). *(1 point)*
-2. Calculer la masse totale annuelle M_totale = M₁ + M₂ traitée par le pôle. Donner le résultat en écriture scientifique. *(2 points)*
+2. Calculer la masse totale annuelle $M_{totale}$ = M₁ + M₂ traitée par le pôle. Donner le résultat en écriture scientifique. *(2 points)*
 3. Un conteneur maritime standard pèse en moyenne 2 × 10⁴ kg lorsqu'il est chargé.  
-   Calculer le nombre total de conteneurs manipulés annuellement : N = M_totale / (2 × 10⁴). Donner le résultat sous forme décimale et en écriture scientifique. *(2 points)*
+   Calculer le nombre total de conteneurs manipulés annuellement : N = $M_{totale}$ / (2 × 10⁴). Donner le résultat sous forme décimale et en écriture scientifique. *(2 points)*
 
 #### Partie C : Répartition budgétaire et nombres rationnels (5 points)
 Le budget global alloué aux travaux d'aménagement est financé par un consortium de trois partenaires :
@@ -147,7 +147,7 @@ Sur la zone de triage ferroviaire :
 
 #### Partie B : Écriture scientifique et fret (5 points)
 1. M₂ = 5,6 × 10⁷ = 0,56 × 10⁸ kg. (1 pt)
-2. M_totale = 8,4 × 10⁸ + 0,56 × 10⁸ = (8,4 + 0,56) × 10⁸ = 8,96 × 10⁸ kg.  
+2. $M_{totale}$ = 8,4 × 10⁸ + 0,56 × 10⁸ = (8,4 + 0,56) × 10⁸ = 8,96 × 10⁸ kg.  
    En écriture scientifique : **8,96 × 10⁸ kg**. (2 pts)
 3. Nombre de conteneurs :  
    N = (8,96 × 10⁸) / (2 × 10⁴) = ($\dfrac{8{,}96}{2}$) × 10⁸⁻⁴ = 4,48 × 10⁴ conteneurs.  

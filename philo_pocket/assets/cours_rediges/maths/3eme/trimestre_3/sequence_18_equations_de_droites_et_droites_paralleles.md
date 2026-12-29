@@ -170,7 +170,7 @@ Dans la lagune de **Gamba**, trois puits d'extraction sont repérés par leurs c
    L'égalité est vérifiée, donc **le point C appartient bien à la droite (d)**.
 
 ### Niveau 2
-1. (Δ) // (D) donc m_Δ = m_D = -2.  
+1. (Δ) // (D) donc m_Δ = $m_D$ = -2.  
    L'équation est y = -2x + p.  
    Comme P(3 ; -1) ∈ (Δ) : -1 = -2(3) + p => -1 = -6 + p => p = 5.  
    L'équation de (Δ) est : **y = -2x + 5** (les deux droites sont confondues !).

@@ -50,7 +50,7 @@
 - Le benjamin a contracté une dette de carburant équivalente à : P₃ = -$\dfrac{9}{12}$.
 
 L'aîné et le cadet affirment qu'ils ont exactement la même part de bénéfice. Le comptable doit par ailleurs présenter toutes les fractions avec un dénominateur strictement positif pour éviter les confusions d'écriture.
-- Comment prouver rigoureusement que 15/20 et 6/8 représentent exactement le même nombre ?
+- Comment prouver rigoureusement que $\dfrac{15}{20}$ et $\dfrac{6}{8}$ représentent exactement le même nombre ?
 - Comment simplifier ces écritures et placer les signes de façon normalisée ?
 
 ---

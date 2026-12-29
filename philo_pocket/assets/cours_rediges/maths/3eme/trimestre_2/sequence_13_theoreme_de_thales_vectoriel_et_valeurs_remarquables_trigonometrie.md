@@ -175,11 +175,11 @@ Une grue de manutention au terminal portuaire d'**Owendo** possède une flèche 
 1. 
    - A = 2 × ($\dfrac{1}{2}$) + 4 × ($\dfrac{1}{2}$) = 1 + 2 = **3**.
    - B = ($\sqrt{2}$ / 2)² + ($\sqrt{2}$ / 2)² = $\dfrac{2}{4}$ + $\dfrac{2}{4}$ = $\dfrac{4}{4}$ = **1** (on retrouve la formule $\cos^{2}$ + $\sin^{2}$ = 1).
-   - C = 1 × ($\sqrt{3}$ / 2) - ($\sqrt{3}$ / 2) = **0**.
+   - C = 1 × $\dfrac{\sqrt{3}}{2}$ - $\dfrac{\sqrt{3}}{2}$ = **0**.
 2. Dans le triangle ABC rectangle en A :
-   - cos(30°) = $\dfrac{AB}{BC}$ => BC = AB / cos(30°) = 6 / ($\sqrt{3}$ / 2) = 12 / $\sqrt{3}$ = 12$\sqrt{3}$ / 3 = **4$\sqrt{3}$ cm**.
-   - sin(30°) = $\dfrac{AC}{BC}$ => AC = BC × sin(30°) = 4$\sqrt{3}$ × ($\dfrac{1}{2}$) = **2$\sqrt{3}$ cm**.
-3. Comme v = -3 u avec -3 ∈ R, u et v sont **colinéaires**. Comme k = -3 < 0, ils ont des **sens opposés**.
+   - cos(30°) = $\dfrac{AB}{BC}$ => BC = $\dfrac{AB}{\cos(30^\circ)}$ = $\dfrac{6}{\frac{\sqrt{3}}{2}}$ = $\dfrac{12}{\sqrt{3}}$ = $\dfrac{12\sqrt{3}}{3}$ = **4$\sqrt{3}$ cm**.
+   - sin(30°) = $\dfrac{AC}{BC}$ => AC = BC × sin(30°) = 4$\sqrt{3}$ × $\dfrac{1}{2}$ = **2$\sqrt{3}$ cm**.
+3. Comme $\vec{v}$ = -3 $\vec{u}$ avec -3 ∈ $\mathbb{R}$, $\vec{u}$ et $\vec{v}$ sont **colinéaires**. Comme k = -3 < 0, ils ont des **sens opposés**.
 
 ### Niveau 2
 1. 

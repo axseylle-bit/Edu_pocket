@@ -137,7 +137,7 @@ Dans une égalité de rapports $\dfrac{a}{b}$ = $\dfrac{c}{d}$, le produit en cr
    A = $2^{3}$ × 2⁵  
    B = 5⁷ / 5⁴  
    C = ($3^{2}$)⁴  
-   D = 10^(-3) × 10⁸ / $10^{2}$
+   D = $10^{-3}$ × 10⁸ / $10^{2}$
 3. Donner l'écriture scientifique des nombres : X = $74\,500\,000$ et Y = 0,000 052.
 4. Soit un triangle ABC avec AB = 8 cm, AC = 10 cm et BC = 12 cm. Un point M est sur [AB] avec AM = 3 cm. La droite parallèle à (BC) passant par M coupe [AC] en N.
    Calculer les longueurs AN et MN.
@@ -148,7 +148,7 @@ Dans une égalité de rapports $\dfrac{a}{b}$ = $\dfrac{c}{d}$, le produit en cr
    a. Justifier l'égalité des rapports de Thalès.
    b. Calculer la longueur OD.
    c. Calculer la longueur AC.
-2. On donne : K = (3 × $10^{2}$ × 1,2 × 10^(-5)) / (15 × 10^(-2)).
+2. On donne : K = (3 × $10^{2}$ × 1,2 × $10^{-5}$) / (15 × $10^{-2}$).
    a. Donner l'écriture décimale de K.
    b. Donner l'écriture scientifique de K.
 
@@ -179,8 +179,8 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
    - A = $2^{3+5}$ = 2⁸.
    - B = $5^{7-4}$ = $5^{3}$.
    - C = $3^{2×4}$ = 3⁸.
-   - D = 10^(-3+8) / $10^{2}$ = 10⁵ / $10^{2}$ = 10^(5-2) = $10^{3}$.
-3. X = 7,45 × 10⁷ ; Y = 5,2 × 10^(-5).
+   - D = $10^{-3+8}$ / $10^{2}$ = 10⁵ / $10^{2}$ = $10^{5-2}$ = $10^{3}$.
+3. X = 7,45 × 10⁷ ; Y = 5,2 × $10^{-5}$.
 4. Dans le triangle ABC, M ∈ [AB], N ∈ [AC] et (MN) // (BC).
    D'après le théorème de Thalès : $\dfrac{AM}{AB}$ = $\dfrac{AN}{AC}$ = $\dfrac{MN}{BC}$.
    Soit : $\dfrac{3}{8}$ = $\dfrac{AN}{10}$ = $\dfrac{MN}{12}$.
@@ -197,10 +197,10 @@ Le câble franchit une vallée au-dessus d'une colline surmontée d'un pylône i
    c. Calcul de AC :  
       $\dfrac{5}{7}$,5 = $\dfrac{AC}{6}$ => AC = (5 × 6) / 7,5 = $\dfrac{30}{7}$,5 = 4 cm.
 2. 
-   K = (3 × $\dfrac{1{,}2}{15}$) × ($10^{2}$ × 10^(-5) / 10^(-2)) = ($\dfrac{3{,}6}{15}$) × (10^(-3) / 10^(-2))  
-   K = 0,24 × 10^(-1) = 0,024.  
+   K = (3 × $\dfrac{1{,}2}{15}$) × ($10^{2}$ × $10^{-5}$ / $10^{-2}$) = ($\dfrac{3{,}6}{15}$) × ($10^{-3}$ / $10^{-2}$)  
+   K = 0,24 × $10^{-1}$ = 0,024.  
    a. Écriture décimale : K = 0,024.  
-   b. Écriture scientifique : K = 2,4 × 10^(-2).
+   b. Écriture scientifique : K = 2,4 × $10^{-2}$.
 
 ### Niveau 3
 1. Les droites (HP) et (AD) sont toutes les deux perpendiculaires à la droite horizontale au sol (SA).
@@ -241,20 +241,20 @@ D. $\dfrac{6}{14}$
 *Explication :* En divisant numérateur et dénominateur par leur PGCD 12 : $\dfrac{36}{12}$ = 3 et $\dfrac{84}{12}$ = 7, soit $\dfrac{3}{7}$.
 
 **Question 3 :** Quelle est l'écriture scientifique du nombre 0,004 05 ?  
-A. 40,5 × 10^(-4)  
-B. 4,05 × 10^(-3)  
+A. 40,5 × $10^{-4}$  
+B. 4,05 × $10^{-3}$  
 C. 4,05 × $10^{3}$  
-D. 405 × 10^(-5)  
+D. 405 × $10^{-5}$  
 *Réponse correcte :* B  
-*Explication :* On décale la virgule de 3 rangs vers la droite pour avoir 4,05 (entre 1 et 10), donc 4,05 × 10^(-3).
+*Explication :* On décale la virgule de 3 rangs vers la droite pour avoir 4,05 (entre 1 et 10), donc 4,05 × $10^{-3}$.
 
-**Question 4 :** Que vaut l'expression 10⁴ × 10^(-7) sous forme d'une seule puissance de 10 ?  
-A. 10^(-3)  
-B. 10^(11)  
-C. 10^(-28)  
+**Question 4 :** Que vaut l'expression 10⁴ × $10^{-7}$ sous forme d'une seule puissance de 10 ?  
+A. $10^{-3}$  
+B. $10^{11}$  
+C. $10^{-28}$  
 D. $10^{3}$  
 *Réponse correcte :* A  
-*Explication :* 10⁴ × 10^(-7) = 10^(4 + (-7)) = 10^(-3).
+*Explication :* 10⁴ × $10^{-7}$ = $10^{4 + (-7)}$ = $10^{-3}$.
 
 **Question 5 :** Dans une configuration de Thalès avec (BC) // (DE), si AB = 4 cm, AD = 10 cm et AC = 6 cm, que vaut AE ?  
 A. 12 cm  

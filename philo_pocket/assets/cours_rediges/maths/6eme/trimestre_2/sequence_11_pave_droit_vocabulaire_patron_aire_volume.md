@@ -184,12 +184,12 @@ Puisqu'une page de cahier ou un tableau est une surface plate à 2 dimensions, o
 
 ### 1. Aire latérale et Aire totale d'un pavé droit
 
-#### A. L'aire latérale (A_latérale)
+#### A. L'aire latérale ($A_{lat}$érale)
 L'**aire latérale** est la surface occupée par les **4 faces verticales** du pavé droit (sans compter le fond ni le couvercle) :
 **Aire latérale = 2 × (L × h) + 2 × (l × h) = 2 × (L + l) × h**
 *(Elle correspond au périmètre de la base multiplié par la hauteur).*
 
-#### B. L'aire totale (A_totale)
+#### B. L'aire totale ($A_{totale}$)
 L'**aire totale** est la somme des aires des **6 faces rectangulaires** du pavé droit :
 **Aire totale = 2 × (L × l) + 2 × (L × h) + 2 × (l × h)**
 Ou sous forme factorisée :

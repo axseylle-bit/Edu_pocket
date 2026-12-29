@@ -166,7 +166,7 @@ Au cours du mois de décembre, on a relevé l'âge des 120 passagers d'un catama
    b) Volume du petit cône :
       V' = $k^{3}$ × V = ($\dfrac{1}{4}$)³ × 1 231,5 = ($\dfrac{1}{64}$) × 1 231,5 ≈ **19,24 m³**.
       Volume du tronc de cône :
-      V_tronc = V - V' = 1 231,5 - 19,24 = **1 212,26 m³**.
+      $V_{tronc}$ = V - V' = 1 231,5 - 19,24 = **1 212,26 m³**.
 
 #### Exercice 4
 1. Coordonnées des vecteurs :

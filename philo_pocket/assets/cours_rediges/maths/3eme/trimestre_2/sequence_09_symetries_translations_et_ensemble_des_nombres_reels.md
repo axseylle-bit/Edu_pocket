@@ -95,7 +95,7 @@ Sur le chantier de la route Transgabonaise entre Ndjolé et Alembé, un géomèt
    Z = {... ; -3 ; -2 ; -1 ; 0 ; 1 ; 2 ; 3 ; ...} (entiers positifs, négatifs ou nuls).
 3. **L'ensemble des nombres décimaux (D) :**
    Un nombre décimal peut s'écrire sous la forme $\dfrac{a}{10}$^n où a ∈ Z et n ∈ N. Son écriture décimale comporte un nombre **fini** de chiffres après la virgule.
-   *Exemples :* 0,75 = $\dfrac{75}{100}$ ; -3,4 = -34/10 ; 5 = $\dfrac{5}{1}$.
+   *Exemples :* 0,75 = $\dfrac{75}{100}$ ; -3,4 = $\dfrac{-34}{10}$ ; 5 = $\dfrac{5}{1}$.
 4. **L'ensemble des nombres rationnels (Q) :**
    Un nombre rationnel est un nombre qui peut s'écrire sous forme d'une **fraction $\dfrac{a}{b}$** où a ∈ Z et b ∈ Z* (b non nul). Son écriture décimale est soit finie, soit infinie périodique.
    *Exemples :* $\dfrac{1}{3}$ = 0,3333... (période 3) ; -$\dfrac{7}{11}$.

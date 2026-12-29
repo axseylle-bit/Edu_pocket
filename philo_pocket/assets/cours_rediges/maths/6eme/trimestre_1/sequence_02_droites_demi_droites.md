@@ -232,12 +232,12 @@ On place sur une feuille **4 points distincts** A, B, C et D. On suppose qu'aucu
 > - Deux équipes de techniciens travaillent en même temps :
 >   * L'équipe A installe des lampadaires à partir du transformateur T en avançant vers le rond-point de la Démocratie (point D).
 >   * L'équipe B installe des lampadaires à partir du même transformateur T en avançant en sens inverse vers le Ministère des Eaux et Forêts (point E).
-> - Le chef de chantier plante une balise de repérage B_1 sur la trajectoire de l'équipe A et une balise B_2 sur la trajectoire de l'équipe B.
+> - Le chef de chantier plante une balise de repérage $B_1$ sur la trajectoire de l'équipe A et une balise $B_2$ sur la trajectoire de l'équipe B.
 > 
 > **Questions et consignes :**
 > 1. Modélise la trajectoire de travail de l'équipe A et celle de l'équipe B à l'aide de notations mathématiques précises (droite ou demi-droite ?). Justifie ton choix.
 > 2. Les deux trajectoires de travail sont-elles des demi-droites opposées ? Énonce clairement les **3 conditions** qui te permettent de l'affirmer.
-> 3. Un technicien affirme : *« Le transformateur T est le point d'intersection des deux trajectoires et les balises B_1, T, B_2 sont des points alignés »*. A-t-il raison ? Justifie avec les définitions géométriques du cours.
+> 3. Un technicien affirme : *« Le transformateur T est le point d'intersection des deux trajectoires et les balises $B_1$, T, $B_2$ sont des points alignés »*. A-t-il raison ? Justifie avec les définitions géométriques du cours.
 
 ---
 
@@ -315,7 +315,7 @@ On place sur une feuille **4 points distincts** A, B, C et D. On suppose qu'aucu
 #### Solution détaillée :
 1. **Trajectoires :**   - Équipe A : La trajectoire démarre en T et se prolonge sans interruption vers le point D : c'est la **demi-droite [TD)**.   - Équipe B : La trajectoire démarre au même point T et se prolonge en sens inverse vers le point E : c'est la **demi-droite [TE)**.   - *Justification :* Les deux chantiers ont un point de départ imposé (le transformateur T) et progressent de manière continue dans un sens donné, ce qui correspond exactement à la définition géométrique d'une demi-droite.
 2. **Demi-droites opposées :**   Oui, les deux demi-droites [TD) et [TE) sont opposées car elles respectent rigoureusement les 3 critères officiels :   - Elles ont la **même origine** (le transformateur T).   - Elles sont situées sur la **même ligne droite** (l'avenue (d)).   - Elles vont dans **deux sens contraires** (l'une vers le rond-point D, l'autre vers le Ministère E).
-3. **Affirmation du technicien :**   Le technicien a totalement raison :   - Le point T appartient aux deux demi-droites, c'est leur point d'intersection unique : [TD) \cap [TE) = {T}.   - Comme les balises B_1 et B_2 sont plantées le long de la même avenue rectiligne (d) de part et d'autre de T, les points B_1, T et B_2 appartiennent tous à la droite (d) : ils sont donc **alignés**.
+3. **Affirmation du technicien :**   Le technicien a totalement raison :   - Le point T appartient aux deux demi-droites, c'est leur point d'intersection unique : [TD) $\cap$ [TE) = {T}.   - Comme les balises $B_1$ et $B_2$ sont plantées le long de la même avenue rectiligne (d) de part et d'autre de T, les points $B_1$, T et $B_2$ appartiennent tous à la droite (d) : ils sont donc **alignés**.
 
 ---
 
@@ -324,7 +324,7 @@ On place sur une feuille **4 points distincts** A, B, C et D. On suppose qu'aucu
 | Critères d'Évaluation | Indicateurs Précis Observables | Barème Attribué |
 | :--- | :--- | :---: |
 | **C1 : Pertinence** | • Choix judicieux de la demi-droite (origine T et sens déterminé).<br>• Identification correcte de l'avenue rectiligne comme support de droite (d).<br>• Compréhension intégrale du problème d'aménagement urbain. | **2,0 pts** |
-| **C2 : Utilisation des outils géométriques** | • Écriture exacte des notations avec crochet et parenthèse : [TD) et [TE).<br>• Énoncé précis et exact des 3 critères caractérisant les demi-droites opposées.<br>• Justification rigoureuse de l'alignement des balises (B_1, T, B_2 ∈ (d)). | **2,5 pts** |
+| **C2 : Utilisation des outils géométriques** | • Écriture exacte des notations avec crochet et parenthèse : [TD) et [TE).<br>• Énoncé précis et exact des 3 critères caractérisant les demi-droites opposées.<br>• Justification rigoureuse de l'alignement des balises ($B_1$, T, $B_2$ ∈ (d)). | **2,5 pts** |
 | **C3 : Cohérence du raisonnement** | • Enchaînement déductif fluide sans contradiction.<br>• Phrases de conclusion claires validant ou infirmant chaque propos.<br>• Vocabulaire géométrique employé avec exactitude (origine, sens, support, intersection). | **1,5 pt** |
 | **C4 : Critère de perfectionnement** | • Clarté de la rédaction, soin apporté aux notations, mise en valeur des justifications. | **1,0 pt** |
 | **TOTAL** | **Note globale attribuée à la situation-problème** | **7,0 / 7,0 pts** |

@@ -115,7 +115,7 @@ Dans cette écriture :
 > **Lecture des fractions :**  
 > On lit d'abord le numérateur (nombre normal), puis le dénominateur en ajoutant le suffixe **« -ième »** :  
 > * $\dfrac{3}{5}$ se lit « trois cinquièmes ».  
-> * 7/10 se lit « sept dixièmes ».  
+> * $\dfrac{7}{10}$ se lit « sept dixièmes ».  
 > * $\dfrac{5}{12}$ se lit « cinq douzièmes ».  
 > 
 > *Exceptions traditionnelles à connaître :*  
@@ -158,7 +158,7 @@ Deux fractions différentes peuvent représenter **exactement la même quantité
 
 * **Par division (simplification) :**  
   $\dfrac{15}{20}$ = (15 ÷ 5) / (20 ÷ 5) = **$\dfrac{3}{4}$**  
-  Les fractions 15/20 et 3/4 sont égales !
+  Les fractions $\dfrac{15}{20}$ et $\dfrac{3}{4}$ sont égales !
 
 ---
 
@@ -330,7 +330,7 @@ Sur une demi-droite graduée d'origine O, l'unité de longueur (entre 0 et 1) me
 Calculer les quantités suivantes en détaillant les étapes :
 1. Les $\dfrac{2}{3}$ d'un sac de 27 kg de farine de manioc.
 2. Les $\dfrac{3}{5}$ d'une somme de $45\,000$ FCFA.
-3. Les 3/10 des 600 élèves d'un collège d'Oyem.
+3. Les $\dfrac{3}{10}$ des 600 élèves d'un collège d'Oyem.
 
 ### Exercice 2.3 : Comparaison de deux fractions (Séance 1 & 2 - 2 points)
 Deux élèves de 6ème comparent leur temps de travail personnel :
@@ -371,7 +371,7 @@ Il organise la répartition de sa récolte de la manière suivante :
 * **Ex $1{,}2$ :** 
   1. a. $\dfrac{3}{4}$ = **12** / 16 (on multiplie par 4) ; b. $\dfrac{5}{7}$ = 20 / **28** (on multiplie par 4) ; c. $\dfrac{18}{24}$ = 3 / **4** (on divise par 6).
   2. $\dfrac{14}{21}$ = **$\dfrac{2}{3}$** (divisé par 7) ; $\dfrac{25}{35}$ = **$\dfrac{5}{7}$** (divisé par 5) ; $\dfrac{40}{50}$ = **$\dfrac{4}{5}$** (divisé par 10).
-* **Ex $1{,}3$ :** $\dfrac{1}{2}$ = **0,5** ; $\dfrac{3}{4}$ = **0,75** ; 7/10 = **0,7** ; $\dfrac{9}{2}$ = **4,5** ; $\dfrac{12}{100}$ = **0,12**.
+* **Ex $1{,}3$ :** $\dfrac{1}{2}$ = **0,5** ; $\dfrac{3}{4}$ = **0,75** ; $\dfrac{7}{10}$ = **0,7** ; $\dfrac{9}{2}$ = **4,5** ; $\dfrac{12}{100}$ = **0,12**.
 
 ### Corrigé Niveau 2 :
 * **Ex $2{,}1$ :** 1. Découpée en 6 parts de 1 cm. 2. A à 1 cm de l'origine O, B à 3 cm, C à 5 cm, D à 7 cm (au-delà de 1).

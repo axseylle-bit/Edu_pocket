@@ -81,7 +81,7 @@
    b. Une pyramide régulière à base carrée a une hauteur de 15 cm et une base de 10 cm de côté.  
       Calculer son volume total $V_1$.  
    c. On coupe cette pyramide par un plan parallèle à la base situé à 6 cm du sommet (k = $\dfrac{6}{15}$ = $\dfrac{2}{5}$).  
-      Calculer le volume V_sommet de la petite pyramide et le volume V_tronc du tronc restant.
+      Calculer le volume $V_{sommet}$ de la petite pyramide et le volume $V_{tronc}$ du tronc restant.
 
 ---
 
@@ -97,7 +97,7 @@ Pour accueillir des avions gros-porteurs et sécuriser les pistes, l'Agence Nati
    Un bac de stockage de sable d'urgence a la forme d'un tronc de pyramide régulière à base carrée :  
    - Grande base carrée supérieure de côté 6 m.  
    - Petite base carrée inférieure de côté 3 m.  
-   - Hauteur du tronc h_t = 4 m (hauteur totale de la pyramide d'origine H = 8 m).  
+   - Hauteur du tronc $h_t$ = 4 m (hauteur totale de la pyramide d'origine H = 8 m).  
    a. Calculer le volume de sable maximal que peut contenir cette trémie en mètres cubes.  
    b. Si un camion déverse 45 m³ de sable dans la trémie, celle-ci débordera-t-elle ?
 
@@ -158,8 +158,8 @@ Au terminal de fret de Franceville, un convoyeur à bande transporteuse charge d
    a. Hexagone : Angle au centre = 360° / 6 = **60°**. Angle au sommet = **120°**.  
    b. $V_1$ = ($\dfrac{1}{3}$) × $10^{2}$ × 15 = ($\dfrac{1}{3}$) × 100 × 15 = 100 × 5 = **500 cm³**.  
    c. k = $\dfrac{2}{5}$ = 0,4.  
-      V_sommet = $k^{3}$ × $V_1$ = ($\dfrac{2}{5}$)³ × 500 = ($\dfrac{8}{125}$) × 500 = 8 × 4 = **32 cm³**.  
-      V_tronc = 500 - 32 = **468 cm³**.
+      $V_{sommet}$ = $k^{3}$ × $V_1$ = ($\dfrac{2}{5}$)³ × 500 = ($\dfrac{8}{125}$) × 500 = 8 × 4 = **32 cm³**.  
+      $V_{tronc}$ = 500 - 32 = **468 cm³**.
 
 ### PARTIE C : Grand problème d'intégration
 1. Hauteur inaccessible du mât SH :  
@@ -169,9 +169,9 @@ Au terminal de fret de Franceville, un convoyeur à bande transporteuse charge d
    **SH = 20$\sqrt{3}$ mètres ≈ 34,64 m**.
 2. Trémie à sable (tronc de pyramide) :  
    Rapport k = $\dfrac{3}{6}$ = $\dfrac{1}{2}$.  
-   Volume grande pyramide : V_total = ($\dfrac{1}{3}$) × $6^{2}$ × 8 = ($\dfrac{1}{3}$) × 36 × 8 = 12 × 8 = 96 m³.  
-   Volume sommet coupé : V_sommet = ($\dfrac{1}{2}$)³ × 96 = ($\dfrac{1}{8}$) × 96 = 12 m³.  
-   a. Volume utile V_trémie = 96 - 12 = **84 m³**.  
+   Volume grande pyramide : $V_{total}$ = ($\dfrac{1}{3}$) × $6^{2}$ × 8 = ($\dfrac{1}{3}$) × 36 × 8 = 12 × 8 = 96 m³.  
+   Volume sommet coupé : $V_{sommet}$ = ($\dfrac{1}{2}$)³ × 96 = ($\dfrac{1}{8}$) × 96 = 12 m³.  
+   a. Volume utile $V_{tr}$émie = 96 - 12 = **84 m³**.  
    b. Comme 45 m³ < 84 m³, la trémie ne débordera absolument pas (elle sera remplie à un peu plus de la moitié).
 
 ---
@@ -257,11 +257,11 @@ D. Impossible à savoir
 *Réponse correcte :* B  
 *Explication :* Le produit en croix est nul : 3(4) - (-6)(-2) = 12 - 12 = 0, donc les vecteurs sont colinéaires (v = -2 u).
 
-**Question 8 :** Comment calcule-t-on le volume d'un tronc de pyramide V_tronc ?  
-A. V_total × k  
-B. V_total - V_sommet  
-C. V_total / k  
-D. V_total + V_sommet  
+**Question 8 :** Comment calcule-t-on le volume d'un tronc de pyramide $V_{tronc}$ ?  
+A. $V_{total}$ × k  
+B. $V_{total}$ - $V_{sommet}$  
+C. $V_{total}$ / k  
+D. $V_{total}$ + $V_{sommet}$  
 *Réponse correcte :* B  
 *Explication :* Le volume du tronc est la différence entre le volume de la pyramide complète et le volume du sommet coupé.
 

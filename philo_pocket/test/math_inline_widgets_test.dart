@@ -25,6 +25,20 @@ void main() {
       expect(prepareRichMathMarkdown('11,93 / 20'), '11,93 / 20');
       expect(prepareRichMathMarkdown('7,0 / 7'), '7,0 / 7');
     });
+
+    test('lie les delimiteurs et gere norme et racine de quotient', () {
+      final lineSub = prepareRichMathMarkdown(r'la droite ($d_1$)');
+      expect(lineSub, contains('(d₁)'));
+
+      final xSub = prepareRichMathMarkdown(r'abscisse ($x_A$)');
+      expect(xSub, contains('(\u2060⟦sub:x¦A⟧\u2060)'));
+
+      final norm = prepareRichMathMarkdown(r'$\|\vec{u}\|$');
+      expect(norm, contains('‖\u2060⟦vec:u⟧\u2060‖'));
+
+      final sqrtFrac = prepareRichMathMarkdown(r'$\sqrt{\dfrac{a}{b}}$');
+      expect(sqrtFrac, contains('⟦sqrt:a/b⟧'));
+    });
   });
 
   group('MarkdownBody + buildMathMarkdownBuilders', () {

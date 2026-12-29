@@ -161,10 +161,10 @@ Dans un agrandissement ou une réduction de rapport k :
 Une trémie industrielle d'évacuation de manganèse a la forme d'un tronc de pyramide régulière à base carrée :
 - La grande pyramide virtuelle complète a une hauteur totale H = 10 m et une base carrée de côté C = 6 m.
 - Le plan de découpe inférieur est situé à une distance h = 4 m du sommet.
-1. Calculer le volume total V_total de la grande pyramide complète.
+1. Calculer le volume total $V_{total}$ de la grande pyramide complète.
 2. Déterminer le coefficient de réduction k de la petite pyramide supérieure.
-3. Calculer le volume V_petit de la petite pyramide évacuée.
-4. En déduire la capacité utile de stockage V_trémie du tronc de pyramide en mètres cubes et en litres.
+3. Calculer le volume $V_{petit}$ de la petite pyramide évacuée.
+4. En déduire la capacité utile de stockage $V_{tr}$émie du tronc de pyramide en mètres cubes et en litres.
 5. Si une sonde thermique mesure une température T telle que |T - 45| ≤ 3 °C, donner l'intervalle de température admissible pour les ouvriers.
 
 ---
@@ -201,10 +201,10 @@ Une trémie industrielle d'évacuation de manganèse a la forme d'un tronc de py
 
 ### Niveau 3
 1. Base = $6^{2}$ = 36 m².  
-   V_total = ($\dfrac{1}{3}$) × 36 × 10 = 12 × 10 = **120 m³**.
+   $V_{total}$ = ($\dfrac{1}{3}$) × 36 × 10 = 12 × 10 = **120 m³**.
 2. k = $\dfrac{h}{H}$ = $\dfrac{4}{10}$ = **$\dfrac{2}{5}$ = 0,4**.
-3. V_petit = $k^{3}$ × V_total = (0,4)³ × 120 = 0,064 × 120 = **7,68 m³** (ou ($\dfrac{8}{125}$) × 120 = $\dfrac{48}{5}$ = 9,6 m³ si k = 4/10 simplifié : attention (4/10)³ = 64/1000 = 0,064 ; 0,064 × 120 = 7,68 m³).
-4. V_trémie = V_total - V_petit = 120 - 7,68 = **112,32 m³**.  
+3. $V_{petit}$ = $k^{3}$ × $V_{total}$ = (0,4)³ × 120 = 0,064 × 120 = **7,68 m³** (ou ($\dfrac{8}{125}$) × 120 = $\dfrac{48}{5}$ = 9,6 m³ si k = $\dfrac{4}{10}$ simplifié : attention ($\dfrac{4}{10}$)³ = 64/1000 = 0,064 ; 0,064 × 120 = 7,68 m³).
+4. $V_{tr}$émie = $V_{total}$ - $V_{petit}$ = 120 - 7,68 = **112,32 m³**.  
    En litres : 112,32 × $1\,000$ = **$112\,320$ litres**.
 5. |T - 45| ≤ 3 équivaut à la distance entre T et 45 inférieure ou égale à 3 :  
    45 - 3 ≤ T ≤ 45 + 3, soit **42 °C ≤ T ≤ 48 °C**. L'intervalle est [42 ; 48].

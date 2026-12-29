@@ -31,7 +31,7 @@
 | Phase didactique | Durée indicative | Activités de l'enseignant | Activités de l'élève | Traces écrites & Outils |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Découverte / Situation-problème** | 1 séance de 50 min | Présente le stockage d'un grenier à maïs pyramidal à Koulamoutou et la comparaison des moyennes de deux classes de 3ème au BEPC blanc. | Manipule un solide en 3D, déplie son patron. Ordonne les notes d'élèves pour trouver la note centrale (médiane). | Maquette de pyramide démontable, ardoise, règle. |
-| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la moyenne pondérée x̄ = (∑ n_i × x_i) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = ($\dfrac{1}{3}$)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
+| **2. Apprentissage systématique** | 2 séances de 50 min | Formalise la moyenne pondérée x̄ = (∑ $n_i$ × $x_i$) / N, la définition rigoureuse de la médiane (N pair ou impair) et la formule du volume V = ($\dfrac{1}{3}$)×B×h. | Note les définitions statistiques et spatiales. S'exerce à calculer les centres de classes et applique la formule du volume. | Cahier de cours : formules encadrées, patron type d'une pyramide. |
 | **3. Entraînement / Réinvestissement** | 2 séances de 50 min | Propose des exercices : calculs de volumes de pyramides régulières à base carrée et rectangulaire, calculs de médiane et d'étendue sur des données réelles. | Trace les patrons au compas et à la règle graduée. Rédige les calculs d'aire de base puis de volume en m³ et litres. | Fiche de TD niveaux 1 et 2, calculatrice. |
 | **4. Évaluation / Intégration** | 1 séance de 50 min | Soumet le problème de dimensionnement d'un monument commémoratif pyramidal à Libreville et le mini-quiz PhiloPocket. | Mobilise volume de pyramide et paramètres statistiques pour valider le projet d'aménagement. | Fiche TD niveau 3, mini-quiz QCM PhiloPocket (8 questions). |
 
@@ -114,7 +114,7 @@ Le patron d'une pyramide régulière à base carrée est constitué :
 1. **Aire de la base (B) :**
    - Si la base est un carré de côté c : **B = $c^{2}$**.
    - Si la base est un rectangle de dimensions L et l : **B = L × l**.
-   - Si la base est un triangle de base b et hauteur relative h_t : **B = (b × h_t) / 2**.
+   - Si la base est un triangle de base b et hauteur relative $h_t$ : **B = (b × $h_t$) / 2**.
 2. **Volume d'une pyramide (V) :**
    Le volume d'une pyramide quelconque est égal au tiers du produit de l'aire de sa base par sa hauteur :
    **V = ($\dfrac{1}{3}$) × B × h = (B × h) / 3**.

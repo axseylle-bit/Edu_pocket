@@ -329,7 +329,7 @@ Combien vaut 4,07 × 100 ?
 * C) $4\,070$
 * D) 0,407
 * **Bonne réponse : B**
-* *Justification didactique :* On déplace la virgule de 2 rangs vers la droite : 4,07 \rightarrow 407.
+* *Justification didactique :* On déplace la virgule de 2 rangs vers la droite : 4,07 $\rightarrow$ 407.
 
 ---
 

@@ -73,7 +73,7 @@ Au terme du Palier 3, l'élève de 5ème doit être capable d'intégrer de mani�
 Comme 8 > 7, le compas ne se recoupera jamais ! Les deux arcs de cercle sont trop courts. La construction est **impossible**.
 
 #### Atelier Remédiation B : Simplification de fractions
-*Erreur fréquente :* Confondre diviseur et soustraction : « $\dfrac{15}{25}$ = (15 - 5) / (25 - 5) = 10/20 ».  
+*Erreur fréquente :* Confondre diviseur et soustraction : « $\dfrac{15}{25}$ = (15 - 5) / (25 - 5) = $\dfrac{10}{20}$ ».  
 *Remédiation :* Insister sur le fait que la division préserve la part de gâteau, la soustraction détruit la proportion. Pour $\dfrac{15}{25}$, on divise par 5 : $\dfrac{15}{25}$ = (15 ÷ 5) / (25 ÷ 5) = $\dfrac{3}{5}$.
 
 ---
@@ -146,7 +146,7 @@ d) Longueurs : 12 cm, 5 cm, 7 cm.
 1. Rendre irréductibles les fractions : $\dfrac{48}{60}$ ; $\dfrac{63}{105}$ ; $\dfrac{75}{125}$.  
 2. Comparer :  
    a) $\dfrac{5}{8}$ et $\dfrac{7}{12}$ (en réduisant au dénominateur 24).  
-   b) 13/11 et 9/10 (sans réduire au même dénominateur, en justifiant par rapport à 1).  
+   b) $\dfrac{13}{11}$ et $\dfrac{9}{10}$ (sans réduire au même dénominateur, en justifiant par rapport à 1).  
    c) $\dfrac{8}{15}$ et $\dfrac{8}{21}$.  
 
 ---

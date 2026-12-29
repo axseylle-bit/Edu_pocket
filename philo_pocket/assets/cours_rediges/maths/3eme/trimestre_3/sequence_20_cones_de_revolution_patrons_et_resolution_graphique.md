@@ -144,7 +144,7 @@ Pour abriter les visiteurs du parc de la Mondah (nord de Libreville), l'Agence N
 
 1. Calculer la longueur de la génératrice g du toit au centimètre près.
 2. Calculer l'angle α du patron du toit au degré près.
-3. Calculer l'aire latérale du toit en utilisant la formule A_lat = π × r × g (prendre π ≈ 3,1416).
+3. Calculer l'aire latérale du toit en utilisant la formule $A_{lat}$ = π × r × g (prendre π ≈ 3,1416).
 4. Chaque mètre carré de toiture nécessite 45 bardeaux de bois vendus par paquets de 50 unités à $18\,500$ FCFA le paquet.
    a) Combien de bardeaux faut-il commander au total en prévoyant 10% de marge de découpe ?
    b) Combien de paquets complets faut-il acheter et quel est le coût total de la toiture ?
@@ -198,7 +198,7 @@ Le point d'intersection est **I(2 ; 3)**.
    **g = $\sqrt{14{,}0625}$ = 3,75 mètres** (exactement 3 m et 75 cm).
 2. α = ($\dfrac{r}{g}$) × 360° = ($\dfrac{3}{3}$,75) × 360° = 0,8 × 360° = **288°**.
 3. Aire latérale :
-   A_lat = π × r × g = 3,1416 × 3 × 3,75 = **35,343 m²** (environ 35,34 m²).
+   $A_{lat}$ = π × r × g = 3,1416 × 3 × 3,75 = **35,343 m²** (environ 35,34 m²).
 4. a) Nombre de bardeaux de base :
       35,343 × 45 ≈ 1 590,4 bardeaux.
       Avec 10% de marge de découpe supplémentaire :

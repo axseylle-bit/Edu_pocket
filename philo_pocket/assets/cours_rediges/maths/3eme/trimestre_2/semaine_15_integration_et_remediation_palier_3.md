@@ -66,7 +66,7 @@ Le bassin de décantation est une pyramide régulière inversée de sommet S' or
 - Lors d'une phase de filtrage, le niveau de boues atteint une hauteur h = 3 m à partir du sommet.
 1. Calculer le volume total du bassin de décantation en mètres cubes.
 2. Calculer le coefficient de réduction k de la petite pyramide de boues.
-3. Calculer le volume V_boues occupé par les sédiments.
+3. Calculer le volume $V_{boues}$ occupé par les sédiments.
 4. En déduire le volume utile d'eau claire restante (le tronc de pyramide) en mètres cubes et en litres.
 
 #### Volet C : Tolérance physico-chimique et radicaux
@@ -151,10 +151,10 @@ Dans la province de l'Ogooué-Ivindo, un campement écotouristique installe une 
 
 ### Volet B : Réservoir pyramidal
 1. Base = $6^{2}$ = 36 m².  
-   V_total = ($\dfrac{1}{3}$) × 36 × 9 = 12 × 9 = **108 m³**.
+   $V_{total}$ = ($\dfrac{1}{3}$) × 36 × 9 = 12 × 9 = **108 m³**.
 2. k = $\dfrac{h}{H}$ = $\dfrac{3}{9}$ = **$\dfrac{1}{3}$**.
-3. V_boues = $k^{3}$ × V_total = ($\dfrac{1}{3}$)³ × 108 = ($\dfrac{1}{27}$) × 108 = **4 m³**.
-4. Volume d'eau claire (tronc) : V_eau = V_total - V_boues = 108 - 4 = **104 m³**.  
+3. $V_{boues}$ = $k^{3}$ × $V_{total}$ = ($\dfrac{1}{3}$)³ × 108 = ($\dfrac{1}{27}$) × 108 = **4 m³**.
+4. Volume d'eau claire (tronc) : $V_{eau}$ = $V_{total}$ - $V_{boues}$ = 108 - 4 = **104 m³**.  
    En litres : 104 × $1\,000$ = **$104\,000$ litres**.
 
 ### Volet C : Tolérance et calcul numérique

@@ -19,9 +19,9 @@
 1. **Identifier et décrire un prisme droit** : deux bases polygonales parallèles et superposables, des faces latérales rectangulaires perpendiculaires aux bases, des arêtes latérales de même longueur égale à la hauteur h.
 2. **Construire et reconnaître le patron d'un prisme droit** (notamment à base triangulaire ou trapézoïdale).
 3. **Calculer l'aire latérale et l'aire totale d'un prisme droit** :
-   - Aire latérale = Périmètre de base × hauteur (A_lat = P_base × h)
-   - Aire totale = Aire latérale + 2 × Aire de base (A_tot = A_lat + 2 × A_base).
-4. **Calculer le volume d'un prisme droit** : Volume = Aire de base × hauteur (V = A_base × h).
+   - Aire latérale = Périmètre de base × hauteur ($A_{lat}$ = $P_{base}$ × h)
+   - Aire totale = Aire latérale + 2 × Aire de base ($A_{tot}$ = $A_{lat}$ + 2 × $A_{base}$).
+4. **Calculer le volume d'un prisme droit** : Volume = Aire de base × hauteur (V = $A_{base}$ × h).
 5. **Définir l'opposé d'un vecteur** : vecteur $\overrightarrow{BA}$ = - vecteur $\overrightarrow{AB}$, et effectuer la **différence de deux vecteurs** : vecteur $\vec{u}$ - vecteur $\vec{v}$ = vecteur $\vec{u}$ + (- vecteur $\vec{v}$).
 6. **Résoudre des problèmes de cubage forestier et de stockage de matériaux** en contexte gabonais (cubage de billes de bois d'okoumé équarries à Ntoum, silos à grain à Franceville).
 
@@ -66,27 +66,27 @@ Un **prisme droit** est un solide de l'espace composé de :
 - Des **arêtes latérales** toutes de même longueur, perpendiculaires aux bases. Cette longueur commune est la **hauteur h** du prisme droit.
 
 #### B. Formules d'Aires
-1. **Aire latérale (A_lat) :**  
+1. **Aire latérale ($A_{lat}$) :**  
    C'est la somme des aires de toutes les faces latérales rectangulaires. En dépliant le patron, toutes les faces latérales forment un grand rectangle unique dont la longueur est le périmètre de la base et la largeur est la hauteur h :  
-   **A_lat = Périmètre de base × hauteur = P_base × h**
-2. **Aire totale (A_tot) :**  
+   **$A_{lat}$ = Périmètre de base × hauteur = $P_{base}$ × h**
+2. **Aire totale ($A_{tot}$) :**  
    C'est la somme de l'aire latérale et des aires des deux bases :  
-   **A_tot = A_lat + 2 × A_base**
+   **$A_{tot}$ = $A_{lat}$ + 2 × $A_{base}$**
 
 #### C. Formule du Volume (V)
 Le volume d'un prisme droit est le produit de l'aire d'une base par la hauteur du prisme :  
-**Volume = Aire de base × hauteur = A_base × h**  
+**Volume = Aire de base × hauteur = $A_{base}$ × h**  
 *(Attention : l'aire de la base et la hauteur doivent être exprimées dans des unités correspondantes !)*
 
 *Application aux cales de Ntoum :*  
 1. **Aire de base (triangle rectangle) :**  
-   A_base = (15 × 20) / 2 = $\dfrac{300}{2}$ = **150 cm²**.
+   $A_{base}$ = (15 × 20) / 2 = $\dfrac{300}{2}$ = **150 cm²**.
 2. **Périmètre de base :**  
-   P_base = 15 + 20 + 25 = **60 cm**.
+   $P_{base}$ = 15 + 20 + 25 = **60 cm**.
 3. **Aire latérale :**  
-   A_lat = 60 × 60 = **$3\,600$ cm²**.
+   $A_{lat}$ = 60 × 60 = **$3\,600$ cm²**.
 4. **Aire totale :**  
-   A_tot = $3\,600$ + 2 × 150 = $3\,600$ + 300 = **$3\,900$ cm²**.
+   $A_{tot}$ = $3\,600$ + 2 × 150 = $3\,600$ + 300 = **$3\,900$ cm²**.
 5. **Volume :**  
    V = 150 × 60 = **$9\,000$ cm³ = 9 dm³ (ou 9 litres)** de bois.
 
@@ -94,7 +94,7 @@ Le volume d'un prisme droit est le produit de l'aire d'une base par la hauteur d
 
 ### 3. Astuces PhiloPocket 💡 & Pièges à éviter ⚠️
 > 💡 **Astuce PhiloPocket :** La "hauteur" d'un prisme droit n'est pas forcément verticale ! Si le prisme est couché sur une face latérale (comme une tente de camping ou une auge), sa hauteur h est la distance horizontale séparant les deux bases triangulaires parallèles !  
-> ⚠️ **Piège à éviter :** Ne confondez pas la hauteur du triangle de base avec la hauteur du prisme ! Notez toujours h_triangle pour la base et H_prisme pour la hauteur du solide.
+> ⚠️ **Piège à éviter :** Ne confondez pas la hauteur du triangle de base avec la hauteur du prisme ! Notez toujours $h_{triangle}$ pour la base et $H_{prisme}$ pour la hauteur du solide.
 
 ---
 
@@ -285,7 +285,7 @@ B. Aire de la base × Hauteur
 C. 2 × Périmètre de la base  
 D. Hauteur au carré  
 *Réponse correcte :* A  
-*Explication :* En déroulant le patron, les faces latérales forment un grand rectangle de dimensions P_base et h : A_lat = P_base × h.
+*Explication :* En déroulant le patron, les faces latérales forment un grand rectangle de dimensions $P_{base}$ et h : $A_{lat}$ = $P_{base}$ × h.
 
 **Question 7 :** Si un prisme droit a 5 faces au total, quelle est la nature de sa base ?  
 A. Un rectangle  

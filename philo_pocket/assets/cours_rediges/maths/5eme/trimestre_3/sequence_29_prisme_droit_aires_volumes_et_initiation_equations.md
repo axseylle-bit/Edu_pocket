@@ -70,13 +70,13 @@ Cette citerne a la forme d'un prisme droit couché :
 ### 2. Cours magistral : Formules d'Aires et de Volume
 
 #### A. L'Aire Latérale et l'Aire Totale
-- **Aire latérale (A_lat) :** C'est la somme des aires de toutes les faces latérales rectangulaires. Comme leur réunion forme un grand rectangle déroulé de longueur P_base et de largeur h :  
+- **Aire latérale ($A_{lat}$) :** C'est la somme des aires de toutes les faces latérales rectangulaires. Comme leur réunion forme un grand rectangle déroulé de longueur $P_{base}$ et de largeur h :  
   > **Aire latérale = Périmètre de base × hauteur du prisme**  
-  > **A_lat = P_base × h**
+  > **$A_{lat}$ = $P_{base}$ × h**
 
-- **Aire totale (A_tot) :** C'est la somme de l'aire latérale et des aires des deux bases :  
+- **Aire totale ($A_{tot}$) :** C'est la somme de l'aire latérale et des aires des deux bases :  
   > **Aire totale = Aire latérale + 2 × Aire d'une base**  
-  > **A_tot = A_lat + 2 × B**
+  > **$A_{tot}$ = $A_{lat}$ + 2 × B**
 
 #### B. Le Volume du Prisme Droit
 Le volume mesure l'espace intérieur occupé par le solide.
@@ -259,9 +259,9 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
 ### Corrigé Niveau 2
 - **Exercice $2{,}1$ :**  
   1. Périmètre de base = 6 + 8 + 10 = **24 cm**. (0,5 pt)  
-  2. Aire latérale = P_base × h = 24 × 15 = **360 cm²**. (1 pt)  
+  2. Aire latérale = $P_{base}$ × h = 24 × 15 = **360 cm²**. (1 pt)  
   3. Aire de base (triangle rectangle) = (6 × 8) / 2 = $\dfrac{48}{2}$ = **24 cm²**. (1 pt)  
-  4. Aire totale = A_lat + 2 × B = 360 + 2 × 24 = 360 + 48 = **408 cm²**. (1 pt)  
+  4. Aire totale = $A_{lat}$ + 2 × B = 360 + 2 × 24 = 360 + 48 = **408 cm²**. (1 pt)  
   5. Volume = B × h = 24 × 15 = **360 cm³**.  
      En centilitres : 360 cm³ = 360 mL = **36 cL** (ou 0,36 L). (1 pt)  
 
@@ -277,7 +277,7 @@ La cuve est un **prisme droit horizontal dont la base est un triangle isocèle**
 
 ### Corrigé Niveau 3 (Cuve de Mouila)
 1. **Partie A : Contenance**  
-   a) Aire du triangle de base : B = (b × h_triangle) / 2 = (2 × 1,8) / 2 = **1,8 m²**. (1 pt)  
+   a) Aire du triangle de base : B = (b × $h_{triangle}$) / 2 = (2 × 1,8) / 2 = **1,8 m²**. (1 pt)  
    b) Volume de la cuve : V = B × h = 1,8 × 5 = **9 m³**. (1 pt)  
    c) Capacité en Litres : 9 m³ = 9 × $1\,000$ = **$9\,000$ Litres**. (1 pt)  
    d) Périmètre de base = 2 + 2,1 + 2,1 = 6,2 mètres.  

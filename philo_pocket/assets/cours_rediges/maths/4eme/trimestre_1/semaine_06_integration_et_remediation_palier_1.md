@@ -156,10 +156,10 @@ Le panneau ABCD a pour centre le point O. Ses dimensions sont AB = 6 m et BC = 2
 1. Nombre de micro-LEDs par mât :  
    N = $2^{3}$ × 2⁵ = $2^{3}$⁺⁵ = **2⁸ micro-LEDs** (soit 256 LEDs). *(1 pt)*
 2. Puissance d'un mât :  
-   P_mât = 2⁸ × $2^{2}$ = 2⁸⁺² = **2¹⁰ watts**. *(1 pt)*  
+   $P_m$ât = 2⁸ × $2^{2}$ = 2⁸⁺² = **2¹⁰ watts**. *(1 pt)*  
    Valeur exacte : 2¹⁰ = **$1\,024$ watts**. *(0,5 pt)*
 3. Puissance des 4 mâts :  
-   4 = $2^{2}$. Donc P_totale = $2^{2}$ × 2¹⁰ = $2^{2}$⁺¹⁰ = **2¹² watts** (soit $4\,096$ watts). *(1,5 pt)*
+   4 = $2^{2}$. Donc $P_{totale}$ = $2^{2}$ × 2¹⁰ = $2^{2}$⁺¹⁰ = **2¹² watts** (soit $4\,096$ watts). *(1,5 pt)*
 
 #### Partie D : Géométrie et symétries (5 points)
 1. Dans le rectangle ABCD de centre O, le point O est le milieu des diagonales [AC] et [BD].  

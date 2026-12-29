@@ -469,7 +469,7 @@ Le montant total à prévoir par la mairie d'Akanda est de **$197\,820$ FCFA**.
 | :--- | :--- | :---: |
 | **Critère 1 : Pertinence de la production (C1)** | - L'élève identifie correctement le problème comme un calcul de périmètres de cercles.<br>- Distinction claire entre diamètre (14 m), rayon (7 m) et rayon réduit (5 m). | **2,0 pts** |
 | **Critère 2 : Utilisation correcte des outils mathématiques (C2)** | - Application exacte des formules P = π × D et P = 2 × π × R.<br>- Remplacement rigoureux de π par 3,14.<br>- Multiplication correcte par le prix unitaire ($4\,500$ FCFA). | **2,0 pts** |
-| **Critère 3 : Cohérence de la réponse (C3)** | - Calculs numériques sans erreur : P_1 = 43,96 m, Coût = $197\,820$ FCFA, R_2 = 5 m, P_2 = 31,4 m.<br>- Enchaînement logique des étapes de résolution. | **2,0 pts** |
+| **Critère 3 : Cohérence de la réponse (C3)** | - Calculs numériques sans erreur : $P_1$ = 43,96 m, Coût = $197\,820$ FCFA, $R_2$ = 5 m, $P_2$ = 31,4 m.<br>- Enchaînement logique des étapes de résolution. | **2,0 pts** |
 | **Critère 4 : Présentation & Soin (C4)** | - Présence indispensable des unités de mesure (mètres, FCFA).<br>- Clarté de la mise en page et phrases de conclusion bien formulées. | **1,0 pt** |
 | **NOTE FINALE** | **TOTAL SUR 7 POINTS (ÉVALUATION CERTIFICATIVE IPN)** | **7,0 / 7** |
 

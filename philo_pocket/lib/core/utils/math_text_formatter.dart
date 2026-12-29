@@ -381,7 +381,11 @@ class MathTextFormatter {
     // Protéger les accolades littérales d'ensembles (\{ et \}).
     s = s.replaceAll(r'\{', _lbraceToken).replaceAll(r'\}', _rbraceToken);
     s = s.replaceAll(r'\%', '%');
-    s = s.replaceAll(RegExp(r'\\[,;:!]|\\q?quad\b'), ' ');
+    s = s.replaceAll(r'\|', '‖');
+    s = s.replaceAll(RegExp(r'\\(?:lVert|rVert)\b'), '‖');
+    s = s.replaceAll(r'\,', '\u202F');
+    s = s.replaceAll(RegExp(r'\\[;:!]|\\q?quad\b'), ' ');
+    s = s.replaceAll(r'\/', '/');
 
     // Délimiteurs \left et \right.
     s = s.replaceAll(RegExp(r'\\left\s*\.|\\right\s*\.'), '');
@@ -528,6 +532,7 @@ class MathTextFormatter {
       r'\mathit',
       r'\textbf',
       r'\operatorname',
+      r'\mathbin',
     ]) {
       s = _replaceCommandWithArgs(s, cmd, 1, (args) => args[0]);
     }

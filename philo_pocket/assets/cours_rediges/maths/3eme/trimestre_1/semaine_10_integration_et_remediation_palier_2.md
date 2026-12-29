@@ -54,7 +54,7 @@
 1. **Exercice 1 : Arithmétique et puissances (2,5 points)**  
    On donne les nombres A et B :  
    A = ($\dfrac{7}{5}$) - ($\dfrac{4}{5}$) × ($\dfrac{1}{3}$)  
-   B = (3 × 10⁵ × 4 × 10^(-2)) / (6 × $10^{2}$)  
+   B = (3 × 10⁵ × 4 × $10^{-2}$) / (6 × $10^{2}$)  
    a. Calculer A et donner le résultat sous forme d'une fraction irréductible.  
    b. Donner l'écriture décimale puis l'écriture scientifique de B.  
    c. Calculer le PGCD de 540 et 360 par l'algorithme d'Euclide et simplifier la fraction $\dfrac{360}{540}$.
@@ -133,7 +133,7 @@ Le terminal logistique d'Owendo stocke le manganèse sous deux hangars pyramidau
 ### PARTIE A : Activités numériques et algébriques
 1. 
    a. A = $\dfrac{7}{5}$ - ($\dfrac{4}{5}$)×($\dfrac{1}{3}$) = $\dfrac{7}{5}$ - $\dfrac{4}{15}$ = $\dfrac{21}{15}$ - $\dfrac{4}{15}$ = **$\dfrac{17}{15}$**.  
-   b. B = (3 × $\dfrac{4}{6}$) × (10⁵ × 10^(-2) / $10^{2}$) = ($\dfrac{12}{6}$) × ($10^{3}$ / $10^{2}$) = 2 × 10¹ = 20.  
+   b. B = (3 × $\dfrac{4}{6}$) × (10⁵ × $10^{-2}$ / $10^{2}$) = ($\dfrac{12}{6}$) × ($10^{3}$ / $10^{2}$) = 2 × 10¹ = 20.  
       Écriture décimale : **20**. Écriture scientifique : **2,0 × 10¹**.  
    c. Algorithme d'Euclide pour 540 et 360 :  
       540 = 360 × 1 + 180  
@@ -257,12 +257,12 @@ D. 0,70
 *Explication :* P(À l'heure) = 1 - P(Retard) = 1 - 0,15 = 0,85.
 
 **Question 7 :** Quelle est l'écriture scientifique de 0,000 789 ?  
-A. 78,9 × 10^(-5)  
-B. 7,89 × 10^(-4)  
+A. 78,9 × $10^{-5}$  
+B. 7,89 × $10^{-4}$  
 C. 7,89 × 10⁴  
-D. 789 × 10^(-6)  
+D. 789 × $10^{-6}$  
 *Réponse correcte :* B  
-*Explication :* 7,89 × 10^(-4) est la forme scientifique valide (7,89 compris entre 1 et 10).
+*Explication :* 7,89 × $10^{-4}$ est la forme scientifique valide (7,89 compris entre 1 et 10).
 
 **Question 8 :** Quelle est la médiane d'une série de 9 notes ordonnées ?  
 A. La 4ème note  

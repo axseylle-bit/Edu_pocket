@@ -92,9 +92,9 @@ Le manuel technique de sécurité stipule que toute valeur numérique doit être
 ### 2. Cours magistral : Rendre rationnel un dénominateur
 
 #### A. Cas d'un dénominateur simple de type k$\sqrt{b}$
-Pour éliminer le radical au dénominateur de a / (k$\sqrt{b}$), on multiplie le numérateur et le dénominateur par **$\sqrt{b}$** :
-**a / $\sqrt{b}$ = (a × $\sqrt{b}$) / ($\sqrt{b}$ × $\sqrt{b}$) = a$\sqrt{b}$ / b**.
-*Exemple :* 6 / $\sqrt{3}$ = (6 × $\sqrt{3}$) / ($\sqrt{3}$ × $\sqrt{3}$) = 6$\sqrt{3}$ / 3 = **2$\sqrt{3}$**.
+Pour éliminer le radical au dénominateur de $\dfrac{a}{k\sqrt{b}}$, on multiplie le numérateur et le dénominateur par **$\sqrt{b}$** :
+**$\dfrac{a}{\sqrt{b}}$ = $\dfrac{a \times \sqrt{b}}{\sqrt{b} \times \sqrt{b}}$ = $\dfrac{a\sqrt{b}}{b}$**.
+*Exemple :* $\dfrac{6}{\sqrt{3}}$ = $\dfrac{6 \times \sqrt{3}}{\sqrt{3} \times \sqrt{3}}$ = $\dfrac{6\sqrt{3}}{3}$ = **2$\sqrt{3}$**.
 
 #### B. Cas d'un dénominateur composé de type (a + $\sqrt{b}$) ou ($\sqrt{a}$ - $\sqrt{b}$)
 On utilise la notion d'**expression conjuguée** :
@@ -147,9 +147,9 @@ Comme $u^{2}$ et $v^{2}$ éliminent les racines carrées, le dénominateur devie
 - Les points O, A, B sont alignés dans le même ordre que O, C, D.
 1. Prouver que les barres de soutien [AC] et [BD] sont parallèles.
 2. L'impédance acoustique du capteur de tension est donnée par :
-   Z_c = 12 / ($\sqrt{7}$ - 2) ohms.
-   a. Rendre rationnel le dénominateur de Z_c.
-   b. Sachant que 2,645 < $\sqrt{7}$ < 2,646, donner un encadrement d'amplitude 0,01 de la valeur de Z_c.
+   $Z_c$ = 12 / ($\sqrt{7}$ - 2) ohms.
+   a. Rendre rationnel le dénominateur de $Z_c$.
+   b. Sachant que 2,645 < $\sqrt{7}$ < 2,646, donner un encadrement d'amplitude 0,01 de la valeur de $Z_c$.
 
 ---
 
@@ -168,8 +168,8 @@ Comme $u^{2}$ et $v^{2}$ éliminent les racines carrées, le dénominateur devie
    - D'autre part : $\dfrac{RQ}{RT}$ = $\dfrac{4}{12}$ = $\dfrac{1}{3}$ ≈ 0,333.
    Comme $\dfrac{3}{8}$ ≠ $\dfrac{1}{3}$, les rapports ne sont pas égaux. D'après la contraposée du théorème de Thalès, les droites (PQ) et (ST) ne sont pas parallèles.
 3. 
-   - A = (10 × $\sqrt{5}$) / ($\sqrt{5}$ × $\sqrt{5}$) = 10$\sqrt{5}$ / 5 = **2$\sqrt{5}$**.
-   - B = (21 × $\sqrt{7}$) / (2 × 7) = 21$\sqrt{7}$ / 14 = **3$\sqrt{7}$ / 2**.
+   - A = $\dfrac{10 \times \sqrt{5}}{\sqrt{5} \times \sqrt{5}}$ = $\dfrac{10\sqrt{5}}{5}$ = **2$\sqrt{5}$**.
+   - B = $\dfrac{21 \times \sqrt{7}}{2 \times 7}$ = $\dfrac{21\sqrt{7}}{14}$ = **$\dfrac{3\sqrt{7}}{2}$**.
    - C = [1 × ($\sqrt{2}$ - 1)] / [($\sqrt{2}$ + 1)($\sqrt{2}$ - 1)] = ($\sqrt{2}$ - 1) / (2 - 1) = **$\sqrt{2}$ - 1**.
 
 ### Niveau 2
@@ -187,14 +187,14 @@ Comme $u^{2}$ et $v^{2}$ éliminent les racines carrées, le dénominateur devie
 ### Niveau 3
 1. 
    - $\dfrac{OA}{OB}$ = $\dfrac{45}{75}$ = $\dfrac{3}{5}$ = 0,6.
-   - $\dfrac{OC}{OD}$ = 60 / 100 = 6/10 = 0,6.
+   - $\dfrac{OC}{OD}$ = $\dfrac{60}{100}$ = $\dfrac{6}{10}$ = 0,6.
    Comme $\dfrac{OA}{OB}$ = $\dfrac{OC}{OD}$ et que les points sont alignés dans le même ordre, d'après la réciproque de Thalès, les barres (AC) et (BD) sont rigoureusement parallèles.
 2. 
-   a. Z_c = [12($\sqrt{7}$ + 2)] / [($\sqrt{7}$ - 2)($\sqrt{7}$ + 2)] = [12($\sqrt{7}$ + 2)] / (7 - 4) = [12($\sqrt{7}$ + 2)] / 3 = **4($\sqrt{7}$ + 2) = 4$\sqrt{7}$ + 8 ohms**.  
+   a. $Z_c$ = [12($\sqrt{7}$ + 2)] / [($\sqrt{7}$ - 2)($\sqrt{7}$ + 2)] = [12($\sqrt{7}$ + 2)] / (7 - 4) = [12($\sqrt{7}$ + 2)] / 3 = **4($\sqrt{7}$ + 2) = 4$\sqrt{7}$ + 8 ohms**.  
    b. Encadrement :  
       2,645 < $\sqrt{7}$ < 2,646  
       4 × 2,645 < 4$\sqrt{7}$ < 4 × 2,646 => 10,58 < 4$\sqrt{7}$ < 10,584  
-      10,58 + 8 < 4$\sqrt{7}$ + 8 < 10,584 + 8 => **18,58 < Z_c < 18,59 ohms**.
+      10,58 + 8 < 4$\sqrt{7}$ + 8 < 10,584 + 8 => **18,58 < $Z_c$ < 18,59 ohms**.
 
 ---
 
@@ -227,7 +227,7 @@ B. 4$\sqrt{2}$
 C. 8$\sqrt{2}$  
 D. 2$\sqrt{2}$  
 *Réponse correcte :* B  
-*Explication :* 8 / $\sqrt{2}$ = (8 × $\sqrt{2}$) / ($\sqrt{2}$ × $\sqrt{2}$) = 8$\sqrt{2}$ / 2 = 4$\sqrt{2}$.
+*Explication :* $\dfrac{8}{\sqrt{2}}$ = $\dfrac{8 \times \sqrt{2}}{\sqrt{2} \times \sqrt{2}}$ = $\dfrac{8\sqrt{2}}{2}$ = 4$\sqrt{2}$.
 
 **Question 4 :** Si dans un triangle ABC avec M sur [AB] et N sur [AC], on a $\dfrac{AM}{AB}$ = 0,5 et $\dfrac{AN}{AC}$ = 0,6, que conclut-on ?  
 A. (MN) // (BC)  
@@ -255,11 +255,11 @@ D. ($\sqrt{3}$ - $\sqrt{2}$) / 5
 
 **Question 7 :** Si AM = 4, AB = 10, AN = 6 et AC = 15, les droites (MN) et (BC) sont-elles parallèles (points alignés dans le même ordre) ?  
 A. Non, car 4 ≠ 6  
-B. Oui, car 4/10 = 6/15 = 0,4  
+B. Oui, car $\dfrac{4}{10}$ = $\dfrac{6}{15}$ = 0,4  
 C. Impossible à déterminer  
 D. Seulement si le triangle est rectangle  
 *Réponse correcte :* B  
-*Explication :* 4/10 = 0,4 et $\dfrac{6}{15}$ = $\dfrac{2}{5}$ = 0,4. Les rapports sont égaux et les points alignés dans le même ordre, donc les droites sont parallèles.
+*Explication :* $\dfrac{4}{10}$ = 0,4 et $\dfrac{6}{15}$ = $\dfrac{2}{5}$ = 0,4. Les rapports sont égaux et les points alignés dans le même ordre, donc les droites sont parallèles.
 
 **Question 8 :** Quelle est la forme simplifiée de 6 / (2$\sqrt{3}$) ?  
 A. 3  

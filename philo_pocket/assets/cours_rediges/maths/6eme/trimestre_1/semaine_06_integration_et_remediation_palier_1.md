@@ -62,8 +62,8 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 > **Document 2 : Le Plan Géométrique des Allées et Clôtures**
 > - L'Allée Principale est modélisée par une droite ($d_1$).
 > - L'Allée des Serres est modélisée par une droite ($d_2$) qui a été tracée de façon à être rigoureusement parallèle à l'Allée Principale : **($d_1$) // ($d_2$)**.
-> - Le canal d'arrosage (C_1) traverse l'Allée Principale à angle droit : **(C_1) $\perp$ ($d_1$)**.
-> - Un second canal (C_2) est creusé perpendiculairement à l'Allée des Serres : **(C_2) $\perp$ ($d_2$)**.
+> - Le canal d'arrosage ($C_1$) traverse l'Allée Principale à angle droit : **($C_1$) $\perp$ ($d_1$)**.
+> - Un second canal ($C_2$) est creusé perpendiculairement à l'Allée des Serres : **($C_2$) $\perp$ ($d_2$)**.
 > - La clôture principale est représentée par un segment rectiligne [AB] mesurant **16 mètres** de long.
 > - Le portail d'entrée principal P est placé exactement au milieu du segment [AB].
 > - Deux abreuvoirs pour les volailles sont installés aux points M (milieu de [AP]) et N (milieu de [PB]).
@@ -91,9 +91,9 @@ Cette séquence s'inscrit dans les programmes officiels de l'Institut Pédagogiq
 4. Sur une latte en bois de la clôture, un ouvrier repère un point K situé à 45 cm du piquet A.   Convertis cette distance en millimètres puis en mètres.
 
 #### Tâche 3 : Analyse et Démonstrations Géométriques (5 points)
-1. Réalise un schéma clair à la règle et à l'équerre illustrant les allées ($d_1$), ($d_2$) et les canaux (C_1), (C_2) en respectant les codages d'angles droits.
-2. Démontre rigoureusement que le canal (C_1) est également perpendiculaire à l'Allée des Serres ($d_2$). *(Utilise la rédaction en 3 étapes : On sait que / Or / Donc).*
-3. Démontre que les deux canaux (C_1) et (C_2) sont strictement parallèles entre eux.
+1. Réalise un schéma clair à la règle et à l'équerre illustrant les allées ($d_1$), ($d_2$) et les canaux ($C_1$), ($C_2$) en respectant les codages d'angles droits.
+2. Démontre rigoureusement que le canal ($C_1$) est également perpendiculaire à l'Allée des Serres ($d_2$). *(Utilise la rédaction en 3 étapes : On sait que / Or / Donc).*
+3. Démontre que les deux canaux ($C_1$) et ($C_2$) sont strictement parallèles entre eux.
 
 #### Tâche 4 : Nombres Décimaux et Pesées Agricoles (5 points)
 1. Pour la pesée de la Caisse n°2 (12,375 kg) :   a. Donne le chiffre des dixièmes et le chiffre des millièmes.   b. Écris cette masse sous forme d'une seule fraction décimale.
@@ -136,8 +136,8 @@ Document officiel de correction sur **20 points**, basé sur les critères minim
 
 ### Corrigé Tâche 3 : Analyse et Démonstrations Géométriques (5 points)
 1. *(Figure soignée à la règle et à l'équerre avec codages des angles droits et tracé parallèle)*. *(1,0 pt)*
-2. **Démonstration de (C_1) $\perp$ ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (C_1) $\perp$ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(C_1) $\perp$ ($d_2$)**. *(2,0 pts)*
-3. **Démonstration de (C_1) // (C_2) :**   - **On sait que :** (C_1) $\perp$ ($d_2$) *(d'après la question précédente)* et (C_2) $\perp$ ($d_2$) *(d'après le document 2)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(C_1) // (C_2)**. *(2,0 pts)*
+2. **Démonstration de ($C_1$) $\perp$ ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et ($C_1$) $\perp$ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **($C_1$) $\perp$ ($d_2$)**. *(2,0 pts)*
+3. **Démonstration de ($C_1$) // ($C_2$) :**   - **On sait que :** ($C_1$) $\perp$ ($d_2$) *(d'après la question précédente)* et ($C_2$) $\perp$ ($d_2$) *(d'après le document 2)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **($C_1$) // ($C_2$)**. *(2,0 pts)*
 
 ---
 
@@ -231,7 +231,7 @@ Complète la démonstration suivante :
 ---
 
 ### Question 10
-**Énoncé :** Comment appelle-t-on le nombre qui permet de repérer un point sur une demi-droite graduée ?   - **A)** Son ordonnée   - **B)** Son abscisse   - **C)** Son milieu   - **D)** Sa diagonale   * **Bonne réponse :** B   * **Explication :** L'abscisse est le nombre qui repère la position d'un point sur une droite graduée (A(x_A)).
+**Énoncé :** Comment appelle-t-on le nombre qui permet de repérer un point sur une demi-droite graduée ?   - **A)** Son ordonnée   - **B)** Son abscisse   - **C)** Son milieu   - **D)** Sa diagonale   * **Bonne réponse :** B   * **Explication :** L'abscisse est le nombre qui repère la position d'un point sur une droite graduée (A($x_A$)).
 
 ---
 

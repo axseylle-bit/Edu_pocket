@@ -134,7 +134,7 @@ Lorsque les deux fractions ont des dénominateurs différents et que l'un est mu
 Calculer et donner le résultat sous forme irréductible :  
 A = $\dfrac{5}{9}$ + $\dfrac{2}{9}$  
 B = $\dfrac{13}{15}$ - $\dfrac{7}{15}$  
-C = 7/20 + 9/20  
+C = $\dfrac{7}{20}$ + $\dfrac{9}{20}$  
 D = $\dfrac{17}{8}$ - $\dfrac{9}{8}$  
 
 **Exercice $1{,}2$ : Avec un nombre entier**  
@@ -147,7 +147,7 @@ H = 3 + $\dfrac{1}{4}$
 **Exercice $1{,}3$ : Dénominateurs multiples**  
 Calculer en détaillant la réduction au même dénominateur :  
 K = $\dfrac{1}{2}$ + $\dfrac{3}{8}$  
-L = 7/10 - 2/5  
+L = $\dfrac{7}{10}$ - $\dfrac{2}{5}$  
 M = $\dfrac{5}{6}$ + $\dfrac{7}{18}$  
 N = $\dfrac{11}{14}$ - $\dfrac{3}{7}$  
 
@@ -159,16 +159,16 @@ N = $\dfrac{11}{14}$ - $\dfrac{3}{7}$
 Calculer les expressions suivantes et rendre les résultats irréductibles :  
 P = $\dfrac{1}{3}$ + $\dfrac{5}{6}$ - $\dfrac{7}{12}$  
 Q = 2 - ($\dfrac{3}{8}$ + $\dfrac{1}{4}$)  
-R = 7/5 - (1/10 + 2/5)  
+R = $\dfrac{7}{5}$ - ($\dfrac{1}{10}$ + $\dfrac{2}{5}$)  
 
 **Exercice $2{,}2$ : Équations à trous avec fractions**  
 Trouver la fraction manquante x :  
 a) $\dfrac{3}{7}$ + x = $\dfrac{6}{7}$  
-b) x - 2/5 = 7/10  
+b) x - $\dfrac{2}{5}$ = $\dfrac{7}{10}$  
 c) $\dfrac{1}{4}$ + x = 1  
 
 **Exercice $2{,}3$ : Vrai ou Faux justifié**  
-1. « 2/5 + 3/10 = 5/15 = $\dfrac{1}{3}$ »  
+1. « $\dfrac{2}{5}$ + $\dfrac{3}{10}$ = $\dfrac{5}{15}$ = $\dfrac{1}{3}$ »  
 2. « 1 - $\dfrac{4}{9}$ = $\dfrac{5}{9}$ »  
 3. « Si on ajoute 1 au numérateur et au dénominateur de $\dfrac{1}{2}$, on obtient une fraction égale. »  
 
@@ -182,7 +182,7 @@ La récolte totale est stockée dans un entrepôt central.
 
 1. **Première expédition vers Libreville :**  
    - Armand vend **$\dfrac{2}{5}$** de la récolte totale au comptoir d'achat.  
-   - Boris vend **3/10** de la récolte totale.  
+   - Boris vend **$\dfrac{3}{10}$** de la récolte totale.  
    a) Exprimer sous forme d'une fraction simplifiée la part totale de cacao vendue par Armand et Boris réunis.  
    b) Quelle fraction de la récolte totale reste-t-il dans l'entrepôt après les ventes d'Armand et Boris ?  
 
@@ -209,7 +209,7 @@ La récolte totale est stockée dans un entrepôt central.
 - **Exercice $1{,}1$ :**  
   - A = (5 + 2) / 9 = **$\dfrac{7}{9}$**. (0,5 pt)  
   - B = (13 - 7) / 15 = $\dfrac{6}{15}$ = (6 ÷ 3) / (15 ÷ 3) = **$\dfrac{2}{5}$**. (0,5 pt)  
-  - C = (7 + 9) / 20 = 16/20 = (16 ÷ 4) / (20 ÷ 4) = **$\dfrac{4}{5}$**. (0,5 pt)  
+  - C = (7 + 9) / 20 = $\dfrac{16}{20}$ = (16 ÷ 4) / (20 ÷ 4) = **$\dfrac{4}{5}$**. (0,5 pt)  
   - D = (17 - 9) / 8 = $\dfrac{8}{8}$ = **1**. (0,5 pt)  
 
 - **Exercice $1{,}2$ :**  
@@ -220,7 +220,7 @@ La récolte totale est stockée dans un entrepôt central.
 
 - **Exercice $1{,}3$ :**  
   - K = $\dfrac{4}{8}$ + $\dfrac{3}{8}$ = **$\dfrac{7}{8}$**. (0,5 pt)  
-  - L = 7/10 - 4/10 = 3/10. (0,5 pt)  
+  - L = $\dfrac{7}{10}$ - $\dfrac{4}{10}$ = 3/10. (0,5 pt)  
   - M = $\dfrac{15}{18}$ + $\dfrac{7}{18}$ = $\dfrac{22}{18}$ = **$\dfrac{11}{9}$**. (0,5 pt)  
   - N = $\dfrac{11}{14}$ - $\dfrac{6}{14}$ = $\dfrac{5}{14}$. (0,5 pt)  
 
@@ -230,15 +230,15 @@ La récolte totale est stockée dans un entrepôt central.
 - **Exercice $2{,}1$ :**  
   - P = $\dfrac{4}{12}$ + $\dfrac{10}{12}$ - $\dfrac{7}{12}$ = (4 + 10 - 7) / 12 = **$\dfrac{7}{12}$**. (1 pt)  
   - Q = 2 - ($\dfrac{3}{8}$ + $\dfrac{2}{8}$) = 2 - $\dfrac{5}{8}$ = $\dfrac{16}{8}$ - $\dfrac{5}{8}$ = **$\dfrac{11}{8}$**. (1 pt)  
-  - R = 7/5 - (1/10 + 4/10) = 7/5 - 5/10 = 14/10 - 5/10 = 9/10. (1 pt)  
+  - R = $\dfrac{7}{5}$ - ($\dfrac{1}{10}$ + $\dfrac{4}{10}$) = $\dfrac{7}{5}$ - $\dfrac{5}{10}$ = $\dfrac{14}{10}$ - $\dfrac{5}{10}$ = 9/10. (1 pt)  
 
 - **Exercice $2{,}2$ :**  
   a) x = $\dfrac{6}{7}$ - $\dfrac{3}{7}$ = **$\dfrac{3}{7}$**. (0,5 pt)  
-  b) x = 7/10 + 2/5 = 7/10 + 4/10 = **11/10**. (1 pt)  
+  b) x = $\dfrac{7}{10}$ + $\dfrac{2}{5}$ = $\dfrac{7}{10}$ + $\dfrac{4}{10}$ = **$\dfrac{11}{10}$**. (1 pt)  
   c) x = 1 - $\dfrac{1}{4}$ = $\dfrac{4}{4}$ - $\dfrac{1}{4}$ = **$\dfrac{3}{4}$**. (0,5 pt)  
 
 - **Exercice $2{,}3$ :**  
-  1. **Faux.** L'élève a additionné les numérateurs ET les dénominateurs ! Le calcul correct est : 4/10 + 3/10 = 7/10. (1 pt)  
+  1. **Faux.** L'élève a additionné les numérateurs ET les dénominateurs ! Le calcul correct est : $\dfrac{4}{10}$ + $\dfrac{3}{10}$ = 7/10. (1 pt)  
   2. **Vrai.** 1 - $\dfrac{4}{9}$ = $\dfrac{9}{9}$ - $\dfrac{4}{9}$ = $\dfrac{5}{9}$. (0,5 pt)  
   3. **Faux.** (1 + 1) / (2 + 1) = $\dfrac{2}{3}$ ≠ $\dfrac{1}{2}$. L'addition ne conserve pas l'égalité. (0,5 pt)  
 
@@ -246,23 +246,23 @@ La récolte totale est stockée dans un entrepôt central.
 
 ### Corrigé Niveau 3 (Coopérative de Makokou)
 1. **Première expédition :**  
-   a) Vente Armand + Boris : 2/5 + 3/10 = 4/10 + 3/10 = **7/10**.  
-   Ils ont vendu à eux deux les 7/10 de la récolte. (1,5 pt)  
-   b) Reste dans l'entrepôt : 1 - 7/10 = 10/10 - 7/10 = **3/10** de la récolte. (1 pt)  
+   a) Vente Armand + Boris : $\dfrac{2}{5}$ + $\dfrac{3}{10}$ = $\dfrac{4}{10}$ + $\dfrac{3}{10}$ = **$\dfrac{7}{10}$**.  
+   Ils ont vendu à eux deux les $\dfrac{7}{10}$ de la récolte. (1,5 pt)  
+   b) Reste dans l'entrepôt : 1 - $\dfrac{7}{10}$ = $\dfrac{10}{10}$ - $\dfrac{7}{10}$ = **$\dfrac{3}{10}$** de la récolte. (1 pt)  
 
 2. **Seconde expédition :**  
-   a) Total utilisé : 7/10 + 1/4.  
+   a) Total utilisé : $\dfrac{7}{10}$ + 1/4.  
    Le dénominateur commun est 20 (car 10 × 2 = 20 et 4 × 5 = 20) :  
-   7/10 = 14/20 et 1/4 = 5/20.  
-   Total = 14/20 + 5/20 = **19/20** de la récolte. (2 pts)  
-   b) Réserve restante : 1 - 19/20 = 20/20 - 19/20 = **1/20**.  
-   Il reste exactement 1/20 de la récolte pour les semences. (1 pt)  
+   $\dfrac{7}{10}$ = $\dfrac{14}{20}$ et $\dfrac{1}{4}$ = 5/20.  
+   Total = $\dfrac{14}{20}$ + $\dfrac{5}{20}$ = **$\dfrac{19}{20}$** de la récolte. (2 pts)  
+   b) Réserve restante : 1 - $\dfrac{19}{20}$ = 20/20 - $\dfrac{19}{20}$ = **$\dfrac{1}{20}$**.  
+   Il reste exactement $\dfrac{1}{20}$ de la récolte pour les semences. (1 pt)  
 
 3. **Application numérique (pour $6\,000$ kg) :**  
    a) Armand : $6\,000$ × $\dfrac{2}{5}$ = ($6\,000$ × 2) ÷ 5 = **$2\,400$ kg**. (1 pt)  
-   b) Boris : $6\,000$ × 3/10 = ($6\,000$ × 3) ÷ 10 = **$1\,800$ kg**. (1 pt)  
+   b) Boris : $6\,000$ × $\dfrac{3}{10}$ = ($6\,000$ × 3) ÷ 10 = **$1\,800$ kg**. (1 pt)  
    c) Christian : $6\,000$ × $\dfrac{1}{4}$ = $6\,000$ ÷ 4 = **$1\,500$ kg**. (1 pt)  
-   d) Réserve restante : $6\,000$ × 1/20 = $6\,000$ ÷ 20 = **300 kg**.  
+   d) Réserve restante : $6\,000$ × $\dfrac{1}{20}$ = $6\,000$ ÷ 20 = **300 kg**.  
    Vérification : $2\,400$ + $1\,800$ + $1\,500$ + 300 = $6\,000$ kg. Le compte est parfait ! (1 pt)  
 
 ---
@@ -352,13 +352,13 @@ Combien vaut 2 + $\dfrac{3}{5}$ ?
 ---
 
 ### Question 8
-À Lambaréné, une pirogue transporte des cageots de poissons. 3/10 sont des tilapias et $\dfrac{2}{5}$ sont des carpes. Quelle est la part totale représentée par ces deux espèces ?  
+À Lambaréné, une pirogue transporte des cageots de poissons. $\dfrac{3}{10}$ sont des tilapias et $\dfrac{2}{5}$ sont des carpes. Quelle est la part totale représentée par ces deux espèces ?  
 - A) $\dfrac{5}{15}$  
-- B) 7/10  
+- B) $\dfrac{7}{10}$  
 - C) $\dfrac{1}{2}$  
-- D) 8/10  
+- D) $\dfrac{8}{10}$  
 > **Réponse : B**  
-> *Explication :* 2/5 = 4/10. Donc 3/10 + 4/10 = 7/10.
+> *Explication :* $\dfrac{2}{5}$ = 4/10. Donc $\dfrac{3}{10}$ + $\dfrac{4}{10}$ = 7/10.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

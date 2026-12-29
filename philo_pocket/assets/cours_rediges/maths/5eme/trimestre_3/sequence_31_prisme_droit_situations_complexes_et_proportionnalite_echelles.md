@@ -246,7 +246,7 @@ Le train Express de la SETRAG assure la liaison ferroviaire reliant la gare d'Ow
    b) 10 h 30 min = 10 + $\dfrac{30}{60}$ = **10,5 heures**. (1 pt)  
    c) Vitesse moyenne globale : v = $\dfrac{d}{t}$ = 650 ÷ 10,5 ≈ **61,9 km/h**. (1,5 pt)  
    d) Temps de circulation effectif : 10 h 30 min - 1 h 30 min = **9 heures**.  
-      Vitesse moyenne en mouvement : v_eff = 650 ÷ 9 ≈ **72,2 km/h**. (1,5 pt)  
+      Vitesse moyenne en mouvement : $v_{eff}$ = 650 ÷ 9 ≈ **72,2 km/h**. (1,5 pt)  
 
 ---
 

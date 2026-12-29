@@ -163,11 +163,11 @@ Pour encadrer **-3x + 10** sachant que **1 ≤ x ≤ 4** :
 ### Niveau 3 : Situation de contrôle qualité du ciment
 À la cimenterie de **Ntoum**, la masse m (en kg) d'un sac de ciment doit respecter la norme : **m ∈ [49,5 ; 50,5]**.
 Un camion charge 80 sacs de ciment.
-Le poids à vide du camion est de $4\,500$ kg avec une incertitude de 50 kg : **P_vide ∈ [$4\,450$ ; $4\,550$]**.
-1. Encadrer la masse totale M_sacs des 80 sacs de ciment.
-2. Encadrer la masse totale P_total du camion chargé (P_total = P_vide + M_sacs).
+Le poids à vide du camion est de $4\,500$ kg avec une incertitude de 50 kg : **$P_{vide}$ ∈ [$4\,450$ ; $4\,550$]**.
+1. Encadrer la masse totale $M_{sacs}$ des 80 sacs de ciment.
+2. Encadrer la masse totale $P_{total}$ du camion chargé ($P_{total}$ = $P_{vide}$ + $M_{sacs}$).
 3. Quelle est l'amplitude de l'encadrement du camion chargé ?
-4. Le pont-bascule autorise un passage si P_total ≤ $8\,600$ kg. Le camion chargé est-il certain de pouvoir franchir le pont en toute conformité ?
+4. Le pont-bascule autorise un passage si $P_{total}$ ≤ $8\,600$ kg. Le camion chargé est-il certain de pouvoir franchir le pont en toute conformité ?
 
 ---
 
@@ -201,15 +201,15 @@ Le poids à vide du camion est de $4\,500$ kg avec une incertitude de 50 kg : **
    c. -1(3) ≤ -x ≤ -1(-2) => -3 ≤ -x ≤ 2.  
       5 - 3 ≤ 5 - x ≤ 5 + 2 => **2 ≤ 5 - x ≤ 7**.
 3. 
-   a. Amplitude = 1,415 - 1,414 = **0,001 = 10^(-3)**.  
+   a. Amplitude = 1,415 - 1,414 = **0,001 = $10^{-3}$**.  
    b. 3 × 1,414 < 3$\sqrt{2}$ < 3 × 1,415 => 4,242 < 3$\sqrt{2}$ < 4,245.  
       4,242 - 2 < 3$\sqrt{2}$ - 2 < 4,245 - 2 => **2,242 < 3$\sqrt{2}$ - 2 < 2,245**.
 
 ### Niveau 3
 1. 49,5 ≤ m ≤ 50,5. Pour 80 sacs :  
-   80 × 49,5 ≤ M_sacs ≤ 80 × 50,5 => **$3\,960$ kg ≤ M_sacs ≤ $4\,040$ kg**.
+   80 × 49,5 ≤ $M_{sacs}$ ≤ 80 × 50,5 => **$3\,960$ kg ≤ $M_{sacs}$ ≤ $4\,040$ kg**.
 2. On additionne membre à membre les encadrements :  
-   $4\,450$ + $3\,960$ ≤ P_total ≤ $4\,550$ + $4\,040$ => **$8\,410$ kg ≤ P_total ≤ $8\,590$ kg**.
+   $4\,450$ + $3\,960$ ≤ $P_{total}$ ≤ $4\,550$ + $4\,040$ => **$8\,410$ kg ≤ $P_{total}$ ≤ $8\,590$ kg**.
 3. Amplitude = $8\,590$ - $8\,410$ = **180 kg**.
 4. La masse maximale possible du camion chargé est de $8\,590$ kg.  
    Comme $8\,590$ kg < $8\,600$ kg, le camion est absolument certain de respecter la norme de passage quel que soit le cas de chargement.

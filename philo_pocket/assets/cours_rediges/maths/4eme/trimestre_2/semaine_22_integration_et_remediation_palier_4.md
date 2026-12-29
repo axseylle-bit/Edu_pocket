@@ -60,9 +60,9 @@
 
 ### Atelier 3 : Remédiation sur le Milieu dans un Repère
 - **Erreur type :** Soustraire les coordonnées au lieu de les additionner dans la formule du milieu.  
-  Formule correcte : x_I = (x_A + x_B) / 2 et y_I = (y_A + y_B) / 2.
+  Formule correcte : $x_I$ = ($x_A$ + $x_B$) / 2 et $y_I$ = ($y_A$ + $y_B$) / 2.
 - **Exercice flash 3 :** A(-4 ; 7) et B(2 ; -3). Coordonnées de I milieu de [AB] ?  
-  *Solution flash :* x_I = (-4 + 2) / 2 = -$\dfrac{2}{2}$ = **-1** ; y_I = (7 + (-3)) / 2 = $\dfrac{4}{2}$ = **2** => **I(-1 ; 2)**.
+  *Solution flash :* $x_I$ = (-4 + 2) / 2 = -$\dfrac{2}{2}$ = **-1** ; $y_I$ = (7 + (-3)) / 2 = $\dfrac{4}{2}$ = **2** => **I(-1 ; 2)**.
 
 ---
 
@@ -145,14 +145,14 @@ Sur le plan de sécurité de l'usine, les différents bâtiments sont repérés 
 #### Partie C : Repérage et parallélogramme (5 points)
 1. Tracé du repère et placement des points O, S, P, A (1 pt).
 2. Coordonnées du milieu K de [SP] :  
-   x_K = (4 + 8) / 2 = $\dfrac{12}{2}$ = **6**  
-   y_K = (6 + 2) / 2 = $\dfrac{8}{2}$ = **4**  
+   $x_K$ = (4 + 8) / 2 = $\dfrac{12}{2}$ = **6**  
+   $y_K$ = (6 + 2) / 2 = $\dfrac{8}{2}$ = **4**  
    Donc **K(6 ; 4)**. (1,5 pt)
 3. OSVP est un parallélogramme, donc ses diagonales [OP] et [SV] ont le même milieu commun.  
    Milieu de [OP] : ((0+8)/2 ; (0+2)/2) = (4 ; 1).  
    Pour le point V :  
-   (x_S + x_V) / 2 = 4 => 4 + x_V = 8 => **x_V = 4**  
-   (y_S + y_V) / 2 = 1 => 6 + y_V = 2 => **y_V = -4**  
+   ($x_S$ + $x_V$) / 2 = 4 => 4 + $x_V$ = 8 => **$x_V$ = 4**  
+   ($y_S$ + $y_V$) / 2 = 1 => 6 + $y_V$ = 2 => **$y_V$ = -4**  
    Le sommet V a pour coordonnées **V(4 ; -4)**. (2,5 pts)
 
 #### Partie D : Statistiques et équation (5 points)

@@ -18,7 +18,7 @@
 À l'issue de cette séquence, l'apprenant de 4ème sera capable de :
 1. **Définir et construire un repère orthogonal ou orthonormé** du plan (axes perpendiculaires des abscisses et des ordonnées, origine O).
 2. **Lire et placer avec précision les coordonnées relatives (x ; y)** d'un point dans les 4 quadrants du plan.
-3. **Calculer par formule les coordonnées du milieu I d'un segment [AB]** : x_I = (x_A + x_B) / 2 et y_I = (y_A + y_B) / 2.
+3. **Calculer par formule les coordonnées du milieu I d'un segment [AB]** : $x_I$ = ($x_A$ + $x_B$) / 2 et $y_I$ = ($y_A$ + $y_B$) / 2.
 4. **Démontrer qu'un quadrilatère est un parallélogramme** en prouvant que ses diagonales ont les mêmes coordonnées de milieu.
 5. **Résoudre des problèmes de navigation maritime et de cartographie aérienne** en contexte gabonais (repérage GPS en baie de Port-Gentil, coordonnées des villes le long de l'Équateur au Gabon).
 
@@ -101,16 +101,16 @@ Les deux axes découpent le plan en 4 zones appelées quadrants :
 ### 🔵 SÉANCE 2 (50 MIN — COURS STRUCTURÉ & APPLICATION) : COORDONNÉES DU MILIEU ET PARALLÉLOGRAMMES
 
 ### 1. Formule des coordonnées du milieu d'un segment
-Dans un repère, soient deux points A(x_A ; y_A) et B(x_B ; y_B).
+Dans un repère, soient deux points A($x_A$ ; $y_A$) et B($x_B$ ; $y_B$).
 Soit **I** le milieu du segment [AB].
 Les coordonnées du point I sont les moyennes arithmétiques des coordonnées de A et B :
-- **x_I = (x_A + x_B) / 2**  (l'abscisse du milieu est la demi-somme des abscisses)
-- **y_I = (y_A + y_B) / 2**  (l'ordonnée du milieu est la demi-somme des ordonnées)
+- **$x_I$ = ($x_A$ + $x_B$) / 2**  (l'abscisse du milieu est la demi-somme des abscisses)
+- **$y_I$ = ($y_A$ + $y_B$) / 2**  (l'ordonnée du milieu est la demi-somme des ordonnées)
 
 #### Exemple guidé pas à pas :
 Soient les points A(-3 ; 5) et B(7 ; -1). Calculer les coordonnées du milieu I de [AB].
-- x_I = (-3 + 7) / 2 = $\dfrac{4}{2}$ = **2**
-- y_I = (5 + (-1)) / 2 = (5 - 1) / 2 = $\dfrac{4}{2}$ = **2**
+- $x_I$ = (-3 + 7) / 2 = $\dfrac{4}{2}$ = **2**
+- $y_I$ = (5 + (-1)) / 2 = (5 - 1) / 2 = $\dfrac{4}{2}$ = **2**
 - Les coordonnées du milieu sont **I(2 ; 2)**.
 
 ---
@@ -121,7 +121,7 @@ Soient les points A(-3 ; 5) et B(7 ; -1). Calculer les coordonnées du milieu I 
   Pour prouver que ABCD est un parallélogramme :
   1. Calculer les coordonnées du milieu I de la première diagonale [AC].
   2. Calculer les coordonnées du milieu J de la seconde diagonale [BD].
-  3. Si x_I = x_J et y_I = y_J, alors I et J sont confondus : **ABCD est un parallélogramme**.
+  3. Si $x_I$ = $x_J$ et $y_I$ = $y_J$, alors I et J sont confondus : **ABCD est un parallélogramme**.
 
 ---
 
@@ -197,25 +197,25 @@ La marine marchande gabonaise sécurise le chenal d'accès pétrolier de Port-Ge
    - F(3 ; 0) : **Axe des abscisses**. (1 pt)
 
 **Exercice 2 :** (0,5 pt par milieu = 2 pts)
-1. x_I = (4 + 10) / 2 = 7 ; y_I = (8 + 2) / 2 = 5 => **I(7 ; 5)**
-2. x_I = (-6 + 2) / 2 = -2 ; y_I = (3 + 7) / 2 = 5 => **I(-2 ; 5)**
-3. x_I = (-5 + 3) / 2 = -1 ; y_I = (-4 + (-8)) / 2 = -6 => **I(-1 ; -6)**
-4. x_I = (1 + (-1)) / 2 = 0 ; y_I = (-2 + 2) / 2 = 0 => **I(0 ; 0)** (I est l'origine O).
+1. $x_I$ = (4 + 10) / 2 = 7 ; $y_I$ = (8 + 2) / 2 = 5 => **I(7 ; 5)**
+2. $x_I$ = (-6 + 2) / 2 = -2 ; $y_I$ = (3 + 7) / 2 = 5 => **I(-2 ; 5)**
+3. $x_I$ = (-5 + 3) / 2 = -1 ; $y_I$ = (-4 + (-8)) / 2 = -6 => **I(-1 ; -6)**
+4. $x_I$ = (1 + (-1)) / 2 = 0 ; $y_I$ = (-2 + 2) / 2 = 0 => **I(0 ; 0)** (I est l'origine O).
 
 ---
 
 ### Corrigé Niveau 2
 **Exercice 3 :** (2,5 pts)
-1. Diagonale [KM] : x_I = (-2 + 5) / 2 = **1,5** ; y_I = (1 + 1) / 2 = **1** => **I(1,5 ; 1)**. (0,75 pt)
-2. Diagonale [LN] : x_J = (3 + 0) / 2 = **1,5** ; y_J = (4 + (-2)) / 2 = $\dfrac{2}{2}$ = **1** => **J(1,5 ; 1)**. (0,75 pt)
+1. Diagonale [KM] : $x_I$ = (-2 + 5) / 2 = **1,5** ; $y_I$ = (1 + 1) / 2 = **1** => **I(1,5 ; 1)**. (0,75 pt)
+2. Diagonale [LN] : $x_J$ = (3 + 0) / 2 = **1,5** ; $y_J$ = (4 + (-2)) / 2 = $\dfrac{2}{2}$ = **1** => **J(1,5 ; 1)**. (0,75 pt)
 3. Les coordonnées de I et J sont identiques, donc les diagonales [KM] et [LN] ont le même milieu commun.  
    Conclusion : **KLMN est un parallélogramme**. (1 pt)
 
 **Exercice 4 :** (2,5 pts)
-1. Diagonale [EG] : x_K = (2 + 4) / 2 = 3 ; y_K = (3 + (-2)) / 2 = 0,5 => **K(3 ; 0,5)**. (1 pt)
+1. Diagonale [EG] : $x_K$ = (2 + 4) / 2 = 3 ; $y_K$ = (3 + (-2)) / 2 = 0,5 => **K(3 ; 0,5)**. (1 pt)
 2. K doit être le milieu de [FH] :  
-   (x_F + x_H) / 2 = 3 => 6 + x_H = 6 => **x_H = 0**  
-   (y_F + y_H) / 2 = 0,5 => 1 + y_H = 1 => **y_H = 0**  
+   ($x_F$ + $x_H$) / 2 = 3 => 6 + $x_H$ = 6 => **$x_H$ = 0**  
+   ($y_F$ + $y_H$) / 2 = 0,5 => 1 + $y_H$ = 1 => **$y_H$ = 0**  
    Le sommet H est le point **H(0 ; 0)** (l'origine). (1,5 pt)
 
 ---
@@ -225,14 +225,14 @@ La marine marchande gabonaise sécurise le chenal d'accès pétrolier de Port-Ge
    - Distance horizontale au phare : |-2| = 2 unités × 2 km = **4 km vers l'Ouest**. (0,5 pt)  
    - Distance verticale au phare : 4 unités × 2 km = **8 km vers le Nord**. (0,5 pt)
 2. a) Milieu M de [PB] :  
-   x_M = (6 + (-2)) / 2 = $\dfrac{4}{2}$ = **2**  
-   y_M = (8 + 4) / 2 = $\dfrac{12}{2}$ = **6**  
+   $x_M$ = (6 + (-2)) / 2 = $\dfrac{4}{2}$ = **2**  
+   $y_M$ = (8 + 4) / 2 = $\dfrac{12}{2}$ = **6**  
    Donc **M(2 ; 6)**. (1 pt)  
    b) L'abscisse de M est 2 unités. La distance à l'axe vertical est 2 × 2 km = **4 kilomètres**. (0,5 pt)
 3. OPBR est un parallélogramme, donc ses diagonales [OB] et [PR] ont le même milieu.  
    Milieu de [OB] : ((0-2)/2 ; (0+4)/2) = (-1 ; 2).  
-   Pour [PR] : (6 + x_R)/2 = -1 => 6 + x_R = -2 => **x_R = -8**.  
-   (8 + y_R)/2 = 2 => 8 + y_R = 4 => **y_R = -4**.  
+   Pour [PR] : (6 + $x_R$)/2 = -1 => 6 + $x_R$ = -2 => **$x_R$ = -8**.  
+   (8 + $y_R$)/2 = 2 => 8 + $y_R$ = 4 => **$y_R$ = -4**.  
    Le remorqueur R est au point **R(-8 ; -4)**. (0,5 pt)
 
 ---
@@ -273,12 +273,12 @@ Sur quel axe est situé le point A(0 ; -5) ?
 
 ### Question 4
 Quelle est la formule de l'abscisse du milieu I du segment [AB] ?
-- A) x_I = x_B - x_A
-- B) x_I = (x_A + x_B) / 2
-- C) x_I = x_A × x_B
-- D) x_I = (x_A - x_B) / 2
+- A) $x_I$ = $x_B$ - $x_A$
+- B) $x_I$ = ($x_A$ + $x_B$) / 2
+- C) $x_I$ = $x_A$ × $x_B$
+- D) $x_I$ = ($x_A$ - $x_B$) / 2
 *Réponse correcte :* **B**  
-*Explication :* L'abscisse du milieu est la moyenne arithmétique des abscisses : (x_A + x_B) / 2.
+*Explication :* L'abscisse du milieu est la moyenne arithmétique des abscisses : ($x_A$ + $x_B$) / 2.
 
 ### Question 5
 Si A(2 ; 6) et B(6 ; 10), quelles sont les coordonnées du milieu I de [AB] ?
@@ -287,7 +287,7 @@ Si A(2 ; 6) et B(6 ; 10), quelles sont les coordonnées du milieu I de [AB] ?
 - C) I(2 ; 2)
 - D) I(3 ; 5)
 *Réponse correcte :* **A**  
-*Explication :* x_I = (2 + 6) / 2 = $\dfrac{8}{2}$ = 4, et y_I = (6 + 10) / 2 = $\dfrac{16}{2}$ = 8. Donc I(4 ; 8).
+*Explication :* $x_I$ = (2 + 6) / 2 = $\dfrac{8}{2}$ = 4, et $y_I$ = (6 + 10) / 2 = $\dfrac{16}{2}$ = 8. Donc I(4 ; 8).
 
 ### Question 6
 Si les diagonales [AC] et [BD] d'un quadrilatère ont le même milieu dans un repère, que peut-on affirmer avec certitude ?
@@ -314,7 +314,7 @@ Si un segment relie A(-5 ; 2) et B(5 ; -2), quel est son milieu ?
 - C) (-10 ; 4)
 - D) (1 ; 1)
 *Réponse correcte :* **B**  
-*Explication :* x_I = (-5 + 5) / 2 = $\dfrac{0}{2}$ = 0, et y_I = (2 + (-2)) / 2 = $\dfrac{0}{2}$ = 0. Le milieu est l'origine O(0 ; 0).
+*Explication :* $x_I$ = (-5 + 5) / 2 = $\dfrac{0}{2}$ = 0, et $y_I$ = (2 + (-2)) / 2 = $\dfrac{0}{2}$ = 0. Le milieu est l'origine O(0 ; 0).
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

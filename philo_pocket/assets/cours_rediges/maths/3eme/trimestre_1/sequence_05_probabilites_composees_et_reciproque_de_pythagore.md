@@ -173,7 +173,7 @@ Sur la carte maritime du SHOM :
    Le triangle DEF n'est pas rectangle.
 3. 
    a. Effectif total = 12 + 8 = 20 stylos. P(Bleu) = $\dfrac{12}{20}$ = $\dfrac{3}{5}$ = 0,6.
-   b. P(Non-Bleu) = 1 - P(Bleu) = 1 - 0,6 = 0,4 (ou 8/20 = 2/5).
+   b. P(Non-Bleu) = 1 - P(Bleu) = 1 - 0,6 = 0,4 (ou $\dfrac{8}{20}$ = $\dfrac{2}{5}$).
 
 ### Niveau 2
 1. 

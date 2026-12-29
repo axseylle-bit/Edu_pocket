@@ -30,13 +30,13 @@
 ---
 
 #### 🔵 SÉANCE 2 (50 MIN) : LES DROITES PARALLÈLES ET LES 3 THÉORÈMES CLÉS
-*Objectif spécifique :* Définir le parallélisme, utiliser le symbole //, maîtriser le tracé par glissement de l'équerre le long de la règle, et appliquer les 3 théorèmes fondamentaux de déduction.
+*Objectif spécifique :* Définir le parallélisme, utiliser le symbole //, maîtriser le tracé par déplacement de l'équerre le long de la règle, et appliquer les 3 théorèmes fondamentaux de déduction.
 
 | Moments Didactiques | Activités du Professeur | Activités des Apprenants | Trace Écrite / Synthèse au Tableau |
 | :--- | :--- | :--- | :--- |
 | **1. Motivation / Situation de départ** *(15 min)* | • Montre les deux rails du Transgabonais ou les deux bords opposés d'une règle graduée.<br>• Demande : « Ces deux lignes peuvent-elles se croiser un jour si on les prolonge à l'infini ? Comment appelle-t-on de telles droites ? » | • Répondent : « Non, elles ne se toucheront jamais, sinon le train déraille ! »<br>• Donnent le mot : **droites parallèles**. | **Problématique 2 :**<br>Comment définir et tracer des droites parallèles ? Quelles propriétés permettent de prouver que deux droites sont parallèles ou perpendiculaires ? |
 | **2. Recherche & Découverte** *(35 min)* | • Fait tracer une droite (d).<br>• Fait tracer deux perpendiculaires distinctes ($d_1$) et ($d_2$) à cette même droite (d).<br>• Demande : « Que remarquez-vous pour ($d_1$) et ($d_2$) ? Peuvent-elles se couper ? » | • Tracent les deux perpendiculaires.<br>• Mesurent l'écartement entre ($d_1$) et ($d_2$) à plusieurs endroits : l'écart reste toujours exactement le même !<br>• Conjecturent que ($d_1$) et ($d_2$) sont parallèles. | **Découverte du Théorème 1 :**<br>Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont **parallèles entre elles** ! |
-| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement les droites parallèles : notées ($d_1$) // ($d_2$).<br>• Enseigne la technique officielle du **glissement équerre + règle**.<br>• Énonce et démontre les **3 théorèmes fondamentaux** de géométrie de 6ème.<br>• Montre comment rédiger une démonstration en 3 temps : *Données → Propriété → Conclusion*. | • Notent les 3 théorèmes encadrés en rouge.<br>• Apprennent la technique du rail (règle fixe, équerre mobile).<br>• Rédigent leur premier raisonnement déductif complet. | **Trace écrite de la Séance 2 :**<br>• Définition : ($d_1$) // ($d_2$).<br>• **Théorème 1 :** Si ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d), alors ($d_1$) // ($d_2$).<br>• **Théorème 2 :** Si ($d_1$) // ($d_2$) et ($d_3$) $\perp$ ($d_1$), alors ($d_3$) $\perp$ ($d_2$).<br>• **Théorème 3 :** Si ($d_1$) // ($d_2$) et ($d_2$) // ($d_3$), alors ($d_1$) // ($d_3$). |
+| **3. Institutionnalisation & Cours** *(45 min)* | • Définit formellement les droites parallèles : notées ($d_1$) // ($d_2$).<br>• Enseigne la technique officielle du **déplacement équerre + règle**.<br>• Énonce et démontre les **3 théorèmes fondamentaux** de géométrie de 6ème.<br>• Montre comment rédiger une démonstration en 3 temps : *Données → Propriété → Conclusion*. | • Notent les 3 théorèmes encadrés en rouge.<br>• Apprennent la technique du rail (règle fixe, équerre mobile).<br>• Rédigent leur premier raisonnement déductif complet. | **Trace écrite de la Séance 2 :**<br>• Définition : ($d_1$) // ($d_2$).<br>• **Théorème 1 :** Si ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d), alors ($d_1$) // ($d_2$).<br>• **Théorème 2 :** Si ($d_1$) // ($d_2$) et ($d_3$) $\perp$ ($d_1$), alors ($d_3$) $\perp$ ($d_2$).<br>• **Théorème 3 :** Si ($d_1$) // ($d_2$) et ($d_2$) // ($d_3$), alors ($d_1$) // ($d_3$). |
 | **4. Évaluation Formative 2** *(25 min)* | • Exercice de déduction sur ardoise :<br>  « On sait que (AB) // (CD) et que (EF) $\perp$ (AB). Que peut-on affirmer pour (EF) et (CD) ? Quelle propriété justifie ta réponse ? » | • Répondent : (EF) $\perp$ (CD).<br>• Citent le Théorème 2. | **Validation & Remédiation :**<br>Apprentissage de la rédaction rigoureuse sans abréviation abusive. |
 
 ---
@@ -105,7 +105,7 @@ Pour tracer la droite (d') perpendiculaire à la droite (d) passant par un point
 
 ---
 
-### 2. La Technique du « Glissement de l'Équerre sur Rail »
+### 2. La Technique du « Déplacement de l'Équerre sur Rail »
 
 Pour tracer la parallèle à une droite (d) passant par un point A :
 1. Pose le bord de l'équerre le long de la droite (d).
@@ -178,8 +178,8 @@ On considère la figure suivante :
 2. Démontre rigoureusement que les droites ($d_1$) et ($d_2$) sont parallèles en utilisant la méthode en 3 étapes (*« On sait que... Or... Donc... »*).
 
 #### Exercice 2.2 : Application du Théorème 2 (3,5 points)
-Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes et parallèles : (r_1) // (r_2).   Un câble de signalisation (C) traverse la première voie (r_1) à angle droit : (C) $\perp$ (r_1).
-1. Quelle est la position du câble (C) par rapport à la deuxième voie (r_2) ?
+Dans un quartier d'Owendo, deux voies ferrées ($r_1$) et ($r_2$) sont rectilignes et parallèles : ($r_1$) // ($r_2$).   Un câble de signalisation (C) traverse la première voie ($r_1$) à angle droit : (C) $\perp$ ($r_1$).
+1. Quelle est la position du câble (C) par rapport à la deuxième voie ($r_2$) ?
 2. Rédige la démonstration complète pour justifier ta réponse.
 
 ---
@@ -191,14 +191,14 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 > **Le plan des géomètres indique les axes suivants :**
 > - L'Allée Principale est modélisée par une droite ($d_1$).
 > - L'Allée des Arbres est modélisée par une droite ($d_2$).
-> - Une rigole d'évacuation des eaux de pluie (R_1) a été creusée perpendiculairement à l'Allée Principale : (R_1) $\perp$ ($d_1$).
-> - Une seconde rigole (R_2) a été creusée perpendiculairement à l'Allée des Arbres : (R_2) $\perp$ ($d_2$).
+> - Une rigole d'évacuation des eaux de pluie ($R_1$) a été creusée perpendiculairement à l'Allée Principale : ($R_1$) $\perp$ ($d_1$).
+> - Une seconde rigole ($R_2$) a été creusée perpendiculairement à l'Allée des Arbres : ($R_2$) $\perp$ ($d_2$).
 > - Les techniciens municipaux ont vérifié que les deux allées ($d_1$) et ($d_2$) sont parfaitement parallèles : ($d_1$) // ($d_2$).
 > 
 > **Tâches demandées :**
 > 1. Fais une figure géométrique claire à la règle et à l'équerre illustrant cette situation en respectant les codages d'angles droits.
-> 2. Démontre que la rigole (R_1) est également perpendiculaire à l'Allée des Arbres ($d_2$). *(Précise le théorème utilisé).*
-> 3. Démontre que les deux rigoles (R_1) et (R_2) sont strictement parallèles entre elles. *(Précise le théorème utilisé).*
+> 2. Démontre que la rigole ($R_1$) est également perpendiculaire à l'Allée des Arbres ($d_2$). *(Précise le théorème utilisé).*
+> 3. Démontre que les deux rigoles ($R_1$) et ($R_2$) sont strictement parallèles entre elles. *(Précise le théorème utilisé).*
 > 4. Un entrepreneur affirme : *« Si les deux rigoles sont parallèles, alors la distance qui les sépare est la même à l'entrée comme à la sortie »*. A-t-il raison ? Justifie avec les propriétés du cours.
 
 ---
@@ -263,17 +263,17 @@ Dans un quartier d'Owendo, deux voies ferrées (r_1) et (r_2) sont rectilignes e
 2. **Démonstration rédigée :**   - **On sait que :** ($d_1$) $\perp$ (d) et ($d_2$) $\perp$ (d).   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.   - **Donc :** **($d_1$) // ($d_2$)**.
 
 ### Corrigé Exercice 2.2 (Démonstration du Théorème 2)
-1. Le câble (C) est **perpendiculaire** à la deuxième voie (r_2) : (C) $\perp$ (r_2).
-2. **Démonstration rédigée :**   - **On sait que :** (r_1) // (r_2) et (C) $\perp$ (r_1).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre.   - **Donc :** **(C) $\perp$ (r_2)**.
+1. Le câble (C) est **perpendiculaire** à la deuxième voie ($r_2$) : (C) $\perp$ ($r_2$).
+2. **Démonstration rédigée :**   - **On sait que :** ($r_1$) // ($r_2$) et (C) $\perp$ ($r_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre.   - **Donc :** **(C) $\perp$ ($r_2$)**.
 
 ---
 
 ### Corrigé Exercice 3 & Grille d'Évaluation Critériée IPN (Barème sur 7 points)
 
 #### Solution détaillée :
-1. *(Figure soignée à la règle et à l'équerre avec codage des angles droits en R_1 et R_2)*.
-2. **Perpendicularité de (R_1) et ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et (R_1) $\perp$ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **(R_1) $\perp$ ($d_2$)**.
-3. **Parallélisme des deux rigoles (R_1) et (R_2) :**   - **On sait que :** (R_1) $\perp$ ($d_2$) *(d'après la question 2)* et (R_2) $\perp$ ($d_2$) *(d'après l'énoncé)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **(R_1) // (R_2)**.
+1. *(Figure soignée à la règle et à l'équerre avec codage des angles droits en $R_1$ et $R_2$)*.
+2. **Perpendicularité de ($R_1$) et ($d_2$) :**   - **On sait que :** ($d_1$) // ($d_2$) et ($R_1$) $\perp$ ($d_1$).   - **Or :** Si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre *(Théorème 2)*.   - **Donc :** **($R_1$) $\perp$ ($d_2$)**.
+3. **Parallélisme des deux rigoles ($R_1$) et ($R_2$) :**   - **On sait que :** ($R_1$) $\perp$ ($d_2$) *(d'après la question 2)* et ($R_2$) $\perp$ ($d_2$) *(d'après l'énoncé)*.   - **Or :** Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles *(Théorème 1)*.   - **Donc :** **($R_1$) // ($R_2$)**.
 4. **Affirmation de l'entrepreneur :**   L'entrepreneur a **totalement raison**.   *Justification :* Deux droites parallèles conservent un écartement (une distance) strictement constant en tout point. La largeur entre les rigoles reste donc rigoureusement la même sur toute la longueur du chantier.
 
 ---

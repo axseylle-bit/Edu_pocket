@@ -226,7 +226,7 @@ Ils décident de répartir les cultures vivrières pour approvisionner le march�
 
 ### Corrigé Niveau 1
 - **Exercice $1{,}1$ :**  
-  a) Pour passer de 4 à 20, on multiplie par 5 : $\dfrac{3}{4}$ = (3 × 5) / (4 × 5) = **15/20**. (0,5 pt)  
+  a) Pour passer de 4 à 20, on multiplie par 5 : $\dfrac{3}{4}$ = (3 × 5) / (4 × 5) = **$\dfrac{15}{20}$**. (0,5 pt)  
   b) Pour passer de 5 à 35, on multiplie par 7 : $\dfrac{5}{7}$ = (5 × 7) / (7 × 7) = **$\dfrac{35}{49}$**. (0,5 pt)  
   c) Pour passer de 24 à 2, on divise par 12 : $\dfrac{24}{36}$ = (24 ÷ 12) / (36 ÷ 12) = **$\dfrac{2}{3}$**. (0,5 pt)  
   d) Pour passer de 50 à 5, on divise par 10 : $\dfrac{40}{50}$ = (40 ÷ 10) / (50 ÷ 10) = **$\dfrac{4}{5}$**. (0,5 pt)  
@@ -234,7 +234,7 @@ Ils décident de répartir les cultures vivrières pour approvisionner le march�
 - **Exercice $1{,}2$ :**  
   - A = $\dfrac{18}{24}$ = (18 ÷ 6) / (24 ÷ 6) = **$\dfrac{3}{4}$**. (0,5 pt)  
   - B = $\dfrac{30}{45}$ = (30 ÷ 15) / (45 ÷ 15) = **$\dfrac{2}{3}$** (ou en divisant par 5 puis par 3). (0,5 pt)  
-  - C = $\dfrac{70}{100}$ = (70 ÷ 10) / (100 ÷ 10) = **7/10**. (0,5 pt)  
+  - C = $\dfrac{70}{100}$ = (70 ÷ 10) / (100 ÷ 10) = **$\dfrac{7}{10}$**. (0,5 pt)  
   - D = $\dfrac{36}{54}$ = (36 ÷ 18) / (54 ÷ 18) = **$\dfrac{2}{3}$** (ou en divisant par 9 puis par 2). (0,5 pt)  
 
 - **Exercice $1{,}3$ :**  
@@ -301,9 +301,9 @@ Ils décident de répartir les cultures vivrières pour approvisionner le march�
 ### Question 1
 Quelle fraction est égale à $\dfrac{3}{5}$ ?  
 - A) $\dfrac{6}{15}$  
-- B) 12/20  
+- B) $\dfrac{12}{20}$  
 - C) $\dfrac{9}{25}$  
-- D) 8/10  
+- D) $\dfrac{8}{10}$  
 > **Réponse : B**  
 > *Explication :* En multipliant le numérateur et le dénominateur de $\dfrac{3}{5}$ par 4, on obtient (3 × 4)/(5 × 4) = 12/20.
 
@@ -376,13 +376,13 @@ Si un élève affirme que $\dfrac{4}{7}$ = $\dfrac{8}{11}$ car il a ajouté 4 en
 ---
 
 ### Question 8
-À Mouila, un planteur vend $\dfrac{3}{5}$ de sa récolte d'arachides le matin et 3/10 l'après-midi. À quel moment a-t-il vendu la plus grande quantité ?  
+À Mouila, un planteur vend $\dfrac{3}{5}$ de sa récolte d'arachides le matin et $\dfrac{3}{10}$ l'après-midi. À quel moment a-t-il vendu la plus grande quantité ?  
 - A) L'après-midi  
 - B) Le matin  
 - C) Il a vendu la même quantité le matin et l'après-midi  
 - D) On manque d'informations  
 > **Réponse : B**  
-> *Explication :* $\dfrac{3}{5}$ = (3 × 2) / (5 × 2) = 6/10. Comme 6/10 > 3/10, il a vendu le double d'arachides le matin.
+> *Explication :* $\dfrac{3}{5}$ = (3 × 2) / (5 × 2) = 6/10. Comme $\dfrac{6}{10}$ > 3/10, il a vendu le double d'arachides le matin.
 
 
 ### Grille critériée officielle IPN (Barème sur 20 points)

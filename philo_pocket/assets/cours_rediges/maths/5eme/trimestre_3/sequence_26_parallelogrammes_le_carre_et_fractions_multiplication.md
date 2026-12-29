@@ -132,7 +132,7 @@ Pour un carré de côté c :
 - Étape 4 : On barre le 5 en haut et en bas, et le 7 en haut et en bas !  
   Il reste au numérateur : 3 × 3 = 9.  
   Il reste au dénominateur : 2 × 5 = 10.  
-  Résultat irréductible immédiat : **A = 9/10**.
+  Résultat irréductible immédiat : **A = $\dfrac{9}{10}$**.
 
 ---
 
@@ -171,7 +171,7 @@ D = 7 × $\dfrac{5}{14}$
 Calculer :  
 a) Les $\dfrac{2}{3}$ de $180\,000$ FCFA  
 b) Les $\dfrac{3}{5}$ de 50 kg de manioc  
-c) Les 7/10 de $1\,200$ élèves  
+c) Les $\dfrac{7}{10}$ de $1\,200$ élèves  
 
 ---
 
@@ -237,7 +237,7 @@ G = (1 - $\dfrac{1}{3}$) × (1 - $\dfrac{1}{4}$) × (1 - $\dfrac{1}{5}$)
   4. Le carré possède **4 axes de symétrie** : les 2 médiatrices des côtés et les 2 diagonales. (1 pt)  
 
 - **Exercice $1{,}2$ :**  
-  - A = (3 × 7) / (5 × 2) = **21/10**. (0,5 pt)  
+  - A = (3 × 7) / (5 × 2) = **$\dfrac{21}{10}$**. (0,5 pt)  
   - B = (4 × 3) / (9 × 8) = (4 × 3) / (3 × 3 × 4 × 2) = **$\dfrac{1}{6}$**. (0,5 pt)  
   - C = (5 × 12) / (6 × 25) = (5 × 6 × 2) / (6 × 5 × 5) = **$\dfrac{2}{5}$**. (0,5 pt)  
   - D = (7 × 5) / 14 = (7 × 5) / (7 × 2) = **$\dfrac{5}{2}$**. (0,5 pt)  
@@ -257,7 +257,7 @@ G = (1 - $\dfrac{1}{3}$) × (1 - $\dfrac{1}{4}$) × (1 - $\dfrac{1}{5}$)
 
 - **Exercice $2{,}2$ :**  
   - E = (18 × 35) / (25 × 27) = (2 × 9 × 5 × 7) / (5 × 5 × 9 × 3) = (2 × 7) / (5 × 3) = **$\dfrac{14}{15}$**. (1 pt)  
-  - F = (14 × 22 × 9) / (33 × 21 × 10) = (2 × 7 × 2 × 11 × 9) / (3 × 11 × 3 × 7 × 2 × 5) = (2 × 2) / (1 × 2 × 5) = **4/10 = 2/5**. (1 pt)  
+  - F = (14 × 22 × 9) / (33 × 21 × 10) = (2 × 7 × 2 × 11 × 9) / (3 × 11 × 3 × 7 × 2 × 5) = (2 × 2) / (1 × 2 × 5) = **$\dfrac{4}{10}$ = $\dfrac{2}{5}$**. (1 pt)  
   - G = ($\dfrac{2}{3}$) × ($\dfrac{3}{4}$) × ($\dfrac{4}{5}$) = (2 × 3 × 4) / (3 × 4 × 5) = **$\dfrac{2}{5}$**. (1 pt)  
 
 ---

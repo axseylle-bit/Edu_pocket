@@ -145,7 +145,7 @@ Déterminer par le calcul les prix unitaires x pour lesquels la marge est nulle 
    Recette totale : R(x) = $2\,000$x. (1 pt)  
 2. Bénéfice : B(x) = $2\,000$x - (800x + $120\,000$) = $2\,000$x - 800x - $120\,000$ = **$1\,200$x - $120\,000$**. (1 pt)  
 3. Condition de bénéfice strictement positif :  
-   B(x) > 0 <=> $1\,200$x - $120\,000$ > 0  
+   B(x) > 0 ≤> $1\,200$x - $120\,000$ > 0  
    $1\,200$x > $120\,000$  
    x > $\dfrac{120\,000}{1\,200}$  (comme $1\,200$ > 0, le sens est conservé)  
    **x > 100**. (2 pts)  
