@@ -2,7 +2,7 @@
 
 **Discipline :** Physique-Chimie  
 **Classe :** Première S-SI (1ère S-SI) – Lycée  
-**Trimestre :** 1er Trimestre *(Semaine 2)*  
+**Trimestre :** 1er Trimestre *(Semaine 1)*  
 **Thème :** Chimie minérale — Réactions acide–métal ($\text{Fe}, \text{Zn}, \text{Al}$), dégagement de $\text{H}_2$ et métaux nobles  
 **Programme officiel :** IPN Gabon / IGS (2026–2027)  
 

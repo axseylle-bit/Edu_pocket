@@ -1,9 +1,9 @@
-# SÉQUENCE 09 : COUPLE OXYDANT/RÉDUCTEUR ET POTENTIEL STANDARD D'OXYDORÉDUCTION
+# SÉQUENCE 09 : POTENTIEL STANDARD D'OXYDORÉDUCTION
 
 **Discipline :** Physique-Chimie  
 **Classe :** Première S-SI (1ère S-SI) – Lycée  
-**Trimestre :** 1er Trimestre *(Semaines 8–9)*  
-**Thème :** Chimie minérale — Piles électrochimiques, f.é.m., électrode standard à hydrogène (ESH), potentiel $E^\circ$ et règle du gamma ($\gamma$)  
+**Trimestre :** 1er Trimestre *(Semaine 8)*  
+**Thème :** Chimie minérale — Piles électrochimiques, f.é.m., électrode standard à hydrogène (ESH) et échelle des potentiels $E^\circ$  
 **Programme officiel :** IPN Gabon / IGS (2026–2027)  
 
 ---
@@ -11,17 +11,17 @@
 ## I. FICHE PÉDAGOGIQUE OFFICIELLE (Format PPO / IPN Gabon — Lycée)
 
 **Objectifs spécifiques :**
-- Décrire le fonctionnement d'une **pile électrochimique** (ex. pile Daniell : $\text{Zn} / \text{Zn}^{2+} // \text{Cu}^{2+} / \text{Cu}$), sa polarité, le rôle du **pont salin** et sa f.é.m.
+- Décrire la constitution et le fonctionnement d'une **pile électrochimique** (ex. pile Daniell : $\text{Zn} / \text{Zn}^{2+} \parallel \text{Cu}^{2+} / \text{Cu}$), sa polarité et le rôle du **pont salin**.
 - Définir le **potentiel standard d'oxydoréduction** $E^\circ(\text{Ox}/\text{Réd})$ par rapport à l'électrode standard à hydrogène (**ESH**, $E^\circ = 0{,}00\,\text{V}$).
-- Calculer la f.é.m. standard d'une pile : **$E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)}$**.
-- Utiliser l'**échelle des potentiels $E^\circ$** et la **règle du gamma ($\gamma$)** pour prévoir le sens spontané d'une réaction d'oxydoréduction.
+- Mesurer et calculer la force électromotrice (f.é.m.) standard d'une pile : **$E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)}$**.
+- Classer les couples métal/ion métallique sur l'échelle des potentiels $E^\circ$ pour comparer le pouvoir oxydant ou réducteur des espèces.
 
 | ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
-| **1. Rappel & Mise en situation** *(15 min)* | • Rappelle les réactions spontanées $\text{Zn} + \text{Cu}^{2+}$ (Séquence 04).<br>• Pose la question : *« Comment séparer les réactifs pour obliger les électrons à passer dans un fil électrique et produire du courant ? »* | • Comprennent le principe d'une **pile électrochimique** (deux demi-piles reliées par un fil et un pont salin). | **Introduction : Les piles**<br>• Une pile convertit de l'**énergie chimique** en **énergie électrique** grâce à un transfert indirect d'électrons. |
-| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Pile Daniell) :** Identifie l'**anode ($-$)** (oxydation de $\text{Zn}$) et la **cathode ($+$)** (réduction de $\text{Cu}^{2+}$), mesure $E \approx 1{,}10\,\text{V}$.<br>• **Activité 2 (Échelle $E^\circ$) :** Présente quelques valeurs de référence ($E^\circ(\text{Ag}^{+}/\text{Ag}) = +0{,}80\,\text{V}$, $E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V}$, $E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$, $E^\circ(\text{Fe}^{2+}/\text{Fe}) = -0{,}44\,\text{V}$, $E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$). | • Calculent $E = E^\circ_+ - E^\circ_-$ pour plusieurs piles.<br>• Appliquent la **règle du gamma ($\gamma$)** pour prévoir si deux espèces réagissent spontanément. | **Formules essentielles :**<br>• $E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)}$.<br>• **Règle du $\gamma$ :** l'oxydant le plus fort ($E^\circ$ le plus élevé) réagit avec le réducteur le plus fort ($E^\circ$ le plus bas). |
-| **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur le rôle du **pont salin** : fermer le circuit et assurer l'**électroneutralité** des deux demi-piles. | • Recopient la représentation conventionnelle de la pile Daniell et l'échelle des $E^\circ$. | **Polarité d'une pile :**<br>• Borne **$(+)$ = cathode** ($E^\circ$ le plus grand, réduction).<br>• Borne **$(-)$ = anode** ($E^\circ$ le plus petit, oxydation). |
-| **4. Évaluation formative** *(30 min)* | • Propose l'étude de la pile $\text{Fe} / \text{Fe}^{2+} // \text{Ag}^{+} / \text{Ag}$. | • Déterminent les pôles, les demi-équations, l'équation-bilan et la f.é.m. $E$. | Correction commentée au tableau. |
+| **1. Rappel & Mise en situation** *(15 min)* | • Rappelle la réaction spontanée $\text{Zn} + \text{Cu}^{2+}$ étudiée en Séquence 04.<br>• Pose la question : *« Comment obliger les électrons à passer dans un fil électrique extérieur pour alimenter une ampoule ? »* | • Comprennent le principe de la **pile électrochimique** : deux demi-piles séparées reliées par un fil conducteur et un pont salin. | **Introduction : Conversion d'énergie**<br>• Une pile convertit de l'**énergie chimique** en **énergie électrique** grâce à un transfert indirect d'électrons. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Pile Daniell) :** Identifie l'**anode ($-$)** (oxydation de $\text{Zn}$) et la **cathode ($+$)** (réduction de $\text{Cu}^{2+}$) ; mesure $E \approx 1{,}10\,\text{V}$.<br>• **Activité 2 (ESH & Potentiels $E^\circ$) :** Présente la référence $E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$ et le tableau des potentiels standard usuels. | • Mesurent/calculent la f.é.m. $E = E^\circ_+ - E^\circ_-$ pour plusieurs piles.<br>• Déterminent le sens de circulation des électrons et du courant électrique. | **Formules essentielles :**<br>• $E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)} > 0$.<br>• Référence ESH : $E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$.<br>• Conditions standard : $C = 1\,\text{mol/L}$, $P = 1\,\text{bar}$, $T = 25\,^\circ\text{C}$. |
+| **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur le rôle du **pont salin** : fermer le circuit et assurer l'**électroneutralité** des deux solutions. | • Recopient le schéma conventionnel de la pile Daniell et le tableau des $E^\circ$. | **Polarité d'une pile :**<br>• Borne **$(+)$ = cathode** ($E^\circ$ le plus grand, réduction).<br>• Borne **$(-)$ = anode** ($E^\circ$ le plus petit, oxydation). |
+| **4. Évaluation formative** *(30 min)* | • Propose l'étude d'une pile fer–cuivre puis d'une pile fer–argent. | • Identifient les bornes, écrivent les demi-équations et calculent $E$. | Correction commentée au tableau. |
 
 ---
 
@@ -34,11 +34,12 @@ $$(-) \quad \text{Zn} \mid \text{Zn}^{2+} \;\parallel\; \text{Cu}^{2+} \mid \tex
 - **Cathode (borne $+$)** : lieu de la **réduction** (les ions captent les électrons) : $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$.
 - **Pont salin** (ex. gel de $\text{KCl}$ ou $\text{NH}_4\text{NO}_3$) : il ferme le circuit électrique et maintient l'**électroneutralité** des deux solutions par migration des ions.
 - **Équation de fonctionnement :** $\text{Zn} + \text{Cu}^{2+} \rightarrow \text{Zn}^{2+} + \text{Cu}$.
+- **Circulation du courant :** dans le circuit extérieur, les **électrons** vont de la borne **$(-)$ vers la borne $(+)$** ; le **courant conventionnel $I$** va de **$(+)$ vers $(-)$**.
 
-### 2. Potentiel standard d'oxydoréduction ($E^\circ$)
-Chaque couple $\text{Ox}/\text{Réd}$ est caractérisé dans les conditions standard ($C = 1\,\text{mol/L}$, $P = 1\,\text{bar}$, $T = 25\,^\circ\text{C}$) par son **potentiel standard $E^\circ$** mesuré par rapport à l'**électrode standard à hydrogène (ESH)**, choisie arbitrairement comme référence ($E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$).
+### 2. Définition du potentiel standard d'oxydoréduction ($E^\circ$)
+Chaque couple $\text{Ox}/\text{Réd}$ est caractérisé dans les **conditions standard** ($C = 1\,\text{mol/L}$, $P = 1\,\text{bar}$, $T = 25\,^\circ\text{C}$) par son **potentiel standard $E^\circ$** exprimé en **volts ($\text{V}$)** et mesuré par rapport à l'**électrode standard à hydrogène (ESH)**, référence arbitraire fixée à **$E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$**.
 
-| Couple $\text{Ox}/\text{Réd}$ | $E^\circ$ ($\text{V}$) | Pouvoir |
+| Couple $\text{Ox}/\text{Réd}$ | $E^\circ$ ($\text{V}$) | Caractère dominant |
 | :---: | :---: | :--- |
 | $\text{Ag}^{+}/\text{Ag}$ | $+0{,}80$ | $\text{Ag}^{+}$ : **oxydant fort** |
 | $\text{Cu}^{2+}/\text{Cu}$ | $+0{,}34$ | |
@@ -47,27 +48,26 @@ Chaque couple $\text{Ox}/\text{Réd}$ est caractérisé dans les conditions stan
 | $\text{Zn}^{2+}/\text{Zn}$ | $-0{,}76$ | |
 | $\text{Al}^{3+}/\text{Al}$ | $-1{,}66$ | $\text{Al}$ : **réducteur fort** |
 
-### 3. Force électromotrice (f.é.m.) et règle du gamma ($\gamma$)
-- **f.é.m. standard d'une pile :**
+### 3. Force électromotrice (f.é.m.) d'une pile
+Lorsqu'on associe deux demi-piles dans les conditions standard, la borne positive $(+)$ est toujours celle du couple de **$E^\circ$ le plus élevé** :
 $$E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)} > 0$$
-  *(Ex. pile Daniell : $E = +0{,}34 - (-0{,}76) = \mathbf{1{,}10\,\text{V}}$.)*
-- **Règle du gamma ($\gamma$) :** La seule réaction spontanée possible se produit entre l'**oxydant du couple de $E^\circ$ le plus élevé** et le **réducteur du couple de $E^\circ$ le plus bas**.
+*(Exemple — pile Daniell : $E = +0{,}34 - (-0{,}76) = \mathbf{1{,}10\,\text{V}}$.)*
 
 ---
 
 ## III. TRAVAUX DIRIGÉS PROGRESSIFS (TD) — [Palier Essentiel]
 
-### Niveau 1 : Polarité et f.é.m. d'une pile
+### Niveau 1 : Polarité et f.é.m. d'une pile fer–cuivre
 On associe les demi-piles $\text{Fe}/\text{Fe}^{2+}$ ($E^\circ = -0{,}44\,\text{V}$) et $\text{Cu}/\text{Cu}^{2+}$ ($E^\circ = +0{,}34\,\text{V}$).
-1. Quelle électrode constitue le pôle $+$ (cathode) et laquelle constitue le pôle $-$ (anode) ?
+1. Quelle électrode constitue la cathode ($+$) et laquelle constitue l'anode ($-$) ?
 2. Calculer la force électromotrice $E$ de cette pile.
 3. Écrire les demi-équations aux électrodes et l'équation-bilan de fonctionnement.
 
-### Niveau 2 : Prévision par la règle du gamma
-À l'aide du tableau des $E^\circ$ du cours, prévoir si une réaction spontanée a lieu entre :
-1. le métal $\text{Cu}$ et une solution contenant des ions $\text{H}_3\text{O}^{+}$ (acide chlorhydrique) ;
-2. le métal $\text{Zn}$ et une solution contenant des ions $\text{Ag}^{+}$ ;
-3. le métal $\text{Fe}$ et une solution contenant des ions $\text{Al}^{3+}$.
+### Niveau 2 : Détermination d'un potentiel standard inconnu
+On réalise une pile associant l'électrode standard à hydrogène (ESH, pôle $+$) et une demi-pile nickel $\text{Ni}/\text{Ni}^{2+}$ (pôle $-$). Le voltmètre indique $E = 0{,}25\,\text{V}$.
+1. Donner la polarité de la pile et la représentation conventionnelle.
+2. Calculer le potentiel standard $E^\circ(\text{Ni}^{2+}/\text{Ni})$.
+3. Comparer le pouvoir réducteur du nickel $\text{Ni}$ à celui du fer $\text{Fe}$ et du cuivre $\text{Cu}$.
 
 ### Niveau 3 : Pile fer–argent
 Une pile met en jeu les couples $\text{Ag}^{+}/\text{Ag}$ ($E^\circ = +0{,}80\,\text{V}$) et $\text{Fe}^{2+}/\text{Fe}$ ($E^\circ = -0{,}44\,\text{V}$).
@@ -80,17 +80,17 @@ Une pile met en jeu les couples $\text{Ag}^{+}/\text{Ag}$ ($E^\circ = +0{,}80\,\
 ### Solutions détaillées des Travaux Dirigés
 
 #### Niveau 1
-1. Pôle **$(+)$ / cathode** : **$\text{Cu}$** ($+0{,}34 > -0{,}44$) · Pôle **$(-)$ / anode** : **$\text{Fe}$**.
+1. Cathode **$(+)$** : **$\text{Cu}$** ($+0{,}34 > -0{,}44$) · Anode **$(-)$** : **$\text{Fe}$**.
 2. $E = E^\circ(\text{Cu}^{2+}/\text{Cu}) - E^\circ(\text{Fe}^{2+}/\text{Fe}) = 0{,}34 - (-0{,}44) = \mathbf{0{,}78\,\text{V}}$.
 3. Anode : $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,e^{-}$ · Cathode : $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$ · Bilan : $\text{Fe} + \text{Cu}^{2+} \rightarrow \text{Fe}^{2+} + \text{Cu}$.
 
 #### Niveau 2
-1. $E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V} > E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$ : **aucune réaction** spontanée.
-2. $E^\circ(\text{Ag}^{+}/\text{Ag}) = +0{,}80\,\text{V} > E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$ : **réaction spontanée** ($\text{Zn} + 2\,\text{Ag}^{+} \rightarrow \text{Zn}^{2+} + 2\,\text{Ag}$).
-3. $E^\circ(\text{Fe}^{2+}/\text{Fe}) = -0{,}44\,\text{V} > E^\circ(\text{Al}^{3+}/\text{Al}) = -1{,}66\,\text{V}$ : **aucune réaction** spontanée.
+1. $(-) \; \text{Ni} \mid \text{Ni}^{2+} \;\parallel\; \text{H}_3\text{O}^{+} \mid \text{H}_2 \, (\text{Pt}) \; (+)$.
+2. $E = E^\circ_+ - E^\circ_- = 0{,}00 - E^\circ(\text{Ni}^{2+}/\text{Ni}) = 0{,}25\,\text{V} \Rightarrow E^\circ(\text{Ni}^{2+}/\text{Ni}) = \mathbf{-0{,}25\,\text{V}}$.
+3. Comme $-0{,}44 < -0{,}25 < +0{,}34$, le nickel est **moins réducteur que le fer** mais **plus réducteur que le cuivre**.
 
 #### Niveau 3
-1. $(-) \; \text{Fe} \mid \text{Fe}^{2+} \parallel \text{Ag}^{+} \mid \text{Ag} \; (+)$ · $E = 0{,}80 - (-0{,}44) = \mathbf{1{,}24\,\text{V}}$.
+1. $(-) \; \text{Fe} \mid \text{Fe}^{2+} \;\parallel\; \text{Ag}^{+} \mid \text{Ag} \; (+)$ · $E = 0{,}80 - (-0{,}44) = \mathbf{1{,}24\,\text{V}}$.
 2. **Électrons** : de $\text{Fe}$ ($-$) vers $\text{Ag}$ ($+$) ; **courant $I$** : de $\text{Ag}$ ($+$) vers $\text{Fe}$ ($-$).
 3. La masse de l'électrode de **$\text{Fe}$ diminue** (dissolution en $\text{Fe}^{2+}$) ; la masse de l'électrode d'**$\text{Ag}$ augmente** (dépôt d'argent).
 
@@ -99,7 +99,7 @@ Une pile met en jeu les couples $\text{Ag}^{+}/\text{Ag}$ ($E^\circ = +0{,}80\,\
 ## IV. PROBLÈME DE SYNTHÈSE & QCM — [Palier Confort]
 
 ### Problème de synthèse (Étude quantitative de la pile Daniell — Barème analytique sur 20 points)
-Une pile Daniell ($E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V}$, $E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$) débite un courant constant $I = 0{,}20\,\text{A}$ pendant une durée $\Delta t = 1\,\text{h}\,36\,\text{min}\,30\,\text{s}$ (soit $\Delta t = 5\,790\,\text{s}$).  
+Une pile Daniell ($E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V}$, $E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$) débite un courant constant $I = 0{,}20\,\text{A}$ pendant une durée $\Delta t = 5\,790\,\text{s}$ (soit $1\,\text{h}\,36\,\text{min}\,30\,\text{s}$).  
 Données : $1\,\text{F} = 96\,500\,\text{C/mol}$ ; $M(\text{Zn}) = 65\,\text{g/mol}$ ; $M(\text{Cu}) = 63{,}5\,\text{g/mol}$.
 
 **Questions :**
@@ -117,7 +117,7 @@ Données : $1\,\text{F} = 96\,500\,\text{C/mol}$ ; $M(\text{Zn}) = 65\,\text{g/m
 | **Q3** | $Q = I \times \Delta t = 0{,}20 \times 5\,790 = 1\,158\,\text{C}$ ; $n(e^{-}) = \dfrac{1\,158}{96\,500} = \mathbf{0{,}012\,\text{mol}}$ | **5 pts** |
 | **Q4** | $n(\text{Zn})_{\text{cons}} = \dfrac{n(e^{-})}{2} = 0{,}0060\,\text{mol} \Rightarrow \Delta m(\text{Zn}) = 0{,}0060 \times 65 = \mathbf{0{,}39\,\text{g}}$ | **4 pts** |
 | **Q5** | $n(\text{Cu})_{\text{formé}} = 0{,}0060\,\text{mol} \Rightarrow \Delta m(\text{Cu}) = 0{,}0060 \times 63{,}5 = \mathbf{0{,}381\,\text{g}}$ | **3 pts** |
-| **TOTAL** | **Note sur 20 (rigoureux usage du faraday et conservation des électrons)** | **20 pts** |
+| **TOTAL** | **Note sur 20 (usage rigoureux du faraday et conservation des électrons)** | **20 pts** |
 
 ---
 
@@ -143,13 +143,13 @@ A. $E^\circ_+ + E^\circ_-$ · B. $E^\circ_+ - E^\circ_-$ · C. $E^\circ_- - E^\c
 A. $0{,}42\,\text{V}$ · B. $1{,}10\,\text{V}$ · C. $-1{,}10\,\text{V}$ · D. $0{,}76\,\text{V}$  
 *Réponse :* **B** — $0{,}34 - (-0{,}76) = 1{,}10\,\text{V}$.
 
-**Question 6 :** D'après la règle du gamma ($\gamma$), l'oxydant le plus fort a :  
-A. Le $E^\circ$ le plus bas · B. Le $E^\circ$ le plus élevé · C. $E^\circ = 0$ · D. Une masse nulle  
-*Réponse :* **B** — Ex. $\text{Ag}^{+}$ ($+0{,}80\,\text{V}$).
-
-**Question 7 :** Dans le circuit extérieur d'une pile, les électrons circulent :  
+**Question 6 :** Dans le circuit extérieur d'une pile, les électrons circulent :  
 A. De $+$ vers $-$ · B. De $-$ vers $+$ · C. Dans le pont salin · D. Ils ne circulent pas  
 *Réponse :* **B** — Sens inverse du sens conventionnel du courant.
+
+**Question 7 :** Quelles sont les conditions standard de mesure de $E^\circ$ ?  
+A. $C = 1\,\text{mol/L}$, $P = 1\,\text{bar}$, $T = 25\,^\circ\text{C}$ · B. $C = 10\,\text{mol/L}$, $T = 100\,^\circ\text{C}$ · C. $P = 0\,\text{bar}$ · D. $T = 0\,^\circ\text{C}$ uniquement  
+*Réponse :* **A** — Conditions de référence internationales.
 
 **Question 8 :** Quelle est la valeur approchée de la constante de Faraday ($1\,\text{F}$) ?  
 A. $1{,}6 \times 10^{-19}\,\text{C}$ · B. $6{,}02 \times 10^{23}\,\text{C}$ · C. $96\,500\,\text{C/mol}$ · D. $1\,000\,\text{C/mol}$  
