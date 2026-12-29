@@ -5,12 +5,15 @@ const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY')
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')
 const MAX_REQUEST_BYTES = 96_000
+const MAX_SUPERVISION_REQUEST_BYTES = 180_000
 const MAX_CONTENTS = 60
 // Budget d'historique réellement transmis à Gemini (les plus anciens messages sont élagués)
 const MAX_HISTORY_CHARS = 24_000
+const MAX_SUPERVISION_HISTORY_CHARS = 48_000
 // Taille maximale d'un message individuel de l'élève
 const MAX_SINGLE_MESSAGE_CHARS = 12_000
 const MAX_SYSTEM_INSTRUCTION_CHARS = 16_000
+const MAX_SUPERVISION_SYSTEM_CHARS = 72_000
 const MAX_OUTPUT_TOKENS = 8192
 const UPSTREAM_ATTEMPT_TIMEOUT_MS = 22_000
 const RETRY_BACKOFF_MS = 700
@@ -793,7 +796,8 @@ serve(async (req) => {
 
   try {
     const rawBody = await req.text()
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BYTES) {
+    const rawByteLength = new TextEncoder().encode(rawBody).byteLength
+    if (rawByteLength > MAX_SUPERVISION_REQUEST_BYTES) {
       return jsonResponse(req, { error: 'La requête dépasse la taille autorisée.' }, 413)
     }
 
@@ -808,7 +812,16 @@ serve(async (req) => {
       return jsonResponse(req, { error: 'Corps de requête invalide.' }, 400)
     }
 
-    const { contents, systemInstruction, philosopherId: rawPhilosopherId } = body as Record<string, unknown>
+    const {
+      contents,
+      systemInstruction,
+      philosopherId: rawPhilosopherId,
+      supervisionMode: rawSupervisionMode,
+    } = body as Record<string, unknown>
+    const requestedSupervisionMode = rawSupervisionMode === true
+    if (!requestedSupervisionMode && rawByteLength > MAX_REQUEST_BYTES) {
+      return jsonResponse(req, { error: 'La requête dépasse la taille autorisée.' }, 413)
+    }
     if (!Array.isArray(contents) || contents.length === 0) {
       return jsonResponse(req, { error: 'Historique de conversation invalide.', reason: 'invalid_history' }, 400)
     }
@@ -861,12 +874,15 @@ serve(async (req) => {
 
     // Élagage de l'historique : on garde les messages les plus récents dans le budget,
     // puis on s'assure que la conversation commence par le rôle 'user' et alterne strictement user/model (exigé par Gemini).
+    const effectiveMaxHistoryChars = requestedSupervisionMode
+      ? MAX_SUPERVISION_HISTORY_CHARS
+      : MAX_HISTORY_CHARS
     const trimmedContents: typeof sanitizedContents = []
     let historyChars = 0
     for (let i = sanitizedContents.length - 1; i >= 0; i--) {
       const msg = sanitizedContents[i]
       const msgChars = msg.parts.reduce((n, p) => n + p.text.length, 0)
-      if (trimmedContents.length > 0 && historyChars + msgChars > MAX_HISTORY_CHARS) break
+      if (trimmedContents.length > 0 && historyChars + msgChars > effectiveMaxHistoryChars) break
       historyChars += msgChars
       trimmedContents.unshift(msg)
     }
@@ -888,8 +904,11 @@ serve(async (req) => {
       return jsonResponse(req, { error: 'Consignes de session invalides.', reason: 'invalid_instruction' }, 400)
     }
     // Consignes trop longues : tronquées plutôt que rejetées (les règles serveur restent prioritaires)
+    const effectiveMaxSystemChars = requestedSupervisionMode
+      ? MAX_SUPERVISION_SYSTEM_CHARS
+      : MAX_SYSTEM_INSTRUCTION_CHARS
     const boundedInstruction = typeof systemInstruction === 'string'
-      ? systemInstruction.slice(0, MAX_SYSTEM_INSTRUCTION_CHARS)
+      ? systemInstruction.slice(0, effectiveMaxSystemChars)
       : undefined
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -899,6 +918,18 @@ serve(async (req) => {
     const { data: userResult, error: authError } = await supabase.auth.getUser()
     if (authError || !userResult.user) {
       return jsonResponse(req, { error: 'Session invalide ou expirée.', reason: 'session_expired' }, 401)
+    }
+
+    let verifiedSupervisionRole: string | null = null
+    if (requestedSupervisionMode) {
+      const { data: supRole, error: supErr } = await supabase.rpc('course_supervision_role')
+      if (supErr || typeof supRole !== 'string' || !['admin', 'ip', 'dpf_principal', 'dpfa'].includes(supRole)) {
+        return jsonResponse(req, {
+          error: 'Mode Supervision réservé aux IP, DPF principaux, DPFA et administrateurs.',
+          reason: 'supervision_forbidden',
+        }, 403)
+      }
+      verifiedSupervisionRole = supRole
     }
 
     const { data: quota, error: quotaError } = await supabase.rpc('consume_daily_ai_quota')
@@ -933,7 +964,14 @@ serve(async (req) => {
       }, 403)
     }
 
-    const baseInstruction = selectedPhilosopherId !== null
+    const baseInstruction = verifiedSupervisionRole !== null
+      ? "Tu es Aleckse, l'assistant pédagogique et éditorial officiel de la plateforme EduPocket Gabon. " +
+      `Tu collabores en Mode Supervision vérifié (rôle serveur : ${verifiedSupervisionRole}) sur l'édition chirurgicale d'un cours officiel conforme aux référentiels de l'IPN Gabon. ` +
+      "RÈGLES TECHNIQUES IMPÉRATIVES DU MODE SUPERVISION : " +
+      "1) Préserve scrupuleusement le formatage Markdown et les balises LaTeX ($...$, $$...$$, \\overrightarrow{AB}, \\dfrac{a}{b}, \\widehat{ABC}, \\sqrt{a}, indices et exposants) exigées par le moteur de rendu des cours EduPocket. " +
+      "2) Ne réécris JAMAIS l'intégralité du cours : renvoie uniquement les blocs exacts demandés selon le protocole <<<REMPLACEMENT>>> / <<<AVANT>>> / <<<APRES>>> / <<<FIN_REMPLACEMENT>>> fourni dans le contexte de session, en recopiant le bloc <<<AVANT>>> caractère pour caractère depuis le cours fourni. " +
+      "3) En cas d'ambiguïté réelle sur une instruction ou une notation, pose une seule question courte de confirmation sans produire de bloc <<<REMPLACEMENT>>>."
+      : selectedPhilosopherId !== null
       ? `${PHILOSOPHER_PERSONAS[selectedPhilosopherId].instruction} ` +
       "RÈGLES PÉDAGOGIQUES ET DE SÉCURITÉ IMPÉRATIVES : Tu dialogues avec un élève de Première ou Terminale du programme officiel gabonais (IPN / DGEC) sur la plateforme PhiloPocket. " +
       "Reste fidèle à ta pensée authentique et à tes œuvres réelles sans jamais inventer de fausse citation ni de référence apocryphe. " +
@@ -956,7 +994,7 @@ serve(async (req) => {
     // Les modèles « thinking » décomptent la réflexion du plafond de sortie :
     // on borne la réflexion (2.5) et on laisse une marge large pour le texte.
     const generationConfig: Record<string, unknown> = {
-      temperature: 0.7,
+      temperature: verifiedSupervisionRole !== null ? 0.2 : 0.7,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
     }
     if (/gemini-2\.5/i.test(SERVER_MODEL)) {
@@ -1066,9 +1104,10 @@ serve(async (req) => {
         console.warn('Gemini reply truncated (MAX_TOKENS)', JSON.stringify(data.usageMetadata ?? {}))
       }
 
-      const cleanReply = formatReadableMath(reply)
+      const cleanReply = verifiedSupervisionRole !== null ? reply : formatReadableMath(reply)
       return jsonResponse(req, {
         reply: cleanReply,
+        supervision_raw: verifiedSupervisionRole !== null,
         remaining: quota.remaining,
         limit: quota.limit ?? null,
         is_admin: isAdmin,

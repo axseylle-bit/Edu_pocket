@@ -29,6 +29,9 @@ import '../../modules/contributors/contributor_chapter_service.dart';
 import '../../modules/contributors/ip_dpf_intervention_service.dart';
 import '../../modules/teacher_contributions/widgets/course_teacher_contributions_section.dart';
 import '../../modules/teacher_contributions/widgets/teacher_contribution_editor_sheet.dart';
+import '../../modules/course_supervision/course_supervision_models.dart';
+import '../../modules/course_supervision/course_supervision_service.dart';
+import '../../modules/course_supervision/widgets/course_supervision_panel.dart';
 import '../../core/services/security_service.dart';
 
 /// Découpage didactique d'un segment de connaissance de Philosophie
@@ -138,6 +141,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
   bool _isMarkingRead = false;
   bool _checkingContributorLock = false;
   bool _contributorChapterUnlocked = false;
+  int _supervisionRefreshCount = 0;
 
   @override
   void initState() {
@@ -652,6 +656,14 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
         ? 'EDUPOCKET • $studentName • $userIdent'
         : 'EDUPOCKET • $studentName • ${student.niveau.toUpperCase()}';
 
+    final supervisionRole = SupervisionRole.fromStudentState(student);
+    final courseKey = CourseSupervisionService.resolveCourseKey(
+      notion: widget.notion,
+      assetPath: assetPath,
+      discipline: effectiveDiscKey,
+      niveau: niveau,
+    );
+
     return Scaffold(
       appBar: EduAppBar(
         fallbackRoute: discFallback,
@@ -669,7 +681,12 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       body: WatermarkOverlay(
         text: watermarkText,
         child: FutureBuilder<String>(
-              future: CourseCacheService().getCourseContent(widget.notion, assetPath),
+              key: ValueKey('course_content_${courseKey}_$_supervisionRefreshCount'),
+              future: CourseCacheService().getCourseContent(
+                widget.notion,
+                assetPath,
+                courseKey: courseKey,
+              ),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
@@ -786,6 +803,19 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (supervisionRole != null && !isPlaceholder) ...[
+                        _buildSupervisionModeBanner(
+                          context: context,
+                          role: supervisionRole,
+                          student: student,
+                          courseKey: courseKey,
+                          discipline: discipline,
+                          niveau: niveau,
+                          assetPath: assetPath,
+                          rawContent: rawContent,
+                        ),
+                        const SizedBox(height: 14),
+                      ],
                       // Badge supérieur explicatif selon la discipline et le palier
                       if (isContributorWorkMode) ...[
                         _buildContributorWorkBanner(
@@ -2801,6 +2831,107 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildSupervisionModeBanner({
+    required BuildContext context,
+    required SupervisionRole role,
+    required StudentState student,
+    required String courseKey,
+    required String discipline,
+    required String niveau,
+    required String assetPath,
+    required String rawContent,
+  }) {
+    final userName = SupervisionRole.resolveUserName(student, role);
+
+    return Container(
+      key: const Key('course_supervision_mode_banner'),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF001B2A), Color(0xFF0F3D2E)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: const Color(0xFFD4AF37).withValues(alpha: 0.75),
+        ),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.verified_user_rounded,
+            color: Color(0xFFD4AF37),
+            size: 24,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Mode Supervision Aleckse · ${role.shortLabel}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  role.canValidateAndPublish
+                      ? 'Édition conversationnelle, aperçu Avant/Après, validation directe et historique.'
+                      : 'Édition conversationnelle et aperçu Avant/Après (soumis pour validation DPF/IP).',
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 11.5,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          FilledButton.icon(
+            key: const Key('open_supervision_panel_btn'),
+            onPressed: () {
+              CourseSupervisionPanel.open(
+                context,
+                role: role,
+                userName: userName,
+                courseKey: courseKey,
+                notionTitle: widget.notion,
+                discipline: discipline,
+                niveau: niveau,
+                assetPath: assetPath,
+                initialContent: rawContent,
+                onCourseUpdated: () {
+                  if (!mounted) return;
+                  setState(() {
+                    _supervisionRefreshCount++;
+                  });
+                },
+              );
+            },
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFD4AF37),
+              foregroundColor: const Color(0xFF001B2A),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            icon: const Icon(Icons.auto_fix_high_rounded, size: 17),
+            label: const Text(
+              'Ouvrir',
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+            ),
+          ),
+        ],
       ),
     );
   }
