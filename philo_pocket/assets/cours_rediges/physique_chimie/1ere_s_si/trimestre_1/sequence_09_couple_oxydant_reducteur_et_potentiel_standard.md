@@ -1,0 +1,156 @@
+# SÉQUENCE 09 : COUPLE OXYDANT/RÉDUCTEUR ET POTENTIEL STANDARD D'OXYDORÉDUCTION
+
+**Discipline :** Physique-Chimie  
+**Classe :** Première S-SI (1ère S-SI) – Lycée  
+**Trimestre :** 1er Trimestre *(Semaines 8–9)*  
+**Thème :** Chimie minérale — Piles électrochimiques, f.é.m., électrode standard à hydrogène (ESH), potentiel $E^\circ$ et règle du gamma ($\gamma$)  
+**Programme officiel :** IPN Gabon / IGS (2026–2027)  
+
+---
+
+## I. FICHE PÉDAGOGIQUE OFFICIELLE (Format PPO / IPN Gabon — Lycée)
+
+**Objectifs spécifiques :**
+- Décrire le fonctionnement d'une **pile électrochimique** (ex. pile Daniell : $\text{Zn} / \text{Zn}^{2+} // \text{Cu}^{2+} / \text{Cu}$), sa polarité, le rôle du **pont salin** et sa f.é.m.
+- Définir le **potentiel standard d'oxydoréduction** $E^\circ(\text{Ox}/\text{Réd})$ par rapport à l'électrode standard à hydrogène (**ESH**, $E^\circ = 0{,}00\,\text{V}$).
+- Calculer la f.é.m. standard d'une pile : **$E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)}$**.
+- Utiliser l'**échelle des potentiels $E^\circ$** et la **règle du gamma ($\gamma$)** pour prévoir le sens spontané d'une réaction d'oxydoréduction.
+
+| ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
+| :--- | :--- | :--- | :--- |
+| **1. Rappel & Mise en situation** *(15 min)* | • Rappelle les réactions spontanées $\text{Zn} + \text{Cu}^{2+}$ (Séquence 04).<br>• Pose la question : *« Comment séparer les réactifs pour obliger les électrons à passer dans un fil électrique et produire du courant ? »* | • Comprennent le principe d'une **pile électrochimique** (deux demi-piles reliées par un fil et un pont salin). | **Introduction : Les piles**<br>• Une pile convertit de l'**énergie chimique** en **énergie électrique** grâce à un transfert indirect d'électrons. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Pile Daniell) :** Identifie l'**anode ($-$)** (oxydation de $\text{Zn}$) et la **cathode ($+$)** (réduction de $\text{Cu}^{2+}$), mesure $E \approx 1{,}10\,\text{V}$.<br>• **Activité 2 (Échelle $E^\circ$) :** Présente quelques valeurs de référence ($E^\circ(\text{Ag}^{+}/\text{Ag}) = +0{,}80\,\text{V}$, $E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V}$, $E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$, $E^\circ(\text{Fe}^{2+}/\text{Fe}) = -0{,}44\,\text{V}$, $E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$). | • Calculent $E = E^\circ_+ - E^\circ_-$ pour plusieurs piles.<br>• Appliquent la **règle du gamma ($\gamma$)** pour prévoir si deux espèces réagissent spontanément. | **Formules essentielles :**<br>• $E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)}$.<br>• **Règle du $\gamma$ :** l'oxydant le plus fort ($E^\circ$ le plus élevé) réagit avec le réducteur le plus fort ($E^\circ$ le plus bas). |
+| **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur le rôle du **pont salin** : fermer le circuit et assurer l'**électroneutralité** des deux demi-piles. | • Recopient la représentation conventionnelle de la pile Daniell et l'échelle des $E^\circ$. | **Polarité d'une pile :**<br>• Borne **$(+)$ = cathode** ($E^\circ$ le plus grand, réduction).<br>• Borne **$(-)$ = anode** ($E^\circ$ le plus petit, oxydation). |
+| **4. Évaluation formative** *(30 min)* | • Propose l'étude de la pile $\text{Fe} / \text{Fe}^{2+} // \text{Ag}^{+} / \text{Ag}$. | • Déterminent les pôles, les demi-équations, l'équation-bilan et la f.é.m. $E$. | Correction commentée au tableau. |
+
+---
+
+## II. COURS STRUCTURÉ POUR L'ÉLÈVE
+
+### 1. Constitution et fonctionnement d'une pile électrochimique
+Dans la **pile Daniell**, écrite symboliquement :
+$$(-) \quad \text{Zn} \mid \text{Zn}^{2+} \;\parallel\; \text{Cu}^{2+} \mid \text{Cu} \quad (+)$$
+- **Anode (borne $-$)** : lieu de l'**oxydation** (le métal le plus réducteur cède des électrons) : $\text{Zn} \rightarrow \text{Zn}^{2+} + 2\,e^{-}$.
+- **Cathode (borne $+$)** : lieu de la **réduction** (les ions captent les électrons) : $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$.
+- **Pont salin** (ex. gel de $\text{KCl}$ ou $\text{NH}_4\text{NO}_3$) : il ferme le circuit électrique et maintient l'**électroneutralité** des deux solutions par migration des ions.
+- **Équation de fonctionnement :** $\text{Zn} + \text{Cu}^{2+} \rightarrow \text{Zn}^{2+} + \text{Cu}$.
+
+### 2. Potentiel standard d'oxydoréduction ($E^\circ$)
+Chaque couple $\text{Ox}/\text{Réd}$ est caractérisé dans les conditions standard ($C = 1\,\text{mol/L}$, $P = 1\,\text{bar}$, $T = 25\,^\circ\text{C}$) par son **potentiel standard $E^\circ$** mesuré par rapport à l'**électrode standard à hydrogène (ESH)**, choisie arbitrairement comme référence ($E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$).
+
+| Couple $\text{Ox}/\text{Réd}$ | $E^\circ$ ($\text{V}$) | Pouvoir |
+| :---: | :---: | :--- |
+| $\text{Ag}^{+}/\text{Ag}$ | $+0{,}80$ | $\text{Ag}^{+}$ : **oxydant fort** |
+| $\text{Cu}^{2+}/\text{Cu}$ | $+0{,}34$ | |
+| $\text{H}_3\text{O}^{+}/\text{H}_2$ | **$0{,}00$** | *Référence (ESH)* |
+| $\text{Fe}^{2+}/\text{Fe}$ | $-0{,}44$ | |
+| $\text{Zn}^{2+}/\text{Zn}$ | $-0{,}76$ | |
+| $\text{Al}^{3+}/\text{Al}$ | $-1{,}66$ | $\text{Al}$ : **réducteur fort** |
+
+### 3. Force électromotrice (f.é.m.) et règle du gamma ($\gamma$)
+- **f.é.m. standard d'une pile :**
+$$E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)} > 0$$
+  *(Ex. pile Daniell : $E = +0{,}34 - (-0{,}76) = \mathbf{1{,}10\,\text{V}}$.)*
+- **Règle du gamma ($\gamma$) :** La seule réaction spontanée possible se produit entre l'**oxydant du couple de $E^\circ$ le plus élevé** et le **réducteur du couple de $E^\circ$ le plus bas**.
+
+---
+
+## III. TRAVAUX DIRIGÉS PROGRESSIFS (TD) — [Palier Essentiel]
+
+### Niveau 1 : Polarité et f.é.m. d'une pile
+On associe les demi-piles $\text{Fe}/\text{Fe}^{2+}$ ($E^\circ = -0{,}44\,\text{V}$) et $\text{Cu}/\text{Cu}^{2+}$ ($E^\circ = +0{,}34\,\text{V}$).
+1. Quelle électrode constitue le pôle $+$ (cathode) et laquelle constitue le pôle $-$ (anode) ?
+2. Calculer la force électromotrice $E$ de cette pile.
+3. Écrire les demi-équations aux électrodes et l'équation-bilan de fonctionnement.
+
+### Niveau 2 : Prévision par la règle du gamma
+À l'aide du tableau des $E^\circ$ du cours, prévoir si une réaction spontanée a lieu entre :
+1. le métal $\text{Cu}$ et une solution contenant des ions $\text{H}_3\text{O}^{+}$ (acide chlorhydrique) ;
+2. le métal $\text{Zn}$ et une solution contenant des ions $\text{Ag}^{+}$ ;
+3. le métal $\text{Fe}$ et une solution contenant des ions $\text{Al}^{3+}$.
+
+### Niveau 3 : Pile fer–argent
+Une pile met en jeu les couples $\text{Ag}^{+}/\text{Ag}$ ($E^\circ = +0{,}80\,\text{V}$) et $\text{Fe}^{2+}/\text{Fe}$ ($E^\circ = -0{,}44\,\text{V}$).
+1. Donner son schéma conventionnel et calculer sa f.é.m. $E$.
+2. Indiquer le sens de circulation des électrons dans le fil extérieur et le sens conventionnel du courant.
+3. Expliquer comment évolue la masse de chaque électrode lorsque la pile débite.
+
+---
+
+### Solutions détaillées des Travaux Dirigés
+
+#### Niveau 1
+1. Pôle **$(+)$ / cathode** : **$\text{Cu}$** ($+0{,}34 > -0{,}44$) · Pôle **$(-)$ / anode** : **$\text{Fe}$**.
+2. $E = E^\circ(\text{Cu}^{2+}/\text{Cu}) - E^\circ(\text{Fe}^{2+}/\text{Fe}) = 0{,}34 - (-0{,}44) = \mathbf{0{,}78\,\text{V}}$.
+3. Anode : $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,e^{-}$ · Cathode : $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$ · Bilan : $\text{Fe} + \text{Cu}^{2+} \rightarrow \text{Fe}^{2+} + \text{Cu}$.
+
+#### Niveau 2
+1. $E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V} > E^\circ(\text{H}_3\text{O}^{+}/\text{H}_2) = 0{,}00\,\text{V}$ : **aucune réaction** spontanée.
+2. $E^\circ(\text{Ag}^{+}/\text{Ag}) = +0{,}80\,\text{V} > E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$ : **réaction spontanée** ($\text{Zn} + 2\,\text{Ag}^{+} \rightarrow \text{Zn}^{2+} + 2\,\text{Ag}$).
+3. $E^\circ(\text{Fe}^{2+}/\text{Fe}) = -0{,}44\,\text{V} > E^\circ(\text{Al}^{3+}/\text{Al}) = -1{,}66\,\text{V}$ : **aucune réaction** spontanée.
+
+#### Niveau 3
+1. $(-) \; \text{Fe} \mid \text{Fe}^{2+} \parallel \text{Ag}^{+} \mid \text{Ag} \; (+)$ · $E = 0{,}80 - (-0{,}44) = \mathbf{1{,}24\,\text{V}}$.
+2. **Électrons** : de $\text{Fe}$ ($-$) vers $\text{Ag}$ ($+$) ; **courant $I$** : de $\text{Ag}$ ($+$) vers $\text{Fe}$ ($-$).
+3. La masse de l'électrode de **$\text{Fe}$ diminue** (dissolution en $\text{Fe}^{2+}$) ; la masse de l'électrode d'**$\text{Ag}$ augmente** (dépôt d'argent).
+
+---
+
+## IV. PROBLÈME DE SYNTHÈSE & QCM — [Palier Confort]
+
+### Problème de synthèse (Étude quantitative de la pile Daniell — Barème analytique sur 20 points)
+Une pile Daniell ($E^\circ(\text{Cu}^{2+}/\text{Cu}) = +0{,}34\,\text{V}$, $E^\circ(\text{Zn}^{2+}/\text{Zn}) = -0{,}76\,\text{V}$) débite un courant constant $I = 0{,}20\,\text{A}$ pendant une durée $\Delta t = 1\,\text{h}\,36\,\text{min}\,30\,\text{s}$ (soit $\Delta t = 5\,790\,\text{s}$).  
+Données : $1\,\text{F} = 96\,500\,\text{C/mol}$ ; $M(\text{Zn}) = 65\,\text{g/mol}$ ; $M(\text{Cu}) = 63{,}5\,\text{g/mol}$.
+
+**Questions :**
+1. Donner la polarité de la pile, le rôle du pont salin et calculer sa f.é.m. standard $E$. *(4 pts)*
+2. Écrire l'équation-bilan de fonctionnement en précisant les réactions aux électrodes. *(4 pts)*
+3. Calculer la quantité d'électricité totale $Q$ débitée par la pile et la quantité de matière d'électrons $n(e^{-}) = \dfrac{Q}{\text{F}}$ échangée. *(5 pts)*
+4. En déduire la diminution de masse $\Delta m(\text{Zn})$ de l'anode de zinc. *(4 pts)*
+5. En déduire l'augmentation de masse $\Delta m(\text{Cu})$ de la cathode de cuivre. *(3 pts)*
+
+#### Barème analytique et éléments de corrigé (20 points)
+| Question | Éléments de réponse attendus | Points |
+| :--- | :--- | :---: |
+| **Q1** | Anode ($-$) : $\text{Zn}$ ; Cathode ($+$) : $\text{Cu}$ ; pont salin : ferme le circuit et assure l'électroneutralité ; $E = 0{,}34 - (-0{,}76) = \mathbf{1{,}10\,\text{V}}$ | **4 pts** |
+| **Q2** | $\text{Zn} \rightarrow \text{Zn}^{2+} + 2\,e^{-}$ ; $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$ ; bilan : $\text{Zn} + \text{Cu}^{2+} \rightarrow \text{Zn}^{2+} + \text{Cu}$ | **4 pts** |
+| **Q3** | $Q = I \times \Delta t = 0{,}20 \times 5\,790 = 1\,158\,\text{C}$ ; $n(e^{-}) = \dfrac{1\,158}{96\,500} = \mathbf{0{,}012\,\text{mol}}$ | **5 pts** |
+| **Q4** | $n(\text{Zn})_{\text{cons}} = \dfrac{n(e^{-})}{2} = 0{,}0060\,\text{mol} \Rightarrow \Delta m(\text{Zn}) = 0{,}0060 \times 65 = \mathbf{0{,}39\,\text{g}}$ | **4 pts** |
+| **Q5** | $n(\text{Cu})_{\text{formé}} = 0{,}0060\,\text{mol} \Rightarrow \Delta m(\text{Cu}) = 0{,}0060 \times 63{,}5 = \mathbf{0{,}381\,\text{g}}$ | **3 pts** |
+| **TOTAL** | **Note sur 20 (rigoureux usage du faraday et conservation des électrons)** | **20 pts** |
+
+---
+
+### Mini-Quiz interactif (8 questions QCM)
+
+**Question 1 :** Quel couple sert de référence internationale ($E^\circ = 0{,}00\,\text{V}$) ?  
+A. $\text{Cu}^{2+}/\text{Cu}$ · B. $\text{Zn}^{2+}/\text{Zn}$ · C. $\text{H}_3\text{O}^{+}/\text{H}_2$ (ESH) · D. $\text{Ag}^{+}/\text{Ag}$  
+*Réponse :* **C** — Électrode standard à hydrogène.
+
+**Question 2 :** Dans une pile électrochimique, l'électrode où se produit l'**oxydation** est :  
+A. La cathode ($+$) · B. L'anode ($-$) · C. Le pont salin · D. L'interrupteur  
+*Réponse :* **B** — L'anode libère les électrons.
+
+**Question 3 :** Quel est le rôle essentiel du **pont salin** ?  
+A. Produire les électrons · B. Fermer le circuit et assurer l'électroneutralité · C. Augmenter $E^\circ$ · D. Refroidir la pile  
+*Réponse :* **B** — Grâce à la migration des ions.
+
+**Question 4 :** La f.é.m. standard $E$ d'une pile se calcule par :  
+A. $E^\circ_+ + E^\circ_-$ · B. $E^\circ_+ - E^\circ_-$ · C. $E^\circ_- - E^\circ_+$ · D. $E^\circ_+ \times E^\circ_-$  
+*Réponse :* **B** — Toujours positive ($E^\circ_+ > E^\circ_-$).
+
+**Question 5 :** Que vaut la f.é.m. de la pile Daniell ($+0{,}34\,\text{V}$ et $-0{,}76\,\text{V}$) ?  
+A. $0{,}42\,\text{V}$ · B. $1{,}10\,\text{V}$ · C. $-1{,}10\,\text{V}$ · D. $0{,}76\,\text{V}$  
+*Réponse :* **B** — $0{,}34 - (-0{,}76) = 1{,}10\,\text{V}$.
+
+**Question 6 :** D'après la règle du gamma ($\gamma$), l'oxydant le plus fort a :  
+A. Le $E^\circ$ le plus bas · B. Le $E^\circ$ le plus élevé · C. $E^\circ = 0$ · D. Une masse nulle  
+*Réponse :* **B** — Ex. $\text{Ag}^{+}$ ($+0{,}80\,\text{V}$).
+
+**Question 7 :** Dans le circuit extérieur d'une pile, les électrons circulent :  
+A. De $+$ vers $-$ · B. De $-$ vers $+$ · C. Dans le pont salin · D. Ils ne circulent pas  
+*Réponse :* **B** — Sens inverse du sens conventionnel du courant.
+
+**Question 8 :** Quelle est la valeur approchée de la constante de Faraday ($1\,\text{F}$) ?  
+A. $1{,}6 \times 10^{-19}\,\text{C}$ · B. $6{,}02 \times 10^{23}\,\text{C}$ · C. $96\,500\,\text{C/mol}$ · D. $1\,000\,\text{C/mol}$  
+*Réponse :* **C** — Charge d'une mole d'électrons ($N_A \times e$).
