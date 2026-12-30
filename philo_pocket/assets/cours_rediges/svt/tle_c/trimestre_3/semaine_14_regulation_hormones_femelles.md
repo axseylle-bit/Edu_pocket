@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 20 : La régulation cyclique des hormones sexuelles femelles (Partie B)
+# SVT Tle C — Semaine 14 : La régulation cyclique des hormones sexuelles femelles (Partie B)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 12 en Série C)*
-- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 20
+- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 14
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 16 (Tle C, Chapitre 12 — OI 2)
 
 ---

@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 7 : Diversité génétique des populations & Prévisions en génétique humaine
+# SVT Tle C — Semaine 4 : Diversité génétique des populations & Prévisions en génétique humaine
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitres 4 et 5 en Série C)*
-- **Trimestre** : 1 | **Partie** : 2 (Unicité génétique et polymorphisme des espèces) | **Semaine** : 7
+- **Trimestre** : 1 | **Partie** : 2 (Unicité génétique et polymorphisme des espèces) | **Semaine** : 4
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitres 7 & 8 (Tle C, Chapitres 4 & 5)
 
 ---

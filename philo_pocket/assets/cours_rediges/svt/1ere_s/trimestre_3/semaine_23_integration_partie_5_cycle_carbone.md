@@ -1,4 +1,4 @@
-# SVT 1ère S — Semaine 23 : Intégration & Remédiation — Partie 5 (Photosynthèse & Cycle du carbone)
+# SVT 1ère S — Semaine 23 : Devoir de Synthèse (PPO) — Partie 5 (Photosynthèse & Cycle du carbone)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 1ère Série S (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Du chloroplaste au climat planétaire »
+## I. Problème de synthèse — « Du chloroplaste au climat planétaire »
 
 ### Énoncé
 Dans une zone industrielle voisine d'une forêt protégée, des mesures montrent une hausse locale du $\text{CO}_2$ atmosphérique liée aux rejets d'une centrale thermique au fioul. On étudie parallèlement l'activité photosynthétique des arbres de la forêt voisine.

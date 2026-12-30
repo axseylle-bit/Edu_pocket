@@ -1,4 +1,4 @@
-# SVT 1ère S — Semaine 15 : Intégration & Remédiation — Partie 3 (Identité biologique et synthèse protéique)
+# SVT 1ère S — Semaine 15 : Devoir de Synthèse (PPO) — Partie 3 (Identité biologique et synthèse protéique)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 1ère Série S (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « De la séquence d'ADN à l'activité enzymatique »
+## I. Problème de synthèse — « De la séquence d'ADN à l'activité enzymatique »
 
 ### Énoncé
 La phénylcétonurie est une maladie génétique humaine due au déficit d'une enzyme hépatique, la PAH (phénylalanine hydroxylase). On compare un court extrait du brin **transcrit** d'ADN du gène normal et d'un allèle muté :

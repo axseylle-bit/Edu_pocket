@@ -1,4 +1,4 @@
-# SVT 2de S/LE — Semaine 12 : Intégration & Remédiation — Parties 3 et 4 (Communication hormonale & Photosynthèse)
+# SVT 2de S/LE — Semaine 12 : Devoir de Synthèse (PPO) — Parties 3 et 4 (Communication hormonale & Photosynthèse)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 2de S/LE (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Régulation chez l'animal et nutrition du végétal »
+## I. Problème de synthèse — « Régulation chez l'animal et nutrition du végétal »
 
 ### Énoncé
 Deux ateliers scientifiques sont proposés en 2de S/LE :
@@ -20,7 +20,7 @@ Deux ateliers scientifiques sont proposés en 2de S/LE :
 
 ---
 
-## II. Corrigé type & Grille rapide (20 points)
+## II. Corrigé type & Barème analytique (20 points)
 
 ### Atelier 1 *(10 points)*
 - La glande thyroïde (glande endocrine) libère l'hormone dans le **sang** ; l'intensité du message est codée par la **concentration sanguine** de l'hormone *(3 pts)*.

@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 14 : Synapses et intégration des messages nerveux (Partie B)
+# SVT Tle C — Semaine 10 : Synapses et intégration des messages nerveux (Partie B)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 9 en Série C)*
-- **Trimestre** : 2 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 14
+- **Trimestre** : 2 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 10
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 12 (Tle C, Chapitre 9 — OI 2 fin et OI 3)
 
 ---

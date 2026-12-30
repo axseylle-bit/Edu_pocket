@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 13 : Réflexe myotatique et fonctionnement du neurone (Partie A)
+# SVT Tle C — Semaine 9 : Réflexe myotatique et fonctionnement du neurone (Partie A)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 9 en Série C)*
-- **Trimestre** : 2 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 13
+- **Trimestre** : 2 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 9
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 12 (Tle C, Chapitre 9 — OI 1 et OI 2 début)
 
 ---

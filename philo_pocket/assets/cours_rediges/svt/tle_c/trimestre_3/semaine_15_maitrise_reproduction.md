@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 21 : La maîtrise de la reproduction
+# SVT Tle C — Semaine 15 : La maîtrise de la reproduction
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 13 en Série C)*
-- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 21
+- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 15
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 17 (Tle C, Chapitre 13)
 
 ---

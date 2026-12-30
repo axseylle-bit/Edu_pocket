@@ -1,4 +1,4 @@
-# SVT 2de S/LE — Semaine 18 : Intégration & Remédiation — Partie 5 (Amélioration de la production végétale)
+# SVT 2de S/LE — Semaine 18 : Devoir de Synthèse (PPO) — Partie 5 (Amélioration de la production végétale)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 2de S/LE (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Moderniser une exploitation agricole gabonaise »
+## I. Problème de synthèse — « Moderniser une exploitation agricole gabonaise »
 
 ### Énoncé
 Une coopérative agricole de la province de l'Estuaire souhaite doubler sa production de tomates et de manioc pour approvisionner les marchés locaux tout au long de l'année. Elle dispose d'une variété de tomate productive mais sensible à une maladie fongique, et d'une variété rustique résistante mais à petits fruits. De plus, pendant la grande saison sèche, la croissance des cultures ralentit fortement malgré un fort ensoleillement.
@@ -18,7 +18,7 @@ Une coopérative agricole de la province de l'Estuaire souhaite doubler sa produ
 
 ---
 
-## II. Corrigé type & Grille (20 points)
+## II. Corrigé type & Barème analytique (20 points)
 
 ### 1. Amélioration variétale et multiplication *(10 points)*
 - **Obtention** : Réaliser une **hybridation** (croisement sexué dirigé entre la variété productive et la variété résistante), puis sélectionner les descendants hybrides qui cumulent gros rendement et résistance à la maladie *(5 pts)*. *(Ou transgénèse si introduction ciblée d'un gène de résistance.)*

@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 19 : La régulation des hormones sexuelles chez le mâle (Partie A)
+# SVT Tle C — Semaine 13 : La régulation des hormones sexuelles chez le mâle (Partie A)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 12 en Série C)*
-- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 19
+- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 13
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 16 (Tle C, Chapitre 12 — OI 1)
 
 ---

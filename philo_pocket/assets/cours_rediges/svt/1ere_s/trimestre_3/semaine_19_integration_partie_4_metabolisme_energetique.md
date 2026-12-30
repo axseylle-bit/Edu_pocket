@@ -1,4 +1,4 @@
-# SVT 1ère S — Semaine 19 : Intégration & Remédiation — Partie 4 (Métabolisme énergétique)
+# SVT 1ère S — Semaine 19 : Devoir de Synthèse (PPO) — Partie 4 (Métabolisme énergétique)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 1ère Série S (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Métabolisme de la levure et du sportif »
+## I. Problème de synthèse — « Métabolisme de la levure et du sportif »
 
 ### Énoncé
 1. On cultive des levures dans deux milieux identiques contenant du glucose : le **milieu 1** est fortement aéré ($\text{O}_2$), tandis que le **milieu 2** est privé d'oxygène. Pour $1\text{ g}$ de glucose consommé, les levures du milieu 1 produisent $0{,}6\text{ g}$ de biomasse cellulaire contre seulement $0{,}02\text{ g}$ dans le milieu 2, où l'on détecte de l'éthanol.

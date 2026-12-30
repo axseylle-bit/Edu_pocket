@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 11 : Les réponses immunitaires adaptatives et la mémoire (Partie B)
+# SVT Tle C — Semaine 7 : Les réponses immunitaires adaptatives et la mémoire (Partie B)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 7 en Série C)*
-- **Trimestre** : 2 | **Partie** : 3 (Réponse immunologique et maintien de l'intégrité de l'organisme) | **Semaine** : 11
+- **Trimestre** : 2 | **Partie** : 3 (Réponse immunologique et maintien de l'intégrité de l'organisme) | **Semaine** : 7
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 10 (Tle C, Chapitre 7 — OI 2, 3, 4)
 
 ---

@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 12 : Dérèglements, déficiences et aides au système immunitaire
+# SVT Tle C — Semaine 8 : Dérèglements, déficiences et aides au système immunitaire
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 8 en Série C)*
-- **Trimestre** : 2 | **Partie** : 3 (Réponse immunologique et maintien de l'intégrité de l'organisme) | **Semaine** : 12
+- **Trimestre** : 2 | **Partie** : 3 (Réponse immunologique et maintien de l'intégrité de l'organisme) | **Semaine** : 8
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 11 (Tle C, Chapitre 8)
 
 ---

@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 5 : Les mécanismes fondamentaux de la reproduction sexuée
+# SVT Tle C — Semaine 2 : Les mécanismes fondamentaux de la reproduction sexuée
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 2 en Série C)*
-- **Trimestre** : 1 | **Partie** : 2 (Unicité génétique et polymorphisme des espèces) | **Semaine** : 5
+- **Trimestre** : 1 | **Partie** : 2 (Unicité génétique et polymorphisme des espèces) | **Semaine** : 2
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 5 (Tle C, Chapitre 2)
 
 ---

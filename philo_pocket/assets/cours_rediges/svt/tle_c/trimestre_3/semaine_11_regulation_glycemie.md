@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 17 : La communication hormonale — La régulation de la glycémie
+# SVT Tle C — Semaine 11 : La communication hormonale — La régulation de la glycémie
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 10 en Série C)*
-- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 17
+- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 11
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 14 (Tle C, Chapitre 10)
 
 ---

@@ -1,4 +1,4 @@
-# SVT 1ère A — Trimestre 3, Séquence 11 : Intégration Partie 4 (Comportement et Santé)
+# SVT 1ère A — Trimestre 3, Séquence 11 : Devoir de Synthèse (PPO) — Partie 4 (Comportement et Santé)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 1ère Série A (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Sommeil, écrans et conduites addictives »
+## I. Problème de synthèse — « Sommeil, écrans et conduites addictives »
 
 ### Énoncé
 Un lycéen, confronté à une baisse de ses notes, avoue dormir moins de 5 heures par nuit devant son téléphone et consommer régulièrement des boissons alcoolisées et du cannabis le week-end pour « tenir le coup ».

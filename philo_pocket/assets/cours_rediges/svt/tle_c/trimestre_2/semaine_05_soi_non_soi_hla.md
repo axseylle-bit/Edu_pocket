@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 9 : L'organisme distingue le soi du non-soi
+# SVT Tle C — Semaine 5 : L'organisme distingue le soi du non-soi
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 6 en Série C)*
-- **Trimestre** : 2 | **Partie** : 3 (Réponse immunologique et maintien de l'intégrité de l'organisme) | **Semaine** : 9
+- **Trimestre** : 2 | **Partie** : 3 (Réponse immunologique et maintien de l'intégrité de l'organisme) | **Semaine** : 5
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 9 (Tle C, Chapitre 6)
 
 ---

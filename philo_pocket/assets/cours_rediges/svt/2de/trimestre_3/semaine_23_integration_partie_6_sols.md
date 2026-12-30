@@ -1,4 +1,4 @@
-# SVT 2de S/LE — Semaine 23 : Intégration & Remédiation — Partie 6 (Les sols, écosystèmes fragiles)
+# SVT 2de S/LE — Semaine 23 : Devoir de Synthèse (PPO) — Partie 6 (Les sols, écosystèmes fragiles)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 2de S/LE (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Restaurer un sol dégradé au Gabon »
+## I. Problème de synthèse — « Restaurer un sol dégradé au Gabon »
 
 ### Énoncé
 Un jeune entrepreneur agricole reprend deux parcelles voisines :
@@ -21,7 +21,7 @@ Un jeune entrepreneur agricole reprend deux parcelles voisines :
 
 ---
 
-## II. Corrigé type & Grille (20 points)
+## II. Corrigé type & Barème analytique (20 points)
 
 ### 1. Fonctionnement du sol fertile (Parcelle 1) *(7 points)*
 - La **pédofaune** (vers de terre, termites…) fragmente la litière, aère et brasse le sol ; la **pédoflore** (bactéries, champignons) assure l'humification puis la **minéralisation** de la matière organique en sels minéraux assimilables *(4 pts)*.

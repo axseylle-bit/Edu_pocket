@@ -1,4 +1,4 @@
-# SVT 2de S/LE — Semaine 4 : Intégration & Remédiation — Partie 1 (Ressources géologiques, eau et environnement)
+# SVT 2de S/LE — Semaine 4 : Devoir de Synthèse (PPO) — Partie 1 (Ressources géologiques, eau et environnement)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : 2de S/LE (Lycée)
@@ -7,7 +7,7 @@
 
 ---
 
-## I. Situation d'intégration — « Développement minier, hydrocarbures et eau au Gabon »
+## I. Problème de synthèse — « Développement minier, hydrocarbures et eau au Gabon »
 
 ### Énoncé
 Une région gabonaise souhaite concilier trois activités vitales pour son développement :
@@ -24,14 +24,13 @@ Un comité citoyen te sollicite en tant qu'élève de 2de S/LE pour rédiger un 
 
 ---
 
-## II. Grille d'évaluation critériée (20 points)
+## II. Barème analytique sur 20 points (PPO)
 
-| Critère | Indicateurs attendus | Barème |
+| Question | Éléments scientifiques attendus | Barème |
 | :--- | :--- | :---: |
-| **Pertinence (C1)** | Répond aux 3 consignes ; articule géologie, exploitation des ressources, protection de l'eau et énergies renouvelables. | **6 pts** |
-| **Utilisation des savoirs SVT (C2)** | Mobilise correctement : *roche mère / réservoir / couverture*, *porosité / perméabilité*, *altération supergène*, *infiltration / percolation*, *endettement hydrique*, *solaire / hydraulique*. | **8 pts** |
-| **Cohérence (C3)** | Raisonnement structuré, liens logiques clairs entre causes humaines, impacts et solutions. | **4 pts** |
-| **Perfectionnement (C4)** | Qualité de la langue scientifique, clarté de la présentation. | **2 pts** |
+| **Question 1** | Comparaison géologique pétrole vs aquifère (*roche mère / réservoir / couverture*, *porosité / perméabilité*, *infiltration / percolation*). | **6 pts** |
+| **Question 2** | Analyse rigoureuse de deux risques environnementaux majeurs (pétrole sur mangroves/air et manganèse sur eaux/sols). | **6 pts** |
+| **Question 3** | Plan d'action durable complet (2 mesures minières/pétrolières, 2 mesures de gestion de l'eau, 2 énergies renouvelables adaptées au Gabon) + clarté scientifique. | **8 pts** |
 
 ---
 

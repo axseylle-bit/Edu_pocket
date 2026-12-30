@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 4 : Les mutations et le fonctionnement cellulaire (Cancers)
+# SVT Tle C — Semaine 1 : Les mutations et le fonctionnement cellulaire (Cancers)
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 1 en Série C)*
-- **Trimestre** : 1 | **Partie** : 2 (Unicité génétique et polymorphisme des espèces) | **Semaine** : 4
+- **Trimestre** : 1 | **Partie** : 2 (Unicité génétique et polymorphisme des espèces) | **Semaine** : 1
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 4 (Tle C, Chapitre 1)
 
 ---

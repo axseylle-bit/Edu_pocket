@@ -1,8 +1,8 @@
-﻿# SVT Tle C — Semaine 18 : La régulation de la pression artérielle
+# SVT Tle C — Semaine 12 : La régulation de la pression artérielle
 
 - **Discipline** : Sciences de la Vie et de la Terre (SVT)
 - **Classe** : Terminale Série C *(Chapitre 11 en Série C)*
-- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 18
+- **Trimestre** : 3 | **Partie** : 4 (Transmission de l'information dans l'organisme) | **Semaine** : 12
 - **Référentiel** : Progression SVT Lycée IPN / IGS / ENS (Juillet 2025) — Tle C, Chapitre 15 (Tle C, Chapitre 11)
 
 ---
