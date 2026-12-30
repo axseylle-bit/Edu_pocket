@@ -66,7 +66,8 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
     final hasProgression = _hasProgression(discipline.id, isTechnique);
     final hasResources = isTechnique || discipline.id == 'philo';
 
-    if (student.isStudentPhiloOnlyMode && discipline.id != 'philo') {
+    if (student.isStudentPhiloOnlyMode &&
+        !const {'philo', 'science', 'maths', 'pc', 'svt'}.contains(discipline.id)) {
       return Scaffold(
         backgroundColor: const Color(0xFFF8F7F3),
         appBar: EduAppBar(

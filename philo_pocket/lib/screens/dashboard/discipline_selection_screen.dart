@@ -904,7 +904,8 @@ class _DisciplineSelectionScreenState
                   context,
                   spec: pole,
                   isStudentSeries: pole.id == primaryPole,
-                  isComingSoon: studentState.isStudentPhiloOnlyMode,
+                  isComingSoon:
+                      studentState.isStudentPhiloOnlyMode && pole.id != 'science',
                 );
               },
             );

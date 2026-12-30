@@ -1366,7 +1366,6 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               runSpacing: 4,
               alignment: WrapAlignment.spaceBetween,
               children: [
-                if (!ref.watch(studentProvider).isStudentPhiloOnlyMode)
                 InkWell(
                   onTap: () {
                     setState(() {
