@@ -95,6 +95,18 @@ flutter:
     - assets/cours_rediges/physique_chimie/3eme/trimestre_1/
     - assets/cours_rediges/physique_chimie/3eme/trimestre_2/
     - assets/cours_rediges/physique_chimie/3eme/trimestre_3/
+    - assets/cours_rediges/physique_chimie/2nde_s/trimestre_1/
+    - assets/cours_rediges/physique_chimie/2nde_s/trimestre_2/
+    - assets/cours_rediges/physique_chimie/2nde_s/trimestre_3/
+    - assets/cours_rediges/physique_chimie/1ere_s_si/trimestre_1/
+    - assets/cours_rediges/physique_chimie/1ere_s_si/trimestre_2/
+    - assets/cours_rediges/physique_chimie/1ere_s_si/trimestre_3/
+    - assets/cours_rediges/physique_chimie/tle_c_si/trimestre_1/
+    - assets/cours_rediges/physique_chimie/tle_c_si/trimestre_2/
+    - assets/cours_rediges/physique_chimie/tle_c_si/trimestre_3/
+    - assets/cours_rediges/physique_chimie/tle_d/trimestre_1/
+    - assets/cours_rediges/physique_chimie/tle_d/trimestre_2/
+    - assets/cours_rediges/physique_chimie/tle_d/trimestre_3/
     - assets/cours_rediges/maths/6eme/trimestre_1/
     - assets/cours_rediges/maths/6eme/trimestre_2/
     - assets/cours_rediges/maths/6eme/trimestre_3/
@@ -107,4 +119,61 @@ flutter:
     - assets/cours_rediges/maths/3eme/trimestre_1/
     - assets/cours_rediges/maths/3eme/trimestre_2/
     - assets/cours_rediges/maths/3eme/trimestre_3/
+    - assets/cours_rediges/maths/2de_s/trimestre_1/
+    - assets/cours_rediges/maths/2de_s/trimestre_2/
+    - assets/cours_rediges/maths/2de_s/trimestre_3/
+    - assets/cours_rediges/maths/2de_le/trimestre_1/
+    - assets/cours_rediges/maths/2de_le/trimestre_2/
+    - assets/cours_rediges/maths/2de_le/trimestre_3/
+    - assets/cours_rediges/maths/1ere_s/trimestre_1/
+    - assets/cours_rediges/maths/1ere_s/trimestre_2/
+    - assets/cours_rediges/maths/1ere_s/trimestre_3/
+    - assets/cours_rediges/maths/1ere_a1_b/trimestre_1/
+    - assets/cours_rediges/maths/1ere_a1_b/trimestre_2/
+    - assets/cours_rediges/maths/1ere_a1_b/trimestre_3/
+    - assets/cours_rediges/maths/1ere_a2/trimestre_1/
+    - assets/cours_rediges/maths/1ere_a2/trimestre_2/
+    - assets/cours_rediges/maths/1ere_a2/trimestre_3/
+    - assets/cours_rediges/maths/tle_a1_b/trimestre_1/
+    - assets/cours_rediges/maths/tle_a1_b/trimestre_2/
+    - assets/cours_rediges/maths/tle_a1_b/trimestre_3/
+    - assets/cours_rediges/maths/tle_a2/trimestre_1/
+    - assets/cours_rediges/maths/tle_a2/trimestre_2/
+    - assets/cours_rediges/maths/tle_a2/trimestre_3/
+    - assets/cours_rediges/maths/tle_d/trimestre_1/
+    - assets/cours_rediges/maths/tle_d/trimestre_2/
+    - assets/cours_rediges/maths/tle_d/trimestre_3/
+    - assets/cours_rediges/maths/tle_c/trimestre_1/
+    - assets/cours_rediges/maths/tle_c/trimestre_2/
+    - assets/cours_rediges/maths/tle_c/trimestre_3/
+    - assets/cours_rediges/svt/6eme/trimestre_1/
+    - assets/cours_rediges/svt/6eme/trimestre_2/
+    - assets/cours_rediges/svt/6eme/trimestre_3/
+    - assets/cours_rediges/svt/5eme/trimestre_1/
+    - assets/cours_rediges/svt/5eme/trimestre_2/
+    - assets/cours_rediges/svt/5eme/trimestre_3/
+    - assets/cours_rediges/svt/4eme/trimestre_1/
+    - assets/cours_rediges/svt/4eme/trimestre_2/
+    - assets/cours_rediges/svt/4eme/trimestre_3/
+    - assets/cours_rediges/svt/3eme/trimestre_1/
+    - assets/cours_rediges/svt/3eme/trimestre_2/
+    - assets/cours_rediges/svt/3eme/trimestre_3/
+    - assets/cours_rediges/svt/2de/trimestre_1/
+    - assets/cours_rediges/svt/2de/trimestre_2/
+    - assets/cours_rediges/svt/2de/trimestre_3/
+    - assets/cours_rediges/svt/1ere_a/trimestre_1/
+    - assets/cours_rediges/svt/1ere_a/trimestre_2/
+    - assets/cours_rediges/svt/1ere_a/trimestre_3/
+    - assets/cours_rediges/svt/1ere_b/trimestre_1/
+    - assets/cours_rediges/svt/1ere_b/trimestre_2/
+    - assets/cours_rediges/svt/1ere_b/trimestre_3/
+    - assets/cours_rediges/svt/1ere_s/trimestre_1/
+    - assets/cours_rediges/svt/1ere_s/trimestre_2/
+    - assets/cours_rediges/svt/1ere_s/trimestre_3/
+    - assets/cours_rediges/svt/tle_c/trimestre_1/
+    - assets/cours_rediges/svt/tle_c/trimestre_2/
+    - assets/cours_rediges/svt/tle_c/trimestre_3/
+    - assets/cours_rediges/svt/tle_d/trimestre_1/
+    - assets/cours_rediges/svt/tle_d/trimestre_2/
+    - assets/cours_rediges/svt/tle_d/trimestre_3/
 

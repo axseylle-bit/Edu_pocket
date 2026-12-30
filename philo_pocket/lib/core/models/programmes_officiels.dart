@@ -1,3 +1,7 @@
+import '../services/maths_course_data.dart';
+import '../services/pc_course_data.dart';
+import '../services/svt_course_catalog.dart';
+
 class ProgrammeOfficiel {
   static Map<String, List<String>> getNotions(
       String niveau, String serie, int trimestre) {
@@ -1514,18 +1518,34 @@ class ProgrammeOfficiel {
     return buffer.toString();
   }
 
-  static Map<String, List<String>> getMathematiquesNotions(String niveau, int trimestre) {
-    final raw = _getRawCollege(niveau, trimestre);
-    final res = <String, List<String>>{};
-    for (final entry in raw.entries) {
-      if (entry.key.toLowerCase().startsWith('math')) {
-        res[entry.key] = entry.value;
-      }
+  static Map<String, List<String>> getMathematiquesNotions(
+    String niveau,
+    int trimestre, {
+    String? serie,
+  }) {
+    final track = resolveMathsTrack(niveau, serie: serie);
+    final byTrim = mathsProgrammesByTrack[track];
+    if (byTrim != null && byTrim.containsKey(trimestre)) {
+      return byTrim[trimestre]!;
     }
-    return res;
+    return const {};
   }
 
-  static Map<String, List<String>> getPhysiqueChimieNotions(String niveau, int trimestre) {
+  static Map<String, List<String>> getPhysiqueChimieNotions(
+    String niveau,
+    int trimestre, {
+    String? serie,
+  }) {
+    final n = niveau.trim().toLowerCase();
+    if (n.contains('2') ||
+        n.contains('sec') ||
+        n.contains('1') ||
+        n.contains('prem') ||
+        n.contains('tle') ||
+        n.contains('term')) {
+      final track = resolvePcTrack(niveau, serie: serie);
+      return pcLyceeProgrammesByTrack[track]?[trimestre] ?? {};
+    }
     final raw = _getRawCollege(niveau, trimestre);
     final res = <String, List<String>>{};
     for (final entry in raw.entries) {
@@ -1537,7 +1557,20 @@ class ProgrammeOfficiel {
   }
 
   /// Progression officielle de SVT (Sciences de la Vie et de la Terre - Pôle Sciences)
-  static Map<String, List<String>> getSvtNotions(String niveau, int trimestre) {
+  /// Branche directement les 208 cours rédigés (6e -> Terminale C/D, 1ère A/B/S) alignés IPN Gabon.
+  static Map<String, List<String>> getSvtNotions(
+    String niveau,
+    int trimestre, {
+    String? serie,
+  }) {
+    final catalog = SvtCourseCatalog.getNotions(
+      niveau,
+      trimestre,
+      serie: serie,
+    );
+    if (catalog.isNotEmpty) {
+      return catalog;
+    }
     final n = niveau.toLowerCase();
     if (n.contains('tle') || n.contains('term')) {
       return _terminaleDSvt(trimestre);
@@ -1546,15 +1579,7 @@ class ProgrammeOfficiel {
     } else if (n.contains('2') || n.contains('sec')) {
       return _secondeSvt(trimestre);
     }
-
-    final raw = _getRawCollege(niveau, trimestre);
-    final res = <String, List<String>>{};
-    for (final entry in raw.entries) {
-      if (entry.key.toLowerCase().startsWith('svt')) {
-        res[entry.key] = entry.value;
-      }
-    }
-    return res;
+    return const {};
   }
 
   static Map<String, List<String>> _getRawCollege(String niveau, int trimestre) {

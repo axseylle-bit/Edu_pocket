@@ -380,13 +380,13 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
       t2 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 2);
       t3 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 3);
     } else if (_discipline == 'pc') {
-      t1 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 1);
-      t2 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 2);
-      t3 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 3);
+      t1 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 1, serie: _seriePhilo);
+      t2 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 2, serie: _seriePhilo);
+      t3 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 3, serie: _seriePhilo);
     } else if (_discipline == 'svt') {
-      t1 = ProgrammeOfficiel.getSvtNotions(_niveau, 1);
-      t2 = ProgrammeOfficiel.getSvtNotions(_niveau, 2);
-      t3 = ProgrammeOfficiel.getSvtNotions(_niveau, 3);
+      t1 = ProgrammeOfficiel.getSvtNotions(_niveau, 1, serie: _seriePhilo);
+      t2 = ProgrammeOfficiel.getSvtNotions(_niveau, 2, serie: _seriePhilo);
+      t3 = ProgrammeOfficiel.getSvtNotions(_niveau, 3, serie: _seriePhilo);
     } else if (_discipline == 'francais' || _discipline == 'litterature') {
       t1 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 1);
       t2 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 2);
@@ -425,9 +425,9 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
       t3 = ProgrammeOfficiel.getMyeneNotions(_niveau, 3);
     } else if (_discipline == 'maths') {
       // Mathématiques strictes
-      t1 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 1);
-      t2 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 2);
-      t3 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 3);
+      t1 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 1, serie: _seriePhilo);
+      t2 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 2, serie: _seriePhilo);
+      t3 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 3, serie: _seriePhilo);
     } else {
       // Toute discipline sans programme embarqué reste isolée (0 chapitre)
       // au lieu de basculer sur les Mathématiques ou la Philosophie.

@@ -1194,9 +1194,9 @@ class StudentNotifier extends StateNotifier<StudentState> {
       case 'myènè':
         return ProgrammeOfficiel.getMyeneNotions(niveau, trimestre);
       case 'maths':
-        return ProgrammeOfficiel.getMathematiquesNotions(niveau, trimestre);
+        return ProgrammeOfficiel.getMathematiquesNotions(niveau, trimestre, serie: serie);
       case 'pc':
-        return ProgrammeOfficiel.getPhysiqueChimieNotions(niveau, trimestre);
+        return ProgrammeOfficiel.getPhysiqueChimieNotions(niveau, trimestre, serie: serie);
       case 'svt':
         return ProgrammeOfficiel.getSvtNotions(niveau, trimestre);
       default:

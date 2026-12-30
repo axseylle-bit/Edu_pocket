@@ -1,6 +1,10 @@
 // Registre National des Contenus & Assets Didactiques EduPocket Gabon
 // Centralise l'intégralité des correspondances entre notions IPN et fiches de cours Markdown.
 
+import 'maths_course_data.dart';
+import 'pc_course_data.dart';
+import 'svt_course_catalog.dart';
+
 class CourseAssetRegistry {
   static const String placeholder = 'assets/courses/placeholder.md';
   static const Set<String> _languageDisciplines = {
@@ -2307,6 +2311,60 @@ class CourseAssetRegistry {
     if (isPhiloRequest &&
         isPhiloToDraft(notion, niveau: niveau, serie: serie)) {
       return placeholder;
+    }
+
+    // Résolution dédiée et isolée par filière pour la Physique-Chimie Lycée (2nde S -> Terminale C/SI et D)
+    if (normalizedDisc == 'pc' &&
+        (lvl.contains('2') ||
+            lvl.contains('sec') ||
+            lvl.contains('1') ||
+            lvl.contains('prem') ||
+            lvl.contains('tle') ||
+            lvl.contains('term'))) {
+      final track = resolvePcTrack(niveau, serie: serie);
+      final trackAssets = pcLyceeAssetsByTrack[track];
+      if (trackAssets != null) {
+        final exact = trackAssets[normalized];
+        if (exact != null) return exact;
+        final partial = trackAssets.entries.firstWhere(
+          (e) =>
+              e.key == normalized ||
+              (e.key.length >= 6 &&
+                  (normalized.contains(e.key) || e.key.contains(normalized))),
+          orElse: () => const MapEntry('', ''),
+        );
+        if (partial.value.isNotEmpty) return partial.value;
+      }
+    }
+
+    // Résolution dédiée et isolée par filière pour les Mathématiques (6ème -> Terminale C/SI)
+    if (normalizedDisc == 'maths') {
+      final track = resolveMathsTrack(niveau, serie: serie);
+      final trackAssets = mathsAssetsByTrack[track];
+      if (trackAssets != null) {
+        final exact = trackAssets[normalized];
+        if (exact != null) return exact;
+        final partial = trackAssets.entries.firstWhere(
+          (e) =>
+              e.key == normalized ||
+              (e.key.length >= 6 &&
+                  (normalized.contains(e.key) || e.key.contains(normalized))),
+          orElse: () => const MapEntry('', ''),
+        );
+        if (partial.value.isNotEmpty) return partial.value;
+      }
+    }
+
+    // Résolution dédiée et isolée par filière pour la SVT (6ème -> Terminale C & D)
+    if (normalizedDisc == 'svt' ||
+        normalizedDisc.contains('bio') ||
+        normalizedDisc.contains('terre')) {
+      final svtPath = SvtCourseCatalog.resolveAssetPath(
+        notion,
+        niveau: niveau,
+        serie: serie,
+      );
+      if (svtPath != null) return svtPath;
     }
 
     // Désambiguïsations prioritaires de niveau (ex: Collège 3ème vs 4ème vs 5ème)

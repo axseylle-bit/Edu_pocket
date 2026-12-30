@@ -127,6 +127,33 @@ Lors d'une sortie en mer :
 | **Critère 3 : Cohérence de la réponse (C3)** | - Rapprochement cohérent entre le temps aller-retour et la distance physique réelle.<br>- Diagnostic médical réaliste : acouphènes, surdité professionnelle irréversible, perte progressive des fréquences aiguës.<br>- Solutions adaptées au milieu marin gabonais (casque antibruit, bouchons réutilisables, capotage isolant phonique du moteur). | 5 points (2,5 pts calculs + 2,5 pts hygiène/santé) |
 | **Critère 4 : Perfectionnement / Présentation (C4)** | - Démarche claire, distinction nette entre les étapes de calcul, respect des unités (Hz, s, m, dB). | 2 points |
 
+### Solutions détaillées de la Situation d'Évaluation
+
+1. **Nature ultrasonore et période $T$ :**
+   - L'oreille humaine perçoit les sons dont la fréquence est comprise entre $20\text{ Hz}$ et $20\,000\text{ Hz}$ ($20\text{ kHz}$). Ici, $f = 50\text{ kHz} = 50\,000\text{ Hz} > 20\,000\text{ Hz}$ : il s'agit donc bien d'un **ultrason**, inaudible pour l'être humain.
+   - La période $T$ est l'inverse de la fréquence :
+     $$T = \dfrac{1}{f} = \dfrac{1}{50\,000} = 2 \times 10^{-5}\text{ s} \quad (\text{soit } 0{,}00002\text{ s})$$
+
+2. **Profondeur totale de l'océan ($d_{\text{fond}}$) :**
+   - Pendant la durée $t_{\text{fond}} = 0{,}08\text{ s}$, l'onde effectue un **aller-retour** entre le chalutier et le fond marin, soit une distance totale $2 \times d_{\text{fond}}$.
+   - Avec $v_{\text{eau}} = 1\,500\text{ m/s}$ :
+     $$d_{\text{fond}} = \dfrac{v_{\text{eau}} \times t_{\text{fond}}}{2} = \dfrac{1\,500 \times 0{,}08}{2} = \dfrac{120}{2} = 60\text{ m}$$
+   - La profondeur totale de l'océan à cet endroit est de **$60\text{ m}$**.
+
+3. **Profondeur du banc de poissons ($d_{\text{poisson}}$) et hauteur au-dessus du fond ($h$) :**
+   - De même, pour $t_{\text{poisson}} = 0{,}03\text{ s}$ :
+     $$d_{\text{poisson}} = \dfrac{v_{\text{eau}} \times t_{\text{poisson}}}{2} = \dfrac{1\,500 \times 0{,}03}{2} = \dfrac{45}{2} = 22{,}5\text{ m}$$
+   - Le banc de poissons évolue à **$22{,}5\text{ m}$** sous le bateau.
+   - Distance au-dessus du fond marin :
+     $$h = d_{\text{fond}} - d_{\text{poisson}} = 60 - 22{,}5 = 37{,}5\text{ m}$$
+   - Les poissons nagent à **$37{,}5\text{ m}$** au-dessus du fond marin.
+
+4. **Analyse du risque auditif ($94\text{ dB}$) et mesures de protection :**
+   - **Analyse et risques médicaux :** Le seuil de danger auditif se situe à **$85\text{ dB}$** pour une exposition prolongée de $8\text{ h}$. À **$94\text{ dB}$** pendant $10\text{ h/jour}$ sans protection, les matelots sont exposés à une intensité sonore très supérieure au seuil critique. Ils encourent des **acouphènes** (bourdonnements ou sifflements persistants), une **fatigue auditive**, puis une **surdité professionnelle irréversible** par destruction des cellules ciliées de l'oreille interne (perte progressive des fréquences aiguës).
+   - **Deux mesures concrètes de protection :**
+     - **Protection individuelle :** Porter systématiquement un **casque antibruit** ou des **bouchons d'oreilles réutilisables** adaptés au milieu marin lors du travail près du moteur.
+     - **Protection collective / organisationnelle :** Installer un **capotage d'isolation phonique** autour du moteur diesel et instaurer une **rotation des postes** pour réduire la durée quotidienne d'exposition de chaque matelot.
+
 ---
 
 ## IV. QCM d'Évaluation des Connaissances (8 Questions)
