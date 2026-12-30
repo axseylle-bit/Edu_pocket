@@ -555,7 +555,7 @@ class _RituelDuSoirScreenState extends ConsumerState<RituelDuSoirScreen> {
                 serie: serie);
         break;
       case 'Maths':
-        rawMap = ProgrammeOfficiel.getMathematiquesNotions(niv, trim);
+        rawMap = ProgrammeOfficiel.getMathematiquesNotions(niv, trim, serie: serie);
         break;
       case 'Physique-Chimie':
         rawMap = ProgrammeOfficiel.getPhysiqueChimieNotions(niv, trim);

@@ -20,7 +20,7 @@ class ScientistProgressionService {
     for (final trimestre in const [1, 2, 3]) {
       final Map<String, List<String>> map = switch (discipline) {
         ScientistDiscipline.maths =>
-          ProgrammeOfficiel.getMathematiquesNotions(effectiveNiveau, trimestre),
+          ProgrammeOfficiel.getMathematiquesNotions(effectiveNiveau, trimestre, serie: serie),
         ScientistDiscipline.physiqueChimie =>
           ProgrammeOfficiel.getPhysiqueChimieNotions(effectiveNiveau, trimestre),
         ScientistDiscipline.svt =>
