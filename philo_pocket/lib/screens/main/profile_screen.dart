@@ -74,7 +74,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             backgroundColor: Colors.orange,
           ),
         );
-        context.go('/welcome');
+        GoRouter.maybeOf(context)?.go('/welcome');
       }
       return;
     }
@@ -959,7 +959,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             content: Text('Compte et données supprimés.'),
                           ),
                         );
-                        context.go('/welcome');
+                        GoRouter.maybeOf(context)?.go('/welcome');
                       } else if (deleted == false) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(

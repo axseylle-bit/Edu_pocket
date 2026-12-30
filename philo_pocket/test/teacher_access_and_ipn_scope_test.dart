@@ -79,16 +79,15 @@ void main() {
   });
 
   group('2. Verrouillage des cours PhiloPocket pour les comptes IP et hors discipline', () {
-    test('StudentState verrouille ip_learner, ip_inspector et contributeurs hors Philosophie', () {
-      for (final role in ['ip_learner', 'ip_inspector']) {
-        final s = StudentState(userRole: role);
-        expect(s.isUnvalidatedTeacher, isTrue, reason: '$role doit être verrouillé');
-        expect(
-          s.isTeacherLockedFromDiscipline('philo'),
-          isTrue,
-          reason: '$role ne doit pas accéder aux cours Philo',
-        );
-      }
+    test('StudentState verrouille ip_learner, autorise la lecture ip_inspector et cloisonne les contributeurs hors Philosophie', () {
+      const learner = StudentState(userRole: 'ip_learner');
+      expect(learner.isUnvalidatedTeacher, isTrue);
+      expect(learner.isTeacherLockedFromDiscipline('philo'), isTrue);
+
+      const inspector = StudentState(userRole: 'ip_inspector');
+      expect(inspector.isUnvalidatedTeacher, isFalse);
+      expect(inspector.canInspectAllCourses, isTrue);
+      expect(inspector.canContributeToCourse, isFalse);
 
       const mathContributor = StudentState(
         userRole: 'contributor',

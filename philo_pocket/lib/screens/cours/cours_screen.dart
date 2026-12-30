@@ -529,10 +529,11 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
           ],
 
           const SizedBox(height: 14),
-          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION (masquée pour Contributeurs, DPF et IP)
-          if (!studentState.isContributor &&
-              !studentState.isDpfDirector &&
-              !studentState.isIpInspector) ...[
+          // 2. BANNIÈRE OFFRES & PALIERS DE FORMATION (masquée pour Contributeurs, DPF et IP hors Super Admin)
+          if (hasFullAccess ||
+              (!studentState.isContributor &&
+                  !studentState.isDpfDirector &&
+                  !studentState.isIpInspector)) ...[
             _buildSubscriptionBanner(context, isAdminView: hasFullAccess),
             if (!hasFullAccess &&
                 _discipline == 'philo' &&

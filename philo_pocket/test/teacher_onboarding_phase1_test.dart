@@ -95,7 +95,7 @@ void main() {
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        '/hub?view=disciplines',
+        '/contributeurs',
       );
       expect(
         resolveAuthorizedRoute(

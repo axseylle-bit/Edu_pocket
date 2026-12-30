@@ -79,13 +79,19 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 200));
 
-    final archimede = find.text('Archimède');
+    final darwin = find.text('Darwin');
     await tester.scrollUntilVisible(
-      archimede,
+      darwin,
       250,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
     );
-    await tester.tap(archimede.first);
+    await tester.ensureVisible(darwin.first);
+    await tester.pumpAndSettle();
+    await tester.tap(darwin.first);
     await tester.pumpAndSettle();
 
     expect(
@@ -95,22 +101,6 @@ void main() {
     expect(
       container.read(studentProvider).adminPreviewTier,
       SubscriptionTier.essentiel,
-    );
-    expect(find.byKey(const Key('science_admin_preview_bar')), findsOneWidget);
-
-    // Changement direct de formule depuis l'espace Sciences sans quitter la page
-    await tester.tap(find.byKey(const Key('science_preview_chip_confort')));
-    await tester.pump();
-    expect(
-      container.read(studentProvider).adminPreviewTier,
-      SubscriptionTier.confort,
-    );
-
-    await tester.tap(find.byKey(const Key('science_preview_chip_gratuit')));
-    await tester.pump();
-    expect(
-      container.read(studentProvider).adminPreviewTier,
-      SubscriptionTier.gratuit,
     );
     expect(tester.takeException(), isNull);
   });

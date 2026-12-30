@@ -91,7 +91,11 @@ void main() {
           await tester.scrollUntilVisible(
             find.text(LegalTexts.independenceSectionTitle),
             250.0,
-            scrollable: find.byType(Scrollable).first,
+            scrollable: find
+                .byWidgetPredicate(
+                  (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+                )
+                .first,
           );
           await tester.pump();
 

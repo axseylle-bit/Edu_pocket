@@ -525,7 +525,7 @@ String _tokenizeInlineFractions(String input) {
   // e) Fractions numériques (1 à 3 chiffres / 1 à 3 chiffres, ex. 3/4, 12/18,
   //    -15/3) en excluant les décimaux (4,2 / 7, 11,93 / 20), les barèmes (/20 pts) et les dates (2026/2027).
   s = s.replaceAllMapped(
-    RegExp(r'(?<![0-9A-Za-z.,/⟦¦])(-?\d{1,3})\s*/\s*(\d{1,3})(?![0-9A-Za-z.,/⟧])'),
+    RegExp(r'(?<![0-9A-Za-z.,/⟦¦])(-?\d{1,3})\s*/\s*(\d{1,3})(?![0-9A-Za-z/⟧]|[.,]\d)'),
     (m) {
       final numStr = m.group(1)!;
       final denStr = m.group(2)!;

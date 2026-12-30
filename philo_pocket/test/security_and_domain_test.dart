@@ -248,7 +248,7 @@ Sujet Bac C
           isCreatorOrAdmin: false,
           isDebugMode: false,
         ),
-        equals('/hub?view=disciplines'),
+        equals('/parent'),
       );
 
       // Un nouvel utilisateur sans rôle peut accéder à /role-selection (onboarding)

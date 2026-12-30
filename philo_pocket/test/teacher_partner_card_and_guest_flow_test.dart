@@ -36,7 +36,8 @@ void main() {
         teacherDiscipline: 'Mathématiques',
       );
       expect(inspector.isIpInspector, isTrue);
-      expect(inspector.isUnvalidatedTeacher, isTrue);
+      expect(inspector.isUnvalidatedTeacher, isFalse);
+      expect(inspector.canInspectAllCourses, isTrue);
       expect(inspector.isContributor, isFalse);
       expect(inspector.canContributeToCourse, isFalse);
 
