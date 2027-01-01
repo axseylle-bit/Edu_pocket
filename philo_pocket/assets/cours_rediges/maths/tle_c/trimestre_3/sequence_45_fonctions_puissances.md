@@ -45,7 +45,7 @@ Soit $f(x) = e^{x\,\ln x}$ sur $]0 ; +\infty[$.
 1. $\lim\limits_{x \to 0^{+}} (x\,\ln x) = 0 \Rightarrow \lim\limits_{x \to 0^{+}} f(x) = e^{0} = 1$.
    $\lim\limits_{x \to +\infty} (x\,\ln x) = +\infty \Rightarrow \lim\limits_{x \to +\infty} f(x) = +\infty$.
 2. $f'(x) = (\ln x + 1)e^{x\,\ln x}$. Comme $e^{x\,\ln x} > 0$, $f'(x)$ a le signe de $\ln(x) + 1$ :
-   - Sur $\left]0 ; \dfrac{1}{e}\right]$, $f'(x) \le 0$ ($f$ décroît de $1$ à $e^{-\frac{1}{e}}$).
+   - Sur $\left]0 ; \dfrac{1}{e}\right]$, $f'(x) \le 0$ ($f$ décroît de $1$ à $e^{-\dfrac{1}{e}}$).
    - Sur $\left[\dfrac{1}{e} ; +\infty\right[$, $f'(x) \ge 0$ ($f$ croît jusqu'à $+\infty$).
 
 ---
@@ -59,9 +59,9 @@ C. $1$
 D. $0{,}2$  
 *Réponse correcte :* B — *Explication :* Pour tout $\alpha > 0$, $\lim\limits_{x \to 0^{+}} x^\alpha\,\ln(x) = 0$.
 
-**Question 2 :** La dérivée de $x \mapsto (x^{2} + 1)^{\frac{3}{2}}$ est :  
-A. $\dfrac{3}{2}(x^{2} + 1)^{\frac{1}{2}}$  
+**Question 2 :** La dérivée de $x \mapsto (x^{2} + 1)^{\dfrac{3}{2}}$ est :  
+A. $\dfrac{3}{2}(x^{2} + 1)^{\dfrac{1}{2}}$  
 B. $3x\sqrt{x^{2} + 1}$  
-C. $2x(x^{2} + 1)^{\frac{1}{2}}$  
+C. $2x(x^{2} + 1)^{\dfrac{1}{2}}$  
 D. $\dfrac{3}{2}x\sqrt{x^{2} + 1}$  
-*Réponse correcte :* B — *Explication :* $\dfrac{3}{2}(2x)(x^{2} + 1)^{\frac{1}{2}} = 3x\sqrt{x^{2} + 1}$.
+*Réponse correcte :* B — *Explication :* $\dfrac{3}{2}(2x)(x^{2} + 1)^{\dfrac{1}{2}} = 3x\sqrt{x^{2} + 1}$.

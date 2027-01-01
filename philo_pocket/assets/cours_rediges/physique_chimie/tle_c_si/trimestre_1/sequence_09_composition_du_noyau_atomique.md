@@ -19,9 +19,9 @@
 | ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Montre que la masse d'un noyau d'hélium est **inférieure** à la somme des masses de ses $2$ protons et $2$ neutrons.<br>• Pose la question : *« Où est passée la masse manquante ? »* | • Relient ce **défaut de masse** à la célèbre relation d'Einstein **$E = m\,c^{2}$**. | **Introduction : Noyau atomique**<br>• La masse manquante $\Delta m$ est convertie en **énergie de liaison $E_\ell$** assurant la cohésion du noyau. |
-| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Symbolisme & Isotopes) :** ${}_{Z}^{A}\text{X}$ avec $N = A - Z$ (ex. ${}_{6}^{12}\text{C}$ et ${}_{6}^{14}\text{C}$).<br>• **Activité 2 (Défaut de masse & $E_\ell$) :** Calcule $\Delta m$ en unité de masse atomique **$\text{u}$** puis $E_\ell = \Delta m \times 931{,}5\,\text{MeV}$.<br>• **Activité 3 (Courbe d'Aston) :** Identifie les noyaux les plus stables ($50 < A < 100$, ex. ${}_{26}^{56}\text{Fe}$), la zone de **fusion** (légers) et de **fission** (lourds). | • Calculent $Z, N, A$, $\Delta m$, $E_\ell$ et $E_\ell / A$.<br>• Comparent la stabilité de deux noyaux à partir de $E_\ell / A$. | **Formules essentielles :**<br>• $N = A - Z$.<br>• $\Delta m = Z\,m_p + (A - Z)\,m_n - m_{\text{noyau}} > 0$.<br>• $E_\ell = \Delta m\,c^{2}$ ($\text{J}$) ou $\Delta m(\text{u}) \times 931{,}5\,\text{MeV}$.<br>• Stabilité : plus **$\dfrac{E_\ell}{A}$ est grand**, plus le noyau est **stable**. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Symbolisme & Isotopes) :** ${}_{Z}^{A}\text{X}$ avec $N = A - Z$ (ex. ${}_{6}^{12}\text{C}$ et ${}_{6}^{14}\text{C}$).<br>• **Activité 2 (Défaut de masse & $E_\ell$) :** Calcule $\Delta m$ en unité de masse atomique **$\text{u}$** puis $E_\ell = \Delta m \times 931{,}5\,\text{MeV}$.<br>• **Activité 3 (Courbe d'Aston) :** Identifie les noyaux les plus stables ($50 < A < 100$, ex. ${}_{26}^{56}\text{Fe}$), la zone de **fusion** (légers) et de **fission** (lourds). | • Calculent $Z, N, A$, $\Delta m$, $E_\ell$ et $E_\\dfrac{ell}{A}$.<br>• Comparent la stabilité de deux noyaux à partir de $E_\\dfrac{ell}{A}$. | **Formules essentielles :**<br>• $N = A - Z$.<br>• $\Delta m = Z\,m_p + (A - Z)\,m_n - m_{\text{noyau}} > 0$.<br>• $E_\ell = \Delta m\,c^{2}$ ($\text{J}$) ou $\Delta m(\text{u}) \times 931{,}5\,\text{MeV}$.<br>• Stabilité : plus **$\dfrac{E_\ell}{A}$ est grand**, plus le noyau est **stable**. |
 | **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur le lien avec le cours suivant sur la radioactivité, la fission et la fusion nucléaires. | • Recopient les conversions ($1\,\text{u}$, $1\,\text{MeV}$) et les zones de la courbe d'Aston. | **Conversions clés :**<br>• $1\,\text{u} = 1{,}66 \times 10^{-27}\,\text{kg}$.<br>• $1\,\text{u}\cdot c^{2} = 931{,}5\,\text{MeV}$.<br>• $1\,\text{MeV} = 1{,}60 \times 10^{-13}\,\text{J}$. |
-| **4. Évaluation formative** *(30 min)* | • Propose le calcul de $E_\ell/A$ pour ${}_{2}^{4}\text{He}$ et ${}_{92}^{235}\text{U}$. | • Comparent leur stabilité relative. | Correction commentée au tableau. |
+| **4. Évaluation formative** *(30 min)* | • Propose le calcul de $E_\\dfrac{ell}{A}$ pour ${}_{2}^{4}\text{He}$ et ${}_{92}^{235}\text{U}$. | • Comparent leur stabilité relative. | Correction commentée au tableau. |
 
 ---
 
@@ -92,7 +92,7 @@ Données : $m_p = 1{,}00728\,\text{u}$ ; $m_n = 1{,}00866\,\text{u}$ ; $m({}_{92
 | **Q2** | $\Delta m = 92(1{,}00728) + 143(1{,}00866) - 234{,}9934 = \mathbf{1{,}91474\,\text{u}}$ | **4 pts** |
 | **Q3** | $E_\ell = 1{,}91474 \times 931{,}5 \approx \mathbf{1\,783{,}6\,\text{MeV}} \approx \mathbf{2{,}85 \times 10^{-10}\,\text{J}}$ | **4 pts** |
 | **Q4** | $\dfrac{E_\ell}{A} = \dfrac{1\,783{,}6}{235} \approx \mathbf{7{,}59\,\text{MeV/nucléon}}$ | **4 pts** |
-| **Q5** | Son $E_\ell / A$ ($7{,}59$) est inférieur à celui des noyaux moyens ($8{,}5$) : il gagne en stabilité en se cassant (**fission**) | **4 pts** |
+| **Q5** | Son $E_\\dfrac{ell}{A}$ ($7{,}59$) est inférieur à celui des noyaux moyens ($8{,}5$) : il gagne en stabilité en se cassant (**fission**) | **4 pts** |
 | **TOTAL** | **Note sur 20 (physique nucléaire : défaut de masse et courbe d'Aston)** | **20 pts** |
 
 ---
@@ -112,12 +112,12 @@ A. Supérieure à la somme de ses nucléons · B. Inférieure à la somme de ses
 *Réponse :* **B** — C'est le défaut de masse $\Delta m > 0$.
 
 **Question 4 :** Quelle relation relie l'énergie de liaison $E_\ell$ au défaut de masse $\Delta m$ ?  
-A. $E_\ell = \Delta m / c^{2}$ · B. $E_\ell = \Delta m \cdot c^{2}$ · C. $E_\ell = \Delta m \cdot c$ · D. $E_\ell = c^{2} / \Delta m$  
+A. $E_\ell = \Delta \dfrac{m}{c}^{2}$ · B. $E_\ell = \Delta m \cdot c^{2}$ · C. $E_\ell = \Delta m \cdot c$ · D. $E_\ell = c^{2} / \Delta m$  
 *Réponse :* **B** — Relation d'Einstein.
 
 **Question 5 :** Quelle grandeur permet de comparer rigoureusement la **stabilité** de deux noyaux ?  
-A. $A$ · B. $Z$ · C. $E_\ell / A$ (énergie de liaison par nucléon) · D. $\Delta m$  
-*Réponse :* **C** — Plus $E_\ell / A$ est grand, plus le noyau est stable.
+A. $A$ · B. $Z$ · C. $E_\\dfrac{ell}{A}$ (énergie de liaison par nucléon) · D. $\Delta m$  
+*Réponse :* **C** — Plus $E_\\dfrac{ell}{A}$ est grand, plus le noyau est stable.
 
 **Question 6 :** Que vaut approximativement $1\,\text{u}\cdot c^{2}$ en $\text{MeV}$ ?  
 A. $13{,}6\,\text{MeV}$ · B. $931{,}5\,\text{MeV}$ · C. $1\,000\,\text{MeV}$ · D. $3{,}0 \times 10^{8}\,\text{MeV}$  
@@ -125,7 +125,7 @@ A. $13{,}6\,\text{MeV}$ · B. $931{,}5\,\text{MeV}$ · C. $1\,000\,\text{MeV}$ �
 
 **Question 7 :** Sur la courbe d'Aston, les noyaux les plus stables ont $A$ voisin de :  
 A. $4$ · B. $56$ (ex. fer) · C. $235$ · D. $238$  
-*Réponse :* **B** — Minimum de la courbe $-E_\ell/A$.
+*Réponse :* **B** — Minimum de la courbe $-E_\\dfrac{ell}{A}$.
 
 **Question 8 :** La cassure d'un noyau lourd en deux noyaux moyens plus stables s'appelle :  
 A. La fusion · B. La fission · C. L'ionisation · D. L'électrolyse  

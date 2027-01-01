@@ -40,7 +40,7 @@ Soit $f(x) = x + \sqrt{x^{2} + 1}$ sur $\mathbb{R}$.
 
 **Corrigé :**
 1. $\lim\limits_{x \to 0} \dfrac{\sin(x)}{x} = 1 \in \mathbb{R}$, donc $f$ est prolongeable par continuité en $0$ en posant $\tilde{f}(0) = 1$.
-2. Sur $I = \left]-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right[$, $g$ est continue, strictement croissante ($g'(x) = 1 + \tan^{2}(x) > 0$), avec $\lim\limits_{-\frac{\pi}{2}^{+}} g = -\infty$ et $\lim\limits_{\frac{\pi}{2}^{-}} g = +\infty$. Donc $g$ réalise une bijection de $I$ sur $\mathbb{R}$.
+2. Sur $I = \left]-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right[$, $g$ est continue, strictement croissante ($g'(x) = 1 + \tan^{2}(x) > 0$), avec $\lim\limits_{-\dfrac{\pi}{2}^{+}} g = -\infty$ et $\lim\limits_{\dfrac{\pi}{2}^{-}} g = +\infty$. Donc $g$ réalise une bijection de $I$ sur $\mathbb{R}$.
    Pour tout $y \in \mathbb{R}$, en posant $x = \arctan(y) \in I$ (soit $\tan(x) = y$) :
    $$(\arctan)'(y) = \dfrac{1}{g'(x)} = \dfrac{1}{1 + \tan^{2}(x)} = \dfrac{1}{1 + y^{2}}$$
 

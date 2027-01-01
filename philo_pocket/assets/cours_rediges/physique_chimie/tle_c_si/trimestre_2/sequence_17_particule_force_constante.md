@@ -34,7 +34,7 @@ $$y(x) = -\dfrac{g}{2\,v_0^{2}\cos^{2}\alpha}\,x^{2} + x\tan\alpha$$
 - **Flèche (altitude max) :** $y_S = \dfrac{v_0^{2}\sin^{2}\alpha}{2\,g}$ · **Portée ($y=0$) :** $x_P = \dfrac{v_0^{2}\sin(2\alpha)}{g}$ (maximale pour **$\alpha = 45^\circ$**).
 
 ### 2. Particule chargée dans un champ électrique uniforme $\vec{E}$
-Un électron ($q = -e$) entre horizontalement ($\vec{v}_0 = v_0\vec{i}$) entre deux plaques de longueur $\ell$, distantes de $d$, soumises à une tension $U$ ($E = U/d$).
+Un électron ($q = -e$) entre horizontalement ($\vec{v}_0 = v_0\vec{i}$) entre deux plaques de longueur $\ell$, distantes de $d$, soumises à une tension $U$ ($E = \dfrac{U}{d}$).
 - **Trajectoire entre les plaques (parabolique) :** $y(x) = \dfrac{e\,U}{2\,m\,d\,v_0^{2}}\,x^{2}$.
 - **En sortie des plaques ($x > \ell$) :** la particule n'est plus soumise à $\vec{E}$ $\Rightarrow$ mouvement **rectiligne uniforme** (principe d'inertie) jusqu'à l'écran situé à la distance $D$ du centre des plaques : **$Y = \dfrac{e\,\ell\,D}{m\,d\,v_0^{2}}\,U$**.
 
@@ -76,7 +76,7 @@ Un électron ($m = 9{,}1 \times 10^{-31}\,\text{kg}$, $q = -e = -1{,}6 \times 10
 2. Établir les équations horaires $x(t)$ et $y(t)$ de l'électron entre les plaques (axe $Oy$ vers le haut). *(4 pts)*
 3. Établir l'équation cartésienne $y(x)$ de la trajectoire entre les plaques. *(4 pts)*
 4. Calculer l'ordonnée $y_S$ de l'électron à la sortie des plaques ($x = \ell$). *(4 pts)*
-5. Vérifier que l'électron ne touche pas la plaque supérieure ($y_S < d/2$) et qualifier son mouvement après la sortie des plaques. *(4 pts)*
+5. Vérifier que l'électron ne touche pas la plaque supérieure ($y_S < \dfrac{d}{2}$) et qualifier son mouvement après la sortie des plaques. *(4 pts)*
 
 #### Barème analytique et éléments de corrigé (20 points)
 | Question | Éléments de réponse attendus | Points |
@@ -85,7 +85,7 @@ Un électron ($m = 9{,}1 \times 10^{-31}\,\text{kg}$, $q = -e = -1{,}6 \times 10
 | **Q2** | $x(t) = v_0\,t$ ; $y(t) = \dfrac{e\,E}{2\,m}\,t^{2}$ | **4 pts** |
 | **Q3** | $y(x) = \dfrac{e\,E}{2\,m\,v_0^{2}}\,x^{2}$ (**parabole**) | **4 pts** |
 | **Q4** | $y_S = \dfrac{1{,}6 \times 10^{-19} \times 5\,000}{2 \times 9{,}1 \times 10^{-31} \times (2{,}0 \times 10^{7})^{2}} \times (0{,}060)^{2} \approx \mathbf{3{,}96 \times 10^{-3}\,\text{m}}$ ($3{,}96\,\text{mm}$) | **4 pts** |
-| **Q5** | $3{,}96\,\text{mm} < 10\,\text{mm}$ ($d/2$) : il sort sans heurter la plaque ; ensuite mouvement **rectiligne uniforme** | **4 pts** |
+| **Q5** | $3{,}96\,\text{mm} < 10\,\text{mm}$ ($\dfrac{d}{2}$) : il sort sans heurter la plaque ; ensuite mouvement **rectiligne uniforme** | **4 pts** |
 | **TOTAL** | **Note sur 20 (déflexion électrostatique et mouvement parabolique)** | **20 pts** |
 
 ---
@@ -109,7 +109,7 @@ A. Parabolique · B. Rectiligne uniforme · C. Circulaire · D. Arrêté
 *Réponse :* **B** — Principe d'inertie ($\vec{E} = \vec{0}$).
 
 **Question 5 :** Quelle force s'exerce sur une particule de charge $q$ dans un champ uniforme $\vec{E}$ ?  
-A. $q\,\vec{v}\wedge\vec{E}$ · B. $q\,\vec{E}$ · C. $m\,\vec{E}$ · D. $E/q$  
+A. $q\,\vec{v}\wedge\vec{E}$ · B. $q\,\vec{E}$ · C. $m\,\vec{E}$ · D. $\dfrac{E}{q}$  
 *Réponse :* **B** — Force constante indépendante de la vitesse.
 
 **Question 6 :** L'expression de la flèche (hauteur maximale) d'un projectile est :  
@@ -121,5 +121,5 @@ A. Vers le bas · B. Vers le haut · C. Tout droit · D. En arrière
 *Réponse :* **B** — Attiré par la plaque positive.
 
 **Question 8 :** La déviation $Y$ sur un écran d'oscilloscope est proportionnelle à :  
-A. $U$ · B. $U^{2}$ · C. $1/U$ · D. $\sqrt{U}$  
+A. $U$ · B. $U^{2}$ · C. $\dfrac{1}{U}$ · D. $\sqrt{U}$  
 *Réponse :* **A** — Propriété exploitée pour mesurer des tensions.

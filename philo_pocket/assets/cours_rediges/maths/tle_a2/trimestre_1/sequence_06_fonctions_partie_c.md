@@ -20,7 +20,7 @@
 ## I. Activité préparatoire
 Soit $f(x) = \dfrac{4x + 3}{2x - 1}$ définie sur $\mathbb{R} \setminus \left\{\dfrac{1}{2}\right\}$.
 1. Calculer $\lim\limits_{x \to +\infty} f(x)$ en simplifiant par $x$.
-2. Calculer $\lim\limits_{x \to \left(\frac{1}{2}\right)^{+}} f(x)$. Que représente la droite $x = \dfrac{1}{2}$ pour la courbe ?
+2. Calculer $\lim\limits_{x \to \left(\dfrac{1}{2}\right)^{+}} f(x)$. Que représente la droite $x = \dfrac{1}{2}$ pour la courbe ?
 
 ---
 

@@ -105,7 +105,7 @@ A. Le rouge · B. Le jaune · C. Le violet · D. Le vert
 *Réponse :* **C** — Car $n_{\text{violet}} > n_{\text{rouge}}$.
 
 **Question 3 :** L'écart angulaire de diffraction $\theta$ par une fente de largeur $a$ vaut :  
-A. $a/\lambda$ · B. $\lambda/a$ · C. $\lambda \cdot a$ · D. $2\lambda/a$  
+A. $\dfrac{a}{\lambda}$ · B. $\dfrac{\lambda}{a}$ · C. $\lambda \cdot a$ · D. $2\\dfrac{lambda}{a}$  
 *Réponse :* **B** — Exprimé en radians ($\text{rad}$).
 
 **Question 4 :** Si la fente est **verticale**, la figure de diffraction observée sur l'écran est :  
@@ -125,5 +125,5 @@ A. Corpusculaire · B. Ondulatoire · C. Magnétique · D. Thermique
 *Réponse :* **B** — Phénomène commun à toutes les ondes.
 
 **Question 8 :** La largeur $L$ de la tache centrale sur un écran situé à la distance $D$ vaut :  
-A. $\lambda D / a$ · B. $2\,\lambda\,D / a$ · C. $\lambda a / D$ · D. $a D / \lambda$  
+A. $\lambda \dfrac{D}{a}$ · B. $2\,\lambda\,\dfrac{D}{a}$ · C. $\lambda \dfrac{a}{D}$ · D. $a \dfrac{D}{\lambda}$  
 *Réponse :* **B** — Deux fois plus large que les taches latérales.

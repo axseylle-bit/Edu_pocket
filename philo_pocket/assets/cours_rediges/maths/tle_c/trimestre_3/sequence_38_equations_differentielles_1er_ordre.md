@@ -54,7 +54,7 @@ Résoudre sur $\mathbb{R}$ l'équation $(E) : y' + y = \cos(x)$.
 A. $C\,e^{-3x}$  
 B. $C\,e^{3x}$  
 C. $C\,e^{9x}$  
-D. $C\,e^{\frac{x}{3}}$  
+D. $C\,e^{\dfrac{x}{3}}$  
 *Réponse correcte :* B — *Explication :* $y' = 3y \Rightarrow y(x) = C\,e^{3x}$.
 
 **Question 2 :** Une solution particulière constante de $y' + 4y = 12$ est :  

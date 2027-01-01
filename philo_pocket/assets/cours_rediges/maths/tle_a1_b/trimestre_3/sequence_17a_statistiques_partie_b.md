@@ -56,7 +56,7 @@ On donne une série de $6$ observations :
    $G_2$ (pour $x \in \{4, 5, 6\}$) : $\overline{x}_2 = 5$, $\overline{y}_2 = \dfrac{17 + 19 + 24}{3} = 20$, donc $G_2(5 ; 20)$.
    Coefficient directeur : $a = \dfrac{20 - 12}{5 - 2} = \dfrac{8}{3} \approx 2{,}67$, et $b = 12 - \dfrac{8}{3}(2) = \dfrac{20}{3} \approx 6{,}67$.
    Droite de Mayer : $y = \dfrac{8}{3}x + \dfrac{20}{3}$.
-2. Moindres carrés : $a = \dfrac{91 / 12}{35 / 12} = \dfrac{91}{35} = 2{,}6$, et $b = 16 - 2{,}6(3{,}5) = 16 - 9{,}1 = 6{,}9$.
+2. Moindres carrés : $a = \dfrac{\dfrac{91}{12}}{\dfrac{35}{12}} = \dfrac{91}{35} = 2{,}6$, et $b = 16 - 2{,}6(3{,}5) = 16 - 9{,}1 = 6{,}9$.
    Droite de régression : $y = 2{,}6x + 6{,}9$.
 
 ---

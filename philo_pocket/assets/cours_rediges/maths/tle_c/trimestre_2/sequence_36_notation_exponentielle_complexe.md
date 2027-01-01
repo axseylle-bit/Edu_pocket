@@ -27,7 +27,7 @@ On cherche les deux racines carrées complexes $\delta = x + iy$ du nombre $\Del
 ## II. Cours structuré et Savoirs fondamentaux
 
 - **Euler & Moivre :** $\cos\theta = \dfrac{e^{i\theta} + e^{-i\theta}}{2}$, $\sin\theta = \dfrac{e^{i\theta} - e^{-i\theta}}{2i}$, $(e^{i\theta})^n = e^{in\theta}$.
-- **Racines $n$-ièmes de $Z = R\,e^{i\alpha}$ ($R > 0$) :** $z_k = \sqrt[n]{R}\;e^{i\left(\frac{\alpha}{n} + \frac{2k\pi}{n}\right)}$ ($0 \le k \le n - 1$). La somme des $n$ racines $n$-ièmes ($n \ge 2$) est toujours **nulle**.
+- **Racines $n$-ièmes de $Z = R\,e^{i\alpha}$ ($R > 0$) :** $z_k = \sqrt[n]{R}\;e^{i\left(\dfrac{\alpha}{n} + \dfrac{2k\pi}{n}\right)}$ ($0 \le k \le n - 1$). La somme des $n$ racines $n$-ièmes ($n \ge 2$) est toujours **nulle**.
 - **Équation du 2nd degré à coefficients complexes $az^{2} + bz + c = 0$ ($a \neq 0$) :**
   On calcule $\Delta = b^{2} - 4ac \in \mathbb{C}$, on cherche une racine carrée complexe $\delta$ telle que $\delta^{2} = \Delta$ (via $x^{2} - y^{2} = \text{Re}(\Delta)$, $2xy = \text{Im}(\Delta)$, $x^{2} + y^{2} = |\Delta|$), puis $z_{1,2} = \dfrac{-b \pm \delta}{2a}$.
 

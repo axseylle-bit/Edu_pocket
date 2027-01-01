@@ -43,7 +43,7 @@ Deux plans $(P)$ et $(P')$ sont perpendiculaires si et seulement si l'un contien
 ## III. Exercices d'application & Corrigés
 
 **Exercice 1 :** Soit $SABCD$ une pyramide à base rectangulaire $ABCD$. Montrer que la droite $(AB)$ est parallèle au plan $(SCD)$.  
-**Corrigé :** $ABCD$ étant un rectangle, $(AB) \parallel (CD)$. Or la droite $(CD)$ est incluse dans le plan $(SCD)$. Par conséquent, la droite $(AB)$ est parallèle au plan $(SCD)$.
+**Corrigé :** $ABCD$ étant un rectangle, $(AB) // (CD)$. Or la droite $(CD)$ est incluse dans le plan $(SCD)$. Par conséquent, la droite $(AB)$ est parallèle au plan $(SCD)$.
 
 **Exercice 2 :** Dans un cube $ABCDEFGH$, démontrer que la droite $(BF)$ est orthogonale à la droite $(EG)$.  
 **Corrigé :** $(BF)$ est perpendiculaire à $(EF)$ et à $(FG)$ qui sont deux droites sécantes du plan $(EFG)$. Donc $(BF) \perp (EFG)$. Comme $(EG) \subset (EFG)$, on en déduit que $(BF) \perp (EG)$.

@@ -113,7 +113,7 @@ A. $\dfrac{2\pi m}{|q|B}$ · B. $\dfrac{2\pi |q| B}{m}$ · C. $\dfrac{m v}{|q|B}
 *Réponse :* **A** — Indépendante de la vitesse $v_0$.
 
 **Question 6 :** Que vaut l'énergie cinétique gagnée par une charge $q$ accélérée sous une tension $U$ depuis le repos ?  
-A. $q/U$ · B. $|q|\,U$ · C. $q U^{2}$ · D. $0$  
+A. $\dfrac{q}{U}$ · B. $|q|\,U$ · C. $q U^{2}$ · D. $0$  
 *Réponse :* **B** — Théorème de l'énergie cinétique.
 
 **Question 7 :** Après sa sortie des plaques d'un condensateur plan, la particule a un mouvement :  

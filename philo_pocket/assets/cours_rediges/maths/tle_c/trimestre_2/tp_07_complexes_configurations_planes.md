@@ -27,7 +27,7 @@ Interpréter géométriquement $|f(z)|$ et $\arg(f(z))$ à l'aide de $M(z)$, $A$
 - **Alignement :** $A, B, C$ alignés $\Leftrightarrow \dfrac{z_C - z_A}{z_B - z_A} \in \mathbb{R}$.
 - **Orthogonalité :** $(AB) \perp (CD) \Leftrightarrow \dfrac{z_D - z_C}{z_B - z_A} \in i\mathbb{R}^{*}$.
 - **Cocyclicité de $A, B, C, D$ (non alignés) :** $\dfrac{z_C - z_A}{z_B - z_A} : \dfrac{z_C - z_D}{z_B - z_D} \in \mathbb{R}^{*}$.
-- **Triangle équilatéral direct $ABC$ :** $z_C - z_A = e^{i\frac{\pi}{3}}(z_B - z_A)$, ou de façon équivalente $z_A + j z_B + j^{2} z_C = 0$ avec $j = e^{i\frac{2\pi}{3}}$.
+- **Triangle équilatéral direct $ABC$ :** $z_C - z_A = e^{i\dfrac{\pi}{3}}(z_B - z_A)$, ou de façon équivalente $z_A + j z_B + j^{2} z_C = 0$ avec $j = e^{i\dfrac{2\pi}{3}}$.
 
 ---
 
@@ -47,7 +47,7 @@ On pose $A(1)$, $B(i)$, $C(-1)$ et $D(-i)$.
 
 ## IV. Auto-évaluation (Mini-Quiz QCM)
 
-**Question 1 :** Si $z_A + j z_B + j^{2} z_C = 0$ (avec $j = e^{i\frac{2\pi}{3}}$), le triangle $ABC$ est :  
+**Question 1 :** Si $z_A + j z_B + j^{2} z_C = 0$ (avec $j = e^{i\dfrac{2\pi}{3}}$), le triangle $ABC$ est :  
 A. Rectangle  
 B. Équilatéral  
 C. Plat  

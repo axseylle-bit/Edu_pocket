@@ -17,7 +17,7 @@
 ---
 
 ## I. Activité préparatoire
-Soient $A(z_A)$, $B(z_B)$, $C(z_C)$ trois points distincts du plan complexe tels que $\dfrac{z_C - z_A}{z_B - z_A} = e^{i\frac{\pi}{3}}$.
+Soient $A(z_A)$, $B(z_B)$, $C(z_C)$ trois points distincts du plan complexe tels que $\dfrac{z_C - z_A}{z_B - z_A} = e^{i\dfrac{\pi}{3}}$.
 1. Calculer $\left|\dfrac{z_C - z_A}{z_B - z_A}\right|$ et $\arg\left(\dfrac{z_C - z_A}{z_B - z_A}\right)$.
 2. Quelle est la nature exacte du triangle $ABC$ ?
 
@@ -33,7 +33,7 @@ Pour $A, B, C, D$ distincts, on pose $Z = \dfrac{z_C - z_A}{z_B - z_A}$ (soit $|
 | **$(AB) \perp (AC)$** | $Z \in i\mathbb{R}^{*}$ (soit $\arg(Z) \equiv \pm\dfrac{\pi}{2}\;[2\pi]$) |
 | **$ABC$ isocèle en $A$** | $|Z| = 1$ (soit $AB = AC$) |
 | **$ABC$ rectangle isocèle en $A$** | $Z = i$ (direct) ou $Z = -i$ (indirect) |
-| **$ABC$ équilatéral** | $Z = e^{i\frac{\pi}{3}}$ (direct) ou $Z = e^{-i\frac{\pi}{3}}$ (indirect) |
+| **$ABC$ équilatéral** | $Z = e^{i\dfrac{\pi}{3}}$ (direct) ou $Z = e^{-i\dfrac{\pi}{3}}$ (indirect) |
 | **$ABCD$ parallélogramme** | $z_B - z_A = z_C - z_D$ (soit $z_A + z_C = z_B + z_D$) |
 | **$A, B, C, D$ cocycliques** | $\dfrac{z_C - z_A}{z_B - z_A} : \dfrac{z_C - z_D}{z_B - z_D} \in \mathbb{R}^{*}$ |
 

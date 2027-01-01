@@ -128,7 +128,7 @@ A. Augmente de $1$ · B. Diminue de $1$ · C. Est multiplié par $10$ · D. Ne c
 
 **Question 7 :** Une solution est **neutre** quelle que soit la température si :  
 A. $\text{pH} = 7$ · B. $[\text{H}_3\text{O}^{+}] = [\text{HO}^{-}]$ · C. $[\text{H}_3\text{O}^{+}] = 0$ · D. $K_e = 1$  
-*Réponse :* **B** — Définition universelle ($\text{pH} = \frac{1}{2}\text{p}K_e$).
+*Réponse :* **B** — Définition universelle ($\text{pH} = \dfrac{1}{2}\text{p}K_e$).
 
 **Question 8 :** La molécule d'eau est un bon solvant ionisant car elle est :  
 A. Linéaire et apolaire · B. Coudée et polaire · C. Ionique · D. Gazeuse  

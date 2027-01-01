@@ -95,7 +95,7 @@ A. $\ddot{x} - \omega_0^{2}x = 0$ · B. $\ddot{x} + \omega_0^{2}x = 0$ · C. $\d
 *Réponse :* **B** — Oscillateur harmonique.
 
 **Question 2 :** La période propre vaut :  
-A. $2\pi\sqrt{k/m}$ · B. $2\pi\sqrt{m/k}$ · C. $\sqrt{m/k}$ · D. $2\pi m k$  
+A. $2\pi\sqrt{\dfrac{k}{m}}$ · B. $2\pi\sqrt{\dfrac{m}{k}}$ · C. $\sqrt{\dfrac{m}{k}}$ · D. $2\pi m k$  
 *Réponse :* **B** — Plus $m$ est grand, plus $T_0$ grande.
 
 **Question 3 :** Si $m$ est multipliée par $4$, $T_0$ est :  
@@ -119,5 +119,5 @@ A. $\text{N}$ · B. $\text{N/m}$ · C. $\text{J}$ · D. $\text{kg}$
 *Réponse :* **B** — Newton par mètre.
 
 **Question 8 :** Pulsation propre :  
-A. $\sqrt{m/k}$ · B. $\sqrt{k/m}$ · C. $k/m$ · D. $m/k$  
+A. $\sqrt{\dfrac{m}{k}}$ · B. $\sqrt{\dfrac{k}{m}}$ · C. $\dfrac{k}{m}$ · D. $\dfrac{m}{k}$  
 *Réponse :* **B** — En $\text{rad/s}$.

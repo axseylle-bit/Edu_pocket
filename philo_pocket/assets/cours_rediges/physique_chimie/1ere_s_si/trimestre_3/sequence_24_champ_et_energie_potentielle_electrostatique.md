@@ -111,7 +111,7 @@ A. Des potentiels croissants · B. Des potentiels décroissants (du $+$ vers le 
 
 **Question 3 :** L'unité légale du champ électrostatique $E$ est :  
 A. Le volt ($\text{V}$) · B. Le $\text{V/m}$ (ou $\text{N/C}$) · C. Le coulomb ($\text{C}$) · D. Le farad ($\text{F}$)  
-*Réponse :* **B** — D'après $E = U/d$.
+*Réponse :* **B** — D'après $E = \dfrac{U}{d}$.
 
 **Question 4 :** Pour un électron ($q = -e < 0$), la force $\vec{F} = q\vec{E}$ est :  
 A. De même sens que $\vec{E}$ · B. De sens opposé à $\vec{E}$ · C. Nulle · D. Perpendiculaire à $\vec{E}$  
@@ -126,7 +126,7 @@ A. $1{,}6 \times 10^{-19}\,\text{J}$ · B. $96\,500\,\text{J}$ · C. $3{,}6 \tim
 *Réponse :* **A** — Unité d'énergie microscopique.
 
 **Question 7 :** L'énergie potentielle électrostatique d'une charge $q$ au potentiel $V$ s'écrit :  
-A. $q/V$ · B. $q\,V$ · C. $\dfrac{1}{2} q V^{2}$ · D. $V/q$  
+A. $\dfrac{q}{V}$ · B. $q\,V$ · C. $\dfrac{1}{2} q V^{2}$ · D. $\dfrac{V}{q}$  
 *Réponse :* **B** — En joules ($\text{J}$).
 
 **Question 8 :** La force électrostatique est une force :  

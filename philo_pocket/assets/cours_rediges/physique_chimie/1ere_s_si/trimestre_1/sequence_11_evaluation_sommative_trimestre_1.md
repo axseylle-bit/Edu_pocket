@@ -39,7 +39,7 @@ On dispose des couples : $\text{Cu}^{2+}/\text{Cu}$ ($E^\circ = +0{,}34\,\text{V
 1. Expliquer, à l'aide de la règle du gamma, pourquoi l'acide chlorhydrique attaque le zinc $\text{Zn}$ mais n'attaque pas le cuivre $\text{Cu}$. *(1,5 pt)*
 2. Écrire l'équation-bilan de la réaction de $\text{H}_3\text{O}^{+}$ sur le zinc. *(1 pt)*
 3. Équilibrer en milieu acide la demi-équation du couple $\text{MnO}_4^{-}/\text{Mn}^{2+}$. *(1 pt)*
-4. On réalise la pile Daniell $(-) \; \text{Zn} \mid \text{Zn}^{2+} \parallel \text{Cu}^{2+} \mid \text{Cu} \; (+)$. Calculer sa f.é.m. standard $E$. *(1 pt)*
+4. On réalise la pile Daniell $(-) \; \text{Zn} \mid \text{Zn}^{2+} // \text{Cu}^{2+} \mid \text{Cu} \; (+)$. Calculer sa f.é.m. standard $E$. *(1 pt)*
 5. La pile débite un courant constant $I = 0{,}50\,\text{A}$ pendant $\Delta t = 1\,930\,\text{s}$. Calculer la masse de zinc consommée $\Delta m(\text{Zn})$. *(1,5 pt)*
 
 ### Exercice 3 : Cinématique et énergie cinétique de translation *(6 points)*
@@ -108,7 +108,7 @@ A. La position $x$ · B. La vitesse $v$ · C. L'accélération $a$ · D. Le temp
 *Réponse :* **C** — $a = \text{cte} \neq 0$.
 
 **Question 2 :** L'expression du travail d'une force constante $\vec{F}$ sur un déplacement $\overrightarrow{AB}$ est :  
-A. $F \cdot AB \cdot \sin(\alpha)$ · B. $F \cdot AB \cdot \cos(\alpha)$ · C. $F / AB$ · D. $F + AB$  
+A. $F \cdot AB \cdot \sin(\alpha)$ · B. $F \cdot AB \cdot \cos(\alpha)$ · C. $\dfrac{F}{AB}$ · D. $F + AB$  
 *Réponse :* **B** — Produit scalaire $\vec{F} \cdot \overrightarrow{AB}$.
 
 **Question 3 :** Si la vitesse d'un véhicule double, son énergie cinétique $E_c$ est multipliée par :  

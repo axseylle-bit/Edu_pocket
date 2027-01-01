@@ -114,7 +114,7 @@ A. Elle double · B. Elle s'annule ($E' = 0$) · C. Elle reste constante · D. E
 *Réponse :* **B** — Le moteur se comporte comme une simple résistance $r'$.
 
 **Question 4 :** Dans un circuit série avec un générateur $E$ et un récepteur $E'$, le rendement global vaut :  
-A. $E/E'$ · B. $E'/E$ · C. $r/r'$ · D. $E \times E'$  
+A. $\dfrac{E}{E}'$ · B. $E'/E$ · C. $\dfrac{r}{r}'$ · D. $E \times E'$  
 *Réponse :* **B** — Ratio des puissances utile et totale.
 
 **Question 5 :** Quelle grandeur est **toujours conservée** dans un circuit électrique ?  

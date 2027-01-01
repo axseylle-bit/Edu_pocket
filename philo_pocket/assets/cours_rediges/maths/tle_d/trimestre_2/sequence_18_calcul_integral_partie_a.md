@@ -52,7 +52,7 @@ $$\int_{a}^{b} f(x)\,dx = \Big[F(x)\Big]_{a}^{b} = F(b) - F(a)$$
 1. On écrit $\ln(x) = 1 \cdot \ln(x)$, avec $u(x) = \ln(x) \Rightarrow u'(x) = \dfrac{1}{x}$ et $v'(x) = 1 \Rightarrow v(x) = x$ :
    $$I = \Big[x\,\ln(x)\Big]_{1}^{e} - \int_{1}^{e} x \cdot \dfrac{1}{x}\,dx = (e\,\ln e - 1\,\ln 1) - \int_{1}^{e} 1\,dx = e - (e - 1) = 1$$
 2. On pose $t = 2x + 1$, donc $x = \dfrac{t - 1}{2}$ et $dx = \dfrac{dt}{2}$. Quand $x = 0$, $t = 1$ ; quand $x = 1$, $t = 3$ :
-   $$J = \int_{1}^{3} \dfrac{(t - 1)/2}{\sqrt{t}} \cdot \dfrac{dt}{2} = \dfrac{1}{4}\int_{1}^{3} \left(t^{\frac{1}{2}} - t^{-\frac{1}{2}}\right)dt = \dfrac{1}{4}\left[\dfrac{2}{3}t\sqrt{t} - 2\sqrt{t}\right]_{1}^{3} = \dfrac{1}{4}\left((2\sqrt{3} - 2\sqrt{3}) - \left(\dfrac{2}{3} - 2\right)\right) = \dfrac{1}{3}$$
+   $$J = \int_{1}^{3} \dfrac{(t - 1)/2}{\sqrt{t}} \cdot \dfrac{dt}{2} = \dfrac{1}{4}\int_{1}^{3} \left(t^{\dfrac{1}{2}} - t^{-\dfrac{1}{2}}\right)dt = \dfrac{1}{4}\left[\dfrac{2}{3}t\sqrt{t} - 2\sqrt{t}\right]_{1}^{3} = \dfrac{1}{4}\left((2\sqrt{3} - 2\sqrt{3}) - \left(\dfrac{2}{3} - 2\right)\right) = \dfrac{1}{3}$$
 
 ---
 

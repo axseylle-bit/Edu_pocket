@@ -103,7 +103,7 @@ L'extrémité $M$ d'une pale d'éolienne de longueur $R = 20\,\text{m}$ décrit 
 ### Mini-Quiz interactif (8 questions QCM)
 
 **Question 1 :** Dans le repère de Frenet, l'accélération normale $a_n$ vaut :  
-A. $dv/dt$ · B. $v^{2}/R$ · C. $v/R$ · D. $R/v^{2}$  
+A. $\dfrac{dv}{dt}$ · B. $v^{2}/R$ · C. $\dfrac{v}{R}$ · D. $\dfrac{R}{v}^{2}$  
 *Réponse :* **B** — Toujours positive ou nulle.
 
 **Question 2 :** Un mouvement est **accéléré** si le produit scalaire $\vec{a}\cdot\vec{v}$ est :  
@@ -119,7 +119,7 @@ A. Centrifuge · B. Centripète (vers le centre) · C. Tangente · D. Nulle
 *Réponse :* **B** — $\vec{a} = -\omega^{2}\overrightarrow{OM}$.
 
 **Question 5 :** Quelle est la relation entre la période $T$ et la vitesse angulaire $\omega$ ?  
-A. $T = \omega / 2\pi$ · B. $T = 2\pi / \omega$ · C. $T = 2\pi\omega$ · D. $T = 1/\omega$  
+A. $T = \dfrac{\omega}{2}\pi$ · B. $T = 2\\dfrac{pi}{\omega}$ · C. $T = 2\pi\omega$ · D. $T = \dfrac{1}{\omega}$  
 *Réponse :* **B** — En secondes ($\text{s}$).
 
 **Question 6 :** L'unité légale de l'accélération est :  
@@ -130,6 +130,6 @@ A. $\text{m/s}$ · B. $\text{m/s}^{2}$ · C. $\text{rad/s}$ · D. $\text{N/kg}^{
 A. Double · B. Quadruple · C. Reste constante · D. Est divisée par $2$  
 *Réponse :* **B** — Car $a_n = v^{2}/R$.
 
-**Question 8 :** La fréquence $f = 1/T$ s'exprime en :  
+**Question 8 :** La fréquence $f = \dfrac{1}{T}$ s'exprime en :  
 A. $\text{s}$ · B. $\text{Hz}$ · C. $\text{rad}$ · D. $\text{m/s}$  
 *Réponse :* **B** — Le hertz ($1\,\text{Hz} = 1\,\text{s}^{-1}$).

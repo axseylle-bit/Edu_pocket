@@ -88,7 +88,7 @@ C. Uniquement en base 2
 D. Seulement sans `Sinon`  
 *Réponse correcte :* B — Conditions imbriquées.
 
-**Question 8 :** Si `prix = 10000` et `Si prix ≥ 10000 Alors prix ← prix * 0.9 FinSi`, le prix affiché est :  
+**Question 8 :** Si `prix = 10000` et `Si prix ≥ 10000 Alors prix ← prix * 0,9 FinSi`, le prix affiché est :  
 A. $10\,000$  
 B. $9\,000$  
 C. $1\,000$  

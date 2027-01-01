@@ -19,7 +19,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Manipule un modèle moléculaire d'éthane puis de cyclohexane.<br>• Pose la question : *« Pourquoi le cyclohexane n'est-il pas un hexagone plan comme le benzène ? »* | • Constatent que les carbones du cyclohexane sont **tétragonaux ($109{,}5^\circ$)**, ce qui impose une forme gauche. | **Introduction : Stéréochimie**<br>• **Conformères** : formes spatiales d'une même molécule obtenues par simple rotation autour d'une liaison $\text{C}-\text{C}$. |
 | **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Newman de l'éthane) :** Compare la conformation **décalée** (énergie minimale, plus stable) et **éclipsée** (répulsion maximale).<br>• **Activité 2 (Cyclohexane) :** Dessine au tableau la forme **chaise** (liaisons **axiales** verticales, **équatoriales** obliques) et la forme **bateau**.<br>• **Activité 3 (Substituant volumineux) :** Montre qu'un groupe volumineux ($-\text{CH}_3$, $-\text{C(CH}_3)_3$) préfère la position **équatoriale**. | • Dessinent les représentations de Newman de l'éthane et du butane.<br>• Représentent la chaise et son inverse par interconversion (basculement). | **Stabilité des conformères :**<br>• Éthane : **décalée > éclipsée**.<br>• Cyclohexane : **chaise > bateau**.<br>• Substituant : position **équatoriale** plus stable qu'axiale. |
-| **3. Synthèse & Trace écrite** *(25 min)* | • Résume l'opposition **Configuration** (rupture de liaison nécessaire, ex. $Z/E$) vs **Conformation** (simple rotation, équilibre rapide à température ambiante). | • Recopient le schéma de la chaise avec les 6 liaisons axiales et 6 équatoriales. | **Basculement de chaise :**<br>• Lors de l'interconversion chaise $\rightleftharpoons$ chaise inverse, toute liaison **axiale devient équatoriale** et inversement. |
+| **3. Synthèse & Trace écrite** *(25 min)* | • Résume l'opposition **Configuration** (rupture de liaison nécessaire, ex. $\dfrac{Z}{E}$) vs **Conformation** (simple rotation, équilibre rapide à température ambiante). | • Recopient le schéma de la chaise avec les 6 liaisons axiales et 6 équatoriales. | **Basculement de chaise :**<br>• Lors de l'interconversion chaise $\rightleftharpoons$ chaise inverse, toute liaison **axiale devient équatoriale** et inversement. |
 | **4. Évaluation formative** *(30 min)* | • Propose la représentation des deux conformations chaises du méthylcyclohexane. | • Identifient le conformère majoritaire (groupe $-\text{CH}_3$ en position équatoriale). | Correction commentée au tableau. |
 
 ---
@@ -28,7 +28,7 @@
 
 ### 1. Conformation vs Configuration
 - **Conformation :** disposition spatiale obtenue par **libre rotation** autour d'une liaison simple $\text{C}-\text{C}$ (**sans rupture de liaison**). Les différents conformères sont en interconversion rapide à température ambiante.
-- **Configuration :** disposition spatiale figée (ex. isomères $Z/E$ ou énantiomères) : on ne peut passer de l'une à l'autre qu'en **rompant des liaisons covalentes**.
+- **Configuration :** disposition spatiale figée (ex. isomères $\dfrac{Z}{E}$ ou énantiomères) : on ne peut passer de l'une à l'autre qu'en **rompant des liaisons covalentes**.
 
 ### 2. Conformations de l'éthane (projection de Newman)
 En regardant selon l'axe $\text{C}-\text{C}$ :
@@ -88,7 +88,7 @@ On étudie successivement les conformations du **butane** ($\text{CH}_3-\text{CH
 #### Barème analytique et éléments de corrigé (20 points)
 | Question | Éléments de réponse attendus | Points |
 | :--- | :--- | :---: |
-| **Q1** | Conformation : rotation libre autour d'une liaison simple (ex. décalée/éclipsée) ; Configuration : rupture de liaison nécessaire (ex. $Z/E$) | **4 pts** |
+| **Q1** | Conformation : rotation libre autour d'une liaison simple (ex. décalée/éclipsée) ; Configuration : rupture de liaison nécessaire (ex. $\dfrac{Z}{E}$) | **4 pts** |
 | **Q2** | **Éclipsée $\text{CH}_3/\text{CH}_3$ < éclipsée $\text{CH}_3/\text{H}$ < décalée gauche < décalée anti** (la plus stable) | **4 pts** |
 | **Q3** | Chaise : liaisons adjacentes toutes **décalées** (énergie minimale) ; Bateau : liaisons **éclipsées** + gêne des hydrogènes en mât de drapeau | **4 pts** |
 | **Q4** | Toutes les liaisons **axiales deviennent équatoriales**, et toutes les liaisons **équatoriales deviennent axiales** | **4 pts** |
@@ -119,7 +119,7 @@ A. Axiale · B. Équatoriale · C. Centrale · D. Plane
 A. Toujours axiale · B. Équatoriale · C. Double · D. Rompue  
 *Réponse :* **B** — Inversion complète axiale $\leftrightarrow$ équatoriale.
 
-**Question 6 :** L'isomérie **$Z/E$** d'un alcène est une isomérie de :  
+**Question 6 :** L'isomérie **$\dfrac{Z}{E}$** d'un alcène est une isomérie de :  
 A. Conformation · B. Configuration · C. Chaîne · D. Position  
 *Réponse :* **B** — La double liaison empêche la rotation.
 

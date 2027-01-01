@@ -41,7 +41,7 @@ Dans le plan complexe, soit $s$ la similitude directe définie par $z' = (1 + i\
 2. Déterminer l'image $(C')$ par $s$ du cercle $(C)$ d'équation $|z - 1| = 2$.
 
 **Corrigé :**
-1. $a = 1 + i\sqrt{3} = 2e^{i\frac{\pi}{3}} \Rightarrow k = 2$ et $\theta = \dfrac{\pi}{3}\;[2\pi]$.
+1. $a = 1 + i\sqrt{3} = 2e^{i\dfrac{\pi}{3}} \Rightarrow k = 2$ et $\theta = \dfrac{\pi}{3}\;[2\pi]$.
    Centre $\Omega$ : $\omega = \dfrac{-2i\sqrt{3}}{1 - (1 + i\sqrt{3})} = \dfrac{-2i\sqrt{3}}{-i\sqrt{3}} = 2$, soit $\Omega(2 ; 0)$.
 2. $(C)$ a pour centre $I(1 ; 0)$ et rayon $R = 2$.
    Son image $(C')$ est le cercle de centre $I' = s(I)$ d'affixe $z_{I'} = (1 + i\sqrt{3})(1) - 2i\sqrt{3} = 1 - i\sqrt{3}$ et de rayon $R' = kR = 2 \times 2 = 4$.
@@ -62,4 +62,4 @@ A. $z' = \dfrac{1}{3}iz + b$
 B. $z' = \dfrac{1}{3}z + b$  
 C. $z' = 3iz + b$  
 D. $z' = -\dfrac{1}{3}iz + b$  
-*Réponse correcte :* A — *Explication :* $a = k\,e^{i\theta} = \dfrac{1}{3}e^{i\frac{\pi}{2}} = \dfrac{1}{3}i$.
+*Réponse correcte :* A — *Explication :* $a = k\,e^{i\theta} = \dfrac{1}{3}e^{i\dfrac{\pi}{2}} = \dfrac{1}{3}i$.

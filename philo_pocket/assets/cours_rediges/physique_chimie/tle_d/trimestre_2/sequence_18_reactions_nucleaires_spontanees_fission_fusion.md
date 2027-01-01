@@ -106,7 +106,7 @@ A. Un noyau d'hélium · B. Un électron (${}_{-1}^{0}e$) · C. Un positon · D.
 *Réponse :* **B** — Transformation d'un neutron en proton.
 
 **Question 3 :** La demi-vie $t_{1/2}$ est reliée à $\lambda$ par :  
-A. $t_{1/2} = \lambda \ln 2$ · B. $t_{1/2} = \ln 2 / \lambda$ · C. $t_{1/2} = 1/\lambda$ · D. $t_{1/2} = 2\lambda$  
+A. $t_{1/2} = \lambda \ln 2$ · B. $t_{1/2} = \ln \dfrac{2}{\lambda}$ · C. $t_{1/2} = \dfrac{1}{\lambda}$ · D. $t_{1/2} = 2\lambda$  
 *Réponse :* **B** — Indépendante de la quantité initiale $N_0$.
 
 **Question 4 :** L'unité légale de l'activité radioactive est :  
@@ -122,9 +122,9 @@ A. La fission · B. La fusion · C. La radioactivité $\alpha$ · D. La saponifi
 *Réponse :* **B** — Fusion de noyaux légers d'hydrogène.
 
 **Question 7 :** Après $2$ demi-vies, il reste une fraction de noyaux radioactifs égale à :  
-A. $1/2$ · B. $1/4$ · C. $1/8$ · D. $0$  
-*Réponse :* **B** — $1/2^{2} = 25\,\%$.
+A. $\dfrac{1}{2}$ · B. $\dfrac{1}{4}$ · C. $\dfrac{1}{8}$ · D. $0$  
+*Réponse :* **B** — $\dfrac{1}{2}^{2} = 25\,\%$.
 
 **Question 8 :** L'énergie libérée par une réaction nucléaire vaut :  
-A. $\Delta m / c^{2}$ · B. $|\Delta m|\,c^{2}$ · C. $\Delta m \cdot c$ · D. $0$  
+A. $\Delta \dfrac{m}{c}^{2}$ · B. $|\Delta m|\,c^{2}$ · C. $\Delta m \cdot c$ · D. $0$  
 *Réponse :* **B** — Relation d'Einstein.

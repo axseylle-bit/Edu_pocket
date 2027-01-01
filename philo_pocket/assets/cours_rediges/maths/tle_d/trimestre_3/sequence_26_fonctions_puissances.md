@@ -45,12 +45,12 @@ $$\lim\limits_{x \to +\infty} \dfrac{e^x}{x^\alpha} = +\infty, \qquad \lim\limit
 
 ### Exercice 1 : Limites et primitives de puissances
 1. Calculer $\lim\limits_{x \to +\infty} \dfrac{\ln(x)}{\sqrt{x}}$ et $\lim\limits_{x \to 0^{+}} \sqrt{x}\,\ln(x)$.
-2. Déterminer une primitive de $f(x) = \dfrac{2x}{(x^{2} + 1)^{\frac{1}{3}}}$ sur $\mathbb{R}$.
+2. Déterminer une primitive de $f(x) = \dfrac{2x}{(x^{2} + 1)^{\dfrac{1}{3}}}$ sur $\mathbb{R}$.
 
 **Corrigé :**
-1. Avec $\alpha = \dfrac{1}{2} > 0$ : $\lim\limits_{x \to +\infty} \dfrac{\ln(x)}{x^{1/2}} = 0$ et $\lim\limits_{x \to 0^{+}} x^{1/2}\,\ln(x) = 0$.
+1. Avec $\alpha = \dfrac{1}{2} > 0$ : $\lim\limits_{x \to +\infty} \dfrac{\ln(x)}{x^{\dfrac{1}{2}}} = 0$ et $\lim\limits_{x \to 0^{+}} x^{\dfrac{1}{2}}\,\ln(x) = 0$.
 2. On pose $u(x) = x^{2} + 1 > 0$, $u'(x) = 2x$, $\alpha = -\dfrac{1}{3} \neq -1$ :
-   $$F(x) = \dfrac{(x^{2} + 1)^{-\frac{1}{3} + 1}}{-\frac{1}{3} + 1} = \dfrac{3}{2}(x^{2} + 1)^{\frac{2}{3}}$$
+   $$F(x) = \dfrac{(x^{2} + 1)^{-\dfrac{1}{3} + 1}}{-\dfrac{1}{3} + 1} = \dfrac{3}{2}(x^{2} + 1)^{\dfrac{2}{3}}$$
 
 ---
 

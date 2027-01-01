@@ -62,7 +62,7 @@ On cherche une fonction dérivable $y$ sur $\mathbb{R}$ telle que $y' - 3y = 0$.
 A. $x \mapsto C\,e^{5x}$  
 B. $x \mapsto C\,e^{-5x}$  
 C. $x \mapsto 5e^{-x}$  
-D. $x \mapsto C\,e^{\frac{x}{5}}$  
+D. $x \mapsto C\,e^{\dfrac{x}{5}}$  
 *Réponse correcte :* B — *Explication :* $y' = -5y \Rightarrow y(x) = C\,e^{-5x}$.
 
 **Question 2 :** La solution de $y' - y = 4$ telle que $y(0) = 1$ est :  

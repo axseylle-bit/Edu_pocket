@@ -51,8 +51,8 @@ Soit $FK = 6\text{ cm}$ et $e = \dfrac{1}{2}$.
 
 **Corrigé :**
 1. Sur l'axe $(KF)$ orienté de $K$ ($x_K = 0$) vers $F$ ($x_F = 6$) :
-   - $A = \text{bar}\{(F, 1), (K, \frac{1}{2})\} \Rightarrow x_A = \dfrac{6 + 0}{1 + 1/2} = 4\text{ cm}$ (soit $FA = 2\text{ cm}$ et $AK = 4\text{ cm}$).
-   - $A' = \text{bar}\{(F, 1), (K, -\frac{1}{2})\} \Rightarrow x_{A'} = \dfrac{6 - 0}{1 - 1/2} = 12\text{ cm}$ (soit $FA' = 6\text{ cm}$ et $A'K = 12\text{ cm}$).
+   - $A = \text{bar}\{(F, 1), (K, \dfrac{1}{2})\} \Rightarrow x_A = \dfrac{6 + 0}{1 + \dfrac{1}{2}} = 4\text{ cm}$ (soit $FA = 2\text{ cm}$ et $AK = 4\text{ cm}$).
+   - $A' = \text{bar}\{(F, 1), (K, -\dfrac{1}{2})\} \Rightarrow x_{A'} = \dfrac{6 - 0}{1 - \dfrac{1}{2}} = 12\text{ cm}$ (soit $FA' = 6\text{ cm}$ et $A'K = 12\text{ cm}$).
    - Le centre $O$ (milieu de $[AA']$) est à $x_O = \dfrac{4 + 12}{2} = 8\text{ cm}$ (grand axe $2a = AA' = 8\text{ cm} \Rightarrow a = 4\text{ cm}$).
 2. Pour $d = 6\text{ cm}$, la droite $(\Delta_6)$ passe par $F$, et le cercle de centre $F$ a pour rayon $R = e \cdot d = \dfrac{1}{2} \times 6 = 3\text{ cm}$ (il coupe $(\Delta_6)$ en deux points $M_1, M_2$ de la conique, d'ordonnées $\pm 3\text{ cm}$).
 

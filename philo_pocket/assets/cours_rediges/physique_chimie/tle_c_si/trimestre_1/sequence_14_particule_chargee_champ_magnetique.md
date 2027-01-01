@@ -111,7 +111,7 @@ A. Parabolique · B. Circulaire uniforme · C. Rectiligne accélérée · D. Imm
 *Réponse :* **B** — Force centripète constante.
 
 **Question 4 :** Quel est le rayon de la trajectoire circulaire dans un champ magnétique uniforme ?  
-A. $qB / (mv)$ · B. $mv / (|q|B)$ · C. $mB / (qv)$ · D. $qvB / m$  
+A. $qB / (mv)$ · B. $mv / (|q|B)$ · C. $mB / (qv)$ · D. $\dfrac{qvB}{m}$  
 *Réponse :* **B** — Proportionnel à la quantité de mouvement $mv$.
 
 **Question 5 :** De quoi dépend la période cyclotron $T = \dfrac{2\pi m}{|q|B}$ ?  

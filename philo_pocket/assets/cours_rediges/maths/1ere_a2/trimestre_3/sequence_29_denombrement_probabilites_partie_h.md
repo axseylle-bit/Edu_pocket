@@ -101,8 +101,8 @@ D. $1 - P(X = n)$
 *Réponse correcte :* B — Événement contraire d'« au moins un succès » = « zéro succès ».
 
 **Question 8 :** On lance $12$ fois un dé équilibré et on compte le nombre de $6$ obtenus. $X$ suit la loi :  
-A. $\mathscr{B}(6 ; 1/12)$  
-B. $\mathscr{B}(12 ; 1/6)$  
-C. $\mathscr{B}(12 ; 1/2)$  
+A. $\mathscr{B}(6 ; \dfrac{1}{12})$  
+B. $\mathscr{B}(12 ; \dfrac{1}{6})$  
+C. $\mathscr{B}(12 ; \dfrac{1}{2})$  
 D. $\mathscr{B}(1 ; 6)$  
 *Réponse correcte :* B — $n = 12$ répétitions indépendantes, succès « obtenir $6$ » de probabilité $p = \dfrac{1}{6}$.

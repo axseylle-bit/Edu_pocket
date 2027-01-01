@@ -3,7 +3,7 @@
 **Discipline :** Physique-Chimie  
 **Classe :** Première S-SI (1ère S-SI) – Lycée  
 **Trimestre :** 1er Trimestre *(Semaine 6)*  
-**Thème :** Chimie organique — Alcènes ($\text{C}_n\text{H}_{2n}$), isomérie $Z/E$, réactions d'addition et polymérisation  
+**Thème :** Chimie organique — Alcènes ($\text{C}_n\text{H}_{2n}$), isomérie $\dfrac{Z}{E}$, réactions d'addition et polymérisation  
 **Programme officiel :** IPN Gabon / IGS (2026–2027)  
 
 ---
@@ -19,7 +19,7 @@
 | ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Rappelle les alcanes (Séquence 06).<br>• Pose la question : *« Comment distinguer au laboratoire un alcane d'un alcène incolore ? »* | • Évoquent l'action du **dibrome ($\text{Br}_2$)** qui est décoloré par la double liaison. | **Introduction : Les alcènes**<br>• Hydrocarbures **insaturés** possédant une **double liaison $\text{C}=\text{C}$** (géométrie plane, angle $\approx 120^\circ$). |
-| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Nomenclature & $Z/E$) :** Donne l'indice de position minimal à la double liaison (`-ène`) et compare les formes *cis* ($Z$) et *trans* ($E$).<br>• **Activité 2 (Additions) :** Écrit les additions de $\text{H}_2$, $\text{Br}_2$, $\text{HCl}$ et $\text{H}_2\text{O}$ (hydratation → alcool).<br>• **Activité 3 (Polymérisation) :** Montre $n\,\text{CH}_2=\text{CH}_2 \rightarrow -(\text{CH}_2-\text{CH}_2)_n-$. | • Identifient les isomères $Z$ et $E$ du but-2-ène.<br>• Appliquent la règle de Markovnikov pour les alcènes dissymétriques.<br>• Calculent le degré de polymérisation $n = \dfrac{M_{\text{polymère}}}{M_{\text{monomère}}}$. | **Formule générale :** **$\text{C}_n\text{H}_{2n}$** ($n \geq 2$).<br>**Réaction caractéristique :**<br>• **Addition** (ouverture de la double liaison).<br>**Test :** décoloration de l'eau de brome ($\text{Br}_2$).<br>**Polymère :** $n = \dfrac{M_p}{M_m}$. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Nomenclature & $\dfrac{Z}{E}$) :** Donne l'indice de position minimal à la double liaison (`-ène`) et compare les formes *cis* ($Z$) et *trans* ($E$).<br>• **Activité 2 (Additions) :** Écrit les additions de $\text{H}_2$, $\text{Br}_2$, $\text{HCl}$ et $\text{H}_2\text{O}$ (hydratation → alcool).<br>• **Activité 3 (Polymérisation) :** Montre $n\,\text{CH}_2=\text{CH}_2 \rightarrow -(\text{CH}_2-\text{CH}_2)_n-$. | • Identifient les isomères $Z$ et $E$ du but-2-ène.<br>• Appliquent la règle de Markovnikov pour les alcènes dissymétriques.<br>• Calculent le degré de polymérisation $n = \dfrac{M_{\text{polymère}}}{M_{\text{monomère}}}$. | **Formule générale :** **$\text{C}_n\text{H}_{2n}$** ($n \geq 2$).<br>**Réaction caractéristique :**<br>• **Addition** (ouverture de la double liaison).<br>**Test :** décoloration de l'eau de brome ($\text{Br}_2$).<br>**Polymère :** $n = \dfrac{M_p}{M_m}$. |
 | **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur la différence fondamentale entre **substitution** (alcanes) et **addition** (alcènes). | • Recopient le tableau récapitulatif des additions et des polymères usuels (PE, PP, PVC). | **Règle de Markovnikov :**<br>• Lors de l'addition de $\text{H}-\text{X}$, $\text{H}$ se fixe majoritairement sur le carbone le **plus hydrogéné**. |
 | **4. Évaluation formative** *(30 min)* | • Propose l'hydratation du propène et le calcul de l'indice de polymérisation du polyéthylène. | • Écrivent les produits majoritaire/minoritaire et calculent $n$. | Correction commentée au tableau. |
 
@@ -32,10 +32,10 @@
 - **Formule générale (alcène acyclique) :** **$\text{C}_n\text{H}_{2n}$** ($n \geq 2$), masse molaire **$M = 14n$** ($\text{g/mol}$).
 - **Géométrie :** autour des deux carbones doublement liés, la structure est **plane** (trigonal plan, angles $\approx 120^\circ$). La **rotation** autour de $\text{C}=\text{C}$ est **impossible**.
 
-### 2. Nomenclature UICPA et isomérie $Z/E$
+### 2. Nomenclature UICPA et isomérie $\dfrac{Z}{E}$
 - Chaîne principale contenant obligatoirement la double liaison $\text{C}=\text{C}$ → suffixe **-ène**.
 - Numérotation donnant le **plus petit indice** à la double liaison (ex. **but-1-ène** $\text{CH}_2=\text{CH}-\text{CH}_2-\text{CH}_3$ et **but-2-ène** $\text{CH}_3-\text{CH}=\text{CH}-\text{CH}_3$).
-- **Stéréoisomérie $Z/E$** (si chaque carbone de $\text{C}=\text{C}$ porte deux groupes différents) :
+- **Stéréoisomérie $\dfrac{Z}{E}$** (si chaque carbone de $\text{C}=\text{C}$ porte deux groupes différents) :
   - **Isomère $Z$** (*Zusammen*, ensemble) : les deux groupes prioritaires (ex. $-\text{CH}_3$) sont du **même côté** de la double liaison.
   - **Isomère $E$** (*Entgegen*, opposés) : les deux groupes prioritaires sont de **part et d'autre**.
 
@@ -56,9 +56,9 @@ $$n = \dfrac{M_{\text{polymère}}}{M_{\text{monomère}}}$$
 
 ## III. TRAVAUX DIRIGÉS PROGRESSIFS (TD) — [Palier Essentiel]
 
-### Niveau 1 : Nomenclature et isomérie $Z/E$
+### Niveau 1 : Nomenclature et isomérie $\dfrac{Z}{E}$
 1. Nommer les alcènes suivants : $\text{CH}_2=\text{CH}-\text{CH}_3$ et $\text{CH}_3-\text{C}(\text{CH}_3)=\text{CH}-\text{CH}_3$.
-2. Parmi l'éthène, le propène et le but-2-ène, lequel présente l'isomérie $Z/E$ ? Justifier.
+2. Parmi l'éthène, le propène et le but-2-ène, lequel présente l'isomérie $\dfrac{Z}{E}$ ? Justifier.
 3. Quel réactif permet de distinguer rapidement un alcane d'un alcène ?
 
 ### Niveau 2 : Réactions d'addition
@@ -97,8 +97,8 @@ Un alcène gazeux $B$ a pour masse molaire $M_B = 56\,\text{g/mol}$.
 
 **Questions :**
 1. Déterminer la formule brute de l'alcène $B$. *(4 pts)*
-2. Écrire les formules semi-développées et noms de tous les isomères alcènes acycliques de $B$ (en précisant $Z/E$ lorsqu'elle existe). *(6 pts)*
-3. L'hydratation de $B$ conduit à un seul alcool, le butan-2-ol : identifier l'isomère exact de $B$ (sans tenir compte de $Z/E$). *(3 pts)*
+2. Écrire les formules semi-développées et noms de tous les isomères alcènes acycliques de $B$ (en précisant $\dfrac{Z}{E}$ lorsqu'elle existe). *(6 pts)*
+3. L'hydratation de $B$ conduit à un seul alcool, le butan-2-ol : identifier l'isomère exact de $B$ (sans tenir compte de $\dfrac{Z}{E}$). *(3 pts)*
 4. Écrire l'équation de la réaction de $B$ avec le chlorure d'hydrogène ($\text{HCl}$) et nommer le produit obtenu. *(3 pts)*
 5. On polymérise $B$ pour obtenir un polymère de masse molaire $M_p = 84\,000\,\text{g/mol}$. Calculer son indice de polymérisation $n$. *(4 pts)*
 
@@ -110,7 +110,7 @@ Un alcène gazeux $B$ a pour masse molaire $M_B = 56\,\text{g/mol}$.
 | **Q3** | Alcène symétrique ne donnant qu'un seul alcool (butan-2-ol) ⇒ **but-2-ène** | **3 pts** |
 | **Q4** | $\text{CH}_3-\text{CH}=\text{CH}-\text{CH}_3 + \text{HCl} \rightarrow \text{CH}_3-\text{CHCl}-\text{CH}_2-\text{CH}_3$ (**2-chlorobutane**) | **3 pts** |
 | **Q5** | $n = \dfrac{84\,000}{56} = \mathbf{1\,500}$ | **4 pts** |
-| **TOTAL** | **Note sur 20 (nomenclature UICPA et stéréoisomérie $Z/E$ rigoureuses)** | **20 pts** |
+| **TOTAL** | **Note sur 20 (nomenclature UICPA et stéréoisomérie $\dfrac{Z}{E}$ rigoureuses)** | **20 pts** |
 
 ---
 

@@ -87,7 +87,7 @@ Variables : x, res : réels
 Début
     Lire(x)
     Si x ≥ 4 Alors
-        res ← √(x - 4)
+        res ← $\sqrt{x - 4}$
         Afficher(res)
     Sinon
         Afficher("Calcul impossible dans R")

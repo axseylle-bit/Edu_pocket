@@ -40,7 +40,7 @@ $$f(x) = x - 2 + \dfrac{\ln(x)}{x}$$
    - Sur $]0 ; 1[$, $\ln(x) < 0$ : $\mathcal{C}_f$ est en dessous de $(D)$.
    - En $x = 1$, $\mathcal{C}_f$ coupe $(D)$ au point $(1 ; -1)$.
    - Sur $]1 ; +\infty[$, $\ln(x) > 0$ : $\mathcal{C}_f$ est au-dessus de $(D)$.
-3. $f'(x) = 1 + \dfrac{\frac{1}{x} \cdot x - 1 \cdot \ln(x)}{x^{2}} = 1 + \dfrac{1 - \ln(x)}{x^{2}} = \dfrac{x^{2} + 1 - \ln(x)}{x^{2}}$.
+3. $f'(x) = 1 + \dfrac{\dfrac{1}{x} \cdot x - 1 \cdot \ln(x)}{x^{2}} = 1 + \dfrac{1 - \ln(x)}{x^{2}} = \dfrac{x^{2} + 1 - \ln(x)}{x^{2}}$.
 
 ### Problème 2 : Étude complète d'une fonction avec $\exp$
 Soit $g(x) = (x + 2)e^{-x}$ définie sur $\mathbb{R}$.

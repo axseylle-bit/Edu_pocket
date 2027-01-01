@@ -40,7 +40,7 @@ Pour tous réels $a$, $b$ et tout entier relatif $n \in \mathbb{Z}$ :
 - **Produit :** $e^{a+b} = e^a \times e^b$ ;
 - **Inverse :** $e^{-a} = \dfrac{1}{e^a}$ ;
 - **Quotient :** $e^{a-b} = \dfrac{e^a}{e^b}$ ;
-- **Puissance :** $(e^a)^n = e^{na}$ et $\sqrt{e^a} = e^{\frac{a}{2}}$.
+- **Puissance :** $(e^a)^n = e^{na}$ et $\sqrt{e^a} = e^{\dfrac{a}{2}}$.
 
 ---
 

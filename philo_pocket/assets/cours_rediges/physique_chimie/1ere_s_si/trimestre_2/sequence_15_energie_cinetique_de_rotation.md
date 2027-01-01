@@ -135,7 +135,7 @@ A. Une sphère pleine · B. Un disque plein · C. Un cerceau mince · D. Ils son
 *Réponse :* **C** — $1 > 0{,}5 > 0{,}4$.
 
 **Question 6 :** Quelle est la relation entre vitesse linéaire $v$ et vitesse angulaire $\omega$ ?  
-A. $v = \omega/R$ · B. $v = R\,\omega$ · C. $v = R^{2}\omega$ · D. $v = \omega$  
+A. $v = \dfrac{\omega}{R}$ · B. $v = R\,\omega$ · C. $v = R^{2}\omega$ · D. $v = \omega$  
 *Réponse :* **B** — Avec $\omega$ en $\text{rad/s}$.
 
 **Question 7 :** Si la vitesse angulaire d'un volant double, son énergie cinétique est multipliée par :  

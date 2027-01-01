@@ -47,7 +47,7 @@ Soit $f$ l'application affine du plan définie par $x' = \dfrac{1}{2}x + \dfrac{
 2. Donner l'expression de l'application linéaire associée $\varphi$ et calculer $\varphi(\vec{v})$ pour $\vec{v}(1 ; -1)$.
 
 **Corrigé :**
-1. $M(x ; y)$ invariant $\Leftrightarrow \begin{cases} x = \frac{1}{2}x + \frac{1}{2}y + 1 \\ y = \frac{1}{2}x + \frac{1}{2}y - 1 \end{cases} \Leftrightarrow \begin{cases} x - y = 2 \\ -x + y = -2 \end{cases} \Leftrightarrow y = x - 2$.
+1. $M(x ; y)$ invariant $\Leftrightarrow \begin{cases} x = \dfrac{1}{2}x + \dfrac{1}{2}y + 1 \\ y = \dfrac{1}{2}x + \dfrac{1}{2}y - 1 \end{cases} \Leftrightarrow \begin{cases} x - y = 2 \\ -x + y = -2 \end{cases} \Leftrightarrow y = x - 2$.
    L'ensemble des points invariants est la **droite d'équation $y = x - 2$**.
 2. $\varphi(x ; y) = \left(\dfrac{1}{2}x + \dfrac{1}{2}y \,;\; \dfrac{1}{2}x + \dfrac{1}{2}y\right)$.
    Pour $\vec{v}(1 ; -1)$ : $\varphi(\vec{v}) = (0 ; 0) = \vec{0}$ (projection orthogonale sur la droite $y = x - 2$).

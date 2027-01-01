@@ -90,7 +90,7 @@ Une caisse de masse $m = 50\,\text{kg}$ est tirée vers le **haut** d'un plan in
 ### Mini-Quiz interactif (8 questions QCM)
 
 **Question 1 :** La 2e loi de Newton s'écrit en référentiel galiléen :  
-A. $\sum \vec{F} = m\,\vec{v}$ · B. $\sum \vec{F}_{\text{ext}} = m\,\vec{a}_G$ · C. $\sum \vec{F} = m/\vec{a}$ · D. $\sum \vec{F} = \vec{0}$  
+A. $\sum \vec{F} = m\,\vec{v}$ · B. $\sum \vec{F}_{\text{ext}} = m\,\vec{a}_G$ · C. $\sum \vec{F} = \dfrac{m}{\vec}{a}$ · D. $\sum \vec{F} = \vec{0}$  
 *Réponse :* **B** — Théorème du centre d'inertie.
 
 **Question 2 :** Lorsqu'un solide glisse à vitesse constante, la somme des forces vaut :  

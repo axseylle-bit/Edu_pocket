@@ -96,7 +96,7 @@ A. Nul · B. Centripète ($\perp \vec{v}$) · C. Tangent à la trajectoire · D.
 *Réponse :* **B** — $\vec{a} = (v^{2}/R)\,\vec{u}_n$.
 
 **Question 2 :** L'expression de l'accélération normale $a_n$ est :  
-A. $dv/dt$ · B. $v^{2}/R$ · C. $R/v$ · D. $v\cdot R$  
+A. $\dfrac{dv}{dt}$ · B. $v^{2}/R$ · C. $\dfrac{R}{v}$ · D. $v\cdot R$  
 *Réponse :* **B** — Ou $R\omega^{2}$.
 
 **Question 3 :** Un mouvement est **décéléré** si :  
@@ -108,17 +108,17 @@ A. $\text{m/s}$ · B. $\text{m/s}^{2}$ · C. $\text{rad/s}$ · D. $\text{N}$
 *Réponse :* **B** — Mètre par seconde au carré.
 
 **Question 5 :** Que vaut la période $T$ d'un MCU de vitesse angulaire $\omega$ ?  
-A. $2\pi\omega$ · B. $2\pi / \omega$ · C. $\omega / 2\pi$ · D. $1/\omega$  
+A. $2\pi\omega$ · B. $2\\dfrac{pi}{\omega}$ · C. $\dfrac{\omega}{2}\pi$ · D. $\dfrac{1}{\omega}$  
 *Réponse :* **B** — En secondes ($\text{s}$).
 
 **Question 6 :** Si $v$ reste constante dans un MCU, l'accélération tangentielle $a_t$ vaut :  
-A. $R\omega^{2}$ · B. $0$ · C. $v/R$ · D. $g$  
-*Réponse :* **B** — $a_t = dv/dt = 0$.
+A. $R\omega^{2}$ · B. $0$ · C. $\dfrac{v}{R}$ · D. $g$  
+*Réponse :* **B** — $a_t = \dfrac{dv}{dt} = 0$.
 
 **Question 7 :** Si la vitesse angulaire $\omega$ d'une centrifugeuse double, l'accélération centripète $a_n$ :  
 A. Double · B. Quadruple · C. Reste constante · D. Est divisée par $2$  
 *Réponse :* **B** — Car $a_n = R\omega^{2}$.
 
 **Question 8 :** La fréquence $f$ est reliée à la période $T$ par :  
-A. $f = 2\pi T$ · B. $f = 1/T$ · C. $f = T^{2}$ · D. $f = T/2$  
+A. $f = 2\pi T$ · B. $f = \dfrac{1}{T}$ · C. $f = T^{2}$ · D. $f = \dfrac{T}{2}$  
 *Réponse :* **B** — En hertz ($\text{Hz}$).

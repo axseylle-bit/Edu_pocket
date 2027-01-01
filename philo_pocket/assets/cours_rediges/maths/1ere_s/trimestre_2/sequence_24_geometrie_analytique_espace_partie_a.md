@@ -90,7 +90,7 @@ A. Parallèles
 B. Perpendiculaires  
 C. Sécants non perpendiculaires  
 D. Confondus  
-*Réponse correcte :* A — $\vec{u} \cdot \vec{n} = 1(2) + 2(1) + (-1)(4) = 0$, donc $(d) \parallel (P)$.
+*Réponse correcte :* A — $\vec{u} \cdot \vec{n} = 1(2) + 2(1) + (-1)(4) = 0$, donc $(d) // (P)$.
 
 **Question 6 :** L'équation cartésienne du plan $(Oxy)$ est :  
 A. $x = 0$  

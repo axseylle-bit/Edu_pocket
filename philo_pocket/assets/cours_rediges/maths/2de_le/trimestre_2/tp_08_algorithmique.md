@@ -25,7 +25,7 @@ Début
     C ← 100000
     n ← 0
     TantQue C ≤ 150000 Faire
-        C ← C * 1.05
+        C ← C * 1,05
         n ← n + 1
     FinTantQue
     Afficher(n)

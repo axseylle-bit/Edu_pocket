@@ -18,7 +18,7 @@
 | ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Montre un rail de Laplace et une bobine reliée à un galvanomètre.<br>• Pose la question : *« Comment produire du courant sans pile ? »* | • Relient mouvement et courant induit. | **Introduction : Électromagnétisme**<br>• Un champ $\vec{B}$ agit sur un courant ; un flux variable crée un courant. |
-| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Laplace) :** $\vec{F} = I\,\vec{\ell} \wedge \vec{B}$, règle de la main droite.<br>• **Activité 2 (Flux) :** $\Phi = N\,B\,S\cos\theta$.<br>• **Activité 3 (Faraday-Lenz) :** $e = -\dfrac{d\Phi}{dt}$, $i = \dfrac{e}{R}$. | • Déterminent direction et sens de $\vec{F}$.<br>• Calculent $e$ à partir de $\Delta\Phi/\Delta t$. | **Formules essentielles :**<br>• $F = I\,\ell\,B\sin\alpha$.<br>• $\Phi = B\,S\cos\theta$ ($\text{Wb}$).<br>• $e = -\dfrac{d\Phi}{dt}$. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Laplace) :** $\vec{F} = I\,\vec{\ell} \wedge \vec{B}$, règle de la main droite.<br>• **Activité 2 (Flux) :** $\Phi = N\,B\,S\cos\theta$.<br>• **Activité 3 (Faraday-Lenz) :** $e = -\dfrac{d\Phi}{dt}$, $i = \dfrac{e}{R}$. | • Déterminent direction et sens de $\vec{F}$.<br>• Calculent $e$ à partir de $\Delta\\dfrac{Phi}{\Delta} t$. | **Formules essentielles :**<br>• $F = I\,\ell\,B\sin\alpha$.<br>• $\Phi = B\,S\cos\theta$ ($\text{Wb}$).<br>• $e = -\dfrac{d\Phi}{dt}$. |
 | **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur le sens du courant induit (Lenz). | • Recopient le tableau Laplace/induction. | **Loi de Lenz :**<br>• Le courant induit s'oppose, par ses effets, à la variation de flux qui lui a donné naissance. |
 | **4. Évaluation formative** *(30 min)* | • Propose un rail de Laplace et un cadre tournant. | • Calculent $F$, $\Phi$, $e$. | Correction commentée au tableau. |
 
@@ -97,7 +97,7 @@ A. Tesla · B. Weber · C. Henry · D. Volt
 *Réponse :* **B** — $1\,\text{Wb} = 1\,\text{T}\cdot\text{m}^{2}$.
 
 **Question 2 :** Force de Laplace pour $\alpha = 90^\circ$ :  
-A. $0$ · B. $I\ell B$ · C. $I\ell/B$ · D. $\ell B$  
+A. $0$ · B. $I\ell B$ · C. $I\\dfrac{ell}{B}$ · D. $\ell B$  
 *Réponse :* **B** — Maximale.
 
 **Question 3 :** La loi de Faraday s'écrit :  
@@ -117,7 +117,7 @@ A. Le flux est constant · B. Le flux varie · C. $B = 0$ · D. $I = 0$
 *Réponse :* **B** — Condition nécessaire.
 
 **Question 7 :** Une bobine de $N$ spires multiplie le flux par :  
-A. $N$ · B. $N^{2}$ · C. $1/N$ · D. $0$  
+A. $N$ · B. $N^{2}$ · C. $\dfrac{1}{N}$ · D. $0$  
 *Réponse :* **A** — $\Phi = N B S\cos\theta$.
 
 **Question 8 :** Unité de la f.é.m. induite :  

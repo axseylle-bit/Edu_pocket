@@ -40,7 +40,7 @@ Calculer la longueur $L$ de l'arc de courbe $y = \dfrac{e^x + e^{-x}}{2}$ pour $
 $f'(x) = \dfrac{e^x - e^{-x}}{2}$, donc :
 $$1 + [f'(x)]^{2} = 1 + \dfrac{e^{2x} - 2 + e^{-2x}}{4} = \dfrac{e^{2x} + 2 + e^{-2x}}{4} = \left(\dfrac{e^x + e^{-x}}{2}\right)^{2}$$
 Comme $\dfrac{e^x + e^{-x}}{2} > 0$, $\sqrt{1 + [f'(x)]^{2}} = \dfrac{e^x + e^{-x}}{2}$, d'où :
-$$L = \int_{0}^{\ln 2} \dfrac{e^x + e^{-x}}{2}\,dx = \left[\dfrac{e^x - e^{-x}}{2}\right]_{0}^{\ln 2} = \dfrac{2 - \frac{1}{2}}{2} - 0 = \dfrac{3}{4}$$
+$$L = \int_{0}^{\ln 2} \dfrac{e^x + e^{-x}}{2}\,dx = \left[\dfrac{e^x - e^{-x}}{2}\right]_{0}^{\ln 2} = \dfrac{2 - \dfrac{1}{2}}{2} - 0 = \dfrac{3}{4}$$
 
 ---
 

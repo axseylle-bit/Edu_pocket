@@ -44,14 +44,14 @@ Résoudre dans $\mathbb{R}$ :
 1. $D_E = ]2 ; +\infty[$. $\ln(2x - 4) = \ln(1) \Leftrightarrow 2x - 4 = 1 \Leftrightarrow x = \dfrac{5}{2} \in D_E$. Donc $S = \left\{\dfrac{5}{2}\right\}$.
 2. $D_E = ]3 ; +\infty[$. $\ln(x(x - 3)) = \ln(4) \Leftrightarrow x^{2} - 3x - 4 = 0$.
    $\Delta = 9 + 16 = 25 \Rightarrow x_1 = -1$ (rejeté car $-1 \notin D_E$) et $x_2 = 4 \in D_E$. Donc $S = \{4\}$.
-3. $D_E = ]1/3 ; +\infty[$. $3x - 1 > x + 5 \Leftrightarrow 2x > 6 \Leftrightarrow x > 3$. Donc $S = ]3 ; +\infty[$.
+3. $D_E = ]\dfrac{1}{3} ; +\infty[$. $3x - 1 > x + 5 \Leftrightarrow 2x > 6 \Leftrightarrow x > 3$. Donc $S = ]3 ; +\infty[$.
 
 ### Exercice 2 : Changement de variable
 Résoudre dans $]0 ; +\infty[$ : $2(\ln x)^{2} - 5\,\ln x + 2 = 0$.
 
 **Corrigé :**
 On pose $X = \ln x$ : $2X^{2} - 5X + 2 = 0$, $\Delta = 25 - 16 = 9 \Rightarrow X_1 = \dfrac{1}{2}$ et $X_2 = 2$.
-- $\ln x = \dfrac{1}{2} \Leftrightarrow x = e^{\frac{1}{2}} = \sqrt{e}$ ;
+- $\ln x = \dfrac{1}{2} \Leftrightarrow x = e^{\dfrac{1}{2}} = \sqrt{e}$ ;
 - $\ln x = 2 \Leftrightarrow x = e^{2}$.
 Donc $S = \{\sqrt{e} ; e^{2}\}$.
 

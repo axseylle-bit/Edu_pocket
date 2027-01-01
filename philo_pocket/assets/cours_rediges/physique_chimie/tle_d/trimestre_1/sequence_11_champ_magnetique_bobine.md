@@ -98,7 +98,7 @@ A. Le volt · B. Le tesla ($\text{T}$) · C. L'ampère · D. Le henry
 *Réponse :* **B** — Mesurée au teslamètre.
 
 **Question 2 :** À l'intérieur d'un solénoïde long, le champ $\vec{B}$ vaut :  
-A. $\mu_0 I$ · B. $\mu_0 (N/\ell) I$ · C. $\mu_0 N \ell I$ · D. $N I / \ell$  
+A. $\mu_0 I$ · B. $\mu_0 (\dfrac{N}{\ell}) I$ · C. $\mu_0 N \ell I$ · D. $N \dfrac{I}{\ell}$  
 *Réponse :* **B** — Uniforme et parallèle à l'axe.
 
 **Question 3 :** Une aiguille aimantée s'oriente dans le sens de $\vec{B}$, c'est-à-dire :  
@@ -123,4 +123,4 @@ A. $B_1 + B_2$ · B. $\sqrt{B_1^{2} + B_2^{2}}$ · C. $B_1 - B_2$ · D. $B_1 \cd
 
 **Question 8 :** Si on double à la fois $N$ et $\ell$ d'un solénoïde (même $I$), le champ $B$ :  
 A. Double · B. Reste constant · C. Quadruple · D. Est divisé par $2$  
-*Réponse :* **B** — Car $n = N/\ell$ reste inchangé.
+*Réponse :* **B** — Car $n = \dfrac{N}{\ell}$ reste inchangé.

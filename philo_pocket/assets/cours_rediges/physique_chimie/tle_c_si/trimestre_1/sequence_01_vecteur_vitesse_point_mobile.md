@@ -122,7 +122,7 @@ A. $v_x$ · B. $v_y$ · C. $v$ · D. $x$
 
 **Question 5 :** Que vaut $72\,\text{km/h}$ exprimé en $\text{m/s}$ ?  
 A. $15\,\text{m/s}$ · B. $20\,\text{m/s}$ · C. $25\,\text{m/s}$ · D. $36\,\text{m/s}$  
-*Réponse :* **B** — $72 / 3{,}6 = 20$.
+*Réponse :* **B** — $\dfrac{72}{3}{,}6 = 20$.
 
 **Question 6 :** L'unité légale de la norme de la vitesse est :  
 A. $\text{km/h}$ · B. $\text{m/s}$ · C. $\text{m/s}^{2}$ · D. $\text{rad/s}$  

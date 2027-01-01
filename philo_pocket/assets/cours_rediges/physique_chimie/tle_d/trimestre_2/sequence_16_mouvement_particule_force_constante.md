@@ -114,7 +114,7 @@ A. Vers le haut · B. Vers le bas (vers la plaque $+$) · C. Tout droit · D. En
 *Réponse :* **B** — Charge négative attirée par $+$.
 
 **Question 7 :** L'équation de la flèche (depuis $y_0 = 0$) est :  
-A. $v_0^{2}\sin^{2}\alpha / (2g)$ · B. $v_0^{2}\sin(2\alpha) / g$ · C. $v_0\sin\alpha / g$ · D. $2g v_0$  
+A. $v_0^{2}\sin^{2}\alpha / (2g)$ · B. $v_0^{2}\sin(2\alpha) / g$ · C. $v_0\sin\\dfrac{alpha}{g}$ · D. $2g v_0$  
 *Réponse :* **A** — Hauteur maximale atteinte.
 
 **Question 8 :** La déviation $Y$ d'un faisceau d'électrons sur un écran est proportionnelle à la tension $U$ :  

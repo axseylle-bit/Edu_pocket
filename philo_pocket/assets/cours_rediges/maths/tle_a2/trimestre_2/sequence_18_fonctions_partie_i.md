@@ -66,5 +66,5 @@ D. Nul en $0$
 A. $e^{3x}$  
 B. $e^{2{,}5}$  
 C. $e^{7x}$  
-D. $e^{5x / 2}$  
+D. $e^{\dfrac{5x}{2}}$  
 *Réponse correcte :* A — *Explication :* $\dfrac{e^a}{e^b} = e^{a - b} = e^{5x - 2x} = e^{3x}$.

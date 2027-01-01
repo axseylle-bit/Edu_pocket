@@ -37,14 +37,14 @@ Soit $f$ l'application d'écriture complexe $z' = i\overline{z} + 1 - i$.
 
 ### Exercice 1 : Antidéplacement et similitude directe
 Identifier les transformations suivantes :
-1. $z' = e^{i\frac{\pi}{2}}\overline{z} + 2$
+1. $z' = e^{i\dfrac{\pi}{2}}\overline{z} + 2$
 2. $z' = (1 - i\sqrt{3})z + 2\sqrt{3}i$
 
 **Corrigé :**
 1. Ici $a = i$ ($|a| = 1$), écriture avec $\overline{z}$ : c'est un **antidéplacement**.
    Calculons $a\overline{b} + b = i(2) + 2 = 2 + 2i \neq 0$ : c'est donc une **symétrie glissée** de vecteur $\vec{u}$ d'affixe $\dfrac{2 + 2i}{2} = 1 + i$.
    L'axe $\Delta$ est dirigé par $\vec{u}(1 ; 1)$ et passe par le milieu de $(0 ; f(0))$ : $f(0) = 2$, milieu $(1 ; 0)$, donc $\Delta$ passe par $(1 ; 0)$ et a pour équation $y = x - 1$.
-2. $a = 1 - i\sqrt{3} = 2e^{-i\frac{\pi}{3}}$ : **similitude directe** de rapport $k = 2$ et d'angle $\theta = -\dfrac{\pi}{3}$.
+2. $a = 1 - i\sqrt{3} = 2e^{-i\dfrac{\pi}{3}}$ : **similitude directe** de rapport $k = 2$ et d'angle $\theta = -\dfrac{\pi}{3}$.
    Centre $\omega = \dfrac{2\sqrt{3}i}{1 - (1 - i\sqrt{3})} = \dfrac{2\sqrt{3}i}{i\sqrt{3}} = 2$, soit $\Omega(2 ; 0)$.
 
 ---

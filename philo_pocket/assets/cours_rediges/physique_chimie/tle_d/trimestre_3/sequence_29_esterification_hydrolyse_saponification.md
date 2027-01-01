@@ -104,7 +104,7 @@ A. Éthanol · B. Glycérol · C. Méthanol · D. Propan-2-ol
 
 **Question 4 :** Quel est le rendement équimolaire de l'estérification d'un alcool primaire ?  
 A. $33\,\%$ · B. $67\,\%$ · C. $100\,\%$ · D. $50\,\%$  
-*Réponse :* **B** — Environ $2/3$.
+*Réponse :* **B** — Environ $\dfrac{2}{3}$.
 
 **Question 5 :** L'ajout d'acide sulfurique dans une estérification :  
 A. Augmente le rendement · B. Accélère la réaction sans changer le rendement · C. Bloque la réaction · D. Donne un savon  

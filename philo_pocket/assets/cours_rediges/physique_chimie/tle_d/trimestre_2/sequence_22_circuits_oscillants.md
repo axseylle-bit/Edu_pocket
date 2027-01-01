@@ -96,7 +96,7 @@ A. $\ddot{u}_C - \dfrac{1}{LC}u_C = 0$ · B. $\ddot{u}_C + \dfrac{1}{LC}u_C = 0$
 *Réponse :* **B** — Oscillateur harmonique électrique.
 
 **Question 2 :** La période propre d'un circuit $(L, C)$ (formule de Thomson) vaut :  
-A. $2\pi\sqrt{L/C}$ · B. $2\pi\sqrt{L\,C}$ · C. $2\pi L C$ · D. $\sqrt{LC}$  
+A. $2\pi\sqrt{\dfrac{L}{C}}$ · B. $2\pi\sqrt{L\,C}$ · C. $2\pi L C$ · D. $\sqrt{LC}$  
 *Réponse :* **B** — En secondes ($\text{s}$).
 
 **Question 3 :** Si l'on multiplie $L$ par $4$, la période propre $T_0$ :  

@@ -36,7 +36,7 @@ On pose $e^{i\theta} = \cos\theta + i\sin\theta$ pour tout $\theta \in \mathbb{R
 
 ### B. Racines $n$-ièmes d'un nombre complexe
 Soit $Z = R\,e^{i\alpha}$ ($R > 0$) et $n \in \mathbb{N}^{*}$ ($n \ge 2$). L'équation $z^{n} = Z$ admet exactement **$n$ solutions distinctes** dans $\mathbb{C}$ :
-$$z_k = \sqrt[n]{R}\; e^{i\left(\frac{\alpha}{n} + \frac{2k\pi}{n}\right)} \qquad \text{pour } k \in \{0 ; 1 ; \dots ; n - 1\}$$
+$$z_k = \sqrt[n]{R}\; e^{i\left(\dfrac{\alpha}{n} + \dfrac{2k\pi}{n}\right)} \qquad \text{pour } k \in \{0 ; 1 ; \dots ; n - 1\}$$
 Les points images $M_0, M_1, \dots, M_{n-1}$ forment les sommets d'un **polygone régulier à $n$ côtés** inscrit dans le cercle de centre $O$ et de rayon $\sqrt[n]{R}$.
 
 ---
@@ -49,10 +49,10 @@ Les points images $M_0, M_1, \dots, M_{n-1}$ forment les sommets d'un **polygone
 
 **Corrigé :**
 1. $\cos^{3}(x) = \left(\dfrac{e^{ix} + e^{-ix}}{2}\right)^{3} = \dfrac{1}{8}\left(e^{3ix} + 3e^{ix} + 3e^{-ix} + e^{-3ix}\right) = \dfrac{1}{8}\left(2\cos(3x) + 6\cos(x)\right) = \dfrac{1}{4}\cos(3x) + \dfrac{3}{4}\cos(x)$.
-2. On écrit $8i = 8\,e^{i\frac{\pi}{2}}$. Les $3$ racines cubiques ($k = 0, 1, 2$) ont pour module $\sqrt[3]{8} = 2$ et pour arguments $\dfrac{\pi}{6} + \dfrac{2k\pi}{3}$ :
-   - $z_0 = 2e^{i\frac{\pi}{6}} = \sqrt{3} + i$ ;
-   - $z_1 = 2e^{i\frac{5\pi}{6}} = -\sqrt{3} + i$ ;
-   - $z_2 = 2e^{-i\frac{\pi}{2}} = -2i$.
+2. On écrit $8i = 8\,e^{i\dfrac{\pi}{2}}$. Les $3$ racines cubiques ($k = 0, 1, 2$) ont pour module $\sqrt[3]{8} = 2$ et pour arguments $\dfrac{\pi}{6} + \dfrac{2k\pi}{3}$ :
+   - $z_0 = 2e^{i\dfrac{\pi}{6}} = \sqrt{3} + i$ ;
+   - $z_1 = 2e^{i\dfrac{5\pi}{6}} = -\sqrt{3} + i$ ;
+   - $z_2 = 2e^{-i\dfrac{\pi}{2}} = -2i$.
 
 ---
 

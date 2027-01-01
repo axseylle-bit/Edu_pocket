@@ -111,7 +111,7 @@ A. $L C \omega_0 = 1$ · B. $L C \omega_0^{2} = 1$ · C. $L \omega_0^{2} = C$ ·
 *Réponse :* **B** — Formule de Thomson.
 
 **Question 3 :** À la résonance d'intensité, le déphasage $\varphi$ entre $u(t)$ et $i(t)$ vaut :  
-A. $+\pi/2$ · B. $-\pi/2$ · C. $0$ (en phase) · D. $\pi$  
+A. $+\dfrac{\pi}{2}$ · B. $-\dfrac{\pi}{2}$ · C. $0$ (en phase) · D. $\pi$  
 *Réponse :* **C** — $\cos\varphi = 1$.
 
 **Question 4 :** L'expression de la puissance électrique moyenne en régime sinusoïdal est :  
@@ -123,7 +123,7 @@ A. L'impédance · B. Le facteur de puissance · C. Le facteur de qualité · D.
 *Réponse :* **B** — Compris entre $0$ et $1$.
 
 **Question 6 :** Que vaut la tension $U_C$ aux bornes du condensateur à la résonance ?  
-A. $U/Q$ · B. $Q\,U$ · C. $0$ · D. $U$  
+A. $\dfrac{U}{Q}$ · B. $Q\,U$ · C. $0$ · D. $U$  
 *Réponse :* **B** — Peut dépasser $U$ (surtension).
 
 **Question 7 :** Si $L\omega > \dfrac{1}{C\omega}$, le circuit est :  

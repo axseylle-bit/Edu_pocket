@@ -18,7 +18,7 @@
 
 ## I. Activité préparatoire
 Soient $(d_1)$ et $(d_2)$ deux droites du plan, $s_1$ et $s_2$ les symétries orthogonales par rapport à $(d_1)$ et $(d_2)$.
-1. Que obtient-on si l'on applique successivement $s_1$ puis $s_2$ lorsque $(d_1) \parallel (d_2)$ ?
+1. Que obtient-on si l'on applique successivement $s_1$ puis $s_2$ lorsque $(d_1) // (d_2)$ ?
 2. Que obtient-on lorsque $(d_1)$ et $(d_2)$ sont sécantes en un point $O$ et forment un angle $\alpha$ ?
 
 ---
@@ -32,7 +32,7 @@ Une **isométrie** du plan est une transformation qui **conserve les distances**
 - **Antidéplacements (isométries indirectes) :** changent tout angle orienté en son opposé (ex. : symétrie axiale, symétrie glissée).
 
 ### 2. Composée de deux symétries axiales $s_{(d_2)} \circ s_{(d_1)}$
-- Si $(d_1) \parallel (d_2)$, $s_{(d_2)} \circ s_{(d_1)}$ est une **translation** de vecteur $2\overrightarrow{HH'}$ (où $H \in (d_1)$, $H' \in (d_2)$ et $(HH') \perp (d_1)$).
+- Si $(d_1) // (d_2)$, $s_{(d_2)} \circ s_{(d_1)}$ est une **translation** de vecteur $2\overrightarrow{HH'}$ (où $H \in (d_1)$, $H' \in (d_2)$ et $(HH') \perp (d_1)$).
 - Si $(d_1)$ et $(d_2)$ sont sécantes en $O$, $s_{(d_2)} \circ s_{(d_1)}$ est une **rotation** de centre $O$ et d'angle $2(\vec{u}_1, \vec{u}_2)$, où $\vec{u}_1$ et $\vec{u}_2$ dirigent $(d_1)$ et $(d_2)$.
 
 ### 3. Composée de translations et de rotations

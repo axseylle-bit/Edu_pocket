@@ -17,7 +17,7 @@
 ---
 
 ## I. Activité préparatoire
-Soit $f(x) = e^{\frac{1}{x}}$ sur $\mathbb{R}^{*}$.
+Soit $f(x) = e^{\dfrac{1}{x}}$ sur $\mathbb{R}^{*}$.
 1. Calculer $\lim\limits_{x \to 0^{-}} f(x)$, $\lim\limits_{x \to 0^{+}} f(x)$ et $\lim\limits_{x \to \pm\infty} f(x)$.
 2. Calculer $f'(x)$ et dresser le tableau de variation de $f$.
 

@@ -11,7 +11,7 @@
 ## I. FICHE PÉDAGOGIQUE OFFICIELLE (Format PPO / IPN Gabon — Lycée)
 
 **Objectifs spécifiques :**
-- Décrire la constitution et le fonctionnement d'une **pile électrochimique** (ex. pile Daniell : $\text{Zn} / \text{Zn}^{2+} \parallel \text{Cu}^{2+} / \text{Cu}$), sa polarité et le rôle du **pont salin**.
+- Décrire la constitution et le fonctionnement d'une **pile électrochimique** (ex. pile Daniell : $\text{Zn} / \text{Zn}^{2+} // \text{Cu}^{2+} / \text{Cu}$), sa polarité et le rôle du **pont salin**.
 - Définir le **potentiel standard d'oxydoréduction** $E^\circ(\text{Ox}/\text{Réd})$ par rapport à l'électrode standard à hydrogène (**ESH**, $E^\circ = 0{,}00\,\text{V}$).
 - Mesurer et calculer la force électromotrice (f.é.m.) standard d'une pile : **$E = E^\circ_{\text{cathode}(+)} - E^\circ_{\text{anode}(-)}$**.
 - Classer les couples métal/ion métallique sur l'échelle des potentiels $E^\circ$ pour comparer le pouvoir oxydant ou réducteur des espèces.
@@ -29,7 +29,7 @@
 
 ### 1. Constitution et fonctionnement d'une pile électrochimique
 Dans la **pile Daniell**, écrite symboliquement :
-$$(-) \quad \text{Zn} \mid \text{Zn}^{2+} \;\parallel\; \text{Cu}^{2+} \mid \text{Cu} \quad (+)$$
+$$(-) \quad \text{Zn} \mid \text{Zn}^{2+} \;//\; \text{Cu}^{2+} \mid \text{Cu} \quad (+)$$
 - **Anode (borne $-$)** : lieu de l'**oxydation** (le métal le plus réducteur cède des électrons) : $\text{Zn} \rightarrow \text{Zn}^{2+} + 2\,e^{-}$.
 - **Cathode (borne $+$)** : lieu de la **réduction** (les ions captent les électrons) : $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$.
 - **Pont salin** (ex. gel de $\text{KCl}$ ou $\text{NH}_4\text{NO}_3$) : il ferme le circuit électrique et maintient l'**électroneutralité** des deux solutions par migration des ions.
@@ -85,12 +85,12 @@ Une pile met en jeu les couples $\text{Ag}^{+}/\text{Ag}$ ($E^\circ = +0{,}80\,\
 3. Anode : $\text{Fe} \rightarrow \text{Fe}^{2+} + 2\,e^{-}$ · Cathode : $\text{Cu}^{2+} + 2\,e^{-} \rightarrow \text{Cu}$ · Bilan : $\text{Fe} + \text{Cu}^{2+} \rightarrow \text{Fe}^{2+} + \text{Cu}$.
 
 #### Niveau 2
-1. $(-) \; \text{Ni} \mid \text{Ni}^{2+} \;\parallel\; \text{H}_3\text{O}^{+} \mid \text{H}_2 \, (\text{Pt}) \; (+)$.
+1. $(-) \; \text{Ni} \mid \text{Ni}^{2+} \;//\; \text{H}_3\text{O}^{+} \mid \text{H}_2 \, (\text{Pt}) \; (+)$.
 2. $E = E^\circ_+ - E^\circ_- = 0{,}00 - E^\circ(\text{Ni}^{2+}/\text{Ni}) = 0{,}25\,\text{V} \Rightarrow E^\circ(\text{Ni}^{2+}/\text{Ni}) = \mathbf{-0{,}25\,\text{V}}$.
 3. Comme $-0{,}44 < -0{,}25 < +0{,}34$, le nickel est **moins réducteur que le fer** mais **plus réducteur que le cuivre**.
 
 #### Niveau 3
-1. $(-) \; \text{Fe} \mid \text{Fe}^{2+} \;\parallel\; \text{Ag}^{+} \mid \text{Ag} \; (+)$ · $E = 0{,}80 - (-0{,}44) = \mathbf{1{,}24\,\text{V}}$.
+1. $(-) \; \text{Fe} \mid \text{Fe}^{2+} \;//\; \text{Ag}^{+} \mid \text{Ag} \; (+)$ · $E = 0{,}80 - (-0{,}44) = \mathbf{1{,}24\,\text{V}}$.
 2. **Électrons** : de $\text{Fe}$ ($-$) vers $\text{Ag}$ ($+$) ; **courant $I$** : de $\text{Ag}$ ($+$) vers $\text{Fe}$ ($-$).
 3. La masse de l'électrode de **$\text{Fe}$ diminue** (dissolution en $\text{Fe}^{2+}$) ; la masse de l'électrode d'**$\text{Ag}$ augmente** (dépôt d'argent).
 

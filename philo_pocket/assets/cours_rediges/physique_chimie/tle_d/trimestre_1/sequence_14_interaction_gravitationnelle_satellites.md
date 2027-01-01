@@ -87,7 +87,7 @@ Données : $G = 6{,}67 \times 10^{-11}\,\text{SI}$ ; $M_T = 5{,}97 \times 10^{24
 | **Q1** | Référentiel **géocentrique** ; orbite **équatoriale**, rotation **Ouest $\to$ Est**, période $T \approx 86\,164\,\text{s}$ | **4 pts** |
 | **Q2** | $a_t = 0 \Rightarrow v = \text{cte}$ ; $a_n = \dfrac{v^{2}}{r} = \dfrac{G M_T}{r^{2}} \Rightarrow v = \mathbf{\sqrt{\dfrac{G M_T}{r}}}$ | **4 pts** |
 | **Q3** | $T = \dfrac{2\pi r}{v} \Rightarrow \mathbf{\dfrac{T^{2}}{r^{3}} = \dfrac{4\pi^{2}}{G\,M_T}}$ | **4 pts** |
-| **Q4** | $r = \left(\dfrac{G M_T T^{2}}{4\pi^{2}}\right)^{1/3} \approx \mathbf{4{,}22 \times 10^{7}\,\text{m}}$ ; $h = r - R_T \approx \mathbf{35\,800\,\text{km}}$ | **4 pts** |
+| **Q4** | $r = \left(\dfrac{G M_T T^{2}}{4\pi^{2}}\right)^{\dfrac{1}{3}} \approx \mathbf{4{,}22 \times 10^{7}\,\text{m}}$ ; $h = r - R_T \approx \mathbf{35\,800\,\text{km}}$ | **4 pts** |
 | **Q5** | $v = \dfrac{2\pi r}{T} \approx \mathbf{3{,}08\,\text{km/s}}$ ; $g(h) = \dfrac{G M_T}{r^{2}} \approx \mathbf{0{,}22\,\text{m/s}^{2}}$ | **4 pts** |
 | **TOTAL** | **Note sur 20 (mécanique céleste, Kepler et satellites)** | **20 pts** |
 
@@ -104,7 +104,7 @@ A. Oui · B. Non, elle est indépendante de $m_s$ · C. Proportionnelle à $m_s$
 *Réponse :* **B** — $v = \sqrt{G M_T / r}$.
 
 **Question 3 :** Que stipule la 3e loi de Kepler ?  
-A. $T/r = \text{cte}$ · B. $T^{2}/r^{3} = \text{cte}$ · C. $T^{3}/r^{2} = \text{cte}$ · D. $T \cdot r^{2} = \text{cte}$  
+A. $\dfrac{T}{r} = \text{cte}$ · B. $T^{2}/r^{3} = \text{cte}$ · C. $T^{3}/r^{2} = \text{cte}$ · D. $T \cdot r^{2} = \text{cte}$  
 *Réponse :* **B** — Constante égale à $4\pi^{2}/(GM_T)$.
 
 **Question 4 :** Quel est le référentiel d'étude d'un satellite de la Terre ?  
@@ -121,7 +121,7 @@ A. $1\,\text{h}$ · B. $\approx 24\,\text{h}$ ($23\,\text{h}\,56\,\text{min}$) �
 
 **Question 7 :** Lorsqu'un satellite s'éloigne de la Terre ($r$ augmente), sa vitesse orbitale $v$ :  
 A. Augmente · B. Diminue · C. Reste constante · D. Double  
-*Réponse :* **B** — Car $v \propto 1/\sqrt{r}$.
+*Réponse :* **B** — Car $v \propto \dfrac{1}{\sqrt}{r}$.
 
 **Question 8 :** La force gravitationnelle exercée sur un satellite en orbite circulaire est :  
 A. Centrifuge · B. Centripète · C. Tangente · D. Nulle  

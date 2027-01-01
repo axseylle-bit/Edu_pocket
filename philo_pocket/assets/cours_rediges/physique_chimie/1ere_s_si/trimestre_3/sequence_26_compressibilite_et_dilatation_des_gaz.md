@@ -12,13 +12,13 @@
 
 **Objectifs spécifiques :**
 - Utiliser l'**échelle de température absolue (kelvin)** : **$T(\text{K}) = \theta(^\circ\text{C}) + 273{,}15$**.
-- Énoncer et appliquer les lois de **Boyle-Mariotte** ($P\,V = \text{cte}$ à $T$ cte), de **Charles** ($P/T = \text{cte}$ à $V$ cte) et de **Gay-Lussac** ($V/T = \text{cte}$ à $P$ cte).
+- Énoncer et appliquer les lois de **Boyle-Mariotte** ($P\,V = \text{cte}$ à $T$ cte), de **Charles** ($\dfrac{P}{T} = \text{cte}$ à $V$ cte) et de **Gay-Lussac** ($\dfrac{V}{T} = \text{cte}$ à $P$ cte).
 - Exploiter l'**équation d'état des gaz parfaits** : **$P\,V = n\,R\,T$** (unités SI strictes : $\text{Pa}$, $\text{m}^{3}$, $\text{mol}$, $\text{K}$).
 
 | ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Pousse le piston d'une seringue bouchée (le volume diminue, la pression augmente).<br>• Pose la question : *« Pourquoi un pneu de voiture a-t-il une pression légèrement plus élevée après un long trajet au soleil ? »* | • Relient la pression $P$, le volume $V$ et la température absolue $T$. | **Introduction : Variables d'état**<br>• L'état d'un gaz est défini par $P$ ($\text{Pa}$), $V$ ($\text{m}^{3}$), $T$ ($\text{K}$) et $n$ ($\text{mol}$). |
-| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Boyle-Mariotte) :** Trace $P$ en fonction de $1/V$ (droite passant par l'origine) $\Rightarrow P_1 V_1 = P_2 V_2$.<br>• **Activité 2 (Charles & Gay-Lussac) :** Introduit le zéro absolu ($-273{,}15\,^\circ\text{C} = 0\,\text{K}$).<br>• **Activité 3 (Gaz parfait) :** Établit **$P\,V = n\,R\,T$** ($R = 8{,}314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$). | • Convertissent **systématiquement** les unités ($\text{bar} \rightarrow \text{Pa}$, $\text{L} \rightarrow \text{m}^{3}$, $^\circ\text{C} \rightarrow \text{K}$).<br>• Calculent $P$, $V$, $n$ ou $T$ entre deux états. | **Lois des gaz :**<br>• **Boyle-Mariotte ($T$ cte) :** $P_1 V_1 = P_2 V_2$.<br>• **Charles ($V$ cte) :** $\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}$.<br>• **Gay-Lussac ($P$ cte) :** $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$.<br>• **Gaz parfait :** $P\,V = n\,R\,T$. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Boyle-Mariotte) :** Trace $P$ en fonction de $\dfrac{1}{V}$ (droite passant par l'origine) $\Rightarrow P_1 V_1 = P_2 V_2$.<br>• **Activité 2 (Charles & Gay-Lussac) :** Introduit le zéro absolu ($-273{,}15\,^\circ\text{C} = 0\,\text{K}$).<br>• **Activité 3 (Gaz parfait) :** Établit **$P\,V = n\,R\,T$** ($R = 8{,}314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$). | • Convertissent **systématiquement** les unités ($\text{bar} \rightarrow \text{Pa}$, $\text{L} \rightarrow \text{m}^{3}$, $^\circ\text{C} \rightarrow \text{K}$).<br>• Calculent $P$, $V$, $n$ ou $T$ entre deux états. | **Lois des gaz :**<br>• **Boyle-Mariotte ($T$ cte) :** $P_1 V_1 = P_2 V_2$.<br>• **Charles ($V$ cte) :** $\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}$.<br>• **Gay-Lussac ($P$ cte) :** $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$.<br>• **Gaz parfait :** $P\,V = n\,R\,T$. |
 | **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur le tableau des conversions SI indispensables avant tout calcul numérique. | • Recopient le tableau des conversions ($1\,\text{bar} = 10^{5}\,\text{Pa}$, $1\,\text{L} = 10^{-3}\,\text{m}^{3}$). | **Piège à éviter :**<br>• Ne **jamais** utiliser $\theta$ en $^\circ\text{C}$ dans les lois des gaz ! Toujours convertir en **kelvins ($\text{K}$)**. |
 | **4. Évaluation formative** *(30 min)* | • Propose le calcul du volume molaire dans les CNTP puis de la pression d'une bouteille de butane chauffée. | • Appliquent $P\,V = n\,R\,T$ et la loi de Charles. | Correction commentée au tableau. |
 
@@ -101,11 +101,11 @@ A. $T = \theta - 273$ · B. $T = \theta + 273$ · C. $T = 273 - \theta$ · D. $T
 *Réponse :* **B** — $0\,\text{K} = -273{,}15\,^\circ\text{C}$.
 
 **Question 2 :** À température constante, la loi de Boyle-Mariotte s'écrit :  
-A. $P/V = \text{cte}$ · B. $P\,V = \text{cte}$ · C. $P + V = \text{cte}$ · D. $P - V = \text{cte}$  
+A. $\dfrac{P}{V} = \text{cte}$ · B. $P\,V = \text{cte}$ · C. $P + V = \text{cte}$ · D. $P - V = \text{cte}$  
 *Réponse :* **B** — $P$ et $V$ sont inversement proportionnels.
 
 **Question 3 :** À volume constant, la loi de Charles indique que :  
-A. $P\,T = \text{cte}$ · B. $P/T = \text{cte}$ · C. $P = T$ · D. $P$ ne change pas  
+A. $P\,T = \text{cte}$ · B. $\dfrac{P}{T} = \text{cte}$ · C. $P = T$ · D. $P$ ne change pas  
 *Réponse :* **B** — Quand $T$ augmente, $P$ augmente.
 
 **Question 4 :** Dans l'équation $P\,V = n\,R\,T$, quelle est l'unité SI du volume $V$ ?  
@@ -126,4 +126,4 @@ A. $12\,\text{L/mol}$ · B. $22{,}4\,\text{L/mol}$ · C. $24\,\text{L/mol}$ · D
 
 **Question 8 :** À pression constante, si la température absolue $T$ d'un gaz double, son volume $V$ :  
 A. Est divisé par $2$ · B. Double · C. Quadruple · D. Reste constant  
-*Réponse :* **B** — Loi de Gay-Lussac ($V/T = \text{cte}$).
+*Réponse :* **B** — Loi de Gay-Lussac ($\dfrac{V}{T} = \text{cte}$).

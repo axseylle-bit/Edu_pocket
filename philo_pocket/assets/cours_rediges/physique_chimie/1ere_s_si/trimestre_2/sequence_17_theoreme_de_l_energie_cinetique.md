@@ -123,7 +123,7 @@ A. Diminue · B. Augmente · C. Reste constante · D. S'annule
 *Réponse :* **B** — Car $\Delta E_c > 0$.
 
 **Question 6 :** Sur un plan incliné d'angle $\alpha$, la hauteur $h$ correspondant à un déplacement $d$ vaut :  
-A. $d\cos\alpha$ · B. $d\sin\alpha$ · C. $d\tan\alpha$ · D. $d/\sin\alpha$  
+A. $d\cos\alpha$ · B. $d\sin\alpha$ · C. $d\tan\alpha$ · D. $\dfrac{d}{\sin}\alpha$  
 *Réponse :* **B** — Côté opposé à l'angle $\alpha$.
 
 **Question 7 :** Pour un pendule de longueur $L$ écarté d'un angle $\theta$, la hauteur $h$ par rapport au point le plus bas vaut :  

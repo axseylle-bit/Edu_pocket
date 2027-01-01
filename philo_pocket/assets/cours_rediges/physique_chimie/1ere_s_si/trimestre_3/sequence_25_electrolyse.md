@@ -112,7 +112,7 @@ A. Une oxydation · B. Une réduction · C. Une combustion · D. Une neutralisat
 *Réponse :* **B** — Cathode = réduction.
 
 **Question 4 :** La quantité d'électricité $Q$ traversée pendant $\Delta t$ par un courant constant $I$ vaut :  
-A. $I/\Delta t$ · B. $I \times \Delta t$ · C. $I^{2}\Delta t$ · D. $\Delta t / I$  
+A. $\dfrac{I}{\Delta} t$ · B. $I \times \Delta t$ · C. $I^{2}\Delta t$ · D. $\Delta \dfrac{t}{I}$  
 *Réponse :* **B** — En coulombs ($\text{C}$).
 
 **Question 5 :** Lors de l'électrolyse de l'eau, le volume de $\text{H}_2$ recueilli est égal à :  

@@ -57,4 +57,4 @@ A. $0{,}5$
 B. $5$  
 C. $\sqrt{10}$  
 D. $0{,}1$  
-*Réponse correcte :* A — *Explication :* $\log(10^{1/2}) = \dfrac{1}{2} = 0{,}5$.
+*Réponse correcte :* A — *Explication :* $\log(10^{\dfrac{1}{2}}) = \dfrac{1}{2} = 0{,}5$.

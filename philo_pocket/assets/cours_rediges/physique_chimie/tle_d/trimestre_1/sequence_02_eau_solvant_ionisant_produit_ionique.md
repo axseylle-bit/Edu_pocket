@@ -126,5 +126,5 @@ A. Apolaire · B. Polaire · C. Linéaire · D. Métallique
 *Réponse :* **B** — Elle solvate efficacement les cations et anions.
 
 **Question 8 :** L'équation d'autoprotolyse de l'eau s'écrit :  
-A. $\text{H}_2\text{O} \to \text{H}_2 + \frac{1}{2}\text{O}_2$ · B. $2\,\text{H}_2\text{O} \rightleftharpoons \text{H}_3\text{O}^{+} + \text{HO}^{-}$ · C. $\text{H}_2\text{O} \rightleftharpoons \text{H}^{+} + \text{O}^{2-}$ · D. $\text{H}_2\text{O} \to 2\,\text{H} + \text{O}$  
+A. $\text{H}_2\text{O} \to \text{H}_2 + \dfrac{1}{2}\text{O}_2$ · B. $2\,\text{H}_2\text{O} \rightleftharpoons \text{H}_3\text{O}^{+} + \text{HO}^{-}$ · C. $\text{H}_2\text{O} \rightleftharpoons \text{H}^{+} + \text{O}^{2-}$ · D. $\text{H}_2\text{O} \to 2\,\text{H} + \text{O}$  
 *Réponse :* **B** — Transfert d'un proton entre deux molécules d'eau.

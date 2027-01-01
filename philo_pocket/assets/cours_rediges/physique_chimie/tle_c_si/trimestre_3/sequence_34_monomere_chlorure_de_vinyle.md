@@ -114,7 +114,7 @@ A. Hydrogénation · B. Craquage thermique ($500\,^\circ\text{C}$) · C. Estéri
 
 **Question 5 :** À quoi sert l'**oxychloration** dans le procédé moderne de fabrication du chlorure de vinyle ?  
 A. À brûler le PVC · B. À recycler le sous-produit $\text{HCl}$ · C. À refroidir le réacteur · D. À produire de l'éthyne  
-*Réponse :* **B** — $\text{C}_2\text{H}_4 + 2\,\text{HCl} + \frac{1}{2}\text{O}_2 \rightarrow \text{C}_2\text{H}_4\text{Cl}_2 + \text{H}_2\text{O}$.
+*Réponse :* **B** — $\text{C}_2\text{H}_4 + 2\,\text{HCl} + \dfrac{1}{2}\text{O}_2 \rightarrow \text{C}_2\text{H}_4\text{Cl}_2 + \text{H}_2\text{O}$.
 
 **Question 6 :** À l'état pur et à température ambiante, le chlorure de vinyle est :  
 A. Un solide blanc · B. Un gaz · C. Un métal · D. Une huile  

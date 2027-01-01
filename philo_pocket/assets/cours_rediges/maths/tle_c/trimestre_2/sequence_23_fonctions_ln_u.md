@@ -57,4 +57,4 @@ A. $\dfrac{1}{\sqrt{x^{2} + 1}}$
 B. $\dfrac{1}{x + \sqrt{x^{2} + 1}}$  
 C. $\dfrac{2x}{\sqrt{x^{2} + 1}}$  
 D. $\dfrac{x}{\sqrt{x^{2} + 1}}$  
-*Réponse correcte :* A — *Explication :* $\dfrac{1 + \frac{x}{\sqrt{x^{2}+1}}}{x + \sqrt{x^{2}+1}} = \dfrac{1}{\sqrt{x^{2} + 1}}$.
+*Réponse correcte :* A — *Explication :* $\dfrac{1 + \dfrac{x}{\sqrt{x^{2}+1}}}{x + \sqrt{x^{2}+1}} = \dfrac{1}{\sqrt{x^{2} + 1}}$.

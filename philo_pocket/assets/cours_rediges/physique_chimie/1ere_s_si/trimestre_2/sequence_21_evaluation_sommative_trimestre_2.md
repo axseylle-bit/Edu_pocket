@@ -102,11 +102,11 @@ Une poulie homogène (disque plein de masse $M = 2{,}0\,\text{kg}$, rayon $R = 0
 ### Mini-Quiz interactif (8 questions QCM)
 
 **Question 1 :** L'expression de la puissance dissipée par effet Joule dans un conducteur ohmique est :  
-A. $R\,I$ · B. $R\,I^{2}$ · C. $U/R$ · D. $R^{2} I$  
+A. $R\,I$ · B. $R\,I^{2}$ · C. $\dfrac{U}{R}$ · D. $R^{2} I$  
 *Réponse :* **B** — Loi de Joule.
 
 **Question 2 :** La loi de Pouillet permet de calculer l'intensité $I$ dans un circuit série :  
-A. $I = (\sum E - \sum E') / \sum R_{\text{tot}}$ · B. $I = \sum E \cdot \sum R$ · C. $I = \sum R / \sum E$ · D. $I = E' - E$  
+A. $I = (\sum E - \sum E') / \sum R_{\text{tot}}$ · B. $I = \sum E \cdot \sum R$ · C. $I = \sum \dfrac{R}{\sum} E$ · D. $I = E' - E$  
 *Réponse :* **A** — Si $\sum E > \sum E'$.
 
 **Question 3 :** L'unité du moment d'inertie $J_\Delta$ est :  

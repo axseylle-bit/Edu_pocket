@@ -20,7 +20,7 @@
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Rappelle la loi de Faraday $e = -\dfrac{d\Phi}{dt}$.<br>• Pose la question : *« Pourquoi l'ouverture d'un circuit contenant une grosse bobine produit-elle une étincelle à l'interrupteur ? »* | • Comprennent qu'une variation brutale de $i$ ($\dfrac{di}{dt}$ grand) engendre une forte tension auto-induite $e = -L\dfrac{di}{dt}$. | **Introduction : Auto-induction**<br>• Une bobine s'oppose à toute **variation rapide** du courant $i$ qui la traverse (continuité de $i$). |
 | **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Bobine réelle) :** $\Phi_p = L\,i \Rightarrow e = -L\dfrac{di}{dt}$ et $u_L = L\dfrac{di}{dt} + r\,i$, $E_L = \dfrac{1}{2}L i^{2}$.<br>• **Activité 2 (Circuit LC idéal) :** Loi des mailles $u_C + u_L = 0$ avec $i = C\dfrac{du_C}{dt}$ $\Rightarrow \ddot{u}_C + \omega_0^{2} u_C = 0$.<br>• **Activité 3 (Formule de Thomson) :** $T_0 = 2\pi\sqrt{LC}$ et échange d'énergie $E_e \leftrightarrow E_L$. | • Établissent l'équation différentielle en $u_C(t)$ ou $q(t)$.<br>• Calculent $T_0$, $f_0$, $U_{Cm}$ et $I_{\max}$. | **Formules essentielles :**<br>• $u_L = L\dfrac{di}{dt} + r\,i$ · $E_L = \dfrac{1}{2}\,L\,i^{2}$.<br>• **Circuit $(L, C)$ :** $\ddot{u}_C + \dfrac{1}{LC}\,u_C = 0$.<br>• **Thomson :** $T_0 = 2\pi\sqrt{L\,C}$.<br>• **Conservation ($R=0$) :** $\dfrac{1}{2}C u_C^{2} + \dfrac{1}{2}L i^{2} = \text{cte}$. |
-| **3. Synthèse & Trace écrite** *(25 min)* | • Fait le parallèle entre **oscillateur mécanique $(m, k)$** et **oscillateur électrique $(L, C)$** ($L \leftrightarrow m$, $1/C \leftrightarrow k$, $q \leftrightarrow x$, $i \leftrightarrow v$). | • Recopient le tableau d'analogie électro-mécanique et les régimes d'amortissement (pseudo-périodique, critique, apériodique). | **Amortissement ($R \neq 0$) :**<br>• L'énergie totale décroît par **effet Joule** ($\mathcal{P}_J = R_{\text{tot}} i^{2}$). |
+| **3. Synthèse & Trace écrite** *(25 min)* | • Fait le parallèle entre **oscillateur mécanique $(m, k)$** et **oscillateur électrique $(L, C)$** ($L \leftrightarrow m$, $\dfrac{1}{C} \leftrightarrow k$, $q \leftrightarrow x$, $i \leftrightarrow v$). | • Recopient le tableau d'analogie électro-mécanique et les régimes d'amortissement (pseudo-périodique, critique, apériodique). | **Amortissement ($R \neq 0$) :**<br>• L'énergie totale décroît par **effet Joule** ($\mathcal{P}_J = R_{\text{tot}} i^{2}$). |
 | **4. Évaluation formative** *(30 min)* | • Propose l'étude complète d'un condensateur chargé ($U_0$) déchargé dans une bobine pure $L$. | • Calculent $T_0$, $E_{\text{tot}}$ et $I_{\max}$. | Correction commentée au tableau. |
 
 ---
@@ -110,7 +110,7 @@ A. $\dfrac{1}{2} L i$ · B. $\dfrac{1}{2} L i^{2}$ · C. $L i^{2}$ · D. $\dfrac
 *Réponse :* **B** — En joules ($\text{J}$).
 
 **Question 4 :** La période propre d'un circuit oscillant idéal $(L, C)$ (formule de Thomson) vaut :  
-A. $2\pi\sqrt{L/C}$ · B. $2\pi\sqrt{L\,C}$ · C. $2\pi L C$ · D. $\dfrac{1}{2\pi\sqrt{LC}}$  
+A. $2\pi\sqrt{\dfrac{L}{C}}$ · B. $2\pi\sqrt{L\,C}$ · C. $2\pi L C$ · D. $\dfrac{1}{2\pi\sqrt{LC}}$  
 *Réponse :* **B** — Formule fondamentale.
 
 **Question 5 :** Si l'on multiplie par $4$ la capacité $C$ d'un circuit $(L, C)$, sa période propre $T_0$ :  

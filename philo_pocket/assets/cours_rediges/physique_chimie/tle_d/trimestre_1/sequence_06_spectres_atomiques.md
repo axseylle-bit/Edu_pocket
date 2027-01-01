@@ -91,7 +91,7 @@ Données : $h = 6{,}63 \times 10^{-34}\,\text{J}\cdot\text{s}$ ; $c = 3{,}00 \ti
 ### Mini-Quiz interactif (8 questions QCM)
 
 **Question 1 :** L'énergie d'un photon de longueur d'onde $\lambda$ vaut :  
-A. $h\lambda/c$ · B. $hc/\lambda$ · C. $c/(h\lambda)$ · D. $h c \lambda$  
+A. $h\\dfrac{lambda}{c}$ · B. $\dfrac{hc}{\lambda}$ · C. $c/(h\lambda)$ · D. $h c \lambda$  
 *Réponse :* **B** — Relation de Planck–Einstein.
 
 **Question 2 :** Quel est le niveau le plus stable d'un atome ?  

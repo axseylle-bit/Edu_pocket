@@ -58,9 +58,9 @@ D. `200`
 
 **Question 4 :** Pour appliquer une TVA de $18\,\%$ à un montant `HT`, on écrit :  
 A. `TTC ← HT + 18`  
-B. `TTC ← HT * 1.18`  
-C. `TTC ← HT * 0.18`  
-D. `TTC ← HT / 1.18`  
+B. `TTC ← HT * 1,18`  
+C. `TTC ← HT * 0,18`  
+D. `TTC ← HT / 1,18`  
 *Réponse correcte :* B — Coefficient multiplicateur $1 + 0{,}18 = 1{,}18$.
 
 **Question 5 :** Pour calculer la moyenne de $n$ prix stockés dans une boucle, on divise `Somme` par :  

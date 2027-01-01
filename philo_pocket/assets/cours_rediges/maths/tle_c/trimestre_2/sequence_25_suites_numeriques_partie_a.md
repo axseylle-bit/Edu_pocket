@@ -45,7 +45,7 @@ Soit $u_0 = 2$ et $u_{n+1} = \dfrac{2u_n}{u_n + 1}$ (on admet $u_n > 0$ pour tou
 1. $w_{n+1} = \dfrac{u_n + 1}{2u_n} = \dfrac{1}{2} + \dfrac{1}{2u_n} = \dfrac{1}{2}w_n + \dfrac{1}{2}$.
 2. Point fixe : $\ell = \dfrac{1}{2}\ell + \dfrac{1}{2} \Rightarrow \ell = 1$.
    Soit $z_n = w_n - 1$ : $z_{n+1} = \dfrac{1}{2}z_n$, avec $z_0 = \dfrac{1}{2} - 1 = -\dfrac{1}{2}$.
-   Donc $z_n = -\dfrac{1}{2^{n+1}}$, $w_n = 1 - \dfrac{1}{2^{n+1}}$, et $u_n = \dfrac{1}{1 - \frac{1}{2^{n+1}}} \xrightarrow[n \to +\infty]{} 1$.
+   Donc $z_n = -\dfrac{1}{2^{n+1}}$, $w_n = 1 - \dfrac{1}{2^{n+1}}$, et $u_n = \dfrac{1}{1 - \dfrac{1}{2^{n+1}}} \xrightarrow[n \to +\infty]{} 1$.
 
 ---
 

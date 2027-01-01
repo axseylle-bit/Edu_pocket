@@ -110,7 +110,7 @@ A. Un électron · B. Un noyau d'hélium ${}_{2}^{4}\text{He}$ · C. Un neutron 
 *Réponse :* **B** — Particule lourde peu pénétrante.
 
 **Question 3 :** Quelle est l'expression de la demi-vie $t_{1/2}$ en fonction de $\lambda$ ?  
-A. $1/\lambda$ · B. $\ln 2 / \lambda$ · C. $\lambda \ln 2$ · D. $2/\lambda$  
+A. $\dfrac{1}{\lambda}$ · B. $\ln \dfrac{2}{\lambda}$ · C. $\lambda \ln 2$ · D. $\dfrac{2}{\lambda}$  
 *Réponse :* **B** — Temps pour diviser $N$ par $2$.
 
 **Question 4 :** Quelle est l'unité légale de l'activité radioactive $A(t)$ ?  
@@ -122,8 +122,8 @@ A. La fission · B. La fusion · C. La combustion · D. L'électrolyse
 *Réponse :* **B** — Assemblage de noyaux légers.
 
 **Question 6 :** Après $3$ demi-vies, quelle fraction des noyaux radioactifs initiaux reste-t-il ?  
-A. $1/3$ · B. $1/6$ · C. $1/8$ · D. $1/4$  
-*Réponse :* **C** — $1/2^{3} = 1/8$.
+A. $\dfrac{1}{3}$ · B. $\dfrac{1}{6}$ · C. $\dfrac{1}{8}$ · D. $\dfrac{1}{4}$  
+*Réponse :* **C** — $\dfrac{1}{2}^{3} = \dfrac{1}{8}$.
 
 **Question 7 :** Le rayonnement **$\gamma$** est :  
 A. Un flux d'électrons · B. Une onde électromagnétique très énergétique · C. Un flux de protons · D. Un noyau d'hélium  

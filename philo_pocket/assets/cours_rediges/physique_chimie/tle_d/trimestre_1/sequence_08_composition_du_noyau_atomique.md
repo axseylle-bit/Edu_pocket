@@ -19,9 +19,9 @@
 | ÉTAPES & DURÉE | ACTIVITÉS DE L'ENSEIGNANT(E) | ACTIVITÉS DE L'APPRENANT(E) | TRACE ÉCRITE / SAVOIRS ESSENTIELS |
 | :--- | :--- | :--- | :--- |
 | **1. Rappel & Mise en situation** *(15 min)* | • Rappelle les isotopes utilisés en médecine/SVT (${}^{14}\text{C}$, ${}^{131}\text{I}$, ${}^{235}\text{U}$).<br>• Pose la question : *« Pourquoi la masse d'un noyau est-elle toujours plus petite que la somme des masses de ses protons et neutrons séparés ? »* | • Relient ce défaut de masse $\Delta m$ à l'**énergie de liaison $E_\ell = \Delta m\,c^{2}$**. | **Introduction : Noyau atomique**<br>• Constitué de **$Z$ protons** et **$N = A - Z$ neutrons** (appelés **nucléons**). |
-| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Isotopes) :** Même $Z$, $A$ différents (ex. ${}_{6}^{12}\text{C}$ et ${}_{6}^{14}\text{C}$).<br>• **Activité 2 ($\Delta m$ & $E_\ell$) :** Calcule $\Delta m$ en $\text{u}$ puis $E_\ell$ en $\text{MeV}$ et $\text{J}$.<br>• **Activité 3 (Courbe d'Aston) :** Noyaux stables autour de ${}^{56}\text{Fe}$ ($E_\ell/A \approx 8{,}8\,\text{MeV}$). | • Calculent $Z, N, A$, $\Delta m$, $E_\ell$ et $E_\ell / A$.<br>• Comparent la stabilité de deux noyaux. | **Formules essentielles :**<br>• $N = A - Z$.<br>• $\Delta m = Z m_p + (A-Z)m_n - m_{\text{noyau}} > 0$.<br>• $E_\ell = \Delta m\,c^{2} = \Delta m(\text{u}) \times 931{,}5\,\text{MeV}$.<br>• Stabilité croissante avec **$\dfrac{E_\ell}{A}$**. |
-| **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur la distinction entre **$\Delta m$** (défaut de masse) et **stabilité** (donnée par **$E_\ell/A$**, jamais par $E_\ell$ seul !). | • Recopient les conversions ($1\,\text{u}$, $1\,\text{MeV}$). | **Conversions :**<br>• $1\,\text{u}\cdot c^{2} = 931{,}5\,\text{MeV}$.<br>• $1\,\text{MeV} = 1{,}60 \times 10^{-13}\,\text{J}$. |
-| **4. Évaluation formative** *(30 min)* | • Propose l'étude comparée de ${}_{6}^{12}\text{C}$ et ${}_{6}^{14}\text{C}$. | • Calculent $\Delta m$ et $E_\ell/A$ des deux isotopes. | Correction commentée au tableau. |
+| **2. Activités d'apprentissage** *(50 min)* | • **Activité 1 (Isotopes) :** Même $Z$, $A$ différents (ex. ${}_{6}^{12}\text{C}$ et ${}_{6}^{14}\text{C}$).<br>• **Activité 2 ($\Delta m$ & $E_\ell$) :** Calcule $\Delta m$ en $\text{u}$ puis $E_\ell$ en $\text{MeV}$ et $\text{J}$.<br>• **Activité 3 (Courbe d'Aston) :** Noyaux stables autour de ${}^{56}\text{Fe}$ ($E_\\dfrac{ell}{A} \approx 8{,}8\,\text{MeV}$). | • Calculent $Z, N, A$, $\Delta m$, $E_\ell$ et $E_\\dfrac{ell}{A}$.<br>• Comparent la stabilité de deux noyaux. | **Formules essentielles :**<br>• $N = A - Z$.<br>• $\Delta m = Z m_p + (A-Z)m_n - m_{\text{noyau}} > 0$.<br>• $E_\ell = \Delta m\,c^{2} = \Delta m(\text{u}) \times 931{,}5\,\text{MeV}$.<br>• Stabilité croissante avec **$\dfrac{E_\ell}{A}$**. |
+| **3. Synthèse & Trace écrite** *(25 min)* | • Insiste sur la distinction entre **$\Delta m$** (défaut de masse) et **stabilité** (donnée par **$E_\\dfrac{ell}{A}$**, jamais par $E_\ell$ seul !). | • Recopient les conversions ($1\,\text{u}$, $1\,\text{MeV}$). | **Conversions :**<br>• $1\,\text{u}\cdot c^{2} = 931{,}5\,\text{MeV}$.<br>• $1\,\text{MeV} = 1{,}60 \times 10^{-13}\,\text{J}$. |
+| **4. Évaluation formative** *(30 min)* | • Propose l'étude comparée de ${}_{6}^{12}\text{C}$ et ${}_{6}^{14}\text{C}$. | • Calculent $\Delta m$ et $E_\\dfrac{ell}{A}$ des deux isotopes. | Correction commentée au tableau. |
 
 ---
 
@@ -99,11 +99,11 @@ A. Le même nombre de neutrons · B. Le même numéro atomique $Z$ · C. Le mêm
 *Réponse :* **B** — Même élément chimique.
 
 **Question 3 :** Comment calcule-t-on l'énergie de liaison $E_\ell$ ?  
-A. $\Delta m / c^{2}$ · B. $\Delta m \cdot c^{2}$ · C. $m \cdot c$ · D. $A \cdot c^{2}$  
+A. $\Delta \dfrac{m}{c}^{2}$ · B. $\Delta m \cdot c^{2}$ · C. $m \cdot c$ · D. $A \cdot c^{2}$  
 *Réponse :* **B** — Équivalence masse-énergie d'Einstein.
 
 **Question 4 :** Quel critère permet de comparer la stabilité de deux noyaux de $A$ différents ?  
-A. $\Delta m$ · B. $E_\ell / A$ · C. $Z$ · D. $N$  
+A. $\Delta m$ · B. $E_\\dfrac{ell}{A}$ · C. $Z$ · D. $N$  
 *Réponse :* **B** — Énergie de liaison par nucléon.
 
 **Question 5 :** Que vaut approximativement $1\,\text{u}\cdot c^{2}$ ?  
@@ -118,6 +118,6 @@ A. Nul · B. Positif ($\Delta m > 0$) · C. Négatif · D. Infini
 A. $2$ · B. $56$ (fer) · C. $235$ · D. $250$  
 *Réponse :* **B** — Environ $8{,}8\,\text{MeV/nucléon}$.
 
-**Question 8 :** La fusion de deux noyaux légers produit un noyau plus stable en libérant de l'énergie car $E_\ell/A$ :  
+**Question 8 :** La fusion de deux noyaux légers produit un noyau plus stable en libérant de l'énergie car $E_\\dfrac{ell}{A}$ :  
 A. Diminue · B. Augmente · C. S'annule · D. Reste constant  
 *Réponse :* **B** — Les produits sont plus fortement liés.

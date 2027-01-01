@@ -93,7 +93,7 @@ Données : $G = 6{,}67 \times 10^{-11}\,\text{SI}$ ; $M_T = 5{,}97 \times 10^{24
 | **Q1** | Référentiel **géocentrique** ; plan équatorial, même sens que la Terre, $T = T_{\text{sidérale}} \approx 86\,164\,\text{s}$ | **4 pts** |
 | **Q2** | $a_t = 0 \implies v = \text{cte}$ ; $a_n = \dfrac{v^{2}}{r} = \dfrac{G M_T}{r^{2}} \implies v = \mathbf{\sqrt{\dfrac{G M_T}{r}}}$ | **4 pts** |
 | **Q3** | $T = \dfrac{2\pi r}{v} \implies T^{2} = \dfrac{4\pi^{2} r^{2}}{G M_T / r} = \dfrac{4\pi^{2} r^{3}}{G M_T} \implies \mathbf{\dfrac{T^{2}}{r^{3}} = \dfrac{4\pi^{2}}{G M_T}}$ | **4 pts** |
-| **Q4** | $r = \left(\dfrac{G M_T T^{2}}{4\pi^{2}}\right)^{1/3} \approx \mathbf{4{,}22 \times 10^{7}\,\text{m}}$ ; $h = r - R_T \approx \mathbf{35\,800\,\text{km}}$ | **4 pts** |
+| **Q4** | $r = \left(\dfrac{G M_T T^{2}}{4\pi^{2}}\right)^{\dfrac{1}{3}} \approx \mathbf{4{,}22 \times 10^{7}\,\text{m}}$ ; $h = r - R_T \approx \mathbf{35\,800\,\text{km}}$ | **4 pts** |
 | **Q5** | $v = \dfrac{2\pi r}{T} \approx \mathbf{3{,}08 \times 10^{3}\,\text{m/s} \approx 3{,}08\,\text{km/s}}$ | **4 pts** |
 | **TOTAL** | **Note sur 20 (mécanique céleste, Kepler et satellite géostationnaire)** | **20 pts** |
 
@@ -110,7 +110,7 @@ A. Oui, proportionnelle à $m_s$ · B. Non, elle est indépendante de $m_s$ · C
 *Réponse :* **B** — $m_s$ se simplifie dans la 2e loi.
 
 **Question 3 :** Que stipule la **3e loi de Kepler** pour les satellites de la Terre ?  
-A. $T/r = \text{cte}$ · B. $T^{2}/r^{3} = \text{cte}$ · C. $T^{3}/r^{2} = \text{cte}$ · D. $T \cdot r = \text{cte}$  
+A. $\dfrac{T}{r} = \text{cte}$ · B. $T^{2}/r^{3} = \text{cte}$ · C. $T^{3}/r^{2} = \text{cte}$ · D. $T \cdot r = \text{cte}$  
 *Réponse :* **B** — Constante égale à $4\pi^{2}/(GM_T)$.
 
 **Question 4 :** Quel est le référentiel adapté pour étudier un satellite de la Terre ?  

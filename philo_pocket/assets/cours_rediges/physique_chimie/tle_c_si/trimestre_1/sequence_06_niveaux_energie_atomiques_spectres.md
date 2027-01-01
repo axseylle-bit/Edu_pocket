@@ -99,7 +99,7 @@ Données : $h = 6{,}63 \times 10^{-34}\,\text{J}\cdot\text{s}$ ; $c = 3{,}00 \ti
 ### Mini-Quiz interactif (8 questions QCM)
 
 **Question 1 :** L'énergie d'un photon de fréquence $\nu$ et longueur d'onde $\lambda$ s'écrit :  
-A. $h/\nu$ · B. $h\nu = hc/\lambda$ · C. $h\lambda/c$ · D. $hc\lambda$  
+A. $\dfrac{h}{\nu}$ · B. $h\nu = \dfrac{hc}{\lambda}$ · C. $h\\dfrac{lambda}{c}$ · D. $hc\lambda$  
 *Réponse :* **B** — Relation de Planck–Einstein.
 
 **Question 2 :** Quelle est l'énergie de l'état fondamental ($n = 1$) de l'atome d'hydrogène ?  
@@ -112,7 +112,7 @@ A. Rayons X · B. Lumière visible · C. Micro-ondes · D. Ondes radio
 
 **Question 4 :** L'énergie d'un atome d'hydrogène est dite :  
 A. Continue · B. Quantifiée (discrète) · C. Aléatoire · D. Toujours positive  
-*Réponse :* **B** — $E_n = -13{,}6/n^{2}\,\text{eV}$.
+*Réponse :* **B** — $E_n = -13{,}\dfrac{6}{n}^{2}\,\text{eV}$.
 
 **Question 5 :** Lors de l'**émission** d'un photon, l'atome passe :  
 A. D'un niveau inférieur à un niveau supérieur · B. D'un niveau supérieur à un niveau inférieur · C. À l'infini · D. Ne change pas  

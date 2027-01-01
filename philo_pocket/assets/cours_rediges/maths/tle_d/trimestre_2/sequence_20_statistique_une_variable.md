@@ -19,7 +19,7 @@
 ## I. Activité préparatoire
 On relève les durées d'appel (en minutes) de $20$ clients : $[0 ; 2[$ ($4$), $[2 ; 4[$ ($8$), $[4 ; 6[$ ($5$), $[6 ; 8[$ ($3$).
 1. Dresser le tableau des effectifs cumulés croissants (ECC) et décroissants (ECD).
-2. À l'intersection des deux polygones (ou à $N/2 = 10$), dans quelle classe se situe la médiane ?
+2. À l'intersection des deux polygones (ou à $\dfrac{N}{2} = 10$), dans quelle classe se situe la médiane ?
 
 ---
 

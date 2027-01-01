@@ -51,7 +51,7 @@ Soit $f(x) = (2x - 1)e^{-x}$ définie sur $\mathbb{R}$.
    Comme $e^{-x} > 0$, $f'(x)$ a le signe de $3 - 2x$ :
    - Sur $\left]-\infty ; \dfrac{3}{2}\right]$, $f'(x) \ge 0$ : $f$ est croissante.
    - Sur $\left[\dfrac{3}{2} ; +\infty\right[$, $f'(x) \le 0$ : $f$ est décroissante.
-   Maximum en $\dfrac{3}{2}$ : $f\left(\dfrac{3}{2}\right) = 2e^{-\frac{3}{2}}$.
+   Maximum en $\dfrac{3}{2}$ : $f\left(\dfrac{3}{2}\right) = 2e^{-\dfrac{3}{2}}$.
 
 ---
 

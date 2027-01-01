@@ -101,7 +101,7 @@ A. Le volt ($\text{V}$) · B. Le tesla ($\text{T}$) · C. L'ampère ($\text{A}$)
 *Réponse :* **B** — Mesurée au teslamètre.
 
 **Question 2 :** L'expression du champ magnétique à l'intérieur d'un solénoïde long est :  
-A. $\mu_0 I / \ell$ · B. $\mu_0 (N/\ell) I$ · C. $\mu_0 N \ell I$ · D. $N I / \mu_0$  
+A. $\mu_0 \dfrac{I}{\ell}$ · B. $\mu_0 (\dfrac{N}{\ell}) I$ · C. $\mu_0 N \ell I$ · D. $N I / \mu_0$  
 *Réponse :* **B** — Soit $\mu_0 n I$.
 
 **Question 3 :** À l'intérieur d'un solénoïde long, le champ magnétique $\vec{B}$ est :  

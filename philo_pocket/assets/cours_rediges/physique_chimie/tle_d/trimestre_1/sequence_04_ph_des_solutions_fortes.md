@@ -116,7 +116,7 @@ A. Limitée · B. Totale · C. Lente · D. Nulle
 *Réponse :* **B** — Dissociation à $100\,\%$.
 
 **Question 6 :** Que vaut $[\text{H}_3\text{O}^{+}]$ pour un diacide fort dilué $\text{H}_2\text{SO}_4$ de concentration $C$ ?  
-A. $C$ · B. $2C$ · C. $C/2$ · D. $C^{2}$  
+A. $C$ · B. $2C$ · C. $\dfrac{C}{2}$ · D. $C^{2}$  
 *Réponse :* **B** — Libère deux protons.
 
 **Question 7 :** Laquelle de ces espèces est une **monobase forte** ?  

@@ -93,10 +93,10 @@ Un solide $S$ de masse $m = 0{,}50\,\text{kg}$ glisse sans frottement sur un ban
 
 **Question 1 :** L'équation différentielle du pendule élastique idéal s'écrit :  
 A. $\ddot{x} - \omega_0^{2}x = 0$ · B. $\ddot{x} + \omega_0^{2}x = 0$ · C. $\dot{x} + \omega_0 x = 0$ · D. $\ddot{x} = g$  
-*Réponse :* **B** — Avec $\omega_0 = \sqrt{k/m}$.
+*Réponse :* **B** — Avec $\omega_0 = \sqrt{\dfrac{k}{m}}$.
 
 **Question 2 :** La période propre $T_0$ d'un pendule élastique vaut :  
-A. $2\pi\sqrt{k/m}$ · B. $2\pi\sqrt{m/k}$ · C. $\sqrt{m/k}$ · D. $2\pi m k$  
+A. $2\pi\sqrt{\dfrac{k}{m}}$ · B. $2\pi\sqrt{\dfrac{m}{k}}$ · C. $\sqrt{\dfrac{m}{k}}$ · D. $2\pi m k$  
 *Réponse :* **B** — En secondes ($\text{s}$).
 
 **Question 3 :** Si l'on double l'amplitude $X_m$ des oscillations, la période propre $T_0$ :  
@@ -116,7 +116,7 @@ A. $\text{N}$ · B. $\text{N/m}$ · C. $\text{J}$ · D. $\text{kg/s}$
 *Réponse :* **B** — Newton par mètre.
 
 **Question 7 :** Si la masse $m$ est multipliée par $9$, la période $T_0$ est multipliée par :  
-A. $9$ · B. $3$ · C. $1/3$ · D. $81$  
+A. $9$ · B. $3$ · C. $\dfrac{1}{3}$ · D. $81$  
 *Réponse :* **B** — $T_0 \propto \sqrt{m}$.
 
 **Question 8 :** En présence de frottements, les oscillations libres du pendule élastique sont :  

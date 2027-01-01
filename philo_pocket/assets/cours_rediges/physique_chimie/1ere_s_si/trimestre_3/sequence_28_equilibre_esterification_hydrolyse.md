@@ -117,7 +117,7 @@ A. La combustion · B. L'hydrolyse · C. La polymérisation · D. La substitutio
 
 **Question 2 :** Quel est le rendement à l'équilibre d'une estérification équimolaire avec un **alcool primaire** ?  
 A. $33\,\%$ · B. $50\,\%$ · C. $67\,\%$ · D. $100\,\%$  
-*Réponse :* **C** — Environ $2/3$.
+*Réponse :* **C** — Environ $\dfrac{2}{3}$.
 
 **Question 3 :** Quel est l'effet d'un **catalyseur** ($\text{H}_2\text{SO}_4$) sur le rendement d'une estérification ?  
 A. Il le double · B. Il ne le modifie pas · C. Il l'annule · D. Il le porte à $100\,\%$  

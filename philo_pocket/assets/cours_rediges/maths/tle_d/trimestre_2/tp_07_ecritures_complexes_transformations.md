@@ -52,8 +52,8 @@ Reconnaître la nature et les éléments caractéristiques des transformations s
 **Corrigé :**
 1. $a = -2 \in \mathbb{R}^{*} \setminus \{1\}$ : c'est une **homothétie** de rapport $k = -2$.
    Point invariant : $\omega = \dfrac{b}{1 - a} = \dfrac{6 - 3i}{1 - (-2)} = \dfrac{6 - 3i}{3} = 2 - i$. Donc centre $\Omega(2 ; -1)$.
-2. $a = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2} = e^{i\frac{\pi}{3}}$, donc $|a| = 1$ et $\arg(a) = \dfrac{\pi}{3}$ : c'est une **rotation** d'angle $\theta = \dfrac{\pi}{3}$.
-   Point invariant : $\omega = \dfrac{1}{1 - \left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right)} = \dfrac{1}{\frac{1}{2} - i\frac{\sqrt{3}}{2}} = \dfrac{1}{e^{-i\frac{\pi}{3}}} = e^{i\frac{\pi}{3}} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$.
+2. $a = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2} = e^{i\dfrac{\pi}{3}}$, donc $|a| = 1$ et $\arg(a) = \dfrac{\pi}{3}$ : c'est une **rotation** d'angle $\theta = \dfrac{\pi}{3}$.
+   Point invariant : $\omega = \dfrac{1}{1 - \left(\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}\right)} = \dfrac{1}{\dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}} = \dfrac{1}{e^{-i\dfrac{\pi}{3}}} = e^{i\dfrac{\pi}{3}} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$.
 
 ---
 
@@ -71,4 +71,4 @@ A. $z' = iz$
 B. $z' = -iz$  
 C. $z' = -z$  
 D. $z' = \overline{z}$  
-*Réponse correcte :* B — *Explication :* $e^{-i\frac{\pi}{2}} = -i$.
+*Réponse correcte :* B — *Explication :* $e^{-i\dfrac{\pi}{2}} = -i$.

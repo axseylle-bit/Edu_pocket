@@ -110,7 +110,7 @@ A. En dérivant $y(t)$ · B. En éliminant $t$ entre $x(t)$ et $y(t)$ · C. En p
 
 **Question 5 :** Que vaut $36\,\text{km/h}$ en $\text{m/s}$ ?  
 A. $3{,}6\,\text{m/s}$ · B. $10\,\text{m/s}$ · C. $15\,\text{m/s}$ · D. $129{,}6\,\text{m/s}$  
-*Réponse :* **B** — $36 / 3{,}6 = 10$.
+*Réponse :* **B** — $\dfrac{36}{3}{,}6 = 10$.
 
 **Question 6 :** Au sommet d'une trajectoire parabolique ($Oy$ vertical), que vaut $v_y$ ?  
 A. $v_0$ · B. $0$ · C. $-g$ · D. $v_x$  

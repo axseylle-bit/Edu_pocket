@@ -42,7 +42,7 @@ Soit $f(x) = e^x - 1 - x$ sur $\mathbb{R}$.
 **Corrigé :**
 1. $f'(x) = e^x - 1$. $f'(x) \le 0$ sur $]-\infty ; 0]$ et $f'(x) \ge 0$ sur $[0 ; +\infty[$.
    $f$ admet un minimum global en $0$ égal à $f(0) = 0$. Donc $\forall x \in \mathbb{R},\; e^x \ge 1 + x$.
-2. Pour $x = \dfrac{1}{n} > 0$, $1 + \dfrac{1}{n} \le e^{\frac{1}{n}}$. En élevant à la puissance $n > 0$ : $\left(1 + \dfrac{1}{n}\right)^{n} \le \left(e^{\frac{1}{n}}\right)^{n} = e$.
+2. Pour $x = \dfrac{1}{n} > 0$, $1 + \dfrac{1}{n} \le e^{\dfrac{1}{n}}$. En élevant à la puissance $n > 0$ : $\left(1 + \dfrac{1}{n}\right)^{n} \le \left(e^{\dfrac{1}{n}}\right)^{n} = e$.
 
 ---
 

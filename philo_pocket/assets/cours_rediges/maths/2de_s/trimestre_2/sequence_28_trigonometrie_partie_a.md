@@ -53,7 +53,7 @@ Soit $x \in \left[\dfrac{\pi}{2} ; \pi\right]$ tel que $\cos x = -\dfrac{3}{5}$.
 
 ### Exercice 1
 $\sin^{2} x = 1 - \cos^{2} x = 1 - \dfrac{9}{25} = \dfrac{16}{25}$. Comme $x \in \left[\dfrac{\pi}{2} ; \pi\right]$, $\sin x \ge 0$, donc $\sin x = \dfrac{4}{5}$.  
-$\tan x = \dfrac{\sin x}{\cos x} = \dfrac{4/5}{-3/5} = -\dfrac{4}{3}$.
+$\tan x = \dfrac{\sin x}{\cos x} = \dfrac{\dfrac{4}{5}}{-\dfrac{3}{5}} = -\dfrac{4}{3}$.
 
 ---
 

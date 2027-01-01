@@ -11,7 +11,7 @@
 
 ## Objectifs du chapitre
 À l'issue de ce travail pratique, l'élève de Terminale C & SI doit être capable de :
-1. **Établir et utiliser une représentation paramétrique** d'une ellipse ($\begin{cases} x = a\cos t \\ y = b\sin t \end{cases}$), d'une parabole ($\begin{cases} x = \frac{t^{2}}{2p} \\ y = t \end{cases}$) et d'une hyperbole ($\begin{cases} x = \frac{a}{\cos t} \\ y = b\tan t \end{cases}$ ou $\text{ch}, \text{sh}$).
+1. **Établir et utiliser une représentation paramétrique** d'une ellipse ($\begin{cases} x = a\cos t \\ y = b\sin t \end{cases}$), d'une parabole ($\begin{cases} x = \dfrac{t^{2}}{2p} \\ y = t \end{cases}$) et d'une hyperbole ($\begin{cases} x = \dfrac{a}{\cos t} \\ y = b\tan t \end{cases}$ ou $\text{ch}, \text{sh}$).
 2. **Passer d'une représentation paramétrique à l'équation cartésienne** (élimination du paramètre $t$) et réciproquement.
 
 ---
@@ -44,7 +44,7 @@ On donne la courbe paramétrée $\begin{cases} x(t) = 1 + 4\cos(t) \\ y(t) = -2 
    $$\dfrac{x^{2}}{4} - \dfrac{y^{2}}{9} = 1$$
    Comme $\cos t > 0$ sur $\left]-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right[$, $x > 0$ : c'est la **branche droite ($x > 0$) de l'hyperbole** $\dfrac{x^{2}}{4} - \dfrac{y^{2}}{9} = 1$.
 2. $x'(t) = \dfrac{2\sin t}{\cos^{2} t}$ et $y'(t) = \dfrac{3}{\cos^{2} t}$.
-   En $t = \dfrac{\pi}{4}$ : $x'\left(\dfrac{\pi}{4}\right) = \dfrac{2(\sqrt{2}/2)}{1/2} = 2\sqrt{2}$ et $y'\left(\dfrac{\pi}{4}\right) = \dfrac{3}{1/2} = 6$.
+   En $t = \dfrac{\pi}{4}$ : $x'\left(\dfrac{\pi}{4}\right) = \dfrac{2(\sqrt{2}/2)}{\dfrac{1}{2}} = 2\sqrt{2}$ et $y'\left(\dfrac{\pi}{4}\right) = \dfrac{3}{\dfrac{1}{2}} = 6$.
    La tangente est dirigée par $\overrightarrow{V}\left(2\sqrt{2} ; 6\right)$.
 
 ---

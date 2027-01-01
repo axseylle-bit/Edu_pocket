@@ -35,7 +35,7 @@ On écrit $0{,}333\dots = \dfrac{3}{10} + \dfrac{3}{10^{2}} + \dfrac{3}{10^{3}} 
 ### B. Application à l'écriture décimale illimitée
 Soit un nombre décimal périodique $0{,}\overline{a_1 a_2 \dots a_k} = \dfrac{N}{10^k} + \dfrac{N}{10^{2k}} + \dfrac{N}{10^{3k}} + \dots$ où $N$ est l'entier formé par les $k$ chiffres de la période.
 La somme partielle $S_n$ est la somme d'une suite géométrique de premier terme $\dfrac{N}{10^k}$ et de raison $q = \dfrac{1}{10^k} \in ]0 ; 1[$ :
-$$S_n = \dfrac{N}{10^k} \times \dfrac{1 - \left(\frac{1}{10^k}\right)^n}{1 - \frac{1}{10^k}} \xrightarrow[n \to +\infty]{} \dfrac{N / 10^k}{1 - 1 / 10^k} = \dfrac{N}{10^k - 1}$$
+$$S_n = \dfrac{N}{10^k} \times \dfrac{1 - \left(\dfrac{1}{10^k}\right)^n}{1 - \dfrac{1}{10^k}} \xrightarrow[n \to +\infty]{} \dfrac{\dfrac{N}{10}^k}{1 - \dfrac{1}{10}^k} = \dfrac{N}{10^k - 1}$$
 
 ---
 
@@ -56,7 +56,7 @@ Déterminer la limite quand $n \to +\infty$ de :
 **Corrigé :**
 $x = \lim\limits_{n \to +\infty} S_n$ où $S_n = \dfrac{45}{100} + \dfrac{45}{100^{2}} + \dots + \dfrac{45}{100^{n}}$.
 Premier terme $u_1 = \dfrac{45}{100}$, raison $q = \dfrac{1}{100} \in ]0 ; 1[$ :
-$$x = \dfrac{45 / 100}{1 - 1 / 100} = \dfrac{45}{99} = \dfrac{5}{11}$$
+$$x = \dfrac{\dfrac{45}{100}}{1 - \dfrac{1}{100}} = \dfrac{45}{99} = \dfrac{5}{11}$$
 
 ---
 

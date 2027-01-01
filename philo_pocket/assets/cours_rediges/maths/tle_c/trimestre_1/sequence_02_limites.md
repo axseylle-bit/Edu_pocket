@@ -42,7 +42,7 @@ Calculer $\lim\limits_{x \to 0} \dfrac{\sqrt{1 + x} - 1}{x}$ par deux méthodes 
 
 **Corrigé :**
 1. Attention : pour $x < 0$, $\sqrt{x^{2}} = |x| = -x$. On multiplie par l'expression conjuguée :
-   $$\sqrt{4x^{2} + x} + 2x = \dfrac{(4x^{2} + x) - 4x^{2}}{\sqrt{4x^{2} + x} - 2x} = \dfrac{x}{|x|\sqrt{4 + \frac{1}{x}} - 2x} = \dfrac{x}{-x\sqrt{4 + \frac{1}{x}} - 2x} = \dfrac{1}{-\sqrt{4 + \frac{1}{x}} - 2} \xrightarrow[x \to -\infty]{} -\dfrac{1}{4}$$
+   $$\sqrt{4x^{2} + x} + 2x = \dfrac{(4x^{2} + x) - 4x^{2}}{\sqrt{4x^{2} + x} - 2x} = \dfrac{x}{|x|\sqrt{4 + \dfrac{1}{x}} - 2x} = \dfrac{x}{-x\sqrt{4 + \dfrac{1}{x}} - 2x} = \dfrac{1}{-\sqrt{4 + \dfrac{1}{x}} - 2} \xrightarrow[x \to -\infty]{} -\dfrac{1}{4}$$
 2. On pose $X = \dfrac{1}{x} \xrightarrow[x \to +\infty]{} 0^{+}$ : $x\,\sin\left(\dfrac{1}{x}\right) = \dfrac{\sin X}{X} \xrightarrow[X \to 0^{+}]{} 1$.
 
 ---
@@ -54,7 +54,7 @@ A. $1$
 B. $-1$  
 C. $0$  
 D. $+\infty$  
-*Réponse correcte :* B — *Explication :* Pour $x < 0$, $\sqrt{x^{2} + 1} = -x\sqrt{1 + \frac{1}{x^{2}}}$, donc le quotient tend vers $-1$.
+*Réponse correcte :* B — *Explication :* Pour $x < 0$, $\sqrt{x^{2} + 1} = -x\sqrt{1 + \dfrac{1}{x^{2}}}$, donc le quotient tend vers $-1$.
 
 **Question 2 :** Que vaut $\lim\limits_{x \to 0} \dfrac{\sin(5x)}{x}$ ?  
 A. $1$  

@@ -42,7 +42,7 @@ Soit $f(x) = \dfrac{1}{1 + x}$ sur $[0 ; +\infty[$, $u_0 = 0$ et $u_{n+1} = f(u_
 **Corrigé :**
 1. $f'(x) = -\dfrac{1}{(1 + x)^{2}} < 0$ : $f$ est décroissante sur $[0 ; +\infty[$, donc la composée $g = f \circ f$ est croissante sur $[0 ; +\infty[$.
 2. $u_0 = 0 \le u_2 = f(1) = \dfrac{1}{2}$ et $u_1 = 1 \ge u_3 = f\left(\dfrac{1}{2}\right) = \dfrac{2}{3}$. Comme $g$ est croissante, par récurrence, $(u_{2n})$ est **croissante** (majorée par $1$) et $(u_{2n+1})$ est **décroissante** (minorée par $0$).
-   Elles convergent vers $\ell_1$ et $\ell_2$ solutions de $g(x) = x$, i.e. $\dfrac{1}{1 + \frac{1}{1+x}} = x \Leftrightarrow \dfrac{x + 1}{x + 2} = x \Leftrightarrow x^{2} + x - 1 = 0$.
+   Elles convergent vers $\ell_1$ et $\ell_2$ solutions de $g(x) = x$, i.e. $\dfrac{1}{1 + \dfrac{1}{1+x}} = x \Leftrightarrow \dfrac{x + 1}{x + 2} = x \Leftrightarrow x^{2} + x - 1 = 0$.
    L'unique racine positive est $\ell = \dfrac{\sqrt{5} - 1}{2}$. Donc $\ell_1 = \ell_2 = \ell$, et $(u_n)$ converge vers $\dfrac{\sqrt{5} - 1}{2}$.
 
 ---

@@ -113,7 +113,7 @@ A. $10^{-3}\,\text{F}$ · B. $10^{-6}\,\text{F}$ · C. $10^{-9}\,\text{F}$ · D.
 *Réponse :* **B** — Un microfarad.
 
 **Question 3 :** La relation liant la charge $q$, la capacité $C$ et la tension $u$ est :  
-A. $q = C/u$ · B. $q = C \cdot u$ · C. $q = u/C$ · D. $q = \dfrac{1}{2} C u^{2}$  
+A. $q = \dfrac{C}{u}$ · B. $q = C \cdot u$ · C. $q = \dfrac{u}{C}$ · D. $q = \dfrac{1}{2} C u^{2}$  
 *Réponse :* **B** — Proportionnalité directe.
 
 **Question 4 :** Pour deux condensateurs en **parallèle**, la capacité équivalente vaut :  
@@ -130,7 +130,7 @@ A. $C u^{2}$ · B. $\dfrac{1}{2} C u^{2}$ · C. $\dfrac{1}{2} C u$ · D. $C^{2} 
 
 **Question 7 :** Comment évolue la capacité d'un condensateur plan si on rapproche ses deux armatures (diminue $e$) ?  
 A. Elle diminue · B. Elle augmente · C. Elle ne change pas · D. Elle s'annule  
-*Réponse :* **B** — Car $C \propto 1/e$.
+*Réponse :* **B** — Car $C \propto \dfrac{1}{e}$.
 
 **Question 8 :** Dans un montage en **série**, quelle grandeur est la même pour tous les condensateurs ?  
 A. La tension $u$ · B. La charge électrique $q$ · C. L'énergie $E_e$ · D. La capacité $C$  

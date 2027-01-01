@@ -115,11 +115,11 @@ A. Le joule ($\text{J}$) · B. Le watt ($\text{W}$) · C. Le volt ($\text{V}$) �
 *Réponse :* **B** — $1\,\text{W} = 1\,\text{J/s}$.
 
 **Question 2 :** La puissance dissipée par effet Joule dans une résistance $R$ parcourue par $I$ vaut :  
-A. $R\,I$ · B. $R\,I^{2}$ · C. $R^{2}\,I$ · D. $R/I$  
+A. $R\,I$ · B. $R\,I^{2}$ · C. $R^{2}\,I$ · D. $\dfrac{R}{I}$  
 *Réponse :* **B** — Loi de Joule.
 
 **Question 3 :** Pour un générateur de f.é.m. $E$ et de résistance interne $r$, la tension à ses bornes vaut :  
-A. $U = E + r\,I$ · B. $U = E - r\,I$ · C. $U = r\,I - E$ · D. $U = E/r$  
+A. $U = E + r\,I$ · B. $U = E - r\,I$ · C. $U = r\,I - E$ · D. $U = \dfrac{E}{r}$  
 *Réponse :* **B** — La chute ohmique interne $r\,I$ se retranche à $E$.
 
 **Question 4 :** Pour un récepteur actif ($E'$, $r'$), la tension à ses bornes vaut :  
@@ -131,11 +131,11 @@ A. $1\,000\,\text{J}$ · B. $3\,600\,\text{J}$ · C. $3{,}6 \times 10^{6}\,\text
 *Réponse :* **C** — $1\,000\,\text{W} \times 3\,600\,\text{s}$.
 
 **Question 6 :** Le rendement d'un générateur $(E, r)$ vaut :  
-A. $E/U$ · B. $U/E$ · C. $r/U$ · D. $U \times E$  
+A. $\dfrac{E}{U}$ · B. $\dfrac{U}{E}$ · C. $\dfrac{r}{U}$ · D. $U \times E$  
 *Réponse :* **B** — Toujours inférieur à $1$ ($100\,\%$).
 
 **Question 7 :** Quel est l'expression du rendement d'un récepteur actif ($E'$, $r'$) ?  
-A. $U/E'$ · B. $E'/U$ · C. $r'\,I/U$ · D. $E' \times U$  
+A. $\dfrac{U}{E}'$ · B. $E'/U$ · C. $r'\,\dfrac{I}{U}$ · D. $E' \times U$  
 *Réponse :* **B** — $\mathcal{P}_u / \mathcal{P}_r = (E'I)/(UI) = E'/U$.
 
 **Question 8 :** Dans le circuit précédent, la somme $\mathcal{P}_m + \mathcal{P}_{J,G} + \mathcal{P}_{J,R}$ est égale à :  

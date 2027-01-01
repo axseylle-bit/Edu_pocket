@@ -95,7 +95,7 @@ $C < 0$ (lentille divergente) : correction de la **myopie** · $f' = \dfrac{1}{-
 
 **Question 1 :** L'unité légale de la vergence $C$ est :  
 A. Le mètre · B. La dioptrie ($\delta$) · C. Le degré · D. Le lux  
-*Réponse :* **B** — $C = 1/f'$ avec $f'$ en $\text{m}$.
+*Réponse :* **B** — $C = \dfrac{1}{f}'$ avec $f'$ en $\text{m}$.
 
 **Question 2 :** Une lentille à **bords minces** est :  
 A. Divergente ($C < 0$) · B. Convergente ($C > 0$) · C. Plane · D. Opaque  

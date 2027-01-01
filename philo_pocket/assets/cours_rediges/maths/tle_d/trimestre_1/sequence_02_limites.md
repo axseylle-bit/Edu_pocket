@@ -52,7 +52,7 @@ Soient $f$, $g$ et $h$ définies au voisinage de $a$ (réel ou $\pm\infty$) :
 
 **Corrigé :**
 1. Forme indéterminée $\infty - \infty$. On multiplie par l'expression conjuguée (pour $x > 0$) :
-   $$\sqrt{x^{2} + 3x} - x = \dfrac{(x^{2} + 3x) - x^{2}}{\sqrt{x^{2} + 3x} + x} = \dfrac{3x}{x\sqrt{1 + \frac{3}{x}} + x} = \dfrac{3}{\sqrt{1 + \frac{3}{x}} + 1} \xrightarrow[x \to +\infty]{} \dfrac{3}{1 + 1} = \dfrac{3}{2}$$
+   $$\sqrt{x^{2} + 3x} - x = \dfrac{(x^{2} + 3x) - x^{2}}{\sqrt{x^{2} + 3x} + x} = \dfrac{3x}{x\sqrt{1 + \dfrac{3}{x}} + x} = \dfrac{3}{\sqrt{1 + \dfrac{3}{x}} + 1} \xrightarrow[x \to +\infty]{} \dfrac{3}{1 + 1} = \dfrac{3}{2}$$
 2. Pour $x > 0$, $-1 \le \cos x \le 1 \Rightarrow \dfrac{2x - 1}{x + 1} \le \dfrac{2x + \cos x}{x + 1} \le \dfrac{2x + 1}{x + 1}$.
    Or $\lim\limits_{x \to +\infty} \dfrac{2x - 1}{x + 1} = 2$ et $\lim\limits_{x \to +\infty} \dfrac{2x + 1}{x + 1} = 2$. Par le théorème des gendarmes, la limite vaut **$2$**.
 

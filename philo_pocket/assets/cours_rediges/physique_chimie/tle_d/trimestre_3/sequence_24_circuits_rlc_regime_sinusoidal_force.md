@@ -81,7 +81,7 @@ Un dipôle série comprend une résistance $R = 40\,\Omega$, une bobine idéale 
 | :--- | :--- | :---: |
 | **Q1** | $L\omega = 0{,}20 \times 314 = \mathbf{62{,}8\,\Omega}$ ; $\dfrac{1}{C\omega} = \dfrac{1}{20 \times 10^{-6} \times 314} \approx \mathbf{159{,}2\,\Omega}$ | **4 pts** |
 | **Q2** | $Z = \sqrt{40^{2} + (62{,}8 - 159{,}2)^{2}} \approx \mathbf{104{,}4\,\Omega}$ ; $I = \dfrac{24}{104{,}4} \approx \mathbf{0{,}23\,\text{A}}$ | **4 pts** |
-| **Q3** | $\tan\varphi = \dfrac{-96{,}4}{40} = -2{,}41 \Rightarrow \varphi \approx \mathbf{-67{,}5^\circ}$ (**capacitif**, car $L\omega < 1/C\omega$) | **4 pts** |
+| **Q3** | $\tan\varphi = \dfrac{-96{,}4}{40} = -2{,}41 \Rightarrow \varphi \approx \mathbf{-67{,}5^\circ}$ (**capacitif**, car $L\omega < \dfrac{1}{C}\omega$) | **4 pts** |
 | **Q4** | $\mathcal{P} = R I^{2} = 40 \times 0{,}23^{2} \approx \mathbf{2{,}12\,\text{W}}$ | **4 pts** |
 | **Q5** | $N_0 = \dfrac{1}{2\pi\sqrt{0{,}20 \times 20 \times 10^{-6}}} \approx \mathbf{79{,}6\,\text{Hz}}$ ; $I_0 = \dfrac{24}{40} = \mathbf{0{,}60\,\text{A}}$ ; $\mathcal{P}_0 = 40 \times 0{,}60^{2} = \mathbf{14{,}4\,\text{W}}$ | **4 pts** |
 | **TOTAL** | **Note sur 20 (impédance, Fresnel, puissance et résonance RLC)** | **20 pts** |
@@ -103,7 +103,7 @@ A. $0$ · B. $0{,}5$ · C. $1$ · D. $-1$
 *Réponse :* **C** — $u$ et $i$ sont en phase ($\varphi = 0$).
 
 **Question 4 :** La puissance moyenne en régime sinusoïdal est :  
-A. $U I$ · B. $U I \cos\varphi$ · C. $U I \sin\varphi$ · D. $U / I$  
+A. $U I$ · B. $U I \cos\varphi$ · C. $U I \sin\varphi$ · D. $\dfrac{U}{I}$  
 *Réponse :* **B** — Égale à $R I^{2}$.
 
 **Question 5 :** Si $L\omega < \dfrac{1}{C\omega}$, le circuit est :  
@@ -116,8 +116,8 @@ A. $N_0 \cdot \Delta N$ · B. $N_0 / \Delta N$ · C. $\Delta N / N_0$ · D. $1 /
 
 **Question 7 :** L'unité légale de l'impédance $Z$ est :  
 A. Le volt ($\text{V}$) · B. L'ohm ($\Omega$) · C. Le henry ($\text{H}$) · D. Le watt ($\text{W}$)  
-*Réponse :* **B** — Rapport $U/I$.
+*Réponse :* **B** — Rapport $\dfrac{U}{I}$.
 
 **Question 8 :** À la résonance, la tension efficace aux bornes du condensateur vaut :  
-A. $0$ · B. $Q \cdot U$ · C. $U / Q$ · D. $U / 2$  
+A. $0$ · B. $Q \cdot U$ · C. $\dfrac{U}{Q}$ · D. $\dfrac{U}{2}$  
 *Réponse :* **B** — Phénomène de surtension si $Q > 1$.

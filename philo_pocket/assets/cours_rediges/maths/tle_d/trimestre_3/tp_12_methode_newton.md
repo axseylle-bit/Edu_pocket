@@ -44,7 +44,7 @@ Soit $f$ une fonction dérivable sur $[a ; b]$ telle que $f(\alpha) = 0$ et $f'(
 1. $f(x) = x^{2} - 3$ et $f'(x) = 2x$, donc :
    $$x_{n+1} = x_n - \dfrac{x_n^{2} - 3}{2x_n} = \dfrac{x_n^{2} + 3}{2x_n}$$
    - Pour $x_0 = 2$ : $x_1 = \dfrac{4 + 3}{4} = \dfrac{7}{4} = 1{,}75$.
-   - $x_2 = \dfrac{(7/4)^{2} + 3}{2(7/4)} = \dfrac{49/16 + 48/16}{7/2} = \dfrac{97}{16} \times \dfrac{2}{7} = \dfrac{97}{56} \approx 1{,}7321$.
+   - $x_2 = \dfrac{(\dfrac{7}{4})^{2} + 3}{2(\dfrac{7}{4})} = \dfrac{\dfrac{49}{16} + \dfrac{48}{16}}{\dfrac{7}{2}} = \dfrac{97}{16} \times \dfrac{2}{7} = \dfrac{97}{56} \approx 1{,}7321$.
    *(Valeur exacte : $\sqrt{3} \approx 1{,}73205$, déjà précise à $10^{-4}$ en seulement $2$ itérations !)*
 2. $g(x) = x^{3} + x - 3$, $g'(x) = 3x^{2} + 1$, d'où :
    $$x_{n+1} = x_n - \dfrac{x_n^{3} + x_n - 3}{3x_n^{2} + 1} = \dfrac{2x_n^{3} + 3}{3x_n^{2} + 1}$$
