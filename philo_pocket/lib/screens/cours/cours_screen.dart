@@ -46,6 +46,18 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   // Série active pour la philosophie : 'A', 'B', 'CD', 'STMG'
   String _seriePhilo = 'A';
 
+  String _effectiveScienceSerie() {
+    final n = _niveau.trim().toUpperCase();
+    if (n.contains('LE')) return 'LE';
+    if (n.contains('A1')) return 'A1';
+    if (n.contains('A2')) return 'A2';
+    if (RegExp(r'\bB\b').hasMatch(n)) return 'B';
+    if (RegExp(r'\bC\b').hasMatch(n)) return 'C';
+    if (RegExp(r'\bD\b').hasMatch(n)) return 'D';
+    if (RegExp(r'\bS\b').hasMatch(n) || n.contains('SI')) return 'S';
+    return _seriePhilo;
+  }
+
   final List<Map<String, String>> _seriesPhilo = [
     {'id': 'A', 'label': 'Séries A1-A2 (Lettres · 8h/3h)'},
     {'id': 'B', 'label': 'Série B (SES · 5h/2h)'},
@@ -549,8 +561,12 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                   !studentState.isIpInspector)) ...[
             _buildSubscriptionBanner(context, isAdminView: hasFullAccess),
             if (!hasFullAccess &&
-                _discipline == 'philo' &&
-                SocrateAccessPolicy.shouldShowSocrateNotice(studentState)) ...[
+                (_discipline == 'philo' &&
+                        SocrateAccessPolicy.shouldShowSocrateNotice(
+                            studentState) ||
+                    const {'maths', 'pc', 'svt'}.contains(_discipline) &&
+                        SocrateAccessPolicy.shouldShowScienceNotice(
+                            studentState, _discipline))) ...[
               const SizedBox(height: 12),
               SocrateAnnouncementCard(
                 hasPaidInscription:
@@ -651,9 +667,9 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
           if (totalCourses == 0)
             _buildEmptyPreparationCard(context)
           else ...[
-            _buildTrimestreSection(context, '1er Trimestre', t1),
-            _buildTrimestreSection(context, '2e Trimestre', t2),
-            _buildTrimestreSection(context, '3e Trimestre', t3),
+            _buildTrimestreSection(context, '1er Trimestre', t1, trimestre: 1),
+            _buildTrimestreSection(context, '2e Trimestre', t2, trimestre: 2),
+            _buildTrimestreSection(context, '3e Trimestre', t3, trimestre: 3),
           ],
         ],
       ),
@@ -1943,7 +1959,8 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   }
 
   Widget _buildTrimestreSection(BuildContext context, String title,
-      Map<String, List<String>> segmentsMap) {
+      Map<String, List<String>> segmentsMap,
+      {int trimestre = 1}) {
     if (segmentsMap.isEmpty) return const SizedBox.shrink();
 
     final Color badgeColor = _discipline == 'philo'
@@ -2056,6 +2073,8 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                         notion: notion,
                       )
                     : null;
+                final isScienceDisc =
+                    const {'maths', 'pc', 'svt'}.contains(_discipline);
                 final socrateAccess = _discipline == 'philo'
                     ? SocrateAccessPolicy.evaluatePhiloNotionAccess(
                         student: studentState,
@@ -2067,7 +2086,20 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                             .currentConfig
                             .effectiveSocrateDate,
                       )
-                    : null;
+                    : isScienceDisc
+                        ? SocrateAccessPolicy.evaluateScienceNotionAccess(
+                            student: studentState,
+                            discipline: _discipline,
+                            niveau: _niveau,
+                            serie: _effectiveScienceSerie(),
+                            notion: notion,
+                            trimestre: trimestre,
+                            now: widget.referenceDate,
+                            effectiveDate: PaymentSettingsService()
+                                .currentConfig
+                                .effectiveSocrateDate,
+                          )
+                        : null;
                 final isLocked = socrateAccess?.isLocked == true;
                 final hasPaidSocrate =
                     SocrateAccessPolicy.hasPaidSocrateInscription(

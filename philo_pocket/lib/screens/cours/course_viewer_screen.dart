@@ -482,15 +482,27 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       }
     }
 
-    if (isPhiloRequest && !isStrictContributor) {
-      final socrateAccess = SocrateAccessPolicy.evaluatePhiloNotionAccess(
-        student: student,
-        niveau: niveau,
-        serie: effectiveSerie,
-        notion: widget.notion,
-        effectiveDate:
-            PaymentSettingsService().currentConfig.effectiveSocrateDate,
-      );
+    final isScienceRequest =
+        const {'maths', 'pc', 'svt'}.contains(effectiveDiscKey);
+    if ((isPhiloRequest || isScienceRequest) && !isStrictContributor) {
+      final socrateAccess = isPhiloRequest
+          ? SocrateAccessPolicy.evaluatePhiloNotionAccess(
+              student: student,
+              niveau: niveau,
+              serie: effectiveSerie,
+              notion: widget.notion,
+              effectiveDate:
+                  PaymentSettingsService().currentConfig.effectiveSocrateDate,
+            )
+          : SocrateAccessPolicy.evaluateScienceNotionAccess(
+              student: student,
+              discipline: effectiveDiscKey,
+              niveau: niveau,
+              serie: effectiveSerie,
+              notion: widget.notion,
+              effectiveDate:
+                  PaymentSettingsService().currentConfig.effectiveSocrateDate,
+            );
       if (socrateAccess.isLocked) {
         final hasPaidSocrate = SocrateAccessPolicy.hasPaidSocrateInscription(
           student.activePalierKeys,

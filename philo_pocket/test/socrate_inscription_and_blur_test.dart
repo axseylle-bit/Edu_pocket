@@ -211,6 +211,89 @@ void main() {
         SocrateCourseLockReason.inscriptionRequired,
       );
     });
+
+    test('Pôle Sciences (élèves uniquement) : T1 ouvert, T2 requiert 1 000 F, T3 futur, Admin/Prof ouverts', () {
+      final janDate = DateTime(2027, 1, 5); // 2e trimestre (4e mois IPN)
+      const unpaidStudent = StudentState(
+        tier: SubscriptionTier.gratuit,
+        niveau: '3ème',
+      );
+
+      // T1 ouvert gratuitement
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: unpaidStudent,
+          discipline: 'maths',
+          niveau: '3ème',
+          notion: 'SÉQUENCE 1 : SÉRIES STATISTIQUES : EFFECTIFS, FRÉQUENCES ET REPRÉSENTATIONS GRAPHIQUES',
+          trimestre: 1,
+          now: janDate,
+        ).isLocked,
+        isFalse,
+      );
+
+      // T2 verrouillé (1 000 F requis)
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: unpaidStudent,
+          discipline: 'pc',
+          niveau: '3ème',
+          notion: 'Oxydation et réduction',
+          trimestre: 2,
+          now: janDate,
+        ).reason,
+        SocrateCourseLockReason.inscriptionRequired,
+      );
+
+      // T3 futur en janvier
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: unpaidStudent,
+          discipline: 'svt',
+          niveau: '3ème',
+          notion: 'Reproduction',
+          trimestre: 3,
+          now: janDate,
+        ).reason,
+        SocrateCourseLockReason.futureMonth,
+      );
+
+      // Élève avec 1 000 F (socrate_inscription) : T2 débloqué
+      const paidStudent = StudentState(
+        tier: SubscriptionTier.gratuit,
+        activePalierKeys: ['socrate_inscription'],
+        niveau: '3ème',
+      );
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: paidStudent,
+          discipline: 'pc',
+          niveau: '3ème',
+          notion: 'Oxydation et réduction',
+          trimestre: 2,
+          now: janDate,
+        ).isLocked,
+        isFalse,
+      );
+
+      // Enseignant et Super Admin gardent tout ouvert (même T3)
+      const teacher = StudentState(
+        userRole: 'contributor',
+        isValidatedTeacher: true,
+        niveau: '3ème',
+      );
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: teacher,
+          discipline: 'svt',
+          niveau: '3ème',
+          notion: 'Reproduction',
+          trimestre: 3,
+          now: janDate,
+        ).isLocked,
+        isFalse,
+      );
+    });
   });
 
   group('Widgets Socrate — Annonce, grisé et floutage (390×844 & 1366×600)', () {

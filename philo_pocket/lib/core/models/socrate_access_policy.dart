@@ -209,6 +209,128 @@ class SocrateAccessPolicy {
     );
   }
 
+  /// Vrai si le bandeau d'information Socrate (1 000 F) doit s'afficher pour
+  /// les élèves du Pôle Sciences en formule gratuite (Pythagore).
+  static bool shouldShowScienceNotice(StudentState student, String discipline) {
+    if (student.hasFullAccess || student.isAnyTeacherAccount) return false;
+    return student.effectiveTierForDiscipline(discipline) ==
+        SubscriptionTier.gratuit;
+  }
+
+  /// Évalue l'accès à une notion du Pôle Sciences (`maths`, `pc`, `svt`) pour
+  /// les élèves uniquement : 1er trimestre visible gratuitement, puis frais
+  /// d'inscription (1 000 F) ou formule Darwin/Newton dès le 2e trimestre.
+  static SocrateCourseAccess evaluateScienceNotionAccess({
+    required StudentState student,
+    required String discipline,
+    required String niveau,
+    String? serie,
+    required String notion,
+    int? trimestre,
+    DateTime? now,
+    DateTime? effectiveDate,
+  }) {
+    final refDate = (now ?? DateTime.now()).toLocal();
+    final currentMois = ProgrammeOfficiel.getPhilosophieMoisForDate(refDate);
+
+    if (student.canInspectAllCourses ||
+        student.isAnyTeacherAccount ||
+        student.effectiveTierForDiscipline(discipline).level >=
+            SubscriptionTier.essentiel.level) {
+      return SocrateCourseAccess(
+        reason: SocrateCourseLockReason.unlocked,
+        currentMois: currentMois,
+      );
+    }
+
+    final resolvedTrimestre = trimestre ??
+        _findScienceTrimestreForNotion(
+          discipline: discipline,
+          niveau: niveau,
+          serie: serie,
+          notion: notion,
+        );
+
+    // 1er Trimestre : visible et accessible gratuitement avant d'exiger les 1 000 F.
+    if (resolvedTrimestre == null || resolvedTrimestre <= 1) {
+      return SocrateCourseAccess(
+        reason: SocrateCourseLockReason.unlocked,
+        currentMois: currentMois,
+      );
+    }
+
+    // 3e Trimestre encore futur pendant les 1er et 2e trimestres (octobre à mars).
+    if (resolvedTrimestre == 3 && currentMois <= 6) {
+      return SocrateCourseAccess(
+        reason: SocrateCourseLockReason.futureMonth,
+        currentMois: currentMois,
+        unlockMois: 7,
+        badgeLabel: 'Bientôt disponible – Déblocage au 3e trimestre',
+        explanation:
+            'Ce cours est prévu au 3e trimestre de la progression officielle IPN (avril à juin). Il se débloquera automatiquement à l\'ouverture du 3e trimestre.',
+      );
+    }
+
+    // 2e / 3e Trimestre : frais d'inscription annuels uniques (1 000 F) requis pour les élèves.
+    final inscriptionActive =
+        hasPaidSocrateInscription(student.activePalierKeys) ||
+            !isEffectiveNow(now: refDate, effectiveDate: effectiveDate);
+    if (!inscriptionActive) {
+      return SocrateCourseAccess(
+        reason: SocrateCourseLockReason.inscriptionRequired,
+        currentMois: currentMois,
+        badgeLabel: 'Inscription annuelle requise (1 000 F)',
+        explanation: announcementText(
+          effectiveDate: effectiveDate,
+          now: refDate,
+        ),
+      );
+    }
+
+    return SocrateCourseAccess(
+      reason: SocrateCourseLockReason.unlocked,
+      currentMois: currentMois,
+    );
+  }
+
+  static int? _findScienceTrimestreForNotion({
+    required String discipline,
+    required String niveau,
+    String? serie,
+    required String notion,
+  }) {
+    final target = notion.trim().toLowerCase();
+    final d = discipline.trim().toLowerCase();
+    for (var t = 1; t <= 3; t++) {
+      final Map<String, List<String>> map;
+      if (d == 'pc') {
+        map = ProgrammeOfficiel.getPhysiqueChimieNotions(
+          niveau,
+          t,
+          serie: serie,
+        );
+      } else if (d == 'svt') {
+        map = ProgrammeOfficiel.getSvtNotions(
+          niveau,
+          t,
+          serie: serie,
+        );
+      } else {
+        map = ProgrammeOfficiel.getMathematiquesNotions(
+          niveau,
+          t,
+          serie: serie,
+        );
+      }
+      for (final list in map.values) {
+        if (list.any((item) => item.trim().toLowerCase() == target)) {
+          return t;
+        }
+      }
+    }
+    return null;
+  }
+
   /// Convertit un numéro de mois IPN (`1..9`) en nom de mois calendaire.
   static String calendarMonthNameForIpnMois(int ipnMois) {
     switch (ipnMois.clamp(1, 9)) {
