@@ -43,6 +43,20 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
   String _niveauPhilo = 'Tle';
   // Série active pour la philosophie : 'A', 'B', 'CD', 'STMG'
   String _seriePhilo = 'A';
+  String _studentSerieRaw = '';
+
+  String _effectiveScienceSerie() {
+    final n = _niveau.trim().toUpperCase();
+    if (n.contains('LE')) return 'LE';
+    if (n.contains('A1')) return 'A1';
+    if (n.contains('A2')) return 'A2';
+    if (RegExp(r'\bB\b').hasMatch(n)) return 'B';
+    if (RegExp(r'\bC\b').hasMatch(n)) return 'C';
+    if (RegExp(r'\bD\b').hasMatch(n)) return 'D';
+    if (RegExp(r'\bS\b').hasMatch(n) || n.contains('SI')) return 'S';
+    if (_studentSerieRaw.isNotEmpty) return _studentSerieRaw;
+    return n.contains('TLE') || n.contains('TERM') ? 'D' : 'S';
+  }
 
   final List<Map<String, String>> _seriesPhilo = [
     {'id': 'A', 'label': 'Séries A1-A2 (Lettres · 8h/3h)'},
@@ -268,7 +282,40 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
               _niveauPhilo = 'Tle';
             }
           }
-          final s = (data['serie'] as String?)?.toUpperCase() ?? '';
+          final s = (data['serie'] as String?)?.trim().toUpperCase() ?? '';
+          if (s.isNotEmpty) {
+            _studentSerieRaw = s;
+          }
+          if (_pole == 'science' && widget.initialNiveau == null && s.isNotEmpty) {
+            final nLow = _niveau.toLowerCase();
+            if (nLow == '2nde' || nLow == '2de' || nLow.contains('seconde')) {
+              _niveau = (s.contains('L') || s.contains('A') || s.contains('B') || s.contains('STMG'))
+                  ? '2nde LE'
+                  : '2nde S';
+            } else if (nLow == '1ère' || nLow == '1ere' || nLow.contains('premi')) {
+              if (s.contains('A2')) {
+                _niveau = '1ère A2';
+              } else if (s.contains('A')) {
+                _niveau = '1ère A1';
+              } else if (s.startsWith('B')) {
+                _niveau = '1ère B';
+              } else {
+                _niveau = '1ère S';
+              }
+            } else if (nLow == 'tle' || nLow.contains('term')) {
+              if (s.contains('A2')) {
+                _niveau = 'Tle A2';
+              } else if (s.contains('A')) {
+                _niveau = 'Tle A1';
+              } else if (s.startsWith('B')) {
+                _niveau = 'Tle B';
+              } else if (s.contains('C') || s.contains('SI')) {
+                _niveau = 'Tle C';
+              } else {
+                _niveau = 'Tle D';
+              }
+            }
+          }
           if (s.startsWith('A')) {
             _seriePhilo = 'A';
           } else if (s.startsWith('B') && !s.contains('BAC')) {
@@ -380,13 +427,15 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
       t2 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 2);
       t3 = ProgrammeOfficiel.getEconomieFamilialeNotions(_niveau, 3);
     } else if (_discipline == 'pc') {
-      t1 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 1, serie: _seriePhilo);
-      t2 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 2, serie: _seriePhilo);
-      t3 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 3, serie: _seriePhilo);
+      final scienceSerie = _effectiveScienceSerie();
+      t1 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 1, serie: scienceSerie);
+      t2 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 2, serie: scienceSerie);
+      t3 = ProgrammeOfficiel.getPhysiqueChimieNotions(_niveau, 3, serie: scienceSerie);
     } else if (_discipline == 'svt') {
-      t1 = ProgrammeOfficiel.getSvtNotions(_niveau, 1, serie: _seriePhilo);
-      t2 = ProgrammeOfficiel.getSvtNotions(_niveau, 2, serie: _seriePhilo);
-      t3 = ProgrammeOfficiel.getSvtNotions(_niveau, 3, serie: _seriePhilo);
+      final scienceSerie = _effectiveScienceSerie();
+      t1 = ProgrammeOfficiel.getSvtNotions(_niveau, 1, serie: scienceSerie);
+      t2 = ProgrammeOfficiel.getSvtNotions(_niveau, 2, serie: scienceSerie);
+      t3 = ProgrammeOfficiel.getSvtNotions(_niveau, 3, serie: scienceSerie);
     } else if (_discipline == 'francais' || _discipline == 'litterature') {
       t1 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 1);
       t2 = ProgrammeOfficiel.getFrancaisNotions(_niveau, 2);
@@ -425,9 +474,10 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
       t3 = ProgrammeOfficiel.getMyeneNotions(_niveau, 3);
     } else if (_discipline == 'maths') {
       // Mathématiques strictes
-      t1 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 1, serie: _seriePhilo);
-      t2 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 2, serie: _seriePhilo);
-      t3 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 3, serie: _seriePhilo);
+      final scienceSerie = _effectiveScienceSerie();
+      t1 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 1, serie: scienceSerie);
+      t2 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 2, serie: scienceSerie);
+      t3 = ProgrammeOfficiel.getMathematiquesNotions(_niveau, 3, serie: scienceSerie);
     } else {
       // Toute discipline sans programme embarqué reste isolée (0 chapitre)
       // au lieu de basculer sur les Mathématiques ou la Philosophie.
@@ -2157,7 +2207,9 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                       'notion': notion,
                       'discipline': _discipline,
                       'niveau': _discipline == 'philo' ? _niveauPhilo : _niveau,
-                      'serie': _seriePhilo,
+                      'serie': _discipline == 'philo'
+                          ? _seriePhilo
+                          : _effectiveScienceSerie(),
                     }).toString());
                     _loadData();
                   },
