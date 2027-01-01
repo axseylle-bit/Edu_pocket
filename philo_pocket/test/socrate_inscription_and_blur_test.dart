@@ -106,23 +106,34 @@ void main() {
       );
     });
 
-    test('dès le 29 déc. 2026 : 1 000 F requis sans paiement, débloqué après paiement', () {
-      final onEffective = DateTime(2026, 12, 29); // mardi 29 déc. 2026 (3e mois IPN)
+    test('dès le 29 déc. 2026 : 1er trimestre ouvert, 1 000 F requis dès le 2e trimestre', () {
+      final onEffective = DateTime(2027, 1, 5); // 4e mois IPN (janvier, 2e trimestre)
 
       const unpaidSocrate = StudentState(
         tier: SubscriptionTier.gratuit,
         niveau: 'Tle',
         serie: 'A',
       );
-      final unpaidCurrent = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+      // 1er trimestre (3e mois) : reste visible et accessible sans payer les 1 000 F
+      final unpaidFirstTrimester = SocrateAccessPolicy.evaluatePhiloNotionAccess(
         student: unpaidSocrate,
         niveau: 'Tle',
         serie: 'A',
         notion: 'L\'art et la technique',
         now: onEffective,
       );
-      expect(unpaidCurrent.isLocked, isTrue);
-      expect(unpaidCurrent.reason, SocrateCourseLockReason.inscriptionRequired);
+      expect(unpaidFirstTrimester.isLocked, isFalse);
+
+      // 2e trimestre (4e mois) : 1 000 F requis sans paiement
+      final unpaidSecondTrimester = SocrateAccessPolicy.evaluatePhiloNotionAccess(
+        student: unpaidSocrate,
+        niveau: 'Tle',
+        serie: 'A',
+        notion: 'La tradition',
+        now: onEffective,
+      );
+      expect(unpaidSecondTrimester.isLocked, isTrue);
+      expect(unpaidSecondTrimester.reason, SocrateCourseLockReason.inscriptionRequired);
 
       const paidSocrate = StudentState(
         tier: SubscriptionTier.gratuit,
@@ -134,17 +145,17 @@ void main() {
         student: paidSocrate,
         niveau: 'Tle',
         serie: 'A',
-        notion: 'L\'art et la technique',
+        notion: 'La tradition',
         now: onEffective,
       );
       expect(paidCurrent.isLocked, isFalse);
 
-      // Même payé, un mois futur reste flouté jusqu'au mois prévu
+      // Même payé, un mois futur (ex. 5e mois) reste flouté jusqu'au mois prévu
       final paidFuture = SocrateAccessPolicy.evaluatePhiloNotionAccess(
         student: paidSocrate,
         niveau: 'Tle',
         serie: 'A',
-        notion: 'La tradition',
+        notion: 'La démonstration',
         now: onEffective,
       );
       expect(paidFuture.isLocked, isTrue);
@@ -194,7 +205,7 @@ void main() {
           student: adminPreviewSocrate,
           niveau: 'Tle',
           serie: 'A',
-          notion: 'L\'art et la technique',
+          notion: 'La tradition',
           now: onEffective,
         ).reason,
         SocrateCourseLockReason.inscriptionRequired,

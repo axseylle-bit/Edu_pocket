@@ -177,7 +177,17 @@ class SocrateAccessPolicy {
       );
     }
 
-    // 2. Frais d'inscription annuels uniques (1 000 F) effectifs dès le 29 déc. 2026.
+    // 2. Les cours du 1er trimestre (1er au 3e mois IPN) restent visibles et
+    //    accessibles gratuitement avant d'exiger les frais d'inscription de 1 000 F.
+    final isFirstTrimester = range != null && range.start <= 3;
+    if (isFirstTrimester) {
+      return SocrateCourseAccess(
+        reason: SocrateCourseLockReason.unlocked,
+        currentMois: currentMois,
+      );
+    }
+
+    // 3. Frais d'inscription annuels uniques (1 000 F) requis dès le 2e trimestre.
     final inscriptionActive =
         hasPaidSocrateInscription(student.activePalierKeys) ||
             !isEffectiveNow(now: refDate, effectiveDate: effectiveDate);
