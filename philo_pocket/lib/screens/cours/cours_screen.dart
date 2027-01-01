@@ -10,6 +10,7 @@ import '../../core/models/socrate_access_policy.dart';
 import '../../core/providers/student_provider.dart';
 import '../../core/services/supabase_service.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/math_text_formatter.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 
 class CoursScreen extends ConsumerStatefulWidget {
@@ -2142,7 +2143,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              notion,
+                              MathTextFormatter.format(notion),
                               style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight

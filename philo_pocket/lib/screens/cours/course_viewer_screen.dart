@@ -22,6 +22,7 @@ import '../../core/services/course_cache_service.dart';
 import '../../core/services/orientation_service.dart';
 import '../../core/services/student_activity_trace_service.dart';
 import '../../core/widgets/watermark_overlay.dart';
+import '../../core/utils/math_text_formatter.dart';
 import '../../core/widgets/edu_navigation_chrome.dart';
 import '../../core/widgets/responsive_markdown_body.dart';
 import '../../core/widgets/course_certification_card.dart';
@@ -404,17 +405,18 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
     final discHomeRoute = effectiveDiscKey == 'philo'
         ? '/philo-pocket'
         : '/discipline-space?discipline=$effectiveDiscKey';
+    final displayNotion = MathTextFormatter.format(widget.notion);
     final viewerBreadcrumbs = isStrictContributor
         ? <EduBreadcrumbItem>[
             const EduBreadcrumbItem('Accueil', route: '/contributeurs'),
             const EduBreadcrumbItem('Espace Contributeurs',
                 route: '/contributeurs'),
-            EduBreadcrumbItem(widget.notion),
+            EduBreadcrumbItem(displayNotion),
           ]
         : <EduBreadcrumbItem>[
             const EduBreadcrumbItem('Accueil', route: '/hub?view=disciplines'),
             EduBreadcrumbItem(discLabel, route: discHomeRoute),
-            EduBreadcrumbItem(widget.notion),
+            EduBreadcrumbItem(displayNotion),
           ];
 
     if (isStrictContributor) {
@@ -680,7 +682,7 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
       appBar: EduAppBar(
         fallbackRoute: discFallback,
         title: Text(
-          widget.notion,
+          displayNotion,
           style: const TextStyle(fontSize: 16, color: Colors.white),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

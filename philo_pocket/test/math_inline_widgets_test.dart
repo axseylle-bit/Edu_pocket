@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:philo_pocket/core/utils/math_text_formatter.dart';
 import 'package:philo_pocket/core/widgets/math_inline_widgets.dart';
 
 void main() {
@@ -93,6 +94,50 @@ Le vecteur $\vec{u}$(3 ; 4), l'angle $\widehat{AOB}$, la droite (d_1) et la norm
           paragraphRichText.text.toPlainText(),
           contains('restent sur la même ligne.'),
         );
+      },
+    );
+
+    testWidgets(
+      'Jetons imbriques (frac/sqrt/sub), pmatrix/cases et titres LaTeX rendus sans texte brut',
+      (tester) async {
+        const sample = r'''
+Valeur : $-\dfrac{\sqrt{3}}{2}$ et $I\left(\dfrac{x_A + x_B}{2} ; \dfrac{y_A + y_B}{2}\right)$.
+Distance : $AB = \sqrt{(x_B - x_A)^{2} + (y_B - y_A)^{2}}$.
+Vecteur : $\overrightarrow{AB} \begin{pmatrix} x_B - x_A \\ y_B - y_A \\ z_B - z_A \end{pmatrix}$.
+''';
+        final prepared = prepareRichMathMarkdown(sample);
+        expect(prepared, isNot(contains(r'\beginpmatrix')));
+        expect(prepared, isNot(contains(r'\endpmatrix')));
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: MarkdownBody(
+                data: prepared,
+                extensionSet: buildMathMarkdownExtensionSet(),
+                builders: buildMathMarkdownBuilders(),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(MathFractionWidget), findsNWidgets(3));
+        expect(find.byType(MathSqrtWidget), findsNWidgets(2));
+        expect(find.byType(MathSubscriptWidget), findsWidgets);
+        expect(find.textContaining('⟦'), findsNothing);
+        expect(find.textContaining('¦'), findsNothing);
+        expect(find.textContaining('⟧'), findsNothing);
+
+        final t1 = MathTextFormatter.format(r'TP 2 : SYSTÈMES DANS $\mathbb{R}^{3}$');
+        final t2 = MathTextFormatter.format(r'SÉQUENCE 14 : ÉTUDE DE LA FONCTION $\ln$');
+        final t3 = MathTextFormatter.format(r'SÉQUENCE 20 : FONCTION DU TYPE $x \mapsto \ln[u(x)]$');
+        final t4 = MathTextFormatter.format(r'SÉQUENCE 22 : FONCTION DU TYPE $x \mapsto e^{u(x)}$');
+        for (final t in [t1, t2, t3, t4]) {
+          expect(t, isNot(contains(r'$')));
+          expect(t, isNot(contains(r'\mathbb')));
+          expect(t, isNot(contains(r'\mapsto')));
+        }
       },
     );
   });

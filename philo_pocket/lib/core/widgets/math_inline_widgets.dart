@@ -17,10 +17,6 @@ const String _kOpenToken = '⟦';
 const String _kCloseToken = '⟧';
 const String _kPairSep = '¦';
 
-final RegExp _kMathTokenRegex = RegExp(
-  r'⟦(angle|sqrt|vec|frac|sub):([^⟧]+)⟧',
-);
-
 /// Extension Markdown GFM enrichie de la syntaxe mathématique inline.
 md.ExtensionSet buildMathMarkdownExtensionSet() {
   return md.ExtensionSet(
@@ -596,15 +592,139 @@ String _tokenizeInlineFractions(String input) {
 // ---------------------------------------------------------------------------
 
 class _MathTokenInlineSyntax extends md.InlineSyntax {
-  _MathTokenInlineSyntax() : super(_kMathTokenRegex.pattern);
+  _MathTokenInlineSyntax() : super(r'⟦(angle|sqrt|vec|frac|sub):');
 
   @override
-  bool onMatch(md.InlineParser parser, Match match) {
-    final type = match.group(1)!;
-    final payload = match.group(2)!;
+  bool tryMatch(md.InlineParser parser, [int? startMatchPos]) {
+    final start = startMatchPos ?? parser.pos;
+    final m = pattern.matchAsPrefix(parser.source, start);
+    if (m == null) return false;
+    final type = m.group(1)!;
+    final closeIdx = _findClosingMathToken(parser.source, m.end);
+    if (closeIdx == -1) return false;
+    final payload = parser.source.substring(m.end, closeIdx);
+    parser.writeText();
     parser.addNode(md.Element.text('math_$type', payload));
+    parser.consume(closeIdx + 1 - start);
     return true;
   }
+
+  @override
+  bool onMatch(md.InlineParser parser, Match match) => true;
+}
+
+int _findClosingMathToken(String source, int contentStart) {
+  var depth = 1;
+  for (var i = contentStart; i < source.length; i++) {
+    final ch = source[i];
+    if (ch == _kOpenToken) {
+      depth++;
+    } else if (ch == _kCloseToken) {
+      depth--;
+      if (depth == 0) return i;
+    }
+  }
+  return -1;
+}
+
+List<String> _splitTopLevelPair(String payload) {
+  var depth = 0;
+  for (var i = 0; i < payload.length; i++) {
+    final ch = payload[i];
+    if (ch == _kOpenToken) {
+      depth++;
+    } else if (ch == _kCloseToken) {
+      if (depth > 0) depth--;
+    } else if (ch == _kPairSep && depth == 0) {
+      return [payload.substring(0, i), payload.substring(i + 1)];
+    }
+  }
+  return [payload];
+}
+
+Widget? _buildSingleMathTokenWidget(
+  String type,
+  String payload,
+  TextStyle style,
+) {
+  switch (type) {
+    case 'angle':
+      return MathAngleWidget(letters: payload, style: style);
+    case 'sqrt':
+      return MathSqrtWidget(radicand: payload, style: style);
+    case 'vec':
+      return MathVectorWidget(label: payload, style: style);
+    case 'frac':
+      final parts = _splitTopLevelPair(payload);
+      if (parts.length != 2) return null;
+      return MathFractionWidget(
+        numerator: parts[0],
+        denominator: parts[1],
+        style: style,
+      );
+    case 'sub':
+      final parts = _splitTopLevelPair(payload);
+      if (parts.length != 2) return null;
+      return MathSubscriptWidget(
+        base: parts[0],
+        subscript: parts[1],
+        style: style,
+      );
+    default:
+      return null;
+  }
+}
+
+Widget _buildInlineRichMathRun(String text, TextStyle style) {
+  if (!text.contains(_kOpenToken)) {
+    return Text(text, style: style, textAlign: TextAlign.center);
+  }
+  final prefixRe = RegExp(r'⟦(angle|sqrt|vec|frac|sub):');
+  final spans = <InlineSpan>[];
+  var cursor = 0;
+
+  while (cursor < text.length) {
+    final m = prefixRe.firstMatch(text.substring(cursor));
+    if (m == null) {
+      spans.add(TextSpan(text: text.substring(cursor), style: style));
+      break;
+    }
+    final absStart = cursor + m.start;
+    final contentStart = cursor + m.end;
+    if (absStart > cursor) {
+      spans.add(TextSpan(text: text.substring(cursor, absStart), style: style));
+    }
+    final closeIdx = _findClosingMathToken(text, contentStart);
+    if (closeIdx == -1) {
+      spans.add(TextSpan(text: text.substring(absStart), style: style));
+      break;
+    }
+    final type = m.group(1)!;
+    final payload = text.substring(contentStart, closeIdx);
+    final w = _buildSingleMathTokenWidget(type, payload, style);
+    if (w != null) {
+      spans.add(
+        WidgetSpan(
+          alignment: type == 'frac'
+              ? PlaceholderAlignment.middle
+              : PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: w,
+        ),
+      );
+    } else {
+      spans.add(TextSpan(text: text.substring(absStart, closeIdx + 1), style: style));
+    }
+    cursor = closeIdx + 1;
+  }
+
+  if (spans.length == 1 && spans.first is WidgetSpan) {
+    return (spans.first as WidgetSpan).child;
+  }
+  return Text.rich(
+    TextSpan(children: spans),
+    textAlign: TextAlign.center,
+  );
 }
 
 class _MathNotationElementBuilder extends MarkdownElementBuilder {
@@ -641,7 +761,7 @@ class _MathNotationElementBuilder extends MarkdownElementBuilder {
         break;
       case 'math_frac':
         alignment = PlaceholderAlignment.middle;
-        final parts = payload.split(_kPairSep);
+        final parts = _splitTopLevelPair(payload);
         if (parts.length == 2) {
           mathWidget = MathFractionWidget(
             numerator: parts[0],
@@ -653,7 +773,7 @@ class _MathNotationElementBuilder extends MarkdownElementBuilder {
         }
         break;
       case 'math_sub':
-        final parts = payload.split(_kPairSep);
+        final parts = _splitTopLevelPair(payload);
         if (parts.length == 2) {
           mathWidget = MathSubscriptWidget(
             base: parts[0],
@@ -861,17 +981,15 @@ class MathSqrtWidget extends StatelessWidget {
     final radicalWidth = math.max(8.5, fontSize * 0.62);
 
     final trimmed = radicand.trim();
-    final quotientMatch = _kInnerQuotientRegex.firstMatch(trimmed);
+    final quotientMatch =
+        trimmed.contains(_kOpenToken) ? null : _kInnerQuotientRegex.firstMatch(trimmed);
     final Widget innerChild = quotientMatch != null
         ? MathFractionWidget(
             numerator: quotientMatch.group(1)!.trim(),
             denominator: quotientMatch.group(2)!.trim(),
             style: style,
           )
-        : Text(
-            trimmed,
-            style: style.copyWith(height: 1.1),
-          );
+        : _buildInlineRichMathRun(trimmed, style.copyWith(height: 1.1));
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 1.5),
@@ -951,6 +1069,9 @@ class MathFractionWidget extends StatelessWidget {
 
   Widget _buildPart(String text, TextStyle subStyle) {
     final trimmed = text.trim();
+    if (trimmed.contains(_kOpenToken)) {
+      return _buildInlineRichMathRun(trimmed, subStyle);
+    }
     if (trimmed.startsWith('√') && trimmed.length > 1) {
       return MathSqrtWidget(
         radicand: trimmed.substring(1),
@@ -974,7 +1095,7 @@ class MathFractionWidget extends StatelessWidget {
     );
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 2.5),
+      padding: const EdgeInsets.symmetric(horizontal: 2.5, vertical: 3),
       child: IntrinsicWidth(
         child: Column(
           mainAxisSize: MainAxisSize.min,

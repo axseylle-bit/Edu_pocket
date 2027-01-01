@@ -288,7 +288,7 @@ class MathTextFormatter {
   }
 
   static String _convertLatexCommandsOnly(String expr) {
-    var s = expr;
+    var s = _replaceLatexEnvironments(expr);
     s = _replaceFractions(s);
     s = _replaceRoots(s);
     s = _replaceAngles(s);
@@ -297,6 +297,33 @@ class MathTextFormatter {
     s = _replaceKnownSymbols(s);
     s = _replaceTextWrappers(s);
     s = s.replaceAll(RegExp(r'\^\s*\{\s*°\s*\}|\^\s*°'), '°');
+    return s;
+  }
+
+  static String _replaceLatexEnvironments(String input) {
+    var s = input;
+    s = s.replaceAllMapped(
+      RegExp(r'\\begin\{(?:p|b|v)?matrix\}([\s\S]*?)\\end\{(?:p|b|v)?matrix\}'),
+      (m) {
+        final body = (m.group(1) ?? '')
+            .replaceAll(r'\\', ' ; ')
+            .replaceAll('&', '  ')
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim();
+        return '($body)';
+      },
+    );
+    s = s.replaceAllMapped(
+      RegExp(r'\\begin\{cases\}([\s\S]*?)\\end\{cases\}'),
+      (m) {
+        final body = (m.group(1) ?? '')
+            .replaceAll(r'\\', ' ; ')
+            .replaceAll('&', ' ')
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim();
+        return '{ $body }';
+      },
+    );
     return s;
   }
 
@@ -380,7 +407,7 @@ class MathTextFormatter {
   }
 
   static String _convertMathExpression(String raw) {
-    var s = raw.trim();
+    var s = _replaceLatexEnvironments(raw.trim());
     if (s.isEmpty) return '';
 
     // Protéger les accolades littérales d'ensembles (\{ et \}).
