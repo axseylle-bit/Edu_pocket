@@ -35,12 +35,20 @@ class ResponsiveMarkdownBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final blocks = _parseResponsiveMarkdownBlocks(data);
+    final effectiveStyleSheet = styleSheet ?? _defaultStyleSheet(context);
+    final List<_MarkdownSegment> blocks;
+    try {
+      blocks = _parseResponsiveMarkdownBlocks(data);
+    } catch (_) {
+      return MarkdownBody(
+        data: data,
+        styleSheet: effectiveStyleSheet,
+        selectable: selectable,
+      );
+    }
     if (blocks.isEmpty) {
       return const SizedBox.shrink();
     }
-
-    final effectiveStyleSheet = styleSheet ?? _defaultStyleSheet(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {

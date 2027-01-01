@@ -11,7 +11,7 @@ class MathTextFormatter {
   static final RegExp _displayBracketRegex = RegExp(r'\\\[([\s\S]*?)\\\]');
   static final RegExp _inlineParenRegex = RegExp(r'\\\(([\s\S]*?)\\\)');
   static final RegExp _inlineDollarRegex = RegExp(
-    r'(?<!\\)\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)',
+    r'\$(?!\s)([^$\n]+)\$(?!\d)',
   );
 
   static const Map<String, String> _superscripts = {
@@ -227,8 +227,13 @@ class MathTextFormatter {
       (m) => _convertMathExpression(m.group(1) ?? ''),
     );
     out = out.replaceAllMapped(_inlineDollarRegex, (m) {
+      if (m.start > 0 && out[m.start - 1] == r'\') {
+        return m.group(0) ?? '';
+      }
       final inner = m.group(1) ?? '';
-      if (_looksLikeCurrencyProse(inner)) {
+      if (inner.endsWith(' ') ||
+          inner.endsWith('\t') ||
+          _looksLikeCurrencyProse(inner)) {
         return m.group(0) ?? inner;
       }
       return _convertMathExpression(inner);

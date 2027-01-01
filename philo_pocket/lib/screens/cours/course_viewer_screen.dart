@@ -1747,16 +1747,22 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Icon(Icons.stars_rounded, color: Colors.amber.shade800, size: 20),
-                        const SizedBox(width: 6),
-                        Text(
-                          'Palier Platon • Essentiel',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: Colors.amber.shade900),
-                        ),
-                      ],
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Icon(Icons.stars_rounded, color: Colors.amber.shade800, size: 20),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              'Palier Platon • Essentiel',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: Colors.amber.shade900),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
@@ -1825,16 +1831,22 @@ class _CourseViewerScreenState extends ConsumerState<CourseViewerScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Row(
-                      children: [
-                        Icon(Icons.workspace_premium, color: Color(0xFF6A4C93), size: 20),
-                        SizedBox(width: 6),
-                        Text(
-                          'Palier Aristote • Confort',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: Color(0xFF6A4C93)),
-                        ),
-                      ],
+                    const Expanded(
+                      child: Row(
+                        children: [
+                          Icon(Icons.workspace_premium, color: Color(0xFF6A4C93), size: 20),
+                          SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              'Palier Aristote • Confort',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5, color: Color(0xFF6A4C93)),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(

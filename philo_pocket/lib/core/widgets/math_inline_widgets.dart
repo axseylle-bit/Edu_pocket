@@ -46,6 +46,17 @@ Map<String, MarkdownElementBuilder> buildMathMarkdownBuilders({
   };
 }
 
+bool _isPrecededBy(String source, int start, RegExp forbidden) {
+  if (start <= 0) return false;
+  return forbidden.hasMatch(source[start - 1]);
+}
+
+final RegExp _kAlphaOpenRegex = RegExp(r'[A-Za-z⟦]');
+final RegExp _kAlphaNumOpenRegex = RegExp(r'[A-Za-z0-9⟦]');
+final RegExp _kAlphaNumUnderOpenRegex = RegExp(r'[A-Za-z0-9_⟦]');
+final RegExp _kFracPrefixAlphaRegex = RegExp(r'[A-Za-z0-9/⟦¦]');
+final RegExp _kFracPrefixNumRegex = RegExp(r'[0-9A-Za-z.,/⟦¦]');
+
 /// Indique si le texte contient au moins un jeton mathématique graphique.
 bool containsRichMathTokens(String text) => text.contains(_kOpenToken);
 
@@ -179,8 +190,11 @@ String _tokenizeAngles(String input) {
   // d) Toute notation 3 lettres portant déjà un chapeau au milieu (BÂC, AÔB,
   //    MÔM', AB̂C) même sans "mes" devant (ex. cos(BÂC), BÂC = 45°).
   s = s.replaceAllMapped(
-    RegExp(r"(?<![A-Za-z⟦])([A-Z]\x27?(?:[ÂÊÎÔÛ]|[A-Z]\u0302)\x27?[A-Z]\x27?)(?![A-Za-z⟧])"),
-    (m) => '${_kOpenToken}angle:${_stripCircumflex(m.group(1)!)}$_kCloseToken',
+    RegExp(r"([A-Z]\x27?(?:[ÂÊÎÔÛ]|[A-Z]\u0302)\x27?[A-Z]\x27?)(?![A-Za-z⟧])"),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaOpenRegex)) return m.group(0)!;
+      return '${_kOpenToken}angle:${_stripCircumflex(m.group(1)!)}$_kCloseToken';
+    },
   );
 
   return s;
@@ -302,8 +316,9 @@ String _tokenizeVectors(String input) {
 
   // h) Coordonnées de vecteur à 2 majuscules : AB(xB - xA ; yB - yA), AB(-4 ; 7)
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9⟦])([A-Z]{2}\x27?)(?=\s*\([^()]*;[^()]*\))'),
+    RegExp(r'([A-Z]{2}\x27?)(?=\s*\([^()]*;[^()]*\))'),
     (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaNumOpenRegex)) return m.group(0)!;
       final v = m.group(1)!;
       if (!_isValidGeometricVectorName(v)) return m.group(0)!;
       return '${_kOpenToken}vec:$v$_kCloseToken';
@@ -324,34 +339,48 @@ String _tokenizeSubscripts(String input) {
 
   // b) Symétries et indices avec underscore : S_O, S_(d), S_I, x_A, y_B, C_1, u_n, V_total
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9_⟦])([A-Za-z])_(\([A-Za-zΔ0-9\x27]+\)|[A-Za-z0-9\x27]{1,12})(?![A-Za-z0-9_⟧])'),
-    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+    RegExp(r'([A-Za-z])_(\([A-Za-zΔ0-9\x27]+\)|[A-Za-z0-9\x27]{1,12})(?![A-Za-z0-9_⟧])'),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaNumUnderOpenRegex)) return m.group(0)!;
+      return '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken';
+    },
   );
 
   // c) Coordonnées / abscisses / ordonnées collées sans underscore :
   //    xA, xB, yA, yB, xM, yM, xK, yK, xN, yN, yB2, xM'
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9⟦])([xy])([A-Z][0-9\x27]?)(?![A-Za-z0-9⟧])'),
-    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+    RegExp(r'([xy])([A-Z][0-9\x27]?)(?![A-Za-z0-9⟧])'),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaNumOpenRegex)) return m.group(0)!;
+      return '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken';
+    },
   );
 
   // d) Points indicés collés (A1B1 -> A₁B₁, A2B2 -> A₂B₂)
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9⟦])([A-Z])([1-4])([A-Z])([1-4])(?![A-Za-z0-9⟧])'),
-    (m) =>
-        '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken${_kOpenToken}sub:${m.group(3)!}$_kPairSep${m.group(4)!}$_kCloseToken',
+    RegExp(r'([A-Z])([1-4])([A-Z])([1-4])(?![A-Za-z0-9⟧])'),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaNumOpenRegex)) return m.group(0)!;
+      return '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken${_kOpenToken}sub:${m.group(3)!}$_kPairSep${m.group(4)!}$_kCloseToken';
+    },
   );
 
   // e) Statistiques, droites, triangles, volumes, aires et points indicés collés :
   //    x1..x4, xp, n1..n4, np, d1, d2, T1..T4, L1, L2, k1, k2, V1, V2, S1, S2, P1, P2, A1, B2
   //    (sans toucher à C1..C4 critères)
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9⟦])([dTLkxyunVSPAOBRh])([0-4])(?![A-Za-z0-9⟧])'),
-    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+    RegExp(r'([dTLkxyunVSPAOBRh])([0-4])(?![A-Za-z0-9⟧])'),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaNumOpenRegex)) return m.group(0)!;
+      return '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken';
+    },
   );
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9⟦])([xn])(p)(?![A-Za-z0-9⟧])'),
-    (m) => '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+    RegExp(r'([xn])(p)(?![A-Za-z0-9⟧])'),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kAlphaNumOpenRegex)) return m.group(0)!;
+      return '${_kOpenToken}sub:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken';
+    },
   );
 
   return s;
@@ -504,8 +533,9 @@ String _tokenizeInlineFractions(String input) {
   //    AB/2, AP/2, OM'/OM (2 majuscules / 2 majuscules ou entier 1..2 chiffres)
   //    Exclut les sigles courants (IPN/IGS, PC/SVT, TD/TP, QCM/TD).
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9/⟦¦])([A-Z]{2}\x27?)\s*/\s*([A-Z]{2}\x27?|\d{1,2})(?![A-Za-z0-9/⟧])'),
+    RegExp(r'([A-Z]{2}\x27?)\s*/\s*([A-Z]{2}\x27?|\d{1,2})(?![A-Za-z0-9/⟧])'),
     (m) {
+      if (_isPrecededBy(s, m.start, _kFracPrefixAlphaRegex)) return m.group(0)!;
       final numStr = m.group(1)!;
       final denStr = m.group(2)!;
       const excluded = {'PC', 'TD', 'TP', 'IP', 'SV', 'CE', 'CM', 'BE'};
@@ -518,15 +548,19 @@ String _tokenizeInlineFractions(String input) {
 
   // d) Quotients algébriques & puissances : a/b, aᵐ/aⁿ, 1/aⁿ, 28/10², 125/10³
   s = s.replaceAllMapped(
-    RegExp(r'(?<![A-Za-z0-9/⟦¦])([abxyknp][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]*|\d{1,3})\s*/\s*([abxyknp][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]*|10[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]+)(?![A-Za-z0-9/⟧])'),
-    (m) => '${_kOpenToken}frac:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken',
+    RegExp(r'([abxyknp][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]*|\d{1,3})\s*/\s*([abxyknp][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]*|10[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐᵖᵏ⁻]+)(?![A-Za-z0-9/⟧])'),
+    (m) {
+      if (_isPrecededBy(s, m.start, _kFracPrefixAlphaRegex)) return m.group(0)!;
+      return '${_kOpenToken}frac:${m.group(1)!}$_kPairSep${m.group(2)!}$_kCloseToken';
+    },
   );
 
   // e) Fractions numériques (1 à 3 chiffres / 1 à 3 chiffres, ex. 3/4, 12/18,
   //    -15/3) en excluant les décimaux (4,2 / 7, 11,93 / 20), les barèmes (/20 pts) et les dates (2026/2027).
   s = s.replaceAllMapped(
-    RegExp(r'(?<![0-9A-Za-z.,/⟦¦])(-?\d{1,3})\s*/\s*(\d{1,3})(?![0-9A-Za-z/⟧]|[.,]\d)'),
+    RegExp(r'(-?\d{1,3})\s*/\s*(\d{1,3})(?![0-9A-Za-z/⟧]|[.,]\d)'),
     (m) {
+      if (_isPrecededBy(s, m.start, _kFracPrefixNumRegex)) return m.group(0)!;
       final numStr = m.group(1)!;
       final denStr = m.group(2)!;
       final after = s.substring(m.end).trimLeft().toLowerCase();
