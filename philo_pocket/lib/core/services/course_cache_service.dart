@@ -6,7 +6,14 @@ class CourseCacheService {
   static const String _cachePrefix = 'course_cache_';
   static const String _dbOverridePrefix = 'course_db_override_';
   // Bump when the bundled curriculum assets are replaced in a new app release.
-  static const String _assetCacheVersion = '2026-11-22-1';
+  static const String _assetCacheVersion = '2027-01-01-1';
+
+  static bool _isHtmlFallback(String content) {
+    final head = content.trimLeft().toLowerCase();
+    return head.startsWith('<!doctype html') ||
+        head.startsWith('<html') ||
+        (head.contains('<head>') && head.contains('<style>'));
+  }
 
   String _cacheKey(String notion, String assetPath) =>
       '$_cachePrefix${Uri.encodeComponent('$_assetCacheVersion|$notion|$assetPath')}';
@@ -45,7 +52,13 @@ class CourseCacheService {
 
     if (defaultAssetPath.startsWith('assets/')) {
       try {
-        return await rootBundle.loadString(defaultAssetPath);
+        final content = await rootBundle.loadString(defaultAssetPath);
+        if (_isHtmlFallback(content)) {
+          throw Exception(
+            'Mise à jour disponible : veuillez actualiser l\'application pour charger ce cours.',
+          );
+        }
+        return content;
       } catch (e) {
         throw Exception('Erreur lors de la récupération du cours : $e');
       }
@@ -55,12 +68,19 @@ class CourseCacheService {
     final cacheKey = _cacheKey(notion, defaultAssetPath);
 
     final cachedContent = prefs.getString(cacheKey);
-    if (cachedContent != null && cachedContent.isNotEmpty) {
+    if (cachedContent != null &&
+        cachedContent.isNotEmpty &&
+        !_isHtmlFallback(cachedContent)) {
       return cachedContent;
     }
 
     try {
       final content = await rootBundle.loadString(defaultAssetPath);
+      if (_isHtmlFallback(content)) {
+        throw Exception(
+          'Mise à jour disponible : veuillez actualiser l\'application pour charger ce cours.',
+        );
+      }
       await prefs.setString(cacheKey, content);
       return content;
     } catch (e) {

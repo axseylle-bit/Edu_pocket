@@ -2157,7 +2157,7 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                       'notion': notion,
                       'discipline': _discipline,
                       'niveau': _discipline == 'philo' ? _niveauPhilo : _niveau,
-                      'serie': _discipline == 'philo' ? _seriePhilo : '',
+                      'serie': _seriePhilo,
                     }).toString());
                     _loadData();
                   },
