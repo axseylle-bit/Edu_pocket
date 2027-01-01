@@ -17,7 +17,7 @@ DECLARE
     v_scoped_pole TEXT := NULL;
     v_poles JSONB := '[]'::jsonb;
     v_recent_contributions JSONB := '[]'::jsonb;
-    v_counts JSONB := jsonb_build_object(
+    v_counts JSONB := jsonb_build_object(c
         'total', 0,
         'published', 0,
         'pending_review', 0,

@@ -12,7 +12,7 @@
 -- - Script 100 % idempotent (rejouable sans erreur dans Supabase SQL Editor).
 -- ==============================================================================
 
--- 1. Ajouter `dpf_deputy` dans la contrainte CHECK des rôles sur public.utilisateurs
+-- 1. Ajouter `dpf_deputy` dans la cotout ntrainte CHECK des rôles sur public.utilisateurs
 DO $$
 DECLARE
     role_constraint RECORD;

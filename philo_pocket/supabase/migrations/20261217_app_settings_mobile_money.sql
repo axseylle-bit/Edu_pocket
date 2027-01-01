@@ -1,7 +1,7 @@
 -- ==============================================================================
 -- 20261217 — Paramétrage centralisé Mobile Money & Tarifs (`public.app_settings`)
 -- ------------------------------------------------------------------------------
--- Stocke les numéros Airtel Money & Moov Money ainsi que les tarifs mensuels
+-- Stocke les numéros Airtel Money/ & Moov Money ainsi que les tarifs mensuels
 -- officiels dans une table unique lue dynamiquement par EduPocket / PhiloPocket.
 -- Lecture autorisée à tous (anon + authenticated), écriture réservée Super Admin.
 -- ==============================================================================
