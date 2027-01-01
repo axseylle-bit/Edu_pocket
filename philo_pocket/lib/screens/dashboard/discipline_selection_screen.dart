@@ -140,13 +140,6 @@ class _DisciplineSelectionScreenState
   }
 
   void _openDoor(int streamIndex) {
-    if (streamIndex == 1 && _studentState.isStudentPhiloOnlyMode) {
-      _showComingSoonModal(
-        context,
-        title: 'Enseignement Technique & Pro',
-      );
-      return;
-    }
     if (widget.isOnboarding) {
       final streamParam = streamIndex == 1 ? 'tech' : 'general';
       final router = GoRouter.maybeOf(context);
@@ -194,7 +187,7 @@ class _DisciplineSelectionScreenState
           ],
         ),
         content: const Text(
-          'Bientôt disponible ! Nos Enseignants Contributeurs préparent activement cet espace. En attendant, PhiloPocket est déjà 100 % ouvert pour tes révisions de Philosophie.',
+          'Bientôt disponible ! Nos Enseignants Contributeurs préparent activement cet espace. En attendant, le Pôle Sciences (Maths, Physique-Chimie, SVT), PhiloPocket et les matières générales de la voie Technique & Pro sont déjà ouverts.',
           style: TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.textDark),
         ),
         actions: [
@@ -205,16 +198,18 @@ class _DisciplineSelectionScreenState
           ElevatedButton(
             onPressed: () {
               Navigator.of(dialogContext).pop();
-              _pushRoute('/philo-pocket');
+              _pushRoute(
+                '/discipline-space?discipline=science&pole=science&label=P%C3%B4le%20Sciences',
+              );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: AppColors.poleSciences,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text('Ouvrir PhiloPocket'),
+            child: const Text('Explorer le Pôle Sciences'),
           ),
         ],
       ),
@@ -430,30 +425,18 @@ class _DisciplineSelectionScreenState
                             Expanded(
                               child: _ArchitecturalDoorCard(
                                 key: const Key('door_tech'),
-                                eyebrow: studentState.isStudentPhiloOnlyMode
-                                    ? 'BIENTÔT'
-                                    : 'VOIE DE DROITE',
+                                eyebrow: 'VOIE DE DROITE',
                                 title: 'Enseignement Technique & Pro',
-                                subtitle: studentState.isStudentPhiloOnlyMode
-                                    ? 'En préparation avec nos\nEnseignants Contributeurs'
-                                    : 'CET dès la 4e · CAP\nSTI, STL, STMG',
-                                sealOverline: studentState.isStudentPhiloOnlyMode
-                                    ? 'BIENTÔT'
-                                    : 'LTNOB · IFETP · Léconi · Nkok',
-                                sealTitle: studentState.isStudentPhiloOnlyMode
-                                    ? 'Ouverture prochaine'
-                                    : '7 Secteurs · 45+ Filières',
-                                ctaLabel: studentState.isStudentPhiloOnlyMode
-                                    ? 'Bientôt'
-                                    : 'Ouvrir →',
+                                subtitle: 'CET dès la 4e · CAP\nSTI, STL, STMG',
+                                sealOverline: 'LTNOB · IFETP · Léconi · Nkok',
+                                sealTitle: '7 Secteurs · 45+ Filières',
+                                ctaLabel: 'Ouvrir →',
                                 gradient: AppColors.techDoorGradient,
                                 accentColor: AppColors.techCopperLight,
                                 borderColor:
                                     AppColors.techCopper.withValues(alpha: 0.65),
                                 showBlueprintGrid: true,
-                                icon: studentState.isStudentPhiloOnlyMode
-                                    ? Icons.hourglass_top_rounded
-                                    : Icons.precision_manufacturing_rounded,
+                                icon: Icons.precision_manufacturing_rounded,
                                 isRightAlignedCta: false,
                                 isCompact: isShortViewport,
                                 onTap: () => _openDoor(1),
@@ -502,8 +485,7 @@ class _DisciplineSelectionScreenState
   // ===========================================================================
   Widget _buildDisciplinesShell(
       BuildContext context, StudentState studentState) {
-    final isStudentPhiloOnly = studentState.isStudentPhiloOnlyMode;
-    final isGeneral = isStudentPhiloOnly ? true : _selectedStreamIndex == 0;
+    final isGeneral = _selectedStreamIndex == 0;
     final profileLabel = studentState.hasConfiguredProfile
         ? '${studentState.niveau} · ${studentState.serie}'
         : 'Configurer ma classe';
@@ -699,22 +681,11 @@ class _DisciplineSelectionScreenState
                       onTap: () => setState(() => _selectedStreamIndex = 0),
                     ),
                     _StreamPillButton(
-                      label: isStudentPhiloOnly
-                          ? 'Technique & Pro · Bientôt'
-                          : 'Enseignement Technique & Pro',
+                      label: 'Enseignement Technique & Pro',
                       isSelected: !isGeneral,
                       selectedColor: AppColors.techBlueprintDark,
                       selectedTextColor: AppColors.techCopperLight,
-                      onTap: () {
-                        if (isStudentPhiloOnly) {
-                          _showComingSoonModal(
-                            context,
-                            title: 'Enseignement Technique & Pro',
-                          );
-                          return;
-                        }
-                        setState(() => _selectedStreamIndex = 1);
-                      },
+                      onTap: () => setState(() => _selectedStreamIndex = 1),
                     ),
                   ],
                 ),

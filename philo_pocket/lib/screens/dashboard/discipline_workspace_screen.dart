@@ -67,6 +67,7 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
     final hasResources = isTechnique || discipline.id == 'philo';
 
     if (student.isStudentPhiloOnlyMode &&
+        !isTechnique &&
         !const {'philo', 'science', 'maths', 'pc', 'svt'}.contains(discipline.id)) {
       return Scaffold(
         backgroundColor: const Color(0xFFF8F7F3),
@@ -116,7 +117,7 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      'Cet espace est en cours de préparation par nos Enseignants Contributeurs. PhiloPocket est déjà entièrement ouvert pour tes révisions de Philosophie.',
+                      'Cet espace est en cours de préparation par nos Enseignants Contributeurs. En attendant, le Pôle Sciences (Maths, Physique-Chimie, SVT), PhiloPocket et les matières générales de la voie Technique & Pro sont déjà ouverts.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13.5,
@@ -128,11 +129,13 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton.icon(
-                        onPressed: () => context.go('/philo-pocket'),
-                        icon: const Icon(Icons.auto_stories_rounded, size: 18),
-                        label: const Text('Ouvrir PhiloPocket'),
+                        onPressed: () => context.go(
+                          '/discipline-space?discipline=science&pole=science&label=P%C3%B4le%20Sciences',
+                        ),
+                        icon: const Icon(Icons.science_rounded, size: 18),
+                        label: const Text('Explorer le Pôle Sciences'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
+                          backgroundColor: AppColors.poleSciences,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 13),
                           shape: RoundedRectangleBorder(
@@ -200,6 +203,10 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
             const _SectionLabel('DISCIPLINES DE CET ESPACE'),
             const SizedBox(height: 10),
             ...children.map((id) => _buildDisciplineTile(context, id)),
+            const SizedBox(height: 18),
+          ],
+          if (isTechnique && !isPole) ...[
+            _buildTechnicalCommonCoreSection(context, discipline, student),
             const SizedBox(height: 18),
           ],
           if (!isPole) ...[
@@ -852,6 +859,116 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
         'ses',
         'eco_familiale',
       }.contains(id);
+
+  Widget _buildTechnicalCommonCoreSection(
+    BuildContext context,
+    _DisciplineDefinition discipline,
+    StudentState student,
+  ) {
+    final id = discipline.id.toLowerCase();
+    final isCet = id.startsWith('cet') || id.contains('cap');
+    final isStmg = id.contains('stmg') ||
+        id.startsWith('g1') ||
+        id.startsWith('g2') ||
+        id.startsWith('g3') ||
+        id.contains('transit');
+    final isBioLab = id.contains('stl') || id.contains('agri') || id.contains('bio');
+
+    final philoSerie = isStmg
+        ? 'STMG'
+        : (id.contains('pro') || id.contains('tga') || id.contains('tcg') || isCet)
+            ? 'PRO'
+            : 'SI';
+    final mathsNiveau = isCet
+        ? '3ème'
+        : (isStmg ? 'Tle A1' : 'Tle C');
+    final pcNiveau = isCet ? '3ème' : 'Tle C';
+    final svtNiveau = isCet ? '3ème' : 'Tle D';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const _SectionLabel('COURS GÉNÉRAUX AU PROGRAMME (CONFORMES IPN)'),
+        const SizedBox(height: 10),
+        if (!isCet)
+          _buildSpaceTile(
+            context,
+            icon: Icons.auto_stories_rounded,
+            title: 'Philosophie (Série $philoSerie)',
+            description:
+                'Programme et progression officielle IPN de Philosophie adaptés à la filière.',
+            status: 'Disponible',
+            onTap: () => context.push(
+              Uri(
+                path: '/cours',
+                queryParameters: {
+                  'discipline': 'philo',
+                  'pole': 'philo',
+                  'niveau': 'Tle',
+                  'serie': philoSerie,
+                },
+              ).toString(),
+            ),
+          ),
+        _buildSpaceTile(
+          context,
+          icon: Icons.calculate_rounded,
+          title: 'Mathématiques ($mathsNiveau)',
+          description:
+              'Cours et séquences de Mathématiques alignés sur la progression IPN.',
+          status: 'Disponible',
+          onTap: () => context.push(
+            Uri(
+              path: '/cours',
+              queryParameters: {
+                'discipline': 'maths',
+                'pole': 'science',
+                'niveau': mathsNiveau,
+              },
+            ).toString(),
+          ),
+        ),
+        if (!isStmg)
+          _buildSpaceTile(
+            context,
+            icon: Icons.science_rounded,
+            title: 'Physique-Chimie ($pcNiveau)',
+            description:
+                'Cours et fiches de Physique-Chimie conformes à la progression IPN.',
+            status: 'Disponible',
+            onTap: () => context.push(
+              Uri(
+                path: '/cours',
+                queryParameters: {
+                  'discipline': 'pc',
+                  'pole': 'science',
+                  'niveau': pcNiveau,
+                },
+              ).toString(),
+            ),
+          ),
+        if (isBioLab || isCet)
+          _buildSpaceTile(
+            context,
+            icon: Icons.biotech_rounded,
+            title: 'S.V.T. / Biologie ($svtNiveau)',
+            description:
+                'Cours de Sciences de la Vie et de la Terre alignés sur la progression IPN.',
+            status: 'Disponible',
+            onTap: () => context.push(
+              Uri(
+                path: '/cours',
+                queryParameters: {
+                  'discipline': 'svt',
+                  'pole': 'science',
+                  'niveau': svtNiveau,
+                },
+              ).toString(),
+            ),
+          ),
+      ],
+    );
+  }
 
   String _pretty(String value) => value
       .replaceAll('_', ' ')

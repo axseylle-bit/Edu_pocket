@@ -634,6 +634,7 @@ final GoRouter appRouter = GoRouter(
         final discipline = state.uri.queryParameters['discipline'];
         final niveau = state.uri.queryParameters['niveau'];
         final pole = state.uri.queryParameters['pole'];
+        final serie = state.uri.queryParameters['serie'];
         return TeacherValidatedAccessGate(
           featureTitle: 'Cours complets',
           discipline: discipline ?? pole,
@@ -641,6 +642,7 @@ final GoRouter appRouter = GoRouter(
             initialDiscipline: discipline,
             initialNiveau: niveau,
             initialPole: pole,
+            initialSerie: serie,
           ),
         );
       },

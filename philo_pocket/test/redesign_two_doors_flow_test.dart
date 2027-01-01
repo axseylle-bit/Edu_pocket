@@ -121,7 +121,7 @@ void main() {
         await tester.binding.setSurfaceSize(const Size(390, 844));
         addTearDown(() => tester.binding.setSurfaceSize(null));
 
-        // 1. Élève : la porte Technique affiche Bientôt et ouvre le message Bientôt disponible
+        // 1. Élève : la porte Technique ouvre désormais les filières Techniques & Pro
         await tester.pumpWidget(
           const ProviderScope(
             key: ValueKey('door_tech_student'),
@@ -139,8 +139,7 @@ void main() {
         await tester.tap(find.byKey(const Key('door_tech')));
         await tester.pumpAndSettle();
 
-        expect(find.textContaining('Bientôt disponible'), findsOneWidget);
-        expect(find.text('Lycées Techniques & Professionnels'), findsNothing);
+        expect(find.text('Lycées Techniques & Professionnels'), findsOneWidget);
 
         // 2. Enseignant Partenaire : arrive directement sur la vitrine et peut ouvrir la voie Technique & Pro
         await tester.pumpWidget(
@@ -866,7 +865,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('EPS — Bientôt'), findsOneWidget);
-        expect(find.text('Ouvrir PhiloPocket'), findsOneWidget);
+        expect(find.text('Explorer le Pôle Sciences'), findsOneWidget);
+        expect(find.text('Ouvrir PhiloPocket'), findsNothing);
         expect(tester.takeException(), isNull);
 
         // 1. Enseignant Partenaire sur EPS : pas de cours embarqué -> En préparation sur les 4 espaces
@@ -934,6 +934,15 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('Électrotechnique (F3)'), findsWidgets);
+        expect(find.text('Philosophie (Série SI)'), findsOneWidget);
+        expect(find.text('Mathématiques (Tle C)'), findsOneWidget);
+        expect(find.text('Physique-Chimie (Tle C)'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Espace cours'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Espace cours'), findsOneWidget);
         expect(find.text('Espace progression'), findsOneWidget);
         await tester.scrollUntilVisible(
