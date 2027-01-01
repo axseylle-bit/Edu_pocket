@@ -2066,15 +2066,23 @@ class _CoursScreenState extends ConsumerState<CoursScreen> {
                     lowerNotion.startsWith('introduction au segment') ||
                     lowerNotion.startsWith('introduction générale') ||
                     lowerNotion.startsWith('introduction generale');
+                final isScienceDisc =
+                    const {'maths', 'pc', 'svt'}.contains(_discipline);
                 final notionMonthLabel = _discipline == 'philo'
                     ? ProgrammeOfficiel.getPhilosophieMoisLabelForNotion(
                         niveau: _niveauPhilo,
                         serie: _seriePhilo,
                         notion: notion,
                       )
-                    : null;
-                final isScienceDisc =
-                    const {'maths', 'pc', 'svt'}.contains(_discipline);
+                    : isScienceDisc
+                        ? SocrateAccessPolicy.getScienceMoisLabelForNotion(
+                            discipline: _discipline,
+                            niveau: _niveau,
+                            serie: _effectiveScienceSerie(),
+                            notion: notion,
+                            trimestre: trimestre,
+                          )
+                        : null;
                 final socrateAccess = _discipline == 'philo'
                     ? SocrateAccessPolicy.evaluatePhiloNotionAccess(
                         student: studentState,

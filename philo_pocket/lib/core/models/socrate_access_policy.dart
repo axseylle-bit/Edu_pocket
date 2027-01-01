@@ -218,8 +218,11 @@ class SocrateAccessPolicy {
   }
 
   /// Évalue l'accès à une notion du Pôle Sciences (`maths`, `pc`, `svt`) pour
-  /// les élèves uniquement : 1er trimestre visible gratuitement, puis frais
-  /// d'inscription (1 000 F) ou formule Darwin/Newton dès le 2e trimestre.
+  /// les élèves uniquement :
+  /// 1. Déverrouillage mensuel automatique (les mois futurs restent bloqués
+  ///    même après paiement, puis s'ouvrent automatiquement à l'entrée du mois).
+  /// 2. 1er trimestre (1er–3e mois) visible gratuitement sans frais.
+  /// 3. Dès le 2e trimestre (4e mois+), les 1 000 F (ou Darwin/Newton) sont requis.
   static SocrateCourseAccess evaluateScienceNotionAccess({
     required StudentState student,
     required String discipline,
@@ -243,35 +246,50 @@ class SocrateAccessPolicy {
       );
     }
 
-    final resolvedTrimestre = trimestre ??
-        _findScienceTrimestreForNotion(
-          discipline: discipline,
-          niveau: niveau,
-          serie: serie,
-          notion: notion,
-        );
+    final resolved = _resolveScienceTrimestreAndMois(
+      discipline: discipline,
+      niveau: niveau,
+      serie: serie,
+      notion: notion,
+      hintTrimestre: trimestre,
+    );
 
-    // 1er Trimestre : visible et accessible gratuitement avant d'exiger les 1 000 F.
-    if (resolvedTrimestre == null || resolvedTrimestre <= 1) {
+    if (resolved == null) {
       return SocrateCourseAccess(
         reason: SocrateCourseLockReason.unlocked,
         currentMois: currentMois,
       );
     }
 
-    // 3e Trimestre encore futur pendant les 1er et 2e trimestres (octobre à mars).
-    if (resolvedTrimestre == 3 && currentMois <= 6) {
+    // 1. Déverrouillage progressif mensuel : les mois futurs restent floutés
+    //    et se débloquent automatiquement dès qu'on entre dans le mois prévu.
+    if (resolved.mois > currentMois) {
+      final isNextMonth = resolved.mois == currentMois + 1;
+      final calMonth = calendarMonthNameForIpnMois(resolved.mois);
+      final badge = isNextMonth
+          ? 'Bientôt disponible – Déblocage le mois prochain'
+          : 'Bientôt disponible – Déblocage en $calMonth';
+      final explanation = isNextMonth
+          ? 'Ce cours est prévu au ${ProgrammeOfficiel.formatPhiloMois(resolved.mois)} de la progression officielle IPN ($calMonth). Il se débloquera automatiquement le mois prochain.'
+          : 'Ce cours est prévu au ${ProgrammeOfficiel.formatPhiloMois(resolved.mois)} de la progression officielle IPN ($calMonth). Il se débloquera automatiquement au fil des mois.';
       return SocrateCourseAccess(
         reason: SocrateCourseLockReason.futureMonth,
         currentMois: currentMois,
-        unlockMois: 7,
-        badgeLabel: 'Bientôt disponible – Déblocage au 3e trimestre',
-        explanation:
-            'Ce cours est prévu au 3e trimestre de la progression officielle IPN (avril à juin). Il se débloquera automatiquement à l\'ouverture du 3e trimestre.',
+        unlockMois: resolved.mois,
+        badgeLabel: badge,
+        explanation: explanation,
       );
     }
 
-    // 2e / 3e Trimestre : frais d'inscription annuels uniques (1 000 F) requis pour les élèves.
+    // 2. 1er Trimestre (mois 1..3) : visible et accessible gratuitement avant d'exiger les 1 000 F.
+    if (resolved.trimestre <= 1) {
+      return SocrateCourseAccess(
+        reason: SocrateCourseLockReason.unlocked,
+        currentMois: currentMois,
+      );
+    }
+
+    // 3. Dès le 2e Trimestre (mois 4+) : frais d'inscription annuels uniques (1 000 F) requis.
     final inscriptionActive =
         hasPaidSocrateInscription(student.activePalierKeys) ||
             !isEffectiveNow(now: refDate, effectiveDate: effectiveDate);
@@ -293,15 +311,38 @@ class SocrateAccessPolicy {
     );
   }
 
-  static int? _findScienceTrimestreForNotion({
+  /// Libellé du mois IPN (`1er mois`..`9e mois`) pour une notion du Pôle Sciences.
+  static String? getScienceMoisLabelForNotion({
     required String discipline,
     required String niveau,
     String? serie,
     required String notion,
+    int? trimestre,
+  }) {
+    final resolved = _resolveScienceTrimestreAndMois(
+      discipline: discipline,
+      niveau: niveau,
+      serie: serie,
+      notion: notion,
+      hintTrimestre: trimestre,
+    );
+    if (resolved == null) return null;
+    return ProgrammeOfficiel.formatPhiloMois(resolved.mois);
+  }
+
+  static ({int trimestre, int mois})? _resolveScienceTrimestreAndMois({
+    required String discipline,
+    required String niveau,
+    String? serie,
+    required String notion,
+    int? hintTrimestre,
   }) {
     final target = notion.trim().toLowerCase();
     final d = discipline.trim().toLowerCase();
-    for (var t = 1; t <= 3; t++) {
+    final trimestresToScan =
+        hintTrimestre != null ? [hintTrimestre] : const [1, 2, 3];
+
+    for (final t in trimestresToScan) {
       final Map<String, List<String>> map;
       if (d == 'pc') {
         map = ProgrammeOfficiel.getPhysiqueChimieNotions(
@@ -322,10 +363,16 @@ class SocrateAccessPolicy {
           serie: serie,
         );
       }
+      final flat = <String>[];
       for (final list in map.values) {
-        if (list.any((item) => item.trim().toLowerCase() == target)) {
-          return t;
-        }
+        flat.addAll(list);
+      }
+      if (flat.isEmpty) continue;
+      final idx = flat.indexWhere((item) => item.trim().toLowerCase() == target);
+      if (idx != -1) {
+        final baseMois = (t - 1) * 3 + 1; // T1=1, T2=4, T3=7
+        final offset = ((idx * 3) ~/ flat.length).clamp(0, 2);
+        return (trimestre: t, mois: baseMois + offset);
       }
     }
     return null;

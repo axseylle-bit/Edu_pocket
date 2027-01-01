@@ -212,8 +212,9 @@ void main() {
       );
     });
 
-    test('Pôle Sciences (élèves uniquement) : T1 ouvert, T2 requiert 1 000 F, T3 futur, Admin/Prof ouverts', () {
-      final janDate = DateTime(2027, 1, 5); // 2e trimestre (4e mois IPN)
+    test('Pôle Sciences (élèves uniquement) : T1 ouvert, T2 débloqué mois par mois après 1 000 F', () {
+      final janDate = DateTime(2027, 1, 5); // 4e mois IPN (janvier)
+      final febDate = DateTime(2027, 2, 5); // 5e mois IPN (février)
       const unpaidStudent = StudentState(
         tier: SubscriptionTier.gratuit,
         niveau: '3ème',
@@ -232,33 +233,23 @@ void main() {
         isFalse,
       );
 
-      // T2 verrouillé (1 000 F requis)
+      // T2 1re notion (4e mois = janvier) : verrouillée (1 000 F requis) sans paiement
       expect(
         SocrateAccessPolicy.evaluateScienceNotionAccess(
           student: unpaidStudent,
-          discipline: 'pc',
+          discipline: 'maths',
           niveau: '3ème',
-          notion: 'Oxydation et réduction',
+          notion: 'SÉQUENCE 16 : SYMÉTRIE ET TRANSLATION (PARTIE B : COMPOSÉE ET VECTEURS ÉGAUX)',
           trimestre: 2,
           now: janDate,
         ).reason,
         SocrateCourseLockReason.inscriptionRequired,
       );
 
-      // T3 futur en janvier
-      expect(
-        SocrateAccessPolicy.evaluateScienceNotionAccess(
-          student: unpaidStudent,
-          discipline: 'svt',
-          niveau: '3ème',
-          notion: 'Reproduction',
-          trimestre: 3,
-          now: janDate,
-        ).reason,
-        SocrateCourseLockReason.futureMonth,
-      );
-
-      // Élève avec 1 000 F (socrate_inscription) : T2 débloqué
+      // Élève avec 1 000 F (socrate_inscription) en janvier :
+      // - Notion de janvier (4e mois) -> débloquée
+      // - Notion de février (5e mois) -> encore floutée (mois prochain) en janvier,
+      //   puis débloquée automatiquement dès février !
       const paidStudent = StudentState(
         tier: SubscriptionTier.gratuit,
         activePalierKeys: ['socrate_inscription'],
@@ -267,16 +258,38 @@ void main() {
       expect(
         SocrateAccessPolicy.evaluateScienceNotionAccess(
           student: paidStudent,
-          discipline: 'pc',
+          discipline: 'maths',
           niveau: '3ème',
-          notion: 'Oxydation et réduction',
+          notion: 'SÉQUENCE 16 : SYMÉTRIE ET TRANSLATION (PARTIE B : COMPOSÉE ET VECTEURS ÉGAUX)',
           trimestre: 2,
           now: janDate,
         ).isLocked,
         isFalse,
       );
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: paidStudent,
+          discipline: 'maths',
+          niveau: '3ème',
+          notion: 'SÉQUENCE 23 : NOMBRES RÉELS (ENCADREMENTS ET OPÉRATIONS SUR LES INÉGALITÉS)',
+          trimestre: 2,
+          now: janDate,
+        ).reason,
+        SocrateCourseLockReason.futureMonth,
+      );
+      expect(
+        SocrateAccessPolicy.evaluateScienceNotionAccess(
+          student: paidStudent,
+          discipline: 'maths',
+          niveau: '3ème',
+          notion: 'SÉQUENCE 23 : NOMBRES RÉELS (ENCADREMENTS ET OPÉRATIONS SUR LES INÉGALITÉS)',
+          trimestre: 2,
+          now: febDate,
+        ).isLocked,
+        isFalse,
+      );
 
-      // Enseignant et Super Admin gardent tout ouvert (même T3)
+      // Enseignant et Super Admin gardent tout ouvert
       const teacher = StudentState(
         userRole: 'contributor',
         isValidatedTeacher: true,
@@ -285,10 +298,10 @@ void main() {
       expect(
         SocrateAccessPolicy.evaluateScienceNotionAccess(
           student: teacher,
-          discipline: 'svt',
+          discipline: 'maths',
           niveau: '3ème',
-          notion: 'Reproduction',
-          trimestre: 3,
+          notion: 'SÉQUENCE 23 : NOMBRES RÉELS (ENCADREMENTS ET OPÉRATIONS SUR LES INÉGALITÉS)',
+          trimestre: 2,
           now: janDate,
         ).isLocked,
         isFalse,
