@@ -2005,15 +2005,14 @@ class ProgrammeOfficiel {
             "Figures symétriques par rapport à un point : centre de symétrie (partie B)",
             "Palier 2 maths 5ème : intégration et remédiation",
           ],
-          "Physique-Chimie : Matière et Réactions (Palier 1)": [
+          "Physique-Chimie : Matière et État Gazeux (Palier 1)": [
             "Masse volumique d'une substance",
             "L'état gazeux",
-            "La matière à l'échelle microscopique",
             "Palier 1 physique 5ème : intégration et remédiation",
           ],
-          "Physique-Chimie : Réactions Chimiques et Corps Purs (Palier 2)": [
+          "Physique-Chimie : Échelle Microscopique et Réactions Chimiques (Palier 2)": [
+            "La matière à l'échelle microscopique",
             "Étude de quelques réactions chimiques",
-            "Corps purs et mélanges",
             "Palier 2 physique 5ème : intégration et remédiation",
           ],
           "SVT : Respiration et Occupation des Milieux de Vie (Palier 1)": [
@@ -2043,14 +2042,15 @@ class ProgrammeOfficiel {
             "Statistiques : tableaux d'effectifs et fréquences",
             "Palier 4 maths 5ème : intégration et remédiation",
           ],
-          "Physique-Chimie : Circuit Électrique et Sécurité (Palier 3)": [
-            "Le circuit électrique en série et en dérivation",
-            "Court-circuit et sécurité électrique",
+          "Physique-Chimie : Courant, Tension et Électro-aimant (Palier 3)": [
+            "Le courant électrique",
+            "La tension électrique",
+            "Aimant, bobine et électro-aimant",
             "Palier 3 physique 5ème : intégration et remédiation",
           ],
-          "Physique-Chimie : Circuit Électrique et Sécurité (Palier 4)": [
-            "Le circuit électrique en série et en dérivation",
-            "Court-circuit et sécurité électrique",
+          "Physique-Chimie : Mélanges, Corps Purs et Séparation (Palier 4)": [
+            "Mélanges et corps purs",
+            "Techniques de séparation des mélanges",
             "Palier 4 physique 5ème : intégration et remédiation",
           ],
           "SVT : Digestion et Apport Énergétique chez l'Homme (Palier 3)": [
