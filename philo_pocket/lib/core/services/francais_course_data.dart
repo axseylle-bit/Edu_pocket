@@ -206,6 +206,212 @@ const Map<String, String> francais5emeT3Assets = {
       'assets/cours_rediges/francais/5eme/trimestre_3/s06_production_orale_interview_slogans_tirade.md',
 };
 
+const Map<String, String> francais4emeT1Assets = {
+  // Séquence 1 : Le Vivre ensemble (Écrire un portrait)
+  'lecture : œuvre intégrale romanesque gabonaise & groupements (respect d\'autrui, grossesses précoces, formes de violences, empathie)':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_lecture_roman_gabonais_et_textes_vivre_ensemble.md',
+  'grammaire : déterminants composés, le groupe nominal, phrase interrogative totale et partielle, subordonnée relative':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_grammaire_determinants_gn_interrogation_relative.md',
+  'conjugaison : le groupe verbal, imparfait et passé simple dans le récit, valeurs du présent, 3e groupe au présent de l\'indicatif':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_conjugaison_gv_imparfait_passe_simple_present_3e.md',
+  'orthographe : accord du participe passé avec être et avoir, pronoms relatifs composés, adjectif verbal et participe présent':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_orthographe_participe_passe_relatifs_adjectif_verbal.md',
+  'vocabulaire : polysémie, vocabulaire de la bd, champ lexical des déviances scolaires, champ lexical du vivre ensemble':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_vocabulaire_polysemie_bd_deviances_vivre_ensemble.md',
+  'production écrite : épistolaire (correspondances et politesse), insertion du dialogue dans le récit, dialogue sur les violences, introduction d\'un texte narratif':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_production_ecrite_epistolaire_dialogue_portrait.md',
+  'production orale : débat (exprimer son point de vue), lecture suivie, étude thématique sur la vie en famille':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s01_production_orale_debat_lecture_suivie_famille.md',
+
+  // Séquence 2 : L'autonomisation et la responsabilité du citoyen (Produire un texte injonctif)
+  'lecture : texte injonctif (dénonciation des déviances, rôle du délégué de classe, conscience collective, place de l\'enfant)':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_lecture_texte_injonctif_citoyennete.md',
+  'grammaire : les discours rapportés, fonctions dans le gn et le gv, expansions circonstancielles (temps, cause, conséquence, but), pronoms relatifs':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_grammaire_discours_gn_gv_circonstancielles.md',
+  'conjugaison : concordance des temps, verbes pronominaux, le mode subjonctif et sa valeur':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_conjugaison_concordance_pronominaux_subjonctif.md',
+  'orthographe : accord des verbes irréguliers, adjectifs de couleur, emploi de « tout », homophones (leur et leurs)':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_orthographe_verbes_irreguliers_couleurs_tout_leur.md',
+  'vocabulaire : vocabulaire de la parole, litote et euphémisme, champ lexical de l\'inclusion scolaire et de l\'autonomisation':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_vocabulaire_parole_litote_euphemisme_inclusion.md',
+  'production écrite : écrire la suite d\'un récit (péripéties, dénouement), conclure un texte narratif, chronique d\'une journée au collège, responsabilité familiale':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_production_ecrite_suite_chronique_injonctif.md',
+  'production orale : dramatisation en classe, débat sur la conscience collective, jeu de rôle sur l\'autonomisation':
+      'assets/cours_rediges/francais/4eme/trimestre_1/s02_production_orale_dramatisation_debat_jeu_role.md',
+};
+
+const Map<String, String> francais4emeT2Assets = {
+  // Séquence 3 : L'intégration dans son milieu de vie et la préservation de son environnement (Produire un texte argumentatif)
+  'lecture : texte argumentatif & théâtre gabonais intégral (acceptation de l\'autre, famille recomposée, recyclage des ordures, coopératives)':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_lecture_texte_argumentatif_theatre_gabonais.md',
+  'grammaire : phrase simple et complexe, subordonnées circonstancielles de comparaison, d\'opposition, de concession ; pronoms possessifs et interrogatifs':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_grammaire_subordonnees_comparaison_opposition_concession.md',
+  'conjugaison : tournures pronominales et impersonnelles, voix active et passive, participe présent et gérondif':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_conjugaison_tournures_voix_participe_gerondif.md',
+  'orthographe : participes passés des verbes pronominaux (réfléchis, réciproques, cas particuliers), homophones (peu/peut, quelque/quel que), adjectifs numéraux cardinaux, accord de « tout »':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_orthographe_pronominaux_homophones_numeraux_tout.md',
+  'vocabulaire : la versification, figures d\'opposition (antithèse, oxymore), connecteurs logiques, champ lexical de l\'environnement scolaire':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_vocabulaire_versification_opposition_connecteurs_environnement.md',
+  'production écrite : du paragraphe au texte argumentatif, plan thématique, plans critique et analytique, texte poétique écologique':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_production_ecrite_argumentatif_plans_poesie.md',
+  'production orale : étapes du raisonnement (compréhension du sujet, analyse du problème), structurer sa pensée, l\'interview':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s03_production_orale_raisonnement_structurer_interview.md',
+
+  // Séquence 4 : Le bon usage des TIC dans la vie courante (Produire une lettre administrative)
+  'lecture : lettre administrative & textes sur les tic (gestion de l\'info en ligne, blog/chroniques, supports numériques, intelligence artificielle)':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_lecture_lettre_administrative_tic.md',
+  'grammaire : subordonnée relative (sens et fonction, relative indéfinie)':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_grammaire_relative_sens_fonction_indefinie.md',
+  'conjugaison : temps composés de l\'indicatif, temps simples et composés du subjonctif, valeur des temps du subjonctif':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_conjugaison_temps_composes_subjonctif.md',
+  'orthographe : homophones (à/a, on/ont), orthographe des verbes en -cer et en -ger':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_orthographe_homophones_cer_ger.md',
+  'vocabulaire : champ lexical des nouvelles technologies, figures de comparaison (métaphore, personnification), champ de l\'information, famille des tice':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_vocabulaire_tic_comparaison_information_tice.md',
+  'production écrite : description d\'un blog, composantes d\'un téléphone portable et d\'un ordinateur, texte sur l\'intérêt social de l\'ordinateur':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_production_ecrite_blog_composantes_lettre_admin.md',
+  'production orale : communication en ligne (whatsapp, instagram), interview sur la découverte de l\'ia, dramatisation sur les avantages du smartphone':
+      'assets/cours_rediges/francais/4eme/trimestre_2/s04_production_orale_communication_ia_smartphone.md',
+};
+
+const Map<String, String> francais4emeT3Assets = {
+  // Séquence 5 : Le respect des valeurs nationales et de la diversité culturelle (Écrire un dialogue argumentatif)
+  'lecture : dialogue argumentatif & poésie gabonaise intégrale (hymne national la concorde, journées culturelles, langues nationales, mets du terroir)':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_lecture_dialogue_argumentatif_poesie_gabonaise.md',
+  'grammaire : pronoms démonstratifs et indéfinis, subordonnées complétives conjonctives, interrogative indirecte':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_grammaire_demonstratifs_indefinis_completives_interrogative.md',
+  'conjugaison : verbes du 3e groupe aux temps composés, mode conditionnel (temps simples et composés)':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_conjugaison_3e_groupe_composes_conditionnel.md',
+  'orthographe : adjectifs numéraux ordinaux, l\'adverbe, homophones (quel/quelle/qu\'elle), accord des adjectifs de couleur':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_orthographe_ordinaux_adverbe_homophones_couleurs.md',
+  'vocabulaire : champ lexical de la diversité culturelle, hyperbole et énumération, vocabulaire des valeurs nationales, champ lexical des mets':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_vocabulaire_diversite_hyperbole_enumeration_valeurs_mets.md',
+  'production écrite : texte sur le respect des aînés, équilibre familial, description d\'un rite coutumier, recette d\'un mets local':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_production_ecrite_aines_rite_recette_dialogue.md',
+  'production orale : point de vue sur le patriotisme, commentaire d\'une journée culturelle, débat pour ou contre les langues nationales au collège, présentation de mets locaux':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s05_production_orale_patriotisme_culture_langues_mets.md',
+
+  // Séquence 6 : La pratique du sport et des loisirs (Composer un poème versifié)
+  'lecture : poème versifié (cinéma 7e art, championnats interclasses, musée national, centres de lecture et d\'animation culturelle clac)':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_lecture_poeme_versifie_sport_culture.md',
+  'grammaire : la complétive (mode du verbe), la subordonnée infinitive, expression de la condition et de l\'hypothèse':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_grammaire_completive_infinitive_condition_hypothese.md',
+  'conjugaison : les verbes défectifs, forme interrogative et interro-négative, verbes en -oir et -re':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_conjugaison_defectifs_interro_oir_re.md',
+  'orthographe : consonne double ou simple, lettres muettes intercalées (h, e, m, p), son [f] ph, m devant m, b, p':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_orthographe_consonnes_lettres_muettes_ph_mbp.md',
+  'vocabulaire : champ lexical du 7e art, vocabulaire de la bd, métiers du sport, homonymes de genres différents':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_vocabulaire_cinema_bd_metiers_sport_homonymes.md',
+  'production écrite : bienfaits du sport, convaincre sur une activité sportive interclasse, sentiments après visite du musée national, intérêt des clac':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_production_ecrite_sport_musee_clac_poeme.md',
+  'production orale : commentaire sur les loisirs des jeunes, jeu de rôle coach-joueurs pour match de foot, compte rendu de musée, loisirs de la jeunesse':
+      'assets/cours_rediges/francais/4eme/trimestre_3/s06_production_orale_loisirs_coach_musee.md',
+};
+
+const Map<String, String> francais3emeT1Assets = {
+  // Séquence 1 : Le Vivre ensemble (Textes narratif, dialogué, argumentatif)
+  'lecture : roman gabonais intégral & groupements de textes (circoncision, respect de l\'autre, égalité des genres, mariage coutumier)':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_lecture_roman_gabonais_et_textes_vivre_ensemble.md',
+  'grammaire : classes de mots (rappel), fonctions dans le gn (cdn, complément de l\'adjectif, épithète), fonctions dans le gv (sujet, cod, coi, cos)':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_grammaire_classes_gn_gv.md',
+  'conjugaison : conjugaison des temps de l\'indicatif (rappel), verbes du 3e groupe, valeurs des temps simples et composés de l\'indicatif':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_conjugaison_indicatif_3e_groupe_valeurs.md',
+  'orthographe : accord dans le gn, adjectifs de couleur, accord sujet/verbe, accord du participe passé sans auxiliaire, avec être et avec avoir':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_orthographe_gn_couleurs_sujet_participe_passe.md',
+  'vocabulaire : la nominalisation, la polysémie, les nymies, figures d\'analogie (comparaison et métaphore)':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_vocabulaire_nominalisation_polysemie_nymies_analogie.md',
+  'production écrite : suite d\'un texte narratif sur la vie en société, dialogue sur l\'égalité des genres, dialogue argumentatif sur la circoncision, texte argumentatif sur la dot':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_production_ecrite_recit_dialogue_argumentatif_dot.md',
+  'production orale : lecture expressive d\'un texte narratif, jeu de rôle sur l\'égalité des genres, débattre sur la circoncision, mise en scène de mariage coutumier':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s01_production_orale_lecture_jeu_role_debat_mariage.md',
+
+  // Séquence 2 : L'autonomisation et la responsabilité du citoyen (Lettres, texte injonctif)
+  'lecture : lettre amicale, personnelle, officielle et texte injonctif (prise de décision, habillement décent, déviances scolaires, respect de la loi)':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_lecture_lettres_et_texte_injonctif.md',
+  'grammaire : fonctions dans le gv (complément d\'agent, attribut du sujet et du cod, compléments circonstanciels de lieu, temps, manière, moyen, but)':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_grammaire_agent_attributs_cc.md',
+  'conjugaison : verbes pronominaux (types, temps simples, temps composés), temps simples du subjonctif':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_conjugaison_pronominaux_subjonctif_simple.md',
+  'orthographe : participe passé des verbes pronominaux (essentiellement, réfléchis, réciproques), accord des verbes irréguliers':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_orthographe_pronominaux_et_verbes_irreguliers.md',
+  'vocabulaire : la pronominalisation, champ lexical de l\'habillement, dérivation (préfixation et suffixation)':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_vocabulaire_pronominalisation_habillement_derivation.md',
+  'production écrite : texte explicatif sur la prise de décision, lettre personnelle d\'internat sur la garde-robe, affiches avec slogans anti-déviances, dialogue sur le respect de la loi':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_production_ecrite_decision_lettre_slogans_loi.md',
+  'production orale : enquête auprès des professeurs et exposé, défendre son point de vue sur l\'habillement, dénoncer les déviances, jeu de rôle sur la loi':
+      'assets/cours_rediges/francais/3eme/trimestre_1/s02_production_orale_enquete_habillement_deviances_loi.md',
+};
+
+const Map<String, String> francais3emeT2Assets = {
+  // Séquence 3 : L'intégration dans son milieu et la préservation de son environnement
+  'lecture : théâtre gabonais intégral (protection de l\'environnement, travaux domestiques, hygiène corporelle, orphelinats)':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_lecture_theatre_gabonais_environnement_solidarite.md',
+  'grammaire : fonctions dans le gv : cc de cause, conséquence, opposition, concession, accompagnement, comparaison, condition ; rappels sur la phrase simple et complexe':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_grammaire_cc_complexes_phrase_simple_complexe.md',
+  'conjugaison : temps composés du subjonctif, valeur des temps du subjonctif, temps et valeurs du mode conditionnel':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_conjugaison_subjonctif_compose_conditionnel.md',
+  'orthographe : accord du participe passé suivi d\'un infinitif, féminin et masculin des noms, accord des noms composés, féminin des adjectifs qualificatifs':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_orthographe_pp_infinitif_noms_adjectifs.md',
+  'vocabulaire : vocabulaire du récit, lexique de la cause/conséquence/but/condition, verbes de parole, vocabulaire des sentiments et sensations':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_vocabulaire_recit_logique_parole_sentiments.md',
+  'production écrite : changement de point de vue (principes et devoir), texte explicatif sur la propreté, texte argumentatif sur les orphelins':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_production_ecrite_point_de_vue_proprete_orphelins.md',
+  'production orale : récit d\'action pour l\'environnement, description des tâches ménagères, explication de l\'hygiène, débat sur les orphelins gabonais':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s03_production_orale_environnement_taches_hygiene_orphelins.md',
+
+  // Séquence 4 : Le bon usage des TIC dans la vie courante (Écrire un article de presse)
+  'lecture : article de presse & textes sur les tic (recherche documentaire, word et powerpoint, réseaux sociaux, protection de l\'image)':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_lecture_article_presse_tic.md',
+  'grammaire : propositions indépendantes (juxtaposition, coordination), subordonnée relative, complétive et interrogative indirecte':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_grammaire_independantes_relative_completive_interro.md',
+  'conjugaison : concordance des temps (indicatif, subjonctif, conditionnel dans la subordonnée), mode impératif et ses temps':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_conjugaison_concordance_temps_imperatif.md',
+  'orthographe : futur simple et conditionnel présent (désinences), participe présent, adjectif verbal et gérondif, homophones (quelque/quel que), accord de demi, nu, même':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_orthographe_futur_cond_participe_quelque_demi_meme.md',
+  'vocabulaire : figures d\'opposition (antithèse, oxymore), vocabulaire du traitement de texte, lexique des médias sociaux, vocabulaire de la presse':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_vocabulaire_opposition_word_medias_presse.md',
+  'production écrite : texte explicatif sur la méthodologie de recherche, mode d\'emploi word/powerpoint, texte argumentatif sur les réseaux, article sur la cybercriminalité':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_production_ecrite_recherche_word_reseaux_presse.md',
+  'production orale : explication du processus de recherche, difficultés en traitement de texte, débat sur les réseaux sociaux, mise en scène des cyber-dangers':
+      'assets/cours_rediges/francais/3eme/trimestre_2/s04_production_orale_recherche_word_debat_cyberdangers.md',
+};
+
+const Map<String, String> francais3emeT3Assets = {
+  // Séquence 5 : Le respect des valeurs nationales et la diversité culturelle (Consolidation)
+  'lecture : textes argumentatifs, explicatifs et descriptifs (droits et devoirs, symbolique du drapeau tricolore vert-jaune-bleu, dot, tenues traditionnelles)':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_lecture_textes_valeurs_drapeau_dot_tenues.md',
+  'grammaire : subordonnée participiale et infinitive, subordonnée conjonctive (cause, conséquence, but, temps, opposition, concession, condition, comparaison)':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_grammaire_participiale_infinitive_conjonctives.md',
+  'conjugaison : valeurs des temps de l\'impératif, modes impersonnels (participe et infinitif, valeurs), verbes transitifs et intransitifs':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_conjugaison_imperatif_impersonnels_transitifs.md',
+  'orthographe : homophones (ce/cet/ses/ces/s\'est/c\'est, si/s\'y, ni/n\'y, la/là/l\'a/l\'as, quoique/quoi que, quant/quand/qu\'en)':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_orthographe_homophones_bepc.md',
+  'vocabulaire : vocabulaire des droits et devoirs, connecteurs explicatifs, pièces centrales d\'une dot, figures de substitution (métonymie, périphrase)':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_vocabulaire_droits_connecteurs_dot_substitution.md',
+  'production écrite : rédaction d\'une introduction et conclusion sur les valeurs, texte explicatif sur les couleurs du drapeau, développement argumentatif sur la dot, description d\'une tenue traditionnelle':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_production_ecrite_valeurs_drapeau_dot_tenue.md',
+  'production orale : débat sur droits et devoirs, présentation symbolique du drapeau, débat sur la dot, description d\'une tenue de chef traditionnel':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s05_production_orale_droits_drapeau_dot_tenue.md',
+
+  // Séquence 6 : La pratique du sport et des loisirs (Consolidation finale BEPC 120 Pts)
+  'lecture : textes argumentatifs et descriptifs (maîtrise de soi, sport et métiers, jeux de l\'ogssu, parcs nationaux du gabon)':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_lecture_sport_ogssu_parcs_nationaux.md',
+  'grammaire : les discours rapportés (direct et indirect), voix active et voix passive':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_grammaire_discours_et_voix_bepc.md',
+  'conjugaison : verbes attributifs, verbes modaux, verbes semi-auxiliaires et verbes défectifs usuels':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_conjugaison_attributifs_modaux_semiaux_defectifs.md',
+  'orthographe : l\'accord de tout et tel, adjectifs numéraux cardinaux, doublement de la consonne, homophones lexicaux':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_orthographe_tout_tel_numeraux_consonnes_homophones.md',
+  'vocabulaire : vocabulaire du jugement, métiers autour du sport, connecteurs logiques, vocabulaire de la faune et de la flore':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_vocabulaire_jugement_metiers_sport_connecteurs_faune_flore.md',
+  'production écrite : étayage sur la tempérance, réfutation des préjugés sur les métiers sportifs, intérêt des jeux de l\'ogssu, compte rendu de visite d\'un parc national':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_production_ecrite_temperance_metiers_ogssu_parc.md',
+  'production orale : mise en scène de la maîtrise de soi, exposé sur un métier sportif, intégration de sports dans l\'ogssu, compte rendu oral de visite de parc national':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_production_orale_maitrise_metier_ogssu_parc.md',
+  'épreuve officielle bepc : étude de texte (60 pts), situation d\'intégration (40 pts), dictée docimologique (20 pts)':
+      'assets/cours_rediges/francais/3eme/trimestre_3/s06_epreuve_officielle_bepc_120pts.md',
+};
+
 String? resolveFrancaisCourseAsset(String niveau, String normalizedNotion) {
   final lvl = niveau.trim().toLowerCase();
   if (lvl.contains('6')) {
@@ -217,6 +423,16 @@ String? resolveFrancaisCourseAsset(String niveau, String normalizedNotion) {
     return francais5emeT1Assets[normalizedNotion] ??
         francais5emeT2Assets[normalizedNotion] ??
         francais5emeT3Assets[normalizedNotion];
+  }
+  if (lvl.contains('4')) {
+    return francais4emeT1Assets[normalizedNotion] ??
+        francais4emeT2Assets[normalizedNotion] ??
+        francais4emeT3Assets[normalizedNotion];
+  }
+  if (lvl.contains('3')) {
+    return francais3emeT1Assets[normalizedNotion] ??
+        francais3emeT2Assets[normalizedNotion] ??
+        francais3emeT3Assets[normalizedNotion];
   }
   return null;
 }
