@@ -5,7 +5,7 @@ import 'package:philo_pocket/core/services/course_asset_registry.dart';
 import 'package:philo_pocket/core/services/maths_course_data.dart';
 
 void main() {
-  test('Toutes les 528 notions Maths se résolvent et le Collège commence par une Séquence', () {
+  test('Toutes les 531 notions Maths se résolvent et le Collège commence par une Séquence', () {
     final trackParams = <String, ({String niveau, String? serie})>{
       '6eme': (niveau: '6ème', serie: null),
       '5eme': (niveau: '5ème', serie: null),
@@ -52,6 +52,6 @@ void main() {
         }
       }
     }
-    expect(total, 528);
+    expect(total, 531);
   });
 }
