@@ -68,7 +68,15 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
 
     if (student.isStudentPhiloOnlyMode &&
         !isTechnique &&
-        !const {'philo', 'science', 'maths', 'pc', 'svt'}.contains(discipline.id)) {
+        !const {
+          'philo',
+          'science',
+          'maths',
+          'pc',
+          'svt',
+          'litterature',
+          'francais',
+        }.contains(discipline.id)) {
       return Scaffold(
         backgroundColor: const Color(0xFFF8F7F3),
         appBar: EduAppBar(
@@ -117,7 +125,7 @@ class DisciplineWorkspaceScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      'Cet espace est en cours de préparation par nos Enseignants Contributeurs. En attendant, le Pôle Sciences (Maths, Physique-Chimie, SVT), PhiloPocket et les matières générales de la voie Technique & Pro sont déjà ouverts.',
+                      'Cet espace est en cours de préparation par nos Enseignants Contributeurs. En attendant, le Pôle Sciences (Maths, Physique-Chimie, SVT), le Pôle Littérature & Langues (Français), PhiloPocket et les matières générales de la voie Technique & Pro sont déjà ouverts.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13.5,

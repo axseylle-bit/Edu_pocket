@@ -64,6 +64,8 @@ flutter:
   assets:
     - assets/books/
     - assets/cours_rediges/francais/6eme/trimestre_1/
+    - assets/cours_rediges/francais/6eme/trimestre_2/
+    - assets/cours_rediges/francais/6eme/trimestre_3/
     - assets/ipn/
     - assets/ipn/philosophie/
     - assets/ipn/maths/

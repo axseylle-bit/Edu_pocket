@@ -1,6 +1,7 @@
 // Registre National des Contenus & Assets Didactiques EduPocket Gabon
 // Centralise l'intégralité des correspondances entre notions IPN et fiches de cours Markdown.
 
+import 'francais_course_data.dart';
 import 'maths_course_data.dart';
 import 'pc_course_data.dart';
 import 'svt_course_catalog.dart';
@@ -2246,17 +2247,14 @@ class CourseAssetRegistry {
     final normalizedDisc = discipline?.trim().toLowerCase() ?? '';
 
     if (normalizedDisc == 'francais' || normalizedDisc == 'français') {
-      // 1. Vérification prioritaire si un cours rédigé spécifique existe
+      // 1. Vérification prioritaire des cours rédigés par niveau
+      final scopedFr = resolveFrancaisCourseAsset(niveau, normalized);
+      if (scopedFr != null && _assetMatchesDiscipline(scopedFr, 'francais')) {
+        return scopedFr;
+      }
       final exactFr = courseAssets[normalized];
       if (exactFr != null && _assetMatchesDiscipline(exactFr, 'francais')) {
         return exactFr;
-      }
-      for (final entry in courseAssets.entries) {
-        if (!_assetMatchesDiscipline(entry.value, 'francais')) continue;
-        if (entry.key.toLowerCase() == normalized ||
-            (normalized.contains('types de phrases') && entry.key.contains('types de phrases'))) {
-          return entry.value;
-        }
       }
 
       final progression = lvl.contains('6') ? '6eme'

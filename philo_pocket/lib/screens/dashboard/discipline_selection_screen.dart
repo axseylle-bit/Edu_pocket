@@ -187,7 +187,7 @@ class _DisciplineSelectionScreenState
           ],
         ),
         content: const Text(
-          'Bientôt disponible ! Nos Enseignants Contributeurs préparent activement cet espace. En attendant, le Pôle Sciences (Maths, Physique-Chimie, SVT), PhiloPocket et les matières générales de la voie Technique & Pro sont déjà ouverts.',
+          'Bientôt disponible ! Nos Enseignants Contributeurs préparent activement cet espace. En attendant, le Pôle Sciences (Maths, Physique-Chimie, SVT), le Pôle Littérature & Langues (Français), PhiloPocket et les matières générales de la voie Technique & Pro sont déjà ouverts.',
           style: TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.textDark),
         ),
         actions: [
@@ -876,7 +876,8 @@ class _DisciplineSelectionScreenState
                   spec: pole,
                   isStudentSeries: pole.id == primaryPole,
                   isComingSoon:
-                      studentState.isStudentPhiloOnlyMode && pole.id != 'science',
+                      studentState.isStudentPhiloOnlyMode &&
+                      !const {'science', 'litterature'}.contains(pole.id),
                 );
               },
             );
