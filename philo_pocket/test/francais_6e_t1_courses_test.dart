@@ -403,4 +403,127 @@ void main() {
       }
     });
   });
+
+  group('Français 2nde — Trimestre 1, 2 & 3 (PPO)', () {
+    for (final entry in {1: 11, 2: 8, 3: 6}.entries) {
+      final trimestre = entry.key;
+      final expectedCount = entry.value;
+      test('les $expectedCount notions de 2nde T$trimestre se résolvent vers des cours PPO sans APC', () {
+        final sections = ProgrammeOfficiel.getFrancaisNotions('2nde', trimestre);
+        expect(sections.length, 3);
+
+        final allNotions = sections.values.expand((e) => e).toList();
+        expect(allNotions.length, expectedCount);
+
+        for (final notion in allNotions) {
+          final assetPath = CourseAssetRegistry.resolveAssetPath(
+            notion,
+            niveau: '2nde',
+            discipline: 'Français',
+          );
+
+          expect(
+            assetPath,
+            startsWith('assets/cours_rediges/francais/2nde/trimestre_$trimestre/'),
+            reason: 'La notion "$notion" ne doit pas retomber sur progression_2nde.md ou placeholder.md',
+          );
+          expect(
+            File(assetPath).existsSync(),
+            isTrue,
+            reason: 'Fichier manquant sur disque : $assetPath',
+          );
+
+          final content = File(assetPath).readAsStringSync();
+          expect(content, contains('Objectifs spécifiques'));
+          expect(content, isNot(contains('Situation d\'Intégration APC')));
+          expect(content, isNot(contains('C1 : Pertinence')));
+        }
+      });
+    }
+  });
+
+  group('Français 1ère — Trimestre 1, 2 & 3 (PPO)', () {
+    for (final entry in {1: 9, 2: 9, 3: 6}.entries) {
+      final trimestre = entry.key;
+      final expectedCount = entry.value;
+      test('les $expectedCount notions de 1ère T$trimestre se résolvent vers des cours PPO sans APC', () {
+        final sections = ProgrammeOfficiel.getFrancaisNotions('1ère', trimestre);
+        expect(sections.length, 3);
+
+        final allNotions = sections.values.expand((e) => e).toList();
+        expect(allNotions.length, expectedCount);
+
+        for (final notion in allNotions) {
+          final assetPath = CourseAssetRegistry.resolveAssetPath(
+            notion,
+            niveau: '1ère',
+            discipline: 'Français',
+          );
+
+          expect(
+            assetPath,
+            startsWith('assets/cours_rediges/francais/1ere/trimestre_$trimestre/'),
+            reason: 'La notion "$notion" ne doit pas retomber sur progression_1ere.md ou placeholder.md',
+          );
+          expect(
+            File(assetPath).existsSync(),
+            isTrue,
+            reason: 'Fichier manquant sur disque : $assetPath',
+          );
+
+          final content = File(assetPath).readAsStringSync();
+          expect(content, contains('Objectifs spécifiques'));
+          expect(content, isNot(contains('Situation d\'Intégration APC')));
+          expect(content, isNot(contains('C1 : Pertinence')));
+        }
+      });
+    }
+  });
+
+  group('Français Terminale — Trimestre 1, 2 & 3 (PPO)', () {
+    for (final entry in {1: 11, 2: 12, 3: 12}.entries) {
+      final trimestre = entry.key;
+      final expectedCount = entry.value;
+      test('les $expectedCount notions de Terminale T$trimestre se résolvent vers des cours PPO sans APC', () {
+        final sections = ProgrammeOfficiel.getFrancaisNotions('Terminale', trimestre);
+        expect(sections.length, 3);
+
+        final allNotions = sections.values.expand((e) => e).toList();
+        expect(allNotions.length, expectedCount);
+
+        for (final notion in allNotions) {
+          final assetPath = CourseAssetRegistry.resolveAssetPath(
+            notion,
+            niveau: 'Terminale',
+            discipline: 'Français',
+          );
+
+          final expectedPrefix = trimestre == 3 &&
+                  notion.toLowerCase().startsWith('présentation du sujet : exigences méthodologiques')
+              ? 'assets/cours_rediges/francais/tle/trimestre_'
+              : 'assets/cours_rediges/francais/tle/trimestre_$trimestre/';
+          expect(
+            assetPath,
+            startsWith(expectedPrefix),
+            reason: 'La notion "$notion" ne doit pas retomber sur progression_tle.md ou placeholder.md',
+          );
+          expect(
+            File(assetPath).existsSync(),
+            isTrue,
+            reason: 'Fichier manquant sur disque : $assetPath',
+          );
+
+          final content = File(assetPath).readAsStringSync();
+          expect(content, contains('Objectifs spécifiques'));
+          expect(content, isNot(contains('Situation d\'Intégration APC')));
+          expect(content, isNot(contains('C1 : Pertinence')));
+        }
+
+        if (trimestre == 3) {
+          const t3Grille = 'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_presentation_grille.md';
+          expect(File(t3Grille).existsSync(), isTrue);
+        }
+      });
+    }
+  });
 }

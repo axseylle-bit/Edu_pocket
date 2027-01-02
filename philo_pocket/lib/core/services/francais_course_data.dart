@@ -412,6 +412,201 @@ const Map<String, String> francais3emeT3Assets = {
       'assets/cours_rediges/francais/3eme/trimestre_3/s06_epreuve_officielle_bepc_120pts.md',
 };
 
+const Map<String, String> francais2ndeT1Assets = {
+  'histoire littéraire : aperçu des mouvements littéraires des xviie et xviiie siècles':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_lecture_histoire_litteraire_17e_18e.md',
+  'contrôle de lecture de l\'œuvre n°1 : présentation de l\'auteur (biographie, siècle, caractéristiques, résumé)':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_lecture_controle_oeuvre_1_auteur_resume.md',
+  'personnages : caractéristiques physiques et morales, schéma actantiel, cadre spatio-temporel':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_lecture_personnages_actantiel_spatio_temporel.md',
+  'groupements de textes : problématiques à partir de plusieurs approches (lecture méthodique, analytique, linéaire, suivie et dirigée) ; question d\'ensemble':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_lecture_groupements_approches_question_ensemble.md',
+  'le système d\'énonciation : qui parle, à qui, où, quand et comment ? indices de personnes, indices de lieu, indices de temps':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_prl_systeme_enonciation.md',
+  'indices de modalisation : sentiments et jugements ; le récit et le discours ; les paroles rapportées':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_prl_modalisation_recit_discours_paroles.md',
+  'le niveau de langue et les liens logiques':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_prl_niveau_langue_liens_logiques.md',
+  'le texte argumentatif : les composantes (thème, thèse, arguments, exemples) ; la structure argumentative':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_ecriture_texte_argumentatif_composantes_structure.md',
+  'modes de raisonnements : raisonnement inductif et déductif':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_ecriture_modes_raisonnement_inductif_deductif.md',
+  'les stratégies argumentatives : l\'argumentation ; les travaux d\'écriture (étayer, réfuter, discuter, reformuler, résumer)':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_ecriture_strategies_et_travaux_ecriture.md',
+  'la rédaction d\'un paragraphe argumentatif calibré':
+      'assets/cours_rediges/francais/2nde/trimestre_1/t1_ecriture_redaction_paragraphe_calibre.md',
+};
+
+const Map<String, String> francais2ndeT2Assets = {
+  'histoire littéraire : présentation de l\'œuvre poétique n°2 et du siècle d\'émergence':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_lecture_poesie_oeuvre_2_siecle.md',
+  'lecture méthodique : groupements thématiques et étude des tonalités (pathétique, polémique, lyrique, ironique, dramatique)':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_lecture_methodique_tonalites.md',
+  'les figures de rhétorique : analogie, substitution, répétition et construction':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_prl_figures_rhetorique.md',
+  'la versification : la nature et le rythme des vers ; les rimes et les sons ; la forme fixe et la forme libre':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_prl_versification.md',
+  'instruments lexicaux : polysémie, champs lexicaux et sémantiques, dénotation et connotation, typologie de textes (narratif, descriptif, explicatif, injonctif, informatif)':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_prl_instruments_lexicaux_typologie.md',
+  'le repérage des indices et l\'interprétation des instruments d\'analyse (sous forme de tableau)':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_ecriture_commentaire_reperage_tableau.md',
+  'le regroupement autour des axes de lecture ; la formulation des axes ; le classement et plan détaillé':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_ecriture_commentaire_axes_plan_detaille.md',
+  'la rédaction des paragraphes avec insertion des outils d\'analyse ; rédaction de l\'introduction et de la conclusion':
+      'assets/cours_rediges/francais/2nde/trimestre_2/t2_ecriture_commentaire_paragraphes_intro_concl.md',
+};
+
+const Map<String, String> francais2ndeT3Assets = {
+  'contrôle de lecture de l\'œuvre n°3 : biographie, résumé, siècle, caractéristiques physiques et morales des personnages, schéma actantiel, cadre spatio-temporel':
+      'assets/cours_rediges/francais/2nde/trimestre_3/t3_lecture_theatre_oeuvre_3.md',
+  'la phrase simple et complexe ; la ponctuation ; la dramatisation ; le vocabulaire théâtral':
+      'assets/cours_rediges/francais/2nde/trimestre_3/t3_prl_phrase_ponctuation_dramatisation_vocabulaire_theatral.md',
+  'les registres du théâtre : le tragique, le comique, le pathétique, le lyrique, le satirique, le polémique, l\'épique, le dramatique':
+      'assets/cours_rediges/francais/2nde/trimestre_3/t3_prl_registres_theatre.md',
+  'l\'étude du libellé d\'un sujet : le contexte, la citation et la consigne ; la formulation de la problématique':
+      'assets/cours_rediges/francais/2nde/trimestre_3/t3_ecriture_essai_libelle_problematique.md',
+  'la recherche des arguments et des exemples ; l\'élaboration d\'un plan structuré':
+      'assets/cours_rediges/francais/2nde/trimestre_3/t3_ecriture_essai_arguments_exemples_plan.md',
+  'la rédaction des paragraphes argumentatifs avec insertion rigoureuse des citations':
+      'assets/cours_rediges/francais/2nde/trimestre_3/t3_ecriture_essai_paragraphes_citations.md',
+};
+
+const Map<String, String> francais1ereT1Assets = {
+  'histoire littéraire : aperçu des mouvements (lumières, romantisme, réalisme, naturalisme)':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_lecture_mouvements_18e_19e.md',
+  'contrôle de lecture de l\'œuvre n°1 : présentation de l\'auteur, résumé, caractéristiques, personnages, schéma actantiel, cadre spatio-temporel':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_lecture_controle_oeuvre_1.md',
+  'groupements de textes thématiques : lecture méthodique et question d\'ensemble':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_lecture_groupements_question_ensemble.md',
+  'le système énonciatif : les marques de l\'énonciation, les discours rapportés, le point de vue, le registre de langue':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_prl_enonciation_discours_point_de_vue.md',
+  'les fonctions du langage et les différentes tonalités (satirique, polémique, épique, dramatique)':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_prl_fonctions_langage_tonalites.md',
+  'le lexique : formation des mots, dérivation, instruments lexicaux, dénotation et connotation, polysémie et champs sémantiques':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_prl_lexique_formation_derivation_polysemie.md',
+  'étude du texte argumentatif (révision) : les composantes, l\'art de persuader, l\'art de convaincre, l\'art de délibérer':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_ecriture_convaincre_persuader_deliberer.md',
+  'les modes de raisonnement ; la structure ou progression argumentative':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_ecriture_raisonnements_progression_argumentative.md',
+  'les travaux d\'écriture : analyser le sujet et élaborer le plan ; reformuler et résumer une partie ou tout le texte ; étayer, réfuter, discuter, éloge et blâme':
+      'assets/cours_rediges/francais/1ere/trimestre_1/t1_ecriture_travaux_plan_resumer_discuter_eloge_blame.md',
+};
+
+const Map<String, String> francais1ereT2Assets = {
+  'contrôle de lecture de l\'œuvre n°2 : présentation de l\'auteur, siècle, caractéristiques physiques et morales des personnages, cadre spatio-temporel':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_lecture_controle_poesie_oeuvre_2.md',
+  'groupements thématiques : lecture méthodique, linéaire et suivie':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_lecture_groupements_poesie_approches.md',
+  'cohésion et progression du texte : les connecteurs logiques, les enchaînements lexicaux, les progressions thématiques':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_prl_cohesion_progression_thematique.md',
+  'la phrase : les modalités de la phrase, le système verbal (aspect, valeurs des temps et modes)':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_prl_phrase_modalites_systeme_verbal.md',
+  'les figures de rhétorique : amplification, insistance, atténuation, analogie, construction, substitution, opposition':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_prl_figures_rhetorique_approfondies.md',
+  'la versification : le langage poétique, les formes fixes, les formes libres, typologie des textes':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_prl_versification_formes_typologie.md',
+  'la présentation de l\'épreuve et le rappel du vocabulaire de l\'analyse littéraire':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_ecriture_commentaire_presentation_vocabulaire.md',
+  'la compréhension de sujet : du libellé à la consigne ; l\'élaboration du plan détaillé':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_ecriture_commentaire_sujet_plan_detaille.md',
+  'la rédaction des paragraphes et des transitions ; rédaction de l\'introduction et de la conclusion ; rédaction d\'un devoir complet':
+      'assets/cours_rediges/francais/1ere/trimestre_2/t2_ecriture_commentaire_devoir_complet.md',
+};
+
+const Map<String, String> francais1ereT3Assets = {
+  'contrôle de lecture de l\'œuvre n°3 : le personnage de théâtre, le langage théâtral, la représentation scénique':
+      'assets/cours_rediges/francais/1ere/trimestre_3/t3_lecture_controle_theatre_oeuvre_3.md',
+  'les registres du théâtre : tragique, comique, pathétique, lyrique, satirique, polémique, épique, dramatique':
+      'assets/cours_rediges/francais/1ere/trimestre_3/t3_lecture_registres_theatre.md',
+  'les indices de la subjectivité : modalisation, lexique axiologique, implicite':
+      'assets/cours_rediges/francais/1ere/trimestre_3/t3_prl_indices_subjectivite_implicite.md',
+  'la cohérence du texte ou son organisation interne : connecteurs logiques, enchaînements lexicaux, versification, rimes et sonorités':
+      'assets/cours_rediges/francais/1ere/trimestre_3/t3_prl_coherence_versification_rimes_sonorites.md',
+  'présentation de l\'épreuve ; analyse des composantes du sujet ; recherche des idées et arguments':
+      'assets/cours_rediges/francais/1ere/trimestre_3/t3_ecriture_dissertation_analyse_plan.md',
+  'élaboration du plan ; rédaction du paragraphe à la partie ; transitions, introduction et conclusion':
+      'assets/cours_rediges/francais/1ere/trimestre_3/t3_ecriture_dissertation_redaction_transitions.md',
+};
+
+const Map<String, String> francaisTleT1Assets = {
+  'aperçu des mouvements littéraires du xxe siècle sous forme d\'exposés':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_lecture_mouvements_20e_exposes.md',
+  'genre romanesque : contrôle de lecture de l\'œuvre n°1 (biographie, siècle, résumé, personnages, schéma actantiel, cadre spatio-temporel)':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_lecture_controle_roman_oeuvre_1.md',
+  'groupements de textes thématiques : lecture méthodique, analytique, linéaire, suivie et dirigée ; question d\'ensemble':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_lecture_groupements_approches_question_ensemble.md',
+  'la situation de communication (par genre de texte) ; les fonctions du langage ; l\'énonciation':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_prl_situation_communication_fonctions_enonciation.md',
+  'les instruments lexicaux : polysémie et champ sémantique, champs et réseaux lexicaux, dénotation et connotation':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_prl_instruments_lexicaux.md',
+  'les indices de la subjectivité (modalisation, lexique axiologique, implicite, cohérence, connecteurs logiques)':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_prl_indices_subjectivite_coherence.md',
+  'les formes de l\'argumentation : les préfaces, l\'éloge, l\'essai, le manifeste, le réquisitoire, le plaidoyer, la satire, la fable et le conte, l\'apologue':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_prl_formes_argumentation.md',
+  'présentation du sujet : exigences méthodologiques et grille d\'évaluation officielle du baccalauréat':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_ecriture_bac1_presentation_grille.md',
+  'exploitation de la première partie du sujet : répondre aux questions posées ; circuit argumentatif (procédés du texte, thèses, arguments, exemples)':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_ecriture_bac1_circuit_argumentatif.md',
+  'stratégies argumentatives : convaincre, persuader, délibérer ; modes de raisonnement (induction, déduction, syllogisme, concession, absurde)':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_ecriture_bac1_strategies_raisonnements.md',
+  'exploitation de la deuxième partie du sujet (travaux d\'écriture) : construction du plan détaillé, étayer une thèse, réfuter, discuter un point de vue, résumer ; rédaction d\'un devoir complet':
+      'assets/cours_rediges/francais/tle/trimestre_1/t1_ecriture_bac1_travaux_devoir_complet.md',
+};
+
+const Map<String, String> francaisTleT2Assets = {
+  'contrôle de lecture de l\'œuvre n°2 : présentation de l\'auteur, résumé, caractéristiques, personnages, cadre spatio-temporel':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_lecture_controle_poesie_oeuvre_2.md',
+  'groupements thématiques : lecture méthodique et question d\'ensemble':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_lecture_groupements_poesie_question_ensemble.md',
+  'les modalités de la phrase ; procédés typographiques (la ponctuation et les éléments implicites) ; les valeurs des modes et des temps':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_prl_modalites_typographie_modes_temps.md',
+  'les figures de rhétorique : rappel et renforcement des figures vues en seconde et en première':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_prl_figures_rhetorique_renforcement.md',
+  'la prosodie et la versification : la forme fixe et la forme libre':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_prl_prosodie_versification_forme_fixe_libre.md',
+  'présentation du sujet : exigences méthodologiques et grille d\'évaluation du baccalauréat':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_presentation_grille.md',
+  'analyser et comprendre le sujet / libellé du commentaire composé':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_analyser_libelle.md',
+  'de la lecture méthodique vers le commentaire (identifier-nommer-interpréter : repérer les indices significatifs pour mettre en évidence les centres d\'intérêt)':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_lecture_methodique_centres_interet.md',
+  'organiser les centres d\'intérêt en axes de lecture équilibrés':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_axes_equilibres.md',
+  'développement d\'une idée : relevé d\'indices, caractérisation des éléments relevés et interprétation (rédaction d\'un paragraphe du commentaire composé)':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_developpement_idee_paragraphe.md',
+  'l\'agencement ou enchaînement des idées et des parties (emplois des connecteurs et des transitions)':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_agencement_connecteurs_transitions.md',
+  'l\'introduction officielle (amorce, présentation du texte, idée générale, annonce du plan) et la conclusion (bilan, intérêt littéraire, élargissement)':
+      'assets/cours_rediges/francais/tle/trimestre_2/t2_ecriture_bac2_intro_conclusion_officielles.md',
+};
+
+const Map<String, String> francaisTleT3Assets = {
+  'contrôle de lecture de l\'œuvre n°3 : présentation, résumé, personnages, schéma actantiel, cadre spatio-temporel':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_lecture_controle_theatre_oeuvre_3.md',
+  'le vocabulaire théâtral ; les registres du théâtre (le tragique, le comique, le pathétique, le lyrique, le satirique, le polémique, l\'épique, le dramatique)':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_prl_vocabulaire_theatral_registres.md',
+  'activités orales : lecture expressive, rappels des démarches de lecture expliquée, s\'exprimer dans une langue correcte':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_oral_lecture_expressive_demarches.md',
+  'préparation officielle de l\'épreuve orale du second tour du baccalauréat (lecture expressive, justification, question d\'ensemble, compte rendu)':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_oral_epreuve_second_tour_bac.md',
+  'présentation du sujet : exigences méthodologiques et grille d\'évaluation du baccalauréat':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_presentation_grille.md',
+  'comprendre et analyser le sujet, repérer le thème, comprendre la consigne de départ et la démarche suggérée, relever les mots clés':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_analyser_sujet_mots_cles.md',
+  'reformuler le sujet et dégager la problématique':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_reformuler_problematique.md',
+  'types de consignes ; types de plans (recherche des idées et élaboration du plan) ; choix des idées directrices, arguments et exemples':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_consignes_plans_idees.md',
+  'convocation des lectures personnelles (culture littéraire)':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_lectures_personnelles.md',
+  'choix du plan selon la consigne (dialectique, binaire, critique, thématique, analytique, mixte, inventaire)':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_choix_plan_selon_consigne.md',
+  'les étapes de l\'introduction (amorce, citation, problématique, plan) et de la conclusion (bilan, réponse, ouverture/relance)':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_introduction_conclusion.md',
+  'organisation des parties, transitions, connecteurs logiques, présentation de la copie (alinéas, saut de lignes)':
+      'assets/cours_rediges/francais/tle/trimestre_3/t3_ecriture_bac3_organisation_transitions_copie.md',
+};
+
 String? resolveFrancaisCourseAsset(String niveau, String normalizedNotion) {
   final lvl = niveau.trim().toLowerCase();
   if (lvl.contains('6')) {
@@ -433,6 +628,21 @@ String? resolveFrancaisCourseAsset(String niveau, String normalizedNotion) {
     return francais3emeT1Assets[normalizedNotion] ??
         francais3emeT2Assets[normalizedNotion] ??
         francais3emeT3Assets[normalizedNotion];
+  }
+  if (lvl.contains('2') || lvl.contains('sec')) {
+    return francais2ndeT1Assets[normalizedNotion] ??
+        francais2ndeT2Assets[normalizedNotion] ??
+        francais2ndeT3Assets[normalizedNotion];
+  }
+  if (lvl.contains('1') || lvl.contains('prem')) {
+    return francais1ereT1Assets[normalizedNotion] ??
+        francais1ereT2Assets[normalizedNotion] ??
+        francais1ereT3Assets[normalizedNotion];
+  }
+  if (lvl.contains('tle') || lvl.contains('term')) {
+    return francaisTleT1Assets[normalizedNotion] ??
+        francaisTleT2Assets[normalizedNotion] ??
+        francaisTleT3Assets[normalizedNotion];
   }
   return null;
 }

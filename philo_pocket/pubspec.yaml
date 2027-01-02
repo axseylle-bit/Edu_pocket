@@ -75,6 +75,15 @@ flutter:
     - assets/cours_rediges/francais/3eme/trimestre_1/
     - assets/cours_rediges/francais/3eme/trimestre_2/
     - assets/cours_rediges/francais/3eme/trimestre_3/
+    - assets/cours_rediges/francais/2nde/trimestre_1/
+    - assets/cours_rediges/francais/2nde/trimestre_2/
+    - assets/cours_rediges/francais/2nde/trimestre_3/
+    - assets/cours_rediges/francais/1ere/trimestre_1/
+    - assets/cours_rediges/francais/1ere/trimestre_2/
+    - assets/cours_rediges/francais/1ere/trimestre_3/
+    - assets/cours_rediges/francais/tle/trimestre_1/
+    - assets/cours_rediges/francais/tle/trimestre_2/
+    - assets/cours_rediges/francais/tle/trimestre_3/
     - assets/ipn/
     - assets/ipn/philosophie/
     - assets/ipn/maths/
